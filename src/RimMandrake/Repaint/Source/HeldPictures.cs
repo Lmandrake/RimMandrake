@@ -54,29 +54,16 @@ namespace RimMandrake.Repaint
 
             foreach (Type type in GenTypes.AllTypesWithAttribute<StaticConstructorOnStartup>())
             {
-                if (type.ContainsGenericParameters)
-                    continue;
-                foreach (FieldInfo field in type.GetFields(Fields))
+                // Another mod's class may fail to be read (its static constructor threw, or a field's type is from an absent mod). Its own
+                // pictures are then left; the other classes and the materials are still renewed.
+                try
                 {
-                    if (field.IsLiteral)
-                        continue;
-                    if (field.FieldType == typeof(Texture2D))
-                    {
-                        Texture2D now = Now(field.GetValue(null) as Texture2D);
-                        if (now == null)
-                            continue;
-                        if (left == null) { field.SetValue(null, now); fields++; }
-                        else left.Add(type.Name + "." + field.Name);
-                    }
-                    else if (field.FieldType == typeof(Texture2D[]) && field.GetValue(null) is Texture2D[] many)
-                        for (int i = 0; i < many.Length; i++)
-                        {
-                            Texture2D now = Now(many[i]);
-                            if (now == null)
-                                continue;
-                            if (left == null) { many[i] = now; fields++; }
-                            else left.Add(type.Name + "." + field.Name + "[" + i + "]");
-                        }
+                    Renew(type, left);
+                }
+                catch (Exception e)
+                {
+                    if (left == null)      // said once, at the start; Report() passes over the class again
+                        Log.Warning("[Repaint] could not renew the pictures that " + type.FullName + " holds: " + e.GetType().Name + ": " + e.Message);
                 }
             }
 
@@ -95,6 +82,34 @@ namespace RimMandrake.Repaint
                     if (left == null) { material.SetTexture(slot, now); materials++; }
                     else left.Add(material.name);
                 }
+            }
+        }
+
+        private static void Renew(Type type, List<string> left)
+        {
+            if (type.ContainsGenericParameters)
+                return;
+            foreach (FieldInfo field in type.GetFields(Fields))
+            {
+                if (field.IsLiteral)
+                    continue;
+                if (field.FieldType == typeof(Texture2D))
+                {
+                    Texture2D now = Now(field.GetValue(null) as Texture2D);
+                    if (now == null)
+                        continue;
+                    if (left == null) { field.SetValue(null, now); fields++; }
+                    else left.Add(type.Name + "." + field.Name);
+                }
+                else if (field.FieldType == typeof(Texture2D[]) && field.GetValue(null) is Texture2D[] many)
+                    for (int i = 0; i < many.Length; i++)
+                    {
+                        Texture2D now = Now(many[i]);
+                        if (now == null)
+                            continue;
+                        if (left == null) { many[i] = now; fields++; }
+                        else left.Add(type.Name + "." + field.Name + "[" + i + "]");
+                    }
             }
         }
 

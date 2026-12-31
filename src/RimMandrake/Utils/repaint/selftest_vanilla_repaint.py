@@ -539,6 +539,66 @@ def t_what_the_game_held_before_the_mods_is_ours():
     bad = R.held_faults("renewed fields=119 materials=1 left=2 TexCommand.Draft Cutout_WindTurbineBlades")
     check("who still holds the game's own picture is named", bad == ["still the game's own picture: TexCommand.Draft", "still the game's own picture: Cutout_WindTurbineBlades"], str(bad))
     check("a start that renewed nothing, and no answer, are faults", len(R.held_faults("renewed fields=0 materials=0 left=0 ")) == 1 and len(R.held_faults("")) == 1)
+    held_pictures_run()
+    held_pictures_are_asked(R)
+
+
+def held_pictures_run() -> None:
+    """The mod's own HeldPictures.cs, compiled against stub types (selftest_held_pictures/) and run."""
+    import shutil
+    import subprocess
+    name = "HeldPictures.cs, compiled and run against stub types"
+    dotnet = shutil.which("dotnet") or os.path.expanduser("~/.dotnet/dotnet")
+    if not os.path.isfile(dotnet):
+        check(name, False, "NOT RUN: no dotnet on this machine")
+        return
+    work, out = ROOM / "held", ROOM / "held/out"
+    shutil.copytree(HERE / "selftest_held_pictures", work, ignore=shutil.ignore_patterns("bin", "obj"))
+    # WSL has no ICU package, and its runtime can be newer than the net8.0 of the project
+    env = dict(os.environ, DOTNET_SYSTEM_GLOBALIZATION_INVARIANT="1", DOTNET_ROLL_FORWARD="Major")
+    b = subprocess.run([dotnet, "build", str(work / "HeldPictures.SelfTest.csproj"), "-o", str(out), "--nologo", "-v", "quiet", "-nodeReuse:false", "--disable-build-servers",
+                        "-p:HeldPicturesCs=" + str(HERE.parents[1] / "Repaint/Source/HeldPictures.cs")], capture_output=True, text=True, env=env)
+    if b.returncode:
+        check(name, False, "it does not compile\n" + b.stdout + b.stderr)
+        return
+    r = subprocess.run([dotnet, str(out / "HeldPictures.SelfTest.dll")], capture_output=True, text=True, env=env)
+    print(r.stdout + r.stderr, end="")
+    check(name, r.returncode == 0 and "all passed" in r.stdout, "exit %d" % r.returncode)
+
+
+def held_pictures_are_asked(R) -> None:
+    """prove() itself, on a game that takes each of our pictures and counts each folder right: only the held pictures decide."""
+    import shutil
+    mod, out = ROOM / "asked", ROOM / "asked_proof"
+    mine, theirs = mod / "Textures/Things/A/Urn.png", ROOM / "ludeon.rimworld.core/textures/Things/A/Urn.png"
+    for p, colour in ((mine, (200, 150, 90, 255)), (theirs, (0, 0, 0, 255))):
+        p.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGBA", (64, 64), colour).save(p)
+    out.mkdir()
+
+    class Game:
+        def __init__(self, held):
+            self.held = held
+
+        def call(self, tool, **a):
+            if tool == "jawa/texture_export":
+                shutil.copy(mine, out / "taken" / a["path"].replace("\\", "/").rsplit("/", 1)[-1])
+                return {"success": True}
+            if tool == "jawa/static_call":
+                return {"result": self.held if a["type"].endswith("HeldPictures") and a["method"] == "Report" else "Urn=2/4"}
+            return {}
+    was = R.HERE, R.folders, R.win, V.read_census
+    R.HERE, R.folders, R.win = mod, lambda: {"Urn": 2}, str
+    V.read_census = lambda: [dict(cat="Item", pics=[dict(file=str(theirs))])]
+    try:
+        got = []
+        for held in ("renewed fields=1 materials=0 left=1 TexCommand.Draft", "renewed fields=1 materials=0 left=0 "):
+            code = R.prove(Game(held), out)
+            got.append((code, (out / "taken.txt").read_text()))
+    finally:
+        R.HERE, R.folders, R.win, V.read_census = was
+    check("the proof fails and names a button that still holds the game's own picture", got[0][0] == 1 and "still the game's own picture: TexCommand.Draft" in got[0][1], "%d %s" % (got[0][0], got[0][1][:300]))
+    check("the proof passes when nothing holds an old picture", got[1][0] == 0, "%d %s" % (got[1][0], got[1][1][:300]))
 
 
 def t_an_old_export_proves_nothing():
