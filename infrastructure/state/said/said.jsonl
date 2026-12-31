@@ -3511,3 +3511,4 @@
 {"at": "2026-12-31T17:20:11Z", "by": "BENCH", "eid": "S20261231T171152Z-5015-n", "ev": "noted", "key": "S20261231T171152Z-5015", "why": "advice given; his words are in the Long Shade builder's inbox; he has not ruled on the split yet"}
 {"at": "2026-12-31T17:20:18Z", "by": "BENCH", "eid": "S20261231T171432Z-0628-a", "ev": "answered", "key": "S20261231T171432Z-0628", "why": ""}
 {"at": "2026-12-31T17:20:29Z", "by": "BENCH", "eid": "S20261231T171957Z-0bc1-n", "ev": "noted", "key": "S20261231T171957Z-0bc1", "why": "in the inbox of the running Long Shade builder"}
+{"at": "2026-12-31T17:20:29Z", "by": "BENCH", "eid": "S20261231T171657Z-af8f-b-a44e37", "ev": "bind", "key": "S20261231T171657Z-af8f", "to": ["item:RIMMANDRAKE_HOLD_EVERY_VANILLA_REPAINT_DRAWING_FROM_CODEX"]}
