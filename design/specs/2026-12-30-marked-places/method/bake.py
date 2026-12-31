@@ -140,6 +140,10 @@ def paint(piece, cell, pad, tall, steam, seed, thin=True, fringe=0, funnel=0):
         tongue = np.maximum(tongue, smooth(1.17, 1.28, way / body))               # past the rim there is nothing but tongues
         al = al * (1 - smooth(0.80, 1.05, way / body + 0.60 * (rough - 0.5)) * (1 - tongue))
 
+    if steam:                                                                      # the plume thins out into the air: on the sheet its top ends in a straight line
+        up = np.clip((np.arange(al.shape[0])[:, None] - top) / (steam * (low - top)), 0, 1)
+        al = al * smooth(0.10, 0.75, up + 0.9 * (rough - 0.5) * (1 - up))
+
     # its shadow: each part of the thing throws one to the right, the farther the higher it stands
     solid = np.where(np.arange(al.shape[0])[:, None] > top + steam * (low - top), al, 0)
     base = low - 0.22 * (low - top)

@@ -39,7 +39,7 @@ namespace RimMandrake.Biomes
         public static float stoneLight = 0.30f, stoneWarm = 0.10f;    // how far the stones differ from each other
         public static float orderFrom = 420f;                         // the rocks are put in order as seen from this far off
         public static int queue = 3701;                               // dust, gravel and rocks: over the clouds of the game (3700), under the asteroids that one can fly to (3705)
-        public static float groundFar = 0.5f, groundGlobe = 0.3f;     // while a layer other than the orbit is chosen: how much of the belt shows, and of what stands before the globe
+        public static float groundFar = 0.5f, groundGlobe = 0f;     // while a layer other than the orbit is chosen: how much of the belt shows, and of what stands before the globe: faint rocks over a sea looked like stains
 
         static readonly int ClockId = Shader.PropertyToID("_RMTime"), RingsId = Shader.PropertyToID("_Rings"), VeilId = Shader.PropertyToID("_Veil");
 

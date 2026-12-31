@@ -170,7 +170,7 @@ def t_in_its_place(f):
 def t_faint_over_the_ground(f):
     s = body(f, "static void Draw()")
     v = {k: float(re.search(r"%s = ([\d.]+)f" % k, f[GAME])[1]) for k in ("groundFar", "groundGlobe")}
-    if "Mathf.Lerp(groundFar * Mathf.InverseLerp(275f, 400f, eye.magnitude), 1f, orbital)" not in s or "Mathf.Lerp(groundGlobe, 1f, orbital)" not in s or v["groundFar"] > 0.5 or v["groundGlobe"] > 0.34 or "new Vector4(share, globe" not in f[GAME]:
+    if "Mathf.Lerp(groundFar * Mathf.InverseLerp(275f, 400f, eye.magnitude), 1f, orbital)" not in s or "Mathf.Lerp(groundGlobe, 1f, orbital)" not in s or v["groundFar"] > 0.5 or v["groundGlobe"] > 0 or "new Vector4(share, globe" not in f[GAME]:
         return ["the rubble hides the towns at the edge of day while the player looks at the ground"]
     if "orbital = PlanetLayer.Selected == orbit ? 1f : RM_WorldZoom.Orbit(RM_WorldZoom.Height)" not in s:
         return ["the rubble comes at once when the wheel changes from the ground to the orbit"]
@@ -351,8 +351,8 @@ TEXT_MUTANTS = (
     (t_in_its_place, GAME, "queue = 3701", "queue = 3704"),
     (t_in_its_place, "shaders", "<fragmentShaderFileName>RM_WorldAsteroid.frag.glsl", "<fragmentShaderFileName>RM_WorldAsteroidDust.frag.glsl"),
     (t_in_its_place, DUST, "vec4 _Veil;", "vec4 _Fade;"),
-    (t_faint_over_the_ground, GAME, "groundGlobe = 0.3f", "groundGlobe = 1f"),
-    (t_faint_over_the_ground, GAME, "groundGlobe = 0.3f", "groundGlobe = 0.6f"),
+    (t_faint_over_the_ground, GAME, "groundGlobe = 0f", "groundGlobe = 1f"),
+    (t_faint_over_the_ground, GAME, "groundGlobe = 0f", "groundGlobe = 0.3f"),
     (t_faint_over_the_ground, GAME, "groundFar = 0.5f", "groundFar = 0.6f"),
     (t_faint_over_the_ground, GAME, "orbit ? 1f : RM_WorldZoom.Orbit(RM_WorldZoom.Height)", "orbit ? 1f : 0f"),
     (t_drift_without_a_jump, "def", "<turnsInTwoHours>1<", "<turnsInTwoHours>1.5<"),

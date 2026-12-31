@@ -267,7 +267,7 @@ namespace RimMandrake.Biomes
                 if (onGround)
                 {
                     float world = depth / focal;
-                    Lay(painted[i], ground + (right * (c.x - middle.x) - up * (c.y - middle.y)) * world, (from - ground).normalized, drawn * world, p.tile.Tile, (float)faded[i] * air, over, p.kind.ofItsLand,
+                    Lay(painted[i], ground + (right * (c.x - middle.x) - up * (c.y - middle.y)) * world, (from - ground).normalized, drawn * world, p.tile.Tile, ground, (float)faded[i] * air, over, p.kind.ofItsLand,
                         families[i].EndsWith("_Spent"), 1f - Mathf.InverseLerp(far * 1.2f, far * 3f, size));
                 }
                 else
@@ -281,13 +281,13 @@ namespace RimMandrake.Biomes
         }
 
         // One picture on the ground, north up; toward the rim of the planet it leans to the camera, or it would be a line there.
-        static void Lay(Picture p, Vector3 mid, Vector3 toCamera, float across, Tile tile, float show, bool over, float ofItsLand, bool spent, float afar)
+        static void Lay(Picture p, Vector3 mid, Vector3 toCamera, float across, Tile tile, Vector3 onGround, float show, bool over, float ofItsLand, bool spent, float afar)
         {
             Vector3 n = (mid.normalized + toCamera * Lean).normalized, east = Vector3.Cross(n, Vector3.up);
             if (east.sqrMagnitude < 1e-7f) east = Vector3.right;
             east.Normalize();
             Vector3 north = Vector3.Cross(east, n);
-            Color land = RM_WorldLooks.Shown(tile.PrimaryBiome);
+            Color land = RM_WorldLooks.Shown(tile.PrimaryBiome, onGround);
             float all = across / Box;
             int at = p.v.Count;
             for (int k = 0; k < 4; k++)

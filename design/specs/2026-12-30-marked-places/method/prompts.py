@@ -6,12 +6,12 @@ OldVault="a sealed vault: a low heavy faceted bunker of pale alloy and concrete,
 OldGarrison="an old blaster fort: a six-sided ring of low thick sloped slab walls of dark grey armour plate, broken in one place, no towers and no battlements, in its middle one squat dome turret with two long parallel cannon barrels, beside it one shield emitter: a tall fork that holds a pale blue glowing ball",
 FuelWorks="an old gas works of another world: three big spheres of white metal streaked with rust, each held in a cradle of curved ribs, joined by one thick coil of ring-shaped magnets that winds round one tall spindle that swells in the middle; one small amber glow",
 OldHarbor="a dead port where the water was: the huge broken carcass of a hover barge, a flat broad beetle-shaped rust-red hull of overlapping plates with no deck house, no masts and no keel, split open along its side so that its ribs show, three huge round engine bells at its stern and a row of dead round hover discs under its edge, tilted against a broken landing dock of thick alloy slabs",
-OldQuarry="an old open quarry: a deep pit cut in pale stone with four perfectly smooth beam-cut steps down into black shade; at its edge a dead mining walker: a rusty yellow ball-shaped body on four bent insect legs with one thick cutting-beam lens",
-Uplink="an uplink spire: one tall tapering dark metal needle that carries four pale separate ring segments floating round it one above the other, wide below and narrow above, with one cyan light at its tip; no dish and no lattice",
-JunkField="a field of junk: a high heap of wrecked starship and droid parts: a cracked round engine bell, a bent fin, a big droid's half-buried round head with one dark eye, crushed hull plates in faded orange, blue-grey and rust",
+OldQuarry="an old open quarry: a deep pit cut in pale stone with four perfectly smooth beam-cut steps down into black shade; at its edge one dead cutting machine: a thick rusty yellow metal ring that stands upright on its edge like a gate, with four short prongs that point to its middle and one pale lens on each prong; no legs, no arms, no wheels, no insect, no creature",
+Uplink="an uplink: two unequal curved horns of dark metal that rise from one low heavy base and nearly close to a great open circle, one of them taller, and in the middle of the open circle one floating faceted cyan crystal that glows; no mast, no needle, no tower, no dish, no lattice",
+JunkField="a field of junk: a low wide heap of droid and hull scrap, on it one huge half-buried round droid head with one big dark eye, tilted, beside it one thick broken walker leg with a round knee joint and a three-toed metal foot that sticks up out of the heap, round them crushed six-sided hull plates in faded orange, blue-grey and rust; no wing, no fin, no jet engine, no aircraft, no car",
 Ruins="a dead desert town of another world: a tight cluster of six low rounded mud-white domes of different size, half of them broken open like eggshells, with round doors, three snapped slim water-condenser masts with stacked fins between them, and one buried metal ring that still glows faintly blue; no columns, no arches, no straight stone walls",
 OldVent="an old vent: a squat round machine chimney of cracked black alloy, ringed by six heavy curved clamps with dull orange glowing slots between them, split open, with one thick white plume of steam that leans to the right",
-Oasis="an oasis of another world: one large bright turquoise pool that mirrors the sky, ringed by a dense crown of alien plants: feathery fans the colour of embers, orange and red, on twisted black stems, fat blue-green bladder pods, and tall curled teal tendrils; no palm, no reed, no fern, no tree of Earth",
+Oasis="an oasis of another world: one large bright turquoise pool that mirrors the sky, ringed by alien growths: tight clusters of big smooth translucent ember-orange globes, each as large as a house, on thick twisted black stalks, and three tall teal tendrils that curl at the top round one small glowing globe each; no leaf, no frond, no fan, no branch, no coral, no fern, no palm, no reed, no mushroom, no tree",
 GiantBones="the skeleton of a giant alien beast: a double row of huge flat blade-shaped bone-white ribs that cross over each other at their tips, and in front a broad skull like a shield with six eye holes in two rows and four jaws that open like a flower; no horns, nothing like a cow, a horse, a whale or a dinosaur",
 GreatCavern="a great cavern: one broad hump of dark brown rock with one enormous black cave mouth that opens toward the viewer",
 RichLode="a rich lode: a steep split crag of near-black rock with thick shining veins of gold and copper-green ore in its cracks",
@@ -45,6 +45,14 @@ KILN = ("One single picture: one lonely place on a wild desert planet, as a pilo
 "slumped and dripped toward the outside like candle wax, broken open like eggshells, small beside the crater. The crater is a pit, not a mountain: nothing rises in its middle, no water, no lava, no smoke, no teeth. "
 "Seen from high in the air at a steep downward angle, about 60 degrees down, so the bowl is a wide oval. Strong low sun from the LEFT and a little from above: the inner wall at the right is bright and warm, the inner wall at the left is in deep shade. "
 "One big bold shape, so that it is still known as a crater when the picture is shrunk to 30 pixels.\n{strange}{style}")
+# A few kinds painted again on a sheet of their own: the living form over its spent form. mend.py lays them into the two sheets.
+AGAIN = ("Wide sheet with {twice} separate small pictures in an even grid of {n} columns and 2 rows, one centred in each cell, with a wide empty gap round each. "
+"Fully transparent background with real alpha: only the thing itself is painted, with no ground under it, no sand, no disc, no tile and no shadow on the ground; its foot ends in an uneven natural edge.\n"
+"Image 1 shows other signs of the same planet map: match their light, their angle of view, their natural colour and their rich painted surface, but copy none of them.\n"
+"Each is one lonely place on a wild desert planet, as a pilot sees it from a high ship. {look} "
+"Each has one big bold shape and few parts, so that it is still known when the picture is shrunk to 30 pixels, and fills 80 percent of its cell.\n{strange}{cells}\n"
+"Bottom row: under each picture the same place at the same size and angle after it was stripped bare and left for a hundred years: still known as the same thing, but dead, broken, lower, half buried in grey dust, "
+"what glowed and what could be carried off is gone, cold ash grey and dark umber alone, no colour, no light.\n{style}")
 WHERE = ("first", "second", "third", "fourth")
 
 
@@ -68,6 +76,13 @@ def kiln():
     return KILN.format(style=STYLE, strange=STRANGE)
 
 
+def again(names):
+    """These kinds alone, living over spent: `prompts.py again:Oasis,Uplink`."""
+    cells = "\n".join("Top row, %s picture: %s." % (WHERE[i], KINDS[n]) for i, n in enumerate(names))
+    return AGAIN.format(n=len(names), twice=2 * len(names), look=LOOK, cells=cells, style=STYLE, strange=STRANGE)
+
+
 if __name__ == "__main__":
     import sys
-    print({"sheet": sheet, "spent": spent, "sarlacc": sarlacc, "kiln": kiln}[sys.argv[1]]())
+    what = sys.argv[1]
+    print(again(what[6:].split(",")) if what.startswith("again:") else {"sheet": sheet, "spent": spent, "sarlacc": sarlacc, "kiln": kiln}[what]())

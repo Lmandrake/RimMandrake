@@ -14,6 +14,7 @@ void main()
     vec4 land = settleLand();
     vec3 c = t.rgb;
     float own = max(lookLum(land.rgb), 0.02);
+    c *= mix(1.0, clamp(own / 0.36, 0.42, 1.0), smoothstep(0.3, 0.6, vWind.z) * land.w);     // a thing of rock is as dark as dark rock round it
     c = mix(c, lookLum(c) / own * land.rgb, max(mix(0.17, 0.62, spent), vWind.z) * land.w);     // dust of its land lies on it
     c = mix(c, land.rgb, 0.20 * spent * land.w);                                            // and a dead one is half filled with it
     c = mix(c, lookLum(c) * vec3(0.93, 0.98, 1.06), 0.12 * spent);                          // a dead one is cold and grey

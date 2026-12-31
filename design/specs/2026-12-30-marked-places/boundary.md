@@ -7,7 +7,7 @@ finding, the letter), `RM_PlaceStock.cs` (what a place gives and what is left of
 Data: `src/RimMandrake/TerminalBiomes/Defs/MarkedPlaces/` (15 of the 17 kinds, five landmark defs and one letter). The two sarlacc kinds stand with the beast, in
 `src/RimStarWars/SWBestiary/Defs/DonorPackPort/RSW_SarlaccMarks.xml`.
 Signs: 29 pictures, `World/RM_Marks/*.png` of Terminal Biomes and `World/RSW_Marks/*.png` of the Star Wars Bestiary. `method/bake.py` beside this page cuts them
-from four painted sheets (`assets/sheet.webp`, `assets/spent.webp`, `assets/sarlacc.webp`, `assets/kiln.webp`) and makes the landmark icons `RSW_Sarlacc`, `RSW_DeadSarlacc` and `RUT_Kiln` too; `method/prompts.py` holds the words that the sheets were painted from, `method/draw.sh` asks for them.
+from four painted sheets (`assets/sheet.webp`, `assets/spent.webp`, `assets/sarlacc.webp`, `assets/kiln.webp`) and makes the landmark icons `RSW_Sarlacc`, `RSW_DeadSarlacc` and `RUT_Kiln` too; `method/prompts.py` holds the words that the sheets were painted from, `method/draw.sh` asks for them, and `method/mend.py` lays a kind that was painted again into the two sheets.
 The light on them: `src/RimMandrake/TerminalBiomes/1.7/Shaders/RM_WorldPlaceSign.frag.glsl` with its def beside it.
 Without a game: `src/RimMandrake/BiomesShell/bench_place_signs.py` lays them with the real shader over a picture of the map.
 Selftest: `python3 src/RimMandrake/BiomesShell/selftest_marked_places.py`.

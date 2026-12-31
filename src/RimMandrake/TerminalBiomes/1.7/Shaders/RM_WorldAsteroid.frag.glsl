@@ -142,7 +142,7 @@ void main()
 
         // the night: a rock between the camera and the sun turns its dark face to us. A cold glow from the edge of the planet shows its form on one side, so that
         // it is a solid stone and not a hole in the stars; the edge light below goes round that side alone, for a line all the way round looked like an empty ring
-        float against = 0.5 + 0.5 * dot(see, sun);
+        float against = smoothstep(0.45, 0.90, dot(see, sun));                              // nothing while a part of the lit side can be seen: there the sun alone shows the form
         vec3 glowWay = turnBack(normalize(-up * 0.95 - see * 0.30), turn);
         float side = smoothstep(-0.15, 0.95, dot(n, glowWay));
         vec3 night = vec3(0.115, 0.140, 0.180) * against * (0.08 + 1.05 * side * side);
@@ -169,9 +169,9 @@ void main()
         light += (base * 0.8 + 0.035) * night * hollow * 2.6;
         light += base * shine * hollow * 1.9 + shiny * shine * glint(n, down, -d, max(rough, 0.45)) * 0.6;
         float rim = pow(1.0 - nv, 3.0);
-        light += vec3(0.030, 0.040, 0.056) * rim * (0.15 + 0.85 * side) * (0.35 + 0.9 * (1.0 - lit)) * (0.5 + base * 2.0);
+        light += vec3(0.030, 0.040, 0.056) * rim * mix(1.0, 0.15 + 0.85 * side, against) * (0.35 + 0.9 * (1.0 - lit)) * (0.5 + base * 2.0);
         float through = max(dot(see, sun), 0.0);                                              // against the sun the dust on the edge lights up
-        light += (0.10 + base) * vec3(0.62, 0.55, 0.46) * lit * through * through * 0.6 * pow(1.0 - nv, 4.0) * smoothstep(-0.45, 0.10, nl) * (1.0 - open) * (0.12 + 0.88 * side);
+        light += (0.10 + base) * vec3(0.62, 0.55, 0.46) * lit * through * through * 0.6 * pow(1.0 - nv, 4.0) * smoothstep(-0.45, 0.10, nl) * (1.0 - open) * mix(1.0, 0.12 + 0.88 * side, against);
 
         light *= 0.80;                                                                         // the film curve: deep dark, soft white
         light = clamp(light * (2.51 * light + 0.03) / (light * (2.43 * light + 0.59) + 0.14), 0.0, 1.0);

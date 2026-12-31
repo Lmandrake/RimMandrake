@@ -16,7 +16,7 @@ The user, 2026-12-30: "Yes the asteroids should be made to look gorgeous and rea
 - Each asteroid is a solid rock with craters, ridges, broken faces, loose stones and dust. No outline.
 - The sun lights one side. Ridges and crater rims throw real shadows. The other side is nearly black, with a faint light from the planet. The lit side stays
   toward the sun from wherever the camera looks.
-- From the night side of the planet each rock is a solid dark stone. A cold glow from the edge of the planet lights the side that is turned to the planet, and that side alone.
+- From the night side of the planet each rock is a solid dark stone. A cold glow from the edge of the planet lights the side that is turned to the planet, and that side alone. While a part of the side in the sun can be seen, there is no such glow.
 - One that stands behind the planet lies in its shadow: dark, with a thin cold rim by which it is found. The edge of that shadow is soft.
 - The stone and what is in it tell what is mined there: rusted red stone with bare iron, pale cold stone with silver, tawny stone with gold, charcoal with yellow-green
   uranium, grey-green stone with jade, blue metal for plasteel, brown stone with the plates and pipes of a ship for the machines. Another ore: plain grey-brown stone.
