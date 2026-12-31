@@ -11,7 +11,7 @@
    "why": "Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art"
   }
  ],
- "last_act_at": 1798734087.9281876,
+ "last_act_at": 1798735116.6814706,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -36,13 +36,21 @@
    "date": "2026-12-18",
    "mod": "Pyrelands",
    "said": "HanSolo takes Pyrelands 0.3.0 and the Deep Desert Tribes 0.1.0 as one solo run on ArchSmall (lukas account); two systems must not drive one mod"
+  },
+  "StoneBelow": {
+   "act": "ct_001463",
+   "at_pacific": "2026-12-31 08:38:36 AM PST",
+   "control": true,
+   "date": "2026-12-31",
+   "mod": "StoneBelow",
+   "said": "his freeze of the whole concept"
   }
  },
  "owner_holds": {},
- "rev": 1462,
+ "rev": 1463,
  "schema": 1,
- "sent_at": 1798734119.3949564,
- "sent_at_utc": "2026-12-31T16:21:59Z",
+ "sent_at": 1798735898.9994466,
+ "sent_at_utc": "2026-12-31T16:51:38Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -927,6 +935,17 @@
    "scope": "mod:Pyrelands",
    "until": 1798840872.384951,
    "why": "HanSolo takes Pyrelands 0.3.0 and the Deep Desert Tribes 0.1.0 as one solo run on ArchSmall (lukas account); two systems must not drive one mod"
+  },
+  {
+   "act": "ct_001463",
+   "at_pacific": "2026-12-31 08:38:36 AM PST",
+   "date": "2026-12-31",
+   "extra": "{\"standing\": {\"rule\": \"his words of 8:38 AM PST 2026-12-31: \\\"pause this entire concept ... Just freeze this, ok?\\\": frozen until he brings it back\"}}",
+   "layer": "control",
+   "said": "Holy crap, this Stone Below is absolutely bizarre. I think we should pause this entire concept, I'm not ready for this and I have no idea what's even going on. Just freeze this, ok? Let's get back to infrastructure and biomes for now.",
+   "scope": "mod:StoneBelow",
+   "until": null,
+   "why": "his freeze of the whole concept"
   }
  ]
 }
