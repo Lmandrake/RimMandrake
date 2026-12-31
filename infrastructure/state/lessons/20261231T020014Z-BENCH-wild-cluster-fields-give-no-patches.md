@@ -1,0 +1,3 @@
+In game version 1.7 a common wild plant with wildClusterRadius and wildClusterWeight does not grow in patches at map making: brambles (radius 4, weight 200) had 0.96 to 1.17 times the own-kind neighbours that chance gives on 17 test maps, against 4 to 8 on 17 of 18 hand-made maps of versions 1.4 and 1.5; rare plants still clump a little (berry 3.0 against 13.2). Two of the same artist's 1.6 maps read 1.0 too, so our mods alone do not explain it; the cause is UNMEASURED. A biome that needs patches sows them itself (the shared sower's Clump); check a map with ~/hansolo/concepts/NaturePass/HAND_MADE_MAPS/tools/measure_map.py.
+item: NONE
+home: skills/rimworld-modding/references/project-engine-facts.md
