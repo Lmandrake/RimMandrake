@@ -142,7 +142,7 @@
     <defName>RM_Mark_GreatCavern</defName>
     <label>great cavern</label>
     <description>A mountain hollowed through: shade, cover from the sky, and what lives in the dark.</description>
-    <sign>Land</sign><picture>World/RM_Marks/GreatCavern</picture><order>50</order><neverSpent>true</neverSpent>
+    <sign>Land</sign><picture>World/RM_Marks/GreatCavern</picture><ofItsLand>0.55</ofItsLand><order>50</order><neverSpent>true</neverSpent>
     <mutators><li>Cavern</li></mutators>
     <landmarks><li>Cavern</li></landmarks>
   </RimMandrake.Biomes.RM_MarkKindDef>

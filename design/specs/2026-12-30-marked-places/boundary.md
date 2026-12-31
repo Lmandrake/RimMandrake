@@ -159,7 +159,7 @@ themselves. Both are sliders.
   (`../2026-12-30-world-map-settlements/boundary.md`, promise signs-beside-the-seals).
 - **painted-and-not-flat.** Each picture has many colours and a soft shadow to the right; no two are alike; the spent form has lost its colour.
 - **a-living-sarlacc-is-not-a-dead-one.** On the sign and on the landmark icon the living one has red tongues that reach past its rim, so its outline is a star; the dead one,
-  and a living one that the clan has killed, is a hollow with a pale broken rim, a dark throat and no tongue; the dead one has most of its colour from its land (`ofItsLand`). The user, 2026-12-31: "Dead sarlaac's and live ones look the same on the map. That shouldn't be."
+  and a living one that the clan has killed, is a hollow with a pale broken rim, a dark throat and no tongue; the dead one has most of its colour from its land (`ofItsLand`), as the rock of a great cavern has. Sand has run over the rim of the living mouth between its tongues. The user, 2026-12-31: "Dead sarlaac's and live ones look the same on the map. That shouldn't be."
 - **lies-in-the-land.** The sign is drawn on the ground, under the marks and the names; close by it is as large as its land and the landform of the look is gone from under
   it. No sign hangs over the edge of the planet; farther out they shrink and fade with it. Signs off: the landform is back at once.
 - **few-from-afar.** At each gap no two signs of one family stand nearer than the gap, each sign that waits has one that stands for it within the gap (or a

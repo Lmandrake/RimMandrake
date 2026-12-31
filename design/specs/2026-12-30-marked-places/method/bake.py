@@ -102,7 +102,7 @@ def one(name, turn=0):
 def paint(piece, cell, pad, tall, steam, seed, thin=True, fringe=0, funnel=0):
     """One thing on its transparent picture. thin: its foot gives way to the land; not for one whose arms lie over its foot.
     fringe: so many dots of damp ground and sparse grass run out from it into the land (an oasis).
-    funnel: the land sinks toward it from so many of its half widths (a living sarlacc): the slope that turns from the light is dark."""
+    funnel: the land sinks toward it from so many of its half widths (a living sarlacc): it is dark all round, most on the slope that turns from the light, and sand has run over the rim of the mouth between the tongues."""
     k = N * BOX / cell
     side = int(round(piece.shape[0] * k))
     pre = piece.copy()
@@ -128,6 +128,14 @@ def paint(piece, cell, pad, tall, steam, seed, thin=True, fringe=0, funnel=0):
     if thin:
         al = al * (1 - foot * (1 - keep))
 
+    if funnel:                                                                     # sand has run over the rim of its mouth, but not over the tongues
+        yy, xx = np.mgrid[0:al.shape[0], 0:al.shape[1]].astype(float)
+        cy, cx, body = N * MIDY + 100, N * MIDX + 100, N * BOX * 0.27              # the mouth without its tongues
+        way = np.hypot(yy - cy, xx - cx)
+        tongue = np.clip(blur(((rgb[..., 0] - rgb[..., 1] > 62) & (rgb[..., 1] < 84)).astype(float), 5) * 2.6 - 0.7, 0, 1)
+        tongue = np.maximum(tongue, smooth(1.17, 1.28, way / body))               # past the rim there is nothing but tongues
+        al = al * (1 - smooth(0.80, 1.05, way / body + 0.60 * (rough - 0.5)) * (1 - tongue))
+
     # its shadow: each part of the thing throws one to the right, the farther the higher it stands
     solid = np.where(np.arange(al.shape[0])[:, None] > top + steam * (low - top), al, 0)
     base = low - 0.22 * (low - top)
@@ -145,13 +153,10 @@ def paint(piece, cell, pad, tall, steam, seed, thin=True, fringe=0, funnel=0):
     dark = dark * np.clip(edge, 0, 1)[None, :] * np.clip(edge, 0, 1)[:, None] * 0.86
 
     if funnel:
-        cy, cx = N * MIDY + 100, N * MIDX + 100
-        yy, xx = np.mgrid[0:al.shape[0], 0:al.shape[1]].astype(float)
-        way = np.hypot(yy - cy, xx - cx) * (0.93 + 0.14 * rough)
-        body = N * BOX * 0.27                                                      # the mouth without its tongues
+        way = way * (0.93 + 0.14 * rough)
         slope = np.clip(1 - (way - body) / (body * funnel), 0, 1) ** 1.5
         turned = 0.5 - 0.5 * ((yy - cy) + (xx - cx)) / np.maximum(1.4143 * np.hypot(yy - cy, xx - cx), 1)      # 1 at the upper left
-        dark = 1 - (1 - dark) * (1 - slope * (0.30 + 0.38 * turned))
+        dark = 1 - (1 - dark) * (1 - slope * (0.44 + 0.16 * turned))
     if fringe:
         dark = dark * 0.72
         far = nd.distance_transform_edt(al < 0.5)
