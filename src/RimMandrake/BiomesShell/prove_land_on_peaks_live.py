@@ -196,7 +196,7 @@ def fly(g, G, a, row, name, tile):
         try:
             g.call("rimworld/step_game_ticks", ticks=250)
         except G.GameSays:      # the ship leaves or arrives inside the step: the maps change under it. The status above decides
-            time.sleep(1)
+            time.sleep(1)       # wait-for: the maps finish changing, before the status is read again
     mark = st["landingMarker"]
     print("arrived after %.0f s: %s" % (time.time() - t0, mark))
     g.call("jawa/set_current_map", mapId=mark["mapId"])
@@ -260,7 +260,7 @@ def fly(g, G, a, row, name, tile):
             while not (os.path.exists(path) and os.path.getsize(path)):
                 if time.time() > end:
                     raise G.GameSays("no picture came: %s" % path)
-                time.sleep(0.5)
+                time.sleep(0.5)     # wait-for: the game writes the picture file
             time.sleep(1)       # wait-for: the picture is written to its end
             shutil.copy(path, os.path.join(a.pictures, os.path.basename(path)))
 
