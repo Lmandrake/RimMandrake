@@ -229,6 +229,12 @@ namespace RimMandrake.Wreckage.SelfTest
                     if (swept < 8) Check(w == 0, "a handful of swept things earned a wreck");
                     Check(RM_WreckageKernel.WrecksForSwept(swept, 0f) == 0, "density 0 laid a wreck");
                     Check(RM_WreckageKernel.WrecksForSwept(swept + 1, density) >= w, "more swept, fewer wrecks");
+                    // one wreck for eight swept, to the nearest, at least 1 and at most 10, once eight are swept
+                    double share = Math.Max(1.0, Math.Min(10.0, swept / 8.0 * density));
+                    if (swept >= 8 && density > 0f) Check(w >= 1 && Math.Abs(w - share) <= 0.501, $"{w} wrecks for {swept} swept at density {density}, expected about {share}");
+                    else Check(w == 0, $"{w} wrecks for {swept} swept at density {density}, expected none");
+                    foreach (var (n8, d8, want8) in new[] { (8, 1f, 1), (16, 1f, 2), (80, 1f, 10), (1000, 1f, 10), (16, 2f, 4), (8, 0.1f, 1) })
+                        Check(RM_WreckageKernel.WrecksForSwept(n8, d8) == want8, $"{n8} swept at density {d8} did not give {want8} wrecks");
                 }
                 catch (Exception e) { fails.Add($"sweep seed {seed}: {e.Message}"); }
             }

@@ -48,7 +48,7 @@ def row(name, ok, detail=""):
 def names_in(text, path, litter):
     """The swept objects that a file of ours names, outside comments and picture paths."""
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S) if path.endswith(".xml") else re.sub(r"//.*", "", text) if path.endswith(".cs") else text
-    return collections.Counter(w for w in re.findall(r"(?<![\w/])\w*Ancient\w*(?![\w/])", text) if w in litter)
+    return collections.Counter(w for w in re.findall(r"(?<![\w/])\w+(?![\w/])", text) if w in litter)
 
 
 def our_files():
@@ -106,6 +106,9 @@ def main():
     row("  a planted template line is seen, a picture path and a comment are not",
         names_in("THING\tAncientPodCar\t1\t1\t0\t-", "x.txt", litter) == {"AncientPodCar": 1}
         and not names_in("<!-- AncientPodCar --><texPath>Things/Building/Ruins/AncientPodCar</texPath>", "x.xml", litter))
+    row("  a planted name of alsoLitter without the word Ancient is seen",
+        names_in("THING\tRustedThing\t1\t1\t0\t-", "x.txt", {"RustedThing"}) == {"RustedThing": 1}
+        and not names_in("<!-- RustedThing --><texPath>Things/RustedThing</texPath>", "x.xml", {"RustedThing"}))
 
     kept, also = r["kept"], r["alsoLitter"]
     clean = {"Wall": 40, "AncientHatch": 1, "RM_AncientBloodRainVent": 1}
