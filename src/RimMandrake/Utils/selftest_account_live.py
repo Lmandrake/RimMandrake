@@ -6,8 +6,10 @@ real switcher or ssh. Cases: fixtures/account_live_cases.json (built by the page
 """
 import json
 import os
+import re
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -118,13 +120,65 @@ def t_a_remote_machine_is_read_over_ssh():
     check(AL.name_of(a) == "lukas", "a login banner on the remote does not hide the account", a)
 
 
+# the argv form, or the command as a quoted string (ssh, os.system); docstrings in backticks do not match
+PY_RUN = re.compile(r"""["']--json["'], *["']status["']|["']claude-account["'], *["']status["']|"""
+                    r"""["']claude-account (--json )?status""")
+SHELL_RUN = re.compile(r"""\bclaude-account(-switch)?["']?\s+(--json\s+)?status\b""")
+HOOK_CONFIGS = (".claude/settings.json", ".codex/hooks.json", ".agents/hooks.json")
+SHELL_SUFFIXES = (".sh", ".bash", ".service", ".timer", ".ps1", ".bat", ".cmd")
+# account_live itself, and its page's folder (the equivalence proof and the mutation run are its tests)
+ONE_HOME = ("src/RimMandrake/Utils/account_live.py", "design/specs/2026-11-22-live-account/")
+
+
+def status_runners(top):
+    """-> "path:line:text" of each line of a tracked file that can run `claude-account status` outside the one home and
+    the tests: a Python file, a shell or unit file, a hook config, or any file that starts with #!."""
+    r = subprocess.run(["git", "-C", top, "grep", "-n", "-I", "-z", "-E", r"""claude-account|["']--json["'], *["']status"""],
+                       capture_output=True, text=True, errors="replace")
+    if r.returncode not in (0, 1):
+        raise RuntimeError("git grep could not look: %s" % r.stderr.strip())
+    rows, bang = [], {}
+    for hit in r.stdout.split("\n"):
+        if not hit:
+            continue
+        path, n, line = hit.split("\0", 2)
+        if path.startswith(ONE_HOME) or os.path.basename(path).startswith("selftest_") or line.lstrip().startswith("#"):
+            continue
+        if path not in bang:
+            with open(os.path.join(top, path), "rb") as fh:
+                bang[path] = fh.read(2) == b"#!"
+        python = path.endswith(".py")
+        shell = not python and (bang[path] or path in HOOK_CONFIGS or path.startswith(".claude/hooks/")
+                                or path.endswith(SHELL_SUFFIXES))
+        if (python or shell) and PY_RUN.search(line) or shell and SHELL_RUN.search(line.split(" #")[0]):
+            rows.append("%s:%s:%s" % (path, n, line))
+    return rows
+
+
+def planted_runners():
+    """-> (the paths status_runners names, the paths it must name) on a scratch repository."""
+    runs = {"tools/who.sh": "#!/bin/sh\nclaude-account status\n",
+            "who": "#!/bin/bash\nL=$(~/.local/bin/claude-account --json status)\n",
+            ".claude/settings.json": '{"command": "claude-account --json status"}\n',
+            "elsewhere/who.py": 'ARGV = ["claude-account", "--json", "status"]\n'}
+    quiet = {"NOTES.md": "Run `claude-account status`.\n", "tools/quiet.sh": "#!/bin/sh\n# claude-account status\n",
+             "elsewhere/doc.py": '"""Reads `claude-account --json status`."""\n',
+             "record.json": '{"said": "claude-account status"}\n'}
+    with tempfile.TemporaryDirectory() as top:
+        for path, text in list(runs.items()) + list(quiet.items()):
+            os.makedirs(os.path.dirname(os.path.join(top, path)), exist_ok=True)
+            with open(os.path.join(top, path), "w") as fh:
+                fh.write(text)
+        subprocess.run(["git", "init", "-q", top], check=True, capture_output=True)
+        subprocess.run(["git", "-C", top, "add", "-A", "-f"], check=True, capture_output=True)
+        return sorted({row.split(":", 1)[0] for row in status_runners(top)}), sorted(runs)
+
+
 def t_every_reader_uses_the_one_home():
-    # the argv form, or the command as a quoted shell string (ssh); docstrings in backticks do not match
-    r = subprocess.run(["git", "-C", TOP, "grep", "-n", "-E", r'"--json", "status"|"claude-account (--json )?status', "--",
-                        "src/RimMandrake/*.py", "src/RimMandrake/**/*.py"], capture_output=True, text=True)
-    rows = [ln for ln in r.stdout.splitlines() if not ln.startswith("src/RimMandrake/Utils/account_live.py:")
-            and "/selftest_" not in ln]
-    check(r.returncode in (0, 1) and not rows, "no file outside account_live.py runs claude-account status", rows)
+    got, want = planted_runners()
+    check(got == want, "a planted shell, hook or Python runner is found, and prose is not", got)
+    rows = status_runners(TOP)
+    check(not rows, "no tracked file outside account_live.py runs claude-account status", rows)
     for f in ("slot_allocator.py", "account_actuator.py", "account_plan.py", "account_plan_machines.py", "account_usage.py",
               "../rimflow/run_host.py"):
         src = open(os.path.join(HERE, f)).read()

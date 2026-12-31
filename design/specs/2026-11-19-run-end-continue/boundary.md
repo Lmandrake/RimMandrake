@@ -1,6 +1,6 @@
 # BOUNDARY: what a detached run's end does with an item it left open, Design Version 0.1.0
 
-Code: `src/RimMandrake/rimflow/left_open_continue.py` (`plan`, `recheck`, `run`, `alarm`, `landed`, `read_states`, `no_game`, `free_games`, `game_gate`, `kick_waiting`) and
+Code: `src/RimMandrake/rimflow/left_open_continue.py` (`plan`, `recheck`, `run`, `alarm`, `landed`, `read_states`, `kick_waiting`) and
 `detached_helper.owed_close` / `detached_helper.finish` / `detached_helper.restart_kill` / `detached_helper.boot_facts`
 (`src/RimMandrake/rimflow/detached_helper.py`), and `maturation_dispatch.reap_dead` / `maturation_dispatch.slow_chores`
 for a run that a machine restart killed.
@@ -37,11 +37,6 @@ The continuation's shared switch promise and test are on the [report-card bounda
 - **a-commit-that-does-not-name-its-item.** `landed` counts only commits whose subject names the run's item or its
   chain's first item. A run that publishes its work under other subjects reads as having landed nothing, and its next
   continuation is the alarm.
-- **a-free-game-lost-to-a-pipe-hold.** `no_game` reads lock takes only. A game that was free at a continuation's launch
-  and was then closed by his pipe hold (`pipe off game:<g>`), not taken, reads as a game the run had: it stays the
-  alarm.
-- **a-game-of-another-machine.** A run whose record names another machine's game cannot read that game here: its
-  continuation step reads "could not be read" (a named no), and `no_game` keeps the alarm.
 - **a-long-segment-that-publishes-nothing.** A continuation that works for its whole life without one publish (a
   long live pass, all of it unpublished) reads as having landed nothing, and its next continuation is the alarm.
 
@@ -62,9 +57,6 @@ The continuation's shared switch promise and test are on the [report-card bounda
 - **a-hand-off-on-a-work-bundle-run.** A work bundle's run follows the bundle's rule, which reads no hand-off note.
 - **a-hand-off-on-a-host-with-no-conductor-log.** On a host with no Conductor log (SteveDesktop) no run starts and the
   line that says why is not written; the run's finish step says that the line was not written.
-- **a-no-live-rule-in-other-words.** Only a brief that holds `maturation.NO_LIVE_MARK` (the opening words of
-  `maturation.FIXER_LIVE_RULE`) forbids a live test here. A brief that forbids one in other words, and an item read
-  with no `needs` (a read made before the field), are continued as before.
 
 ## PROMISES (each one is owed a check of the same name)
 

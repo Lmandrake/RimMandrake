@@ -1423,43 +1423,6 @@ def t_the_first_line_of_a_relaunch_brief_says_what_the_record_shows():
                 check("%s: %s, %s leaves out the stop reason" % (name, who, what), stop["why"] not in line, repr(line))
 
 
-# ---------------------------------------------------------------- an offline fixer whose item now needs the game
-# RIMMANDRAKE_PRUNE_JELLY_FROM_OLD_DRUG_POLICIES (2026-12-11): the road-back fixer ...1797034227 ran under the offline
-# fixer's brief ("Run no live test in this run"), did its offline work, set its item to `needs game-up` and wrote
-# "LEFT OPEN: only criterion A1 (L2, live) is left", as offline_close tells it to. The end continued it with the same
-# brief, one effort step up, and the continuation (...1797037100) could do nothing: the rest needs a game, which its
-# brief forbids, and the Maturation tick already held the mod's road back for a run with the game.
-NEEDS_ITEM = "RIMMANDRAKE_OFFLINE_FIXER_NEEDS_GAME_TEST_ITEM"
-NEEDS_LEFT = ("LEFT OPEN: only criterion A1 (L2, live) is left; the offline test is green. Live command for A1: "
-              "python.exe prove.py --load. needs set to game-up.")
-
-
-# ---------------------------------------------------------------- a visit driver with no free game
-# DirectSun visit 2, 2026-12-13: continuation 1 (...1797217044) of RIMMANDRAKE_DRIVE_DIRECTSUN_IN_GAME_VISIT_TWO_RUN_TWO
-# started 6:57 PM PST with ArchBig and ArchSmall both held, could not rehearse, landed nothing in 4 minutes, and the
-# landed guard closed the chain for good (RIMMANDRAKE_A_VISIT_WHOSE_DRIVER_ENDED_BECAUSE_NO_GAME_WAS).
-DS_ITEM = "RIMMANDRAKE_DRIVE_DIRECTSUN_IN_GAME_VISIT_TWO_RUN_TWO"
-NO_GAME = ("LEFT OPEN: Rehearsal 9 did not run: ArchBig and ArchSmall were both held, and the brief says not to wait "
-           "for a game.")
-
-
-def take(at, unit=None, clone=None, seat="BENCH"):
-    row = {"event": "take", "at": DH.iso(at), "seat": seat, "purpose": "a test hold"}
-    if unit:
-        row["role_unit"] = unit
-    if clone:
-        row["clone"] = clone
-    return row
-
-
-# ---------------------------------------------------------------- a later driver of the same visit
-# Pyrelands visit 6, 2026-12-14: RUN_THREE ended at 8:46 AM PST with a LEFT OPEN note (every game held); the Dispatch
-# step filed and launched RUN_FOUR at 9:08, which drove the visit on Steve3; at 9:50 the continuation step launched
-# RUN_THREE's continuation anyway, with Steve2 kept for it: a second driver of one visit_6 folder. relaunched() read
-# only later runs of RUN_THREE's own item.
-PV_MOD = "Pyrelands"
-
-
 def t_a_hand_void_beside_a_stop_still_bars_the_carry_on():
     import control as C
     clear_continuations()

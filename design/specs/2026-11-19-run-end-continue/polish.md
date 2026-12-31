@@ -13,3 +13,5 @@
   forms; risk: a run words its hand-off another way and is relaunched.
 - A lane run whose own item is handed over while a lane ticket is open is continued on the handed-over item
   (an-open-lane-item-is-its-own-target); risk: that continuation redoes work that was left for the Conductor.
+- `boundary.md` still names `maturation_dispatch.reap_dead` / `slow_chores` and work-bundle runs (two DOES NOT SURVIVE
+  entries); both modules left main with the retired pipelines.
