@@ -203,18 +203,30 @@ def t_a_drawing_that_is_still_refused_stays_where_it_is():
 
 
 def main() -> int:
-    names = sys.argv[1:] or [n for n in globals() if n.startswith("t_")]
+    tests = (t_a_sheet_of_parts_is_not_held_against_the_place_of_its_guide,
+             t_a_drawing_that_stands_on_the_map_is_held_against_it,
+             t_a_sheet_is_refused_for_what_harms_a_sheet,
+             t_a_guide_that_fills_its_canvas_may_be_answered_in_kind,
+             t_a_picture_that_was_ordered_opaque_owes_no_transparency,
+             t_a_drawing_on_the_canvas_that_was_ordered_is_judged_at_its_scale,
+             t_an_order_for_a_new_outline_is_not_refused_for_it,
+             t_the_finish_leaves_the_parts_of_a_sheet_where_they_were_painted,
+             t_a_drawing_that_was_refused_wrongly_comes_back_with_no_new_drawing,
+             t_a_drawing_that_is_still_refused_stays_where_it_is)
+    left_out = {n for n in globals() if n.startswith("t_")} - {t.__name__ for t in tests}
+    assert not left_out, "main() runs every test of this file: %s" % left_out
+    todo = [t for t in tests if not sys.argv[1:] or t.__name__ in sys.argv[1:]]
     bad = 0
-    for n in names:
+    for t in todo:
         try:
-            globals()[n]()
-            print("PASS", n)
+            t()
+            print("PASS", t.__name__)
         except BaseException:  # noqa: BLE001 - each test stands alone
             bad += 1
-            print("FAIL", n)
+            print("FAIL", t.__name__)
             traceback.print_exc()
-    print("%d of %d pass" % (len(names) - bad, len(names)))
-    return 1 if bad else 0
+    print("%d of %d pass" % (len(todo) - bad, len(todo)))
+    return 1 if bad or not todo else 0
 
 
 if __name__ == "__main__":
