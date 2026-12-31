@@ -324,13 +324,54 @@ def t_a_read_with_wait_never_retries_a_stopped_mod():
         f.read_published, f.time.sleep = real
 
 
+def t_a_read_with_wait_never_retries_an_unlanded_fix():
+    """The danger: a --wait read of a commit that is not on origin/main retries every WAIT_S for ever, because waiting
+    lands no commit. On 2026-12-31 the read of fe2e1c13f46 (a branch that waits for the owner's pass) looped 55 minutes
+    and said only "git merge-base exited 1". The refusal ends the read at once (exit 2) and names the cause."""
+    import contextlib
+    import io
+
+    f = FR()
+    naps = []
+    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+    with tempfile.TemporaryDirectory() as root:
+        def g(*a):
+            return subprocess.run(["git", *a], cwd=root, env=env, check=True, capture_output=True, text=True).stdout.strip()
+        g("init", "-q")
+        g("commit", "-q", "--allow-empty", "-m", "landed")
+        landed = g("rev-parse", "HEAD")
+        g("update-ref", "refs/remotes/origin/main", landed)
+        g("commit", "-q", "--allow-empty", "-m", "not landed")
+        unlanded = g("rev-parse", "HEAD")
+        assert f.beside.published_sha(root, landed) == landed, "a landed commit is still read"
+
+        def nap(seconds):
+            naps.append(seconds)
+            raise AssertionError("retried an unlanded fix")
+
+        def fake(repo, sha, paths, hand=None):
+            return f.beside.published_sha(root, sha)
+
+        real = f.read_published, f.time.sleep
+        f.read_published, f.time.sleep = fake, nap
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stderr(buf):
+                rc = f.main(["read", "--fix", unlanded, "--wait", PATH])
+        finally:
+            f.read_published, f.time.sleep = real
+    assert rc == 2 and not naps, "an unlanded fix is one try, exit 2: %s" % ((rc, naps),)
+    assert "not on origin/main" in buf.getvalue(), "the refusal names the cause: %r" % buf.getvalue()
+
+
 def main():
     failed = 0
     tests = [t_existing_reader_checks_still_work, t_the_check_holds_on_a_review_record, t_the_rule_is_in_every_brief,
              t_mutation_command_completes,
              t_a_read_with_wait_waits_for_a_reader_and_then_reads,
              t_a_read_with_wait_never_retries_a_packet_over_the_cap,
-             t_a_read_with_wait_never_retries_an_unstamped_repair, t_a_read_with_wait_never_retries_a_stopped_mod]
+             t_a_read_with_wait_never_retries_an_unstamped_repair, t_a_read_with_wait_never_retries_a_stopped_mod,
+             t_a_read_with_wait_never_retries_an_unlanded_fix]
     for t in tests:
         try:
             t()
