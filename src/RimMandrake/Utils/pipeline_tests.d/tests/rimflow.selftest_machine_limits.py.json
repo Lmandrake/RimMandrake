@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_machine_limits.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/machine_limits.py",
+    "src/RimMandrake/rimflow/machine_line.py",
+    "src/RimMandrake/rimflow/machine_closed.py",
+    "src/RimMandrake/rimflow/host_work_switch.py",
+    "src/RimMandrake/Utils/idle_play/fill.py",
+    "design/specs/2026-12-30-machine-limits/boundary.md"
+  ]
+}

@@ -60,7 +60,7 @@ def advice(now=None, slow=True, kind=None, door="ask") -> dict:
         # spends no quota. A test of the gate itself names its own plan folder.
         return {"state": "UNMEASURED", "why": "selftest child: the live account plan is not read"}
     try:
-        rc, line = AP.meter_answer("codex", now, slow=slow, stop=False)     # _stop asked it
+        rc, line = AP.meter_answer("codex", now, slow=slow, stop=False, kind=kind, door=door)     # _stop asked it
     except Exception as e:  # noqa: BLE001  a gate that broke is could not look, by name
         return {"state": "UNMEASURED", "why": "COULD NOT LOOK: the account plan broke (%s: %s)" % (type(e).__name__, e)}
     return {"state": {AP.OK: "OK", AP.NO: "LINE"}.get(rc, "UNMEASURED"), "why": line}

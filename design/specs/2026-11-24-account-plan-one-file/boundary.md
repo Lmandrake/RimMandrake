@@ -314,7 +314,20 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
 - **limits_name_each_limit_in_force.** `./acct limits` (`account_limits.py`; `--json` for the Ops screen) names each limit on
   what we may spend of each account: what it is, who set it and when (from `history.jsonl`; an undo sets nothing), its end, and
   OLD when it has no end or is older than 7 days. It reads the leave lines, the emergency percent over the floor, the holds and
-  pins, and the `all` switches of the control store. An account with none reads `no limit`. It writes nothing.
+  pins, and the `all` switches of the control store. A Claude account whose runs stop at the emergency percent, or at the floor
+  where that is higher, says so. An account with none reads `no limit`. It writes nothing.
+- **limits_show_each_refusal_of_the_gate.** For each kind of work (`control.JOB_KINDS`) that the gate refuses on an account now
+  (`meter_answer`, `can_use`), a limit names that kind (`refuses`) and has the words of a sign (`sign`: ART ONLY, PAUSED AT RES).
+  A refusal that no known limit explains is a limit with the gate's own words, so a rule of a new kind shows by itself.
+  `./acct limits --check` asks the real gate for each kind on the live accounts and exits 1 with each refusal that is not shown.
+  Case: on 2026-12-30 Gemini's audio reserve stood in a step's `why`; the gate did not read it, and the screen drew no sign.
+- **limits_say_where_each_account_is_live.** `live` names the account that new runs start on, for each machine; a machine whose
+  account or whose notice cannot be read says why. The machines' own limits: `design/specs/2026-12-30-machine-limits/boundary.md`.
+- **a_share_is_kept_for_kinds_of_work_by_a_field.** A meter account's step may carry `reserve_for` (`audio`, or `art,audio`): a job of
+  such a kind goes at and under the step's line until the account is empty, and every other kind stops at the line. The job's door
+  decides its kind (`codex_art_only.kind_of`), so a question that its caller names audio is none. A temporary line keeps the field.
+  The gate and `./acct limits` read this one field. A step's `why` is a note that no gate reads: a `why` that begins `for <kind>` is
+  refused with the command that sets the field. A Claude step takes no such field, because a Claude account's gate asks no kind.
 - **a_limit_that_cannot_be_read_is_said.** A store that cannot be read is named for each account that it speaks of, the exit is
   2, and none of these accounts reads `no limit`.
 - **readings_say_when_a_run_saves.** Each Claude line of `./acct readings` ends with `save at N%`: the warning percent of the

@@ -140,6 +140,17 @@ def t_the_door_decides():
         check("the-door-decides: with no stop a question goes", CAO.refusal("art") is None)
 
 
+def t_each_provider_reads_its_own_stop():
+    rows = lambda provider: [{"act": "ct_1", "why": "planted", "until": None, "layer": "control", "said": None,
+                              "extra": json.dumps({"provider": provider, "except_kind": ["audio"]})}]
+    for held, free in (("codex", "gemini"), ("gemini", "codex")):
+        with mock.patch.object(control, "read", lambda *a, **k: mock.Mock()), mock.patch.object(control, "blocking", lambda *a, **k: rows(held)):
+            check("each-provider-reads-its-own-stop: a stop of %s holds its question" % held, CAO.refusal("other", provider=held) is not None)
+            check("each-provider-reads-its-own-stop: and none of %s" % free, CAO.refusal("other", provider=free) is None)
+            check("each-provider-reads-its-own-stop: a job through the sound door is audio and goes", CAO.refusal("other", door="listen", provider=held) is None)
+            check("each-provider-reads-its-own-stop: a question named audio is held", CAO.refusal("audio", provider=held) is not None)
+
+
 def t_a_judging_title_is_no_drawing():
     row = {"extra": json.dumps({"provider": "codex", "except_kind": ["art"]})}
     for item, goes in (("RIMMANDRAKE_GRADE_THE_TANK_SPRITES", False), ("Judge the tank sprites", False),
@@ -296,7 +307,7 @@ def t_callers_record_not_run():
 
 
 def main():
-    for test in (t_the_door_decides,
+    for test in (t_the_door_decides, t_each_provider_reads_its_own_stop,
                  t_a_judging_title_is_no_drawing,
                  t_an_unread_stop_refuses_a_question,
                  t_gemini_first,

@@ -120,6 +120,16 @@ def run():
     check(bool(CAO.refusal()), "$RM_CODEX_KIND=art does not make a question art")
     os.environ.pop("RM_CODEX_KIND")
 
+    # sound: what goes through the sound door is audio, and nothing else is
+    check(CAO.kind_of("other", "listen") == "audio" and CAO.kind_of("audio") == "other" and CAO.kind_of("audio", "agent") == "audio",
+          "the sound door makes a job audio; a question named audio is none")
+    check(CAO.door_of("audio") == "listen" and CAO.door_of("art") == "image" and CAO.door_of("design") == "ask", "each kind has its door")
+    check(bool(CAO.refusal(door="listen")) and "kind audio" in CAO.refusal(door="listen"), "an art-only stop holds a sound job", CAO.refusal(door="listen"))
+    # each provider reads its own stop
+    check(CAO.stop_row(provider="gemini") is None and CAO.refusal("other", provider="gemini") is None, "the Codex stop is no stop of Gemini")
+    rc, line = AP.meter_answer("agy", kind="other")
+    check("held for" not in line, "./acct can-use agy does not read the Codex stop", (rc, line))
+
     # judging
     for t in ("Judge the sprites of the tank", "RIMMANDRAKE_GRADE_CANON_RENDERS_OF_FLYERS", "Rank the three redraws",
               "caption every picture of the sheet", "Review the art of the droids", "Check the sprites for halo"):
@@ -170,7 +180,14 @@ def run():
     check(FB.check_stops(["src/RimMandrake/Utils/codex_advice.py"]) is None,
           "fresh reader gate: a Codex-only stop does not refuse the read (it goes to another provider)")
     check(all(C.provider_scoped(r) for r in C.blocking(C.read(), ["all"])), "control.provider_scoped reads the row as one provider's")
-    # lift
+    # lift; a stop of Gemini in its place
+    rc, out = pipe("on", "all", "--why", "selftest lift")
+    rc, out = pipe("off", "all", "--provider", "gemini", "--except-kind", "audio", "--why", "the rest is for sound", "--until", future_day + " 23:59", "--ages-out", "7d")
+    check(rc == 0 and CAO.refusal("other") is None, "a stop of Gemini is no stop of Codex", (rc, out[:160]))
+    rc, line = AP.meter_answer("agy", kind="other")
+    check(rc == AP.NO and "Gemini is held for audio" in line, "./acct can-use agy reads Gemini's stop", (rc, line))
+    rc, line = AP.meter_answer("agy", door="listen")
+    check("held for" not in line, "a sound job passes Gemini's audio-only stop", (rc, line))
     rc, out = pipe("on", "all", "--why", "selftest lift")
     check(rc == 0 and CAO.refusal("other") is None, "pipe on all ends the stop: a non-art job goes again", (rc, out[:160]))
     check(CA.advice(kind="other")["state"] != "STOP", "after the lift the door's answer is no STOP")
@@ -209,15 +226,16 @@ MUTANTS = [
      "and (provider != run_provider(spec) or except_kind_passes(r, spec)))", "and (provider != run_provider(spec)))"),
     ("the gate lets a non-art job go", P_UT + "codex_advice.py", 'if adv["state"] == "STOP":', 'if False:'),
     ("a question of kind art is art", P_RF + "codex_art_only.py",
-     'if k not in C.JOB_KINDS or (k == "art" and door == "ask"):', "if k not in C.JOB_KINDS:"),
-    ("the picture door makes no picture", P_RF + "codex_art_only.py", 'if door == "image":', "if False:"),
+     'if k not in C.JOB_KINDS or (k in DOOR_KIND.values() and door == "ask"):', "if k not in C.JOB_KINDS:"),
+    ("Gemini reads the Codex stop", P_RF + "codex_art_only.py", 'ex.get("provider") == provider', 'ex.get("provider")'),
+    ("the picture door makes no picture", P_RF + "codex_art_only.py", 'if door in DOOR_KIND:', "if False:"),
     ("nothing is judging", P_RF + "codex_art_only.py", "return bool(_JUDGING_RX.match(words)) and", "return False and"),
     ("the launcher passes a judging item named art", P_RF + "control.py",
      'if codex_art_only.judging((spec or {}).get("item")):', "if False:"),
     ("the consult calls itself a drawing", P_UT + "gpt_consult.py",
      'codex_advice.gate("gpt_consult", a.required, kind=a.kind)',
      'codex_advice.gate("gpt_consult", a.required, kind=a.kind, door="image")'),
-    ("can-use codex reads no stop", P_UT + "account_plan.py", "    held = codex_stop_answer(a, kind, door) if stop else None\n    if held:",
+    ("can-use codex reads no stop", P_UT + "account_plan.py", "    held = stop_answer(a, kind, door) if stop else None\n    if held:",
      "    held = None\n    if held:"),
     ("the role worker gate reads no stop", P_UT + "agent_runner.py", "    if why:\n        raise Held(why)", "    if False:\n        raise Held(why)"),
     ("the fresh reader gate reads a Codex-only stop as a full stop", P_RF + "fresh_read_beside.py",

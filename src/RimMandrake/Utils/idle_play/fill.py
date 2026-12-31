@@ -375,23 +375,26 @@ def tick():
     table()
     pages(lists, rows())
     print("%d cells open%s" % (len(cells), "" if cells else ": every finished build has its readings"))
-    rc = nomad_part(cells)
+    looked = {}
+    rc = nomad_part(cells, looked)
     rc = guardian_part(cells) or rc
     print(said) if said else None
-    stamp(rc or (1 if said else 0))
+    stamp(rc or (1 if said else 0), looked)
     return rc or (1 if said else 0)
 
 
-def stamp(rc):
-    """When the last tick ran and what stood then: `fill.py status` prints it."""
+def stamp(rc, looked):
+    """When the last tick ran and what stood then: `fill.py status` prints it. looked: what room() answered about Nomad and the lanes
+    that played there (rimflow/machine_limits.py reads them for `./acct limits`)."""
     rs = rows()
-    write_json(os.path.join(home(), "ok.json"), {"at": time.time(), "rc": rc, "rows": len(rs), "last": rs[-1]["at"] if rs else None})
+    write_json(os.path.join(home(), "ok.json"), {"at": time.time(), "rc": rc, "rows": len(rs), "last": rs[-1]["at"] if rs else None, **looked})
 
 
-def nomad_part(cells):
+def nomad_part(cells, looked):
     lanes = [n for n in NOMAD if running(n)]
     to = free(NOMAD)
     said = room(nomad(), len(lanes))
+    looked.update(nomad=said, nomad_lanes=len(lanes))
     if said or not to or len(cells) <= len(lanes):
         print("Nomad: %d lanes play, no further one: %s" % (len(lanes), said or ("no headless game is free" if not to else "no cell is left for it")))
         return 1 if said and said.startswith("COULD NOT LOOK") else 0

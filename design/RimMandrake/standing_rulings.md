@@ -522,6 +522,13 @@ Enforcement: none, whether a player would mind is the judge's judgement.
 - With or without that stop, the pipeline's picture judges go to Gemini, then Claude (`src/RimMandrake/Utils/picture_judge.py`; page `design/specs/2026-12-22-picture-judge/boundary.md`). A judge that did not run is recorded as not run, never as a pass.
 - Enforced by: `src/RimMandrake/rimflow/codex_art_only.py` (each Codex door asks it) and `src/RimMandrake/Utils/selftest_picture_judge.py` (`./publish`).
 
+## A share of an account kept for some kinds of work
+
+- Keep the share under a leave line of Codex or Gemini for some kinds of work with the step's field `reserve_for` (`./acct step set <step> reserve_for=audio`). Those kinds go at and under the line, and every other kind stops at the line.
+- Gemini's share under its line is kept for audio work. A program that hands sound files to Gemini asks `./acct can-use agy --kind audio`.
+- Never put such a limit in a note (`why`): no gate reads a note, so the gate and the Ops screen then say different things.
+- Enforced by: `src/RimMandrake/Utils/account_plan.py` (`can_use`; `put_field` refuses a `why` that begins `for <kind>`), and `./acct limits --check`, which exits 1 when the gate refuses a kind of work that no limit on the screen names.
+
 ### On the day of an account's reset, that account drains
 
 - On an account's reset day (`numbers.reset_day` in `./acct plan`, applied automatically by `./acct can-use codex`), its leave line lifts so allowance the reset would erase is used.

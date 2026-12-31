@@ -81,7 +81,7 @@ def plan_answer(points, kind=None):
     if os.environ.get("RM_UNDER_SELFTEST") and not os.environ.get("RM_ACCOUNT_PLAN_DIR"):
         return AP.COULD_NOT_LOOK, "COULD NOT LOOK: selftest child: the live account plan is not read"
     try:
-        return AP.meter_answer("codex", points=points, stop=False)     # the stop was asked by stop_gate
+        return AP.meter_answer("codex", points=points, stop=False, kind=kind, door="agent")     # the stop was asked by stop_gate
     except Exception as e:  # noqa: BLE001  a plan that broke is could not look, by name
         return AP.COULD_NOT_LOOK, "COULD NOT LOOK: the account plan broke (%s: %s)" % (type(e).__name__, e)
 
@@ -134,7 +134,7 @@ def quota_gate(points=None, probe=None, reader=None, answer=None, kind=None):
     if points["codex.hours_to_reset"]["v"] <= 0:
         raise Refused("Codex weekly reset unreadable")
     import account_plan as AP
-    rc, line = (answer or plan_answer)(points)
+    rc, line = answer(points) if answer else plan_answer(points, kind)
     if rc == AP.NO:
         raise AtLine("Codex at its leave line in the account plan: %s" % line, points)
     if rc != AP.OK:

@@ -7,6 +7,8 @@
     "src/RimMandrake/Utils/account_actuator.py",
     "src/RimMandrake/Utils/account_end.py",
     "src/RimMandrake/Utils/codex_advice.py",
+    "src/RimMandrake/rimflow/codex_art_only.py",
+    "src/RimMandrake/rimflow/control.py",
     "src/RimMandrake/Utils/slot_allocator.py",
     "src/RimMandrake/rimflow/detached_helper.py",
     "src/RimMandrake/rimflow/account_pick.py",

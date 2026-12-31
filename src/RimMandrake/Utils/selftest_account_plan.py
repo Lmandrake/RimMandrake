@@ -40,6 +40,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "rimflow"))
 import account_actuator as ACT  # noqa: E402
 import account_plan as AP  # noqa: E402
+import machine_limits as ML  # noqa: E402
 from rule_prose import warning  # noqa: E402
 
 FAILS = []
@@ -994,16 +995,21 @@ def t_every_step_flag_changes_its_field_or_is_refused():
     life = {"--for", "--until-reset", "--ends-at-reset"}
     place = {"--before": ["lukas"], "--after": ["lukas"], "--first": [], "--last": []}
     who = {"--why", "--owner-said", "--by-card", "--per-ruling", "--help", "-h"}
+    meter = {"--reserve-for"}       # a meter account's step only: set below on codex
     sub = next(x for x in AP.parser()._actions if getattr(x, "choices", None) and "step" in x.choices).choices["step"]
     flags = {o for x in sub._actions for o in x.option_strings}
-    check(n + ": each flag of `step` has its row in this test", flags == set(sets) | life | set(place) | who,
-          flags ^ (set(sets) | life | set(place) | who))
+    check(n + ": each flag of `step` has its row in this test", flags == set(sets) | meter | life | set(place) | who,
+          flags ^ (set(sets) | meter | life | set(place) | who))
     for flag, (field, text_, want) in sets.items():
         was = gift()
         rc, text = acct("step", "set", "gift", flag, text_)
         got = gift()
         check("%s: set %s changes `%s` and no other field" % (n, flag, field), rc == 0 and text.startswith("DONE rev")
               and got == {**was, field: want}, (rc, text, got))
+    was = on_disk()["steps"][AP.find_step(on_disk(), "codex")]
+    rc, text = acct("step", "set", "codex", "--reserve-for", "audio")
+    check(n + ": set --reserve-for changes `reserve_for` of a meter account's step and no other field", rc == 0
+          and on_disk()["steps"][AP.find_step(on_disk(), "codex")] == {**was, "reserve_for": "audio"}, (rc, text))
     rc, text = acct("step", "set", "gift", "--use", "steven", "--warn", "", "--until", "", "--when", "", "--ends", "", "--keep-window", "")
     check(n + ": an empty text clears a field, and several flags go in one write", rc == 0 and gift() == {
         "name": "gift", "use": "steven", "leave": 12, "from": "2026-11-24 12:00"}, (rc, text, gift()))
@@ -3168,6 +3174,128 @@ def t_the_pass_takes_ended_steps_out_of_the_plan():
         m.close()
 
 
+MACHINES = {"machines": {}, "holds": {"rows": [], "could_not_look": None}}      # machine_limits.every; its own test: selftest_machine_limits.py
+
+
+def t_a_share_is_kept_for_kinds_of_work_by_a_field():
+    n = "a_share_is_kept_for_kinds_of_work_by_a_field"
+    fresh(plan(codex={"leave": 25}))
+    f = F("lukas", FAR, codex=CX(20, 48))
+    ask = lambda k, f=f: AP.meter_answer("codex", NOW, plan=on_disk(), kind=k, door=AP.door_of(k), f=f)
+    check(n + ": the control: under the line no kind goes", {ask(k)[0] for k in AP.job_kinds()} == {AP.NO}, ask("audio"))
+    rc, said = acct("step", "set", "codex", "reserve_for=audio", "--owner-said", "partly reserved for Audio work, yes.")
+    got = {k: ask(k)[0] for k in AP.job_kinds()}
+    check(n + ": the kind that the share is kept for goes, and no other", rc == AP.OK and got.pop("audio") == AP.OK
+          and set(got.values()) == {AP.NO}, (said, got))
+    check(n + ": the refusal says what the share is kept for", "kept for audio jobs only" in ask("other")[1], ask("other"))
+    check(n + ": a question that its caller names audio is no audio job", AP.meter_answer(
+        "codex", NOW, plan=on_disk(), kind="audio", door="ask", f=f)[0] == AP.NO)
+    check(n + ": an empty account is empty for every kind", ask("audio", F("lukas", FAR, codex=CX(0, 48)))[0] == AP.NO)
+    check(n + ": over the line every kind goes", {ask(k, F("lukas", FAR, codex=CX(60, 48)))[0] for k in AP.job_kinds()} == {AP.OK})
+    # the command asks with the kind, and `./acct plan` says it
+    (TMP / "frame.json").write_text(json.dumps(f))
+    check(n + ": ./acct can-use codex --kind audio, and with no kind", (acct("can-use", "codex", "--kind", "audio")[0],
+          acct("can-use", "codex")[0]) == (AP.OK, AP.NO))
+    check(n + ": ./acct plan names the kinds", "under the line only for audio jobs" in acct("plan")[1])
+    # another line for a while keeps what the share is for
+    acct("line", "codex", "40", "--until-reset", "--why", "an agent")
+    check(n + ": a temporary line keeps the kinds", ask("audio")[0] == AP.OK and ask("other")[0] == AP.NO
+          and next(x for x in on_disk()["steps"] if x["name"].startswith("codex.T"))["leave"] == 40, on_disk()["steps"])
+    for bad, why in ((("codex", "reserve_for=singing"), "names kinds of job from"), (("lukas", "reserve_for=audio"), "only for a meter account"),
+                     (("codex", "why=for audio: a part is kept for sound work"), "step set codex reserve_for=audio")):
+        before = store_snap()
+        try:
+            rc, said = acct("step", "set", *bad, "--why", "an agent")
+        except AP.Refused as e:
+            rc, said = AP.REFUSED, str(e)
+        check(n + ": refused with its repair, nothing written: %s" % (bad,), rc == AP.REFUSED and why in said and store_snap() == before, (rc, said))
+    rc, said = acct("step", "set", "codex", "why=for the week of the big redraw", "--why", "an agent")
+    check(n + ": a `why` that names no kind of work is a note", rc == AP.OK, said)
+
+
+def t_limits_show_each_refusal_of_the_gate():
+    """The gate is asked for each kind of work on each account, over a made-up plan for each kind of rule that can refuse; each
+    refusal must have a limit that names the kind and carries a sign. Page: ~/dev/Ops draws `sign`."""
+    import account_limits as AL
+    n = "limits_show_each_refusal_of_the_gate"
+    C = AP._rimflow_mods()[0]
+    db = str(TMP / "control.db")
+    low, week = CX(20, 48), {"leave": 25}
+    cases = {       # name: (plan, frame, provider stop's kinds let through or None, {account: signs})
+        "nothing refuses": (plan(), F("lukas", FAR, codex=CX(60, 48)), None, {}),
+        "a meter at its line": (plan(codex=week), F("lukas", FAR, codex=low), None, {"codex": ["PAUSED AT RES"]}),
+        "a meter at its line, its share kept for sound": (plan(codex=dict(week, reserve_for="audio")), F("lukas", FAR, codex=low), None, {"codex": ["AUDIO ONLY"]}),
+        "the same over the line": (plan(codex=dict(week, reserve_for="audio")), F("lukas", FAR, codex=CX(60, 48)), None, {"codex": ["RES FOR AUDIO"]}),
+        "a stop for some kinds": (plan(codex=week), F("lukas", FAR, codex=CX(60, 48)), ["art"], {"codex": ["ART ONLY"]}),
+        "a stop and the line": (plan(codex=week), F("lukas", FAR, codex=low), ["art"], {"codex": ["PAUSED AT RES", "ART ONLY"]}),
+        "a stop for most kinds": (plan(codex=week), F("lukas", FAR, codex=CX(60, 48)), ["art", "audio", "pipeline", "other"], {"codex": ["NO DESIGN"]}),
+        "a stop for every kind": (plan(codex=week), F("lukas", FAR, codex=CX(60, 48)), [], {"codex": ["STOPPED"]}),
+        "a meter that is empty": (plan(codex={"leave": 0}), F("lukas", FAR, codex=CX(0, 48)), None, {"codex": ["USED UP"]}),
+        "a Claude account at its line": (plan(lukas={"leave": 20}), F("lukas", FAR), None, {"lukas": ["PAUSED AT RES"]}),
+        "a Claude account under the floor": (plan(), F("lukas", {**FAR, "lukas": R(1, 120)}), None, {"lukas": ["USED UP"]}),
+        "a drain": (plan(), F("lukas", FAR, notice=NT("soft", drain=True)), None, {"lukas": ["NO NEW RUNS"]}),
+        "a fleet stop": (plan(), F("lukas", FAR, notice=NT("stop")), None, {"lukas": ["NO NEW RUNS"]}),
+        "the 5-hour window": (plan(), F("lukas", {**FAR, "lukas": dict(R(18, 120), session_pct_left=0, session_resets_at=AP.iso(NOW + 3600))}),
+                              None, {"lukas": ["5-HOUR LIMIT"]}),
+        "an account that no step uses now": (plan(codex={"when": "hours_to_reset <= 2"}), F("lukas", FAR, codex=CX(60, 48)), None, {"codex": ["CLOSED"]}),
+    }
+    for name, (p, f, through, signs) in cases.items():
+        fresh(p, f)
+        if through is not None:
+            C.switch("all", True, "planted", until=NOW + 3600, p=db, now=NOW, extra={"provider": "codex", **({"except_kind": through} if through else {})})
+        try:
+            p = on_disk()
+            got = AL.gather(p, f)
+            bad = AL.unshown(got, p, ask=lambda a, k: acct("can-use", a, "--kind", k))
+            check(n + ": %s: the gate refuses nothing that no limit shows" % name, not bad, bad)
+            seen = {a: [r["sign"] for r in rows if r.get("sign")] for a, rows in got["accounts"].items() if any(r.get("sign") for r in rows)}
+            check(n + ": %s: the signs" % name, {a: v for a, v in seen.items() if a in signs or a in ("codex", "lukas")} == signs, seen)
+        finally:
+            C.switch("all", False, "cleanup", p=db, now=NOW)
+    # a rule of a kind that nobody knew: the gate refuses design work by itself, and the reading shows it with the gate's own words
+    real = AP.can_use
+    fresh(plan(codex=week), F("lukas", FAR, codex=CX(60, 48)))
+
+    def odd(plan_, f, a, carried=False, kind=None):
+        return (AP.NO, "NO: no design work on a full moon") if a == "codex" and kind == "design" else real(plan_, f, a, carried, kind)
+    with patch.object(AP, "can_use", odd):
+        got = AL.gather(on_disk(), F("lukas", FAR, codex=CX(60, 48)), read_stops=lambda p, now: [])
+    row = [r for r in got["accounts"]["codex"] if r.get("refuses")]
+    check(n + ": a new kind of rule shows by itself", len(row) == 1 and row[0]["refuses"] == ["design"] and row[0]["sign"] == "NO DESIGN", row)
+    with patch.object(AP, "can_use", lambda plan_, f, a, carried=False, kind=None: (AP.NO, "NO: a rule nobody named") if a == "codex" else real(plan_, f, a, carried, kind)):
+        got = AL.gather(on_disk(), F("lukas", FAR, codex=CX(60, 48)), read_stops=lambda p, now: [])
+    row = [r for r in got["accounts"]["codex"] if r.get("refuses")]
+    check(n + ": a refusal of every kind by a rule nobody named has a sign and names every kind", len(row) == 1
+          and row[0]["refuses"] == list(AP.job_kinds()) and row[0].get("sign"), row)
+    # the check itself goes red
+    got["accounts"]["codex"] = []
+    check(n + ": ./acct limits --check names a refusal with no limit, for each kind", len(AL.unshown(
+        got, on_disk(), ask=lambda a, k: (AP.NO, "NO") if a == "codex" else (AP.OK, "yes"))) == len(AP.job_kinds()))
+    check(n + ": ./acct limits --check: a gate that breaks is said", len(AL.unshown(
+        got, on_disk(), ask=lambda a, k: (77, "Traceback") if a == "codex" else (AP.OK, "yes"))) == len(AP.job_kinds()))
+
+
+def t_limits_say_where_each_account_is_live():
+    import account_limits as AL
+    n = "limits_say_where_each_account_is_live"
+    p = plan()
+    p["machines"] = {"stevedesktop": {"ssh": "nowhere"}}
+    here, there = AP.GN.show_machine(AP.GN.machine()), AP.GN.show_machine("stevedesktop")
+    at = lambda note, **kw: AL.gather(p, F("lukas", FAR, **kw), hist=[], read_stops=lambda p, now: [], notice_of=lambda m: note)
+    if here == there:
+        there = here        # the test runs on that machine: one row
+    got = at(NT("none", account="system"))["live"]
+    check(n + ": this machine by its reading, another by its last notice", got.get(there) == {"account": "system"} and (
+        here == there or got.get(here) == {"account": "lukas"}), got)
+    got = at(NT("none", account="system", age_s=3600))["live"]
+    check(n + ": an old notice is not known, and never an account", "account" not in got[there] and "no notice" in got[there]["why"], got)
+    got = AL.gather(p, F(None, FAR, live_why="the switcher is silent"), hist=[],
+                                                                      read_stops=lambda p, now: [], notice_of=lambda m: None)["live"]
+    check(n + ": a machine whose account cannot be read says why", "account" not in got[here] and got[here]["why"], got)
+    got = at(NT("soft", drain=True, account="system"))["accounts"]["system"]
+    check(n + ": a drain on another machine shows on its account", any(r.get("sign") == "NO NEW RUNS" for r in got), got)
+
+
 def t_limits_name_each_limit_in_force():
     import account_limits as AL
     n = "limits_name_each_limit_in_force"
@@ -3180,17 +3308,9 @@ def t_limits_name_each_limit_in_force():
     check(n + ": a line that keeps a share: what, his word, its end at the reset", one("system") and one("system")["what"] == "keep 30%"
           and one("system")["who"] == "Lukas" and one("system")["ends"] is not None and not one("system")["old"], got)
     check(n + ": a line with no end is OLD", one("steven") and one("steven")["ends"] is None and one("steven")["old"], got)
-    check(n + ": the floor of a Claude account and a meter's 0 are no limit", one("lukas") is None and one("codex") is None, got)
-    check(n + ": text: `no limit` for lukas", re.search(r"(?m)^lukas +no limit$", AL.text(got)), AL.text(got))
-    # what a share is kept for: the step's own word, and none where the step gives none
-    check(n + ": a line with no `for` in its step has no `for`", "for" not in one("steven") and "for" not in one("system"), got)
-    acct("step", "set", "steven", "why=for audio: a part is kept for sound work", "--owner-said", "partly reserved for Audio work")
-    got2 = AL.gather(on_disk(), f, read_stops=lambda p, now: [])["accounts"]
-    check(n + ": a step whose why begins `for audio` gives its line the word audio, and changes nothing else of it",
-          got2["steven"][0].get("for") == "audio" and "for" not in got2["system"][0]
-          and {k: v for k, v in got2["steven"][0].items() if k != "for"} == one("steven"), got2)
-    check(n + ": only a why that begins with `for <word>` names it", [AL.kept_for({"why": w}) for w in (
-        "For Audio work", "from switching_plan.json", "kept for audio", "", None, "for")] == ["audio", None, None, None, None, None])
+    check(n + ": a meter's 0 is no limit", one("codex") is None and re.search(r"(?m)^codex +no limit$", AL.text(got)), AL.text(got))
+    check(n + ": a Claude account at the plan's floor keeps no share, and its runs stop at the floor; that is never OLD",
+          [(x["what"], x["old"]) for x in got["accounts"]["lukas"]] == [("runs stop at 1%", False)], got)
     # an undo that brings an older line back does not change who set it, nor when
     name = next(x["name"] for x in on_disk()["steps"] if x["use"] == "system")
     acct("step", "set", name, "leave=40", "--why", "an agent")
@@ -3250,11 +3370,12 @@ def t_limits_name_each_limit_in_force():
              extra={"provider": "codex", "except_kind": ["art"]})
     try:
         before, hist_before = store_snap(), (TMP / "plan" / "history.jsonl").read_bytes()
-        rc, out = acct("limits", frame=f)
+        with patch.object(ML, "every", lambda p, now: MACHINES):
+            rc, out = acct("limits", frame=f)
         check(n + ": ./acct limits prints text with control-store stops wired into gather, exits 0, and writes nothing",
-              rc == AP.OK and re.search(r"(?m)^codex +art only;", out)
-              and not re.search(r"(?m)^(lukas|system|steven) +art only", out)
-              and re.search(r"(?m)^lukas +pinned: we stay on it", out)
+              rc == AP.OK and re.search(r"(?m)^codex +\[ART ONLY\] art only;", out)
+              and not re.search(r"(?m)^(lukas|system|steven) .*art only", out)
+              and re.search(r"(?m)^lukas +\[PINNED\] pinned: we stay on it", out)
               and store_snap() == before and (TMP / "plan" / "history.jsonl").read_bytes() == hist_before, (rc, out))
     finally:
         C.switch("all", False, "cleanup", p=str(TMP / "control.db"), now=NOW)
@@ -3270,19 +3391,20 @@ def t_a_limit_that_cannot_be_read_is_said():
     got = AL.gather(on_disk(), F("lukas", FAR), read_stops=broken)
     check(n + ": each account says it, none reads `no limit`", all("no store" in got["could_not_look"][a][0] for a in got["accounts"])
           and "no limit" not in AL.text(got), AL.text(got))
-    with patch.object(AL, "stops", broken), patch.object(AL.gather, "__defaults__", (None, broken)):
+    with patch.object(AL, "stops", broken), patch.object(AL.gather, "__defaults__", (None, broken, None)), \
+            patch.object(ML, "every", lambda p, now: MACHINES):
         rc, text = acct("limits", "--json", frame=F("lukas", FAR))
     check(n + ": the command ends with 2 and the program reads the cause", rc == 2 and json.loads(text)["could_not_look"], text)
     # one account's leave line cannot be read; no stop percent over the floor, so only the line speaks of the account
     p = on_disk()
     p["numbers"]["account_end"]["emergency_pct"] = p["numbers"]["floor_pct"]
-    real = AL.line_limit
+    real = AL.line_limits
 
-    def bad_line(plan_, a, env, hist):
+    def bad_line(plan_, a, f, env, hist):
         if a == "lukas":
             raise ValueError("bad line")
-        return real(plan_, a, env, hist)
-    with patch.object(AL, "line_limit", bad_line):
+        return real(plan_, a, f, env, hist)
+    with patch.object(AL, "line_limits", bad_line):
         got = AL.gather(p, F("lukas", FAR), read_stops=lambda p, now: [])
     check(n + ": a leave line that cannot be read is said for its account, never `no limit`",
           list(got["could_not_look"]) == ["lukas"] and "bad line" in got["could_not_look"]["lukas"][0]
@@ -4240,7 +4362,8 @@ def main():
               t_ls_the_week_ahead_follows_the_schedule, t_ls_status_plan_forecast_show_the_schedule,
               t_ls_measures_count_the_reserve, t_ls_a_reset_read_a_week_ahead_is_the_week_start,
               t_plan_lists_no_step_that_has_ended, t_the_pass_takes_ended_steps_out_of_the_plan,
-              t_limits_name_each_limit_in_force, t_a_limit_that_cannot_be_read_is_said, t_readings_say_when_a_run_saves,
+              t_a_share_is_kept_for_kinds_of_work_by_a_field, t_limits_show_each_refusal_of_the_gate,
+              t_limits_say_where_each_account_is_live, t_limits_name_each_limit_in_force, t_a_limit_that_cannot_be_read_is_said, t_readings_say_when_a_run_saves,
               t_a_cached_codex_reading_is_aged_when_read,
                  t_can_use_is_the_one_answer_for_a_new_run):
         try:

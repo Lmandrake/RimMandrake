@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-30-machine-limits/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_machine_limits.py"
+}

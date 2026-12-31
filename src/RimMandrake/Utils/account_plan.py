@@ -45,7 +45,7 @@ TZ = ZoneInfo("America/Los_Angeles")
 WEEK = 7 * 86400
 SEED = HERE / "account_plan.seed.json"
 STEP_KEYS = {"name", "use", "leave", "schedule", "warn", "until", "when", "from", "ends", "ends_at_reset_of",
-             "keep_window", "why", "by"}
+             "keep_window", "reserve_for", "why", "by"}
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 ACCOUNT_PLAN_STEP = "account-plan"
 # Machine-safety brake floors (THE CONDUCTOR'S CALL, 2026-11-30; named exception in
@@ -432,6 +432,13 @@ def problems(plan, writing=False) -> list:
             elif accts[a].get("kind") != "claude":
                 out.append(f"{tag}: `keep_window` is only for a Claude account (not meter account {a}); "
                            f"repair: ./acct step set {s['name']} keep_window=")
+        if s.get("reserve_for") is not None:
+            if accts[a].get("kind") != "meter":     # a Claude account's gate asks no kind: the field would bind nothing there
+                out.append(f"{tag}: `reserve_for` is only for a meter account (not Claude account {a}); "
+                           f"repair: ./acct step set {s['name']} reserve_for=")
+            elif not reserved_kinds(s) or set(reserved_kinds(s)) - set(job_kinds()):
+                out.append(f"{tag}: `reserve_for` names kinds of job from {', '.join(job_kinds())}, not "
+                           f"{s['reserve_for']!r}; repair: ./acct step set {s['name']} reserve_for=<kind>[,<kind>]")
     ms = plan.get("machines", {})
     if not isinstance(ms, dict):
         out.append("`machines` must be an object; repair: ./acct undo")
@@ -1228,6 +1235,17 @@ def step_over(step, env) -> bool:
     return any(e is not None and e <= env.now for e in ends)
 
 
+def job_kinds():
+    """The kinds of job (control.JOB_KINDS): the one list, read by each gate, `./pipe off --except-kind` and `reserve_for`."""
+    return _rimflow_mods()[0].JOB_KINDS
+
+
+def reserved_kinds(step) -> list:
+    """The kinds of job that a step keeps the share under its leave line for (`reserve_for`: "audio" or "audio, art"). A job of
+    such a kind goes at and under the line, every other kind stops there (can_use). [] : the share is for no job."""
+    return [k for k in re.split(r"[\s,]+", str(step.get("reserve_for") or "").strip().lower()) if k]
+
+
 def rule_of(plan, a, env):
     """The first alive step that uses `a`, with its leave line in force (line_of_step): {step, line, warn, until,
     reset_day, note, schedule}; None. A line schedule or a temporary line with a calendar end gives the effective
@@ -1253,6 +1271,8 @@ def rule_of(plan, a, env):
         out = {"step": s["name"], "line": line, "warn": s.get("warn"), "until": s.get("until"), "reset_day": day}
         if s.get("keep_window"):
             out["keep_window"] = s["keep_window"]
+        if s.get("reserve_for"):
+            out["reserve_for"] = reserved_kinds(s)
         if s.get("schedule") is not None:
             out.update(note=ln["note"], schedule=ln["schedule"])
         return out
@@ -2145,9 +2165,10 @@ def _per_cpu_text(load, cores):
     return machine_line.per_cpu_text(load, cores)
 
 
-def can_use(plan, f, a, carried=False):
-    """May our work send `a` a job now? -> (OK | NO | COULD_NOT_LOOK, one line). A meter account (Codex): its level is
-    over its line. A Claude account: a new run may start on it on this machine (new_run_gate)."""
+def can_use(plan, f, a, carried=False, kind=None):
+    """May our work send `a` a job now? -> (OK | NO | COULD_NOT_LOOK, one line). A meter account (Codex, Gemini): its level is
+    over its line, or the job is of a kind that the step keeps the rest for (reserved_kinds). kind: one of job_kinds(), as the
+    job's door decided it (meter_answer); None: other. A Claude account: a new run may start on it on this machine (new_run_gate)."""
     now = f["now"]
     rd = readings_of(f)
     rd["codex"] = f.get("codex") or reading(None, now)
@@ -2166,47 +2187,74 @@ def can_use(plan, f, a, carried=False):
     if r["left"] > rl["line"]:
         return OK, "yes: %s has %s%% left, over its %s%% line%s" % (
             a, g(r["left"]), g(rl["line"]), " (reset day: the line is lifted)" if rl["reset_day"] else tail)
-    return NO, "NO: %s has %s%% left, at or under its %s%% line%s" % (a, g(r["left"]), g(rl["line"]), tail)
+    kept = rl.get("reserve_for") or []
+    if kind in kept and r["left"] > 0:
+        return OK, "yes, as a job of kind %s: %s has %s%% left, at or under its %s%% line, and that share is kept for %s jobs%s" % (
+            kind, a, g(r["left"]), g(rl["line"]), "/".join(kept), tail)
+    return NO, "NO: %s has %s%% left, at or under its %s%% line%s%s" % (
+        a, g(r["left"]), g(rl["line"]), "; that share is kept for %s jobs only" % "/".join(kept) if kept else "", tail)
 
 
-def codex_stop_answer(a, kind=None, door="ask"):
-    """-> (NO, one line) when a Temporary Stop holds Codex for a job of `kind` (default $RM_CODEX_KIND, else `other`) through
+METER_PROVIDER = {"codex": "codex", AGY: "gemini"}      # each meter account by the name its stops carry (`./pipe off all --provider`)
+
+
+def stop_answer(a, kind=None, door="ask"):
+    """-> (NO, one line) when a Temporary Stop holds the meter account `a` (Codex, or Gemini) for a job of `kind` (default $RM_CODEX_KIND, else `other`) through
     `door` (codex_art_only.DOORS), else
     None. His order of 2026-12-20 (S20261221T065703Z-a67b): Codex is for art generation only; the stop is `pipe off all
     --provider codex --except-kind art` and rimflow/codex_art_only.py reads it. Every program that asks whether a job
-    may go to Codex asks here, so a route that would have picked Codex reads NO and picks another provider."""
-    if a != "codex":
+    may go to Codex asks here, so a route that would have picked Codex reads NO and picks another provider. Gemini's stops are
+    read the same way (2026-12-30: `./acct limits` showed them and this gate did not read them)."""
+    if a not in METER_PROVIDER:
         return None
     rf = str(HERE.parent / "rimflow")
     if rf not in sys.path:
         sys.path.insert(0, rf)
     import codex_art_only
-    held = codex_art_only.refusal(kind, door=door)
+    held = codex_art_only.refusal(kind, door=door, provider=METER_PROVIDER[a])
     return (NO, "NO: " + held) if held else None
 
 
-def meter_answer(a, now=None, slow=False, points=None, plan=None, kind=None, door="ask", stop=True):
+def job_kind(kind, door):
+    """The kind of a meter account's job, as its door decides it (codex_art_only.kind_of)."""
+    _rimflow_mods()
+    import codex_art_only
+    return codex_art_only.kind_of(kind, door)
+
+
+def door_of(kind):
+    """The door that a job of `kind` goes through (codex_art_only.door_of)."""
+    _rimflow_mods()
+    import codex_art_only
+    return codex_art_only.door_of(kind)
+
+
+def meter_answer(a, now=None, slow=False, points=None, plan=None, kind=None, door="ask", stop=True, f=None):
     """`./acct can-use <a meter account>` for a program (Codex's door, the allocator's advice line). -> (OK | NO |
     COULD_NOT_LOOK, one line). slow: read the meter now (about 2 s); else the last timed pass's reading, which is could
     not look once it is older than NOTICE_FRESH_S. points: Codex's meter as its caller just read it
     (agent_runner.quota_gate), judged as given. No plan file is could not look: a caller then sends its job.
-    kind, door: the Codex job (codex_stop_answer). stop=False: the leave line only, for a caller that asks the stop itself."""
+    kind, door: the job (stop_answer, job_kind). stop=False: the leave line only, for a caller that asks the stop itself.
+    f: the readings that the caller holds (gather); then no meter is read here."""
     now = clock() if now is None else now
-    held = codex_stop_answer(a, kind, door) if stop else None
+    held = stop_answer(a, kind, door) if stop else None
     if held:
         return held
     if plan is None:
         plan, why = load_plan()
         if plan is None:
             return COULD_NOT_LOOK, "COULD NOT LOOK: " + why
+    kind = job_kind(kind, door)
+    if f is not None:
+        return can_use(plan, f, a, kind=kind)
     if points is not None and a == "codex":
-        return can_use(plan, {"now": now, "rows": {}, "codex": meter_reading(points, now)}, a)
+        return can_use(plan, {"now": now, "rows": {}, "codex": meter_reading(points, now)}, a, kind=kind)
     if os.environ.get("RM_ACCOUNT_PLAN_FRAME"):
-        return can_use(plan, gather(now), a)
+        return can_use(plan, gather(now), a, kind=kind)
     if a == AGY:            # Gemini's reading is a file of Augur's: no slow meter, no cache
-        return can_use(plan, {"now": now, "rows": {}, AGY: agy_reading(now)}, a)
+        return can_use(plan, {"now": now, "rows": {}, AGY: agy_reading(now)}, a, kind=kind)
     if a != "codex":
-        return can_use(plan, {"now": now, "rows": {}}, a)
+        return can_use(plan, {"now": now, "rows": {}}, a, kind=kind)
     if slow:
         try:
             import account_usage as AU
@@ -2219,7 +2267,7 @@ def meter_answer(a, now=None, slow=False, points=None, plan=None, kind=None, doo
         codex, at = cache.get("codex"), cache.get("at")
         if not isinstance(codex, dict) or not is_num(at) or now - at > NOTICE_FRESH_S:
             return COULD_NOT_LOOK, "COULD NOT LOOK: no timed pass has read %s in the last %d min" % (a, NOTICE_FRESH_S // 60)
-    return can_use(plan, {"now": now, "rows": {}, "codex": codex}, a)
+    return can_use(plan, {"now": now, "rows": {}, "codex": codex}, a, kind=kind)
 
 
 # ------------------------------------------------------------------ the gate: may a new run start now (one answer)
@@ -3058,6 +3106,8 @@ def plan_text(plan, f=None) -> str:
             bits.append("ends at the reset of " + s["ends_at_reset_of"])
         if s.get("keep_window"):
             bits.append("keep window " + s["keep_window"])
+        if s.get("reserve_for"):
+            bits.append("under the line only for %s jobs" % "/".join(reserved_kinds(s)))
         out.append("  %d. %-28s %s" % (i, s["name"], "; ".join(bits)))
     if over:
         out.append("ENDED, not listed above (the next timed pass takes them out of the plan): " + ", ".join(over))
@@ -3119,9 +3169,17 @@ def value(text):
 # the flags of `step` that give a field: (flag, attribute of the parsed line, field)
 STEP_FIELD_FLAGS = (("--use", "use", "use"), ("--leave", "leave", "leave"), ("--warn", "warn", "warn"),
                     ("--until", "until", "until"), ("--when", "when", "when"), ("--from", "from_", "from"),
-                    ("--ends", "ends", "ends"), ("--keep-window", "keep_window", "keep_window"))
+                    ("--ends", "ends", "ends"), ("--keep-window", "keep_window", "keep_window"),
+                    ("--reserve-for", "reserve_for", "reserve_for"))
 STEP_LIFE_FLAGS = (("--for", "for_"), ("--until-reset", "until_reset"))
 STEP_PLACE_FLAGS = (("--first", "first"), ("--last", "last"), ("--before", "before"), ("--after", "after"))
+
+
+def kind_in_words(v):
+    """-> the kind of job that a `why` beginning `for <kind>` names, or None. Until 2026-12-30 that note carried Gemini's audio
+    reserve to the Ops screen alone: `./acct can-use agy` refused audio jobs at the line that was kept for them."""
+    m = re.match(r"\s*for\s+([A-Za-z]+)\b", str(v or ""), re.I)
+    return m.group(1).lower() if m and m.group(1).lower() in job_kinds() else None
 
 
 def put_field(p, s, k, v):
@@ -3133,6 +3191,10 @@ def put_field(p, s, k, v):
     elif k == "until" and stamp(v) is not None:
         raise Refused("`until` of a step is a condition (as in \"left <= 5\"), and `%s` is a time; repair: --ends \"%s\" "
                       "gives the step its end" % (v, v))
+    elif k == "why" and kind_in_words(v):
+        kind = kind_in_words(v)
+        raise Refused("`why` is a note that no gate reads, and `%s` says that the share is for one kind of job; repair: ./acct "
+                      "step set %s reserve_for=%s says it where the gate and the Ops screen both read it" % (v.strip()[:60], s["name"], kind))
     else:
         s[k] = value(v) if k in ("leave", "warn") else v.strip() if k == "keep_window" else v
 
@@ -3247,7 +3309,11 @@ def change_of(a, now):
                 s = {"name": "%s.T%d" % (a.account, int(p.get("rev") or 0) + 1), "use": a.account, "leave": lv, **lf}
                 if a.when:
                     s["when"] = a.when
-                p["steps"].insert(first_of(p, a.account), s)
+                at = first_of(p, a.account)     # another line for a while; what the share is kept for stays as it was
+                kept = p["steps"][at].get("reserve_for") if at < len(p["steps"]) and p["steps"][at]["use"] == a.account else None
+                if kept:
+                    s["reserve_for"] = kept
+                p["steps"].insert(at, s)
             else:
                 idx = [i for i, s in enumerate(p["steps"]) if s["use"] == a.account
                        and not (s.get("from") or s.get("ends") or s.get("ends_at_reset_of"))]
@@ -3836,8 +3902,9 @@ def parser():
         p = sub.add_parser(name, parents=[who] if name == "init" else [])
         if name == "init":
             p.add_argument("--replace", action="store_true")
-    p = sub.add_parser("limits", help="each limit in force on each account: what, who set it, when it ends")
+    p = sub.add_parser("limits", help="each limit in force on each account and machine: what, who set it, when it ends")
     p.add_argument("--json", action="store_true")
+    p.add_argument("--check", action="store_true", help="does each refusal of the gate show among the limits")
     p = sub.add_parser("forecast")
     p.add_argument("--rate", type=float, default=None, help="points an hour (default: the last 24 h)")
     p = sub.add_parser("measures")
@@ -3845,9 +3912,9 @@ def parser():
     p = sub.add_parser("can-use", help="may a job go to this account now; with no account: may a new run start here")
     p.add_argument("account", nargs="?")
     p.add_argument("--carried", action="store_true", help="the run is a continuation of a live run")
-    p.add_argument("--kind", choices=("art", "design", "pipeline", "other"),
-                   help="the kind of job, for a Temporary Stop that holds Codex for some kinds only (default other); art: "
-                        "it makes or changes a picture, never a judgement of one")
+    p.add_argument("--kind", choices=job_kinds(),
+                   help="the kind of job, for a stop or a reserve of Codex or Gemini that names kinds (default other); art: "
+                        "it makes or changes a picture, never a judgement of one; audio: it hands sound files to the model")
     p = sub.add_parser("account", parents=[who], help="add a meter account (a pool our work spends, paced by its "
                        "leave line); Claude accounts come from the account switcher")
     p.add_argument("act", choices=("add", "lend", "unlend"), help="add a meter account; lend|unlend: mark an account "
@@ -3879,7 +3946,8 @@ def parser():
     p.add_argument("act", choices=("add", "set", "rm", "move"))
     p.add_argument("name")
     p.add_argument("fields", nargs="*")
-    for flag in ("--use", "--leave", "--warn", "--until", "--when", "--ends", "--before", "--after", "--keep-window"):
+    for flag in ("--use", "--leave", "--warn", "--until", "--when", "--ends", "--before", "--after", "--keep-window",
+                 "--reserve-for"):
         p.add_argument(flag, default=None)
     p.add_argument("--from", dest="from_", default=None)
     p.add_argument("--for", dest="for_", default=None)
@@ -4033,7 +4101,7 @@ def run(argv) -> int:
     if a.cmd == "can-use":
         if dig(plan, "accounts.%s.kind" % a.account) == "meter":
             rc, text = meter_answer(a.account, now=now, slow=True, plan=plan, kind=a.kind,
-                                    door="image" if a.kind == "art" else "ask")
+                                    door=door_of(a.kind))
             if a.account == "codex" and a.kind == "art":
                 text += " (for a job that makes or changes a picture; a question about a picture goes to picture_judge.py)"
         else:
@@ -4071,7 +4139,7 @@ def run(argv) -> int:
         return OK
     if a.cmd == "limits":
         import account_limits
-        return account_limits.main(plan, f, a.json)
+        return account_limits.main(plan, f, a.json, a.check)
     if a.cmd == "readings":
         print("ACCOUNTS (what is LEFT)\n" + "\n".join(account_lines(plan, f)))
         return OK

@@ -730,7 +730,7 @@ def run_provider(spec):
 # 2026-12-20, S20261221T065703Z-a67b, Codex is for art generation only). A job carries its kind: JOB_KINDS. The kind of
 # a launch spec is its `work` (art | design | pipeline) or, for the Codex door's direct callers, the kind the caller
 # declares (codex_art_only.kind_of); a job that declares none is `other` and the stop holds it.
-JOB_KINDS = ("art", "design", "pipeline", "other")
+JOB_KINDS = ("art", "audio", "design", "pipeline", "other")
 
 
 def spec_kind(spec):

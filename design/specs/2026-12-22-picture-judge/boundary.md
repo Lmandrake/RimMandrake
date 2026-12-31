@@ -12,7 +12,8 @@ each `t_` function one promise by name. No test asks a live model.
 
 ## ACCEPTS
 
-- **a-door-name.** `ask` (a question, text comes back), `image` (a picture comes back), `agent` (a Codex agent in a folder).
+- **a-door-name.** `ask` (a question, text comes back), `image` (a picture comes back), `listen` (sound files are handed to the
+  model), `agent` (a Codex agent in a folder).
   A caller that names no door is read as `ask`.
 - **a-question-with-pictures.** One question and one or more picture files (png, jpg, jpeg, webp, gif, bmp).
 
@@ -20,7 +21,10 @@ each `t_` function one promise by name. No test asks a live model.
 
 While a stop on Codex lets only `art` through:
 
-- **the-door-decides.** A question (`ask`) is never art, whatever kind its caller names. The `image` door is always art.
+- **the-door-decides.** A question (`ask`) is never art or audio, whatever kind its caller names. The `image` door is always art, the
+  `listen` door always audio.
+- **each-provider-reads-its-own-stop.** A stop of Codex holds no Gemini job, and a stop of Gemini no Codex job; `./acct can-use agy`
+  reads Gemini's.
 - **a-judging-title-is-no-drawing.** An `agent` job or a launch named `art` whose title or item asks for a judgement, and for
   no drawing, does not pass.
 - **an-unread-stop-refuses-a-question.** When the control store cannot be read, a question is refused and a drawing goes.
