@@ -17,7 +17,11 @@ Measured 2026-12-31 on Archmagi, load average 20 to 45, on a target that no game
 | write them | 31 files a second, one by one | 9 s in all, eight tar.exe at a time |
 | read them back the first time | 154 s, one tar.exe | 19 s, eight at a time |
 | list the target with sizes and times | 104 s, one folder at a time | 10 s, 24 folders at a time |
-| the whole deploy into an empty target | see `proof.md` | 37 s |
+| the whole deploy into an empty target | 3,168 s (write 2,573 s, verify 595 s) | 37 s, and 46 s on a second run |
+
+The two targets of the last row were compared file by file: 38,790 files in each, in the same 420 folders. The bytes, the
+modes and the modified times were equal, and the bytes were equal to the source. A picture that a Windows process held open
+made the bulk deploy print `BULK COPY INCOMPLETE`, name the picture, print `STILL DIFFERS` and exit 1.
 
 ## ACCEPTS
 
@@ -36,7 +40,7 @@ Measured 2026-12-31 on Archmagi, load average 20 to 45, on a target that no game
 ## PROMISES (each one is owed a test of the same name)
 
 - **many-files-go-in-bulk-and-a-dll-goes-alone.** A DLL and its `.srchash` never go in the bulk copy: a running game locks a
-  DLL, and the stamp waits for its DLL.
+  DLL, and the `.srchash` file waits for its DLL.
 - **a-bulk-copy-that-fails-in-part-says-so-and-the-rest-goes-one-by-one.** A file is carried only when its bytes came back
   from the target equal to the bytes sent. The exit code of tar.exe decides nothing. When a file is missing, the deploy
   prints `BULK COPY INCOMPLETE` with the count and the fault, and writes each such file by the one-by-one copy.
