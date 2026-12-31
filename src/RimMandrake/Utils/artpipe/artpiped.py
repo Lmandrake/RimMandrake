@@ -1491,6 +1491,49 @@ def repair(active_dir: Path, done_dir: Path, failed_dir: Path) -> list[tuple[str
     return repaired
 
 
+REFUSED_BY_CHECK = "worker_reported_ok_but_invalid"        # the worker_status of a drawing that validate_sprite.py refused
+
+
+def recheck(ids: list[str], args: argparse.Namespace) -> int:
+    """Judge drawings that the check refused once more, by the check of today, for a check that was mended. One that passes
+    goes from failed/ to done/ as it is: no new drawing, no row of spend, not a byte of the picture changed. Every other one
+    stays where it is. -> 0 when all came back, 1 when one did not."""
+    left = 0
+    for job_id in ids:
+        job_path, told = args.failed_dir / f"{job_id}.json", args.failed_dir / f"{job_id}.manifest.json"
+        png = args.artsrc_dir / job_id / f"{job_id}.png"
+        try:
+            job, was = common.load_job(job_path), json.loads(told.read_text())
+        except (OSError, ValueError, common.JobError) as exc:
+            print(f"NOT LOOKED AT {job_id}: no refused job of this name can be read: {exc}")
+            left += 1
+            continue
+        if was.get("worker_status") != REFUSED_BY_CHECK or not png.is_file():
+            print(f"NOT LOOKED AT {job_id}: it ended as {was.get('worker_status')!r}, "
+                  f"{'with' if png.is_file() else 'without'} a picture; only a drawing that the check refused is looked at again")
+            left += 1
+            continue
+        new = _check_size_and_validate(dict(was), job, job.get("reference"), png, args.validator_script)
+        if new.get("status") != "ok":
+            why = [f for f in new.get("validator_findings") or [] if f.startswith("REJECT")] or [new.get("note")]
+            print(f"STILL REFUSED {job_id}: {'; '.join(map(str, why))[:300]}")
+            left += 1
+            continue
+        new["rechecked"] = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                            "was": [f for f in was.get("validator_findings") or [] if f.startswith("REJECT")]}
+        common.atomic_write_json(args.done_dir / told.name, new)
+        os.replace(job_path, args.done_dir / job_path.name)
+        told.unlink()
+        if args.done_dir == common.DEFAULT_DONE:
+            try:
+                artreg.record_validated(job_id, "pass", by="artpiped --recheck")
+            except artreg.RegError as exc:
+                print(f"  the registry has no order of {job_id}: {exc}")
+        print(f"BACK {job_id}")
+    print(f"{len(ids) - left} of {len(ids)} drawing(s) came back")
+    return 1 if left else 0
+
+
 # --------------------------------------------------------------------------
 # running one job
 # --------------------------------------------------------------------------
@@ -1874,8 +1917,21 @@ def placeholder_failure(png: Path) -> str:
     return f"output is a {why} — a placeholder is never a finished render" if why else ""
 
 
+def order_flags(job: dict) -> list[str]:
+    """What the validator must know of the order, or it judges every drawing as a sprite in the place of its reference.
+    Page: design/specs/2026-12-31-check-of-a-drawing/boundary.md."""
+    out = ["--canvas", "%dx%d" % (job["canvas"]["width"], job["canvas"]["height"])]
+    if common.is_sheet(job):
+        out.append("--sheet")
+    if common.new_outline(job):
+        out.append("--new-outline")
+    if (job.get("background") or "transparent") != "transparent":
+        out.append("--opaque")
+    return out
+
+
 def run_validator(validator_script: Path, reference, candidate: Path,
-                   timeout: float = VALIDATOR_TIMEOUT_S, drawsize=None):
+                   timeout: float = VALIDATOR_TIMEOUT_S, drawsize=None, order=()):
     """Returns (verdict, findings). `timeout` defaults to the real
     VALIDATOR_TIMEOUT_S; overridable so a selftest can prove the
     TimeoutExpired path never raises without actually waiting 60s for it.
@@ -1900,6 +1956,7 @@ def run_validator(validator_script: Path, reference, candidate: Path,
                              a generic exception fallback.
     `drawsize` (the job's): passed as --drawsize so a render on the def's rule canvas at an exact multiple of
     the reference is judged at scale, not refused for canvas size (ARTEVAL_VALIDATOR_FIX_REFUSES_HIRES_REDRAW).
+    `order`: what the job ordered, as arguments of the validator (order_flags).
     """
     if not reference:
         return None, ["no reference on this job — validator skipped, not a pass"]
@@ -1915,7 +1972,7 @@ def run_validator(validator_script: Path, reference, candidate: Path,
         proc = subprocess.run(
             [sys.executable, str(validator_script), "--reference", str(reference),
              "--candidate", str(candidate)]
-            + (["--drawsize", str(drawsize)] if drawsize else []),
+            + (["--drawsize", str(drawsize)] if drawsize else []) + list(order),
             capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
         return "validator_error", [f"validate_sprite.py did not finish within "
@@ -2147,10 +2204,10 @@ def _check_size_and_validate(result: dict, job: dict, reference, out_png: Path,
         result["width"], result["height"] = tw, th
         result["downscaled_from"] = f"{sw}x{sh}"
 
-    verdict, findings = run_validator(validator_script, reference, out_png, drawsize=job.get("drawsize"))
+    verdict, findings = run_validator(validator_script, reference, out_png, drawsize=job.get("drawsize"), order=order_flags(job))
     result["validator_findings"] = findings
     if verdict == "reject":
-        result.update(status="failed", worker_status="worker_reported_ok_but_invalid",
+        result.update(status="failed", worker_status=REFUSED_BY_CHECK,
                        validator="REJECT",
                        note="validate_sprite.py rejected the returned file — "
                             "the worker's own manifest is never trusted")
@@ -3087,6 +3144,9 @@ def parse_args(argv=None) -> argparse.Namespace:
                           "moving the job file (active/<id>.json + a matching "
                           "done/failed manifest, no ambiguity) — folded automatically "
                           "into --reconcile-only, or run alone")
+    ap.add_argument("--recheck", nargs="+", metavar="ID", default=None,
+                     help="judge these refused drawings once more by the check of today and exit: one that passes goes to "
+                          "done/, with no new drawing. Safe beside a running daemon, which moves nothing out of failed/")
     ap.add_argument("--reconcile-min-age", type=float, default=None,
                      help="seconds an active/ job with no manifest must sit "
                           "untouched before reconcile() treats it as an orphan "
@@ -3384,6 +3444,8 @@ def main(argv=None) -> int:
 
     common.ensure_queue_dirs(args.pending_dir, args.active_dir, args.done_dir,
                               args.failed_dir, args.artsrc_dir)
+    if args.recheck:
+        return recheck(args.recheck, args)
 
     # ARTPIPE_CONSOLE_REDESIGN_1: RunLog + StatusFile + Console built before
     # anything else prints, so every subsequent line (prune/repair/reconcile

@@ -27,6 +27,8 @@ Code: `src/RimMandrake/Utils/artpipe/builder_wishes.py` (the lists, the drawing 
 - **a-fault-of-form-is-named.** `builder_wishes.py check FILE` gives each fault with its repair.
 - **a-change-keeps-the-picture-it-changes.** A wish with `change_of` is drawn from that picture, in its own shape, as
   large as its cells need.
+- **a-wish-for-a-new-outline-says-so-to-the-painter-and-to-the-check.** With `"outline": "new"` beside `change_of` the painter is not
+  told to keep the silhouette, the check does not refuse the new one, and the drawing is delivered where it was painted.
 - **a-plant-is-drawn-and-judged-by-its-own-text.** A wish for a plant carries the plant's description from the def that its
   texture path or its `def` field names, in the drawing order and in the judge's question. The text beats the words of the wish.
 - **a-text-that-was-made-to-fit-the-picture-is-not-the-plant.** When a text pass rewrote the description

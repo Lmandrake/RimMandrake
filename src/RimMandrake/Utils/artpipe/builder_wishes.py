@@ -23,6 +23,8 @@ ONE WISH
   facings    optional: some of south, east, north
   change_of  optional: a picture to change (path from the run folder, or a full path; {facing} allowed); `draw` then says only
              the change
+  outline    optional, with change_of: "new" when the change gives the thing another outline (a heap of the one bottle, a
+             slimmer tree). Without it the painter is told to keep the outline, and the check refuses a drawing that does not
   def        optional: the defName (brings the canon pictures of a Star Wars creature). A plant is drawn from the description of its
              def, so a plant's def must be found: here, or as a name or a texture path in `put`. "none": it has no def yet
   put        optional: where the file belongs in the mod; the letter repeats it
@@ -56,7 +58,7 @@ ITEM = "RIMMANDRAKE_FEED_THE_IDLE_PAINTERS_FROM_THE_BUILDERS_ART"
 STATES = ("pending", "active", "done", "failed")
 VERDICTS = "builder_wishes.json"
 FACINGS = ("south", "east", "north")
-FIELDS = {"id", "thing", "draw", "kind", "cells", "facings", "change_of", "def", "put"}
+FIELDS = {"id", "thing", "draw", "kind", "cells", "facings", "change_of", "def", "put", "outline"}
 JUDGES_AT_ONCE = 4
 FILED_RE = re.compile(r"^(\d+) job\(s\) filed\b", re.M)
 ALONE = "The object alone on a fully transparent background, whole and centred with a small empty margin on every side."
@@ -77,6 +79,9 @@ KINDS = {       # how each kind stands in the picture; the wording is that of th
             "every part of it is one even colour with clean hard edges, like a cut paper shape."}
 CHANGE = ("Edit the attached picture. Keep the same object, silhouette, size, place in the frame, camera, colours and painted "
           "style exactly as they are, and change only this: ")
+
+CHANGE_OUTLINE = ("Edit the attached picture. Keep its camera, light, colours and painted style. Its outline changes as the next "
+                  "words say, and the new subject fills the frame as the old one did: ")
 
 
 # ------------------------------------------------------------------ the lists
@@ -115,6 +120,8 @@ def faults(w, run_dir: Path) -> list[str]:
     if not isinstance(turned, list) or any(f not in FACINGS for f in turned):
         out.append("facings %r: use a list of %s" % (turned, ", ".join(FACINGS)))
         turned = []
+    if w.get("outline") not in (None, "new") or w.get("outline") and not w.get("change_of"):
+        out.append("outline %r: use \"new\", and only with change_of" % (w["outline"],))
     out += ["unknown field %r: the fields are %s" % (k, ", ".join(sorted(FIELDS))) for k in sorted(set(w) - FIELDS)]
     if w.get("change_of"):
         out += ["change_of: no picture at %s" % p for p in (_changed(w, run_dir, f) for f in turned or [None]) if not p.is_file()]
@@ -256,7 +263,8 @@ def rows(run_dir: Path, w: dict, place: int, n: int = 1, said: str = "") -> list
         need = common.canvas_for_cells(w["cells"]) if w.get("cells") else 256
         grow = max(1, -(-need // max(wide, high)))  # the picture's own shape, at the whole multiple that its size in the game needs
         out.append(dict(row, id=job, canvas_w=wide * grow, canvas_h=high * grow, reference=str(old),
-                        drawsize=w.get("cells") or max(wide, high) * grow / 128, prompt=CHANGE + draw))
+                        drawsize=w.get("cells") or max(wide, high) * grow / 128,
+                        **({"outline": "new", "prompt": CHANGE_OUTLINE + draw} if w.get("outline") else {"prompt": CHANGE + draw})))
     return out
 
 
@@ -450,7 +458,8 @@ def _judge(root: Path, run_dir: Path, w: dict, jobs: list[str], judge) -> dict:
         from PIL import Image
         for n, p in pics.items():
             old = Image.open(_changed(w, run_dir, n if n in FACINGS else None)).convert("RGBA")
-            put_back(Image.open(p).convert("RGBA"), old).save(p.with_name("placed.png"))
+            new = Image.open(p).convert("RGBA")
+            (new if w.get("outline") else put_back(new, old)).save(p.with_name("placed.png"))
         pics = {n: p.with_name("placed.png") for n, p in pics.items()}
     with tempfile.TemporaryDirectory(prefix="wish_sheet_") as t:
         return judge(sheet(root, run_dir, w, pics, Path(t) / "sheet.png"),

@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/artpipe/selftest_check_of_a_drawing.py",
+  "seconds": 13,
+  "inputs": [
+    "design/specs/2026-12-31-check-of-a-drawing/boundary.md",
+    "skills/generating-rimworld-sprites/scripts/validate_sprite.py"
+  ]
+}

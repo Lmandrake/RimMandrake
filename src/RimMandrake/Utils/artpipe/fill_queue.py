@@ -41,6 +41,12 @@ CSV columns (JSON: same keys; `facings` may be a JSON list there):
                        original). A row without one is REFUSED unless it
                        carries `no_subject: "<why>"` or the run passes
                        --no-subject "<why>" (templates, glyphs, fixtures).
+                       A sheet of several pictures that a tool cuts apart says
+                       `no_subject: "a sheet of ..."`: its parts then stay where
+                       they were painted, and the check compares neither place
+                       nor size with the reference (common.is_sheet).
+    outline            optional — "new": the order turns the `reference` into something of another outline (a heap of
+                       the one bottle). The check then refuses only a subject that is drawn far too small.
     target_original    optional — the ORIGINAL name(s) (donor defName, canon
                        species), comma/semicolon-separated or a JSON list.
                        Owner, 2026-10-04: renders are named by their original
@@ -138,7 +144,7 @@ KNOWN_ROW_FIELDS = frozenset(REQUIRED_ROW_FIELDS) | {
     "drawsize", "facings", "install_to", "no_subject", "oversize_reason", "priority", "reference",
     "style_notes", "target_def", "target_original", "target_texpath",
     "owner_note", "canon_na", "canon_na_reason", "slot", "ask", "module", "plan", "flipbook_override",
-    "plant_text"} | set(PROVENANCE_FIELDS)
+    "plant_text", "outline"} | set(PROVENANCE_FIELDS)
 
 
 def _split_na(v):
@@ -584,6 +590,8 @@ def row_to_jobs(row: dict, default_channel: str = "codex",
         for k in ("slot", "ask", "module"):  # module: the creature's body plan (walker/swimmer/flyer...), ARTPIPE_JOBS_WIRE_BODY_PLAN_CLAUSE
             if isinstance(row.get(k), str) and row[k]:
                 job[k] = row[k]
+        if str(row.get("outline") or "").strip():
+            job["outline"] = str(row["outline"]).strip()
         for k in PROVENANCE_FIELDS:
             if row.get(k) not in (None, "", False):
                 job[k] = row[k]

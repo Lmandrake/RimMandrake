@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-31-check-of-a-drawing/boundary.md",
+  "tests": "src/RimMandrake/Utils/artpipe/selftest_check_of_a_drawing.py"
+}

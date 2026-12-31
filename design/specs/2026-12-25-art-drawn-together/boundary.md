@@ -27,6 +27,7 @@ Finishing (`art_finish.py`). A job can name its rule in the field `finish`; else
 - **an_object_is_centred_and_keeps_its_margin.** The longer side fills 94% of the canvas, a head half of it. A small render is not enlarged.
 - **a_strip_meets_both_edges.** The feathered ends of the render are cut off, so copies side by side join.
 - **a_change_of_a_picture_keeps_its_frame.** A state of a thing lies where its master lies.
+- A sheet of parts keeps its frame too, with no margin: `design/specs/2026-12-31-check-of-a-drawing/boundary.md`.
 - **a_turned_view_is_as_tall_as_its_master**, when it is within `SNAP` of that height. A view that is really lower stays lower.
 - **a_ground_covers_its_canvas_and_tinted_art_is_grey.** A picture on a key colour keeps its hue, because a later step cuts by it.
 - **dust_goes_and_a_useless_render_is_refused.** An empty render, a solid ground where a clear one was ordered, or a grey fog round a solid subject out to the edge of the canvas is a failed attempt.
