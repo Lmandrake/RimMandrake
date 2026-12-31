@@ -17,6 +17,7 @@ import numpy as np
 from scipy import signal
 
 SR = 48000
+TOP = 11000     # Hz: a faster play or a ringing body puts nothing above this; higher up, a clean voice has only hiss
 
 
 def db(v):
@@ -58,7 +59,7 @@ def look(x):
     y = rumble_off(x)
     f = np.sort(frames_db(y))
     out = {"peak": round(db(np.abs(x).max() if len(x) else 0), 1), "floor": round(float(f[:max(1, len(f) // 12)].mean()), 1),
-           "voice": round(float(f[-max(1, len(f) // 8):].mean()), 1), "clipped_ms": round(max(flat_ms(x), ms_of_runs(np.abs(x) > .97, 3) if len(x) else 0), 1),
+           "voice": round(float(f[-10:].mean()), 1), "clipped_ms": round(max(flat_ms(x), ms_of_runs(np.abs(x) > .97, 3) if len(x) else 0), 1),
            "seconds": round(len(x) / SR, 2)}
     says = []
     if out["peak"] < -75:
@@ -147,6 +148,7 @@ def ready(x):
     x = np.asarray(x, dtype=np.float64)
     if not len(x) or np.abs(x).max() < 1e-5:
         return x
+    x = np.pad(x, (0, max(0, SR // 20 - len(x))))          # the filters below need more than a few ms
     y = cut_out(hush(quiet_room(rumble_off(x - x.mean()))))
     return y / max(np.abs(y).max(), 1e-9) * .7
 
@@ -158,7 +160,7 @@ def warp(x, ratio):
     per sample (a glide). The voice itself stays whole: nothing is analysed or rebuilt."""
     r = np.broadcast_to(np.asarray(ratio, dtype=np.float64), x.shape)
     if r.max() > 1:
-        x = signal.sosfiltfilt(signal.butter(8, min(.95, .9 / r.max()), output="sos"), x)
+        x = signal.sosfiltfilt(signal.butter(8, TOP / r.max(), fs=SR, output="sos"), x)
     up = signal.resample_poly(x, 4, 1)
     pos = np.concatenate([[0], np.cumsum(1 / r)])                  # where each old sample lands in the new time
     t = np.interp(np.arange(int(pos[-1])), pos, np.arange(len(pos)))
@@ -273,7 +275,7 @@ def body(x, size, gain=5.0):
 def ring(x, tones, decay=.12, mix=.5):
     """Let a shell, a plate or a glass ring with the call: a few pure tones that the call itself strikes."""
     t = np.arange(int(decay * 6 * SR)) / SR
-    ir = sum(a * np.exp(-t / (decay * d)) * np.sin(2 * np.pi * hz * t) for hz, a, d in tones)
+    ir = sum(a * np.exp(-t / (decay * d)) * np.sin(2 * np.pi * hz * t) for hz, a, d in tones if hz < TOP)
     wet = signal.fftconvolve(x, ir)
     wet *= np.abs(x).max() / max(np.abs(wet).max(), 1e-9)
     return layers([(x * (1 - mix), 0, 0), (wet * mix, 0, 0)])
@@ -282,7 +284,7 @@ def ring(x, tones, decay=.12, mix=.5):
 def wobble(x, low=350.0, high=1500.0, hz=3.2):
     """A mouth full of water: one wide opening that slides up and down."""
     n, hop = 1024, 256
-    f, t, Z = signal.stft(x, SR, nperseg=n, noverlap=n - hop)
+    f, t, Z = signal.stft(np.pad(x, (0, max(0, n - len(x)))), SR, nperseg=n, noverlap=n - hop)
     c = np.exp(np.log(low) + (np.log(high) - np.log(low)) * (.5 + .5 * np.sin(2 * np.pi * np.cumsum(hz * 2 ** wander(len(t), 200, .5, 12)) * hop / SR)))
     g = .16 + np.exp(-(np.log2((f[:, None] + 30) / c[None]) ** 2) / .5)
     y = signal.istft(Z * g, SR, nperseg=n, noverlap=n - hop)[1]

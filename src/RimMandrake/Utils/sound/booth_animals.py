@@ -172,10 +172,12 @@ def animals(source=None, data=None):
     named = set(d["kind"]) | set(d["also"]) | set(d["also"].values()) | quiet | set(d["first"]) | set(d["line"]) | set(d["hint"]) | set(d["extra"])
     faults += [f"{dn}: named in booth_animals.txt, and no animal of ours has that name" for dn in sorted(named - set(src))]
     faults += [f"{k}.{c}: no hint for this kind" for k in sorted(set(d["kind"].values())) for c, _, _ in CALLS if c not in d["kindhint"].get(k, {})]
+    listed = need - set(d["also"]) - quiet
+    faults += [f"{a}: shares the voice of {b}, which is not on the page" for a, b in sorted(d["also"].items()) if a in need - quiet and b not in listed]
     if faults:
         return [], faults
     out = []
-    for dn in need - set(d["also"]) - quiet:
+    for dn in listed:
         r, kind = src[dn], d["kind"][dn]
         others = [a for a, b in d["also"].items() if b == dn]
         hints = dict(d["kindhint"][kind], **d["hint"].get(dn, {}))

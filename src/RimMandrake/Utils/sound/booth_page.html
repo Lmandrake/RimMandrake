@@ -97,16 +97,20 @@ async function box(mode,work){const d=await idb();return new Promise((ok,no)=>{c
 let sending=null
 const sendAll=()=>sending||=sendNow().finally(()=>sending=null)
 async function sendNow(){
- let left=[]
+ let left=[],refused=0
  try{
   left=await box("readonly",s=>s.getAll())
   while(left.length){
    const t=left[0]
-   const row=await post("/take?"+new URLSearchParams({animal:t.animal,call:t.call,id:t.id,mic:t.mic}),t.wav)
+   let row
+   try{row=await post("/take?"+new URLSearchParams({animal:t.animal,call:t.call,id:t.id,mic:t.mic}),t.wav)}
+   catch(e){if(!(e.code>=400&&e.code<500))throw e          // refused: it stays in the browser, and the next one goes
+    left.shift();refused++
+    trouble(`The program refused ${refused===1?"a take":refused+" takes"}: ${e.message}. ${refused===1?"It waits":"They wait"} in this browser.`);continue}
    await box("readwrite",s=>s.delete(t.id)); left.shift(); delete S.local[t.id]
    const list=takesOf(t.animal,t.call),i=list.findIndex(x=>x.id===t.id); i<0?list.push(row):list[i]=row
    if(S.take===t.id&&!S.recording)show()
-   trouble("")
+   if(!refused)trouble("")
   }
  }catch(e){
   if(left.length)trouble(e.code===500?`The disk of this computer refused the take (${e.message}). It waits in this browser.`:e.code?`The program refused a take: ${e.message}. It waits in this browser.`:
@@ -167,6 +171,7 @@ async function stop(){
  S.stopping=true;await new Promise(r=>setTimeout(r,120))
  const got=chunks;chunks=null;S.recording=S.stopping=false;quietSince=performance.now();seen=[]
  $("rec").className="";recLabel();document.body.dataset.rec=""
+ if(!got.length)return say("The microphone gave nothing, so there is no take. Is it plugged in? You can choose another one below.",1)
  const x=new Float32Array(got.length*2048);got.forEach((b,i)=>x.set(b,i*2048))
  const d=new Date(),p=(v,n=2)=>String(v).padStart(n,"0")
  const id=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}-${p(d.getMilliseconds(),3)}`

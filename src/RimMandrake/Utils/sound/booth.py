@@ -105,8 +105,9 @@ class Booth:
             raise SystemExit(f"{self.dir} holds no animals.json: run booth.py build first") from None
         self.animals = {a["id"]: a for a in rows}
         self.lock = threading.Lock()
-        # a change of the treatments makes new sounds: the cache of the old ones goes
-        mark = hashlib.sha256((HERE / "booth_dsp.py").read_bytes()).hexdigest()[:10]
+        # other treatments, or another kind or size of an animal, make other sounds: the cache of the old ones goes
+        bodies = json.dumps([(a["id"], a["kind"], a["size"]) for a in rows]).encode()
+        mark = hashlib.sha256((HERE / "booth_dsp.py").read_bytes() + bodies).hexdigest()[:10]
         self.cache = self.dir / "changed" / mark
         for old in (self.dir / "changed").glob("*"):
             if old != self.cache:
@@ -145,15 +146,17 @@ class Booth:
             raise NotThere(f"no take {stamp} of {animal} {call}") from None
 
     def state(self):
-        """Every take there is, from the disk: a folder of takes is the one record."""
+        """Every take of a listed call, from the disk: a folder of takes is the one record."""
         takes = {}
         for wav in sorted((self.dir / "takes").glob("*/*/*.wav")):
             animal, call = wav.parts[-3:-1]
             try:
+                self.home(animal, call)
+            except NotThere:            # an animal or a call that left the list: its files stay on the disk
+                continue
+            try:
                 row = self.info(animal, call, wav.stem)
-            except NotThere:            # an animal that left the list, or a take whose .json was never written
-                if animal not in self.animals:
-                    continue
+            except NotThere:            # a take whose .json was never written
                 row = self.save(animal, call, wav.stem, wav.read_bytes())
             takes.setdefault(animal, {}).setdefault(call, []).append(row)
         try:

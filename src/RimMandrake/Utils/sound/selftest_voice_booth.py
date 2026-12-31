@@ -78,6 +78,12 @@ class Changes(unittest.TestCase):
         self.assertIn("hiss", dirty(np.round(y * .8 * 24) / 24))
         self.assertIn("cut off", dirty(np.clip(y * 4, -.8, .8)))
 
+    def test_changes_are_clean_with_the_throat_moved(self):
+        """Smaller and Bigger to their ends: a fast change of speed puts nothing up where the voice never was."""
+        bad = [f"{kind} {size} {throat} {c['key']} {dirty(c['sound'])}" for kind in D.KINDS for size in (.02, 1.0, 9.0) for throat in (.5, 2.0)
+               for c in D.change(take(), kind, size, throat) if dirty(c["sound"])]
+        self.assertEqual([], bad)
+
     def test_room_is_taken_out(self):
         """A room 35 dB under the voice is gone from the pauses of a changed sound; the voice is still there."""
         x = take(room=-50)
@@ -108,6 +114,12 @@ class Changes(unittest.TestCase):
         for x in (np.zeros(SR), np.zeros(10), np.random.default_rng(3).normal(0, 1e-6, SR), voice(.05), np.full(SR, .1)):
             for name, y in self.every(x):
                 self.assertTrue(np.isfinite(y).all(), name)
+        for x in (voice(.01), voice(.001)):                        # a key pressed twice: shorter than one window of the filters
+            for name, y in self.every(x):
+                self.assertTrue(np.isfinite(y).all(), name)
+            for kind in D.KINDS:                                   # the smallest animal and throat: the fastest play, the shortest sound
+                for c in D.change(x, kind, .02, .5):
+                    self.assertTrue(np.isfinite(c["sound"]).all(), f"{kind} {c['key']}")
 
     def test_faults_of_a_take_are_named(self):
         def says(x):
@@ -119,6 +131,8 @@ class Changes(unittest.TestCase):
         self.assertIn("gave no sound", says(np.zeros(SR)))
         self.assertIn("Very quiet", says(take() * .01))
         self.assertIn("Too short", says(voice(.1)))
+        one_cry = np.concatenate([np.zeros(9 * SR), voice(.3, level=.25), np.zeros(SR)])      # one short loud cry in ten seconds
+        self.assertEqual("", says(one_cry + np.random.default_rng(5).normal(0, 10 ** (-70 / 20), len(one_cry))))
 
     def test_every_kind_has_its_changes(self):
         for kind, keys in D.KINDS.items():
@@ -136,7 +150,8 @@ class Animals(unittest.TestCase):
     def test_every_animal_that_needs_a_voice_is_there(self):
         rows, faults = booth_animals.animals(self.src, self.data)
         self.assertEqual([], faults)
-        shown = {r["id"] for r in rows} | set(self.data["also"]) | set(self.data["mute"])
+        listed = {r["id"] for r in rows}
+        shown = listed | {a for a, b in self.data["also"].items() if b in listed} | set(self.data["mute"])
         self.assertEqual([], [dn for dn, r in self.src.items() if booth_animals.needs_voice(dn, r, self.src) and dn not in shown])
         for r in rows:
             self.assertIn(r["kind"], D.KINDS)
@@ -149,6 +164,21 @@ class Animals(unittest.TestCase):
         self.assertEqual(["RM_Newcomer: needs a voice and has no kind"], booth_animals.animals(src, self.data)[1])
         src["RM_Newcomer"] = dict(src["RM_Newcomer"], sounds={"soundCall": "RM_Newcomer_Call"})      # it has a voice of its own
         self.assertEqual([], booth_animals.animals(src, self.data)[1])
+
+    def test_a_sharer_whose_partner_left_the_page_is_named(self):
+        """RM_GappoLesser shares the voice of RM_Gappo. Gappo gets a voice of its own, or goes mute, or shares another: the sharer is named."""
+        a, b = "RM_GappoLesser", "RM_Gappo"
+        self.assertEqual(b, self.data["also"][a])
+        self.assertTrue(all(booth_animals.needs_voice(x, self.src[x], self.src) for x in (a, b)))
+        fault = [f"{a}: shares the voice of {b}, which is not on the page"]
+        voiced = dict(self.src, **{b: dict(self.src[b], sounds={"soundCall": b + "_Call"})})
+        sharers = sorted(x for x, to in self.data["also"].items() if to == b)
+        every = [f"{x}: shares the voice of {b}, which is not on the page" for x in sharers]
+        self.assertIn(fault[0], every)
+        self.assertEqual(every, booth_animals.animals(voiced, self.data)[1])
+        self.assertEqual(every, booth_animals.animals(self.src, dict(self.data, mute=self.data["mute"] + [b]))[1])
+        chain = dict(self.data, also=dict(self.data["also"], **{b: "RM_Krellik"}))
+        self.assertEqual(every, booth_animals.animals(self.src, chain)[1])
 
     def test_refused_animals_first_then_the_most_heard(self):
         rows, _ = booth_animals.animals(self.src, self.data)
@@ -224,6 +254,33 @@ class Server(Folder):
         got = json.loads(self.srv.ask("/state")[1])["takes"]
         self.assertEqual([row], got["RM_T0"]["call"])
         self.assertEqual(self.wav, self.srv.ask(f"/raw/RM_T0/call/{STAMP}.wav")[1])
+
+    def rebuilt(self, change):
+        """The list of animals after another build, and the server started again on it."""
+        animals = json.loads(json.dumps(ANIMALS))
+        change(animals[0])
+        self.srv.stop()
+        (self.dir / "animals.json").write_text(json.dumps(animals))
+        self.srv.start()
+
+    def test_a_take_of_a_call_that_left_the_list(self):
+        self.send()
+        self.rebuilt(lambda a: a.update(calls=[c for c in a["calls"] if c["key"] != "call"]))
+        code, body = self.srv.ask("/state")
+        self.assertEqual(200, code, body)
+        self.assertEqual({}, json.loads(body)["takes"])
+        self.assertEqual(self.wav, (self.dir / f"takes/RM_T0/call/{STAMP}.wav").read_bytes())
+
+    def test_another_body_makes_another_sound(self):
+        self.send()
+        url = f"/changed/RM_T0/call/{STAMP}/big_throat.wav"
+        big = self.srv.ask(url)[1]
+        self.rebuilt(lambda a: a.update(size=1.0))
+        small = self.srv.ask(url)[1]
+        self.assertNotEqual(big, small)
+        self.rebuilt(lambda a: a.update(size=1.0, kind="frog"))
+        self.assertNotEqual(small, self.srv.ask(url)[1])
+        self.assertEqual(1, len(list((self.dir / "changed").iterdir())))    # the old sounds do not pile up
 
     def test_a_take_is_never_overwritten(self):
         self.send()
@@ -415,6 +472,28 @@ class Page(Folder):
         self.assertEqual(1, len(wait_for(self.takes)))
         pg.wait_for_selector("#trouble", state="hidden")
 
+    def test_a_refused_take_does_not_hold_back_the_next(self):
+        pg = self.open()
+        pg.evaluate("box('readwrite',s=>s.put({id:'20000101-000000-000',animal:'RM_Gone',call:'call',mic:'',wav:wav(new Float32Array(4800))}))")
+        self.record(pg, .6)
+        wait_for(self.takes, 20)
+        until(pg, "document.getElementById('trouble').textContent.includes('refused')")
+        self.record(pg, .5)
+        wait_for(lambda: len(self.takes()) == 2, 20)
+        pg.wait_for_selector("#trouble:visible")                   # a good take does not hide the refused one
+        until(pg, "box('readonly',s=>s.getAllKeys()).then(k=>k.join()==='20000101-000000-000')", 20)    # it is kept, the good ones went
+
+    def test_a_take_with_no_sound_in_it_is_not_queued(self):
+        pg = self.open()
+        pg.evaluate("node.port.onmessage=null;pre=[]")             # the microphone went away: no frames come
+        pg.keyboard.press("Space")
+        until(pg, "document.body.dataset.rec==='1'")
+        pg.keyboard.press("Space")
+        until(pg, "document.body.dataset.rec===''")
+        self.assertIn("gave nothing", pg.text_content("#say"))
+        self.assertEqual(0, pg.evaluate("box('readonly',s=>s.count())"))
+        self.assertEqual([], self.takes())
+
     def test_the_page_warns_of_the_room_and_of_a_dead_microphone(self):
         n = np.random.default_rng(4).normal(0, 1, 3 * SR)
         for mic, want in ((n * 10 ** (-40 / 20), "room is loud"), (n * 0, "no sound at all"), (n * 10 ** (-66 / 20), "room is quiet")):
@@ -449,7 +528,7 @@ def run(*names):
 
 
 def t_changes_are_clean():
-    run("Changes.test_changes_are_clean")
+    run("Changes.test_changes_are_clean", "Changes.test_changes_are_clean_with_the_throat_moved")
 
 
 def t_room_is_taken_out():
@@ -477,7 +556,8 @@ def t_three_or_four_changes():
 
 
 def t_every_animal_is_there():
-    run("Animals.test_every_animal_that_needs_a_voice_is_there", "Animals.test_a_new_animal_without_a_kind_is_named")
+    run("Animals.test_every_animal_that_needs_a_voice_is_there", "Animals.test_a_new_animal_without_a_kind_is_named",
+        "Animals.test_a_sharer_whose_partner_left_the_page_is_named")
 
 
 def t_order():
@@ -485,7 +565,8 @@ def t_order():
 
 
 def t_take_is_on_the_disk_at_once():
-    run("Server.test_a_take_is_on_the_disk_as_it_was_sent", "Server.test_a_take_without_its_record_is_found_again")
+    run("Server.test_a_take_is_on_the_disk_as_it_was_sent", "Server.test_a_take_without_its_record_is_found_again",
+        "Server.test_a_take_of_a_call_that_left_the_list")
 
 
 def t_take_is_never_overwritten():
@@ -493,7 +574,7 @@ def t_take_is_never_overwritten():
 
 
 def t_keep_and_let_go():
-    run("Server.test_keep_and_let_go")
+    run("Server.test_keep_and_let_go", "Server.test_another_body_makes_another_sound")
 
 
 def t_only_this_machine():
@@ -521,11 +602,11 @@ def t_go_on_later():
 
 
 def t_take_survives_a_dead_server():
-    run("Page.test_a_take_survives_a_dead_server")
+    run("Page.test_a_take_survives_a_dead_server", "Page.test_a_refused_take_does_not_hold_back_the_next")
 
 
 def t_warns_of_room_and_microphone():
-    run("Page.test_the_page_warns_of_the_room_and_of_a_dead_microphone")
+    run("Page.test_the_page_warns_of_the_room_and_of_a_dead_microphone", "Page.test_a_take_with_no_sound_in_it_is_not_queued")
 
 
 def t_true_microphone():
