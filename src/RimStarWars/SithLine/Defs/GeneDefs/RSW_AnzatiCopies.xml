@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SANGUOPHAGE_KEPT_UNREACHABLE_1 design §1.5 (owner card 2026-10-09: "The Anzati get their own copies of the blood and
      trance genes and of the casket"). Field-for-field copies of the vanilla Biotech defs (read from RimSage
-     2026-10-18), VANILLA labels and text, so neither the Sith relabels nor the unbuildable rule reach the Anzati.
+     2026-10-18), VANILLA labels and text (the five GENE icons are our own pictures), so neither the Sith relabels nor the unbuildable rule reach the Anzati.
      Patches/RSW_AnzatiRepoint.xml swaps RSW_RimMandrakeAnzati onto these. The engine's GeneDefOf.Hemogenic /
      GeneDefOf.Bloodfeeder reads are answered for these copies by the alias postfix in RSW_SithLineHarmony.cs; the two
      xenogerm gates that compare against GeneDefOf.Bloodfeeder by reference (implant and reimplant, the
@@ -28,7 +28,7 @@
     <showGizmoOnWorldView>true</showGizmoOnWorldView>
     <showGizmoWhenDrafted>true</showGizmoWhenDrafted>
     <resourceDescription>A reserve of biological strength which can be gained and spent in a variety of ways.\n\nHemogen can be increased by bloodfeeding from a human or consuming hemogen packs. You can obtain hemogen packs using the 'extract hemogen pack' medical operation on a non-hemogenic human.\n\nIf hemogen reaches zero, {PAWN_nameDef} will become very unhappy.</resourceDescription>
-    <iconPath>UI/Icons/Genes/Gene_Hemogenic</iconPath>
+    <iconPath>UI/Icons/Genes/RSW_AnzatiHemogenic</iconPath>
     <selectionWeight>0</selectionWeight>
     <displayCategory>Hemogen</displayCategory>
     <displayOrderInCategory>-2</displayOrderInCategory>
@@ -48,7 +48,7 @@
     <description>Carriers lose an additional 8 hemogen per day from biological entropy.</description>
     <resourceLabel>hemogen</resourceLabel>
     <geneClass>Gene_HemogenDrain</geneClass>
-    <iconPath>UI/Icons/Genes/Gene_HemogenDrain</iconPath>
+    <iconPath>UI/Icons/Genes/RSW_AnzatiHemogenDrain</iconPath>
     <prerequisite>RSW_AnzatiHemogenic</prerequisite>
     <resourceLossPerDay>0.08</resourceLossPerDay>
     <displayCategory>Hemogen</displayCategory>
@@ -62,7 +62,7 @@
     <defName>RSW_AnzatiBloodfeeder</defName>
     <label>bloodfeeder</label>
     <description>Carriers of this gene have small retractable fangs and an organ on the roof of the mouth which can extract hemogen from fresh warm blood. They can bite an unresisting person, suck the blood, and gain hemogen directly.</description>
-    <iconPath>UI/Icons/Genes/Gene_Bloodfeeder</iconPath>
+    <iconPath>UI/Icons/Genes/RSW_AnzatiBloodfeeder</iconPath>
     <geneClass>Gene_Bloodfeeder</geneClass>
     <prerequisite>RSW_AnzatiHemogenic</prerequisite>
     <displayCategory>Hemogen</displayCategory>
@@ -82,7 +82,7 @@
     <label>coagulate</label>
     <labelShortAdj>coagulator</labelShortAdj>
     <description>Carriers of this gene have special glands on their hands and wrists, as well as a unique salivary compound that they can use to rapidly tend wounds.</description>
-    <iconPath>UI/Icons/Genes/Gene_Coagulate</iconPath>
+    <iconPath>UI/Icons/Genes/RSW_AnzatiCoagulate</iconPath>
     <prerequisite>RSW_AnzatiHemogenic</prerequisite>
     <displayCategory>Hemogen</displayCategory>
     <abilities>
@@ -100,7 +100,7 @@
     <label>deathrest</label>
     <description>Carriers of this gene must periodically regenerate themselves in a special coma called deathrest. Deathrest takes days, but can confer substantial bonuses. Deathrest can be accelerated and its effects enhanced by the use of a variety of special buildings and technologies.\n\nThose who put off deathresting will suffer from deathrest exhaustion.</description>
     <geneClass>Gene_Deathrest</geneClass>
-    <iconPath>UI/Icons/Genes/Gene_Deathrest</iconPath>
+    <iconPath>UI/Icons/Genes/RSW_AnzatiDeathrest</iconPath>
     <prerequisite>RSW_AnzatiHemogenic</prerequisite>
     <displayCategory>Hemogen</displayCategory>
     <enablesNeeds>

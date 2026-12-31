@@ -6,11 +6,8 @@
   section 4.1) — RUT_Antiquity_Testament is the Call-Out payoff (section
   7, slice 6) and does not exist until that slice.
 
-  🖼 PLACEHOLDER ART: texPath reuses the vanilla AIPersonaCore texture
-  (already a safe, non-magenta stand-in elsewhere in this repo — see
-  src/RimUtinni/ShipMemory/Defs/ThingDefs_Items/RUT_ShipMemory.xml).
-  The real art + animation is slice 8's Urn Reading Station work; these
-  three items themselves were never scoped for bespoke art in slice 1.
+  Art: each of the three items draws its own picture (Textures/Things/<defName>.png). The graphicData on the
+  abstract base is the fallback of a child with no picture of its own.
 
   📜 PLACEHOLDER TEXT: one flavor description per family, not per
   instance. The combinatorial narrative generator (four-axis grammar,
@@ -55,6 +52,10 @@
     <defName>RUT_Antiquity_Urn</defName>
     <label>ancient urn</label>
     <description>A glazed vessel, dense with pattern. Every ancient site on Ash'karr has these by the dozen — the ubiquitous form of a civilization that encoded everything that mattered into art the Assailant could never parse.</description>
+    <graphicData>
+      <texPath>Things/RUT_Antiquity_Urn</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
     <statBases>
       <MarketValue>140</MarketValue>
       <Mass>3</Mass>
@@ -65,6 +66,11 @@
     <defName>RUT_Antiquity_Stele</defName>
     <label>ancient stele</label>
     <description>A boundary-stone, carved on every face. Rarer than an urn and heavier with geography — the ancients marked their secret places this way, for readers who would come generations later.</description>
+    <graphicData>
+      <texPath>Things/RUT_Antiquity_Stele</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.4</drawSize>
+    </graphicData>
     <statBases>
       <MarketValue>220</MarketValue>
       <Mass>12</Mass>
@@ -75,6 +81,10 @@
     <defName>RUT_Antiquity_Gravegood</defName>
     <label>ancient grave-good</label>
     <description>Something buried with someone. Personal, small, and heavier with grief than the urns and steles — a civic register of daily life, law, and loss rather than liturgy or geography.</description>
+    <graphicData>
+      <texPath>Things/RUT_Antiquity_Gravegood</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
     <statBases>
       <MarketValue>180</MarketValue>
       <Mass>1.5</Mass>

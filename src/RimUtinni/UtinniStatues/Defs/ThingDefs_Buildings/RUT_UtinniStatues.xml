@@ -7,7 +7,7 @@
   subject is picked on the placed statue ("Dedicate"). Stats copy the matching vanilla tier (§1.3).
   ParentName SculptureBase is safe: a child's <comps> list APPENDS to the parent's (XmlInheritance
   RecursiveNodeCopyOverwriteElements appends list elements unless Inherit="False"), so CompQuality/CompArt stay.
-  Art: the vanilla sculpture folder until a carving is chosen; then Textures/Things/Building/Art/RUT_UtinniIdols/<id>.png
+  Art: our own uncarved-god picture of each tier (Textures/Things/<defName>.png) until a carving is chosen; then Textures/Things/Building/Art/RUT_UtinniIdols/<id>.png
   (all 16 wave-one carvings wired 2026-10-03, UTINNI_STATUES_ART_WIRING_1; tinted by stuff like vanilla sculptures).
 -->
 <Defs>
@@ -18,8 +18,8 @@
     <description>A votive stone of the Utinni faith, carved small enough to sit on a shelf. Once placed, choose which votive it is.</description>
     <thingClass>RimMandrake.Utinni.UtinniStatues.RUT_Building_Statue</thingClass>
     <graphicData>
-      <graphicClass>Graphic_Random</graphicClass>
-      <texPath>Things/Building/Art/SculptureSmall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/RUT_StatueSmall</texPath>
     </graphicData>
     <rotatable>false</rotatable>
     <fillPercent>0.35</fillPercent>
@@ -53,8 +53,8 @@
     <description>A person-sized statue of one of the Nine, hooded and robed, eyes the only lit feature. Once placed, choose which god it honours.</description>
     <thingClass>RimMandrake.Utinni.UtinniStatues.RUT_Building_Statue</thingClass>
     <graphicData>
-      <graphicClass>Graphic_Random</graphicClass>
-      <texPath>Things/Building/Art/SculptureLarge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/RUT_Statue</texPath>
       <drawSize>(3,3)</drawSize>
     </graphicData>
     <rotatable>false</rotatable>
@@ -97,8 +97,8 @@
     <description>A huge Utinni carving sized to dominate a room. Once placed, choose its subject.</description>
     <thingClass>RimMandrake.Utinni.UtinniStatues.RUT_Building_Statue</thingClass>
     <graphicData>
-      <graphicClass>Graphic_Random</graphicClass>
-      <texPath>Things/Building/Art/SculptureGrand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/RUT_StatueGrand</texPath>
       <drawSize>(4,4)</drawSize>
     </graphicData>
     <rotatable>false</rotatable>
@@ -150,8 +150,8 @@
     <drawerType>MapMeshAndRealTime</drawerType>
     <tickerType>Normal</tickerType>
     <graphicData>
-      <graphicClass>Graphic_Random</graphicClass>
-      <texPath>Things/Building/Art/SculptureGrand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/RUT_StatueGrand_Shkaar</texPath>
       <drawSize>(4,4)</drawSize>
     </graphicData>
     <rotatable>false</rotatable>

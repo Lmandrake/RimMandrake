@@ -9,7 +9,9 @@
     <canBePlayerHome>false</canBePlayerHome>
     <overrideMapSize>(120,1,120)</overrideMapSize>
     <mapGenerator>RUT_ArmorerCovertMap</mapGenerator>
-    <expandingIconTexture>World/WorldObjects/Expanding/SettlementPlatform</expandingIconTexture>
+    <expandingIconTexture>UI/RUT_ArmorerCovert</expandingIconTexture>
+    <!-- white: a painted icon keeps its own colours (the default tint is the faction colour) -->
+    <expandingIconColor>(255,255,255)</expandingIconColor>
   </WorldObjectDef>
 
   <MapGeneratorDef ParentName="SpaceMapGenerator">
