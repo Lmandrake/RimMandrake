@@ -724,6 +724,23 @@ def t_a_refusal_of_a_run_that_waits_no_more_wakes_nobody(self):
     self.assertEqual(json.loads(read(self.d, "moves.json")), {})
 
 
+def t_a_game_taken_before_the_move_is_tried_again_and_wakes_nobody(self):
+    """2026-12-31 10:52 AM PST: another job took Steve4 between the look and the move, and the starved Ignition got no second try."""
+    w = waiter()
+    for i, said in enumerate(("REFUSED: ArchBig is no free game offered to Mod-1 (it is held, kept, waited for, or on the run's own machine)",
+                              "PLAN: x\nNOT MOVED: ArchBig could not be kept: not free for a move now: ArchBig: HELD by BENCH")):
+        self.queue_tick(NOW + 600 * i, w)
+        self.assertEqual(len(self.moved), i + 1)
+        self.ended(said + "\n")
+        self.queue_tick(NOW + 600 * i + 300, waiters=[dict(w, targets=[], why_not="no free game on the other machine")])
+        self.assertEqual((self.told, rows(self)[i:]), ([], [("GAME TAKEN", "REFUSED")]))
+    self.queue_tick(NOW + 1200, w)
+    self.assertEqual(len(self.moved), 3, "the next free game gets its move")
+    self.ended("REFUSED: Mod-1 stays where it is: no account of archmagi can run it\n")
+    self.queue_tick(NOW + 1500, w)
+    self.assertEqual((len(self.told), len(self.moved)), (1, 3), "any other refusal still rings, once")
+
+
 def t_a_run_still_starved_20_minutes_after_its_move_rings(self):
     w = waiter()
     self.queue_tick(NOW, w)
@@ -1057,6 +1074,7 @@ def main():
               t_a_move_that_cannot_start_rings,
               t_a_line_of_a_failed_move_that_cannot_be_written_is_owed,
               t_a_refusal_of_a_run_that_waits_no_more_wakes_nobody,
+              t_a_game_taken_before_the_move_is_tried_again_and_wakes_nobody,
               t_a_run_still_starved_20_minutes_after_its_move_rings,
               t_a_moved_run_that_holds_a_game_wakes_nobody,
               t_a_look_moves_nothing,

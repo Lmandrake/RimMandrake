@@ -37,6 +37,7 @@ and queue records. Only the end of a sleep and the start of a service need a liv
 | ACCOUNT | an account resets within the burn window and at least the burn floor of its week would end unused (`account_plan.numbers.burn_mode`) | tells once per reset |
 | STARVED RUN | `shared_queue.look` names a run that starves while a game on the other machine is free | moves it (`shared_queue.py move RUN --to GAME --apply`, in a unit of its own), and writes one quiet MOVED row |
 | MOVE FAILED | the unit of a move ended, and its output does not say MOVED | tells once, with the move's own cause; that wait is not tried again |
+| GAME TAKEN | another job took the game between the look and the move, and the run was not touched | one quiet row; the next free game is tried |
 | STILL STARVED | 20 minutes after a move, the run still waits the same wait | tells once; it is not moved again |
 | STEP NOT TAKEN | the next step of an active mod has been due for 30 minutes and did not start | tells once per step |
 | CLAIM SILENT | the claim on an active mod's step is 3 hours old and the shared HanSolo git records show no work for 3 hours | tells once per claim |
@@ -97,6 +98,8 @@ and queue records. Only the end of a sleep and the start of a service need a liv
   game, a waiter and a closed machine all take a game out, and its `move` asks again before it acts.
 - **a_failed_move_rings_with_its_cause.** A move that cannot start counts as failed. A move that was refused before any act,
   for a wait that is over, is a quiet row.
+- **a_game_taken_before_the_move_is_tried_again_and_wakes_nobody.** `shared_queue.py` says so before it stops the run; the record
+  of that move goes, and the next free game gets a move.
 - **a_run_still_starved_20_minutes_after_its_move_rings.** The same wait is told by its `since`, which the kept place of a
   moved run carries.
 - **monolith_is_never_reached.** No command of a tick names Monolith. Its claims are read from the git records on Archmagi only.

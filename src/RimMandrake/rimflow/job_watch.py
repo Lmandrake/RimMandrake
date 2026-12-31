@@ -544,6 +544,10 @@ def account_cases(accounts, now):
     return out
 
 
+# shared_queue.py's words when another job took the game between the look and the move
+GAME_TAKEN = ("REFUSED: %s is no free game offered to ", "NOT MOVED: %s could not be kept: not free for a move now")
+
+
 def move_said(log):
     """-> the line of a move's output that says how it ended, else its last line; "" when it wrote nothing."""
     try:
@@ -609,6 +613,10 @@ def game_moves(view, now, root, fx, known, would=None):
         elif not still and m["said"].startswith("REFUSED:"):        # refused before any act, and the wait is over
             out.append(dict(case, kind="MOVE NOT NEEDED", act="REFUSED", key="MOVE NOT NEEDED " + name, text="%s waits no more "
                             "for the game it waited for, and its move to %s did nothing: %s" % (run, m["to"], m["said"])))
+            del moves[run]
+        elif m["said"].startswith(tuple(x % m["to"] for x in GAME_TAKEN)):      # the run was not touched: the next free game is a new try
+            out.append(dict(case, kind="GAME TAKEN", act="REFUSED", key="GAME TAKEN " + name, text="%s was taken before %s could be "
+                            "moved to it. The run waits on, and the next free game is tried: %s" % (m["to"], run, m["said"])))
             del moves[run]
         else:
             out.append(dict(case, kind="MOVE FAILED", key="MOVE FAILED " + name, text="the watcher's move of %s to %s failed: "
@@ -810,7 +818,7 @@ def page(root):
     yes = sum(h["router"] == "yes" for h in hands)
     ln = ["# Job watcher: its cases", "",
           "%d cases. ENDED: the watcher ended a sleep. STARTED: it started a stopped service. MOVED: it moved a starved run. "
-          "REFUSED: a move did nothing, and the run waits no more. TOLD: it told the Conductor. "
+          "REFUSED: a move did nothing: the run waits no more, or another job took the game. TOLD: it told the Conductor. "
           "NOTED: a wait that is right as it is, or that could not be measured; nobody was woken. "
           "\"Right?\" stays empty until somebody has judged the case." % len(rows), "",
           "| time (Pacific) | run or queue | kind | done | what | right? |", "|---|---|---|---|---|---|"]
