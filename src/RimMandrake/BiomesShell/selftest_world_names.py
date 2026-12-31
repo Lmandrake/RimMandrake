@@ -7,16 +7,20 @@ The page is design/specs/2026-12-31-world-region-names/boundary.md. The rules of
 here with dotnet and asked directly; the names and their lines are read from the files that the mod ships. Each check is then run
 against a planted fault and must go red. Exit 0 PASS, 1 FAIL, 2 UNMEASURED (no dotnet.exe here: not a pass and not a fail).
 """
+import contextlib
 import csv
 import hashlib
+import io
 import json
 import math
 import os
 import random
+import re
 import shutil
 import struct
 import sys
 import tempfile
+import types
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -33,6 +37,7 @@ SRC = os.path.join(HERE, "Source")
 DLL = os.path.join(HERE, "Assemblies", "RimMandrake.Biomes.dll")
 NAMES = os.path.join(HERE, "WorldNames")
 SHADERS = os.path.join(RM, "TerminalBiomes", "1.7")
+PROVE = os.path.join(HERE, "prove_world_names_live.py")
 KERNEL, GAME, MOD, LOOK, INK, PROJ = "RM_WorldNamesKernel.cs", "RM_WorldNames.cs", "RM_BiomesMod.cs", "RM_WorldLook.cs", "RM_WorldLookNames.cs", "RM_Biomes.csproj"
 ZOOM = "RM_WorldZoomKernel.cs"      # the heights at which every mark of the ground leaves: the names ask it
 FILES = (KERNEL, GAME, MOD, LOOK, INK, PROJ, ZOOM)
@@ -42,6 +47,10 @@ LORE = ("The Scald", "Twilight Sea", "Grey Sea", "The Chill", "Cloudthief", "Rus
         "Ammonia Flats", "Lantern Deeps")
 PLANET = os.path.join(REPO, "world", "map_table", "planet_real_2026-12-31")
 LIST = os.path.join(REPO, "world", "map_table", "names_on_real_planet.jsonl")      # the stamp for that planet, as `maptable replay` runs it
+# A name at the start of its line, a mark under it, and the one clear place nine steps along the line (the last question of `clears`):
+# ten letters of width 1.0, height 0.01, gap 0, start 0, a line of 0.22 radians, one mark 0.07 along it, reach 0.02.
+FAR = ((1.0, 0.0, 0.0), (math.cos(0.11), 0.0, math.sin(0.11)), (math.cos(0.22), 0.0, math.sin(0.22)), [1.0] * 10, 0.01, 0.0, 0.0, 0.22,
+       [(math.cos(0.07), 0.0, math.sin(0.07))], 0.02)
 
 HARNESS = r'''
 using System; using System.IO; using System.Globalization; using System.Linq; using RimMandrake.Biomes;
@@ -155,6 +164,7 @@ def questions():
             off = r.uniform(-0.5, 0.5) * h
             marks.append(unit(tuple(p[k] + up[k] * off for k in range(3))))
         clears.append((p0, p1, p2, w, h, 0.3 * h, start, bow.length, marks, h * r.uniform(0.5, 1.2)))
+    clears.append(FAR)
     marks = [(a, 2.0) for a in (0.0, 1.3, 1.4, 1.7, 2.0, 2.1, 50.0)]
     return dict(bows=bows, east=east, lays=lays, heights=heights, tiers=tiers, limbs=limbs, smalls=smalls, wholes=wholes, marks=marks, most=[1, 2, 3], aims=[0], clears=clears, reaches=[(1.0, 100.0), (0.0, 50.0), (3.0, 0.0)])
 
@@ -332,6 +342,10 @@ def t_fades_at_the_edge_and_on_marks(o):
         if not near(x, min(each), 1e-9) or not near(x, L.by_limb_of_name(bow, w, h, g, s, e, z), 1e-9):
             bad.append("a name whose letters stand at %s near the edge of the globe has the strength %.3f: a name goes whole with its letter nearest to the edge (%.3f)" % (
                 ["%.2f" % v for v in each], x, min(each)))
+    far = L.clear(L.Bow(*FAR[:3]), *FAR[3:])
+    for who, (x, best) in (("the kernel", o["clears"][-1]), ("letters.py", far)):
+        if x != 1.0 or not 0.0 <= best <= 0.12 + 1e-12:
+            bad.append("%s leaves a name at strength %.3f (begins at %.3f) although its line holds a clear place nine steps from where it began" % (who, x, best))
     moved = weak = 0
     for (p0, p1, p2, w, h, g, s, ln, ms, rc), (x, best) in zip(Q["clears"], o["clears"]):
         bow = L.Bow(p0, p1, p2)
@@ -553,6 +567,73 @@ def t_the_game_asks_the_rules(f):
     return bad
 
 
+def cost_row_of(source, lay):
+    """The "cost" row that prove_world_names_live.py, with this text, prints for a game whose Report() says that a frame with the
+    camera still takes 0.010 ms and the last frame that laid the letters took `lay` ms (None: Report() has no lay=)."""
+    mod = types.ModuleType("prove_under_check")
+    mod.__file__ = PROVE
+    exec(compile(source, PROVE, "exec"), mod.__dict__)
+
+    class GameSays(RuntimeError):
+        pass
+
+    class Game:
+        def __init__(self, folder=None):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def call(self, tool, **params):
+            return {"result": "on=True names=53 letters=100 game=0 ms=0.010%s for=(620) | 53 names, 0 of them with no row" % (
+                "" if lay is None else " lay=%.3f" % lay)}
+
+        def regions(self):
+            return []
+
+        def look(self, *a, **k):
+            pass
+
+        def picture(self, path):
+            return path
+
+    fake = types.ModuleType("game")
+    fake.Game, fake.GameSays, fake.use_game = Game, GameSays, lambda name: None
+    mod.time = types.SimpleNamespace(sleep=lambda s: None)
+    mod.changed = lambda a, b: 0.0
+    saved, argv = sys.modules.get("game"), sys.argv
+    out = io.StringIO()
+    try:
+        sys.modules["game"] = fake
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(out):
+            sys.argv = ["prove_world_names_live.py", "--game", "none", "--pictures", tmp, "--only", "checks"]
+            mod.main()
+    finally:
+        sys.argv = argv
+        if saved is None:
+            sys.modules.pop("game", None)
+        else:
+            sys.modules["game"] = saved
+    return next((l for l in out.getvalue().splitlines() if l.split()[1:2] == ["cost"]), "no cost row")
+
+
+def t_the_cost_is_that_of_a_laying_frame(f):
+    """The live cost row reads the frame that lays the letters again, not the frames with the camera still, and the game keeps that
+    time apart from its running mean."""
+    bad = []
+    for lay, want in ((30.0, "FAIL"), (0.5, "PASS"), (None, "UNMEASURED")):
+        row = cost_row_of(f["prove"], lay)
+        if row.split()[0] != want:
+            bad.append("a frame that lays the letters takes %s ms: the cost row must read %s, and reads: %s" % (lay, want, row))
+    g = f[GAME]
+    if '" lay=" + layMs.ToString(' not in g or "if (laid) layMs = ms;" not in g or not re.search(r"Letters\(pl,[^;]*;\s*laid = true;", g):
+        bad.append("RM_WorldNames.cs does not report as lay= the time of the last frame that ran Letters(), not smoothed")
+    return bad
+
+
 def t_switch_and_size_in_mod_settings(f):
     """Mod Settings has a switch and a size for the names; both are saved, both go back on a reset, and the default is what ships."""
     m, g = f[MOD], f[GAME]
@@ -632,6 +713,7 @@ KERNEL_MUTANTS = (
     (t_fades_at_the_edge_and_on_marks, "return Smooth(horizon + 0.18 * room, horizon + 0.40 * room, facing);", "return 1.0;"),
     (t_fades_at_the_edge_and_on_marks, "return Smooth(horizon + 0.18 * room, horizon + 0.40 * room, facing);", "return Smooth(horizon + 0.10 * room, horizon + 0.28 * room, facing);"),
     (t_fades_at_the_edge_and_on_marks, "double at = start + ((k & 1) == 1 ? 1 : -1) * ((k + 1) / 2) * step;", "double at = start;"),
+    (t_fades_at_the_edge_and_on_marks, "k <= 32", "k <= 16"),
     (t_fades_at_the_edge_and_on_marks, "if (s > most) { most = s; best = at; }", "if (s < most || most < 0.0) { most = s; best = at; }"),
     (t_fades_at_the_edge_and_on_marks, "least = Math.Min(least, ByMark(Math.Sqrt(dx * dx + dy * dy + dz * dz), reach));", "least = Math.Max(0.0, ByMark(Math.Sqrt(dx * dx + dy * dy + dz * dz), reach));"),
     (t_fades_at_the_edge_and_on_marks, "SealShare = 0.020", "SealShare = 0.0"),
@@ -672,7 +754,7 @@ def main():
         stamped = [e for e in (json.loads(line) for line in fh if line.strip()) if "tiles" in e and "regions" in e]
     arc = p.geom.mean_tile_arc() if callable(p.geom.mean_tile_arc) else p.geom.mean_tile_arc
     f.update(names=read(os.path.join(NAMES, "names.xml")), letters=read(os.path.join(NAMES, "letters.xml")), regions=read(os.path.join(SPEC, "regions.csv")),
-             planet=({t: tuple(float(x) for x in p.geom.vec[t]) for t in p.tiles}, region, p.geom.neighbours), tile_arc=math.radians(arc), dump=p, labels=labels, region_names=region, list=stamped)
+             prove=read(PROVE), planet=({t: tuple(float(x) for x in p.geom.vec[t]) for t in p.tiles}, region, p.geom.neighbours), tile_arc=math.radians(arc), dump=p, labels=labels, region_names=region, list=stamped)
     for name, path in (("shaderdef", os.path.join(SHADERS, "Defs", "ShaderDefs", "RM_WorldNames.xml")), ("frag", os.path.join(SHADERS, "Shaders", "RM_WorldNames.frag.glsl"))):
         f[name] = read(path) if os.path.exists(path) else ""
     with open(os.path.join(NAMES, "letters.dds"), "rb") as fh:
@@ -683,7 +765,7 @@ def main():
     bad = []
     on_kernel = (t_bow_runs_through_its_places, t_tops_to_the_north, t_laid_as_the_page_says, t_gone_from_orbit, t_small_names_wait, t_fades_at_the_edge_and_on_marks)
     on_files = (t_the_names_are_the_plan, t_each_name_lies_on_its_land, t_letters_fit_their_land, t_every_letter_is_on_the_sheet, t_stamp_gives_each_tile_its_name,
-                t_the_game_asks_the_rules, t_switch_and_size_in_mod_settings, t_wired_and_shipped)
+                t_the_game_asks_the_rules, t_the_cost_is_that_of_a_laying_frame, t_switch_and_size_in_mod_settings, t_wired_and_shipped)
     planted = 0
     try:
         f["shipped"] = shipped(os.path.join(REPO, "src"), where)
@@ -738,6 +820,8 @@ def file_mutants(f):
         (t_the_game_asks_the_rules, GAME, f[GAME].replace("K.ByHeight(", "1f - Mathf.InverseLerp(800f, 1000f, ")),
         (t_the_game_asks_the_rules, GAME, f[GAME].replace("K.Clear(", "Whole(")),
         (t_every_letter_is_on_the_sheet, GAME, f[GAME].replace("new Vector4(uv.x, 1f - uv.y, uv.z, 1f - uv.w)", "uv")),
+        (t_the_cost_is_that_of_a_laying_frame, "prove", f["prove"].replace('get("lay"', 'get("ms"')),
+        (t_the_cost_is_that_of_a_laying_frame, GAME, f[GAME].replace("if (laid) layMs = ms;", "layMs = ms;")),
         (t_switch_and_size_in_mod_settings, MOD, f[MOD].replace('Scribe_Values.Look(ref worldNamesSize, "worldNamesSize", 1f);', "")),
         (t_switch_and_size_in_mod_settings, MOD, f[MOD].replace("public static bool worldNames = true;", "public static bool worldNames = false;")),
         (t_wired_and_shipped, LOOK, f[LOOK].replace("RM_WorldNames.Patch(harmony);", "")),

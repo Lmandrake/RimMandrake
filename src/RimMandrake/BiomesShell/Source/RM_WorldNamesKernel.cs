@@ -95,7 +95,7 @@ namespace RimMandrake.Biomes
             double own = 0.0;
             for (int i = 0; i < widths.Length; i++) own += widths[i];
             double room = Math.Max(0.0, length - (own * height + gap * Math.Max(0, widths.Length - 1))), step = Math.Max(height, room / 16.0), most = -1.0;
-            for (int k = 0; k <= 16; k++)
+            for (int k = 0; k <= 32; k++)          // 16 steps each way: a step is at least room / 16, so the whole line is searched from any start
             {
                 double at = start + ((k & 1) == 1 ? 1 : -1) * ((k + 1) / 2) * step;
                 if (k > 0 && (at < 0.0 || at > room)) continue;

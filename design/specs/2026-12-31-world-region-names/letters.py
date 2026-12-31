@@ -134,7 +134,7 @@ def clear(bow, widths, height, gap, start, length, marks, reach):
     room = max(0.0, length - run)
     step = max(height, room / 16.0)
     most, best = -1.0, start
-    for k in range(17):
+    for k in range(33):          # 16 steps each way: a step is at least room / 16, so the whole line is searched from any start
         at = start + (1 if k & 1 else -1) * ((k + 1) // 2) * step
         if k > 0 and (at < 0.0 or at > room):
             continue

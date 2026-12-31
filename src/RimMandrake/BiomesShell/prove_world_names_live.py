@@ -7,7 +7,8 @@
   gone-from-orbit               letters at camera height 800 and 910, none at 1000 and over.
   switch-changes-the-picture    off: another picture; on again: the first picture, with the clock of the seas held.
   size-changes-the-picture      the size at 160%: another picture; at 100% again: the first picture.
-  cost                          what our drawing takes on the processor in a frame, the whole planet in view.
+  cost                          what our drawing takes on the processor in a frame that lays the letters again (the camera moved), the
+                                whole planet in view.
 
 It needs a game with pictures and our planet loaded. It writes nothing to the planet. The caller holds the game:
     python3 src/RimMandrake/rimflow/game_lock.py run <game> --for "names proof" -- \\
@@ -145,8 +146,11 @@ def main():
                     ms = []
                     for i in range(8):                       # the camera turns a little each time, so the letters are laid again
                         look(tile_of["The Anvil" if i % 2 else "Dune Sea"], 620)
-                        ms.append(float(report()[1].get("ms", "nan")))
-                    row("cost", "our drawing in a frame, eight readings: most %.3f ms (the bar is %.1f)" % (max(ms), COST_MS), max(ms) <= COST_MS)
+                        ms.append(float(report()[1].get("lay", "-1")))      # not ms=: its mean is that of the frames with the camera still
+                    if min(ms) < 0:
+                        row("cost", "the mod gave no time of a frame that laid the letters (lay= of Report)", None)
+                    else:
+                        row("cost", "our drawing in a frame that lays the letters, eight readings: most %.3f ms (the bar is %.1f)" % (max(ms), COST_MS), max(ms) <= COST_MS)
             finally:
                 for call in ((OURS, "Switch", "on", "true"), (OURS, "Switch", "size", "1"), (SEA, "Switch", "clock", "-1")):
                     try:

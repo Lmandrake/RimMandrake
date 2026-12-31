@@ -32,6 +32,8 @@ namespace RimMandrake.Biomes
         public static float plainHeight = 1.1f, plainGap = 0.38f;      // a region with no row: tile widths, letter heights
         public static string state = "not asked yet";
         public static float frameMs;
+        public static float layMs = -1f;              // the last frame that laid the letters again, not smoothed; under 0: none yet
+        static bool laid;
         static bool failed;
 
         static readonly Color DarkInk = Rgb(46, 30, 18), DarkSea = Rgb(20, 52, 62), LightInk = Rgb(226, 212, 180), LightSea = Rgb(178, 200, 216);
@@ -84,6 +86,7 @@ namespace RimMandrake.Biomes
                 foreach (WorldFeatureTextMesh t in texts) if (t != null && t.Active) game++;
             }
             return "on=" + On + " names=" + names.Count + " letters=" + drawnLetters + " game=" + game + " ms=" + frameMs.ToString("0.000", CultureInfo.InvariantCulture)
+                + " lay=" + layMs.ToString("0.000", CultureInfo.InvariantCulture)
                 + " for=" + drawnFor.ToString("0.###") + " | " + state;
         }
 
@@ -121,9 +124,12 @@ namespace RimMandrake.Biomes
         {
             if (!On || WorldRendererUtility.WorldBackgroundNow || Find.World == null || !Find.PlaySettings.showWorldFeatures) return;
             long start = System.Diagnostics.Stopwatch.GetTimestamp();
+            laid = false;
             try { Draw(); }
             catch (Exception e) { Fail("the names of lands and seas cannot be drawn", e); }
-            frameMs = Mathf.Lerp(frameMs, (System.Diagnostics.Stopwatch.GetTimestamp() - start) * 1000f / System.Diagnostics.Stopwatch.Frequency, 0.05f);
+            float ms = (System.Diagnostics.Stopwatch.GetTimestamp() - start) * 1000f / System.Diagnostics.Stopwatch.Frequency;
+            if (laid) layMs = ms;
+            frameMs = Mathf.Lerp(frameMs, ms, 0.05f);
         }
 
         // ---------------------------------------------------------------- the files
@@ -267,6 +273,7 @@ namespace RimMandrake.Biomes
             {
                 drawnFor = key; drawnFrom = from; drawnInk = RM_WorldLookNames.Version;
                 Letters(pl, origin, from / height, height, radius, span, size, byHeight);
+                laid = true;
             }
             if (drawnLetters > 0) Graphics.DrawMesh(mesh, Vector3.zero, Quaternion.identity, mat, WorldCameraManager.WorldLayer);
         }
