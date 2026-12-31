@@ -1,8 +1,8 @@
 # project: RimUtinni/MenuShell/Source/RimUtinni.MenuShell.csproj
-# dll: 69ad4b539750ab39e6f3cee45872b0a693119c560f5beafd257dc259eda0d7d8
-0de06d377737f087a42702493d6c3be42045396450a9dc978045ce6f047128da ../../../RimMandrake/_Shared/Skin/SkinHome.cs
+# dll: 7bc4d09fd31db4eff5b8afa96dfa6446c5ad118591972dff5566c74acb5b58c0
 1477cbba0ae8d933ac91f75340163aeac9ddac9befb6c03fc8142f793e93dec2 ../../../RimMandrake/_Shared/HarmonyResilience/PatchApplier.cs
 28477b7ceeeb7e1b65406a88160919447409e41d26891b1278de9f9e3dd5f37e ../../../RimMandrake/_Shared/SettingsKit/SettingsKitCore.cs
+3fb11da43d3bab53465e913262f804c133802c0fdabaf48873c0959133e07a22 ../../../RimMandrake/_Shared/Skin/SkinHome.cs
 82ee5a2461bc25c69c484212ae331a8f8344329332e2109b9a9458eb00fc6559 MenuShellMod.cs
 9edad27aa17738e4ad4b3babd039772d0c7265cf83a55b29b62438816c3a0dd9 SkinReach.cs
 d6ec4adcaa1ab98bad5a13ce3de55647b8dfa863cfb759407b099a4ad0c0f453 ../../../RimMandrake/_Shared/SettingsKit/SettingsKitDrawer.cs

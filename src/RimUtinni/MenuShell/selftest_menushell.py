@@ -63,8 +63,46 @@ def sub(rel, old, new):
     return go
 
 
+def _paint_pixel(rel, xy, rgba):
+    def go(d):
+        from PIL import Image
+        p = os.path.join(d, rel)
+        im = Image.open(p).convert("RGBA")
+        im.putpixel(xy, rgba)
+        im.save(p)
+    return go
+
+
+def _corrupt_byte(rel):
+    def go(d):
+        p = os.path.join(d, rel)
+        data = open(p, "rb").read()
+        open(p, "wb").write(data + b"\x00")
+    return go
+
+
+def _test_sync_repairs_meta():
+    tmp = tempfile.mkdtemp()
+    dst = os.path.join(tmp, "MenuShell")
+    shutil.copytree(HERE, dst, ignore=shutil.ignore_patterns("__pycache__", "_artsrc"))
+    try:
+        sub("RimThemes/Utinni Shell/meta.xml",
+            "<Widgets.WindowBGBorderColor>(150,160,175)",
+            "<Widgets.WindowBGBorderColor>(151,160,175)")(dst)
+        before = run(dst)
+        spec = importlib.util.spec_from_file_location("sh_sync_%d" % id(dst), os.path.join(dst, "skin_home.py"))
+        sh = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sh)
+        changed = sh.sync(dst)
+        after = run(dst)
+        return before, changed, after
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
-    check("shipped: every component PASS", run(HERE) == ["PASS", "PASS", "PASS"], run(HERE))
+    shipped = run(HERE)
+    check("shipped: every component PASS", shipped == ["PASS", "PASS", "PASS"], shipped)
     bg = "Defs/BackgroundImageDefs.xml"
     for name, edit, want in (
             ("an unguarded background def reddens the defs component",
@@ -91,6 +129,8 @@ def main():
             ("a RimThemes colour that differs from the home reddens the theme component",
              sub("RimThemes/Utinni Shell/meta.xml", "<Widgets.WindowBGBorderColor>(150,160,175)", "<Widgets.WindowBGBorderColor>(151,160,175)"),
              ["PASS", "PASS", "FAIL"]),
+            ("a RimThemes button picture that differs from the home reddens it",
+             _corrupt_byte("RimThemes/Utinni Shell/Textures/Widgets.ButtonBGAtlas.png"), ["PASS", "PASS", "FAIL"]),
             ("a <game> line that asks for a colour the home does not name reddens it",
              sub("Textures/Skin/skin.xml", "<colour>plateChosen</colour>", "<colour>plateGone</colour>"), ["PASS", "PASS", "FAIL"]),
             ("a home picture that is missing reddens it",
@@ -98,10 +138,17 @@ def main():
             ("a face that does not reach under the frame's band reddens it",
              sub("Textures/Skin/skin.xml", "<windowFaceInset>8</windowFaceInset>", "<windowFaceInset>12</windowFaceInset>"),
              ["PASS", "PASS", "FAIL"]),
+            ("a frame that covers the 18 px Window.Margin content corner reddens it",
+             _paint_pixel("Textures/UI/RUT_Skin/WindowFrame.png", (18, 18), (30, 35, 33, 255)),
+             ["PASS", "PASS", "FAIL"]),
             ("a home that is not XML reddens it",
              sub("Textures/Skin/skin.xml", "</Skin>", "</Skinn>"), ["PASS", "PASS", "FAIL"])):
         got = planted(edit)
         check(name, got == want, got)
+    before, changed, after = _test_sync_repairs_meta()
+    check("skin_home.sync repairs a drifted RimThemes colour",
+          before == ["PASS", "PASS", "FAIL"] and changed == 1 and after == ["PASS", "PASS", "PASS"],
+          (before, changed, after))
     print("%s: %d failure(s)" % ("FAIL" if FAILS else "OK", len(FAILS)))
     return 1 if FAILS else 0
 

@@ -35,7 +35,7 @@ S = 4  # supersampling
 def shape(inset):
     """The window's outline, `inset` px inside the edge, with the two cut corners (in px of the atlas)."""
     a, b = inset, SIZE - inset
-    c = CUT + inset * 0.41  # keeps the band's width along the diagonal
+    c = CUT + inset * (2 ** 0.5 - 2)  # 2*inset + c = CUT + inset*sqrt(2): keeps band width along the 45-deg diagonal
     return [(a + c, a), (b, a), (b, b - c), (b - c, b), (a, b), (a, a + c)]
 
 

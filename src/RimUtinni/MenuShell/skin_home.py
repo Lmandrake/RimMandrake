@@ -3,11 +3,12 @@
 writer of the RimThemes theme's colours from it. Page: design/specs/2026-12-31-jawa-interface/one_skin.md.
 
     python3 skin_home.py check     one line for each fault; exit 1 when there is one
-    python3 skin_home.py sync      write the home's colours and button pictures into the RimThemes theme
+    python3 skin_home.py sync      write the home's colours into the RimThemes theme's meta.xml
     python3 skin_home.py css       print the colours as CSS variables (for a mock page)
 
 Danger guarded: two homes. The RimThemes theme folder keeps its own copy of some colours and pictures (RimThemes
-reads only its own files), so `check` fails when a copy differs from the home, and `sync` makes the copies again.
+reads only its own files), so `check` fails when a copy differs from the home; `sync` rewrites the meta.xml colours
+and `_artsrc/gen_skin.py` copies the button pictures.
 """
 import os
 import re
@@ -127,6 +128,8 @@ def check(mod_dir=HERE):
                            % (home["numbers"].get("windowFaceInset", 0), band))
             if band > 18:
                 bad.append("the frame's band is %d px: over 18 px it covers a window's content (Window.Margin)" % band)
+            elif im.width > 36 and im.crop((18, 18, im.width - 18, im.height - 18)).getchannel("A").getextrema()[1] >= 200:
+                bad.append("windowFrame paints opaque pixels inside the 18 px Window.Margin content area")
     meta_path = os.path.join(mod_dir, THEME, "meta.xml")
     if os.path.isfile(meta_path):
         meta = ET.parse(meta_path).getroot()

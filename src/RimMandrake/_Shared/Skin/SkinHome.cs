@@ -40,6 +40,9 @@ namespace RimMandrake.Shared
 		public const string RelPath = "Textures/Skin/skin.xml";
 
 		private static bool loaded;
+		private static string source;
+		private static string problem;
+		private static string name;
 		private static readonly Dictionary<string, Color> colours = new Dictionary<string, Color>();
 		private static readonly Dictionary<string, string> texturePaths = new Dictionary<string, string>();
 		private static readonly Dictionary<string, float> numbers = new Dictionary<string, float>();
@@ -47,13 +50,34 @@ namespace RimMandrake.Shared
 		private static readonly List<SkinFieldSet> game = new List<SkinFieldSet>();
 
 		/// <summary>Full path of the file that was read; null when no running mod carries one.</summary>
-		public static string Source { get; private set; }
+		public static string Source
+		{
+			get
+			{
+				Load();
+				return source;
+			}
+		}
 
 		/// <summary>Why the file that was found could not be used; null when it was read, or when there is none.</summary>
-		public static string Problem { get; private set; }
+		public static string Problem
+		{
+			get
+			{
+				Load();
+				return problem;
+			}
+		}
 
 		/// <summary>The look's own name, from &lt;name&gt;; null with no file.</summary>
-		public static string Name { get; private set; }
+		public static string Name
+		{
+			get
+			{
+				Load();
+				return name;
+			}
+		}
 
 		/// <summary>True when a file was found and read.</summary>
 		public static bool Present
@@ -61,7 +85,7 @@ namespace RimMandrake.Shared
 			get
 			{
 				Load();
-				return Source != null && Problem == null;
+				return source != null && problem == null;
 			}
 		}
 
@@ -176,22 +200,23 @@ namespace RimMandrake.Shared
 				{
 					return;
 				}
-				Source = path;
+				source = path;
 				Read(File.ReadAllText(path));
 			}
 			catch (Exception e)
 			{
-				Problem = e.GetType().Name + ": " + e.Message;
+				problem = e.GetType().Name + ": " + e.Message;
 			}
-			if (Problem != null)
+			if (problem != null)
 			{
 				Clear();
-				Log.Error("[SkinHome] " + path + " cannot be read, so the game keeps its own look: " + Problem);
+				Log.Error("[SkinHome] " + path + " cannot be read, so the game keeps its own look: " + problem);
 			}
 		}
 
 		private static void Clear()
 		{
+			name = null;
 			colours.Clear();
 			texturePaths.Clear();
 			numbers.Clear();
@@ -207,7 +232,7 @@ namespace RimMandrake.Shared
 			XmlElement root = doc.DocumentElement;
 			if (root == null || root.Name != "Skin")
 			{
-				Problem = "the root element is not <Skin>";
+				problem = "the root element is not <Skin>";
 				return;
 			}
 			foreach (XmlNode n in root.ChildNodes)
@@ -219,7 +244,7 @@ namespace RimMandrake.Shared
 				switch (n.Name)
 				{
 					case "name":
-						Name = n.InnerText.Trim();
+						name = n.InnerText.Trim();
 						break;
 					case "colours":
 						foreach (XmlNode c in n.ChildNodes)
@@ -231,7 +256,7 @@ namespace RimMandrake.Shared
 							Color col;
 							if (!TryParseColour(c.InnerText, out col))
 							{
-								Problem = "colour <" + c.Name + "> is not r,g,b or r,g,b,a (0 to 255): '" + c.InnerText + "'";
+								problem = "colour <" + c.Name + "> is not r,g,b or r,g,b,a (0 to 255): '" + c.InnerText + "'";
 								return;
 							}
 							colours[c.Name] = col;
@@ -256,7 +281,7 @@ namespace RimMandrake.Shared
 							float v;
 							if (!float.TryParse(t.InnerText.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out v))
 							{
-								Problem = "number <" + t.Name + "> is not a number: '" + t.InnerText + "'";
+								problem = "number <" + t.Name + "> is not a number: '" + t.InnerText + "'";
 								return;
 							}
 							numbers[t.Name] = v;
@@ -285,7 +310,7 @@ namespace RimMandrake.Shared
 							int kinds = (set.colour != null ? 1 : 0) + (set.texture != null ? 1 : 0) + (set.solid != null ? 1 : 0);
 							if (set.field.NullOrEmpty() || kinds != 1)
 							{
-								Problem = "a <game> line needs one <field> and one of <colour>, <texture>, <solid>: '" + li.InnerXml + "'";
+								problem = "a <game> line needs one <field> and one of <colour>, <texture>, <solid>: '" + li.InnerXml + "'";
 								return;
 							}
 							game.Add(set);
@@ -299,12 +324,12 @@ namespace RimMandrake.Shared
 				string colourName = set.colour ?? set.solid;
 				if (colourName != null && !colours.ContainsKey(colourName))
 				{
-					Problem = "<game> field " + set.field + " asks for colour '" + colourName + "', which <colours> does not name";
+					problem = "<game> field " + set.field + " asks for colour '" + colourName + "', which <colours> does not name";
 					return;
 				}
 				if (set.texture != null && !texturePaths.ContainsKey(set.texture))
 				{
-					Problem = "<game> field " + set.field + " asks for texture '" + set.texture + "', which <textures> does not name";
+					problem = "<game> field " + set.field + " asks for texture '" + set.texture + "', which <textures> does not name";
 					return;
 				}
 			}
