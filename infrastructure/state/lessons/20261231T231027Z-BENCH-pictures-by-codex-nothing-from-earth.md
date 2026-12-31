@@ -1,0 +1,1 @@
+Pictures by Codex: 'nothing from Earth' in the order is not enough. Of 17 signs, 4 still held an Earth thing (fern, radio mast, tail of an airliner, beetle). Ask a fresh judge of each sign 'what is this on Earth?' before the picture goes into the mod.

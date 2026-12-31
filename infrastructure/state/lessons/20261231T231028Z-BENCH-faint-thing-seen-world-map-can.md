@@ -1,0 +1,1 @@
+A faint thing seen on the world map can have two sources (the rubble of the belt and the asteroids). After a fix, look at the same place and camera where the fault was seen, not at another view of the same sea.

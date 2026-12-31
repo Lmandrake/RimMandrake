@@ -966,6 +966,16 @@
     "made_of_land": false
    }
   ],
+  "RUT_Landmark_Kiln": [
+   {
+    "sheet": "RM_Landforms_C",
+    "cell": 6,
+    "form": "meteor_crater",
+    "keeps_own_colour": false,
+    "coast": false,
+    "made_of_land": true
+   }
+  ],
   "RUT_Lightfall": [
    {
     "sheet": "RM_Landforms_B",

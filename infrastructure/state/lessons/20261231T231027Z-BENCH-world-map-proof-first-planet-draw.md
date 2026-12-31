@@ -1,0 +1,1 @@
+World map proof: the first planet draw after a load can hold the bridge for more than 60 s; wait for one answered call after a load before the first picture, or the proof reads a timeout as a fault of the mod.

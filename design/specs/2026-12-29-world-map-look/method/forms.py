@@ -38,7 +38,7 @@ LANDMARKS = {   # most frequent first; the numbers are the tiles of the user's p
  'Lake': 'lake crescent_lake', 'LakeWithIsland': 'pool_islands', 'LakeWithIslands': 'pool_islands', 'Pond': 'pool_round three_ponds', 'Wetland': 'reed_ponds', 'LavaFlow': 'lava_lake',
  'Cove': 'bay', 'Fjord': 'harbor',
  # our own places that had none (the Conductor, 2026-12-31: no flat old icon on any look but Today)
- 'RUT_Lightfall': 'chasm', 'RUT_ShadowedOverhang': 'chasm gorge', 'RUT_LightlessSink': 'hollow', 'RUT_ColdLavaTube': 'cave_a cave_b', 'RUT_AshfallSpire': 'jagged_a',
+ 'RUT_Landmark_Kiln': 'meteor_crater', 'RUT_Lightfall': 'chasm', 'RUT_ShadowedOverhang': 'chasm gorge', 'RUT_LightlessSink': 'hollow', 'RUT_ColdLavaTube': 'cave_a cave_b', 'RUT_AshfallSpire': 'jagged_a',
  'RUT_Slough_GelatinousBreach': 'flesh_pits', 'RM_Geo_BlackStair': 'cliffs_a cliffs_b', 'RM_Geo_SaltKnolls': 'jagged_b', 'RM_Geo_StarfallRim': 'crater', 'RM_Geo_Hullbed': 'complex',
  'RM_Geo_ChalkStep': 'cliffs_a', 'RM_Geo_ColdstoneShield': 'crevasse',
 }
