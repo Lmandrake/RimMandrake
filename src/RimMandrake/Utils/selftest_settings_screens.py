@@ -668,6 +668,7 @@ MODS = {
         "Wreck fields (WORLDGEN-AFFECTING)": "NewMapsOnly",
         "Fresh wreck falls": "NextPulse",
         "Wreck hazards": "Now",
+        "Old Earth scenery of the game": "NewMapsOnly",
     }, ()),
     "Visibility": ("RM_VisibilityMod.cs", "Visibility.csproj", {
         "Colony Visibility raid scaling": "NextPulse",

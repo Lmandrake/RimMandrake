@@ -113,7 +113,7 @@ class Game:
                                 "--timeout", str(_s)], cwd=UTILS, capture_output=True, text=True, timeout=_s + 120, stdin=subprocess.DEVNULL)
             if "{" in p.stdout or "UtilAcceptVsock" not in p.stdout + p.stderr:
                 break
-            time.sleep(3)       # WSL lost the call before python.exe began: it never reached the game
+            time.sleep(3)       # wait-for: WSL to take a call again; it lost this one before python.exe began
         at = p.stdout.find("{")
         if at < 0:
             raise RuntimeError("%s gave no answer: %s" % (tool, (p.stdout + p.stderr)[-300:]))
@@ -127,10 +127,23 @@ class Game:
         return r.get("result") or ""
 
     def switch(self, on):
-        for f in SWITCHES:
-            r = self.call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=f, value="true" if on else "false")
+        self.put({f: "true" if on else "false" for f in SWITCHES})
+
+    def put(self, values):
+        for f, v in values.items():
+            # restore-check: ok main() reads both switches before the first case and puts them back in a finally
+            r = self.call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=f, value=v)
             if not r.get("success"):
                 raise RuntimeError("the switch %s did not move: %s" % (f, r.get("message")))
+
+    def switches(self):
+        out = {}
+        for f in SWITCHES:
+            r = self.call("jawa/mod_settings_field", typeName=SETTINGS, action="get", field=f)
+            if not r.get("success"):
+                raise RuntimeError("the switch %s was not read: %s" % (f, r.get("message")))
+            out[f] = str(r["value"]).lower()
+        return out
 
     def errors(self):
         with open(self.log, encoding="utf-8", errors="replace") as fh:
@@ -196,31 +209,34 @@ def main():
     cases = [c for c in cases if not words or any(w[1:] == c["name"] if w[0] == "=" else w in c["name"] for w in words)]
     out = json.load(open(a.out)) if os.path.exists(a.out) else {}
     tile = {"Surface": st["tile"] + 300, "Orbit": 11}
-    for c in cases:
-        runs = [("before", False), ("after", True)] if a.both else [("after", True)]
-        if a.off:
-            runs = [("after", False)]
-        for key, on in runs:
-            try:
-                g.switch(on)
-                tile_now, layer, prepare = quest_site(g, c) if c["kind"] == "quest" else stage(g, c, tile)
-                c[key], c[key + "_where"], c[key + "_s"], new = one_map(g, tile_now, layer, a.size, prepare,
-                    (lambda k=key: c.__setitem__(k + "_quest", quest_state(g, c["site"]))) if c["kind"] == "quest" else None)
-                c[key + "_errors"] = new
-            except Exception as e:          # noqa: BLE001 - one case that fails says so and the rest run
-                c.setdefault("why", "%s: %s" % (key, str(e)[:240]))
-                c[key] = None
-        was = c.get("before_errors", [])
-        c["errors"] = sorted({e for e in c.get("after_errors", []) if e not in was})
-        c["verdict"], c["reason"] = verdict(c, kept, also)
-        b = sum(litter_on(c["before"], kept, also).values()) if c.get("before") else "-"
-        n = sum(litter_on(c["after"], kept, also).values()) if c.get("after") is not None else "-"
-        ours = {k: v for k, v in (c.get("after") or {}).items() if "Wreck" in k and k.startswith(("RM_", "RSW_", "RUT_"))}
-        stay = {k: v for k, v in (c.get("after") or {}).items() if k in kept}
-        print("%-10s %-48s before %-4s after %-4s ours %s kept %s %s" % (c["verdict"], c["name"], b, n, ours, stay, c["reason"]), flush=True)
-        out[c["name"]] = c
-        json.dump(out, open(a.out, "w"), indent=1)
-    g.switch(True)
+    prior = g.switches()
+    try:
+        for c in cases:
+            runs = [("before", False), ("after", True)] if a.both else [("after", True)]
+            if a.off:
+                runs = [("after", False)]
+            for key, on in runs:
+                try:
+                    g.switch(on)
+                    tile_now, layer, prepare = quest_site(g, c) if c["kind"] == "quest" else stage(g, c, tile)
+                    c[key], c[key + "_where"], c[key + "_s"], new = one_map(g, tile_now, layer, a.size, prepare,
+                        (lambda k=key: c.__setitem__(k + "_quest", quest_state(g, c["site"]))) if c["kind"] == "quest" else None)
+                    c[key + "_errors"] = new
+                except Exception as e:          # noqa: BLE001 - one case that fails says so and the rest run
+                    c.setdefault("why", "%s: %s" % (key, str(e)[:240]))
+                    c[key] = None
+            was = c.get("before_errors", [])
+            c["errors"] = sorted({e for e in c.get("after_errors", []) if e not in was})
+            c["verdict"], c["reason"] = verdict(c, kept, also)
+            b = sum(litter_on(c["before"], kept, also).values()) if c.get("before") else "-"
+            n = sum(litter_on(c["after"], kept, also).values()) if c.get("after") is not None else "-"
+            ours = {k: v for k, v in (c.get("after") or {}).items() if "Wreck" in k and k.startswith(("RM_", "RSW_", "RUT_"))}
+            stay = {k: v for k, v in (c.get("after") or {}).items() if k in kept}
+            print("%-10s %-48s before %-4s after %-4s ours %s kept %s %s" % (c["verdict"], c["name"], b, n, ours, stay, c["reason"]), flush=True)
+            out[c["name"]] = c
+            json.dump(out, open(a.out, "w"), indent=1)
+    finally:
+        g.put(prior)
     v = [c["verdict"] for c in cases]
     print("%d PASS, %d FAIL, %d UNMEASURED of %d" % (v.count("PASS"), v.count("FAIL"), v.count("UNMEASURED"), len(v)))
     return 1 if "FAIL" in v else 2 if "UNMEASURED" in v or not v else 0
