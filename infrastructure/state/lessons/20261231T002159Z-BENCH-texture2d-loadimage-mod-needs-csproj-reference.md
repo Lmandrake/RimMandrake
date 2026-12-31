@@ -1,0 +1,1 @@
+Texture2D.LoadImage in a mod needs the csproj reference UnityEngine.ImageConversionModule, and RimWorld 1.7 drops the mip levels of such a texture, so a far object is speckled: copy the pixels into an own Texture2D with mipChain true

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The shader of the asteroids of the world map (design/specs/2026-12-30-asteroid-line/look.md). It works out for itself what lies before a rock (the
+     planet, the rings), so it tests no depth. -->
+<Defs>
+  <ShaderDef>
+    <defName>RM_WorldAsteroid</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldAsteroid.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldAsteroid.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthTest>false</depthTest>
+      <depthWrite>false</depthWrite>
+      <textureWrapOverrides>
+        <li>
+          <key>_Shape</key>
+          <value>Clamp</value>
+        </li>
+        <li>
+          <key>_Ground</key>
+          <value>Clamp</value>
+        </li>
+      </textureWrapOverrides>
+    </shaderProgram>
+  </ShaderDef>
+</Defs>

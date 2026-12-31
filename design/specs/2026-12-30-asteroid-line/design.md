@@ -1,6 +1,6 @@
 # The line of asteroids round the terminator: what it is and why these numbers
 
-The page of the code, its promises and its tests is `boundary.md` beside this page. The user's words stand there.
+The page of the code, its promises and its tests is `boundary.md` beside this page; how the asteroids look is `look.md`. The user's words stand there.
 
 ## What the game can do, and what this mod does
 

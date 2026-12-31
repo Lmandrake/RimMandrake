@@ -1,0 +1,1 @@
+The Slang shader compiler of RimWorld 1.7 reads a declaration list like 'float a = x, b = c < d ? e : f;' as a template and refuses the whole shader, and an OpenGL bench accepts it: write one declaration for each statement that holds '<'

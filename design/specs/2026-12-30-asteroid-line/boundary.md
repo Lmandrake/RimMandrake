@@ -9,7 +9,7 @@ The user, 2026-12-30: "Also, the asteroids should be shown to have been placed i
 artifically brought here. They should orbit around the terminator so that each of them has a day and night side that's fixed, just like the planet, though a
 few are out of that configuration (and it might not even be possible in Rimworld interface, not sure)."
 
-The design (how many, why, which stand out of place, what can move) is `design.md` beside this page.
+The design (how many, why, which stand out of place, what can move) is `design.md` beside this page. How they look on the world map is `look.md`.
 
 ## How it works
 

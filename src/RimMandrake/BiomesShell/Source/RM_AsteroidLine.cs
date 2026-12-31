@@ -128,6 +128,13 @@ namespace RimMandrake.Biomes
             return gap;
         }
 
+        /// <summary>False for an asteroid that has left the line. With no line on this planet none has.</summary>
+        public static bool InLine(WorldObject o)
+        {
+            Ring ring = On(o.Tile.Layer);
+            return ring == null || ring.line.Contains(o.Tile.tileId) || ring.kernel.OnRing(o.Tile.tileId);
+        }
+
         // ---------------------------------------------------------------- the patches
         static bool NewAsteroid(PlanetLayer layer, ref PlanetTile tile, ref bool __result)
         {
@@ -184,7 +191,7 @@ namespace RimMandrake.Biomes
                 if (ring == null) return;
                 int t = __instance.Tile.tileId;
                 RM_AsteroidLineDef def = Def;
-                string text = ring.line.Contains(t) || ring.kernel.OnRing(t) ? def.inLine : ring.kernel.SunHeight(t) > 0 ? def.outInSun : def.outInDark;
+                string text = InLine(__instance) ? def.inLine : ring.kernel.SunHeight(t) > 0 ? def.outInSun : def.outInDark;
                 __result = (__result + "\n" + text).Trim();
             }
             catch (Exception e)

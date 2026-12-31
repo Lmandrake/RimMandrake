@@ -54,6 +54,7 @@
     <Compile Include="RM_AsteroidLineKernel.cs" />
     <Compile Include="RM_AsteroidLine.cs" />
     <Compile Include="RM_WorldSettlements.cs" />
+    <Compile Include="RM_WorldAsteroids.cs" />
     <Compile Include="RM_WorldLookTable.cs" />
     <Compile Include="RM_WorldLooks.cs" />
     <Compile Include="RM_WorldLookPaths.cs" />
@@ -89,6 +90,10 @@
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
       <HintPath>$(RimWorldManaged)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>$(RimWorldManaged)\UnityEngine.ImageConversionModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.IMGUIModule">

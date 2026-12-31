@@ -68,6 +68,7 @@ namespace RimMandrake.Biomes
         static long townsDrawn;
         static bool townsOurs;                               // RM_WorldSettlements draws towns now, with their own windows
         static float townsNext;
+        static Vector3 ringUp;                               // the way that stands upright on the rings that are drawn
         static string lastBuild = "never built";
         static readonly AccessTools.FieldRef<WorldDrawLayer_Clouds, float> gameCloudShare = AccessTools.FieldRefAccess<WorldDrawLayer_Clouds, float>("opacity");
         static float cloudShare = 1f, cloudSpeed;            // how much of our clouds shows now
@@ -92,6 +93,15 @@ namespace RimMandrake.Biomes
             float s = 0f;
             foreach (KeyValuePair<RM_WorldEffectDef, Drawn> e in drawn) if (e.Key.shape == RM_WorldEffectDef.Shape.Towns && Shown(e.Key)) s = Mathf.Max(s, e.Key.strength * RM_BiomesSettings.worldEffectStrength);
             return s;
+        }
+
+        /// <summary>The way that stands upright on the rings, and in w their strength; 0 when they are not drawn. The asteroids lie behind their dust.</summary>
+        public static Vector4 RingsNow()
+        {
+            float s = 0f;
+            foreach (KeyValuePair<RM_WorldEffectDef, Drawn> e in drawn)
+                if (e.Key.shape == RM_WorldEffectDef.Shape.Rings && e.Value.meshes.Count > 0 && Shown(e.Key)) s = Mathf.Clamp01(e.Key.strength * RM_BiomesSettings.worldEffectStrength);
+            return new Vector4(ringUp.x, ringUp.y, ringUp.z, s);
         }
 
         // Our clouds stand for the game's own, so only one of the two is drawn.
@@ -410,6 +420,7 @@ namespace RimMandrake.Biomes
             if (!g.In(def.biomes).Contains(true)) return;
             const int parts = 192;
             Vector3 up = RingUp(RM_WorldPeaks.SubstellarDir().normalized), e = Vector3.Cross(Vector3.right, up).normalized, o = Vector3.Cross(up, e);
+            ringUp = up;
             var v = new List<Vector3>(); var place = new List<Vector4>(); var t = new List<int>();
             for (int i = 0; i <= parts; i++)
             {

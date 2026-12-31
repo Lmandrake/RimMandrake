@@ -1,0 +1,1 @@
+The game draws its clouds of the world map at render queue 3700 (WorldMaterials.Clouds), so anything of ours in orbit with a lower queue is washed out by clouds when RM_FxClouds is off: use a queue over 3700

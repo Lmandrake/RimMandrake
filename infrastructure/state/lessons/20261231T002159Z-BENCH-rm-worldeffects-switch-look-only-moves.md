@@ -1,0 +1,1 @@
+RM_WorldEffects.Switch('look', ...) only moves the world camera; when the planet view is not open nothing is drawn and a proof reads zero objects: open the planet first with g.look(0, 620, select=False)

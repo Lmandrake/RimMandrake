@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How the asteroids look on the world map, by the ore that is mined there. Page: design/specs/2026-12-30-asteroid-line/look.md.
+     shapes = numbers of the rocks of Tools/bake_asteroids.py: 0 potato, 1 two lobes, 2 shard, 3 great craters, 4 rubble, 5 scarps, 6 slab, 7 grooves,
+     8 and 9 with the plates and pipes of a ship in the stone, for the row of the machines alone (their ore is that metal).
+     An ore with no row takes the row with no ores and gives its own colour to the veins. -->
+<Defs>
+  <RimMandrake.Biomes.RM_AsteroidLookDef>
+    <defName>RM_AsteroidLook_Common</defName>
+    <label>common rock</label>
+    <stone>(0.47, 0.44, 0.41)</stone>
+    <ore>(0.52, 0.49, 0.45)</ore>
+    <much>0.4</much>
+    <shapes><li>0</li><li>1</li><li>3</li><li>4</li><li>7</li></shapes>
+  </RimMandrake.Biomes.RM_AsteroidLookDef>
+
+  <RimMandrake.Biomes.RM_AsteroidLookDef>
+    <defName>RM_AsteroidLook_Iron</defName>
+    <label>rusted iron</label>
+    <ores><li>MineableSteel</li></ores>
+    <stone>(0.56, 0.36, 0.27)</stone>
+    <ore>(0.40, 0.40, 0.43)</ore>
+    <much>1.0</much>
+    <shine>0.45</shine>
+    <shapes><li>5</li><li>2</li><li>3</li></shapes>
+  </RimMandrake.Biomes.RM_AsteroidLookDef>
+
+  <RimMandrake.Biomes.RM_AsteroidLookDef>
+    <defName>RM_AsteroidLook_Silver</defName>
+    <label>pale stone with silver</label>
+    <ores><li>MineableSilver</li></ores>
+    <stone>(0.66, 0.70, 0.76)</stone>
+    <ore>(0.96, 0.97, 1.0)</ore>
+    <much>1.0</much>
+    <shine>0.25</shine>
+    <shapes><li>3</li><li>7</li><li>0</li></shapes>
+  </RimMandrake.Biomes.RM_AsteroidLookDef>
+
+  <RimMandrake.Biomes.RM_AsteroidLookDef>
+    <defName>RM_AsteroidLook_Gold</defName>
+    <label>tawny stone with gold</label>
+    <ores><li>MineableGold</li></ores>
+    <stone>(0.56, 0.47, 0.35)</stone>
+    <ore>(1.0, 0.76, 0.30)</ore>
+    <much>1.0</much>
+    <shine>0.1</shine>
+    <shapes><li>0</li><li>1</li><li>6</li></shapes>
+  </RimMandrake.Biomes.RM_AsteroidLookDef>
+
+  <RimMandrake.Biomes.RM_AsteroidLookDef>
+    <defName>RM_AsteroidLook_Uranium</defName>
+    <label>black stone with uranium</label>
+    <ores><li>MineableUranium</li></ores>
+    <stone>(0.34, 0.34, 0.35)</stone>
+    <ore>(0.68, 0.86, 0.22)</ore>
+    <much>0.95</much>
+    <shine>0.15</shine>
+    <shapes><li>4</li><li>6</li><li>1</li></shapes>
+  </RimMandrake.Biomes.RM_AsteroidLookDef>
+
+  <RimMandrake.Biomes.RM_AsteroidLookDef>
+    <defName>RM_AsteroidLook_Jade</defName>
+    <label>grey-green stone with jade</label>
+    <ores><li>MineableJade</li></ores>
+    <stone>(0.39, 0.49, 0.43)</stone>
+    <ore>(0.32, 0.82, 0.56)</ore>
+    <much>1.0</much>
+    <shine>0.1</shine>
+    <shapes><li>7</li><li>4</li><li>0</li></shapes>
+  </RimMandrake.Biomes.RM_AsteroidLookDef>
+
+  <RimMandrake.Biomes.RM_AsteroidLookDef>
+    <defName>RM_AsteroidLook_Plasteel</defName>
+    <label>blue metal</label>
+    <ores><li>MineablePlasteel</li></ores>
+    <stone>(0.32, 0.45, 0.61)</stone>
+    <ore>(0.66, 0.82, 0.96)</ore>
+    <much>0.9</much>
+    <shine>0.6</shine>
+    <shapes><li>2</li><li>5</li><li>6</li></shapes>
+  </RimMandrake.Biomes.RM_AsteroidLookDef>
+
+  <RimMandrake.Biomes.RM_AsteroidLookDef>
+    <defName>RM_AsteroidLook_Machines</defName>
+    <label>dark stone with old machines in it</label>
+    <ores><li>MineableComponentsIndustrial</li></ores>
+    <stone>(0.42, 0.37, 0.33)</stone>
+    <ore>(0.42, 0.44, 0.48)</ore>
+    <much>1.0</much>
+    <shine>0.1</shine>
+    <shapes><li>8</li><li>9</li></shapes>
+  </RimMandrake.Biomes.RM_AsteroidLookDef>
+</Defs>

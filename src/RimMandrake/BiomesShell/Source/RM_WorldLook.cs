@@ -105,6 +105,7 @@ namespace RimMandrake.Biomes
                 RM_WorldLooks.Patch(harmony);
                 RM_WorldEffects.Patch(harmony);
                 RM_WorldSettlements.Patch(harmony);
+                RM_WorldAsteroids.Patch(harmony);
                 RM_WorldLookNames.Patch(harmony);
             }
             catch (Exception e)

@@ -103,6 +103,10 @@ namespace RimMandrake.Biomes
         // by, a worn metal seal from afar, a hologram with sign and name under the mouse. Off: the icons of the game. Looks only. At once.
         public static bool worldSettlements = true;
 
+        // ASTEROIDS (RM_WorldAsteroids.cs, his words of 2026-12-30: "Yes the asteroids should be made to look gorgeous and realistic, and they should have a
+        // day and night side for sure."): solid rocks in the light of the sun. Off: the icons of the game. Looks only. At once.
+        public static bool worldAsteroids = true;
+
         // SEA FACES (RM_WorldTerrainShader): each sea shows the face he picked on 2026-10-24. RimWorld 1.7's own ocean shader mixes
         // every sea of -320 m and deeper to one flat navy, and all four lie at -350 m. Looks only. Applies at once.
         public static bool worldSeaFaces = true;
@@ -167,6 +171,7 @@ namespace RimMandrake.Biomes
             worldEffects.Clear();
             worldEffectStrength = 1f;
             worldSettlements = true;
+            worldAsteroids = true;
             worldSeaFaces = true;
             worldBiomeDecals = true;
             worldSoftHills = true;
@@ -222,6 +227,7 @@ namespace RimMandrake.Biomes
             if (worldEffects == null) worldEffects = new Dictionary<string, bool>();
             Scribe_Values.Look(ref worldEffectStrength, "worldEffectStrength", 1f);
             Scribe_Values.Look(ref worldSettlements, "worldSettlements", true);
+            Scribe_Values.Look(ref worldAsteroids, "worldAsteroids", true);
             Scribe_Values.Look(ref worldSeaFaces, "worldSeaFaces", true);
             Scribe_Values.Look(ref worldBiomeDecals, "worldBiomeDecals", true);
             Scribe_Values.Look(ref worldSoftHills, "worldSoftHills", true);
@@ -556,6 +562,11 @@ namespace RimMandrake.Biomes
                     + "a worn metal seal with the sign of its faction takes the place of the town. Under the mouse a hologram shows the sign and the name. Your own "
                     + "settlement has a ring of green light.\n\nLooks only: you choose, visit and trade as before. Off: the icons of the game. Default: on. Takes "
                     + "effect at once. Needs RimWorld 1.7.");
+                list.CheckboxLabeled("Planet: asteroids as real rocks in the sunlight [now]", ref RM_BiomesSettings.worldAsteroids,
+                    "On the world map, each asteroid is a solid rock with craters, broken faces and dust. The sun lights one side and leaves the other dark, from "
+                    + "wherever you look, and the shadow of the planet falls on those behind it. The stone and the ore in it show what can be mined there. One that "
+                    + "belongs to a quest carries a small blinking lamp.\n\nLooks only: you choose and visit them as before. Off: the icons of the game. Default: on. "
+                    + "Takes effect at once. Needs RimWorld 1.7.");
                 RM_WorldEffects.SettingsRows(list);
                 list.CheckboxLabeled("Planet: biome decals [now]", ref RM_BiomesSettings.worldBiomeDecals,
                     "On the world map, flat land carries two or three small drawn marks per tile (dunes, shrubs, stones... "

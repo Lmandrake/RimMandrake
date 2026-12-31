@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-30-asteroid-line/look.md",
+  "tests": "src/RimMandrake/BiomesShell/selftest_world_asteroids.py"
+}
