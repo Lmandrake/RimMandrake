@@ -123,7 +123,7 @@ Rich lode,6889,RUT_Umbra,large hills,144.6,MineralRich;VEE_DeepOreRich,,,no,Shin
 Rich lode,19243,RM_Abyss,large hills,101.8,MineralRich;VEE_DeepOreRich,,,no,By Feel,written for this tile,found
 Rich lode,15229,RM_SleepingIce,large hills,141.2,MineralRich;VEE_DeepOreRich,,,no,Jorl Was Right,written for this tile,found
 Fuel works,14742,RM_LeaningScrub,flat,68.1,AncientChemfuelRefinery,AncientChemfuelRefinery,Vasilisa's Delight,yes,Stand Upwind,written for this tile,road
-Fuel works,19141,RM_Cauldron,flat,88.7,AncientChemfuelRefinery,AncientChemfuelRefinery,Megascarab Plant,yes,All Patches,written for this tile,road
+Fuel works,19141,RM_Cauldron,flat,88.7,AncientChemfuelRefinery,AncientChemfuelRefinery,Megascarab Plant,yes,Patchworks,written for this tile,road
 Fuel works,14172,RM_TheRot,small hills,127.0,AncientChemfuelRefinery,AncientChemfuelRefinery,,no,The Souring House,written for this tile,found
 Fuel works,2835,RM_RustCathedral,flat,12.6,AncientChemfuelRefinery,AncientChemfuelRefinery,Traro Refinery,yes,"Cold Boilers, Warm Pipes",written for this tile,found
 Fuel works,20085,RM_SleepingIce,flat,113.5,AncientChemfuelRefinery,AncientChemfuelRefinery,Barga Refinery,yes,Burning Slush,written for this tile,found
@@ -217,7 +217,7 @@ Old vent,14490,RM_Stillsand,flat,6.4,AncientRuins;AncientSmokeVent,AncientSmokeV
 Old vent,3814,RM_Stillsand,flat,58.3,AncientRuins;RM_AncientFreezingVent,AncientHeatVent,,no,Frost on the Sand,written for this tile,road
 Old vent,5269,RM_LongShade,flat,64.4,AncientRuins;RM_AncientFreezingVent,AncientHeatVent,,no,The Cold Step,written for this tile,road
 Old vent,4762,RM_Stillsand,small hills,56.7,AncientRuins;RM_AncientFreezingVent,AncientHeatVent,,no,Blanket Hill,written for this tile,road
-Old vent,21373,RM_Stillsand,small hills,62.1,AncientRuins;RM_AncientFreezingVent,AncientHeatVent,,no,Ice Seller's Secret,written for this tile,road
+Old vent,21373,RM_Stillsand,small hills,62.1,AncientRuins;RM_AncientFreezingVent,AncientHeatVent,,no,Icemouth,written for this tile,road
 Old vent,610,RM_TheRot,small hills,123.4,AncientRuins_Frozen;AncientHeatVent,AncientHeatVent,,no,Warm Floors,written for this tile,found
 Old vent,15776,RM_TheRot,flat,104.0,AncientRuins_Frozen;AncientHeatVent,AncientHeatVent,,no,The Hot Grate,written for this tile,found
 Old vent,15217,RM_TheRot,flat,133.3,AncientRuins_Frozen;AncientHeatVent,AncientHeatVent,,no,Sleepers' Stove,written for this tile,found

@@ -123,7 +123,7 @@ tile,kind,name,why,biome
 19243,Rich lode,By Feel,A lamp shows nothing here. Heavy stones are ore and light ones are not.,RM_Abyss
 15229,Rich lode,Jorl Was Right,Everyone had laughed at Jorl.,RM_SleepingIce
 14742,Fuel works,Stand Upwind,"There is only ever one side to stand on here, so nobody has an excuse.",RM_LeaningScrub
-19141,Fuel works,All Patches,"The air eats a hole, a crew welds a plate over it, and by now there is no tank under the plates.",RM_Cauldron
+19141,Fuel works,Patchworks,"The air eats a hole, a crew welds a plate over it, and by now there is no tank under the plates.",RM_Cauldron
 14172,Fuel works,The Souring House,Everything that they brewed here smelled of the ground that it stood on.,RM_TheRot
 2835,Fuel works,"Cold Boilers, Warm Pipes",No one has gone in to ask why.,RM_RustCathedral
 20085,Fuel works,Burning Slush,"What comes out of the tap is half ice, and it lights all the same.",RM_SleepingIce
@@ -217,7 +217,7 @@ tile,kind,name,why,biome
 3814,Old vent (freezing),Frost on the Sand,"The tribes take visitors to see it, and laugh at their faces.",RM_Stillsand
 5269,Old vent (freezing),The Cold Step,"One step on the stair is white, and a bare foot sticks to it.",RM_LongShade
 4762,Old vent (freezing),Blanket Hill,"Traders sell blankets at the foot of it, in the middle of the desert, and do well.",RM_Stillsand
-21373,Old vent (freezing),Ice Seller's Secret,The family sold ice in the hot towns for years and would not say where it came from.,RM_Stillsand
+21373,Old vent (freezing),Icemouth,The family sold ice in the hot towns for years and would not say where it came from.,RM_Stillsand
 610,Old vent (heat),Warm Floors,Strangers have slept side by side here and not asked for names.,RM_TheRot
 15776,Old vent (heat),The Hot Grate,"Dry your boots on it, and do not leave them.",RM_TheRot
 15217,Old vent (heat),Sleepers' Stove,Those who lie down beside it are slow to get up again.,RM_TheRot

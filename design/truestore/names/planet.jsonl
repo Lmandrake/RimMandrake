@@ -397,7 +397,7 @@
 {"name": "The Drover's Luck", "kind": "landmark", "tile": "18661", "text": "A landmark (cavern), at tile 18661, in the Sleeping Ice, region The Furrows, -18.0 C."}
 {"name": "Cold Muster", "kind": "landmark", "tile": "18796", "text": "A landmark (ancient garrison), at tile 18796, in the Sleeping Ice, region The Furrows, -30.0 C."}
 {"name": "The Unpaid Watchman", "kind": "landmark", "tile": "19021", "text": "A landmark (ancient warehouse), at tile 19021, in the Sleeping Ice, region The Groaning Ice, -57.6 C. Why there: sealed, and worth the trip."}
-{"name": "All Patches", "kind": "landmark", "tile": "19141", "text": "A landmark (ancient chemfuel refinery), at tile 19141, in the Cauldron, region Dew Belt, 13.4 C. Why there: chemfuel is what a sandcrawler runs on."}
+{"name": "Patchworks", "kind": "landmark", "tile": "19141", "text": "A landmark (ancient chemfuel refinery), at tile 19141, in the Cauldron, region Dew Belt, 13.4 C. Why there: chemfuel is what a sandcrawler runs on."}
 {"name": "Green Cough", "kind": "landmark", "tile": "19163", "text": "A landmark (ancient vent), at tile 19163, in the Cauldron, region Sourwater, 9.5 C."}
 {"name": "Breath on the Glass", "kind": "landmark", "tile": "19228", "text": "A landmark (frozen ruins), at tile 19228, in the Sleeping Ice, region Nightspill, -5.2 C."}
 {"name": "By Feel", "kind": "landmark", "tile": "19243", "text": "A landmark (landmark_rich lode), at tile 19243, in the Abyss, region Sourwater, -4.7 C."}
@@ -419,7 +419,7 @@
 {"name": "Redwater Face", "kind": "landmark", "tile": "21316", "text": "A landmark (ancient quarry), at tile 21316, in the Contagion, region Cratercrown, 45.2 C."}
 {"name": "Big Enough to Lose Marn", "kind": "landmark", "tile": "21326", "text": "A landmark (cavern), at tile 21326, in the Contagion, region Cratercrown, 42.9 C."}
 {"name": "Unburnt", "kind": "landmark", "tile": "21361", "text": "A landmark (oasis), at tile 21361, in the Pyrelands, region Pyrelands, 47.9 C."}
-{"name": "Ice Seller's Secret", "kind": "landmark", "tile": "21373", "text": "A landmark (ancient vent), at tile 21373, in the Stillsand, region The Kiln, 35.4 C."}
+{"name": "Icemouth", "kind": "landmark", "tile": "21373", "text": "A landmark (ancient vent), at tile 21373, in the Stillsand, region The Kiln, 35.4 C."}
 {"name": "Worth the Rash", "kind": "landmark", "tile": "21418", "text": "A landmark (landmark_rich lode), at tile 21418, in the Contagion, region Dew Horn, 34.2 C."}
 {"name": "Moss on Every Step", "kind": "landmark", "tile": "21432", "text": "A landmark (oasis), at tile 21432, in the Cracked Lands, region Dew Horn, 37.2 C."}
 {"name": "It Turns to Look", "kind": "landmark", "tile": "21515", "text": "A landmark (landmark_uplink), at tile 21515, in the Rust Cathedral, region Rust Cathedral, 61.9 C."}
