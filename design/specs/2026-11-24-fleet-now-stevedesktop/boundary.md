@@ -60,6 +60,10 @@ of its name in `src/RimMandrake/Utils/selftest_steve_reading.py`.
 - **steve-silent-linux-rings-once.** Two failed probes in a row and more than `SILENT_S` since the last answer make one
   `GUARDIAN` line in the Conductor log. The line says how long, the cause of the last failure, and whether Windows answers. The next answer writes one more line. A line that could not be written stays owed. Evidence: on
   2026-12-22 Guardian's Linux was dead from 15:06 to 15:45 PST; the log got one line about a publish reading at 15:11.
+- **steve-silent-line-tells-a-slow-path-from-a-dead-linux.** When Windows answers, the line gives one Tailscale ping of the Linux
+  itself: a pong means that it runs and names the route, and only no pong is called "dead or starved". Evidence: 2026-12-30, 19:38 to
+  19:50 PST, the line called the Linux dead while its timers ran and files reached it over ssh.
+  Check: `t_steve_silent_line_tells_a_slow_path_from_a_dead_linux` in `selftest_steve_reading.py`.
 - **steve-check-tells-old-unread-and-decoded-apart.** `--check` prints the file's age and its verdict: 0 for fresh and
   decoded, 1 for absent, unreadable, old, or a machine that is unknown, each with its own words.
 

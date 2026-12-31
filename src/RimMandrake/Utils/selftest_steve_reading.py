@@ -53,7 +53,7 @@ class Fake(R.Env):
 
     def __init__(self):
         self.clock, self.calls, self.fail, self.reading = NOW, [], False, good()
-        self.told, self.log_broken, self.lan = [], False, None
+        self.told, self.log_broken, self.lan, self.pong = [], False, None, None
         self.files = {R.TESTQ + "/running/r0.json": {"job": job("J-run0"), "sent": iso(NOW - 60), "attempt": "J-run0.a1", "host": "stevedesktop"},
                       R.TESTQ + "/running/r9.json": {"job": job("J-arch"), "sent": iso(NOW - 60), "attempt": "J-arch.a1", "host": "archmagi"},
                       R.TESTQ + "/pending/p0.json": job("J-wait0", lane="stevedesktop")}
@@ -70,6 +70,11 @@ class Fake(R.Env):
 
     def port_open(self, host, port=22):
         return not self.fail if self.lan is None else self.lan
+
+    def linux_pong(self):
+        if self.pong is None:
+            raise R.Unmeasured("no pong")
+        return self.pong
 
     def tell(self, text, now):
         if self.log_broken:
@@ -551,13 +556,32 @@ def t_steve_silent_linux_rings_once():
     assert e.told == [], "non-consecutive failures must not ring: %s" % e.told
 
 
+def t_steve_silent_line_tells_a_slow_path_from_a_dead_linux():
+    """2026-12-30 19:38 to 19:50 PST the log called Guardian's Linux "dead or starved" while its timers ran and it took files over
+    ssh: only the path was slow (a Tailscale relay, 10 MB in 94 s). A Linux that answers a Tailscale ping is not called dead."""
+    def line(pong):
+        e = Fake()
+        R.probe_steve(e)
+        e.fail, e.lan, e.pong = True, True, pong
+        for _ in range(2):
+            e.clock += R.PROBE_EVERY
+            R.probe_steve(e)
+        assert len(e.told) == 1, e.told
+        return e.told[0]
+    slow = line("via DERP(lax) in 730ms")
+    assert "via DERP(lax) in 730ms" in slow and "dead" not in slow and "Linux runs" in slow, slow
+    dead = line(None)
+    assert "dead or starved" in dead and "no pong" in dead, dead
+
+
 def main():
     bad = 0
     tests = [t_steve_games_up_and_driver, t_steve_games_send_the_hold_length_and_the_line_of_waiters, t_steve_third_game_is_read_and_shown, t_steve_jobs_by_name, t_steve_services_in_view, t_steve_claude_runs_by_unit_and_item,
              t_steve_claude_runs_carry_activity_and_context, t_steve_agents_for_augur,
              t_steve_unit_jobs_with_detail, t_steve_every_reading_has_its_time,
              t_steve_unread_is_unknown_with_cause, t_steve_one_ssh_per_probe, t_steve_view_for_augur,
-             t_steve_check_tells_old_unread_and_decoded_apart, t_steve_silent_linux_rings_once]
+             t_steve_check_tells_old_unread_and_decoded_apart, t_steve_silent_linux_rings_once,
+             t_steve_silent_line_tells_a_slow_path_from_a_dead_linux]
     for t in tests:
         try:
             t()

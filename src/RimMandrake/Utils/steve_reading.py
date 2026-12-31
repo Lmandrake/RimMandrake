@@ -106,6 +106,14 @@ class Env:
             raise Unmeasured("tailscale status exited %d" % rc)
         return json.loads(out)
 
+    def linux_pong(self):
+        """The route and time of one Tailscale ping that Guardian's Linux itself answers: "via DERP(lax) in 94ms"."""
+        rc, out = self.run(["tailscale", "ping", "--c", "1", "--timeout", "5s", "--until-direct=false", STEVE_SSH], timeout=15)
+        m = re.search(r"^pong from .*? (via .+)$", out, re.M)
+        if rc != 0 or not m:
+            raise Unmeasured("no pong to a Tailscale ping")
+        return m.group(1).strip()
+
     def port_open(self, host, port=22):
         with socket.create_connection((host, port), timeout=1.5):
             return True
@@ -174,9 +182,14 @@ def ring_if_silent(env, cache, now):
     quiet["since"] = quiet["since"] or cache.get("good_t") or now
     if quiet["told"] or quiet["fails"] < 2 or now - quiet["since"] <= SILENT_S:
         return
-    windows = ("Windows answers, so the machine is up and its Linux is dead or starved: read vmmem on `ssh stevedesktop`, then "
-               "RUNBOOK.md 'Guardian's Linux is silent'" if cache["routes"].get("lan") or cache["routes"].get("tailscale")
-               else "Windows does not answer either: the machine or its network is down")
+    if not (cache["routes"].get("lan") or cache["routes"].get("tailscale")):
+        windows = "Windows does not answer either: the machine or its network is down"
+    else:
+        pong, no_pong = guarded(env.linux_pong)
+        windows = (("Windows answers, and its Linux runs: it answered a Tailscale ping %s. The path (DERP is a slow relay) or the load "
+                    "keeps ssh out: read" % pong) if pong else
+                   ("Windows answers, so the machine is up and its Linux is dead or starved (%s): read vmmem on "
+                    "`ssh stevedesktop`, then" % no_pong)) + " RUNBOOK.md 'Guardian's Linux is silent'"
     _, why = guarded(env.tell, "Guardian's Linux has not answered for %s (%s). %s." % (ago(now - quiet["since"]), cache.get("why"), windows), now)
     if why:
         print("steve_reading: the Conductor log could not be written: %s" % why, file=sys.stderr)

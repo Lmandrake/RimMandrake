@@ -581,6 +581,12 @@ RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds 
 
 The Conductor log gets a `GUARDIAN` line from `steve_reading.py` on Archmagi after about 6 minutes of silence.
 
+- **First tell a slow path from a dead Linux.** The line says which: a Linux that answers a Tailscale ping runs. On 2026-12-30,
+  19:38 to 19:50 PST, the Linux was called silent while its own timers ran and Archmagi's control snapshot reached it over ssh at
+  19:41, 19:42, 19:43 and 19:45. WSL to WSL goes through Tailscale's relay in Los Angeles (`tailscale ping stevedesktop-wsl` says
+  `via DERP(lax)`, 42 to 1544 ms), although the two Windows hosts reach each other directly on the home network (1 to 4 ms).
+  Measured at 20:06 PST: 10 MB took 94 s by the relay, and 2.3 s through Guardian's Windows
+  (`ssh -o ProxyCommand='ssh -W %h:22 stevedesktop' mandrake@100.115.10.14`).
 - **What it was on 2026-12-22.** The run TheRot rewrote its `mod/TheRot/validation.py` at 15:03:38 PST. The file ran every
   selftest when it was imported, and two of those selftests import it. By 15:07 there were 1036 `dotnet run` lines and a load of
   2280. The kernel log shows the memory of the processes: 5 GB at 13:32, 24 GB at 15:05:15, 57 GB at 15:10. At 15:21 no swap was
