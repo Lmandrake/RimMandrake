@@ -13,7 +13,7 @@ Run everything from your seat clone (`/home/mandrake/rm/bench`, level with origi
    If the claim says that the companion is old, also run, with the game down: `python3 src/RimMandrake/bridgetools/build.py --gm --apply --instance ArchBig`
 3. Start it: `timeout 700 python3 src/RimMandrake/Utils/game_instance.py launch ArchBig --wait --front "map table sitting"`
    Never start it before step 2: on a list without Harmony, ArchBig hung at the start on December 28.
-4. Copy the save and show the globe: `./maptable start <sitting>`. It copies `ASHKARR_DEV_START_2026-10-21_REPAINT`; that file is never written.
+4. Copy the save and show the globe: `./maptable start <sitting>`. It copies `ASHKARR_NAMES_SMALL_2026-12-31`; that file is never written.
 
 ## The talk
 
