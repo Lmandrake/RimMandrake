@@ -102,6 +102,15 @@ def line_of(file: str) -> str | None:
     return next((at[p.stem.lower()] for up_ in (p.parent, p.parent.parent) for at in [lines_in(str(up_))] if p.stem.lower() in at), None)
 
 
+def other_looks(file: str) -> list[str]:
+    """The game's pictures of the other looks of this creature (Chimera_A_south: B, C and D). The game gives each animal of a pack one of them at random."""
+    p = Path(file)
+    m = re.match(r"(.+)_[A-Z](_(?:north|east|south|west))$", p.stem)
+    if "things/pawn/" not in rel_of(file).lower() or not m:
+        return []
+    return [str(q) for q in sorted(p.parent.glob(m[1] + "_[A-Z]" + m[2] + ".png")) if q != p]
+
+
 def ours() -> set[str]:
     """The texture paths, without their ending, that our other mods ship."""
     got = subprocess.run(["git", "-C", str(ROOT), "ls-files", ":/src/*/Textures/*"], capture_output=True, text=True, check=True, timeout=600).stdout.splitlines()
@@ -128,6 +137,9 @@ def why_out(f: dict, have: set[str], taken: set[str], dropped: set[str]) -> str 
     gone = [p["key"].rsplit("/", 1)[-1] for p in f["pics"] if rel_of(p["file"]).lower() not in have]
     if gone:
         return "not every picture of it has passed: %s" % ", ".join(gone)
+    looks = [Path(o).stem.lower() for p in f["pics"] for o in other_looks(p["file"]) if rel_of(o).lower() not in have]
+    if looks:
+        return "a pack would be half painted: other looks of it have not passed: %s" % ", ".join(looks)
     return None
 
 

@@ -1,4 +1,4 @@
-# BOUNDARY: the base game's own pictures go out as guide sheets and come back painted, judged and in their own places, and ship as the mod Repaint, Design Version 0.3.0
+# BOUNDARY: the base game's own pictures go out as guide sheets and come back painted, judged and in their own places, and ship as the mod Repaint, Design Version 0.4.0
 
 Line: `RIMMANDRAKE_FILL_THE_CODEX_ART_QUEUE_BEFORE_ITS_REFILL`, written 2026-12-30. The user, that day: "We will absolutely be repainting all of
 vanilla for our total conversion".
@@ -37,6 +37,8 @@ the game's pictures at the game's own paths. It is pictures only and has no swit
 - **the-mod-leaves-out-what-may-not-ship.** What the judge of the contact sheet dropped, a picture of another mod (droids and people of films and games
   among them), a door, a path that another mod of ours ships, a thing of which not every picture passed, and what `LEAVE_OUT` in `repaint_mod.py`
   names. Each one is listed with its reason in `infrastructure/state/evidence/2026-12-31-repaint-mod/left_out.txt`.
+- **a-creature-goes-in-when-every-look-of-it-is-painted.** The game gives each animal of a pack one of several looks at random (Chimera A to D). Until each
+  look has passed, none goes in, because a pack would be half painted and half the game's; when the last one passes, the next build takes them in.
 - **a-painting-out-of-its-place-is-put-right.** What the look in the running game found out of place is corrected at the build, by name, in
   `repaint_mod.py`: `PUT_RIGHT` (the box of the painted part), `ALSO` (a south side that the running game has and the census of its pictures lacks)
   and `TINTED` (a tint mask that the census lacks: the game drops its own mask when ours is a picture of another size) and `THICKER` (a line that

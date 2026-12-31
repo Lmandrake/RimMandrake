@@ -4,6 +4,9 @@ the game's picture path | the thing | pictures | why
 things/building/ancient/blastdoor/ancientblastdoor_top | the top part of an ancient blast door | 2 | a door: his decision on doors is open
 things/building/ornatedoor/ornatedoor2x1_top | the top part of a wide ornate door | 2 | a door: his decision on doors is open
 things/building/securitydoor/securitydoor2x1_top | the top part of a wide heavy security door | 2 | a door: his decision on doors is open
+things/pawn/chimera/chimera_a | chimera | 3 | a pack would be half painted: other looks of it have not passed: chimera_b_east, chimera_c_east, chimera_d_east, chimera_b_north, chimera_c_north, chimera_d_north, chimera_b_south, chimera_c_south, chimera_d_south
+things/pawn/gorehulk/gorehulk_a | gorehulk | 3 | a pack would be half painted: other looks of it have not passed: gorehulk_b_east, gorehulk_c_east, gorehulk_d_east, gorehulk_e_east, gorehulk_f_east, gorehulk_b_north, gorehulk_c_north, gorehulk_d_north, gorehulk_e_north, gorehulk_f_north, gorehulk_b_south, gorehulk_c_south, gorehulk_d_south, gorehulk_e_south, gorehulk_f_south
+things/pawn/sightstealer/sightstealer_a | sightstealer | 3 | a pack would be half painted: other looks of it have not passed: sightstealer_b_east, sightstealer_c_east, sightstealer_d_east, sightstealer_b_north, sightstealer_c_north, sightstealer_d_north, sightstealer_b_south, sightstealer_c_south, sightstealer_d_south
 things/filth/corpsebile | corpse bile | 3 | a thin see-through stain became a solid thing that lies on the floor: bile read as a lump of sponge
 things/filth/machinebits | machine bits | 1 | a thin see-through stain became a solid thing that lies on the floor: bits of metal read as brown stones
 things/filth/grainy | dirt | 1 | a thin see-through stain became a solid thing that lies on the floor: dirt read as a heap of gravel
