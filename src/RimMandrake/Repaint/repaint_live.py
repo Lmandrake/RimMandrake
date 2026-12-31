@@ -130,29 +130,53 @@ def things() -> list[dict]:
     return out
 
 
+def tall(line: list[dict]) -> int:
+    return max(c["h"] for c in line) + 1          # one free cell over a line
+
+
+def blocks(copies: list[dict]) -> list[list[list[dict]]]:
+    """A row's copies in lines that each fit across a board, the lines in blocks that each fit up one."""
+    lines, out = [], []
+    for c in copies:
+        if not lines or sum(x["w"] + 1 for x in lines[-1]) + c["w"] + 1 > BOARD[0] - 1:
+            lines.append([])
+        lines[-1].append(c)
+    for line in lines:
+        if not out or sum(map(tall, out[-1])) + tall(line) + 1 > BOARD[1]:
+            out.append([])
+        out[-1].append(line)
+    return out
+
+
 def boards(rows: list[dict]) -> list[dict]:
     """The rows on boards of BOARD cells, group by group, tall things first, each on the first shelf with room. One free cell stands round each room."""
     out = []
     for g in ORDER:
         mine = []           # the boards of this group: dict(rows, shelves=[[z, high, x]])
         for r in sorted((r for r in rows if r["group"] == g), key=lambda r: (-max(c["h"] for c in r["copies"]), r["name"])):
-            wide, high = sum(c["w"] + 1 for c in r["copies"]), max(c["h"] for c in r["copies"]) + 2       # one row of cells under it for the name
-            wide = min(max(wide, math.ceil(len(r["label"]) * 0.17) + 1), BOARD[0] - 1)
-            spot = next(((b, s) for b in mine for s in b["shelves"] if s[1] >= high and s[2] + wide <= BOARD[0]), None)
-            if spot is None:
-                b = next((b for b in mine if sum(s[1] for s in b["shelves"]) + high <= BOARD[1]), None)
-                if b is None:
-                    b = dict(group=g, rows=[], shelves=[])
-                    mine.append(b)
-                spot = b, [sum(s[1] for s in b["shelves"]), high, 1]
-                b["shelves"].append(spot[1])
-            b, s = spot
-            z, x, at = BOARD[1] - s[0] - s[1] + 1, s[2], []
-            for c in r["copies"]:
-                at.append(dict(c, x=x, z=z))
-                x += c["w"] + 1
-            b["rows"].append(dict(r, copies=at, lx=s[2], lz=z - 1))
-            s[2] += wide
+            for block in blocks(r["copies"]):
+                lw = max(sum(c["w"] + 1 for c in line) for line in block)
+                high = sum(map(tall, block)) + 1          # one row of cells under it for the name
+                wide = min(max(lw, math.ceil(len(r["label"]) * 0.17) + 1), BOARD[0] - 1)
+                spot = next(((b, s) for b in mine for s in b["shelves"] if s[1] >= high and s[2] + wide <= BOARD[0]), None)
+                if spot is None:
+                    b = next((b for b in mine if sum(s[1] for s in b["shelves"]) + high <= BOARD[1]), None)
+                    if b is None:
+                        b = dict(group=g, rows=[], shelves=[])
+                        mine.append(b)
+                    spot = b, [sum(s[1] for s in b["shelves"]), high, 1]
+                    b["shelves"].append(spot[1])
+                b, s = spot
+                z, at = BOARD[1] - s[0] - s[1] + 1, []
+                up = z
+                for line in block:
+                    x = s[2]
+                    for c in line:
+                        at.append(dict(c, x=x, z=up))
+                        x += c["w"] + 1
+                    up += tall(line)
+                b["rows"].append(dict(r, copies=at, lx=s[2], lz=z - 1, lw=lw))
+                s[2] += wide
         for n, b in enumerate(mine):
             b["title"] = g + (" %d of %d" % (n + 1, len(mine)) if len(mine) > 1 else "")
         out += mine
@@ -242,7 +266,7 @@ def stage(g, bs: list[dict], out: Path, save: str | None) -> int:
         ground.append("%s:%d,%d,%d,%d" % (floor, ox, oz, *BOARD))
         labels.append("%d|%d|%s||#ffffff|medium" % (ox + BOARD[0] // 2, oz + BOARD[1], b["title"]))
         for r in b["rows"]:
-            labels.append("%d|%d|%s||#ffd27f|tiny" % (ox + r["lx"] + sum(c["w"] + 1 for c in r["copies"]) // 2, oz + r["lz"], r["label"][:34]))
+            labels.append("%d|%d|%s||#ffd27f|tiny" % (ox + r["lx"] + r["lw"] // 2, oz + r["lz"], r["label"][:34]))
             for c in r["copies"]:
                 x, z = ox + c["x"], oz + c["z"]
                 if r["base"] == "Substructure":
@@ -351,6 +375,7 @@ def prove(g, out: Path, each: int = 14) -> int:
                     chosen.append(cats[c].pop(pick.randrange(len(cats[c]))))
         for _cat, rel, mine, theirs in chosen:
             dst = room / (pack + "_" + rel.replace("/", "_"))
+            dst.unlink(missing_ok=True)          # one that an earlier run left is no proof of this one
             r = g.call("jawa/texture_export", texPath=rel[:-4], path=win(room) + "\\" + dst.name, overwrite=True)
             if not dst.is_file():
                 rows.append("COULD NOT LOOK  %s  %s: %s" % (pack, rel, json.dumps(r)[:200]))

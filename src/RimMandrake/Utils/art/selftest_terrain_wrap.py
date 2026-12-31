@@ -111,7 +111,11 @@ def t_heal_repairs_and_keeps_size_and_mode(d):
     out = os.path.join(d, "h_clean_healed.png")
     TW.heal(p_clean, out)
     c = np.asarray(Image.open(out)).astype(float)[64:-64, 64:-64]
-    ok(abs(c - clean.astype(float)[64:-64, 64:-64]).mean() < 25, "heal keeps a clean file's look (centre close)")
+    n = clean.shape[0]
+    kept = n - n // 8          # heal cross-fades the last eighth into the first and stretches the rest back to size: the centre is that rest, stretched
+    want = np.asarray(Image.fromarray(clean[:kept, :kept]).resize((n, n), Image.LANCZOS)).astype(float)[64:-64, 64:-64]
+    off = abs(c - want).mean()
+    ok(off < 3, "heal keeps a clean file's centre: %.2f levels from the original's" % off)
 
 
 def t_small_textures(d):

@@ -315,16 +315,44 @@ def t_a_picture_counts_once():
     check("a folder drawn twice and a thing with no count are faults", "MealSimple: the folder has 9 pictures, the game draws 18" in bad and "Urn" in bad and "Steel" not in bad, bad)
 
 
+def t_an_old_export_proves_nothing():
+    sys.path.insert(0, str(V.HERE.parents[1] / "Repaint"))
+    import repaint_live as R
+    mod, out = ROOM / "proved", ROOM / "proof"
+    for p in (mod / "Textures/Things/A/Urn.png", out / "taken/core_Things_A_Urn.png", ROOM / "ludeon.rimworld.core/textures/Things/A/Urn.png"):
+        p.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGBA", (64, 64), (0, 0, 0, 255) if "ludeon" in str(p) else (200, 150, 90, 255)).save(p)         # in taken/: what a run before this one left
+
+    class Game:          # the game takes no picture out this time
+        def call(self, tool, **_):
+            return {"result": "Urn=2/4"} if tool == "jawa/static_call" else {"success": False}
+    was = R.HERE, R.folders, R.win, V.read_census
+    R.HERE, R.folders, R.win = mod, lambda: {"Urn": 2}, str
+    V.read_census = lambda: [dict(cat="Item", pics=[dict(file=str(ROOM / "ludeon.rimworld.core/textures/Things/A/Urn.png"))])]
+    try:
+        code = R.prove(Game(), out)
+    finally:
+        R.HERE, R.folders, R.win, V.read_census = was
+    said = (out / "taken.txt").read_text()
+    check("a picture that an earlier run left is not reported as taken", code == 1 and "COULD NOT LOOK  core" in said and "TAKEN    " not in said, "%d %s" % (code, said[:200]))
+
+
 def t_no_board_holds_two_things_in_one_place():
     sys.path.insert(0, str(V.HERE.parents[1] / "Repaint"))
     import repaint_live as R
     rows = [dict(name="t%d" % i, label="thing %d" % i, group="Furniture" if i % 3 else "Items", copies=[dict(w=1 + i % 7, h=1 + i % 5)] * (1 + i % 4)) for i in range(150)]
+    wide = [dict(name="low", label="wide and low", group="Items", copies=[dict(w=13, h=1)] * 4),           # 56 cells with the gaps: wider than a board
+            dict(name="high", label="wide and high", group="Furniture", copies=[dict(w=13, h=13)] * 4)]     # and its two lines are higher than a board
+    rows += wide
     bs = R.boards(rows)
     over = 0
     for b in bs:
         cells = [(c["x"] + dx, c["z"] + dz) for r in b["rows"] for c in r["copies"] for dx in range(c["w"]) for dz in range(c["h"])]
-        over += len(cells) != len(set(cells)) or any(not (0 <= x < R.BOARD[0] and 0 <= z < R.BOARD[1]) for x, z in cells)
-    check("each thing stands on one board, inside it, on cells of its own", over == 0 and sum(len(b["rows"]) for b in bs) == 150, "%d boards with a clash" % over)
+        names = {(x, r["lz"]) for r in b["rows"] for x in range(r["lx"], r["lx"] + r.get("lw", sum(c["w"] + 1 for c in r["copies"])) - 1)}             # the cells under a thing where its name stands
+        over += len(cells) != len(set(cells)) or bool(names & set(cells)) or any(not (0 <= x < R.BOARD[0] and 0 <= z < R.BOARD[1]) for x, z in cells + sorted(names))
+    placed = sum(len(r["copies"]) for b in bs for r in b["rows"])
+    check("each thing stands on a board, inside it, on cells of its own", over == 0 and placed == sum(len(r["copies"]) for r in rows) and {r["name"] for b in bs for r in b["rows"]} == {r["name"] for r in rows},
+          "%d boards with a clash, %d copies placed" % (over, placed))
     check("the cell to spawn at: a 2 x 1 bench at x 5 turned south stands on 5 and 6", (R.centre(5, 5, [2, 1], 2), R.centre(5, 5, [2, 1], 0), R.centre(5, 5, [3, 1], 1)) == ((6, 5), (5, 5), (5, 6)))
 
 
@@ -357,6 +385,7 @@ def main() -> int:
         t_a_painting_out_of_its_place_is_put_right()
         t_an_expansion_that_is_absent_costs_nothing()
         t_a_picture_counts_once()
+        t_an_old_export_proves_nothing()
         t_no_board_holds_two_things_in_one_place()
         t_the_review_save_stands_at_noon()
     finally:

@@ -47,6 +47,8 @@ the game's pictures at the game's own paths. It is pictures only and has no swit
   patch in the mod (`src/RimMandrake/Repaint/Source/OnePictureOnce.cs`) keeps one of each. Without it, a meal cannot be drawn at all and a stack
   shows a wrong size. `repaint_live.py prove` asks the running game for the count of each folder; the test plants a doubled folder in that answer.
   The live reading: `infrastructure/state/evidence/2026-12-31-repaint-mod/README.md`.
+- **an-old-export-proves-nothing.** `repaint_live.py prove` removes what an earlier run left at a picture's place before it asks the game for that picture, so
+  an export that fails reads COULD NOT LOOK.
 - **no-board-holds-two-things-in-one-place.** `repaint_live.py stage` puts each repainted thing that can stand on a map on a labelled board of one new
   map, on cells of its own, and takes one picture of each board.
 - **the-review-save-stands-at-noon.** `repaint_live.py stage --save NAME` saves the map at its brightest hour, read from the game at 24 hours, with its name signs, and without the
