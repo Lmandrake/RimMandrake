@@ -21,9 +21,11 @@ import xml.etree.ElementTree as ET
 from modcheck import Suite, ExpectationFailed
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import selftest_wreck_shade  # noqa: E402
 SCALD = os.path.join(HERE, "..", "TerminalBiomes", "Defs", "ThingDefs_Buildings", "RM_ScaldWrecks.xml")
 suite = Suite("Wreckage")
-suite.toggles = ["salvageLoot", "lootGenerosity", "skillScalesRare", "wreckFields", "wreckDensity", "disabledFields", "wreckFalls", "wreckHazards", "noAncientLitter",
+suite.toggles = ["salvageLoot", "lootGenerosity", "skillScalesRare", "wreckFields", "wreckDensity", "disabledFields", "wreckFalls", "wreckHazards", "noAncientLitter", "wreckShade",
                  "noAncientDangers", "noWallScraps", "mechanitorRelic"]
 
 TIERS = ("Scrap", "Hull", "Tank", "Carapace", "Sealed")
@@ -407,7 +409,8 @@ def _planet_checks(bad, fams, weathers, tables):
         for e in root:
             dn = e.findtext("defName")
             if e.tag == "ThingDef" and (e.get("ParentName") or "") in fams and dn:
-                children[dn] = e
+                if dn not in LAYER_CHILDREN:        # a layer's child: _layer_checks sees the layer's rows, this sweep does not
+                    children[dn] = e
             elif e.tag == "GenStepDef" and e.find("genStep") is not None and e.find("genStep").get("Class") == FIELD_CLASS:
                 fields[dn] = e.find("genStep")
             elif e.tag == "BiomeDef":
@@ -481,8 +484,7 @@ def _planet_checks(bad, fams, weathers, tables):
             bad.append("%s resolves to tier %s, want Sealed (design §4: Carapace +1)" % (dn, tier))
         if "RM_SalvageLoot_%s" % tier not in tables:
             bad.append("%s resolves to tier %s with no table" % (dn, tier))
-    # Step 8 art: a child naming its own texPath must have Graphic_Random PNGs there and its own
-    # measured shadow box (the family's guess box is for the vanilla ShipChunk placeholder).
+    # Step 8 art: a child naming its own texPath must have Graphic_Random PNGs there. Its shade: selftest_wreck_shade.py.
     # Sanity probe: the Scald's shipped art must resolve, or the lookup is blind.
     tex_roots = [os.path.join(SRC_ROOT, m, "Textures") for m in os.listdir(SRC_ROOT)]
     has_png = lambda tp: any(os.path.isdir(os.path.join(r, tp)) and
@@ -496,8 +498,6 @@ def _planet_checks(bad, fams, weathers, tables):
                 continue
             if not has_png(tp):
                 bad.append("%s texPath %s has no PNG in any mod's Textures" % (dn, tp))
-            if c.find("graphicData/shadowData/volume") is None:
-                bad.append("%s has its own art but no measured shadowData" % dn)
     _wave2_checks(bad, children, fields)
     used = {c.get("ParentName") for c in children.values()}
     for fam in FAMILIES_WITH_CHILDREN:
@@ -589,6 +589,7 @@ def _layer_checks(bad):
                     continue
                 if root.tag == "Patch":
                     patches.append((path, open(path, encoding="utf-8").read()))
+                    things.update({t.findtext("defName"): t for t in root.iter("ThingDef") if t.findtext("defName")})
                 for e in root:
                     dn = e.findtext("defName")
                     if not dn:
@@ -613,8 +614,10 @@ def _layer_checks(bad):
             continue
         if e.get("ParentName") != fam:
             bad.append("%s parent %s, want %s" % (dn, e.get("ParentName"), fam))
-        if e.get("MayRequire") != "mandrake.rm.biomes":
-            bad.append("%s lacks MayRequire mandrake.rm.biomes (its family is in that mod)" % dn)
+        # A layer's child needs the mod of its family; the cache lies in that mod and needs the layer of its weathering.
+        need = "mandrake.rut.patches" if dn == "RM_FoundrySalvageCache" else "mandrake.rm.biomes"
+        if e.get("MayRequire") != need:
+            bad.append("%s lacks MayRequire %s" % (dn, need))
         got = [li.findtext("weathering") for li in e.findall("modExtensions/li") if li.get("Class") == EXT_CLASS]
         if got != [w]:
             bad.append("%s weathering %s, want [%s]" % (dn, got, w))
@@ -713,6 +716,7 @@ def static_checks():
             bad.append("Scald wrecks wired: %s, want %s" % (sorted(seen), sorted(SCALD_WRECKS)))
     _field_checks(bad, weathers)
     _planet_checks(bad, fams, weathers, got)
+    bad += selftest_wreck_shade.planted() + selftest_wreck_shade.faults()
     _wreckfall_checks(bad)
     _layer_checks(bad)
     src_dir = os.path.join(HERE, "Source")

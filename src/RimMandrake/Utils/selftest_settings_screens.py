@@ -666,6 +666,7 @@ MODS = {
         "Fresh wreck falls": "NextPulse",
         "Wreck hazards": "Now",
         "Old Earth scenery of the game": "NewMapsOnly",
+        "How a wreck looks": "Now",
     }, ()),
     "Visibility": ("RM_VisibilityMod.cs", "Visibility.csproj", {
         "Colony Visibility raid scaling": "NextPulse",

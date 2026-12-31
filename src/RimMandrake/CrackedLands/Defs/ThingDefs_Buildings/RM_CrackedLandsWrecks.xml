@@ -5,7 +5,7 @@
   Source: the_cracked_lands.md:318 (a flood is a salvage strike). The first Speeder-family child. The recede aftermath reading a wreck list is a separate follow-up.
   Family parents, weathering and loot: src/RimMandrake/Wreckage (composed into mandrake.rm.biomes).
   Names and families are design §4's proposals; the biome's own sitting may move them.
-  Art: own artpipe renders (wreck_*) installed via art install, texPath + measured shadow per child.
+  Art: own artpipe renders (wreck_*) installed via art install, texPath per child; the shade under a wreck is the family's (RM_CompContactShade).
   ALL NUMBERS PROVISIONAL (family + weathering rows).
 -->
 <Defs>
@@ -17,9 +17,6 @@
     <graphicData>
       <texPath>Things/Building/Wrecks/RM_CanyonWreckHull</texPath>
       <!-- MEASURED 2 variant(s): mean alpha bbox 92.1% x 84.5% -> 0.70*0.921*2, 0.63*0.845*2 (Scald ratio) -->
-      <shadowData>
-        <volume>(1.29,0.5,1.06)</volume>
-      </shadowData>
     </graphicData>
     <modExtensions>
       <li Class="RimMandrake.Wreckage.RM_WreckWeathering">
@@ -35,9 +32,6 @@
     <graphicData>
       <texPath>Things/Building/Wrecks/RM_CanyonWreckSpeeder</texPath>
       <!-- MEASURED 1 variant(s): mean alpha bbox 89.6% x 89.6% -> 0.70*0.896*2, 0.63*0.896*2 (Scald ratio) -->
-      <shadowData>
-        <volume>(1.26,0.5,1.13)</volume>
-      </shadowData>
     </graphicData>
     <modExtensions>
       <li Class="RimMandrake.Wreckage.RM_WreckWeathering">

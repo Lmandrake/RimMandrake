@@ -49,9 +49,8 @@
       <damageData>
         <rect>(0.1,0.1,2.8,2.8)</rect>
       </damageData>
-      <shadowData>
-        <volume>(2.0,0.4,2.0)</volume>
-      </shadowData>
+      <!-- No box shadow: it is a hard black square, and it shows through the glass. -->
+      <shadowData IsNull="True" />
     </graphicData>
     <size>(3,3)</size>
     <statBases>
@@ -72,6 +71,9 @@
     <comps>
       <li Class="CompProperties_InspectString">
         <inspectString>Deconstruct for waveglass shard.</inspectString>
+      </li>
+      <li>
+        <compClass>RimMandrake.Wreckage.RM_CompContactShade</compClass>
       </li>
     </comps>
   </ThingDef>

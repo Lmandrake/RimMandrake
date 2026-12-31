@@ -7,6 +7,8 @@
 //           reaches the target when everything fits, clusters never overshoot
 //   sweep   which building of the game counts as old scenery (a kept row, another author's or our own def never does), and how many wrecks
 //           stand in for the swept ones: none for a handful, never more than one for eight at density 1, never more than the cap
+//   shade   the soft shade under a wreck: nothing on the rim of its square, no step between two texels that an eye could take for an edge
+//           (the hard black box that it replaced), dark under a solid shape, nothing under nothing
 // A failing case prints `family seed N: message`; --fuzz-seed N replays it. PROVISIONAL: tier ladder, skill factor 0.25..2, rare 0.05.
 using System;
 using System.Collections.Generic;
@@ -241,6 +243,44 @@ namespace RimMandrake.Wreckage.SelfTest
             return fails;
         }
 
+        private static List<string> Shade(int cases, int seed0)
+        {
+            var fails = new List<string>();
+            const int n = 64, pad = 10, side = n + 2 * pad;
+            for (int c = 0; c < cases; c++)
+            {
+                int seed = seed0 + c; var r = new Random(seed); Cases++; Steps++;
+                try
+                {
+                    // the worst shape for an edge: solid boxes, some of them against the picture's own sides
+                    var shape = new float[n * n];
+                    int boxes = c == 0 ? 1 : r.Next(0, 6), wide = 0;
+                    for (int b = 0; b < boxes; b++)
+                    {
+                        int x0 = c == 0 ? 0 : r.Next(0, n), x1 = c == 0 ? n : r.Next(x0, n + 1), y0 = c == 0 ? 0 : r.Next(0, n), y1 = c == 0 ? n : r.Next(y0, n + 1);
+                        for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++) shape[y * n + x] = 1f;
+                        if (x1 - x0 >= 24 && y1 - y0 >= 24) { wide = ((y0 + y1) / 2 + pad) * side + (x0 + x1) / 2 + pad; }
+                    }
+                    byte[] d = RM_WreckageKernel.ContactShade(shape, n, pad, 2.9f, 0.6f);
+                    Check(d.Length == side * side, "the square is not n + 2 x pad a side");
+                    int most = 0;
+                    for (int y = 0; y < side; y++)
+                        for (int x = 0; x < side; x++)
+                        {
+                            int a = d[y * side + x]; most = Math.Max(most, a);
+                            if (x == 0 || y == 0 || x == side - 1 || y == side - 1) Check(a == 0, $"the rim is dark ({a}) at {x},{y}");
+                            if (x > 0) Check(Math.Abs(a - d[y * side + x - 1]) <= 26, $"a hard edge at {x},{y}");
+                            if (y > 0) Check(Math.Abs(a - d[(y - 1) * side + x]) <= 26, $"a hard edge at {x},{y}");
+                        }
+                    Check(most <= 153, $"darker than its strength: {most}");
+                    if (boxes == 0) Check(most == 0, "a shade under nothing");
+                    if (wide > 0) Check(d[wide] >= 150, $"a solid part has a pale shade ({d[wide]})");
+                }
+                catch (Exception e) { fails.Add($"shade seed {seed}: {e.Message}"); }
+            }
+            return fails;
+        }
+
         public static bool Run(double scale, int? oneSeed, string only)
         {
             var sw = Stopwatch.StartNew();
@@ -254,6 +294,7 @@ namespace RimMandrake.Wreckage.SelfTest
                 ("fields", () => Fields(N(2500), S(1))),
                 ("place", () => Place(N(6000), S(1))),
                 ("sweep", () => Sweep(N(4000), S(1))),
+                ("shade", () => Shade(N(300), S(1))),
             };
             foreach (var f in fam)
             {

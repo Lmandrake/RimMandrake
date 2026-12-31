@@ -5,7 +5,7 @@
   Source: dune_sea.md:217,234,253 (buried finds, sealed and uncorroded). The first Tread-family child. The storm-reveal variant is later.
   Family parents, weathering and loot: src/RimMandrake/Wreckage (composed into mandrake.rm.biomes).
   Names and families are design §4's proposals; the biome's own sitting may move them.
-  Art: own artpipe renders (wreck_*) installed via art install, texPath + measured shadow per child.
+  Art: own artpipe renders (wreck_*) installed via art install, texPath per child; the shade under a wreck is the family's (RM_CompContactShade).
   ALL NUMBERS PROVISIONAL (family + weathering rows).
 -->
 <Defs>
@@ -17,9 +17,6 @@
     <graphicData>
       <texPath>Things/Building/Wrecks/RM_StillsandWreckHull</texPath>
       <!-- MEASURED 2 variant(s): mean alpha bbox 93.5% x 90.6% -> 0.70*0.935*2, 0.63*0.906*2 (Scald ratio) -->
-      <shadowData>
-        <volume>(1.31,0.5,1.14)</volume>
-      </shadowData>
     </graphicData>
     <!-- review_001 ST-10: a wreck is a standing shade (design.md:121). The skeleton ribs' shade comp in lee mode: a strip of
          full shade (tapering to 0.6 at the tip) thrown from every footprint cell along the sun's shadow direction, leeHeight x
@@ -46,9 +43,6 @@
     <graphicData>
       <texPath>Things/Building/Wrecks/RM_StillsandWreckTank</texPath>
       <!-- MEASURED 1 variant(s): mean alpha bbox 93.2% x 87.1% -> 0.70*0.932*2, 0.63*0.871*2 (Scald ratio) -->
-      <shadowData>
-        <volume>(1.3,0.5,1.1)</volume>
-      </shadowData>
     </graphicData>
     <!-- review_001 ST-10: a wreck is a standing shade (design.md:121). The skeleton ribs' shade comp in lee mode: a strip of
          full shade (tapering to 0.6 at the tip) thrown from every footprint cell along the sun's shadow direction, leeHeight x
@@ -75,9 +69,6 @@
     <graphicData>
       <texPath>Things/Building/Wrecks/RM_StillsandWreckTread</texPath>
       <!-- MEASURED 2 variant(s) (alpha > 16): mean alpha bbox 96.0% x 92.9% -> 0.70*0.960*3, 0.63*0.929*3 (Scald ratio) -->
-      <shadowData>
-        <volume>(2.02,0.6,1.75)</volume>
-      </shadowData>
     </graphicData>
     <!-- review_001 ST-10: a wreck is a standing shade (design.md:121). The skeleton ribs' shade comp in lee mode: a strip of
          full shade (tapering to 0.6 at the tip) thrown from every footprint cell along the sun's shadow direction, leeHeight x

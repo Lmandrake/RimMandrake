@@ -5,7 +5,8 @@
     Build from an ext4 clone: python3 src/RimMandrake/Utils/winbuild.py Wreckage
     Output lands in ../Assemblies/.
     References RimMandrake.EnvironmentalHazards.dll (Private=false) for
-    RM_MechanicGates only; both are composed into mandrake.rm.biomes.
+    RM_MechanicGates only, and RimMandrake.CreatureBehaviors.dll for the shapes of
+    pictures (RM_SilhouetteMasks); all are composed into mandrake.rm.biomes.
     EnableDefaultCompileItems is false: every .cs needs a Compile line.
   -->
   <PropertyGroup>
@@ -35,6 +36,7 @@
     <Compile Include="RM_WreckageMod.cs" />
     <Compile Include="..\..\_Shared\HarmonyResilience\PatchApplier.cs" Link="Shared\PatchApplier.cs" />
     <Compile Include="RM_CompSalvageLoot.cs" />
+    <Compile Include="RM_CompContactShade.cs" />
     <Compile Include="RM_PaneText.cs" />
     <Compile Include="RM_Patch_DeconstructSalvager.cs" />
     <Compile Include="RM_WreckWeathering.cs" />
@@ -71,6 +73,10 @@
     </Reference>
     <Reference Include="RimMandrake.EnvironmentalHazards">
       <HintPath>..\..\EnvironmentalHazards\Assemblies\RimMandrake.EnvironmentalHazards.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="RimMandrake.CreatureBehaviors">
+      <HintPath>..\..\CreatureBehaviors\Assemblies\RimMandrake.CreatureBehaviors.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="0Harmony">

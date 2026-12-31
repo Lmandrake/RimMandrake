@@ -14,10 +14,10 @@
   - Grey Sea: hull and spine, Crystal-jacketed ("the jacketed salvage", the_grey_deep.md:366,463).
     KNOWN GAP: the mineable crystal jacket and the crystal-shard extra table are not built.
   - The Scald floor: the surface S6 hull, deeper (design §4 "Scald floor"). Reuses the Scald hull's
-    shipped art and shadow box; Cooked weathering.
+    shipped art; Cooked weathering.
   The Chill (Propane Lake) and the Terminator Sea floor are pending their sittings: no rows here.
 
-  Art: own artpipe renders (wreck_*) installed via art install, texPath + measured shadow per child.
+  Art: own artpipe renders (wreck_*) installed via art install, texPath per child; the shade under a wreck is the family's (RM_CompContactShade).
   ALL NUMBERS PROVISIONAL (family + weathering rows).
 -->
 <Defs>
@@ -29,9 +29,6 @@
     <graphicData>
       <texPath>Things/Building/Wrecks/RM_PickedWreck</texPath>
       <!-- MEASURED 2 variant(s): mean alpha bbox 60.4% x 94.7% -> 0.70*0.604*2, 0.63*0.947*2 (Scald ratio) -->
-      <shadowData>
-        <volume>(0.85,0.5,1.19)</volume>
-      </shadowData>
     </graphicData>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <modExtensions>
@@ -48,9 +45,6 @@
     <graphicData>
       <texPath>Things/Building/Wrecks/RM_GreyFloorWreckHull</texPath>
       <!-- MEASURED 2 variant(s): mean alpha bbox 89.4% x 89.6% -> 0.70*0.894*2, 0.63*0.896*2 (Scald ratio) -->
-      <shadowData>
-        <volume>(1.25,0.5,1.13)</volume>
-      </shadowData>
     </graphicData>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <modExtensions>
@@ -67,9 +61,6 @@
     <graphicData>
       <texPath>Things/Building/Wrecks/RM_GreyFloorWreckSpine</texPath>
       <!-- MEASURED 1 variant(s): mean alpha bbox 94.1% x 94.5% -> 0.70*0.941*2, 0.63*0.945*2 (Scald ratio) -->
-      <shadowData>
-        <volume>(1.32,0.5,1.19)</volume>
-      </shadowData>
     </graphicData>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <modExtensions>
@@ -85,11 +76,8 @@
     <description>A hull section that sank past the shallows to the Scald's floor, cooked clean on the way down. Fewer hands reach it here than in the shallows. Deconstruct it for valuable resources.</description>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <graphicData>
-      <!-- The Scald hull's shipped art and its measured shadow (TerminalBiomes RUT_ScaldWrecks.xml). -->
+      <!-- The Scald hull's shipped art (TerminalBiomes RUT_ScaldWrecks.xml). -->
       <texPath>Things/Building/Ruins/RUT_ScaldWreckHull</texPath>
-      <shadowData>
-        <volume>(1.31,0.5,1.10)</volume>
-      </shadowData>
     </graphicData>
     <modExtensions>
       <li Class="RimMandrake.Wreckage.RM_WreckWeathering">

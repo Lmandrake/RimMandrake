@@ -5,7 +5,7 @@
   Source: the_fever_wood.md:168 (chitin and salvage, the two-front war's leavings). The first Carapace-family child. Registered by patch (RM_FeverWood_WreckField_Register.xml), not in RM_FeverWood.xml.
   Family parents, weathering and loot: src/RimMandrake/Wreckage (composed into mandrake.rm.biomes).
   Names and families are design §4's proposals; the biome's own sitting may move them.
-  Art: own artpipe renders (wreck_*) installed via art install, texPath + measured shadow per child.
+  Art: own artpipe renders (wreck_*) installed via art install, texPath per child; the shade under a wreck is the family's (RM_CompContactShade).
   ALL NUMBERS PROVISIONAL (family + weathering rows).
 -->
 <Defs>
@@ -17,9 +17,6 @@
     <graphicData>
       <texPath>Things/Building/Wrecks/RM_FeverWoodWreckHull</texPath>
       <!-- MEASURED 2 variant(s): mean alpha bbox 92.6% x 89.6% -> 0.70*0.926*2, 0.63*0.896*2 (Scald ratio) -->
-      <shadowData>
-        <volume>(1.3,0.5,1.13)</volume>
-      </shadowData>
     </graphicData>
     <modExtensions>
       <li Class="RimMandrake.Wreckage.RM_WreckWeathering">
@@ -35,9 +32,6 @@
     <graphicData>
       <texPath>Things/Building/Wrecks/RM_FeverWoodWreckCarapace</texPath>
       <!-- MEASURED 2 variant(s) (alpha > 16): mean alpha bbox 94.0% x 91.8% -> 0.70*0.940*1, 0.63*0.918*1 (Scald ratio) -->
-      <shadowData>
-        <volume>(0.66,0.4,0.58)</volume>
-      </shadowData>
     </graphicData>
     <modExtensions>
       <li Class="RimMandrake.Wreckage.RM_WreckWeathering">

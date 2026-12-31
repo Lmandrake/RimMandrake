@@ -169,6 +169,3 @@ on it, since every map goes through the one patched method.
 - A crane of the Hutts, a big dropship hull, a goods crate and a lamp of ours: the yard of Zeddo (`RUT_ZeddosYard`) and our templates want them.
 - Our own pictures for the kept objects, for `RM_WM_Distillation_Wrecked` and for the three buildings of
   `src/RimUtinni/StructureInjectionsRUT/Defs/CathedralDescent/ThingDefs_CathedralDescent.xml`, which still show the game's pictures.
-- The shadow of the frame and hull wrecks. On bright sand a hard black box shows. It is seen through the ribs of `RM_WarscarWreckFrame` and at the
-  corners of `RM_WarscarWreckHull`, 82 times in the yard of Zeddo. The box is the game's own drawing of `graphicData/shadowData`, which every
-  wreck family of ours uses.

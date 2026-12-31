@@ -39,6 +39,9 @@ namespace RimMandrake.Wreckage
         // Off: a new colony gets no dead exostrider, whose transponder starts the mechanitor's quest.
         public static bool mechanitorRelic = false;
 
+        // On: a wreck lies on a soft shade of its own shape (RM_CompContactShade). Off: a wreck has no shade.
+        public static bool wreckShade = true;
+
         public static bool SalvageLootActive => salvageLoot;
 
         public static bool FieldDisabled(string key)
@@ -73,6 +76,7 @@ namespace RimMandrake.Wreckage
             Scribe_Values.Look(ref noAncientDangers, "noAncientDangers", true);
             Scribe_Values.Look(ref noWallScraps, "noWallScraps", false);
             Scribe_Values.Look(ref mechanitorRelic, "mechanitorRelic", false);
+            Scribe_Values.Look(ref wreckShade, "wreckShade", true);
         }
 
         // MOD_OPTIONS_RETROFIT_1: shipped value of every public static bool/float/int setting, read from the field initialisers.
@@ -208,6 +212,13 @@ namespace RimMandrake.Wreckage
                 list.GapLine();
             }
 
+            if (Group(list, "How a wreck looks", RimMandrake.Shared.SettingScope.Now, new[] { "wreckShade" }))
+            {
+                list.CheckboxLabeled("RM_Wreckage_Setting_Shade".Translate(), ref wreckShade,
+                    "RM_Wreckage_Setting_Shade_Tip".Translate());
+                list.GapLine();
+            }
+
             viewHeight = list.CurHeight + 20f;
             list.End();
             Widgets.EndScrollView();
@@ -240,6 +251,14 @@ namespace RimMandrake.Wreckage
             RM_MechanicGates.Register("Wreckage.noAncientDangers", () => RM_WreckageSettings.noAncientDangers);
             // Per-field keys and their aliases (Scald.S6) need the GenStepDefs:
             // RM_WreckFieldStartup registers them after def load.
+        }
+
+        // The shade is part of the map's mesh, which the game keeps until something on it changes.
+        public override void WriteSettings()
+        {
+            base.WriteSettings();
+            if (Current.ProgramState != ProgramState.Playing) return;
+            foreach (Map map in Find.Maps) map.mapDrawer.WholeMapChanged(RimWorld.MapMeshFlagDefOf.Things);
         }
 
         public override string SettingsCategory()

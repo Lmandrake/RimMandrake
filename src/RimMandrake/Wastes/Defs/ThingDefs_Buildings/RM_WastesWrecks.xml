@@ -6,7 +6,7 @@
   Owed, not built: the warcasket sarcophagus (salvage-within-salvage, Carapace +1) and the radiation
   hazard on deconstruct (the Wasteland's own hediffs); both need the Wasteland's sitting.
 
-  Art: own artpipe renders (wreck_*) installed via art install, texPath + measured shadow per child.
+  Art: own artpipe renders (wreck_*) installed via art install, texPath per child; the shade under a wreck is the family's (RM_CompContactShade).
   ALL NUMBERS PROVISIONAL.
 -->
 <Defs>
@@ -18,9 +18,6 @@
     <graphicData>
       <texPath>Things/Building/Wrecks/RM_WastesWreckHull</texPath>
       <!-- MEASURED 2 variant(s): mean alpha bbox 95.0% x 82.7% -> 0.70*0.950*2, 0.63*0.827*2 (Scald ratio) -->
-      <shadowData>
-        <volume>(1.33,0.5,1.04)</volume>
-      </shadowData>
     </graphicData>
     <modExtensions>
       <li Class="RimMandrake.Wreckage.RM_WreckWeathering">
@@ -36,9 +33,6 @@
     <graphicData>
       <texPath>Things/Building/Wrecks/RM_WastesWreckTank</texPath>
       <!-- MEASURED 2 variant(s): mean alpha bbox 95.1% x 73.3% -> 0.70*0.951*2, 0.63*0.733*2 (Scald ratio) -->
-      <shadowData>
-        <volume>(1.33,0.5,0.92)</volume>
-      </shadowData>
     </graphicData>
     <modExtensions>
       <li Class="RimMandrake.Wreckage.RM_WreckWeathering">
@@ -51,7 +45,7 @@
        Carapace +1"; wastes.md §7: "a dead Junker in an adjusted warcasket is a sealed
        salvage-within-salvage: suit, tools, and the half-extracted core still in its grips").
        Carapace family under the shared Irradiated row (so it carries the dose), shifted +1 by
-       extraTierShift: Carapace -> Sealed. Body-length, so 1x2. Art: own artpipe render, texPath + measured shadow. -->
+       extraTierShift: Carapace -> Sealed. Body-length, so 1x2. Art: own artpipe render. -->
   <ThingDef ParentName="RM_WreckFamily_Carapace">
     <defName>RM_WastesWarcasketSarcophagus</defName>
     <label>warcasket sarcophagus</label>
@@ -61,9 +55,6 @@
       <drawSize>(1,2)</drawSize>
       <texPath>Things/Building/Wrecks/RM_WastesWarcasketSarcophagus</texPath>
       <!-- MEASURED 2 variant(s) (alpha > 16): mean alpha bbox 90.8% x 93.8% -> 0.70*0.908*1, 0.63*0.938*2 (Scald ratio) -->
-      <shadowData>
-        <volume>(0.64,0.4,1.18)</volume>
-      </shadowData>
     </graphicData>
     <modExtensions>
       <li Class="RimMandrake.Wreckage.RM_WreckWeathering">

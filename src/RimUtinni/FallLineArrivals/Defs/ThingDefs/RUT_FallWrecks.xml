@@ -14,6 +14,7 @@
     <graphicData>
       <texPath>Things/Building/Wrecks/RUT_FallWreck_Hull</texPath>
       <graphicClass>Graphic_Random</graphicClass>
+      <shadowData IsNull="True" />
     </graphicData>
     <tickerType>Normal</tickerType>
     <resourcesFractionWhenDeconstructed>1</resourcesFractionWhenDeconstructed>
@@ -25,6 +26,10 @@
       <ChunkSlagSteel>2</ChunkSlagSteel>
     </killedLeavings>
     <comps>
+      <!-- The soft shade under it. The game's own box shadow is a hard black square past the corners. -->
+      <li MayRequire="mandrake.rm.biomes">
+        <compClass>RimMandrake.Wreckage.RM_CompContactShade</compClass>
+      </li>
       <li Class="RimMandrake.ShipVermin.RM_CompProperties_VerminNest">
         <nestSpawnIntervalDays>2~4</nestSpawnIntervalDays>
         <nestSpawnRadius>4</nestSpawnRadius>
@@ -67,6 +72,7 @@
     <graphicData>
       <texPath>Things/Building/Wrecks/RUT_FallWreck_Cargo</texPath>
       <graphicClass>Graphic_Random</graphicClass>
+      <shadowData IsNull="True" />
     </graphicData>
     <tickerType>Normal</tickerType>
     <resourcesFractionWhenDeconstructed>1</resourcesFractionWhenDeconstructed>
@@ -78,6 +84,10 @@
       <ChunkSlagSteel>2</ChunkSlagSteel>
     </killedLeavings>
     <comps>
+      <!-- The soft shade under it. The game's own box shadow is a hard black square past the corners. -->
+      <li MayRequire="mandrake.rm.biomes">
+        <compClass>RimMandrake.Wreckage.RM_CompContactShade</compClass>
+      </li>
       <li Class="RimMandrake.ShipVermin.RM_CompProperties_VerminNest">
         <nestSpawnIntervalDays>2~4</nestSpawnIntervalDays>
         <nestSpawnRadius>4</nestSpawnRadius>
@@ -118,6 +128,7 @@
     <graphicData>
       <texPath>Things/Building/Wrecks/RUT_FallWreck_Tank</texPath>
       <graphicClass>Graphic_Random</graphicClass>
+      <shadowData IsNull="True" />
     </graphicData>
     <tickerType>Normal</tickerType>
     <resourcesFractionWhenDeconstructed>1</resourcesFractionWhenDeconstructed>
@@ -129,6 +140,10 @@
       <ChunkSlagSteel>2</ChunkSlagSteel>
     </killedLeavings>
     <comps>
+      <!-- The soft shade under it. The game's own box shadow is a hard black square past the corners. -->
+      <li MayRequire="mandrake.rm.biomes">
+        <compClass>RimMandrake.Wreckage.RM_CompContactShade</compClass>
+      </li>
       <li Class="RimMandrake.ShipVermin.RM_CompProperties_VerminNest">
         <nestSpawnIntervalDays>2~4</nestSpawnIntervalDays>
         <nestSpawnRadius>4</nestSpawnRadius>

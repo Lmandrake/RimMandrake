@@ -174,6 +174,37 @@ namespace RimMandrake.Wreckage
             return Math.Max(1, Math.Min(MostForSwept, n));
         }
 
+        /// <summary>The darkness (0..255) of the shade under a wreck, on a square of n + 2 x pad texels a side. shape: the picture's
+        /// solidity, n x n, 0..1. The shade is the shape blurred, so it has no hard edge, and it is 0 on the rim of the square,
+        /// so the square itself never shows.</summary>
+        public static byte[] ContactShade(float[] shape, int n, int pad, float sigma, float strength)
+        {
+            int side = n + 2 * pad, r = Math.Min(pad - 1, (int)Math.Ceiling(sigma * 3f));
+            var weight = new float[r + 1];
+            float sum = 0f;
+            for (int i = 0; i <= r; i++) { weight[i] = (float)Math.Exp(-i * i / (2f * sigma * sigma)); sum += i == 0 ? weight[i] : 2f * weight[i]; }
+            var from = new float[side * side];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++) from[(y + pad) * side + x + pad] = shape[y * n + x];
+            foreach (int step in new[] { 1, side })         // along the rows, then along the columns
+            {
+                var to = new float[side * side];
+                for (int y = 0; y < side; y++)
+                    for (int x = 0; x < side; x++)
+                    {
+                        float s = 0f;
+                        int at = step == 1 ? x : y;
+                        for (int i = -r; i <= r; i++)
+                            if (at + i >= 0 && at + i < side) s += weight[Math.Abs(i)] * from[y * side + x + i * step];
+                        to[y * side + x] = s / sum;
+                    }
+                from = to;
+            }
+            var dark = new byte[side * side];
+            for (int i = 0; i < dark.Length; i++) dark[i] = (byte)Math.Round(Math.Max(0f, Math.Min(1f, from[i] * strength)) * 255f);
+            return dark;
+        }
+
         /// <summary>A wreck fall may happen on a map that carries one of the required tile mutators (none required = any map).</summary>
         public static bool MapAllowed(bool hasMap, int requiredCount, bool anyRequiredPresent)
         {

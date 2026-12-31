@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/Wreckage/selftest_wreck_shade.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/Wreckage/Defs/ThingDefs_Buildings/*.xml",
+    "src/*/*/Defs/**/*Wreck*.xml",
+    "src/*/*/Patches/*Wreck*.xml",
+    "src/*/*/Defs/**/RM_VeilPane.xml"
+  ],
+  "any_change": true,
+  "_why": "a wreck that draws the game's box shadow shows a hard black square on bright sand, and a wreck with no shade floats",
+  "whole_why": "it reads every def file for the children of one parent, and any mod can add one"
+}

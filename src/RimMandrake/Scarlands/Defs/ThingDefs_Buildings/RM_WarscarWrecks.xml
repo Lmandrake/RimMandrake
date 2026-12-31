@@ -12,7 +12,7 @@
   Not here: RM_FailedChassis is an ITEM (RM_HospiceItems.xml), not a wreck; the live shield generator
   (the biome's one prize) is its own set-piece, not a weathered family.
 
-  Art: own artpipe renders (wreck_*) installed via art install, texPath + measured shadow per child.
+  Art: own artpipe renders (wreck_*) installed via art install, texPath per child; the shade under a wreck is the family's (RM_CompContactShade).
   ALL NUMBERS PROVISIONAL.
 -->
 <Defs>
@@ -24,9 +24,6 @@
     <graphicData>
       <texPath>Things/Building/Wrecks/RM_WarscarWreckHull</texPath>
       <!-- MEASURED 2 variant(s): mean alpha bbox 95.2% x 88.4% -> 0.70*0.952*2, 0.63*0.884*2 (Scald ratio) -->
-      <shadowData>
-        <volume>(1.33,0.5,1.11)</volume>
-      </shadowData>
     </graphicData>
     <modExtensions>
       <li Class="RimMandrake.Wreckage.RM_WreckWeathering">
@@ -42,9 +39,6 @@
     <graphicData>
       <texPath>Things/Building/Wrecks/RM_WarscarWreckFrame</texPath>
       <!-- MEASURED 2 variant(s): mean alpha bbox 91.2% x 85.4% -> 0.70*0.912*2, 0.63*0.854*2 (Scald ratio) -->
-      <shadowData>
-        <volume>(1.28,0.5,1.08)</volume>
-      </shadowData>
     </graphicData>
     <modExtensions>
       <li Class="RimMandrake.Wreckage.RM_WreckWeathering">

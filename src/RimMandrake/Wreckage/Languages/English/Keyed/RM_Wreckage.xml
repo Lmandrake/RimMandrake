@@ -31,6 +31,9 @@
   <RM_Wreckage_Tier_Carapace>droid parts</RM_Wreckage_Tier_Carapace>
   <RM_Wreckage_Tier_Sealed>sealed, intact parts</RM_Wreckage_Tier_Sealed>
 
+  <RM_Wreckage_Setting_Shade>Soft shade under wrecks</RM_Wreckage_Setting_Shade>
+  <RM_Wreckage_Setting_Shade_Tip>Each wreck lies on a soft shade of its own shape. Off: a wreck has no shade under it.</RM_Wreckage_Setting_Shade_Tip>
+
   <!-- What a person sees in the wreck, one line per loot tier -->
   <RM_Wreckage_Pane_Wreck_Scrap>Bent plate and loose bolts, nothing better.</RM_Wreckage_Pane_Wreck_Scrap>
   <RM_Wreckage_Pane_Wreck_Hull>Good plate, under the scorch marks.</RM_Wreckage_Pane_Wreck_Hull>
