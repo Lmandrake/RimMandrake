@@ -1,6 +1,7 @@
 """hair_under_hats.py: hair under every hat, made by the very program of the game (PaintedClothes/Source/RM_HairPress.cs), to look at and to measure.
     python3 hair_under_hats.py <out.png> [hats: a word in their paths] [hairs: Long,Cloud,...]     each hairstyle under each hat from the front, the side and behind
 The test is selftest_hair_under_hats.py. The hairstyles: those of the mod Faces where a copy is on this machine, and the game's own (art/vanilla_art.py extract)."""
+import argparse
 import os
 import re
 import shutil
@@ -67,13 +68,16 @@ def hats():
     return out
 
 
+HANGS = 3600                                                                # seconds: a compiler that hangs would hold the caller for ever
+
+
 def pressed(jobs):
     """jobs: [(hair base, [hat pictures], view, closed)] -> [RGBA array at 512, or None when the hair is drawn whole]"""
     dotnet = shutil.which("dotnet") or str(Path.home() / ".dotnet/dotnet"); env = dict(os.environ, DOTNET_SYSTEM_GLOBALIZATION_INVARIANT="1")
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp); (tmp / "Program.cs").write_text(PROGRAM); seen = {}
         for name in ("RM_HairPress.cs", "RM_Unline.cs"): shutil.copy(MOD / "Source" / name, tmp)
-        version = subprocess.check_output([dotnet, "--version"], text=True, env=env).split(".")[0]
+        version = subprocess.check_output([dotnet, "--version"], text=True, env=env, timeout=HANGS).split(".")[0]
         (tmp / "t.csproj").write_text(f'<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net{version}.0</TargetFramework></PropertyGroup></Project>')
 
         def raw(f):
@@ -81,7 +85,7 @@ def pressed(jobs):
                 im = Image.open(f).convert("RGBA"); seen[f] = tmp / f"{len(seen)}.raw"; seen[f].write_bytes(struct.pack("<ii", *im.size) + im.tobytes())
             return str(seen[f])
         (tmp / "jobs.txt").write_text("\n".join("|".join((raw(f"{h}_{v}.png"), ",".join(raw(f) for f in on), str(VIEWS.index(v)), str(int(closed)), str(tmp / f"{i}.out"))) for i, (h, on, v, closed) in enumerate(jobs)))
-        run = subprocess.run([dotnet, "run", "-c", "Release", "--project", str(tmp), str(tmp / "jobs.txt")], capture_output=True, text=True, env=env)
+        run = subprocess.run([dotnet, "run", "-c", "Release", "--project", str(tmp), str(tmp / "jobs.txt")], capture_output=True, text=True, env=env, timeout=HANGS)
         if run.returncode: raise SystemExit(run.stdout + run.stderr)
         print(run.stdout.strip()); out = []
         for i in range(len(jobs)):
@@ -117,4 +121,7 @@ def sheet(out, hat="", hair="", size=150):
     W.save(out); print(len(T), "hats", len(H), "hairs", W.size)
 
 
-if __name__ == "__main__": sheet(*sys.argv[1:])
+if __name__ == "__main__":
+    a = argparse.ArgumentParser(description="a sheet: hairstyles under hats, as the program of the game leaves them"); a.add_argument("out")
+    a.add_argument("hat", nargs="?", default="", help="words of the paths of the hats, with commas"); a.add_argument("hair", nargs="?", default="", help="names of hairstyles, with commas"); a.add_argument("size", nargs="?", type=int, default=150)
+    a = a.parse_args(); sheet(a.out, a.hat, a.hair, a.size)
