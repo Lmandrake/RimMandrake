@@ -992,6 +992,14 @@ Enforcement: none, the flight warning guards a wrong claim (a smoothness verdict
 - Enforcement: none, a review of each new component reads it.
 - Root line: `CLAUDE.md` §Any provider can do any pipeline job.
 
+## A sound is clean
+
+- Every sound of the project is clean: no white noise, hiss, static, bit crushing or noisy filter in a droid, an animal, a ship or a machine.
+- Noise stands only in the sound of a thing that truly is noise: wind, waves, rain, steam, sand, fire.
+- A technical place does not hum with noise by default. Give it the sounds of what works there.
+- Enforced by: `src/RimMandrake/Utils/sound/selftest_voice_booth.py` (`./publish`), for each change that the voice booth makes of a voice.
+- Enforcement: none for a sound from another source, because a program cannot yet tell the hiss of a filter from the steam that a sound shows.
+
 ## A record that a pipeline component writes stands alone
 
 - Every record a pipeline component writes for another program or a context-free debugger—job result (`design/specs/2026-12-07-one-decider/result_template.md`), hand-off record, end record, `DONE.md`, status line, and wait reason—must stand alone so a reader can tell what happened and what to do without external context.

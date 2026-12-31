@@ -1,0 +1,16 @@
+# The voice booth: the page on which the user records animal sounds (design/specs/2026-12-31-voice-booth/boundary.md).
+# The program, the page and the takes stand together in one folder, so no clone that moves or goes can stop it. A new
+# version comes with: booth.py build <folder>; systemctl --user restart rm-voice-booth
+# Install:  ops_clocks.py install rm-voice-booth.service --apply; systemctl --user enable --now rm-voice-booth.service
+[Unit]
+Description=RimMandrake voice booth page, http://localhost:8871/
+
+[Service]
+Type=simple
+ExecStart=/home/mandrake/.venvs/voicebooth/bin/python /mnt/d/ClaudeWork/rimmandrake/art/animal-voice-booth-2026-12-31/booth.py serve /mnt/d/ClaudeWork/rimmandrake/art/animal-voice-booth-2026-12-31
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
