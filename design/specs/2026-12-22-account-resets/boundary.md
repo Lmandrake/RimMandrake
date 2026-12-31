@@ -40,6 +40,11 @@ On 2026-12-22 the `Default` profile was signed in to system on claude.ai and to 
 - **an-offer-no-account-can-hold-is-not-called-open.**
 - **repeat-events-are-silent.**
 - **a-new-event-is-told-once.** One `NEEDS CONDUCTOR` line in the Conductor log, which wakes the Conductor window.
+- **an-event-already-old-when-first-seen-is-kept-and-not-announced.** Old is more than `OLD_S` between the reset and the
+  pass that first saw it. It stays in the record.
+- **an-old-banked-reset-that-is-still-open-is-announced-with-its-year.**
+- **an-old-event-changes-no-accounts-standing.** Only a deadline still open when the event was first seen counts.
+- **a-year-is-left-out-only-for-the-year-of-today.**
 - **two-feeds-naming-one-reset-are-one-event.**
 - **a-feed-that-edits-an-item-tells-nothing-new.**
 - **feed-text-never-reaches-the-conductor.** A Conductor line holds our own words, times and a link of a known form. The
@@ -74,6 +79,9 @@ On 2026-12-22 the `Default` profile was signed in to system on claude.ai and to 
 ## LIMITS
 
 - `WARN_S`, 24 h: the order's own figure. Danger: a held reset dies unused.
+- `OLD_S`, 7 days. Danger: an old post read as a fresh refill changes how the accounts are spent; the danger of a tighter
+  one is a real reset that a slow feed lists and nobody is told. Feed delay, 2026-12-25 to 12-30, six resets: 6 min to
+  12.1 h (whenaireset, answering `ok` on every pass). claude-resets has listed one 307 days late.
 - `REFILL_LOW` 5% and `REFILL_DROP` 5 points: over the meter series of 2026-10-26 to 2026-12-22 the rule finds the six early
   refills, on eleven meters, and nothing else. Danger of a looser rule: a corrected meter reads as a reset.
 - The time limits of the reads (30 s a feed, 60 s a screen, 120 s the app-server, 600 s the unit): the danger is a hung

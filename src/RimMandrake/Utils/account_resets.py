@@ -76,6 +76,11 @@ LINK_RX = re.compile(r"^https://(?:whenaireset\.com|claude-resets\.com|codexrese
 FEED_S = 30
 WARN_S = 24 * 3600          # the second line: this long before a deadline
 SAME_EVENT_S = 6 * 3600     # two feeds that name one reset are at most this far apart (75 min on 2026-12-21)
+# A reset this old when a feed first lists it is history, not news (claude-resets first listed a 2026-02-27 post on
+# 2026-12-30, 307 days late). Feed delay measured 2026-12-25 to 12-30, six resets: 6 min to 12.1 h, the longest a
+# whenaireset item of 12-30 01:37 UTC that first showed on the 13:42 UTC pass, the feed answering ok on every pass
+# between. 7 days is 13 times that, and one weekly window: a direct reset that old has been overtaken by the weekly one.
+OLD_S = 7 * 86400
 # budget: danger=one deadline told twice (a feed writes 07:59 UTC, the notice only the day); ends no work: it only pairs
 # budget: two readings; evidence=the three wordings of the 2026-12-24 deadline agree within 1 min
 SAME_DEADLINE_S = 2 * 3600
@@ -102,11 +107,16 @@ def epoch(s):
         return None
 
 
-def pacific(t):
+def today():
+    return datetime.now(PT)
+
+
+def pacific(t, year=False):
+    """The year is left out only for the year of today, and never with year=True."""
     if t is None:
         return "unknown"
     d = datetime.fromtimestamp(t, PT)
-    return d.strftime("%a %b %-d " + ("" if d.year == datetime.now(PT).year else "%Y ") + "%-I:%M %p %Z")
+    return d.strftime("%a %b %-d " + ("" if d.year == today().year and not year else "%Y ") + "%-I:%M %p %Z")
 
 
 def clean(s, n=160):
@@ -500,6 +510,16 @@ def _add_deadlines(ev, e):
             ev["deadlines"] = sorted(ev["deadlines"] + [d])
 
 
+def old_when_seen(ev):
+    """Already OLD_S past when the tracker first saw it: kept in the record, never told as new."""
+    return ev["first_seen"] - ev["at"] > OLD_S
+
+
+def open_offers(ev):
+    """The deadlines of an event that can bear on an account: of an old one, only those still open when it was first seen."""
+    return [d for d in ev["deadlines"] if not old_when_seen(ev) or d > ev["first_seen"]]
+
+
 def open_held(st, account, now):
     return [h for h in st["held"].values() if h["account"] == account and not h.get("used")
             and (h["deadline"] is None or h["deadline"] > now)]
@@ -541,7 +561,7 @@ def holding(st, account, now) -> dict:
         return {"state": "ZERO", "count": 0, "deadlines": [], "why": f"{d['why']}, read {pacific(d.get('at'))}"}
     if page.get("answer") == ZERO:
         later = [e for e in st["events"].values() if e["provider"] == provider_of(account) and e["kind"] == "banked"
-                 and e["at"] > page["at"]]
+                 and e["at"] > page["at"] and (not old_when_seen(e) or open_offers(e))]
         if not later:
             return {"state": "ZERO", "count": 0, "deadlines": [], "why": f"its account page said none, {pacific(page['at'])}"}
     used = [(h["used_at"], h["used"]) for h in st["held"].values() if h["account"] == account and h.get("used")]
@@ -666,8 +686,11 @@ def update(st, now, feeds, codex, claude, usage) -> list:
         told_dl = []
         for e in fresh:
             dl = [d for d in e["deadlines"] if d > now]
+            old = old_when_seen(e)
+            if old and not dl:      # a feed that lists history late tells nothing
+                continue
             told_dl += [(e["provider"], d) for d in dl]
-            lines.append(f"NEW {NAME[e['provider']]} RESET ANNOUNCED: {KIND[e['kind']]}, {pacific(e['at'])}"
+            lines.append(f"NEW {NAME[e['provider']]} RESET ANNOUNCED: {KIND[e['kind']]}, {pacific(e['at'], year=old)}"
                          + (f", use by {' or '.join(pacific(d) for d in dl)}" if dl else
                             ", no deadline read" if e["kind"] == "banked" else "")
                          + f". Accounts: {standing(st, e['provider'], now)}. {SEE}" + (f" {e['link']}" if e["link"] else ""))
@@ -712,7 +735,7 @@ def _used_one(st, account, d):
         return False
     # one use spends one reset, taken to be the offer that ended first; a later end is still warned of
     ends = [x for e in st["events"].values() if e["provider"] == provider_of(account) and e["kind"] == "banked"
-            and e["at"] <= u["at"] for x in e["deadlines"] if x >= u["at"]]
+            and e["at"] <= u["at"] for x in open_offers(e) if x >= u["at"]]
     return bool(ends) and abs(min(ends) - d) < SAME_DEADLINE_S
 
 

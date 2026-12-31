@@ -26,6 +26,7 @@ def at(mo, d, h=12, mi=0, y=2026):
 
 
 NOW = at(12, 22, 19, 45)
+R.today = lambda: datetime.fromtimestamp(NOW, PT)      # which year a printed date leaves out
 HOLIDAY = at(12, 24, 23, 59)
 SCREEN = """  Settings  Status   Config   Usage   Stats
   2x usage and a free reset
@@ -153,6 +154,69 @@ def t_a_new_event_is_told_once():
     said = w.pass_(NOW + 900, f)
     assert len(said) == 1 and "NEW Codex RESET ANNOUNCED: a BANKED reset" in said[0], said
     assert w.pass_(NOW + 1800, f) == []
+
+
+def t_an_event_already_old_when_first_seen_is_kept_and_not_announced():
+    """2026-12-30 10:25 PM PST: claude-resets first listed a February post, and it was told as a NEW reset."""
+    w = World()
+    w.pass_()
+    backfill = cr("Reset", at(2, 26, 19, 59), "Reset rate limits for all Claude Code users after a bug.")
+    f = {"claude-resets": rss(H_CR, backfill)}
+    before = R.standing(w.st, "claude", NOW)
+    assert w.pass_(NOW + 900, f) == [], w.said
+    assert any(e["at"] == at(2, 26, 19, 59) for e in w.st["events"].values()), "kept in the record"
+    assert R.standing(w.st, "claude", NOW + 900) == before and w.pass_(NOW + 1800, f) == []
+    # The slowest listing measured (12.1 h) is still news, and so is 6 days; 8 days is not
+    for age, told in ((13 * 3600, 1), (6 * 86400, 1), (8 * 86400, 0)):
+        w2 = World()
+        w2.pass_(feeds={"whenaireset": rss(), "claude-resets": rss()})
+        said = w2.pass_(NOW + 900, {"whenaireset": rss(), "claude-resets": rss(cr("Reset", NOW + 900 - age, "All refilled."))})
+        assert len(said) == told, (age, said)
+
+
+def t_an_old_banked_reset_that_is_still_open_is_announced_with_its_year():
+    quiet = {"whenaireset": rss(), "claude-resets": rss()}
+    w = World()
+    w.pass_(feeds=quiet)
+    live = cr("Banked reset", at(2, 26, 19, 59), "One reset, usable until March 8, 2027 at 11:59 p.m. PT.")
+    said = w.pass_(NOW + 900, dict(quiet, **{"claude-resets": rss(live)}))
+    assert len(said) == 1 and "NEW Claude RESET ANNOUNCED: a BANKED reset" in said[0], said
+    assert "Thu Feb 26 2026 7:59 PM PST" in said[0] and "Mon Mar 8 2027" in said[0], said
+    w2 = World()
+    w2.pass_(feeds=quiet)
+    for body in ("One reset, usable until March 8, 2026 at 11:59 p.m. PT.", "One banked reset."):
+        over = cr("Banked reset", at(2, 26, 19, 59), body)
+        assert w2.pass_(NOW + 900, dict(quiet, **{"claude-resets": rss(over)})) == [], w2.said
+
+
+def t_an_old_event_changes_no_accounts_standing():
+    """A late-listed banked reset whose deadline had passed: a page that said none stays ZERO, and it spends no use."""
+    quiet = {"whenaireset": rss(), "claude-resets": rss()}
+    w = World()
+    w.pass_(feeds=quiet)
+    st = R.load()
+    st["page"]["system"] = dict(R.answer(R.ZERO, count=0), at=NOW - 40 * 86400)
+    R._write("latest.json", st)
+    over = cr("Banked reset", NOW - 30 * 86400, "One reset, usable until December 2.")
+    w.pass_(NOW + 900, dict(quiet, **{"claude-resets": rss(over)}))
+    assert R.holding(w.st, "system", NOW + 900)["state"] == "ZERO", R.holding(w.st, "system", NOW + 900)
+    # One use spends the offer that ends first: an offer that was over when first listed is not that offer
+    used, soon = NOW - 20 * 86400, NOW + 20 * 3600
+    ev = lambda at_, dl, seen: {"provider": "claude", "kind": "banked", "at": at_, "deadlines": [dl], "first_seen": seen}  # noqa: E731
+    st = dict(R.new_state(), used_at={"steven": {"at": used, "why": "x"}},
+              events={"a": ev(used - 86400, soon, used - 86400), "b": ev(used - 10 * 86400, NOW - 10 * 86400, NOW)})
+    assert R._used_one(st, "steven", soon)
+
+
+def t_a_year_is_left_out_only_for_the_year_of_today():
+    """The year of today comes from one place, so the planted 2026 dates read the same on any day this test runs."""
+    real = R.today
+    try:
+        R.today = lambda: datetime.fromtimestamp(at(1, 2, y=2027), PT)
+        assert R.pacific(HOLIDAY) == "Thu Dec 24 2026 11:59 PM PST", R.pacific(HOLIDAY)
+    finally:
+        R.today = real
+    assert R.pacific(HOLIDAY) == "Thu Dec 24 11:59 PM PST", R.pacific(HOLIDAY)
 
 
 def t_two_feeds_naming_one_reset_are_one_event():
@@ -636,6 +700,10 @@ def main():
             t_an_offer_no_account_can_hold_is_not_called_open,
             t_repeat_events_are_silent,
             t_a_new_event_is_told_once,
+            t_an_event_already_old_when_first_seen_is_kept_and_not_announced,
+            t_an_old_banked_reset_that_is_still_open_is_announced_with_its_year,
+            t_an_old_event_changes_no_accounts_standing,
+            t_a_year_is_left_out_only_for_the_year_of_today,
             t_two_feeds_naming_one_reset_are_one_event,
             t_a_feed_that_edits_an_item_tells_nothing_new,
             t_feed_text_never_reaches_the_conductor,
