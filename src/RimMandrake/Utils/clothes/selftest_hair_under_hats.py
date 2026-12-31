@@ -101,9 +101,18 @@ class HairUnderHats(unittest.TestCase):
                 made = [self.made[p, n, v] for v in VIEWS]
                 for v, m in zip(VIEWS, made): self.assertIsNotNone(m, (p, n, v))
                 self.assertEqual(made[0].sum(), 0, (p, n, "front")); self.assertEqual(made[1][:, 256:].sum(), 0, (p, n, "before the neck"))
-                if n != "long": self.assertLess((made[2] & ~self.shell[p, "north"]).sum() + (made[1] & ~self.shell[p, "east"]).sum(), 200, (p, n))
+                if n != "long": self.assertLess((made[2] & ~self.shell[p, "north"] & ~HEAD["north"]).sum() + (made[1] & ~self.shell[p, "east"] & ~HEAD["east"]).sum(), 200, (p, n))
             nape += (self.made[p, "long", "north"] & ~self.shell[p, "north"]).sum() > 1500
         self.assertGreater(nape, 12)
+
+    def test_no_closed_helmet_makes_a_person_bald(self):
+        """Seen Dec 30 2026 in the running game: under the recon helmet, whose shell ends above the nape, the back of the skull of a woman with a cloud of hair was bare skin."""
+        shown = 0
+        for p in (p for p, (_, c) in self.hats.items() if c):
+            for v, back in ("north", slice(None)), ("east", slice(0, 225)):
+                free = alpha(H.HERE / f"people/man_bald_{v}.png")[:300, back] & ~self.shell[p, v][:300, back]; shown += free.sum()
+                self.assertLess((free & ~self.made[p, "cloud", v][:300, back]).sum(), 350, (p, v))
+        self.assertGreater(shown, 2000)
 
     def test_a_short_crop_leaves_nothing_under_a_deep_hat(self):
         for part in "Tuque", "jawa/hood", "SimpleHelmet", "Republic/trooper/Helmet":
@@ -111,6 +120,20 @@ class HairUnderHats(unittest.TestCase):
 
     def test_headgear_that_leaves_the_crown_bare_presses_nothing(self):
         p = next(p for p in self.hats if "SliceCapA" in p); self.assertTrue(all(self.made[p, "cloud", v] is None for v in VIEWS))
+
+    def test_a_head_of_another_shape_keeps_its_hair_at_the_edge_of_the_shell(self):
+        """The Rakatan: a cone. With the measures of a round skull black hair stood beside their war helm, and under the breather it lay in the middle of the cheek."""
+        gear = H.hats(own=True); hairs = {f.stem[:-6]: str(f)[:-10] for f in sorted((H.SRC / "RimStarWars/StarWarsRaces/Textures/RimMandrakeSW/Hair").glob("*_south.png"))}
+        if not gear: self.skipTest("no headgear is made for one head only")
+        self.assertGreater(len(gear), 3); self.assertGreater(len(hairs), 2); jobs = [(p, n, v) for p in gear for n in hairs for v in VIEWS]
+        made = dict(zip(jobs, H.pressed([(hairs[n], [gear[p][0][v]], v, 2 + gear[p][1]) for p, n, v in jobs]))); hung = 0
+        for (p, n, v), im in made.items():
+            self.assertIsNotNone(im, (p, n, v)); hair, hat = im[..., 3] > 128, alpha(gear[p][0][v]); low = np.maximum.accumulate(hat, 0)
+            crown = np.flatnonzero(hat[:, 226:286].any(1))[0]; self.assertEqual(hair[:max(0, crown - 2)].sum(), 0, (p, n, v, "over the top"))
+            if gear[p][1]: self.assertLess((hair & ~low).sum(), 60, (p, n, v)); continue
+            beside = hair & ~low; rows = np.flatnonzero(hat[:, :226].any(1) & hat[:, 286:].any(1)); self.assertLess(beside[crown:crown + 40].sum(), 60, (p, n, v, len(rows)))
+            hung += (hair & ~hat).sum() > 3000
+        self.assertGreater(hung, 12)
 
 
 if __name__ == "__main__": unittest.main()

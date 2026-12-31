@@ -24,7 +24,7 @@ namespace RimMandrake.PaintedClothes
         private sealed class Look
         {
             public string Key, Path; public bool Ready, Whole; public List<Pawn> Wearers = new List<Pawn>();
-            public Texture2D[] Hair; public Texture2D[][] Hats; public bool Closed; public float Wide, High, Up;
+            public Texture2D[] Hair; public Texture2D[][] Hats; public bool Closed, Own; public float Wide, High, Up;
             public Picture[] Done; public Exception Fault;
         }
 
@@ -72,19 +72,19 @@ namespace RimMandrake.PaintedClothes
         {
             if (whole?.path == null || !(whole is Graphic_Multi)) return null;
             if (whole.Shader == ShaderDatabase.Transparent) return whole;                       // stubble lies flat on the skin
-            var on = new List<Graphic>(); bool closed = false; bool statue = pawn.Drawer.renderer.StatueColor.HasValue;
+            var on = new List<Graphic>(); bool closed = false, own = false; bool statue = pawn.Drawer.renderer.StatueColor.HasValue;
             foreach (Apparel a in pawn.apparel.WornApparel)
             {
                 if (!hides.Contains(a.def)) continue;
-                closed |= shuts.Contains(a.def) || Heads.ShutsInSnout(pawn, a);
+                own |= a.def.HasModExtension<MadeForHeads>(); closed |= shuts.Contains(a.def) || Heads.ShutsInSnout(pawn, a);
                 if (ApparelGraphicRecordGetter.TryGetGraphicApparel(a, pawn.story.bodyType, statue, out ApparelGraphicRecord rec) && rec.graphic is Graphic_Multi) on.Add(rec.graphic);
             }
             if (on.Count == 0) return null;                                                      // a hat that draws itself in another way
             Vector2 size = pawn.story.headType?.hairMeshSize ?? new Vector2(1.5f, 1.5f); float up = Heads.HatUp(new PawnDrawParms { pawn = pawn, facing = Rot4.South });
-            string key = whole.path + "|" + string.Join("|", on.Select(g => g.path)) + "|" + closed + size.x + "x" + size.y + "^" + up;
+            string key = whole.path + "|" + string.Join("|", on.Select(g => g.path)) + "|" + closed + own + size.x + "x" + size.y + "^" + up;
             if (!looks.TryGetValue(key, out Look look))
             {
-                look = looks[key] = new Look { Key = key, Path = Made + ++count + "/" + whole.path, Closed = closed, Wide = size.x / 1.5f, High = size.y / 1.5f, Up = up / 1.5f * HairPress.Canvas,
+                look = looks[key] = new Look { Key = key, Path = Made + ++count + "/" + whole.path, Closed = closed, Own = own, Wide = size.x / 1.5f, High = size.y / 1.5f, Up = up / 1.5f * HairPress.Canvas,
                     Hair = sides.Select(s => Face(whole, s)).ToArray(), Hats = sides.Select(s => on.Select(g => Face(g, s)).Where(t => t != null).ToArray()).ToArray() };
                 asked.Enqueue(look);
             }
@@ -113,7 +113,7 @@ namespace RimMandrake.PaintedClothes
 
         private static void Work(Look look, Picture[] hair, HairPress.Hat[][] hats)
         {
-            try { look.Done = HairPress.Views(hair, hats, look.Closed, look.Wide, look.High); }
+            try { look.Done = HairPress.Views(hair, hats, look.Closed, look.Wide, look.High, look.Own); }
             catch (Exception e) { look.Fault = e; }
         }
 

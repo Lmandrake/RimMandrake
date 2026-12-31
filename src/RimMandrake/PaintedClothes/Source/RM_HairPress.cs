@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace RimMandrake.PaintedClothes
 {
@@ -7,8 +8,9 @@ namespace RimMandrake.PaintedClothes
     //   * above the rim nothing stands outside the shell;
     //   * below the rim the hair comes out as wide as the shell is there, and hangs close to the neck and the shoulders; its length stays;
     //   * hair that ends at the rim leaves nothing;
-    //   * out of a closed helmet comes only long hair, at the nape;
+    //   * out of a closed helmet comes only long hair, at the nape; where the shell of one ends above the nape, the back of the skull keeps its hair;
     //   * headgear that leaves the crown bare (a band, a mask, a coronet) presses nothing: null, the hair is drawn whole.
+    // A head of another shape (`own`: only gear made for it goes on it) has no such skull: there the hair keeps to the edge of the shell and hangs straight down from its rim.
     // It measures on the canvas of the head, 512 wide: every painted and every drawn head has its crown near 156, its widest place, 93 from the middle, near 250 and its
     // chin near 358. Plain arithmetic on arrays, for a worker thread and for the test (selftest_clothes_regressions.py).
     public static class HairPress
@@ -16,6 +18,7 @@ namespace RimMandrake.PaintedClothes
         public const int Canvas = 512, Middle = 256;
         private const int Lock = 16;                                 // hair that comes out less far than this is no lock
         private const int BelowTheChin = 372;                        // long hair ends lower than this
+        private const int Nape = 336;                                // down to here the hair of the back of the head grows
         private const float Shade = .72f, ShadeDeep = 22f;           // the shadow of the rim on the hair
 
         // How far a head reaches from the middle, every 10 rows from its crown (row 156): the front and the back view, and the back of the skull from the side.
@@ -33,25 +36,25 @@ namespace RimMandrake.PaintedClothes
 
         // All three views. null: the hats press the hair in no view. Where they press it in one view only (a small cap stands before the crown but not behind it), the
         // other views get the whole hair: the game shows another side for a missing one, and the back of the head was bald.
-        public static Picture[] Views(Picture[] hair, Hat[][] hats, bool closed, float wide = 1f, float high = 1f)
+        public static Picture[] Views(Picture[] hair, Hat[][] hats, bool closed, float wide = 1f, float high = 1f, bool own = false)
         {
             var made = new Picture[hair.Length]; bool any = false;
-            for (int i = 0; i < hair.Length; i++) { if (hair[i] != null) made[i] = Run(hair[i], hats[i], i, closed, wide, high); any |= made[i] != null; }
+            for (int i = 0; i < hair.Length; i++) { if (hair[i] != null) made[i] = Run(hair[i], hats[i], i, closed, wide, high, own); any |= made[i] != null; }
             if (!any) return null;
             for (int i = 0; i < hair.Length; i++) made[i] ??= hair[i];
             return made;
         }
 
         // side: 0 front, 1 the right side (the face looks right), 2 behind. wide, high: the size of the picture of the hair beside the canvas of the head (a narrow head has narrow hair).
-        public static Picture Run(Picture hair, Hat[] hats, int side, bool closed, float wide = 1f, float high = 1f)
+        public static Picture Run(Picture hair, Hat[] hats, int side, bool closed, float wide = 1f, float high = 1f, bool own = false)
         {
-            bool[] shell = Shell(hats);
-            if (!closed && LeavesCrownBare(shell)) return null;
+            bool[] shell = Shell(hats); bool bare = !closed && LeavesCrownBare(shell, own ? 30 : 0);
+            if (bare && !own) return null;
             int size = Math.Max(256, Math.Max(hair.W, hair.H)); var made = new Picture(size, size, new byte[size * size * 4]);
             if (closed && side == 0) return made;
             float k = Canvas / (float)size;                             // points of the canvas for one point of the picture made
             // Rows of the canvas: how far the hair and the shell reach on each side of the middle.
-            Half left = new Half(hair, shell, -1, side, closed, wide, high), right = new Half(hair, shell, 1, side, closed, wide, high);
+            Half left = new Half(hair, shell, -1, side, closed, wide, high, own, bare), right = new Half(hair, shell, 1, side, closed, wide, high, own, bare);
             if (side == 2) left.Nothing = right.Nothing = left.Nothing && right.Nothing;      // from behind it is one head of hair
             var top = new int[Canvas]; var under = new int[Canvas];     // the first and the last point of the shell in each column
             for (int x = 0; x < Canvas; x++)
@@ -61,11 +64,12 @@ namespace RimMandrake.PaintedClothes
             }
             for (int j = 0; j < size; j++)
             {
-                float y = (j + .5f) * k; int row = Math.Min(Canvas - 1, (int)y); float flat = Head(row, false);
+                float y = (j + .5f) * k; int row = Math.Min(Canvas - 1, (int)y); float flat = own ? 0f : Head(row, false);
                 for (int i = 0; i < size; i++)
                 {
                     float x = (i + .5f) * k, d = x - Middle; Half h = d < 0 ? left : right; float away = Math.Abs(d); int column = Math.Min(Canvas - 1, (int)x);
-                    if (closed && (row <= h.Rim || side == 1 && d > -14f) || h.Nothing && row > h.Rim && (away > 30f || side != 0) || away > h.To[row]) continue;
+                    float back = own ? -1f : side == 0 ? 30f : closed && row < Nape ? Head(row, side == 1) : -1f;      // what stays on the skull where hardly anything hangs
+                    if (closed && (row <= h.Rim && away > back || side == 1 && d > -14f) || h.Nothing && row > h.Rim && away > back || away > h.To[row]) continue;
                     if (row < top[column] && row <= h.Rim && away > flat) continue;            // over the top of the hat
                     float from = h.Source(row, away); if (from < 0f) continue;
                     float sx = Middle + (d < 0 ? -from : from); int o = (j * size + i) * 4;
@@ -95,11 +99,11 @@ namespace RimMandrake.PaintedClothes
             return on;
         }
 
-        // The crown: 60 to each side of the middle, the first 35 rows of the head.
-        private static bool LeavesCrownBare(bool[] shell)
+        // The crown: 60 to each side of the middle, the first 35 rows of the head. A hood for a long head may be open in front as high as that: there from 30 on.
+        private static bool LeavesCrownBare(bool[] shell, int from)
         {
             int n = 0, on = 0;
-            for (int y = 160; y < 195; y++) for (int x = Middle - 60; x < Middle + 60; x++) { n++; if (shell[y * Canvas + x]) on++; }
+            for (int y = 160; y < 195; y++) for (int x = Middle - 60; x < Middle + 60; x++) { if (Math.Abs(x - Middle) < from) continue; n++; if (shell[y * Canvas + x]) on++; }
             return on < .5f * n;
         }
 
@@ -109,30 +113,34 @@ namespace RimMandrake.PaintedClothes
             public readonly int Rim; public bool Nothing; public readonly float[] To = new float[Canvas];
             private readonly float[] inner, outer, start = new float[Canvas];
 
-            public Half(Picture hair, bool[] shell, int sign, int side, bool closed, float wide, float high)
+            public Half(Picture hair, bool[] shell, int sign, int side, bool closed, float wide, float high, bool own, bool bare)
             {
                 bool face = side == 1 && sign > 0, nape = side == 1 && sign < 0;
                 bool On(int y, int d) { int x = Middle + sign * d; return x >= 0 && x < Canvas && shell[y * Canvas + x]; }
+                float Skull(int y) => face || own ? 0f : Head(y, nape);
                 // The rim: the last row, from the top without a gap, where the shell covers the side of the head.
                 int near = face ? 48 : 68, far = face ? 78 : 98; Rim = -1; int pass = 0;
-                for (; pass < 2 && Rim < 0; pass++, near = 0, far = 40)
+                for (; !own && pass < 2 && Rim < 0; pass++, near = 0, far = 40)
                     for (int y = 60, gap = 0; y < Canvas; y++)
                     {
                         int n = 0; for (int d = near; d < far; d++) if (On(y, d)) n++;
                         if (2 * n >= far - near) { Rim = y; gap = 0; }
                         else if (Rim >= 0 && ++gap > 6) break;
                     }
-                float half = 0f, most = face ? 84f : 104f, close = face ? 80f : nape ? 76f : 84f;
+                var edges = new int[Canvas]; float half = 0f, most = face ? 84f : 104f, close = face ? 80f : nape ? 76f : 84f;
                 for (int y = 0; y < Canvas; y++)
                 {
                     int d = 0, edge = 0; while (d < Middle && !On(y, d)) d++;
                     if (y < 200 && d > 30) d = Middle;                          // over the shell, beside a feather or a horn
                     for (int gap = 0; d < Middle && gap < 5; d++) if (On(y, d)) { edge = d; gap = 0; } else gap++;
-                    To[y] = Math.Max(edge - 3, face ? 0f : Head(y, nape));
-                    if (y > Rim - 14 && y <= Rim) half = Math.Max(half, edge);
+                    edges[y] = edge; To[y] = Math.Max(edge - 3, Skull(y));
                 }
+                if (own)                                                         // the last row, from the top without a gap, where the shell is wider than a point
+                    for (int y = 0, gap = 0; y < Canvas && gap <= 6; y++) { bool on = bare ? On(y, 8) : edges[y] > 40; if (on) { Rim = y; gap = 0; } else if (Rim >= 0) gap++; }
+                for (int y = Math.Max(0, Rim - 13); y <= Rim; y++) half = Math.Max(half, edges[y]);
                 half = (pass > 1 ? most : Math.Min(closed || face ? half : Math.Max(half, 88f), most)) - 5f; close = Math.Min(close, half + 6f);
-                for (int y = Rim + 1; y < Canvas; y++) { float t = Math.Min(1f, (y - Rim) / 70f); To[y] = Math.Max(half + (close - half) * t * t * (3f - 2f * t), face ? 0f : Head(y, nape)); }
+                if (own) { half = edges.Skip(Math.Max(0, Rim - 13)).Take(Math.Min(14, Rim + 1)).DefaultIfEmpty(0).Max() - 5f; close = bare ? Middle : half; }
+                for (int y = Rim + 1; y < Canvas; y++) { float t = Math.Min(1f, (y - Rim) / 70f); To[y] = Math.Max(half + (close - half) * t * t * (3f - 2f * t), Skull(y)); }
                 // The hair as it is.
                 inner = new float[Canvas]; outer = new float[Canvas]; int last = -1;
                 for (int y = 0; y < Canvas; y++)
@@ -153,6 +161,7 @@ namespace RimMandrake.PaintedClothes
                 for (int y = 0; y < Canvas; y++)
                 {
                     if (outer[y] <= 0f) continue;
+                    if (bare) { start[y] = inner[y]; outer[y] = To[y]; continue; }                     // nothing is moved: a small cap only covers what stands beside it
                     if (outer[y] <= To[y]) { To[y] = y > Rim ? To[y] : outer[y]; start[y] = inner[y]; outer[y] = Math.Max(outer[y], To[y]); if (y > Rim) outer[y] = To[y]; continue; }
                     // A lock is moved in whole as far as it can be, and pressed for the rest. In front of a face it does not go over the eyes.
                     float least = side == 0 && y < 345 ? .74f : .3f;

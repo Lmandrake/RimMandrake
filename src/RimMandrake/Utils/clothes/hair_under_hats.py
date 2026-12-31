@@ -24,7 +24,7 @@ SETS = "RM_PaintedClothes/OnManChins/OnPaintedBodies/", "RM_PaintedClothes/OnMan
 FACES = [Path.home() / "hansolo/runs/Faces-20261223T230420Z/mod/Faces/Textures/RM_Faces/Hair"]
 GAME = Path("/mnt/d/ClaudeWork/rimmandrake/scratch/vanilla_tex/ludeon.rimworld.core")
 GAMES = "Afro", "Bob", "Bowlcut", "Bravo", "Burgundy", "Cleopatra", "Curly", "Cute", "Decent", "Flowy", "Princess", "Long", "Elder", "Braidbun", "Wavy", "Shaved", "Mop", "Topdog"
-CLOSED = "RimMandrake.PaintedClothes.ClosedHelmet"
+CLOSED, MADE = "RimMandrake.PaintedClothes.ClosedHelmet", "RimMandrake.PaintedClothes.MadeForHeads"
 PROGRAM = """using System; using System.IO; using System.Linq; using RimMandrake.PaintedClothes;
 static class P {
  static Picture L(string f) { using var r = new BinaryReader(File.OpenRead(f)); int w = r.ReadInt32(), h = r.ReadInt32(); return new Picture(w, h, r.ReadBytes(w * h * 4)); }
@@ -32,7 +32,7 @@ static class P {
   var t = new System.Diagnostics.Stopwatch(); int n = 0;
   foreach (var line in File.ReadAllLines(a[0])) {
    var q = line.Split('|'); var hair = L(q[0]); var hats = q[1].Split(',').Select(f => new HairPress.Hat(L(f))).ToArray();
-   t.Start(); var o = HairPress.Run(hair, hats, int.Parse(q[2]), q[3] == "1"); t.Stop(); n++;
+   t.Start(); var o = HairPress.Run(hair, hats, int.Parse(q[2]), (q[3][0] - 48 & 1) == 1, 1f, 1f, (q[3][0] - 48 & 2) == 2); t.Stop(); n++;
    using var w = new BinaryWriter(File.Create(q[4])); if (o == null) { w.Write(0); w.Write(0); } else { w.Write(o.W); w.Write(o.H); w.Write(o.Rgba); } }
   Console.WriteLine(n + " pictures, " + t.ElapsedMilliseconds + " ms"); } }"""
 
@@ -52,8 +52,9 @@ def hides_hair(d):
 
 
 @lru_cache(maxsize=None)
-def hats():
-    """{path of the worn picture: ({view: file}, closed)}: every painted garment, ours and of the game, that hides the hair, as a painted person with a man's chin wears it."""
+def hats(own=False):
+    """{path of the worn picture: ({view: file}, closed)}: every painted garment, ours and of the game, that hides the hair, as a painted person with a man's chin wears it.
+    own: those made for one head of another shape instead."""
     import census
     from selftest_every_garment_picture import HEAD, garments
     roots = [t for t in list(SRC.glob("Rim*/*/Textures")) + list(SRC.glob("Rim*/*/*/Textures"))]; out = {}
@@ -61,7 +62,7 @@ def hats():
     for d, paths in worn:
         if d.tag != "ThingDef" or not HEAD & {x.text for x in d.findall("apparel/layers/li")}: continue
         hair, face = hides_hair(d)
-        if not hair: continue
+        if not hair or own != any(e.get("Class") == MADE for e in d.findall("modExtensions/li")): continue
         for path in paths:
             pick = next((r / (s + path) for s in SETS for r in roots if (r / f"{s}{path}_south.png").exists()), None)
             if pick is not None and all(Path(f"{pick}_{v}.png").exists() for v in VIEWS): out[path] = {v: f"{pick}_{v}.png" for v in VIEWS}, face or any(e.get("Class") == CLOSED for e in d.findall("modExtensions/li"))
@@ -72,7 +73,7 @@ HANGS = 3600                                                                # se
 
 
 def pressed(jobs):
-    """jobs: [(hair base, [hat pictures], view, closed)] -> [RGBA array at 512, or None when the hair is drawn whole]"""
+    """jobs: [(hair base, [hat pictures], view, closed: 1, and 2 more for a head of another shape)] -> [RGBA array at 512, or None when the hair is drawn whole]"""
     dotnet = shutil.which("dotnet") or str(Path.home() / ".dotnet/dotnet"); env = dict(os.environ, DOTNET_SYSTEM_GLOBALIZATION_INVARIANT="1")
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp); (tmp / "Program.cs").write_text(PROGRAM); seen = {}
