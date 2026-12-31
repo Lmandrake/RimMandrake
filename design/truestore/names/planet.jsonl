@@ -63,7 +63,7 @@
 {"name": "Helix Landing", "kind": "settlement", "tile": "11947", "text": "A settlement of the Ascendant Helix, at tile 11947, in the Contagion, region Cratercrown, 39.8 C."}
 {"name": "The Coil", "kind": "settlement", "tile": "5500", "text": "A settlement of the Ascendant Helix, at tile 5500, in the Rot, region The Trembling, 6.8 C."}
 {"name": "Quiet Lab", "kind": "settlement", "tile": "21037", "text": "A settlement of the Ascendant Helix, at tile 21037, in the Rot, region The Trembling, -22.0 C."}
-{"name": "Blackstar Field", "kind": "settlement", "tile": "18267", "text": "A settlement of the Blackstar Company, at tile 18267, in the Miasma, region Fever Wood, 33.4 C. Why there: road junctions, ruins and rough outposts - wherever the traffic is."}
+{"name": "Blackfield", "kind": "settlement", "tile": "18267", "text": "A settlement of the Blackstar Company, at tile 18267, in the Miasma, region Fever Wood, 33.4 C. Why there: road junctions, ruins and rough outposts - wherever the traffic is."}
 {"name": "Bloodmoney", "kind": "settlement", "tile": "13662", "text": "A settlement of the Blackstar Company, at tile 13662, in the Long Shade, region Dry Thunder, 17.2 C."}
 {"name": "Toll Rock", "kind": "settlement", "tile": "11494", "text": "A settlement of the Blackstar Company, at tile 11494, in the Leaning Scrub, region Windscour, 23.8 C. Why there: road junctions, ruins and rough outposts - wherever the traffic is."}
 {"name": "Hardpan Yard", "kind": "settlement", "tile": "7497", "text": "A settlement of the Blackstar Company, at tile 7497, in the Wastes, region Mire Coast, 21.6 C. Why there: road junctions, ruins and rough outposts - wherever the traffic is."}
@@ -144,286 +144,286 @@
 {"name": "Greenshadow", "kind": "settlement", "tile": "17310", "text": "A settlement of the Wildsteam Clan, at tile 17310, in the Webwork, region Cratercrown, 40.5 C."}
 {"name": "Distant Scream", "kind": "settlement", "tile": "1174", "text": "A settlement of the Wildsteam Clan, at tile 1174, in the Greentide, region Hushwood, 55.0 C."}
 {"name": "Bitterleaf", "kind": "settlement", "tile": "6645", "text": "A settlement of the Wildsteam Clan, at tile 6645, in the Miasma, region Grey Sea, 27.0 C."}
-{"name": "Oilpalm", "kind": "settlement", "tile": "4271", "text": "A settlement of the Wildsteam Clan, at tile 4271, in the Greentide, region Dune Sea, 58.6 C."}
+{"name": "Oilthorn", "kind": "settlement", "tile": "4271", "text": "A settlement of the Wildsteam Clan, at tile 4271, in the Greentide, region Dune Sea, 58.6 C."}
 {"name": "Warthorn", "kind": "settlement", "tile": "16641", "text": "A settlement of the Wildsteam Clan, at tile 16641, in the Greentide, region Cloudthief, 55.8 C."}
 {"name": "Zeddo's Salvage Yard", "kind": "settlement", "tile": "17011", "text": "A settlement of the New Arrivals, at tile 17011, in the Stillsand, region Fall Line, 40.4 C."}
-{"name": "It Heard You", "kind": "landmark", "tile": "6", "text": "A landmark (sarlacc pit), at tile 6, in the Stillsand, region Dune Sea, 56.8 C."}
-{"name": "Three Carts Deep", "kind": "landmark", "tile": "7", "text": "A landmark (sarlacc pit), at tile 7, in the Stillsand, region Fall Line, 55.7 C."}
-{"name": "Dropped From Somewhere", "kind": "landmark", "tile": "24", "text": "A landmark (landmark_giant bones), at tile 24, in the Long Shade, region Lastlight, 31.3 C."}
-{"name": "Water in the Jaw", "kind": "landmark", "tile": "25", "text": "A landmark (landmark_giant bones), at tile 25, in the Stillsand, region The Kiln, 40.0 C."}
+{"name": "The Listening Pit", "kind": "landmark", "tile": "6", "text": "A landmark (sarlacc pit), at tile 6, in the Stillsand, region Dune Sea, 56.8 C."}
+{"name": "Cartswallow", "kind": "landmark", "tile": "7", "text": "A landmark (sarlacc pit), at tile 7, in the Stillsand, region Fall Line, 55.7 C."}
+{"name": "Skyfall Bones", "kind": "landmark", "tile": "24", "text": "A landmark (landmark_giant bones), at tile 24, in the Long Shade, region Lastlight, 31.3 C."}
+{"name": "Jawpool", "kind": "landmark", "tile": "25", "text": "A landmark (landmark_giant bones), at tile 25, in the Stillsand, region The Kiln, 40.0 C."}
 {"name": "The Keel", "kind": "landmark", "tile": "29", "text": "A landmark (landmark_giant bones), at tile 29, in the Stillsand, region The Kiln, 40.6 C."}
-{"name": "The Army's Last Breath", "kind": "landmark", "tile": "30", "text": "A landmark (ancient vent), at tile 30, in the Warscar, region The Scorch, 58.1 C."}
+{"name": "Lastbreath", "kind": "landmark", "tile": "30", "text": "A landmark (ancient vent), at tile 30, in the Warscar, region The Scorch, 58.1 C."}
 {"name": "Shutter Town", "kind": "landmark", "tile": "35", "text": "A landmark (ruins), at tile 35, in the Long Shade, region The Long Shadows, 31.2 C."}
-{"name": "Fishing Poles on the Wall", "kind": "landmark", "tile": "38", "text": "A landmark (ruins), at tile 38, in the Long Shade, region The Parch, 27.6 C."}
-{"name": "The Patient One", "kind": "landmark", "tile": "44", "text": "A landmark (sarlacc pit), at tile 44, in the Long Shade, region Shadowrake, 31.6 C."}
+{"name": "Fisher's Row", "kind": "landmark", "tile": "38", "text": "A landmark (ruins), at tile 38, in the Long Shade, region The Parch, 27.6 C."}
+{"name": "Stillmaw", "kind": "landmark", "tile": "44", "text": "A landmark (sarlacc pit), at tile 44, in the Long Shade, region Shadowrake, 31.6 C."}
 {"name": "Backbone Walk", "kind": "landmark", "tile": "63", "text": "A landmark (landmark_giant bones), at tile 63, in the Stillsand, region The Kiln, 42.1 C."}
-{"name": "Uncle's Shortcut", "kind": "landmark", "tile": "64", "text": "A landmark (sarlacc pit), at tile 64, in the Stillsand, region Dune Sea, 57.5 C."}
-{"name": "Drinks Before We Do", "kind": "landmark", "tile": "65", "text": "A landmark (sarlacc pit), at tile 65, in the Stillsand, region The Kiln, 42.4 C."}
-{"name": "Silt to the Hinges", "kind": "landmark", "tile": "81", "text": "A landmark (ancient warehouse), at tile 81, in the Leaning Scrub, region Grey Sea, 0.8 C."}
-{"name": "Everyone Left at Once", "kind": "landmark", "tile": "103", "text": "A landmark (ruins), at tile 103, in the Long Shade, region Shadowrake, 18.3 C."}
-{"name": "Hold My Hand", "kind": "landmark", "tile": "195", "text": "A landmark (sarlacc pit), at tile 195, in the Long Shade, region Shadowrake, 19.7 C."}
-{"name": "One From Each Caravan", "kind": "landmark", "tile": "210", "text": "A landmark (sarlacc pit), at tile 210, in the Stillsand, region The Glare, 39.7 C."}
-{"name": "Everybody's Shade", "kind": "landmark", "tile": "234", "text": "A landmark (cavern), at tile 234, in the Stillsand, region The Kiln, 36.9 C."}
-{"name": "Seal Held", "kind": "landmark", "tile": "361", "text": "A landmark (ancient warehouse), at tile 361, in the Wastes, region Dew Belt, 17.1 C."}
-{"name": "Halfway Drink", "kind": "landmark", "tile": "380", "text": "A landmark (oasis), at tile 380, in the Stillsand, region The Anvil, 59.9 C."}
-{"name": "Not a Mirage", "kind": "landmark", "tile": "412", "text": "A landmark (oasis), at tile 412, in the Stillsand, region The Kiln, 37.5 C."}
-{"name": "No Windows Lit", "kind": "landmark", "tile": "514", "text": "A landmark (ruins), at tile 514, in the Abyss, region Sourwater, 0.4 C."}
-{"name": "Warm Floors", "kind": "landmark", "tile": "610", "text": "A landmark (ancient vent), at tile 610, in the Rot, region Frostcaps, -33.7 C."}
-{"name": "Shovelled Once", "kind": "landmark", "tile": "792", "text": "A landmark (frozen ruins), at tile 792, in the Sleeping Ice, region Twilight Crags, -12.3 C."}
-{"name": "My Cousin's Yard", "kind": "landmark", "tile": "888", "text": "A landmark (landmark_junk field), at tile 888, in the Long Shade, region The Parch, 31.5 C."}
-{"name": "Burned and Blinking", "kind": "landmark", "tile": "894", "text": "A landmark (landmark_uplink), at tile 894, in the Pyrelands, region Fever Wood, 45.1 C."}
+{"name": "Wayfarer's End", "kind": "landmark", "tile": "64", "text": "A landmark (sarlacc pit), at tile 64, in the Stillsand, region Dune Sea, 57.5 C."}
+{"name": "Drymaw", "kind": "landmark", "tile": "65", "text": "A landmark (sarlacc pit), at tile 65, in the Stillsand, region The Kiln, 42.4 C."}
+{"name": "Silthinge", "kind": "landmark", "tile": "81", "text": "A landmark (ancient warehouse), at tile 81, in the Leaning Scrub, region Grey Sea, 0.8 C."}
+{"name": "Emptytown", "kind": "landmark", "tile": "103", "text": "A landmark (ruins), at tile 103, in the Long Shade, region Shadowrake, 18.3 C."}
+{"name": "Slidepit", "kind": "landmark", "tile": "195", "text": "A landmark (sarlacc pit), at tile 195, in the Long Shade, region Shadowrake, 19.7 C."}
+{"name": "Caravan's Toll", "kind": "landmark", "tile": "210", "text": "A landmark (sarlacc pit), at tile 210, in the Stillsand, region The Glare, 39.7 C."}
+{"name": "Commonshade", "kind": "landmark", "tile": "234", "text": "A landmark (cavern), at tile 234, in the Stillsand, region The Kiln, 36.9 C."}
+{"name": "Holdfast", "kind": "landmark", "tile": "361", "text": "A landmark (ancient warehouse), at tile 361, in the Wastes, region Dew Belt, 17.1 C."}
+{"name": "Halfway Well", "kind": "landmark", "tile": "380", "text": "A landmark (oasis), at tile 380, in the Stillsand, region The Anvil, 59.9 C."}
+{"name": "Truewater", "kind": "landmark", "tile": "412", "text": "A landmark (oasis), at tile 412, in the Stillsand, region The Kiln, 37.5 C."}
+{"name": "Darkwindow", "kind": "landmark", "tile": "514", "text": "A landmark (ruins), at tile 514, in the Abyss, region Sourwater, 0.4 C."}
+{"name": "Warmfloor", "kind": "landmark", "tile": "610", "text": "A landmark (ancient vent), at tile 610, in the Rot, region Frostcaps, -33.7 C."}
+{"name": "Snowbury", "kind": "landmark", "tile": "792", "text": "A landmark (frozen ruins), at tile 792, in the Sleeping Ice, region Twilight Crags, -12.3 C."}
+{"name": "Cousin's Yard", "kind": "landmark", "tile": "888", "text": "A landmark (landmark_junk field), at tile 888, in the Long Shade, region The Parch, 31.5 C."}
+{"name": "Emberlight", "kind": "landmark", "tile": "894", "text": "A landmark (landmark_uplink), at tile 894, in the Pyrelands, region Fever Wood, 45.1 C."}
 {"name": "Carters' Ring", "kind": "landmark", "tile": "929", "text": "A landmark (oasis), at tile 929, in the Stillsand, region The Glare, 37.1 C."}
-{"name": "Half a Hauler", "kind": "landmark", "tile": "1048", "text": "A landmark (landmark_junk field), at tile 1048, in the Sleeping Ice, region The Furrows, -2.4 C."}
-{"name": "Coats Off", "kind": "landmark", "tile": "1156", "text": "A landmark (cavern), at tile 1156, in the Auroral Umbra, region Frostspine, -54.0 C. Why there: a mountain you can get inside."}
+{"name": "Haulerbreak", "kind": "landmark", "tile": "1048", "text": "A landmark (landmark_junk field), at tile 1048, in the Sleeping Ice, region The Furrows, -2.4 C."}
+{"name": "Warmrock", "kind": "landmark", "tile": "1156", "text": "A landmark (cavern), at tile 1156, in the Auroral Umbra, region Frostspine, -54.0 C. Why there: a mountain you can get inside."}
 {"name": "The Tipping Ground", "kind": "landmark", "tile": "1307", "text": "A landmark (landmark_junk field), at tile 1307, in the Wastes, region Dew Belt, 27.0 C."}
-{"name": "Hearsay", "kind": "landmark", "tile": "1362", "text": "A landmark (ruins), at tile 1362, in the Abyss, region Starless, -2.4 C."}
+{"name": "Murmur", "kind": "landmark", "tile": "1362", "text": "A landmark (ruins), at tile 1362, in the Abyss, region Starless, -2.4 C."}
 {"name": "Cobbler's End", "kind": "landmark", "tile": "1470", "text": "A landmark (ruins), at tile 1470, in the Long Shade, region Lastlight, 24.1 C."}
-{"name": "Two Trees Left", "kind": "landmark", "tile": "1562", "text": "A landmark (oasis), at tile 1562, in the Stillsand, region Fall Line, 55.2 C."}
+{"name": "Twotrees", "kind": "landmark", "tile": "1562", "text": "A landmark (oasis), at tile 1562, in the Stillsand, region Fall Line, 55.2 C."}
 {"name": "Sunmouth", "kind": "landmark", "tile": "1837", "text": "A landmark (dead sarlacc), at tile 1837, in the Stillsand, region Fall Line, 38.6 C."}
 {"name": "Ledge Water", "kind": "landmark", "tile": "1847", "text": "A landmark (oasis), at tile 1847, in the Cracked Lands, region Dew Horn, 35.8 C."}
-{"name": "They Moved Upstairs", "kind": "landmark", "tile": "1848", "text": "A landmark (ruins), at tile 1848, in the Fever Wood, region Fever Wood, 43.3 C."}
-{"name": "Red Umbrella", "kind": "landmark", "tile": "1890", "text": "A landmark (ancient vent), at tile 1890, in the Cauldron, region Sourwater, 9.5 C."}
+{"name": "Sunkstreet", "kind": "landmark", "tile": "1848", "text": "A landmark (ruins), at tile 1848, in the Fever Wood, region Fever Wood, 43.3 C."}
+{"name": "Redrain", "kind": "landmark", "tile": "1890", "text": "A landmark (ancient vent), at tile 1890, in the Cauldron, region Sourwater, 9.5 C."}
 {"name": "The Sinking Yard", "kind": "landmark", "tile": "2019", "text": "A landmark (landmark_junk field), at tile 2019, in the Greentide, region The Anvil, 60.8 C."}
-{"name": "Water on Credit", "kind": "landmark", "tile": "2039", "text": "A landmark (oasis), at tile 2039, in the Stillsand, region The Glare, 34.1 C. Why there: a Hutt well - dug for the holding beside it, and charged for."}
-{"name": "The Wall at Nothing", "kind": "landmark", "tile": "2056", "text": "A landmark (ancient garrison), at tile 2056, in the Stillsand, region Fall Line, 52.7 C."}
-{"name": "Bolts by the Bucket", "kind": "landmark", "tile": "2211", "text": "A landmark (landmark_junk field), at tile 2211, in the Stillsand, region The Kiln, 45.7 C."}
+{"name": "Debtwater", "kind": "landmark", "tile": "2039", "text": "A landmark (oasis), at tile 2039, in the Stillsand, region The Glare, 34.1 C. Why there: a Hutt well - dug for the holding beside it, and charged for."}
+{"name": "Nowhere Wall", "kind": "landmark", "tile": "2056", "text": "A landmark (ancient garrison), at tile 2056, in the Stillsand, region Fall Line, 52.7 C."}
+{"name": "Boltbarrow", "kind": "landmark", "tile": "2211", "text": "A landmark (landmark_junk field), at tile 2211, in the Stillsand, region The Kiln, 45.7 C."}
 {"name": "Second Sky", "kind": "landmark", "tile": "2283", "text": "A landmark (cavern), at tile 2283, in the Auroral Umbra, region Auroral Umbra, -60.6 C."}
-{"name": "Cheap Land", "kind": "landmark", "tile": "2383", "text": "A landmark (ruins), at tile 2383, in the Warscar, region The Scorch, 58.8 C."}
-{"name": "Dune Through the Kitchen", "kind": "landmark", "tile": "2395", "text": "A landmark (ruins), at tile 2395, in the Stillsand, region Dune Sea, 47.2 C."}
-{"name": "The Gaping Doom", "kind": "landmark", "tile": "2403", "text": "A landmark (Gaping Doom), at tile 2403, in the Leaning Scrub, region The Salt, 9.2 C."}
-{"name": "Out of the Wind", "kind": "landmark", "tile": "2450", "text": "A landmark (cavern), at tile 2450, in the Leaning Scrub, region Windscour, 11.5 C."}
+{"name": "Poorland", "kind": "landmark", "tile": "2383", "text": "A landmark (ruins), at tile 2383, in the Warscar, region The Scorch, 58.8 C."}
+{"name": "Dunehall", "kind": "landmark", "tile": "2395", "text": "A landmark (ruins), at tile 2395, in the Stillsand, region Dune Sea, 47.2 C."}
+{"name": "Gapemaw", "kind": "landmark", "tile": "2403", "text": "A landmark (Gaping Doom), at tile 2403, in the Leaning Scrub, region The Salt, 9.2 C."}
+{"name": "Windlee", "kind": "landmark", "tile": "2450", "text": "A landmark (cavern), at tile 2450, in the Leaning Scrub, region Windscour, 11.5 C."}
 {"name": "The Elder Mouth", "kind": "landmark", "tile": "2462", "text": "A landmark (dead sarlacc), at tile 2462, in the Stillsand, region Dune Sea, 55.7 C."}
 {"name": "The Choked Mouth", "kind": "landmark", "tile": "2463", "text": "A landmark (dead sarlacc), at tile 2463, in the Stillsand, region Dune Sea, 58.1 C."}
 {"name": "The Open Mouth", "kind": "landmark", "tile": "2468", "text": "A landmark (dead sarlacc), at tile 2468, in the Stillsand, region Fall Line, 55.1 C."}
-{"name": "Only One Window", "kind": "landmark", "tile": "2560", "text": "A landmark (ancient garrison), at tile 2560, in the Sleeping Ice, region The Groaning Ice, -12.1 C. Why there: somebody defended this once."}
-{"name": "Locked From Inside", "kind": "landmark", "tile": "2584", "text": "A landmark (ancient warehouse), at tile 2584, in the Auroral Umbra, region Ammonia Flats, -65.7 C."}
-{"name": "Someone Answers", "kind": "landmark", "tile": "2709", "text": "A landmark (landmark_uplink), at tile 2709, in the Sleeping Ice, region The Glass Road, -11.4 C."}
-{"name": "Good as New", "kind": "landmark", "tile": "2762", "text": "A landmark (landmark_junk field), at tile 2762, in the Sleeping Ice, region The Groaning Ice, -43.0 C."}
-{"name": "Cold Boilers, Warm Pipes", "kind": "landmark", "tile": "2835", "text": "A landmark (ancient chemfuel refinery), at tile 2835, in the Rust Cathedral, region Rust Cathedral, 63.7 C."}
+{"name": "One-Window Fort", "kind": "landmark", "tile": "2560", "text": "A landmark (ancient garrison), at tile 2560, in the Sleeping Ice, region The Groaning Ice, -12.1 C. Why there: somebody defended this once."}
+{"name": "The Inside Lock", "kind": "landmark", "tile": "2584", "text": "A landmark (ancient warehouse), at tile 2584, in the Auroral Umbra, region Ammonia Flats, -65.7 C."}
+{"name": "Echo Spire", "kind": "landmark", "tile": "2709", "text": "A landmark (landmark_uplink), at tile 2709, in the Sleeping Ice, region The Glass Road, -11.4 C."}
+{"name": "Frostkept Yard", "kind": "landmark", "tile": "2762", "text": "A landmark (landmark_junk field), at tile 2762, in the Sleeping Ice, region The Groaning Ice, -43.0 C."}
+{"name": "Warmpipe", "kind": "landmark", "tile": "2835", "text": "A landmark (ancient chemfuel refinery), at tile 2835, in the Rust Cathedral, region Rust Cathedral, 63.7 C."}
 {"name": "White Tanks", "kind": "landmark", "tile": "2868", "text": "A landmark (ancient chemfuel refinery), at tile 2868, in the Wastes, region Grey Sea, 23.8 C."}
 {"name": "Bleeding Seam", "kind": "landmark", "tile": "2932", "text": "A landmark (landmark_rich lode), at tile 2932, in the Contagion, region Cratercrown, 35.7 C."}
-{"name": "Slow Drip", "kind": "landmark", "tile": "3001", "text": "A landmark (ancient chemfuel refinery), at tile 3001, in the Long Shade, region The Long Shadows, 25.4 C."}
-{"name": "Tamsa Stayed", "kind": "landmark", "tile": "3160", "text": "A landmark (oasis), at tile 3160, in the Stillsand, region Dune Sea, 53.2 C."}
-{"name": "Slag Boy's Find", "kind": "landmark", "tile": "3279", "text": "A landmark (landmark_rich lode), at tile 3279, in the Contagion, region Dew Horn, 24.6 C."}
-{"name": "Nobody Sits Down", "kind": "landmark", "tile": "3288", "text": "A landmark (cavern), at tile 3288, in the Contagion, region Cratercrown, 35.1 C."}
-{"name": "The Nosebleed", "kind": "landmark", "tile": "3374", "text": "A landmark (ancient vent), at tile 3374, in the Abyss, region Starless, 6.0 C."}
-{"name": "Soup for a Regiment", "kind": "landmark", "tile": "3390", "text": "A landmark (ancient warehouse), at tile 3390, in the Sleeping Ice, region The Furrows, -28.3 C. Why there: sealed, and worth the trip."}
+{"name": "Slowdrip", "kind": "landmark", "tile": "3001", "text": "A landmark (ancient chemfuel refinery), at tile 3001, in the Long Shade, region The Long Shadows, 25.4 C."}
+{"name": "Tamsa's Rest", "kind": "landmark", "tile": "3160", "text": "A landmark (oasis), at tile 3160, in the Stillsand, region Dune Sea, 53.2 C."}
+{"name": "Slagfind", "kind": "landmark", "tile": "3279", "text": "A landmark (landmark_rich lode), at tile 3279, in the Contagion, region Dew Horn, 24.6 C."}
+{"name": "Itching Hollow", "kind": "landmark", "tile": "3288", "text": "A landmark (cavern), at tile 3288, in the Contagion, region Cratercrown, 35.1 C."}
+{"name": "Bloodmist", "kind": "landmark", "tile": "3374", "text": "A landmark (ancient vent), at tile 3374, in the Abyss, region Starless, 6.0 C."}
+{"name": "Regiment Stores", "kind": "landmark", "tile": "3390", "text": "A landmark (ancient warehouse), at tile 3390, in the Sleeping Ice, region The Furrows, -28.3 C. Why there: sealed, and worth the trip."}
 {"name": "Fort Mire", "kind": "landmark", "tile": "3481", "text": "A landmark (ancient garrison), at tile 3481, in the Sump, region Mire Coast, 1.2 C."}
-{"name": "Where Sledges Stop", "kind": "landmark", "tile": "3543", "text": "A landmark (landmark_junk field), at tile 3543, in the Blue Desert, region The Blue Silence, -46.3 C."}
-{"name": "The Last Warm Room", "kind": "landmark", "tile": "3545", "text": "A landmark (frozen ruins), at tile 3545, in the Auroral Umbra, region Ammonia Flats, -50.4 C. Why there: somebody lived out here once - scavenging ground."}
-{"name": "Arlo Kept Everything", "kind": "landmark", "tile": "3664", "text": "A landmark (ancient warehouse), at tile 3664, in the Long Shade, region The Parch, 31.1 C."}
-{"name": "Frost on the Sand", "kind": "landmark", "tile": "3814", "text": "A landmark (ancient vent), at tile 3814, in the Stillsand, region The Kiln, 37.6 C."}
-{"name": "The Clerk Gave Up", "kind": "landmark", "tile": "3845", "text": "A landmark (landmark_junk field), at tile 3845, in the Rot, region The Marches, 11.1 C."}
-{"name": "Short Straw", "kind": "landmark", "tile": "4000", "text": "A landmark (ancient launch site), at tile 4000, in the Warscar, region The Scorch, 59.0 C. Why there: The Rust Cathedral - mechanoid ground, permanently at war."}
-{"name": "Twelve Blankets", "kind": "landmark", "tile": "4211", "text": "A landmark (cavern), at tile 4211, in the Auroral Umbra, region Frostspine, -63.3 C. Why there: a mountain you can get inside."}
+{"name": "Sledge End", "kind": "landmark", "tile": "3543", "text": "A landmark (landmark_junk field), at tile 3543, in the Blue Desert, region The Blue Silence, -46.3 C."}
+{"name": "Lastwarm", "kind": "landmark", "tile": "3545", "text": "A landmark (frozen ruins), at tile 3545, in the Auroral Umbra, region Ammonia Flats, -50.4 C. Why there: somebody lived out here once - scavenging ground."}
+{"name": "Arlo's Hoard", "kind": "landmark", "tile": "3664", "text": "A landmark (ancient warehouse), at tile 3664, in the Long Shade, region The Parch, 31.1 C."}
+{"name": "Sandfrost", "kind": "landmark", "tile": "3814", "text": "A landmark (ancient vent), at tile 3814, in the Stillsand, region The Kiln, 37.6 C."}
+{"name": "Clerk's End", "kind": "landmark", "tile": "3845", "text": "A landmark (landmark_junk field), at tile 3845, in the Rot, region The Marches, 11.1 C."}
+{"name": "Lastpad", "kind": "landmark", "tile": "4000", "text": "A landmark (ancient launch site), at tile 4000, in the Warscar, region The Scorch, 59.0 C. Why there: The Rust Cathedral - mechanoid ground, permanently at war."}
+{"name": "Coldsleep", "kind": "landmark", "tile": "4211", "text": "A landmark (cavern), at tile 4211, in the Auroral Umbra, region Frostspine, -63.3 C. Why there: a mountain you can get inside."}
 {"name": "Old Stilts", "kind": "landmark", "tile": "4270", "text": "A landmark (ruins), at tile 4270, in the Miasma, region Dune Sea, 58.0 C."}
-{"name": "Somebody Dug Here First", "kind": "landmark", "tile": "4303", "text": "A landmark (cavern), at tile 4303, in the Leaning Scrub, region Ashfall Range, 29.3 C."}
-{"name": "Still Calling", "kind": "landmark", "tile": "4329", "text": "A landmark (landmark_uplink), at tile 4329, in the Sleeping Ice, region Darkreach, -31.9 C."}
+{"name": "The Old Diggings", "kind": "landmark", "tile": "4303", "text": "A landmark (cavern), at tile 4303, in the Leaning Scrub, region Ashfall Range, 29.3 C."}
+{"name": "The Calling Spire", "kind": "landmark", "tile": "4329", "text": "A landmark (landmark_uplink), at tile 4329, in the Sleeping Ice, region Darkreach, -31.9 C."}
 {"name": "Soft Machines", "kind": "landmark", "tile": "4388", "text": "A landmark (landmark_junk field), at tile 4388, in the Rot, region Nightspill, -25.3 C."}
 {"name": "Eaten Walls", "kind": "landmark", "tile": "4571", "text": "A landmark (ruins), at tile 4571, in the Cauldron, region Mire Coast, 16.1 C."}
 {"name": "Hanging Breath", "kind": "landmark", "tile": "4663", "text": "A landmark (cavern), at tile 4663, in the Auroral Umbra, region Auroral Umbra, -61.1 C."}
-{"name": "Grandfather's Pipe", "kind": "landmark", "tile": "4683", "text": "A landmark (ancient vent), at tile 4683, in the Long Shade, region Dew Belt, 13.4 C."}
+{"name": "Pipesmoke", "kind": "landmark", "tile": "4683", "text": "A landmark (ancient vent), at tile 4683, in the Long Shade, region Dew Belt, 13.4 C."}
 {"name": "Blanket Hill", "kind": "landmark", "tile": "4762", "text": "A landmark (ancient vent), at tile 4762, in the Stillsand, region The Glare, 36.3 C."}
 {"name": "The Whistling Reeds", "kind": "landmark", "tile": "4937", "text": "A landmark (oasis), at tile 4937, in the Leaning Scrub, region Windscour, 20.8 C."}
-{"name": "Everything but Spoons", "kind": "landmark", "tile": "4992", "text": "A landmark (ancient warehouse), at tile 4992, in the Rot, region The Trembling, -32.6 C."}
-{"name": "Letters Under the Door", "kind": "landmark", "tile": "4995", "text": "A landmark (frozen ruins), at tile 4995, in the Rot, region The Trembling, -28.3 C."}
-{"name": "Drink and Go", "kind": "landmark", "tile": "5084", "text": "A landmark (oasis), at tile 5084, in the Stillsand, region Dune Sea, 57.9 C."}
-{"name": "Tied Down Twice", "kind": "landmark", "tile": "5110", "text": "A landmark (landmark_junk field), at tile 5110, in the Leaning Scrub, region Grey Sea, 10.9 C."}
-{"name": "Wind at the Keyhole", "kind": "landmark", "tile": "5122", "text": "A landmark (ancient warehouse), at tile 5122, in the Leaning Scrub, region The Salt, 12.4 C."}
-{"name": "Nailed Shut From Both Sides", "kind": "landmark", "tile": "5128", "text": "A landmark (ruins), at tile 5128, in the Leaning Scrub, region Grey Sea, 6.0 C."}
+{"name": "The Picked Vault", "kind": "landmark", "tile": "4992", "text": "A landmark (ancient warehouse), at tile 4992, in the Rot, region The Trembling, -32.6 C."}
+{"name": "Lettergate", "kind": "landmark", "tile": "4995", "text": "A landmark (frozen ruins), at tile 4995, in the Rot, region The Trembling, -28.3 C."}
+{"name": "Hastewater", "kind": "landmark", "tile": "5084", "text": "A landmark (oasis), at tile 5084, in the Stillsand, region Dune Sea, 57.9 C."}
+{"name": "Lashdown", "kind": "landmark", "tile": "5110", "text": "A landmark (landmark_junk field), at tile 5110, in the Leaning Scrub, region Grey Sea, 10.9 C."}
+{"name": "Whistlelock", "kind": "landmark", "tile": "5122", "text": "A landmark (ancient warehouse), at tile 5122, in the Leaning Scrub, region The Salt, 12.4 C."}
+{"name": "Nailgate", "kind": "landmark", "tile": "5128", "text": "A landmark (ruins), at tile 5128, in the Leaning Scrub, region Grey Sea, 6.0 C."}
 {"name": "Crate Town", "kind": "landmark", "tile": "5149", "text": "A landmark (landmark_junk field), at tile 5149, in the Sleeping Ice, region Twilight Crags, -10.7 C."}
-{"name": "A Crack for the Smoke", "kind": "landmark", "tile": "5152", "text": "A landmark (cavern), at tile 5152, in the Sleeping Ice, region Twilight Crags, -11.1 C. Why there: a mountain you can get inside."}
-{"name": "Clicks in the Dark", "kind": "landmark", "tile": "5184", "text": "A landmark (landmark_uplink), at tile 5184, in the Abyss, region Starless, -7.6 C."}
+{"name": "Smokecrack", "kind": "landmark", "tile": "5152", "text": "A landmark (cavern), at tile 5152, in the Sleeping Ice, region Twilight Crags, -11.1 C. Why there: a mountain you can get inside."}
+{"name": "Clickdark", "kind": "landmark", "tile": "5184", "text": "A landmark (landmark_uplink), at tile 5184, in the Abyss, region Starless, -7.6 C."}
 {"name": "Pickbreaker", "kind": "landmark", "tile": "5259", "text": "A landmark (landmark_rich lode), at tile 5259, in the Long Shade, region The Long Shadows, 30.9 C."}
 {"name": "The Cold Step", "kind": "landmark", "tile": "5269", "text": "A landmark (ancient vent), at tile 5269, in the Long Shade, region The Long Shadows, 35.1 C."}
-{"name": "The Hard Place", "kind": "landmark", "tile": "5332", "text": "A landmark (landmark_rich lode), at tile 5332, in the Slime, region The Swallowing, 7.2 C."}
-{"name": "Why the Road Bends", "kind": "landmark", "tile": "5368", "text": "A landmark (sarlacc pit), at tile 5368, in the Long Shade, region The Parch, 33.8 C."}
+{"name": "Hardstone", "kind": "landmark", "tile": "5332", "text": "A landmark (landmark_rich lode), at tile 5332, in the Slime, region The Swallowing, 7.2 C."}
+{"name": "Roadbend Maw", "kind": "landmark", "tile": "5368", "text": "A landmark (sarlacc pit), at tile 5368, in the Long Shade, region The Parch, 33.8 C."}
 {"name": "Axle Field", "kind": "landmark", "tile": "5434", "text": "A landmark (landmark_junk field), at tile 5434, in the Stillsand, region The Glare, 27.1 C."}
 {"name": "Pitted Door", "kind": "landmark", "tile": "5529", "text": "A landmark (ancient warehouse), at tile 5529, in the Cauldron, region Dry Thunder, 14.3 C."}
-{"name": "Hold Your Breath", "kind": "landmark", "tile": "5562", "text": "A landmark (ancient vent), at tile 5562, in the Cauldron, region Dry Thunder, 22.2 C."}
-{"name": "Talking Pole", "kind": "landmark", "tile": "5585", "text": "A landmark (landmark_uplink), at tile 5585, in the Stillsand, region The Kiln, 38.3 C."}
-{"name": "Put the Cups Back", "kind": "landmark", "tile": "5668", "text": "A landmark (oasis), at tile 5668, in the Long Shade, region Shadowrake, 20.8 C."}
+{"name": "Breathhold", "kind": "landmark", "tile": "5562", "text": "A landmark (ancient vent), at tile 5562, in the Cauldron, region Dry Thunder, 22.2 C."}
+{"name": "The Talking Spire", "kind": "landmark", "tile": "5585", "text": "A landmark (landmark_uplink), at tile 5585, in the Stillsand, region The Kiln, 38.3 C."}
+{"name": "Cupstone", "kind": "landmark", "tile": "5668", "text": "A landmark (oasis), at tile 5668, in the Long Shade, region Shadowrake, 20.8 C."}
 {"name": "Bitter Bench", "kind": "landmark", "tile": "5746", "text": "A landmark (ancient quarry), at tile 5746, in the Wastes, region Dry Thunder, 12.8 C."}
-{"name": "Hiss", "kind": "landmark", "tile": "5863", "text": "A landmark (landmark_uplink), at tile 5863, in the Auroral Umbra, region Auroral Umbra, -73.5 C."}
-{"name": "Sleep Here", "kind": "landmark", "tile": "5886", "text": "A landmark (cavern), at tile 5886, in the Auroral Umbra, region Auroral Umbra, -72.3 C."}
+{"name": "Hisspire", "kind": "landmark", "tile": "5863", "text": "A landmark (landmark_uplink), at tile 5863, in the Auroral Umbra, region Auroral Umbra, -73.5 C."}
+{"name": "Resthollow", "kind": "landmark", "tile": "5886", "text": "A landmark (cavern), at tile 5886, in the Auroral Umbra, region Auroral Umbra, -72.3 C."}
 {"name": "Blue Dump", "kind": "landmark", "tile": "5951", "text": "A landmark (landmark_junk field), at tile 5951, in the Blue Desert, region Shatterfields, -36.6 C."}
-{"name": "The Colours Didn't Help", "kind": "landmark", "tile": "5968", "text": "A landmark (frozen ruins), at tile 5968, in the Auroral Umbra, region Auroral Umbra, -64.8 C."}
+{"name": "Fadewall", "kind": "landmark", "tile": "5968", "text": "A landmark (frozen ruins), at tile 5968, in the Auroral Umbra, region Auroral Umbra, -64.8 C."}
 {"name": "Charcoal Street", "kind": "landmark", "tile": "6244", "text": "A landmark (ruins), at tile 6244, in the Pyrelands, region Pyrelands, 52.9 C."}
 {"name": "The Flare Stack", "kind": "landmark", "tile": "6253", "text": "A landmark (ancient chemfuel refinery), at tile 6253, in the Stillsand, region The Kiln, 45.6 C."}
 {"name": "Flood Loft", "kind": "landmark", "tile": "6367", "text": "A landmark (cavern), at tile 6367, in the Cracked Lands, region Cloudthief, 49.9 C."}
-{"name": "What the Flood Showed Us", "kind": "landmark", "tile": "6371", "text": "A landmark (landmark_rich lode), at tile 6371, in the Cracked Lands, region The Anvil, 56.0 C."}
+{"name": "Floodvein", "kind": "landmark", "tile": "6371", "text": "A landmark (landmark_rich lode), at tile 6371, in the Cracked Lands, region The Anvil, 56.0 C."}
 {"name": "Orrum", "kind": "landmark", "tile": "6513", "text": "A landmark (oasis), at tile 6513, in the Stillsand, region The Glare, 41.8 C."}
 {"name": "Ferry Street", "kind": "landmark", "tile": "6634", "text": "A landmark (harbor), at tile 6634, in the Leaning Scrub, region Windscour, 23.5 C."}
-{"name": "Nobody Relieved Them", "kind": "landmark", "tile": "6845", "text": "A landmark (ancient garrison), at tile 6845, in the Sleeping Ice, region Darkreach, -23.0 C."}
+{"name": "The Forgotten Watch", "kind": "landmark", "tile": "6845", "text": "A landmark (ancient garrison), at tile 6845, in the Sleeping Ice, region Darkreach, -23.0 C."}
 {"name": "Black Frost", "kind": "landmark", "tile": "6859", "text": "A landmark (frozen ruins), at tile 6859, in the Abyss, region The Veil, -5.1 C."}
-{"name": "Shines Back", "kind": "landmark", "tile": "6889", "text": "A landmark (landmark_rich lode), at tile 6889, in the Auroral Umbra, region Ammonia Flats, -52.4 C."}
+{"name": "Mirrorvein", "kind": "landmark", "tile": "6889", "text": "A landmark (landmark_rich lode), at tile 6889, in the Auroral Umbra, region Ammonia Flats, -52.4 C."}
 {"name": "Leaning Water", "kind": "landmark", "tile": "6974", "text": "A landmark (oasis), at tile 6974, in the Leaning Scrub, region Dew Belt, 25.4 C."}
 {"name": "Thaw Station", "kind": "landmark", "tile": "7170", "text": "A landmark (ancient chemfuel refinery), at tile 7170, in the Sleeping Ice, region Twilight Crags, -23.5 C."}
-{"name": "Fill Up and Don't Ask", "kind": "landmark", "tile": "7306", "text": "A landmark (ancient chemfuel refinery), at tile 7306, in the Long Shade, region Shadowrake, 9.6 C. Why there: chemfuel is what a sandcrawler runs on."}
-{"name": "Old Air", "kind": "landmark", "tile": "7416", "text": "A landmark (cavern), at tile 7416, in the Sleeping Ice, region The Glass Road, -29.3 C."}
+{"name": "Smuggler's Tap", "kind": "landmark", "tile": "7306", "text": "A landmark (ancient chemfuel refinery), at tile 7306, in the Long Shade, region Shadowrake, 9.6 C. Why there: chemfuel is what a sandcrawler runs on."}
+{"name": "Stale Hollow", "kind": "landmark", "tile": "7416", "text": "A landmark (cavern), at tile 7416, in the Sleeping Ice, region The Glass Road, -29.3 C."}
 {"name": "Leaning Smoke", "kind": "landmark", "tile": "7466", "text": "A landmark (ancient vent), at tile 7466, in the Leaning Scrub, region The Salt, 14.0 C."}
 {"name": "Soft Stairs", "kind": "landmark", "tile": "7579", "text": "A landmark (ruins), at tile 7579, in the Rot, region The Marches, 12.6 C."}
-{"name": "The Cold Drawer", "kind": "landmark", "tile": "7608", "text": "A landmark (ancient warehouse), at tile 7608, in the Blue Desert, region Shatterfields, -39.2 C."}
-{"name": "Casings to the Knee", "kind": "landmark", "tile": "7678", "text": "A landmark (ancient garrison), at tile 7678, in the Warscar, region The Scorch, 65.4 C."}
-{"name": "A Star Fell on Market Day", "kind": "landmark", "tile": "7705", "text": "A landmark (ruins), at tile 7705, in the Stillsand, region The Glare, 42.9 C."}
+{"name": "Coldvault", "kind": "landmark", "tile": "7608", "text": "A landmark (ancient warehouse), at tile 7608, in the Blue Desert, region Shatterfields, -39.2 C."}
+{"name": "Shellfield", "kind": "landmark", "tile": "7678", "text": "A landmark (ancient garrison), at tile 7678, in the Warscar, region The Scorch, 65.4 C."}
+{"name": "Starmarket", "kind": "landmark", "tile": "7705", "text": "A landmark (ruins), at tile 7705, in the Stillsand, region The Glare, 42.9 C."}
 {"name": "Miners' Rows", "kind": "landmark", "tile": "7723", "text": "A landmark (ruins), at tile 7723, in the Long Shade, region Fall Line, 32.0 C."}
 {"name": "Breathing Houses", "kind": "landmark", "tile": "7891", "text": "A landmark (ruins), at tile 7891, in the Rot, region Sporefields, -2.1 C."}
 {"name": "Rattling Hill", "kind": "landmark", "tile": "7926", "text": "A landmark (landmark_rich lode), at tile 7926, in the Leaning Scrub, region Windscour, 16.0 C."}
-{"name": "Third Fork, Not the Second", "kind": "landmark", "tile": "8189", "text": "A landmark (cavern), at tile 8189, in the Rot, region Nightspill, -11.7 C."}
-{"name": "One Jar Extra", "kind": "landmark", "tile": "8272", "text": "A landmark (oasis), at tile 8272, in the Long Shade, region The Long Shadows, 34.1 C. Why there: a Hutt well - dug for the holding beside it, and charged for."}
-{"name": "Waxed Shut", "kind": "landmark", "tile": "8368", "text": "A landmark (ancient warehouse), at tile 8368, in the Cauldron, region Twilight Sea, 14.0 C."}
-{"name": "Iron Under White", "kind": "landmark", "tile": "8377", "text": "A landmark (landmark_rich lode), at tile 8377, in the Sleeping Ice, region The Furrows, -25.6 C."}
-{"name": "Far Enough", "kind": "landmark", "tile": "8438", "text": "A landmark (frozen ruins), at tile 8438, in the Auroral Umbra, region Auroral Umbra, -53.7 C."}
-{"name": "One Shift Only", "kind": "landmark", "tile": "8498", "text": "A landmark (ancient quarry), at tile 8498, in the Contagion, region Cratercrown, 59.0 C."}
+{"name": "Threefork", "kind": "landmark", "tile": "8189", "text": "A landmark (cavern), at tile 8189, in the Rot, region Nightspill, -11.7 C."}
+{"name": "Jarwell", "kind": "landmark", "tile": "8272", "text": "A landmark (oasis), at tile 8272, in the Long Shade, region The Long Shadows, 34.1 C. Why there: a Hutt well - dug for the holding beside it, and charged for."}
+{"name": "Waxlock", "kind": "landmark", "tile": "8368", "text": "A landmark (ancient warehouse), at tile 8368, in the Cauldron, region Twilight Sea, 14.0 C."}
+{"name": "Whiteiron", "kind": "landmark", "tile": "8377", "text": "A landmark (landmark_rich lode), at tile 8377, in the Sleeping Ice, region The Furrows, -25.6 C."}
+{"name": "Farhalt", "kind": "landmark", "tile": "8438", "text": "A landmark (frozen ruins), at tile 8438, in the Auroral Umbra, region Auroral Umbra, -53.7 C."}
+{"name": "Fevercut", "kind": "landmark", "tile": "8498", "text": "A landmark (ancient quarry), at tile 8498, in the Contagion, region Cratercrown, 59.0 C."}
 {"name": "Dropped Cargo", "kind": "landmark", "tile": "8572", "text": "A landmark (landmark_junk field), at tile 8572, in the Auroral Umbra, region Auroral Umbra, -47.3 C."}
-{"name": "Ten Cold Stoves", "kind": "landmark", "tile": "8603", "text": "A landmark (frozen ruins), at tile 8603, in the Sleeping Ice, region The Glass Road, -5.0 C."}
-{"name": "Something Snores", "kind": "landmark", "tile": "8623", "text": "A landmark (cavern), at tile 8623, in the Rot, region The Marches, -33.6 C."}
-{"name": "Thorns and a Drink", "kind": "landmark", "tile": "8633", "text": "A landmark (oasis), at tile 8633, in the Long Shade, region Shadowrake, 25.8 C."}
+{"name": "Coldstoves", "kind": "landmark", "tile": "8603", "text": "A landmark (frozen ruins), at tile 8603, in the Sleeping Ice, region The Glass Road, -5.0 C."}
+{"name": "The Snoring Deep", "kind": "landmark", "tile": "8623", "text": "A landmark (cavern), at tile 8623, in the Rot, region The Marches, -33.6 C."}
+{"name": "Thornwater", "kind": "landmark", "tile": "8633", "text": "A landmark (oasis), at tile 8633, in the Long Shade, region Shadowrake, 25.8 C."}
 {"name": "Smugglers' Share", "kind": "landmark", "tile": "8714", "text": "A landmark (ancient warehouse), at tile 8714, in the Leaning Scrub, region Grey Sea, 22.3 C."}
-{"name": "Left for Later", "kind": "landmark", "tile": "8759", "text": "A landmark (ancient warehouse), at tile 8759, in the Auroral Umbra, region Auroral Umbra, -62.2 C."}
-{"name": "Too Far to Haul", "kind": "landmark", "tile": "8793", "text": "A landmark (landmark_rich lode), at tile 8793, in the Sleeping Ice, region The Groaning Ice, -48.1 C."}
+{"name": "Latercache", "kind": "landmark", "tile": "8759", "text": "A landmark (ancient warehouse), at tile 8759, in the Auroral Umbra, region Auroral Umbra, -62.2 C."}
+{"name": "Farlode", "kind": "landmark", "tile": "8793", "text": "A landmark (landmark_rich lode), at tile 8793, in the Sleeping Ice, region The Groaning Ice, -48.1 C."}
 {"name": "Sour Silver", "kind": "landmark", "tile": "8890", "text": "A landmark (landmark_rich lode), at tile 8890, in the Cauldron, region Grey Sea, 11.4 C."}
-{"name": "Dump the Load", "kind": "landmark", "tile": "8981", "text": "A landmark (landmark_junk field), at tile 8981, in the Long Shade, region Shadowrake, 19.5 C."}
-{"name": "Tea Froze in the Pot", "kind": "landmark", "tile": "9087", "text": "A landmark (frozen ruins), at tile 9087, in the Auroral Umbra, region Ammonia Flats, -67.5 C."}
-{"name": "Half-Price Water", "kind": "landmark", "tile": "9235", "text": "A landmark (oasis), at tile 9235, in the Long Shade, region Dew Horn, 34.3 C."}
-{"name": "Above the Stain", "kind": "landmark", "tile": "9390", "text": "A landmark (ancient quarry), at tile 9390, in the Cracked Lands, region Dew Horn, 36.9 C."}
-{"name": "Lamps Out", "kind": "landmark", "tile": "9440", "text": "A landmark (ancient garrison), at tile 9440, in the Abyss, region Twilight Sea, 7.4 C."}
+{"name": "Loadfall", "kind": "landmark", "tile": "8981", "text": "A landmark (landmark_junk field), at tile 8981, in the Long Shade, region Shadowrake, 19.5 C."}
+{"name": "Frostkettle", "kind": "landmark", "tile": "9087", "text": "A landmark (frozen ruins), at tile 9087, in the Auroral Umbra, region Ammonia Flats, -67.5 C."}
+{"name": "Bitterwell", "kind": "landmark", "tile": "9235", "text": "A landmark (oasis), at tile 9235, in the Long Shade, region Dew Horn, 34.3 C."}
+{"name": "Highstain Cut", "kind": "landmark", "tile": "9390", "text": "A landmark (ancient quarry), at tile 9390, in the Cracked Lands, region Dew Horn, 36.9 C."}
+{"name": "Lampsout", "kind": "landmark", "tile": "9440", "text": "A landmark (ancient garrison), at tile 9440, in the Abyss, region Twilight Sea, 7.4 C."}
 {"name": "Catchbasin Nine", "kind": "landmark", "tile": "9492", "text": "A landmark (ancient chemfuel refinery), at tile 9492, in the Auroral Umbra, region Auroral Umbra, -64.3 C."}
-{"name": "Ice Took the Wheels", "kind": "landmark", "tile": "9515", "text": "A landmark (landmark_junk field), at tile 9515, in the Auroral Umbra, region Auroral Umbra, -69.9 C."}
+{"name": "Icewheel", "kind": "landmark", "tile": "9515", "text": "A landmark (landmark_junk field), at tile 9515, in the Auroral Umbra, region Auroral Umbra, -69.9 C."}
 {"name": "The Cellar", "kind": "landmark", "tile": "9923", "text": "A landmark (cavern), at tile 9923, in the Stillsand, region Dune Sea, 52.6 C."}
-{"name": "Where the Water Was", "kind": "landmark", "tile": "9959", "text": "A landmark (harbor), at tile 9959, in the Wastes, region The Salt, 21.3 C."}
+{"name": "Drydock", "kind": "landmark", "tile": "9959", "text": "A landmark (harbor), at tile 9959, in the Wastes, region The Salt, 21.3 C."}
 {"name": "Salt and Silver", "kind": "landmark", "tile": "9978", "text": "A landmark (landmark_rich lode), at tile 9978, in the Long Shade, region Grey Sea, 18.1 C."}
-{"name": "The Sulk", "kind": "landmark", "tile": "10074", "text": "A landmark (ancient vent), at tile 10074, in the Long Shade, region The Long Shadows, 19.9 C."}
+{"name": "Sulking Hill", "kind": "landmark", "tile": "10074", "text": "A landmark (ancient vent), at tile 10074, in the Long Shade, region The Long Shadows, 19.9 C."}
 {"name": "The Dripping Strongroom", "kind": "landmark", "tile": "10166", "text": "A landmark (ancient warehouse), at tile 10166, in the Weeping Stones, region Twilight Sea, 24.6 C."}
-{"name": "The Footbath", "kind": "landmark", "tile": "10305", "text": "A landmark (oasis), at tile 10305, in the Long Shade, region The Parch, 20.2 C."}
-{"name": "Marked Fragile", "kind": "landmark", "tile": "10370", "text": "A landmark (ancient warehouse), at tile 10370, in the Rot, region The Trembling, -9.9 C. Why there: sealed, and worth the trip."}
+{"name": "Stepwater", "kind": "landmark", "tile": "10305", "text": "A landmark (oasis), at tile 10305, in the Long Shade, region The Parch, 20.2 C."}
+{"name": "Glasscrate", "kind": "landmark", "tile": "10370", "text": "A landmark (ancient warehouse), at tile 10370, in the Rot, region The Trembling, -9.9 C. Why there: sealed, and worth the trip."}
 {"name": "The Small Cup", "kind": "landmark", "tile": "10451", "text": "A landmark (oasis), at tile 10451, in the Stillsand, region The Kiln, 36.8 C. Why there: a Hutt well - dug for the holding beside it, and charged for."}
-{"name": "Password Is Supper", "kind": "landmark", "tile": "10518", "text": "A landmark (ancient garrison), at tile 10518, in the Rot, region The Marches, 13.9 C. Why there: somebody defended this once."}
-{"name": "Everyone Goes Quiet", "kind": "landmark", "tile": "10553", "text": "A landmark (ancient vent), at tile 10553, in the Rot, region Darkreach, -3.2 C."}
-{"name": "Count Your People", "kind": "landmark", "tile": "10559", "text": "A landmark (cavern), at tile 10559, in the Abyss, region The Veil, 5.4 C."}
-{"name": "Show Your Hands", "kind": "landmark", "tile": "10675", "text": "A landmark (ancient garrison), at tile 10675, in the Long Shade, region Lastlight, 33.5 C."}
+{"name": "Sporewatch", "kind": "landmark", "tile": "10518", "text": "A landmark (ancient garrison), at tile 10518, in the Rot, region The Marches, 13.9 C. Why there: somebody defended this once."}
+{"name": "Quietfall", "kind": "landmark", "tile": "10553", "text": "A landmark (ancient vent), at tile 10553, in the Rot, region Darkreach, -3.2 C."}
+{"name": "The Taking Dark", "kind": "landmark", "tile": "10559", "text": "A landmark (cavern), at tile 10559, in the Abyss, region The Veil, 5.4 C."}
+{"name": "Palmstone", "kind": "landmark", "tile": "10675", "text": "A landmark (ancient garrison), at tile 10675, in the Long Shade, region Lastlight, 33.5 C."}
 {"name": "The Glass Throat", "kind": "landmark", "tile": "10768", "text": "A landmark (cavern), at tile 10768, in the Blue Desert, region Shatterfields, -38.4 C. Why there: a mountain you can get inside."}
-{"name": "Hearth Nobody Lit", "kind": "landmark", "tile": "10774", "text": "A landmark (ancient vent), at tile 10774, in the Rot, region The Marches, -28.9 C."}
-{"name": "Frozen Mid-Word", "kind": "landmark", "tile": "10929", "text": "A landmark (landmark_uplink), at tile 10929, in the Sleeping Ice, region The Furrows, -42.5 C."}
-{"name": "Nine Locks, No Keyhole", "kind": "landmark", "tile": "11341", "text": "A landmark (ancient warehouse), at tile 11341, in the Rust Cathedral, region Rust Cathedral, 62.9 C."}
-{"name": "Sold Too Cheap", "kind": "landmark", "tile": "11408", "text": "A landmark (oasis), at tile 11408, in the Stillsand, region Fall Line, 52.9 C."}
+{"name": "Wildhearth", "kind": "landmark", "tile": "10774", "text": "A landmark (ancient vent), at tile 10774, in the Rot, region The Marches, -28.9 C."}
+{"name": "Frozenword", "kind": "landmark", "tile": "10929", "text": "A landmark (landmark_uplink), at tile 10929, in the Sleeping Ice, region The Furrows, -42.5 C."}
+{"name": "Ninelock", "kind": "landmark", "tile": "11341", "text": "A landmark (ancient warehouse), at tile 11341, in the Rust Cathedral, region Rust Cathedral, 62.9 C."}
+{"name": "Lostwell", "kind": "landmark", "tile": "11408", "text": "A landmark (oasis), at tile 11408, in the Stillsand, region Fall Line, 52.9 C."}
 {"name": "Polished Row", "kind": "landmark", "tile": "11424", "text": "A landmark (landmark_junk field), at tile 11424, in the Stillsand, region Fall Line, 57.8 C."}
-{"name": "Behind the Rock", "kind": "landmark", "tile": "11466", "text": "A landmark (oasis), at tile 11466, in the Stillsand, region Fall Line, 47.1 C."}
-{"name": "Ticks When You Dig", "kind": "landmark", "tile": "11502", "text": "A landmark (landmark_junk field), at tile 11502, in the Wastes, region Fall Line, 26.1 C."}
-{"name": "Wind in the Mast", "kind": "landmark", "tile": "11530", "text": "A landmark (landmark_uplink), at tile 11530, in the Leaning Scrub, region Grey Sea, 19.1 C."}
+{"name": "Hidewater", "kind": "landmark", "tile": "11466", "text": "A landmark (oasis), at tile 11466, in the Stillsand, region Fall Line, 47.1 C."}
+{"name": "Tickfield", "kind": "landmark", "tile": "11502", "text": "A landmark (landmark_junk field), at tile 11502, in the Wastes, region Fall Line, 26.1 C."}
+{"name": "Windspar", "kind": "landmark", "tile": "11530", "text": "A landmark (landmark_uplink), at tile 11530, in the Leaning Scrub, region Grey Sea, 19.1 C."}
 {"name": "Copper Shoulder", "kind": "landmark", "tile": "11556", "text": "A landmark (landmark_rich lode), at tile 11556, in the Stillsand, region The Kiln, 36.4 C."}
 {"name": "Old Ama's Water", "kind": "landmark", "tile": "11569", "text": "A landmark (oasis), at tile 11569, in the Stillsand, region Dune Sea, 51.5 C."}
-{"name": "Waited for Rain", "kind": "landmark", "tile": "11590", "text": "A landmark (ruins), at tile 11590, in the Stillsand, region Ashfall Range, 32.8 C."}
+{"name": "Rainwait", "kind": "landmark", "tile": "11590", "text": "A landmark (ruins), at tile 11590, in the Stillsand, region Ashfall Range, 32.8 C."}
 {"name": "The Larder", "kind": "landmark", "tile": "11598", "text": "A landmark (cavern), at tile 11598, in the Stillsand, region Ashfall Range, 33.6 C."}
-{"name": "Two Brothers' Wall", "kind": "landmark", "tile": "11830", "text": "A landmark (ruins), at tile 11830, in the Leaning Scrub, region Dew Belt, 28.0 C."}
+{"name": "Brothers' Wall", "kind": "landmark", "tile": "11830", "text": "A landmark (ruins), at tile 11830, in the Leaning Scrub, region Dew Belt, 28.0 C."}
 {"name": "Rootlock", "kind": "landmark", "tile": "11919", "text": "A landmark (ancient warehouse), at tile 11919, in the Fever Wood, region Fever Wood, 46.8 C."}
-{"name": "Grown Over and Listening", "kind": "landmark", "tile": "12134", "text": "A landmark (landmark_uplink), at tile 12134, in the Rot, region Nightspill, -14.6 C."}
-{"name": "Warm as a Mouth", "kind": "landmark", "tile": "12145", "text": "A landmark (cavern), at tile 12145, in the Rot, region The Trembling, -15.0 C."}
+{"name": "Mossear", "kind": "landmark", "tile": "12134", "text": "A landmark (landmark_uplink), at tile 12134, in the Rot, region Nightspill, -14.6 C."}
+{"name": "Warmthroat", "kind": "landmark", "tile": "12145", "text": "A landmark (cavern), at tile 12145, in the Rot, region The Trembling, -15.0 C."}
 {"name": "Haddo's Cut", "kind": "landmark", "tile": "12414", "text": "A landmark (ancient quarry), at tile 12414, in the Leaning Scrub, region Ashfall Range, 31.5 C."}
 {"name": "Rattletrap", "kind": "landmark", "tile": "12470", "text": "A landmark (landmark_junk field), at tile 12470, in the Leaning Scrub, region Dew Belt, 33.6 C."}
-{"name": "Melted Together", "kind": "landmark", "tile": "12632", "text": "A landmark (landmark_junk field), at tile 12632, in the Pyrelands, region Fever Wood, 39.6 C."}
+{"name": "Meltheap", "kind": "landmark", "tile": "12632", "text": "A landmark (landmark_junk field), at tile 12632, in the Pyrelands, region Fever Wood, 39.6 C."}
 {"name": "Dull Country", "kind": "landmark", "tile": "12768", "text": "A landmark (ancient vent), at tile 12768, in the Long Shade, region Dew Belt, 15.5 C."}
 {"name": "Furred Scrap", "kind": "landmark", "tile": "12778", "text": "A landmark (landmark_junk field), at tile 12778, in the Rot, region The Trembling, 5.6 C."}
-{"name": "Don't Touch the Walls", "kind": "landmark", "tile": "12805", "text": "A landmark (cavern), at tile 12805, in the Contagion, region Cratercrown, 54.6 C."}
+{"name": "Rashwall", "kind": "landmark", "tile": "12805", "text": "A landmark (cavern), at tile 12805, in the Contagion, region Cratercrown, 54.6 C."}
 {"name": "The Paymaster", "kind": "landmark", "tile": "12870", "text": "A landmark (landmark_rich lode), at tile 12870, in the Stillsand, region The Glare, 35.1 C."}
-{"name": "Down to the Lintel", "kind": "landmark", "tile": "13126", "text": "A landmark (ancient warehouse), at tile 13126, in the Stillsand, region The Kiln, 42.4 C."}
-{"name": "The Dazzle", "kind": "landmark", "tile": "13169", "text": "A landmark (ancient quarry), at tile 13169, in the Stillsand, region Dune Sea, 54.6 C."}
-{"name": "Mind the Step", "kind": "landmark", "tile": "13277", "text": "A landmark (frozen ruins), at tile 13277, in the Abyss, region Starless, -5.2 C."}
+{"name": "Sandlintel", "kind": "landmark", "tile": "13126", "text": "A landmark (ancient warehouse), at tile 13126, in the Stillsand, region The Kiln, 42.4 C."}
+{"name": "Dazzlestone", "kind": "landmark", "tile": "13169", "text": "A landmark (ancient quarry), at tile 13169, in the Stillsand, region Dune Sea, 54.6 C."}
+{"name": "Longstep", "kind": "landmark", "tile": "13277", "text": "A landmark (frozen ruins), at tile 13277, in the Abyss, region Starless, -5.2 C."}
 {"name": "Seven Veins", "kind": "landmark", "tile": "13299", "text": "A landmark (landmark_rich lode), at tile 13299, in the Sleeping Ice, region The Groaning Ice, -13.0 C."}
-{"name": "Three Prices", "kind": "landmark", "tile": "13348", "text": "A landmark (oasis), at tile 13348, in the Long Shade, region The Long Shadows, 31.1 C. Why there: a Hutt well - dug for the holding beside it, and charged for."}
-{"name": "Quartermaster's", "kind": "landmark", "tile": "13361", "text": "A landmark (ancient warehouse), at tile 13361, in the Long Shade, region The Long Shadows, 28.2 C."}
-{"name": "Good Neighbours Once", "kind": "landmark", "tile": "13513", "text": "A landmark (frozen ruins), at tile 13513, in the Rot, region Sporefields, -22.7 C."}
-{"name": "Table Still Laid", "kind": "landmark", "tile": "13789", "text": "A landmark (ruins), at tile 13789, in the Sleeping Ice, region The Glass Road, -2.2 C."}
-{"name": "Supper in the Scrap", "kind": "landmark", "tile": "13844", "text": "A landmark (landmark_junk field), at tile 13844, in the Rot, region The Marches, 14.1 C."}
+{"name": "Threewater", "kind": "landmark", "tile": "13348", "text": "A landmark (oasis), at tile 13348, in the Long Shade, region The Long Shadows, 31.1 C. Why there: a Hutt well - dug for the holding beside it, and charged for."}
+{"name": "Quartermaster's Vault", "kind": "landmark", "tile": "13361", "text": "A landmark (ancient warehouse), at tile 13361, in the Long Shade, region The Long Shadows, 28.2 C."}
+{"name": "Neighbour's End", "kind": "landmark", "tile": "13513", "text": "A landmark (frozen ruins), at tile 13513, in the Rot, region Sporefields, -22.7 C."}
+{"name": "Stillfeast", "kind": "landmark", "tile": "13789", "text": "A landmark (ruins), at tile 13789, in the Sleeping Ice, region The Glass Road, -2.2 C."}
+{"name": "Scraphearth", "kind": "landmark", "tile": "13844", "text": "A landmark (landmark_junk field), at tile 13844, in the Rot, region The Marches, 14.1 C."}
 {"name": "Bonded Store Six", "kind": "landmark", "tile": "13911", "text": "A landmark (ancient warehouse), at tile 13911, in the Long Shade, region Lastlight, 27.6 C."}
-{"name": "Where the Fog Sits", "kind": "landmark", "tile": "13925", "text": "A landmark (oasis), at tile 13925, in the Leaning Scrub, region Windscour, 20.5 C."}
+{"name": "Fogwell", "kind": "landmark", "tile": "13925", "text": "A landmark (oasis), at tile 13925, in the Leaning Scrub, region Windscour, 20.5 C."}
 {"name": "Needle-Spin", "kind": "landmark", "tile": "14064", "text": "A landmark (landmark_rich lode), at tile 14064, in the Auroral Umbra, region Auroral Umbra, -65.5 C."}
-{"name": "Thumbless", "kind": "landmark", "tile": "14107", "text": "A landmark (cavern), at tile 14107, in the Blue Desert, region Auroral Umbra, -56.2 C."}
-{"name": "The Unclaimed Dowry", "kind": "landmark", "tile": "14156", "text": "A landmark (ancient warehouse), at tile 14156, in the Rot, region Frostcaps, -36.0 C."}
+{"name": "Frostbite Cave", "kind": "landmark", "tile": "14107", "text": "A landmark (cavern), at tile 14107, in the Blue Desert, region Auroral Umbra, -56.2 C."}
+{"name": "Dowry Vault", "kind": "landmark", "tile": "14156", "text": "A landmark (ancient warehouse), at tile 14156, in the Rot, region Frostcaps, -36.0 C."}
 {"name": "The Souring House", "kind": "landmark", "tile": "14172", "text": "A landmark (ancient chemfuel refinery), at tile 14172, in the Rot, region Frostcaps, -35.4 C."}
-{"name": "As If It Wasn't Hot Enough", "kind": "landmark", "tile": "14490", "text": "A landmark (ancient vent), at tile 14490, in the Stillsand, region The Anvil, 65.9 C."}
-{"name": "Tin Hat", "kind": "landmark", "tile": "14504", "text": "A landmark (ancient garrison), at tile 14504, in the Stillsand, region Fall Line, 40.6 C."}
-{"name": "The Beasts Found It", "kind": "landmark", "tile": "14716", "text": "A landmark (oasis), at tile 14716, in the Long Shade, region Lastlight, 32.8 C. Why there: the Hutt wells - water is the currency here."}
-{"name": "Stand Upwind", "kind": "landmark", "tile": "14742", "text": "A landmark (ancient chemfuel refinery), at tile 14742, in the Leaning Scrub, region Ashfall Range, 29.8 C."}
-{"name": "The Ice Came Up", "kind": "landmark", "tile": "14879", "text": "A landmark (frozen ruins), at tile 14879, in the Sleeping Ice, region The Furrows, -5.5 C."}
+{"name": "Sunstack", "kind": "landmark", "tile": "14490", "text": "A landmark (ancient vent), at tile 14490, in the Stillsand, region The Anvil, 65.9 C."}
+{"name": "Tinhelm", "kind": "landmark", "tile": "14504", "text": "A landmark (ancient garrison), at tile 14504, in the Stillsand, region Fall Line, 40.6 C."}
+{"name": "Beastwell", "kind": "landmark", "tile": "14716", "text": "A landmark (oasis), at tile 14716, in the Long Shade, region Lastlight, 32.8 C. Why there: the Hutt wells - water is the currency here."}
+{"name": "Stinkworks", "kind": "landmark", "tile": "14742", "text": "A landmark (ancient chemfuel refinery), at tile 14742, in the Leaning Scrub, region Ashfall Range, 29.8 C."}
+{"name": "Icerise", "kind": "landmark", "tile": "14879", "text": "A landmark (frozen ruins), at tile 14879, in the Sleeping Ice, region The Furrows, -5.5 C."}
 {"name": "Knocking Gallery", "kind": "landmark", "tile": "14883", "text": "A landmark (cavern), at tile 14883, in the Sleeping Ice, region The Furrows, -16.5 C."}
-{"name": "Eleven Tons", "kind": "landmark", "tile": "14930", "text": "A landmark (landmark_rich lode), at tile 14930, in the Sleeping Ice, region Darkreach, -11.7 C."}
+{"name": "Heavylode", "kind": "landmark", "tile": "14930", "text": "A landmark (landmark_rich lode), at tile 14930, in the Sleeping Ice, region Darkreach, -11.7 C."}
 {"name": "The Wet Dark", "kind": "landmark", "tile": "14959", "text": "A landmark (ancient vent), at tile 14959, in the Abyss, region The Veil, -7.1 C."}
-{"name": "The Highwater Houses", "kind": "landmark", "tile": "15137", "text": "A landmark (ruins), at tile 15137, in the Cracked Lands, region Dew Horn, 27.5 C."}
-{"name": "Cut In, Cut Out", "kind": "landmark", "tile": "15164", "text": "A landmark (ancient warehouse), at tile 15164, in the Greentide, region Fever Wood, 45.0 C."}
+{"name": "Highwater", "kind": "landmark", "tile": "15137", "text": "A landmark (ruins), at tile 15137, in the Cracked Lands, region Dew Horn, 27.5 C."}
+{"name": "Vinegate", "kind": "landmark", "tile": "15164", "text": "A landmark (ancient warehouse), at tile 15164, in the Greentide, region Fever Wood, 45.0 C."}
 {"name": "Sleepers' Stove", "kind": "landmark", "tile": "15217", "text": "A landmark (ancient vent), at tile 15217, in the Rot, region The Trembling, -39.5 C."}
-{"name": "Jorl Was Right", "kind": "landmark", "tile": "15229", "text": "A landmark (landmark_rich lode), at tile 15229, in the Sleeping Ice, region The Groaning Ice, -49.5 C."}
+{"name": "Jorl's Strike", "kind": "landmark", "tile": "15229", "text": "A landmark (landmark_rich lode), at tile 15229, in the Sleeping Ice, region The Groaning Ice, -49.5 C."}
 {"name": "Lamp-Oil Diggings", "kind": "landmark", "tile": "15279", "text": "A landmark (ancient quarry), at tile 15279, in the Leaning Scrub, region Twilight Crags, -8.7 C."}
-{"name": "No Flames Past Here", "kind": "landmark", "tile": "15299", "text": "A landmark (ancient garrison), at tile 15299, in the Blue Desert, region The Numb, -48.2 C."}
-{"name": "Fruit in Jelly", "kind": "landmark", "tile": "15310", "text": "A landmark (ancient warehouse), at tile 15310, in the Blue Desert, region The Numb, -45.2 C. Why there: sealed, and worth the trip."}
-{"name": "Still Tied Up", "kind": "landmark", "tile": "15328", "text": "A landmark (harbor), at tile 15328, in the Sleeping Ice, region Nightspill, -2.4 C."}
-{"name": "Ask It Nicely", "kind": "landmark", "tile": "15577", "text": "A landmark (landmark_uplink), at tile 15577, in the Rot, region Sporefields, 16.4 C."}
-{"name": "Done Eating", "kind": "landmark", "tile": "15623", "text": "A landmark (dead sarlacc), at tile 15623, in the Long Shade, region The Parch, 21.9 C."}
-{"name": "Helmets in Bloom", "kind": "landmark", "tile": "15684", "text": "A landmark (ancient garrison), at tile 15684, in the Rot, region Sporefields, 15.0 C. Why there: somebody defended this once."}
-{"name": "Under the Caps", "kind": "landmark", "tile": "15756", "text": "A landmark (landmark_rich lode), at tile 15756, in the Rot, region The Trembling, 2.7 C."}
+{"name": "Flameless Gate", "kind": "landmark", "tile": "15299", "text": "A landmark (ancient garrison), at tile 15299, in the Blue Desert, region The Numb, -48.2 C."}
+{"name": "Coldlarder", "kind": "landmark", "tile": "15310", "text": "A landmark (ancient warehouse), at tile 15310, in the Blue Desert, region The Numb, -45.2 C. Why there: sealed, and worth the trip."}
+{"name": "Icebound Quay", "kind": "landmark", "tile": "15328", "text": "A landmark (harbor), at tile 15328, in the Sleeping Ice, region Nightspill, -2.4 C."}
+{"name": "The Oracle Post", "kind": "landmark", "tile": "15577", "text": "A landmark (landmark_uplink), at tile 15577, in the Rot, region Sporefields, 16.4 C."}
+{"name": "Emptymaw", "kind": "landmark", "tile": "15623", "text": "A landmark (dead sarlacc), at tile 15623, in the Long Shade, region The Parch, 21.9 C."}
+{"name": "Bloomhelm", "kind": "landmark", "tile": "15684", "text": "A landmark (ancient garrison), at tile 15684, in the Rot, region Sporefields, 15.0 C. Why there: somebody defended this once."}
+{"name": "Capvein", "kind": "landmark", "tile": "15756", "text": "A landmark (landmark_rich lode), at tile 15756, in the Rot, region The Trembling, 2.7 C."}
 {"name": "The Hot Grate", "kind": "landmark", "tile": "15776", "text": "A landmark (ancient vent), at tile 15776, in the Rot, region The Trembling, -10.0 C."}
 {"name": "Old Drywell", "kind": "landmark", "tile": "15905", "text": "A landmark (dead sarlacc), at tile 15905, in the Long Shade, region Shadowrake, 12.3 C."}
 {"name": "The Sweet Side", "kind": "landmark", "tile": "16075", "text": "A landmark (oasis), at tile 16075, in the Long Shade, region Lastlight, 20.4 C."}
-{"name": "The Fat Seam", "kind": "landmark", "tile": "16436", "text": "A landmark (landmark_rich lode), at tile 16436, in the Auroral Umbra, region Ammonia Flats, -70.5 C."}
+{"name": "Fatseam", "kind": "landmark", "tile": "16436", "text": "A landmark (landmark_rich lode), at tile 16436, in the Auroral Umbra, region Ammonia Flats, -70.5 C."}
 {"name": "The Stinging House", "kind": "landmark", "tile": "16462", "text": "A landmark (cavern), at tile 16462, in the Auroral Umbra, region Frostspine, -71.6 C."}
-{"name": "Boat With No River", "kind": "landmark", "tile": "16496", "text": "A landmark (landmark_junk field), at tile 16496, in the Stillsand, region Dune Sea, 50.1 C."}
-{"name": "Dig Quietly", "kind": "landmark", "tile": "16728", "text": "A landmark (landmark_rich lode), at tile 16728, in the Webwork, region Dune Sea, 59.4 C."}
+{"name": "Dryhull", "kind": "landmark", "tile": "16496", "text": "A landmark (landmark_junk field), at tile 16496, in the Stillsand, region Dune Sea, 50.1 C."}
+{"name": "Hushvein", "kind": "landmark", "tile": "16728", "text": "A landmark (landmark_rich lode), at tile 16728, in the Webwork, region Dune Sea, 59.4 C."}
 {"name": "Mine Guard Barracks", "kind": "landmark", "tile": "16880", "text": "A landmark (ancient garrison), at tile 16880, in the Leaning Scrub, region Ashfall Range, 31.0 C."}
-{"name": "Too High to Drown", "kind": "landmark", "tile": "16930", "text": "A landmark (landmark_uplink), at tile 16930, in the Cracked Lands, region Ashfall Range, 29.3 C."}
-{"name": "Knock Twice", "kind": "landmark", "tile": "16944", "text": "A landmark (ancient warehouse), at tile 16944, in the Stillsand, region Fall Line, 39.6 C."}
-{"name": "When the Guard Naps", "kind": "landmark", "tile": "17001", "text": "A landmark (oasis), at tile 17001, in the Stillsand, region Fall Line, 39.0 C. Why there: a Hutt well - dug for the holding beside it, and charged for."}
-{"name": "Crew of Six, Five Beds", "kind": "landmark", "tile": "17106", "text": "A landmark (ancient chemfuel refinery), at tile 17106, in the Sleeping Ice, region Darkreach, -36.5 C. Why there: chemfuel is what a sandcrawler runs on."}
-{"name": "Hobb's Long Wait", "kind": "landmark", "tile": "17174", "text": "A landmark (cavern), at tile 17174, in the Sleeping Ice, region Darkreach, -16.1 C."}
-{"name": "Wet Wires", "kind": "landmark", "tile": "17225", "text": "A landmark (landmark_uplink), at tile 17225, in the Weeping Stones, region Dew Horn, 26.3 C."}
+{"name": "Highwire", "kind": "landmark", "tile": "16930", "text": "A landmark (landmark_uplink), at tile 16930, in the Cracked Lands, region Ashfall Range, 29.3 C."}
+{"name": "Knockstone", "kind": "landmark", "tile": "16944", "text": "A landmark (ancient warehouse), at tile 16944, in the Stillsand, region Fall Line, 39.6 C."}
+{"name": "Watchman's Pool", "kind": "landmark", "tile": "17001", "text": "A landmark (oasis), at tile 17001, in the Stillsand, region Fall Line, 39.0 C. Why there: a Hutt well - dug for the holding beside it, and charged for."}
+{"name": "Sixcrew Station", "kind": "landmark", "tile": "17106", "text": "A landmark (ancient chemfuel refinery), at tile 17106, in the Sleeping Ice, region Darkreach, -36.5 C. Why there: chemfuel is what a sandcrawler runs on."}
+{"name": "Hobb's Hollow", "kind": "landmark", "tile": "17174", "text": "A landmark (cavern), at tile 17174, in the Sleeping Ice, region Darkreach, -16.1 C."}
+{"name": "Wetwire", "kind": "landmark", "tile": "17225", "text": "A landmark (landmark_uplink), at tile 17225, in the Weeping Stones, region Dew Horn, 26.3 C."}
 {"name": "Debtors' Hole", "kind": "landmark", "tile": "17249", "text": "A landmark (ancient quarry), at tile 17249, in the Long Shade, region Dew Horn, 24.3 C."}
-{"name": "Green Took It", "kind": "landmark", "tile": "17306", "text": "A landmark (ancient garrison), at tile 17306, in the Greentide, region Dew Belt, 35.8 C."}
-{"name": "The Dry Argument", "kind": "landmark", "tile": "17323", "text": "A landmark (cavern), at tile 17323, in the Cracked Lands, region Dew Horn, 36.0 C. Why there: a mountain you can get inside."}
+{"name": "Vinefall", "kind": "landmark", "tile": "17306", "text": "A landmark (ancient garrison), at tile 17306, in the Greentide, region Dew Belt, 35.8 C."}
+{"name": "Highdry", "kind": "landmark", "tile": "17323", "text": "A landmark (cavern), at tile 17323, in the Cracked Lands, region Dew Horn, 36.0 C. Why there: a mountain you can get inside."}
 {"name": "The Net Lofts", "kind": "landmark", "tile": "17507", "text": "A landmark (ruins), at tile 17507, in the Sleeping Ice, region Twilight Sea, -4.7 C."}
 {"name": "The Far Picket", "kind": "landmark", "tile": "17673", "text": "A landmark (ancient garrison), at tile 17673, in the Blue Desert, region The Blue Silence, -51.6 C."}
 {"name": "Forty Doors", "kind": "landmark", "tile": "17814", "text": "A landmark (ruins), at tile 17814, in the Sleeping Ice, region The Furrows, -3.3 C."}
-{"name": "Sorted by Something", "kind": "landmark", "tile": "17846", "text": "A landmark (landmark_junk field), at tile 17846, in the Abyss, region Starless, -8.3 C."}
-{"name": "Where the Lamps Turned Back", "kind": "landmark", "tile": "17890", "text": "A landmark (cavern), at tile 17890, in the Rot, region Sporefields, -22.6 C."}
+{"name": "The Sorted Heap", "kind": "landmark", "tile": "17846", "text": "A landmark (landmark_junk field), at tile 17846, in the Abyss, region Starless, -8.3 C."}
+{"name": "Lampturn", "kind": "landmark", "tile": "17890", "text": "A landmark (cavern), at tile 17890, in the Rot, region Sporefields, -22.6 C."}
 {"name": "Softwall", "kind": "landmark", "tile": "17914", "text": "A landmark (ancient garrison), at tile 17914, in the Rot, region Frostcaps, -17.0 C."}
-{"name": "Lights Underfoot", "kind": "landmark", "tile": "17962", "text": "A landmark (cavern), at tile 17962, in the Rot, region Frostcaps, -27.0 C."}
-{"name": "Loser's Pool", "kind": "landmark", "tile": "18056", "text": "A landmark (oasis), at tile 18056, in the Long Shade, region The Long Shadows, 20.1 C."}
-{"name": "Something's Always Burning", "kind": "landmark", "tile": "18082", "text": "A landmark (ancient vent), at tile 18082, in the Long Shade, region The Long Shadows, 15.3 C."}
+{"name": "Glowfloor", "kind": "landmark", "tile": "17962", "text": "A landmark (cavern), at tile 17962, in the Rot, region Frostcaps, -27.0 C."}
+{"name": "Gambler's Pool", "kind": "landmark", "tile": "18056", "text": "A landmark (oasis), at tile 18056, in the Long Shade, region The Long Shadows, 20.1 C."}
+{"name": "Everburn", "kind": "landmark", "tile": "18082", "text": "A landmark (ancient vent), at tile 18082, in the Long Shade, region The Long Shadows, 15.3 C."}
 {"name": "Saltbarrel Landing", "kind": "landmark", "tile": "18270", "text": "A landmark (harbor), at tile 18270, in the Wastes, region Dew Horn, 34.6 C."}
-{"name": "Eight Buckets", "kind": "landmark", "tile": "18310", "text": "A landmark (oasis), at tile 18310, in the Stillsand, region Fall Line, 46.4 C."}
-{"name": "Dry at the Back", "kind": "landmark", "tile": "18399", "text": "A landmark (cavern), at tile 18399, in the Contagion, region Cratercrown, 45.4 C."}
+{"name": "Eightwell", "kind": "landmark", "tile": "18310", "text": "A landmark (oasis), at tile 18310, in the Stillsand, region Fall Line, 46.4 C."}
+{"name": "Dryback Cave", "kind": "landmark", "tile": "18399", "text": "A landmark (cavern), at tile 18399, in the Contagion, region Cratercrown, 45.4 C."}
 {"name": "Blackrope", "kind": "landmark", "tile": "18435", "text": "A landmark (harbor), at tile 18435, in the Sump, region Mire Coast, -1.0 C."}
 {"name": "Midcrossing", "kind": "landmark", "tile": "18539", "text": "A landmark (landmark_island harbor), at tile 18539, in the Long Shade, region Twilight Sea, 22.2 C."}
-{"name": "Sweet in the Middle", "kind": "landmark", "tile": "18547", "text": "A landmark (oasis), at tile 18547, in the Leaning Scrub, region Twilight Sea, 27.2 C."}
+{"name": "Sweetmere", "kind": "landmark", "tile": "18547", "text": "A landmark (oasis), at tile 18547, in the Leaning Scrub, region Twilight Sea, 27.2 C."}
 {"name": "The Glint", "kind": "landmark", "tile": "18580", "text": "A landmark (landmark_rich lode), at tile 18580, in the Leaning Scrub, region Twilight Sea, -1.8 C."}
-{"name": "The Drover's Luck", "kind": "landmark", "tile": "18661", "text": "A landmark (cavern), at tile 18661, in the Sleeping Ice, region The Furrows, -18.0 C."}
+{"name": "Drover's Hollow", "kind": "landmark", "tile": "18661", "text": "A landmark (cavern), at tile 18661, in the Sleeping Ice, region The Furrows, -18.0 C."}
 {"name": "Cold Muster", "kind": "landmark", "tile": "18796", "text": "A landmark (ancient garrison), at tile 18796, in the Sleeping Ice, region The Furrows, -30.0 C."}
-{"name": "The Unpaid Watchman", "kind": "landmark", "tile": "19021", "text": "A landmark (ancient warehouse), at tile 19021, in the Sleeping Ice, region The Groaning Ice, -57.6 C. Why there: sealed, and worth the trip."}
+{"name": "Watchman's Vault", "kind": "landmark", "tile": "19021", "text": "A landmark (ancient warehouse), at tile 19021, in the Sleeping Ice, region The Groaning Ice, -57.6 C. Why there: sealed, and worth the trip."}
 {"name": "Patchworks", "kind": "landmark", "tile": "19141", "text": "A landmark (ancient chemfuel refinery), at tile 19141, in the Cauldron, region Dew Belt, 13.4 C. Why there: chemfuel is what a sandcrawler runs on."}
-{"name": "Green Cough", "kind": "landmark", "tile": "19163", "text": "A landmark (ancient vent), at tile 19163, in the Cauldron, region Sourwater, 9.5 C."}
-{"name": "Breath on the Glass", "kind": "landmark", "tile": "19228", "text": "A landmark (frozen ruins), at tile 19228, in the Sleeping Ice, region Nightspill, -5.2 C."}
-{"name": "By Feel", "kind": "landmark", "tile": "19243", "text": "A landmark (landmark_rich lode), at tile 19243, in the Abyss, region Sourwater, -4.7 C."}
-{"name": "Number Two Still", "kind": "landmark", "tile": "19556", "text": "A landmark (ancient chemfuel refinery), at tile 19556, in the Long Shade, region The Parch, 27.0 C."}
-{"name": "Lost Colour", "kind": "landmark", "tile": "19702", "text": "A landmark (ancient vent), at tile 19702, in the Long Shade, region The Parch, 30.7 C."}
-{"name": "Shelf Eighty", "kind": "landmark", "tile": "19712", "text": "A landmark (ancient warehouse), at tile 19712, in the Sleeping Ice, region The Glass Road, -16.2 C."}
+{"name": "Greencough", "kind": "landmark", "tile": "19163", "text": "A landmark (ancient vent), at tile 19163, in the Cauldron, region Sourwater, 9.5 C."}
+{"name": "Breathglass", "kind": "landmark", "tile": "19228", "text": "A landmark (frozen ruins), at tile 19228, in the Sleeping Ice, region Nightspill, -5.2 C."}
+{"name": "Blindvein", "kind": "landmark", "tile": "19243", "text": "A landmark (landmark_rich lode), at tile 19243, in the Abyss, region Sourwater, -4.7 C."}
+{"name": "Second Still", "kind": "landmark", "tile": "19556", "text": "A landmark (ancient chemfuel refinery), at tile 19556, in the Long Shade, region The Parch, 27.0 C."}
+{"name": "Palegrey", "kind": "landmark", "tile": "19702", "text": "A landmark (ancient vent), at tile 19702, in the Long Shade, region The Parch, 30.7 C."}
+{"name": "Deepshelf", "kind": "landmark", "tile": "19712", "text": "A landmark (ancient warehouse), at tile 19712, in the Sleeping Ice, region The Glass Road, -16.2 C."}
 {"name": "Stained Roofs", "kind": "landmark", "tile": "20070", "text": "A landmark (ancient vent), at tile 20070, in the Cauldron, region Dry Thunder, 11.4 C."}
-{"name": "Cold Money", "kind": "landmark", "tile": "20074", "text": "A landmark (landmark_rich lode), at tile 20074, in the Sleeping Ice, region The Glass Road, -18.4 C."}
-{"name": "Burning Slush", "kind": "landmark", "tile": "20085", "text": "A landmark (ancient chemfuel refinery), at tile 20085, in the Sleeping Ice, region The Glass Road, -18.4 C. Why there: chemfuel is what a sandcrawler runs on."}
+{"name": "Coldsilver", "kind": "landmark", "tile": "20074", "text": "A landmark (landmark_rich lode), at tile 20074, in the Sleeping Ice, region The Glass Road, -18.4 C."}
+{"name": "Slushfire", "kind": "landmark", "tile": "20085", "text": "A landmark (ancient chemfuel refinery), at tile 20085, in the Sleeping Ice, region The Glass Road, -18.4 C. Why there: chemfuel is what a sandcrawler runs on."}
 {"name": "Shadow Shift", "kind": "landmark", "tile": "20255", "text": "A landmark (landmark_rich lode), at tile 20255, in the Long Shade, region Lastlight, 28.4 C."}
-{"name": "The Broken Meter", "kind": "landmark", "tile": "20285", "text": "A landmark (oasis), at tile 20285, in the Long Shade, region Lastlight, 35.3 C. Why there: a Hutt well - dug for the holding beside it, and charged for."}
-{"name": "Pell and Daughters", "kind": "landmark", "tile": "20326", "text": "A landmark (ruins), at tile 20326, in the Stillsand, region The Kiln, 38.6 C."}
-{"name": "The Bad Investment", "kind": "landmark", "tile": "20456", "text": "A landmark (dead sarlacc), at tile 20456, in the Stillsand, region The Kiln, 36.5 C."}
-{"name": "Wind Moved In", "kind": "landmark", "tile": "20467", "text": "A landmark (ruins), at tile 20467, in the Stillsand, region The Kiln, 42.5 C."}
-{"name": "Not Even Flies", "kind": "landmark", "tile": "20775", "text": "A landmark (ancient vent), at tile 20775, in the Wastes, region The Marches, 16.0 C."}
-{"name": "Tar on the Doorknobs", "kind": "landmark", "tile": "20781", "text": "A landmark (ruins), at tile 20781, in the Sump, region Darkreach, 9.7 C."}
+{"name": "Freewater", "kind": "landmark", "tile": "20285", "text": "A landmark (oasis), at tile 20285, in the Long Shade, region Lastlight, 35.3 C. Why there: a Hutt well - dug for the holding beside it, and charged for."}
+{"name": "Pell's Rest", "kind": "landmark", "tile": "20326", "text": "A landmark (ruins), at tile 20326, in the Stillsand, region The Kiln, 38.6 C."}
+{"name": "Hutt's Folly", "kind": "landmark", "tile": "20456", "text": "A landmark (dead sarlacc), at tile 20456, in the Stillsand, region The Kiln, 36.5 C."}
+{"name": "Windhouse", "kind": "landmark", "tile": "20467", "text": "A landmark (ruins), at tile 20467, in the Stillsand, region The Kiln, 42.5 C."}
+{"name": "Flyless", "kind": "landmark", "tile": "20775", "text": "A landmark (ancient vent), at tile 20775, in the Wastes, region The Marches, 16.0 C."}
+{"name": "Tarhouses", "kind": "landmark", "tile": "20781", "text": "A landmark (ruins), at tile 20781, in the Sump, region Darkreach, 9.7 C."}
 {"name": "Post Forty", "kind": "landmark", "tile": "20935", "text": "A landmark (ancient garrison), at tile 20935, in the Auroral Umbra, region Ammonia Flats, -71.2 C."}
-{"name": "The Well Went First", "kind": "landmark", "tile": "21262", "text": "A landmark (ruins), at tile 21262, in the Long Shade, region Shadowrake, 37.6 C."}
+{"name": "Drywell Town", "kind": "landmark", "tile": "21262", "text": "A landmark (ruins), at tile 21262, in the Long Shade, region Shadowrake, 37.6 C."}
 {"name": "Redwater Face", "kind": "landmark", "tile": "21316", "text": "A landmark (ancient quarry), at tile 21316, in the Contagion, region Cratercrown, 45.2 C."}
-{"name": "Big Enough to Lose Marn", "kind": "landmark", "tile": "21326", "text": "A landmark (cavern), at tile 21326, in the Contagion, region Cratercrown, 42.9 C."}
+{"name": "Marn's Loss", "kind": "landmark", "tile": "21326", "text": "A landmark (cavern), at tile 21326, in the Contagion, region Cratercrown, 42.9 C."}
 {"name": "Unburnt", "kind": "landmark", "tile": "21361", "text": "A landmark (oasis), at tile 21361, in the Pyrelands, region Pyrelands, 47.9 C."}
 {"name": "Icemouth", "kind": "landmark", "tile": "21373", "text": "A landmark (ancient vent), at tile 21373, in the Stillsand, region The Kiln, 35.4 C."}
-{"name": "Worth the Rash", "kind": "landmark", "tile": "21418", "text": "A landmark (landmark_rich lode), at tile 21418, in the Contagion, region Dew Horn, 34.2 C."}
-{"name": "Moss on Every Step", "kind": "landmark", "tile": "21432", "text": "A landmark (oasis), at tile 21432, in the Cracked Lands, region Dew Horn, 37.2 C."}
-{"name": "It Turns to Look", "kind": "landmark", "tile": "21515", "text": "A landmark (landmark_uplink), at tile 21515, in the Rust Cathedral, region Rust Cathedral, 61.9 C."}
-{"name": "Somebody Else's Camp", "kind": "landmark", "tile": "21533", "text": "A landmark (ruins), at tile 21533, in the Rust Cathedral, region Rust Cathedral, 65.2 C."}
-{"name": "Don't Lean on the Lever", "kind": "landmark", "tile": "21547", "text": "A landmark (ancient launch site), at tile 21547, in the Rust Cathedral, region Rust Cathedral, 61.8 C."}
-{"name": "Last Boat Out", "kind": "landmark", "tile": "21824", "text": "A landmark (harbor), at tile 21824, in the Leaning Scrub, region The Furrows, -3.0 C."}
-{"name": "Nobody Rowed Back", "kind": "landmark", "tile": "21870", "text": "A landmark (ancient warehouse), at tile 21870, in the Sleeping Ice, region Grey Sea, -1.3 C."}
+{"name": "Rashvein", "kind": "landmark", "tile": "21418", "text": "A landmark (landmark_rich lode), at tile 21418, in the Contagion, region Dew Horn, 34.2 C."}
+{"name": "Moss Stair", "kind": "landmark", "tile": "21432", "text": "A landmark (oasis), at tile 21432, in the Cracked Lands, region Dew Horn, 37.2 C."}
+{"name": "The Turning Eye", "kind": "landmark", "tile": "21515", "text": "A landmark (landmark_uplink), at tile 21515, in the Rust Cathedral, region Rust Cathedral, 61.9 C."}
+{"name": "Strangers' Camp", "kind": "landmark", "tile": "21533", "text": "A landmark (ruins), at tile 21533, in the Rust Cathedral, region Rust Cathedral, 65.2 C."}
+{"name": "Rustgantry", "kind": "landmark", "tile": "21547", "text": "A landmark (ancient launch site), at tile 21547, in the Rust Cathedral, region Rust Cathedral, 61.8 C."}
+{"name": "Lastquay", "kind": "landmark", "tile": "21824", "text": "A landmark (harbor), at tile 21824, in the Leaning Scrub, region The Furrows, -3.0 C."}
+{"name": "Norowan", "kind": "landmark", "tile": "21870", "text": "A landmark (ancient warehouse), at tile 21870, in the Sleeping Ice, region Grey Sea, -1.3 C."}

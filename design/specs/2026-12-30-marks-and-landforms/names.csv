@@ -1,26 +1,26 @@
 tile,kind,name,why,biome
-4000,Launch site,Short Straw,"There were more soldiers than pods, and this is what those who stayed called it.",RM_Warscar
-21547,Launch site,Don't Lean on the Lever,"One pod still had a charge, and a scrapper left without saying goodbye.",RM_RustCathedral
-6,Sarlacc,It Heard You,What the guide says when the sand begins to slide toward the middle.,RM_Stillsand
-7,Sarlacc,Three Carts Deep,"What it has swallowed so far, by the count at the last wells.",RM_Stillsand
-44,Sarlacc,The Patient One,"Four lifetimes in one place, and it has never gone hungry.",RM_LongShade
-64,Sarlacc,Uncle's Shortcut,He said that it would save half the walk.,RM_Stillsand
-65,Sarlacc,Drinks Before We Do,"Farmers dug three wells near it, and all three went dry.",RM_Stillsand
-195,Sarlacc,Hold My Hand,What every farm child hears on this path.,RM_LongShade
-210,Sarlacc,One From Each Caravan,"That is what it takes, they say, and it does the choosing.",RM_Stillsand
-5368,Sarlacc,Why the Road Bends,The old road ran straight.,RM_LongShade
+4000,Launch site,Lastpad,"There were more soldiers than pods, and this is what those who stayed called it.",RM_Warscar
+21547,Launch site,Rustgantry,"One pod still had a charge, and a scrapper left without saying goodbye.",RM_RustCathedral
+6,Sarlacc,The Listening Pit,What the guide says when the sand begins to slide toward the middle.,RM_Stillsand
+7,Sarlacc,Cartswallow,"What it has swallowed so far, by the count at the last wells.",RM_Stillsand
+44,Sarlacc,Stillmaw,"Four lifetimes in one place, and it has never gone hungry.",RM_LongShade
+64,Sarlacc,Wayfarer's End,He said that it would save half the walk.,RM_Stillsand
+65,Sarlacc,Drymaw,"Farmers dug three wells near it, and all three went dry.",RM_Stillsand
+195,Sarlacc,Slidepit,What every farm child hears on this path.,RM_LongShade
+210,Sarlacc,Caravan's Toll,"That is what it takes, they say, and it does the choosing.",RM_Stillsand
+5368,Sarlacc,Roadbend Maw,The old road ran straight.,RM_LongShade
 1837,Dead sarlacc,Sunmouth,"Kept, because a person wrote it for this place: carts on the bright flats steer by it.",RM_Stillsand
-2403,Dead sarlacc,The Gaping Doom,"Kept, because a person wrote it for this place: the Junkers sell the right to dump into it, and it glows.",RM_LeaningScrub
+2403,Dead sarlacc,Gapemaw,"Kept, because a person wrote it for this place: the Junkers sell the right to dump into it, and it glows.",RM_LeaningScrub
 2462,Dead sarlacc,The Elder Mouth,"Kept, because a person wrote it for this place: the tribes hold that it was here before the sand.",RM_Stillsand
 2463,Dead sarlacc,The Choked Mouth,"Kept, because a person wrote it for this place: sand has filled half of the throat.",RM_Stillsand
 2468,Dead sarlacc,The Open Mouth,"Kept, because a person wrote it for this place: nothing has ever filled it.",RM_Stillsand
-15623,Dead sarlacc,Done Eating,What the herders say now when they walk past the open throat with their animals.,RM_LongShade
+15623,Dead sarlacc,Emptymaw,What the herders say now when they walk past the open throat with their animals.,RM_LongShade
 15905,Dead sarlacc,Old Drywell,"Kept, because a person wrote it for this place: farmers took the hole for a well, once.",RM_LongShade
-20456,Dead sarlacc,The Bad Investment,"Kept, because a person wrote it for this place: somebody bought it to feed debtors to, and it was already dead.",RM_Stillsand
+20456,Dead sarlacc,Hutt's Folly,"Kept, because a person wrote it for this place: somebody bought it to feed debtors to, and it was already dead.",RM_Stillsand
 6,Giant bones,Nine Ribs,Nine still stand out of the sand; the carts count them to know the right dune.,RM_Stillsand
-7,Giant bones,Somebody's Grandmother,A tribe joke that stuck: the skeleton is so big that every beast of the sand must descend from it.,RM_Stillsand
-24,Giant bones,Dropped From Somewhere,"The bones lie in a hole as if they had fallen into it, and the tribes say that they did.",RM_LongShade
-25,Giant bones,Water in the Jaw,"The pool has filled the lower jaw, and people water their animals between the teeth.",RM_Stillsand
+7,Giant bones,The Matriarch,A tribe joke that stuck: the skeleton is so big that every beast of the sand must descend from it.,RM_Stillsand
+24,Giant bones,Skyfall Bones,"The bones lie in a hole as if they had fallen into it, and the tribes say that they did.",RM_LongShade
+25,Giant bones,Jawpool,"The pool has filled the lower jaw, and people water their animals between the teeth.",RM_Stillsand
 29,Giant bones,The Keel,The backbone lies on its side like the keel of a boat that nobody finished.,RM_Stillsand
 44,Giant bones,Shoulderblade,"One flat bone as wide as a house, and the only shade beside the pit.",RM_LongShade
 63,Giant bones,Backbone Walk,"People climb the row of bones, hill to hill, to look for their carts.",RM_Stillsand
@@ -28,249 +28,249 @@ tile,kind,name,why,biome
 15279,Old quarry,Lamp-Oil Diggings,"No sun reaches it, so the crews paid more for oil than for food.",RM_LeaningScrub
 21316,Old quarry,Redwater Face,The red runs down the working wall and stains every tool.,RM_Contagion
 5746,Old quarry,Bitter Bench,"Salt dust in the mouth, all shift long.",RM_Wastes
-9390,Old quarry,Above the Stain,"Cut high in the wall, over the line where the floods leave their mark.",RM_FloodedCanyon
+9390,Old quarry,Highstain Cut,"Cut high in the wall, over the line where the floods leave their mark.",RM_FloodedCanyon
 17249,Old quarry,Debtors' Hole,Those who could not pay were sent here to dig it off.,RM_LongShade
-8498,Old quarry,One Shift Only,"The foreman's rule: go up into the red once, take the pay, never go again.",RM_Contagion
-13169,Old quarry,The Dazzle,White stone under a high sun; the stonecutters worked with their eyes tied half shut.,RM_Stillsand
-12145,Great cavern,Warm as a Mouth,And about as dry.,RM_TheRot
-18661,Great cavern,The Drover's Luck,"He brought the whole herd in ahead of a storm, and there was room left over.",RM_SleepingIce
-2450,Great cavern,Out of the Wind,The one place in the Scrub where a person can hear a whisper.,RM_LeaningScrub
-18399,Great cavern,Dry at the Back,"The one dry floor under the red clouds, and it is a long way in.",RM_Contagion
-5152,Great cavern,A Crack for the Smoke,"The roof has one, so a fire can burn here and nobody chokes.",RM_SleepingIce
-4303,Great cavern,Somebody Dug Here First,"The pick marks stop at a wall, and the wall is not the end.",RM_LeaningScrub
-5886,Great cavern,Sleep Here,Haulers wrote it by the mouth: the coloured sky cannot get in.,RUT_Umbra
-3288,Great cavern,Nobody Sits Down,"The floor is soft and red, so the carters rest on their feet.",RM_Contagion
-17962,Great cavern,Lights Underfoot,"The glow comes up from the floor, so people look at their feet and walk into the walls.",RM_TheRot
-8623,Great cavern,Something Snores,It is air in a side shaft. Everyone agrees that it is air in a side shaft.,RM_TheRot
-17174,Great cavern,Hobb's Long Wait,"Hobb sat out a broken sledge in it, alone, until his own people had stopped looking.",RM_SleepingIce
-1156,Great cavern,Coats Off,"Deep in, it is only cold.",RUT_Umbra
+8498,Old quarry,Fevercut,"The foreman's rule: go up into the red once, take the pay, never go again.",RM_Contagion
+13169,Old quarry,Dazzlestone,White stone under a high sun; the stonecutters worked with their eyes tied half shut.,RM_Stillsand
+12145,Great cavern,Warmthroat,And about as dry.,RM_TheRot
+18661,Great cavern,Drover's Hollow,"He brought the whole herd in ahead of a storm, and there was room left over.",RM_SleepingIce
+2450,Great cavern,Windlee,The one place in the Scrub where a person can hear a whisper.,RM_LeaningScrub
+18399,Great cavern,Dryback Cave,"The one dry floor under the red clouds, and it is a long way in.",RM_Contagion
+5152,Great cavern,Smokecrack,"The roof has one, so a fire can burn here and nobody chokes.",RM_SleepingIce
+4303,Great cavern,The Old Diggings,"The pick marks stop at a wall, and the wall is not the end.",RM_LeaningScrub
+5886,Great cavern,Resthollow,Haulers wrote it by the mouth: the coloured sky cannot get in.,RUT_Umbra
+3288,Great cavern,Itching Hollow,"The floor is soft and red, so the carters rest on their feet.",RM_Contagion
+17962,Great cavern,Glowfloor,"The glow comes up from the floor, so people look at their feet and walk into the walls.",RM_TheRot
+8623,Great cavern,The Snoring Deep,It is air in a side shaft. Everyone agrees that it is air in a side shaft.,RM_TheRot
+17174,Great cavern,Hobb's Hollow,"Hobb sat out a broken sledge in it, alone, until his own people had stopped looking.",RM_SleepingIce
+1156,Great cavern,Warmrock,"Deep in, it is only cold.",RUT_Umbra
 6367,Great cavern,Flood Loft,High and dry: whole families have sat here and watched the river take the floor.,RM_FloodedCanyon
 4663,Great cavern,Hanging Breath,What you breathe out freezes and stays in the air behind you.,RUT_Umbra
-17323,Great cavern,The Dry Argument,"Two families claimed it in the same flood, and shared it, shouting, until the water fell.",RM_FloodedCanyon
+17323,Great cavern,Highdry,"Two families claimed it in the same flood, and shared it, shouting, until the water fell.",RM_FloodedCanyon
 9923,Great cavern,The Cellar,Sand people cool their meat and their tempers in it.,RM_Stillsand
-7416,Great cavern,Old Air,The first crew in said that it smelled as if nobody had used it yet.,RM_SleepingIce
-8189,Great cavern,"Third Fork, Not the Second","The second goes down, and nobody has said how far.",RM_TheRot
-17890,Great cavern,Where the Lamps Turned Back,"Runaways watched from inside as the lamps behind them stopped, and waited, and went home.",RM_TheRot
-14107,Great cavern,Thumbless,Named for the crew that took its gloves off to climb.,RM_BlueDesert
+7416,Great cavern,Stale Hollow,The first crew in said that it smelled as if nobody had used it yet.,RM_SleepingIce
+8189,Great cavern,Threefork,"The second goes down, and nobody has said how far.",RM_TheRot
+17890,Great cavern,Lampturn,"Runaways watched from inside as the lamps behind them stopped, and waited, and went home.",RM_TheRot
+14107,Great cavern,Frostbite Cave,Named for the crew that took its gloves off to climb.,RM_BlueDesert
 16462,Great cavern,The Stinging House,"The air bites eyes and nose, but the roof is sound.",RUT_Umbra
-234,Great cavern,Everybody's Shade,"No one has ever owned it, and no one has ever been turned away.",RM_Stillsand
-10559,Great cavern,Count Your People,"Painted at the mouth, once on the way in and once on the way out.",RM_Abyss
+234,Great cavern,Commonshade,"No one has ever owned it, and no one has ever been turned away.",RM_Stillsand
+10559,Great cavern,The Taking Dark,"Painted at the mouth, once on the way in and once on the way out.",RM_Abyss
 14883,Great cavern,Knocking Gallery,"The ice shifts over it, and it sounds like a visitor.",RM_SleepingIce
-12805,Great cavern,Don't Touch the Walls,"The walls are wet, and the wet is alive.",RM_Contagion
-21326,Great cavern,Big Enough to Lose Marn,"Marn came out a season later by another door, and was annoyed.",RM_Contagion
+12805,Great cavern,Rashwall,"The walls are wet, and the wet is alive.",RM_Contagion
+21326,Great cavern,Marn's Loss,"Marn came out a season later by another door, and was annoyed.",RM_Contagion
 10768,Great cavern,The Glass Throat,"Clear blue ice all the way in, and the lamp of the one ahead shows through three bends.",RM_BlueDesert
 2283,Great cavern,Second Sky,Frost on the roof catches the aurora from the mouth and gives it back.,RUT_Umbra
 11598,Great cavern,The Larder,Farmers from the flats hide a season of food in the back of it.,RM_Stillsand
-4211,Great cavern,Twelve Blankets,The advice had been ten.,RUT_Umbra
+4211,Great cavern,Coldsleep,The advice had been ten.,RUT_Umbra
 10451,Oasis,The Small Cup,"The holding dug the well and charges by the cup, and everyone has seen the cup.",RM_Stillsand
-2039,Oasis,Water on Credit,"Half the farmers on the road still owe for it, and so will their children.",RM_Stillsand
-14716,Oasis,The Beasts Found It,"It is high in the rocks, and no person would have climbed up there to look.",RM_LongShade
+2039,Oasis,Debtwater,"Half the farmers on the road still owe for it, and so will their children.",RM_Stillsand
+14716,Oasis,Beastwell,"It is high in the rocks, and no person would have climbed up there to look.",RM_LongShade
 6974,Oasis,Leaning Water,The wind holds the whole pool up against one bank.,RM_LeaningScrub
-13348,Oasis,Three Prices,"One for friends, one for strangers, and one for people who ask why there are three.",RM_LongShade
-380,Oasis,Halfway Drink,Drink here or turn round: that was the rule for everyone who crossed the high ground.,RM_Stillsand
+13348,Oasis,Threewater,"One for friends, one for strangers, and one for people who ask why there are three.",RM_LongShade
+380,Oasis,Halfway Well,Drink here or turn round: that was the rule for everyone who crossed the high ground.,RM_Stillsand
 16075,Oasis,The Sweet Side,One bank gives salt water and the other does not. Learn which.,RM_LongShade
-17001,Oasis,When the Guard Naps,"Always after his meal, and the whole road knows the hour.",RM_Stillsand
-3160,Oasis,Tamsa Stayed,"Tamsa was only passing through, and sat down, and that was the end of the journey.",RM_Stillsand
-21432,Oasis,Moss on Every Step,"The way down is green and wet, and most people arrive sitting.",RM_FloodedCanyon
-1562,Oasis,Two Trees Left,"There were more, before the cook fires.",RM_Stillsand
-5084,Oasis,Drink and Go,"What the old people of the sand tell the young ones, and they do not say why.",RM_Stillsand
-18056,Oasis,Loser's Pool,Free water for those who walk out of the gaming house with nothing.,RM_LongShade
-20285,Oasis,The Broken Meter,"It has shown the same number since it was put in, and no one has told the owner.",RM_LongShade
+17001,Oasis,Watchman's Pool,"Always after his meal, and the whole road knows the hour.",RM_Stillsand
+3160,Oasis,Tamsa's Rest,"Tamsa was only passing through, and sat down, and that was the end of the journey.",RM_Stillsand
+21432,Oasis,Moss Stair,"The way down is green and wet, and most people arrive sitting.",RM_FloodedCanyon
+1562,Oasis,Twotrees,"There were more, before the cook fires.",RM_Stillsand
+5084,Oasis,Hastewater,"What the old people of the sand tell the young ones, and they do not say why.",RM_Stillsand
+18056,Oasis,Gambler's Pool,Free water for those who walk out of the gaming house with nothing.,RM_LongShade
+20285,Oasis,Freewater,"It has shown the same number since it was put in, and no one has told the owner.",RM_LongShade
 21361,Oasis,Unburnt,The fire goes round it every time.,RM_Pyrelands
-10305,Oasis,The Footbath,"Carters wash their feet at the low end, and there is shouting when they use the other end.",RM_LongShade
-13925,Oasis,Where the Fog Sits,"The fog comes in low, stops here, and drips.",RM_LeaningScrub
+10305,Oasis,Stepwater,"Carters wash their feet at the low end, and there is shouting when they use the other end.",RM_LongShade
+13925,Oasis,Fogwell,"The fog comes in low, stops here, and drips.",RM_LeaningScrub
 1847,Oasis,Ledge Water,"A pool on a shelf, out of reach of the flood and of most animals.",RM_FloodedCanyon
-5668,Oasis,Put the Cups Back,"There are always cups, because everyone does.",RM_LongShade
-11408,Oasis,Sold Too Cheap,"The first owner gave it away for a cart and a week of food, and told the story until the end.",RM_Stillsand
-412,Oasis,Not a Mirage,You will walk past it if nobody has told you.,RM_Stillsand
+5668,Oasis,Cupstone,"There are always cups, because everyone does.",RM_LongShade
+11408,Oasis,Lostwell,"The first owner gave it away for a cart and a week of food, and told the story until the end.",RM_Stillsand
+412,Oasis,Truewater,You will walk past it if nobody has told you.,RM_Stillsand
 11569,Oasis,Old Ama's Water,Ama kept the bank clean for forty years and hit people who did not.,RM_Stillsand
-8272,Oasis,One Jar Extra,"You leave with one more than you need, for whoever you meet.",RM_LongShade
-8633,Oasis,Thorns and a Drink,You get the one after the other.,RM_LongShade
-18310,Oasis,Eight Buckets,What it gives before it has to fill again.,RM_Stillsand
+8272,Oasis,Jarwell,"You leave with one more than you need, for whoever you meet.",RM_LongShade
+8633,Oasis,Thornwater,You get the one after the other.,RM_LongShade
+18310,Oasis,Eightwell,What it gives before it has to fill again.,RM_Stillsand
 929,Oasis,Carters' Ring,"The carts are drawn up round it, wheel to wheel, and the talk goes on for days.",RM_Stillsand
-9235,Oasis,Half-Price Water,The farmers up the road charge double.,RM_LongShade
+9235,Oasis,Bitterwell,The farmers up the road charge double.,RM_LongShade
 6513,Oasis,Orrum,A word of the sand tribes that they will not translate.,RM_Stillsand
-11466,Oasis,Behind the Rock,All the directions you will ever get.,RM_Stillsand
+11466,Oasis,Hidewater,All the directions you will ever get.,RM_Stillsand
 4937,Oasis,The Whistling Reeds,"The wind plays them, two notes, all the time.",RM_LeaningScrub
-9959,Old harbor,Where the Water Was,"The sea has drawn back from the steps, and the steps go on down without it.",RM_Wastes
-15328,Old harbor,Still Tied Up,"The ropes froze round the posts, and the boats are gone from the other ends.",RM_SleepingIce
+9959,Old harbor,Drydock,"The sea has drawn back from the steps, and the steps go on down without it.",RM_Wastes
+15328,Old harbor,Icebound Quay,"The ropes froze round the posts, and the boats are gone from the other ends.",RM_SleepingIce
 18270,Old harbor,Saltbarrel Landing,"Salt went out in barrels, and the barrels are still stacked.",RM_Wastes
 6634,Old harbor,Ferry Street,"One street, a ferry at the end of it, and then no ferry.",RM_LeaningScrub
 18435,Old harbor,Blackrope,Every rope in the place had been through the tar.,RM_TheSump
-21824,Old harbor,Last Boat Out,"It left with room on board, they say.",RM_LeaningScrub
+21824,Old harbor,Lastquay,"It left with room on board, they say.",RM_LeaningScrub
 11556,Rich lode,Copper Shoulder,A green streak on the shoulder of the mountain that you can see from the flats.,RM_Stillsand
-16436,Rich lode,The Fat Seam,Fuel haulers saw it from the road and had nothing with them to dig with.,RUT_Umbra
-21418,Rich lode,Worth the Rash,"Diggers' talk, from those whose rash went away.",RM_Contagion
+16436,Rich lode,Fatseam,Fuel haulers saw it from the road and had nothing with them to dig with.,RUT_Umbra
+21418,Rich lode,Rashvein,"Diggers' talk, from those whose rash went away.",RM_Contagion
 5259,Rich lode,Pickbreaker,The ore is good and the rock round it is not.,RM_LongShade
-20074,Rich lode,Cold Money,The money is there. So is the cold.,RM_SleepingIce
-8377,Rich lode,Iron Under White,Scrape the ice with a boot and it is black below.,RM_SleepingIce
+20074,Rich lode,Coldsilver,The money is there. So is the cold.,RM_SleepingIce
+8377,Rich lode,Whiteiron,Scrape the ice with a boot and it is black below.,RM_SleepingIce
 18580,Rich lode,The Glint,Boat crews steered by it before they knew what it was.,RM_LeaningScrub
-6371,Rich lode,What the Flood Showed Us,"One flood took the face off the slope, and there was the ore.",RM_FloodedCanyon
-14930,Rich lode,Eleven Tons,"The first load, and the reason that the sledge is still up there.",RM_SleepingIce
+6371,Rich lode,Floodvein,"One flood took the face off the slope, and there was the ore.",RM_FloodedCanyon
+14930,Rich lode,Heavylode,"The first load, and the reason that the sledge is still up there.",RM_SleepingIce
 2932,Rich lode,Bleeding Seam,"The ore is red, the water is red, and the bandages were red.",RM_Contagion
 12870,Rich lode,The Paymaster,A hill that paid off three families' debts.,RM_Stillsand
-8793,Rich lode,Too Far to Haul,Everyone who has found it has said the same thing.,RM_SleepingIce
+8793,Rich lode,Farlode,Everyone who has found it has said the same thing.,RM_SleepingIce
 20255,Rich lode,Shadow Shift,"They dug on the dark side of the ridge only, and moved along with nothing but the shade to thank.",RM_LongShade
 14064,Rich lode,Needle-Spin,So much metal below that no needle will hold still.,RUT_Umbra
 13299,Rich lode,Seven Veins,Count them on the cut wall. The eighth is somebody's paint.,RM_SleepingIce
-15756,Rich lode,Under the Caps,Pull up a mushroom here and look at its foot.,RM_TheRot
-16728,Rich lode,Dig Quietly,"The advice, and also the whole story of those who did not.",RM_Webwork
+15756,Rich lode,Capvein,Pull up a mushroom here and look at its foot.,RM_TheRot
+16728,Rich lode,Hushvein,"The advice, and also the whole story of those who did not.",RM_Webwork
 9978,Rich lode,Salt and Silver,You break through a crust of the one to get at the other.,RM_LongShade
-3279,Rich lode,Slag Boy's Find,A furnace boy on an errand kicked a stone and looked at it twice.,RM_Contagion
+3279,Rich lode,Slagfind,A furnace boy on an errand kicked a stone and looked at it twice.,RM_Contagion
 7926,Rich lode,Rattling Hill,The loose ore ticks against itself in the wind.,RM_LeaningScrub
-5332,Rich lode,The Hard Place,The only ground for a long way that does not give under a boot.,RM_GelatinousSlime
-6889,Rich lode,Shines Back,Metal in the hillside answers every colour of the sky.,RUT_Umbra
-19243,Rich lode,By Feel,A lamp shows nothing here. Heavy stones are ore and light ones are not.,RM_Abyss
-15229,Rich lode,Jorl Was Right,Everyone had laughed at Jorl.,RM_SleepingIce
-14742,Fuel works,Stand Upwind,"There is only ever one side to stand on here, so nobody has an excuse.",RM_LeaningScrub
+5332,Rich lode,Hardstone,The only ground for a long way that does not give under a boot.,RM_GelatinousSlime
+6889,Rich lode,Mirrorvein,Metal in the hillside answers every colour of the sky.,RUT_Umbra
+19243,Rich lode,Blindvein,A lamp shows nothing here. Heavy stones are ore and light ones are not.,RM_Abyss
+15229,Rich lode,Jorl's Strike,Everyone had laughed at Jorl.,RM_SleepingIce
+14742,Fuel works,Stinkworks,"There is only ever one side to stand on here, so nobody has an excuse.",RM_LeaningScrub
 19141,Fuel works,Patchworks,"The air eats a hole, a crew welds a plate over it, and by now there is no tank under the plates.",RM_Cauldron
 14172,Fuel works,The Souring House,Everything that they brewed here smelled of the ground that it stood on.,RM_TheRot
-2835,Fuel works,"Cold Boilers, Warm Pipes",No one has gone in to ask why.,RM_RustCathedral
-20085,Fuel works,Burning Slush,"What comes out of the tap is half ice, and it lights all the same.",RM_SleepingIce
-17106,Fuel works,"Crew of Six, Five Beds","They slept in shifts, until there were enough beds.",RM_SleepingIce
-7306,Fuel works,Fill Up and Don't Ask,The carters' rule on whose tanks these are.,RM_LongShade
+2835,Fuel works,Warmpipe,No one has gone in to ask why.,RM_RustCathedral
+20085,Fuel works,Slushfire,"What comes out of the tap is half ice, and it lights all the same.",RM_SleepingIce
+17106,Fuel works,Sixcrew Station,"They slept in shifts, until there were enough beds.",RM_SleepingIce
+7306,Fuel works,Smuggler's Tap,The carters' rule on whose tanks these are.,RM_LongShade
 9492,Fuel works,Catchbasin Nine,"It caught what falls from the sky, and what falls from this sky burns.",RUT_Umbra
-3001,Fuel works,Slow Drip,"It never made much, but it never stopped.",RM_LongShade
-19556,Fuel works,Number Two Still,Number One is the black circle beside it.,RM_LongShade
+3001,Fuel works,Slowdrip,"It never made much, but it never stopped.",RM_LongShade
+19556,Fuel works,Second Still,Number One is the black circle beside it.,RM_LongShade
 6253,Fuel works,The Flare Stack,"When it burned, people walked by it for three days and never got lost.",RM_Stillsand
 7170,Fuel works,Thaw Station,The first pipe always went to the crew's own feet.,RM_SleepingIce
-2560,Old garrison,Only One Window,"It was the officer's, and the frost has closed it.",RM_SleepingIce
-15684,Old garrison,Helmets in Bloom,"They are still on the rack, and each one has a mushroom in it.",RM_TheRot
-7678,Old garrison,Casings to the Knee,You wade to the gate through what they fired.,RM_Warscar
+2560,Old garrison,One-Window Fort,"It was the officer's, and the frost has closed it.",RM_SleepingIce
+15684,Old garrison,Bloomhelm,"They are still on the rack, and each one has a mushroom in it.",RM_TheRot
+7678,Old garrison,Shellfield,You wade to the gate through what they fired.,RM_Warscar
 3481,Old garrison,Fort Mire,It was built level.,RM_TheSump
 16880,Old garrison,Mine Guard Barracks,The guns pointed at the miners.,RM_LeaningScrub
-10518,Old garrison,Password Is Supper,"Painted inside the guardhouse, where anybody could read it from the road.",RM_TheRot
+10518,Old garrison,Sporewatch,"Painted inside the guardhouse, where anybody could read it from the road.",RM_TheRot
 20935,Old garrison,Post Forty,There is no record of the other thirty-nine.,RUT_Umbra
-14504,Old garrison,Tin Hat,The soldiers' own name for a low steel roof under this sun.,RM_Stillsand
-6845,Old garrison,Nobody Relieved Them,The duty list on the wall runs on for many pages in the same four hands.,RM_SleepingIce
+14504,Old garrison,Tinhelm,The soldiers' own name for a low steel roof under this sun.,RM_Stillsand
+6845,Old garrison,The Forgotten Watch,The duty list on the wall runs on for many pages in the same four hands.,RM_SleepingIce
 17914,Old garrison,Softwall,Lean on it and you will be standing inside.,RM_TheRot
-15299,Old garrison,No Flames Past Here,"A painted sign, and behind it a very wide hole.",RM_BlueDesert
-10675,Old garrison,Show Your Hands,"What the sentries shouted, long enough for the road to take it as a name.",RM_LongShade
-17306,Old garrison,Green Took It,"One season without cutting, and the gate was gone.",RM_Greentide
-2056,Old garrison,The Wall at Nothing,It faces open sand. Whoever built it knew something.,RM_Stillsand
+15299,Old garrison,Flameless Gate,"A painted sign, and behind it a very wide hole.",RM_BlueDesert
+10675,Old garrison,Palmstone,"What the sentries shouted, long enough for the road to take it as a name.",RM_LongShade
+17306,Old garrison,Vinefall,"One season without cutting, and the gate was gone.",RM_Greentide
+2056,Old garrison,Nowhere Wall,It faces open sand. Whoever built it knew something.,RM_Stillsand
 18796,Old garrison,Cold Muster,"They still stood in line for the count, with nobody warm enough to count.",RM_SleepingIce
 17673,Old garrison,The Far Picket,"The end of the wire, and the post that everybody drew lots not to get.",RM_BlueDesert
-21515,Uplink,It Turns to Look,"The dish moves a hand's width when a party walks by, and then it moves back.",RM_RustCathedral
-10929,Uplink,Frozen Mid-Word,"The message on the screen stops, and there is ice behind the glass.",RM_SleepingIce
-12134,Uplink,Grown Over and Listening,"Mould covers the dish to the rim, and it hears better than the clean ones.",RM_TheRot
-2709,Uplink,Someone Answers,"Always the same four notes, and always at once.",RM_SleepingIce
-16930,Uplink,Too High to Drown,"The floods have taken three camps from under the mast, and never the mast.",RM_FloodedCanyon
-894,Uplink,Burned and Blinking,"The grass fire has gone through it more often than anyone has counted, and the light still works.",RM_Pyrelands
-15577,Uplink,Ask It Nicely,"It works for some people and not for others, and shouting has been tried.",RM_TheRot
-5585,Uplink,Talking Pole,Children put an ear to the mast and swear to what it says.,RM_Stillsand
-5184,Uplink,Clicks in the Dark,"You find it by ear, and then you wish that it would stop.",RM_Abyss
-5863,Uplink,Hiss,That is all that comes out of the speaker.,RUT_Umbra
-4329,Uplink,Still Calling,"The lamp on the mast goes on and off, and no one has ever seen who it is for.",RM_SleepingIce
-17225,Uplink,Wet Wires,"Water runs down the stone, down the mast and into the box, and the thing has never once failed.",RM_WeepingStones
-7608,Old vault,The Cold Drawer,Pull it open and everything is as it was put in.,RM_BlueDesert
-11341,Old vault,"Nine Locks, No Keyhole","Scrappers know every lock there is, and they do not know these.",RM_RustCathedral
-81,Old vault,Silt to the Hinges,"The river that left the mud has gone, and the mud has not.",RM_LeaningScrub
-3390,Old vault,Soup for a Regiment,Nobody has ever found the regiment.,RM_SleepingIce
-361,Old vault,Seal Held,Written on the door by the last party to try it.,RM_Wastes
-19021,Old vault,The Unpaid Watchman,"He is in the chair by the door, frozen, with his hand out.",RM_SleepingIce
+21515,Uplink,The Turning Eye,"The dish moves a hand's width when a party walks by, and then it moves back.",RM_RustCathedral
+10929,Uplink,Frozenword,"The message on the screen stops, and there is ice behind the glass.",RM_SleepingIce
+12134,Uplink,Mossear,"Mould covers the dish to the rim, and it hears better than the clean ones.",RM_TheRot
+2709,Uplink,Echo Spire,"Always the same four notes, and always at once.",RM_SleepingIce
+16930,Uplink,Highwire,"The floods have taken three camps from under the mast, and never the mast.",RM_FloodedCanyon
+894,Uplink,Emberlight,"The grass fire has gone through it more often than anyone has counted, and the light still works.",RM_Pyrelands
+15577,Uplink,The Oracle Post,"It works for some people and not for others, and shouting has been tried.",RM_TheRot
+5585,Uplink,The Talking Spire,Children put an ear to the mast and swear to what it says.,RM_Stillsand
+5184,Uplink,Clickdark,"You find it by ear, and then you wish that it would stop.",RM_Abyss
+5863,Uplink,Hisspire,That is all that comes out of the speaker.,RUT_Umbra
+4329,Uplink,The Calling Spire,"The lamp on the mast goes on and off, and no one has ever seen who it is for.",RM_SleepingIce
+17225,Uplink,Wetwire,"Water runs down the stone, down the mast and into the box, and the thing has never once failed.",RM_WeepingStones
+7608,Old vault,Coldvault,Pull it open and everything is as it was put in.,RM_BlueDesert
+11341,Old vault,Ninelock,"Scrappers know every lock there is, and they do not know these.",RM_RustCathedral
+81,Old vault,Silthinge,"The river that left the mud has gone, and the mud has not.",RM_LeaningScrub
+3390,Old vault,Regiment Stores,Nobody has ever found the regiment.,RM_SleepingIce
+361,Old vault,Holdfast,Written on the door by the last party to try it.,RM_Wastes
+19021,Old vault,Watchman's Vault,"He is in the chair by the door, frozen, with his hand out.",RM_SleepingIce
 13911,Old vault,Bonded Store Six,"The number is on the lintel, and the goods were never signed for.",RM_LongShade
-10370,Old vault,Marked Fragile,"Every box, on every side, and the last party did not read it.",RM_TheRot
-3664,Old vault,Arlo Kept Everything,Even the string.,RM_LongShade
-2584,Old vault,Locked From Inside,The part that people do not like to talk about.,RUT_Umbra
-13361,Old vault,Quartermaster's,"You had to have the right paper, and the slot for the paper is still in the door.",RM_LongShade
-13126,Old vault,Down to the Lintel,The sand has left one hand's width of door to find.,RM_Stillsand
-16944,Old vault,Knock Twice,"Carters' custom: once for luck, and once to hear whether it is still empty.",RM_Stillsand
-19712,Old vault,Shelf Eighty,"The shelves are numbered, and the thieves gave up at eighty.",RM_SleepingIce
-15310,Old vault,Fruit in Jelly,"The ice came in at the back and filled the shelves, and the goods hang in it.",RM_BlueDesert
+10370,Old vault,Glasscrate,"Every box, on every side, and the last party did not read it.",RM_TheRot
+3664,Old vault,Arlo's Hoard,Even the string.,RM_LongShade
+2584,Old vault,The Inside Lock,The part that people do not like to talk about.,RUT_Umbra
+13361,Old vault,Quartermaster's Vault,"You had to have the right paper, and the slot for the paper is still in the door.",RM_LongShade
+13126,Old vault,Sandlintel,The sand has left one hand's width of door to find.,RM_Stillsand
+16944,Old vault,Knockstone,"Carters' custom: once for luck, and once to hear whether it is still empty.",RM_Stillsand
+19712,Old vault,Deepshelf,"The shelves are numbered, and the thieves gave up at eighty.",RM_SleepingIce
+15310,Old vault,Coldlarder,"The ice came in at the back and filled the shelves, and the goods hang in it.",RM_BlueDesert
 11919,Old vault,Rootlock,A root as thick as a man has grown across the door and holds it better than the bolt.,RM_FeverWood
-5122,Old vault,Wind at the Keyhole,"It whistles, so there must be a room behind it.",RM_LeaningScrub
+5122,Old vault,Whistlelock,"It whistles, so there must be a room behind it.",RM_LeaningScrub
 5529,Old vault,Pitted Door,"The air has eaten the paint and the number, and has started on the steel.",RM_Cauldron
-4992,Old vault,Everything but Spoons,"The list of what was carried in runs to four pages, and somebody was cross about it.",RM_TheRot
+4992,Old vault,The Picked Vault,"The list of what was carried in runs to four pages, and somebody was cross about it.",RM_TheRot
 8714,Old vault,Smugglers' Share,Put by for a boat that was caught on the other shore.,RM_LeaningScrub
-15164,Old vault,"Cut In, Cut Out","The way through the leaves closes behind you, so you work for it twice.",RM_Greentide
-14156,Old vault,The Unclaimed Dowry,"Put by for a wedding, and the moss has got to it before the bride.",RM_TheRot
-8759,Old vault,Left for Later,Too heavy for the sledge that time.,RUT_Umbra
-8368,Old vault,Waxed Shut,"Every crate was dipped in wax against the bad air, and so was the lock.",RM_Cauldron
-12632,Junk field,Melted Together,"Each fire joins a few more pieces, and now you need a saw to take anything home.",RM_Pyrelands
-13844,Junk field,Supper in the Scrap,"Mushrooms come up between the plates, so a crew can work here for as long as it dares.",RM_TheRot
-5110,Junk field,Tied Down Twice,Whatever was tied down once is in the next valley.,RM_LeaningScrub
-9515,Junk field,Ice Took the Wheels,They stopped for a meal and never rolled again.,RUT_Umbra
-16496,Junk field,Boat With No River,"A hull stands in the middle of the yard, and no one can say what it came in on.",RM_Stillsand
+15164,Old vault,Vinegate,"The way through the leaves closes behind you, so you work for it twice.",RM_Greentide
+14156,Old vault,Dowry Vault,"Put by for a wedding, and the moss has got to it before the bride.",RM_TheRot
+8759,Old vault,Latercache,Too heavy for the sledge that time.,RUT_Umbra
+8368,Old vault,Waxlock,"Every crate was dipped in wax against the bad air, and so was the lock.",RM_Cauldron
+12632,Junk field,Meltheap,"Each fire joins a few more pieces, and now you need a saw to take anything home.",RM_Pyrelands
+13844,Junk field,Scraphearth,"Mushrooms come up between the plates, so a crew can work here for as long as it dares.",RM_TheRot
+5110,Junk field,Lashdown,Whatever was tied down once is in the next valley.,RM_LeaningScrub
+9515,Junk field,Icewheel,They stopped for a meal and never rolled again.,RUT_Umbra
+16496,Junk field,Dryhull,"A hull stands in the middle of the yard, and no one can say what it came in on.",RM_Stillsand
 12778,Junk field,Furred Scrap,"Good metal, once you have scraped the fur off.",RM_TheRot
-17846,Junk field,Sorted by Something,"The scrap lies in rings, small to large, and no person did it.",RM_Abyss
+17846,Junk field,The Sorted Heap,"The scrap lies in rings, small to large, and no person did it.",RM_Abyss
 11424,Junk field,Polished Row,Blown sand has rubbed every hull in the line as bright as a plate.,RM_Stillsand
 8572,Junk field,Dropped Cargo,"A line of crates, each one a little farther on, from a hauler that was getting lighter in a hurry.",RUT_Umbra
-3845,Junk field,The Clerk Gave Up,"Somebody began a list of it all, and the list ends at the bolts.",RM_TheRot
-888,Junk field,My Cousin's Yard,"It belongs to nobody, so everyone you meet there will sell it to you.",RM_LongShade
+3845,Junk field,Clerk's End,"Somebody began a list of it all, and the list ends at the bolts.",RM_TheRot
+888,Junk field,Cousin's Yard,"It belongs to nobody, so everyone you meet there will sell it to you.",RM_LongShade
 5951,Junk field,Blue Dump,"Ice cutters threw their broken gear here, and the ice went over it like glass.",RM_BlueDesert
 5149,Junk field,Crate Town,"Somebody lived here between the crates; there is a door, and a mat.",RM_SleepingIce
-3543,Junk field,Where Sledges Stop,"The runners crack in this cold, and they crack about here.",RM_BlueDesert
-2211,Junk field,Bolts by the Bucket,How it is measured and how it is sold.,RM_Stillsand
-8981,Junk field,Dump the Load,The last climb before the flats: carters threw off what they could not pull.,RM_LongShade
-11502,Junk field,Ticks When You Dig,"The meter does, and it ticks faster the deeper you go.",RM_Wastes
+3543,Junk field,Sledge End,"The runners crack in this cold, and they crack about here.",RM_BlueDesert
+2211,Junk field,Boltbarrow,How it is measured and how it is sold.,RM_Stillsand
+8981,Junk field,Loadfall,The last climb before the flats: carters threw off what they could not pull.,RM_LongShade
+11502,Junk field,Tickfield,"The meter does, and it ticks faster the deeper you go.",RM_Wastes
 5434,Junk field,Axle Field,"Hundreds, laid out straight, for a buyer who did not come.",RM_Stillsand
 2019,Junk field,The Sinking Yard,Come back in a season and there will be another layer.,RM_Greentide
 12470,Junk field,Rattletrap,Loose plates in a wind that never stops. You hear it before you see it.,RM_LeaningScrub
 4388,Junk field,Soft Machines,"The casings bend like bread, and the gears inside are sound.",RM_TheRot
-2762,Junk field,Good as New,Nothing rusts here. Some of it still has the tags on.,RM_SleepingIce
+2762,Junk field,Frostkept Yard,Nothing rusts here. Some of it still has the tags on.,RM_SleepingIce
 1307,Junk field,The Tipping Ground,Where the town by the road has always tipped what it was done with.,RM_Wastes
-1048,Junk field,Half a Hauler,The front half. Ask three people where the rest is.,RM_SleepingIce
-4683,Old vent (smoke),Grandfather's Pipe,It has smoked since before anybody's grandfather.,RM_LongShade
+1048,Junk field,Haulerbreak,The front half. Ask three people where the rest is.,RM_SleepingIce
+4683,Old vent (smoke),Pipesmoke,It has smoked since before anybody's grandfather.,RM_LongShade
 7466,Old vent (smoke),Leaning Smoke,The wind lays it flat over the ruins and out to sea.,RM_LeaningScrub
-18082,Old vent (smoke),Something's Always Burning,And nobody has found out what.,RM_LongShade
-14490,Old vent (smoke),As If It Wasn't Hot Enough,What everyone says at the first sight of the smoke.,RM_Stillsand
-3814,Old vent (freezing),Frost on the Sand,"The tribes take visitors to see it, and laugh at their faces.",RM_Stillsand
+18082,Old vent (smoke),Everburn,And nobody has found out what.,RM_LongShade
+14490,Old vent (smoke),Sunstack,What everyone says at the first sight of the smoke.,RM_Stillsand
+3814,Old vent (freezing),Sandfrost,"The tribes take visitors to see it, and laugh at their faces.",RM_Stillsand
 5269,Old vent (freezing),The Cold Step,"One step on the stair is white, and a bare foot sticks to it.",RM_LongShade
 4762,Old vent (freezing),Blanket Hill,"Traders sell blankets at the foot of it, in the middle of the desert, and do well.",RM_Stillsand
 21373,Old vent (freezing),Icemouth,The family sold ice in the hot towns for years and would not say where it came from.,RM_Stillsand
-610,Old vent (heat),Warm Floors,Strangers have slept side by side here and not asked for names.,RM_TheRot
+610,Old vent (heat),Warmfloor,Strangers have slept side by side here and not asked for names.,RM_TheRot
 15776,Old vent (heat),The Hot Grate,"Dry your boots on it, and do not leave them.",RM_TheRot
 15217,Old vent (heat),Sleepers' Stove,Those who lie down beside it are slow to get up again.,RM_TheRot
-10774,Old vent (heat),Hearth Nobody Lit,It was burning when the first runaways found it.,RM_TheRot
-19163,Old vent (toxic),Green Cough,What you bring home from it.,RM_Cauldron
-20775,Old vent (toxic),Not Even Flies,A dead thing lies here for years and nothing comes to it.,RM_Wastes
-5562,Old vent (toxic),Hold Your Breath,"Told to every new hand, and only half as a joke.",RM_Cauldron
-30,Old vent (toxic),The Army's Last Breath,"The old lines are silent, and this one thing still breathes out.",RM_Warscar
-1890,Old vent (red rain),Red Umbrella,"A pipe fitter left one open by the door, and it is stained right through.",RM_Cauldron
+10774,Old vent (heat),Wildhearth,It was burning when the first runaways found it.,RM_TheRot
+19163,Old vent (toxic),Greencough,What you bring home from it.,RM_Cauldron
+20775,Old vent (toxic),Flyless,A dead thing lies here for years and nothing comes to it.,RM_Wastes
+5562,Old vent (toxic),Breathhold,"Told to every new hand, and only half as a joke.",RM_Cauldron
+30,Old vent (toxic),Lastbreath,"The old lines are silent, and this one thing still breathes out.",RM_Warscar
+1890,Old vent (red rain),Redrain,"A pipe fitter left one open by the door, and it is stained right through.",RM_Cauldron
 14959,Old vent (red rain),The Wet Dark,"Something drips on you, and it is red when you get it to a lamp.",RM_Abyss
-3374,Old vent (red rain),The Nosebleed,It starts with no warning and it gets on everything.,RM_Abyss
+3374,Old vent (red rain),Bloodmist,It starts with no warning and it gets on everything.,RM_Abyss
 20070,Old vent (red rain),Stained Roofs,"The walls are grey, and the roofs look painted.",RM_Cauldron
 12768,Old vent (grey pall),Dull Country,People come away from it saying that they felt nothing in particular.,RM_LongShade
-10553,Old vent (grey pall),Everyone Goes Quiet,"Even large parties, about a mile out.",RM_TheRot
-10074,Old vent (grey pall),The Sulk,"Send two who like each other, and they will come back not speaking.",RM_LongShade
-19702,Old vent (grey pall),Lost Colour,"Red scarves look brown here, and so does the food.",RM_LongShade
+10553,Old vent (grey pall),Quietfall,"Even large parties, about a mile out.",RM_TheRot
+10074,Old vent (grey pall),Sulking Hill,"Send two who like each other, and they will come back not speaking.",RM_LongShade
+19702,Old vent (grey pall),Palegrey,"Red scarves look brown here, and so does the food.",RM_LongShade
 6244,Ruins,Charcoal Street,"Burned, built up again, burned; the doorsteps are the only stone.",RM_Pyrelands
-5128,Ruins,Nailed Shut From Both Sides,"From the inside against the wind, and from the outside by whoever came later.",RM_LeaningScrub
+5128,Ruins,Nailgate,"From the inside against the wind, and from the outside by whoever came later.",RM_LeaningScrub
 4571,Ruins,Eaten Walls,Run a hand along them and they come off as powder.,RM_Cauldron
 7579,Ruins,Soft Stairs,"Walk at the edges, where it still holds.",RM_TheRot
 4270,Ruins,Old Stilts,The houses fell off them long ago.,RM_Miasma
 7723,Ruins,Miners' Rows,"Forty doors a side, all the same, and one that somebody painted blue.",RM_LongShade
-38,Ruins,Fishing Poles on the Wall,"The lake is dust, and the poles still hang there, straight and oiled.",RM_LongShade
-514,Ruins,No Windows Lit,"Travellers count the windows, in case.",RM_Abyss
-11590,Ruins,Waited for Rain,"One of them cut a mark for each dry week, and the marks go right round the house.",RM_Stillsand
-1848,Ruins,They Moved Upstairs,"The floor of the wood was theirs, until the pools had taken enough of them.",RM_FeverWood
+38,Ruins,Fisher's Row,"The lake is dust, and the poles still hang there, straight and oiled.",RM_LongShade
+514,Ruins,Darkwindow,"Travellers count the windows, in case.",RM_Abyss
+11590,Ruins,Rainwait,"One of them cut a mark for each dry week, and the marks go right round the house.",RM_Stillsand
+1848,Ruins,Sunkstreet,"The floor of the wood was theirs, until the pools had taken enough of them.",RM_FeverWood
 35,Ruins,Shutter Town,"The low sun shone straight in, so every house was shut on the same side.",RM_LongShade
-21533,Ruins,Somebody Else's Camp,"The scrappers' tents stand inside the old hall, and the scrappers do not.",RM_RustCathedral
-103,Ruins,Everyone Left at Once,"The pots are out, and the doors are open.",RM_LongShade
-13789,Ruins,Table Still Laid,"Six plates and six cups, under the frost.",RM_SleepingIce
-20781,Ruins,Tar on the Doorknobs,"It came in on one pair of boots, and that was the end of clean.",RM_TheSump
+21533,Ruins,Strangers' Camp,"The scrappers' tents stand inside the old hall, and the scrappers do not.",RM_RustCathedral
+103,Ruins,Emptytown,"The pots are out, and the doors are open.",RM_LongShade
+13789,Ruins,Stillfeast,"Six plates and six cups, under the frost.",RM_SleepingIce
+20781,Ruins,Tarhouses,"It came in on one pair of boots, and that was the end of clean.",RM_TheSump
 17814,Ruins,Forty Doors,"All of them frozen shut, and somebody has tried each one.",RM_SleepingIce
-20467,Ruins,Wind Moved In,"It has the best room, and it has brought its sand.",RM_Stillsand
-15137,Ruins,The Highwater Houses,Built one step above the worst flood that anyone remembered.,RM_FloodedCanyon
-11830,Ruins,Two Brothers' Wall,"One house, one quarrel, and a wall built down the middle of the kitchen.",RM_LeaningScrub
+20467,Ruins,Windhouse,"It has the best room, and it has brought its sand.",RM_Stillsand
+15137,Ruins,Highwater,Built one step above the worst flood that anyone remembered.,RM_FloodedCanyon
+11830,Ruins,Brothers' Wall,"One house, one quarrel, and a wall built down the middle of the kitchen.",RM_LeaningScrub
 17507,Ruins,The Net Lofts,"The nets hang where they were hung to dry, stiff as boards.",RM_SleepingIce
 7891,Ruins,Breathing Houses,The walls go in and out a little. It is only the growth behind them.,RM_TheRot
-1362,Ruins,Hearsay,You will meet people who know someone who has been there.,RM_Abyss
-2395,Ruins,Dune Through the Kitchen,"In at the window, and out by the back door in ten years or so.",RM_Stillsand
-7705,Ruins,A Star Fell on Market Day,"It is a very good hole, and there is no market.",RM_Stillsand
+1362,Ruins,Murmur,You will meet people who know someone who has been there.,RM_Abyss
+2395,Ruins,Dunehall,"In at the window, and out by the back door in ten years or so.",RM_Stillsand
+7705,Ruins,Starmarket,"It is a very good hole, and there is no market.",RM_Stillsand
 1470,Ruins,Cobbler's End,"Lasts for a hundred feet, small and large, and no shoes.",RM_LongShade
-2383,Ruins,Cheap Land,"It was very cheap, and by now everybody knows why.",RM_Warscar
-20326,Ruins,Pell and Daughters,The shop sign is the only thing left that can be read.,RM_Stillsand
-21262,Ruins,The Well Went First,"Then the animals, then the young people, and then the rest.",RM_LongShade
-9087,Ruins,Tea Froze in the Pot,"There were two cups out, and only one had been used.",RUT_Umbra
-4995,Ruins,Letters Under the Door,"A heap of them, never opened, and the mould has read about half.",RM_TheRot
+2383,Ruins,Poorland,"It was very cheap, and by now everybody knows why.",RM_Warscar
+20326,Ruins,Pell's Rest,The shop sign is the only thing left that can be read.,RM_Stillsand
+21262,Ruins,Drywell Town,"Then the animals, then the young people, and then the rest.",RM_LongShade
+9087,Ruins,Frostkettle,"There were two cups out, and only one had been used.",RUT_Umbra
+4995,Ruins,Lettergate,"A heap of them, never opened, and the mould has read about half.",RM_TheRot
 6859,Ruins,Black Frost,It is clean ice. It is only that the dark has got into it.,RM_Abyss
-13513,Ruins,Good Neighbours Once,"The gate between the gardens was taken off, and later put back with a lock.",RM_TheRot
-5968,Ruins,The Colours Didn't Help,"They built it for the view, and the view did not keep them warm.",RUT_Umbra
-792,Ruins,Shovelled Once,"A path from door to door, and nobody came to clear it a second time.",RM_SleepingIce
-8603,Ruins,Ten Cold Stoves,Each one burned until the furniture was gone.,RM_SleepingIce
-3545,Ruins,The Last Warm Room,"All the furniture is in one room, and so were they.",RUT_Umbra
-8438,Ruins,Far Enough,"That is what they said when they stopped here, whoever they were running from.",RUT_Umbra
-13277,Ruins,Mind the Step,Carved beside the door in letters deep enough to find with a finger.,RM_Abyss
-19228,Ruins,Breath on the Glass,"One pane has a hand's print in the frost, on the inside.",RM_SleepingIce
-14879,Ruins,The Ice Came Up,"Through the floors, over years, and very politely.",RM_SleepingIce
+13513,Ruins,Neighbour's End,"The gate between the gardens was taken off, and later put back with a lock.",RM_TheRot
+5968,Ruins,Fadewall,"They built it for the view, and the view did not keep them warm.",RUT_Umbra
+792,Ruins,Snowbury,"A path from door to door, and nobody came to clear it a second time.",RM_SleepingIce
+8603,Ruins,Coldstoves,Each one burned until the furniture was gone.,RM_SleepingIce
+3545,Ruins,Lastwarm,"All the furniture is in one room, and so were they.",RUT_Umbra
+8438,Ruins,Farhalt,"That is what they said when they stopped here, whoever they were running from.",RUT_Umbra
+13277,Ruins,Longstep,Carved beside the door in letters deep enough to find with a finger.,RM_Abyss
+19228,Ruins,Breathglass,"One pane has a hand's print in the frost, on the inside.",RM_SleepingIce
+14879,Ruins,Icerise,"Through the floors, over years, and very politely.",RM_SleepingIce
