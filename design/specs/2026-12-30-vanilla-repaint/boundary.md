@@ -50,6 +50,8 @@ the game's pictures at the game's own paths. It is pictures only and has no swit
 - **an-expansion-that-is-absent-costs-nothing.** The pictures of an expansion stand in a folder that the game opens only with that expansion.
 - **a-stored-picture-fits-the-game.** 128 pixels a cell, 256 to 1024, each edge a power of two (a sign: 128); a mask has the size of its picture; a
   clear point beside the edge has the colour of the edge, so that no dark rim shows; no file is over 50 MB.
+- **a-picture-that-looks-the-same-is-not-written-again.** A build leaves the picture that stands in the mod when nobody can tell the new one from it, so
+  that a new way to pack does not rewrite 3,000 files (200 MB) in every clone.
 - **a-picture-counts-once.** The game reads a folder of pictures from each mod and from its own data and keeps both pictures of one name. One Harmony
   patch in the mod (`src/RimMandrake/Repaint/Source/OnePictureOnce.cs`) keeps one of each. Without it, a meal cannot be drawn at all and a stack
   shows a wrong size. `repaint_live.py prove` asks the running game for the count of each folder; the test plants a doubled folder in that answer.

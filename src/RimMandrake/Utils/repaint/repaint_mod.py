@@ -277,6 +277,22 @@ def store(src: str, dst: str, size: tuple[int, int], solid: bool, mask: bool, bo
     return Path(dst).stat().st_size
 
 
+def looks_same(old: Path, new: Path) -> bool:
+    """Whether nobody can tell the new picture from the one that stands there: no patch of 8 x 8 points differs by more than 9 of 255 in what is seen (another packing
+    of the same picture: 3 in the middle, 7 at 99 of 100 pictures; a mechanoid that takes another colour: 32). A new way to pack or to clean the
+    clear points changes the bytes of every picture, and 200 MB more would stay in every clone for good."""
+    import numpy as np
+    from PIL import Image
+    if not old.is_file():
+        return False
+    a, b = (np.asarray(Image.open(p).convert("RGBA")).astype(np.float32) for p in (old, new))
+    if a.shape != b.shape:
+        return False
+    a, b = (np.dstack([x[..., :3] * x[..., 3:] / 255, x[..., 3]]) for x in (a, b))
+    d, h, w = a - b, a.shape[0] // 8 * 8, a.shape[1] // 8 * 8
+    return float(abs(d[:h, :w].reshape(h // 8, 8, w // 8, 8, 4).mean((1, 3))).max(initial=0)) <= 9
+
+
 def put_in(mod: Path, made: dict[Path, Path]) -> dict:
     """The made pictures into the mod through the art ledger, the only door into a Textures folder: a picture that is no longer wanted leaves by it too."""
     sys.path.insert(0, str(HERE.parent / "art"))
@@ -285,7 +301,10 @@ def put_in(mod: Path, made: dict[Path, Path]) -> dict:
     for p in sorted(mod.rglob("Textures/**/*.png")):
         if p not in made:
             done[artledger.retire(p, reason=WRITER)["status"]] += 1
-    for dst, src in sorted(made.items()):
+    with ProcessPoolExecutor() as pool:
+        same = {dst for dst, yes in zip(made, pool.map(looks_same, made.keys(), made.values(), chunksize=32)) if yes}
+    done["looks the same, left"] = len(same)
+    for dst, src in sorted((d, s) for d, s in made.items() if d not in same):
         done[artledger.install_bytes(dst, src.read_bytes(), reason=WRITER)["status"]] += 1
     return dict(done)
 

@@ -318,6 +318,26 @@ def t_the_black_line_of_the_game_goes_with_its_picture():
         check("each void metal mass of the mod has its clear line", len([k for k in lines if "voidmetalmass" in k]) == len([k for k in there if "voidmetalmass" in k and k not in lines]) > 0, str(sorted(lines)))
 
 
+def t_a_picture_that_looks_the_same_is_not_written_again():
+    import numpy as np
+    import repaint_mod as M
+    rng, a, b = np.random.default_rng(5), ROOM / "stands.png", ROOM / "new.png"
+    base = np.concatenate([rng.integers(90, 160, (256, 256, 3)), np.full((256, 256, 1), 255)], -1).astype(np.uint8)
+    base[:, :60, 3] = 0
+    Image.fromarray(base).save(a)
+    noise, spot, rim = base.copy(), base.copy(), base.copy()
+    noise[..., :3] += rng.integers(0, 3, (256, 256, 3)).astype(np.uint8)         # what another run of the packing changes
+    noise[:, :60, :3] = 7                                                        # nobody sees the colour of a clear point
+    spot[100:116, 100:116, :3] = 220
+    rim[:, 60:68, 3] = 0
+    got = []
+    for x in (noise, spot, rim):
+        Image.fromarray(x).save(b)
+        got.append(M.looks_same(a, b))
+    Image.new("RGBA", (128, 128)).save(b)
+    check("the noise of the packing is no change; a spot, an edge that moved and another size are", [*got, M.looks_same(a, b), M.looks_same(ROOM / "none.png", b)] == [True, False, False, False, False], str(got))
+
+
 def t_a_material_keeps_its_colour():
     import numpy as np
     import repaint_mod as M
@@ -543,6 +563,7 @@ def main() -> int:
         t_a_stored_picture_fits_the_game()
         t_a_painting_out_of_its_place_is_put_right()
         t_the_black_line_of_the_game_goes_with_its_picture()
+        t_a_picture_that_looks_the_same_is_not_written_again()
         t_a_material_keeps_its_colour()
         t_an_expansion_that_is_absent_costs_nothing()
         t_a_picture_counts_once()
