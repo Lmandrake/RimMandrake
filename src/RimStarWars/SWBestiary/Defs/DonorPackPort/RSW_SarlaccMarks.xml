@@ -6,7 +6,7 @@
     <defName>RSW_Mark_Sarlacc</defName>
     <label>sarlacc</label>
     <description>A living sarlacc. It eats what comes near.</description>
-    <sign>Maw</sign><order>11</order><famous>true</famous>
+    <sign>Maw</sign><picture>World/RSW_Marks/Sarlacc</picture><order>11</order><famous>true</famous>
     <gifts>
       <li><way>Things</way><things><li>RSW_SarlaccPit</li><li>RSW_SarlaccPitGreat</li><li>RSW_SarlaccPitColossal</li></things><leftAtMost>0</leftAtMost></li>
     </gifts>
@@ -16,6 +16,6 @@
     <defName>RSW_Mark_DeadSarlacc</defName>
     <label>dead sarlacc</label>
     <description>The body of a sarlacc, now a cave of bone.</description>
-    <sign>Maw</sign><order>12</order><famous>true</famous><neverSpent>true</neverSpent>
+    <sign>Maw</sign><picture>World/RSW_Marks/DeadSarlacc</picture><ofItsLand>0.6</ofItsLand><order>12</order><famous>true</famous><neverSpent>true</neverSpent>
   </RimMandrake.Biomes.RM_MarkKindDef>
 </Defs>

@@ -661,11 +661,12 @@ namespace RimMandrake.Biomes
             if (Find.World?.landmarks?.landmarks == null) return "no landmarks";
             RM_WorldLookTable.Node f = look["landforms"];
             float size = f.Num("size"), strength = f.Num("strength"), blend = f.Num("blend"), land = f.Num("land"), tint = f.Num("tint");
-            int grid = Table.grid, n = 0, without = 0;
+            int grid = Table.grid, n = 0, without = 0, signs = 0;
             var sheets = new Dictionary<string, Sheet>();
             foreach (KeyValuePair<PlanetTile, Landmark> kv in RM_KnownPlaces.ShownAll(Find.World.landmarks))
             {
                 if (kv.Key.Layer != g.layer || kv.Value?.def == null) continue;
+                if (RM_KnownPlaces.Marks(kv.Value.def) && RM_PlaceSigns.Paints(kv.Key)) { signs++; continue; }      // its painted sign lies there
                 int t = kv.Key.tileId;
                 if (!Table.forms.TryGetValue(kv.Value.def.defName, out List<RM_WorldLookTable.Form> list)) { without++; continue; }
                 RM_WorldLookTable.Form form = list[t % list.Count];
@@ -720,7 +721,7 @@ namespace RimMandrake.Biomes
                 n++;
             }
             foreach (Sheet sh in sheets.Values) sh.Close();
-            return n + " landforms" + (without > 0 ? " and " + without + " without a picture" : "");
+            return n + " landforms and " + signs + " left to the signs of marked places" + (without > 0 ? " and " + without + " without a picture" : "");
         }
 
         // ---------------------------------------------------------------- the one tallest mountain

@@ -37,7 +37,7 @@ EDGE = 30                  # pixels: a sign nearer to the edge of the window tha
 FAR_GAP = 0.088            # of the height of the window: RM_KnownPlacesKernel.FarGap
 # The page's rim: ground seen from the side has room for fewer signs. On the heights of parts-on-the-way the kernel's facing / reach falls on the way
 # down only where the lower camera sees the ground at a facing under 0.17 (computed 2026-12-30), so only there may the rim take a sign.
-RIM = 0.2
+RIM = 0.25                 # and a sign that would hang over the edge of the planet is not drawn: at 420 and lower that takes ground at a facing under 0.22
 
 
 def read_view(text):

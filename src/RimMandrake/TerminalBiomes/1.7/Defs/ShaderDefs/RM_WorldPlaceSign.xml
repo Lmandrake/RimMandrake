@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The painted signs of the marked places on the world map (design/specs/2026-12-30-marked-places/boundary.md). They lie on the ground and test no
+     depth: the round ground would swallow a flat picture. RM_PlaceSigns.cs leaves out those on the far side. -->
+<Defs>
+  <ShaderDef>
+    <defName>RM_WorldPlaceSign</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_WorldPlaceSign.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+      <cullMode>None</cullMode>
+      <depthTest>false</depthTest>
+      <depthWrite>false</depthWrite>
+    </shaderProgram>
+  </ShaderDef>
+</Defs>

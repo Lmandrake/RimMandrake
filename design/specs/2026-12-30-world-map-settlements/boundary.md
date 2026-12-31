@@ -102,8 +102,8 @@ an object in orbit is chosen or a target is being picked, or when the player has
 - **one-height-one-view.** What is drawn hangs on the height, the way that the camera looks and the chosen layer, never on the way there. Only a fade of a fifth of a second remembers.
 - **one-join.** The wheel changes the layer at one height, 1100, out and in. The camera does not jump there, and the picture does not change. What a button chose stays.
 - **signs-beside-the-seals.** A sign of a marked place (`../2026-12-30-marked-places/boundary.md`) goes to the edge of the seal or town that it would
-  cover, and from afar it leaves (promise few-from-afar of that page). It is not drawn where a hologram stands, or where the seals leave no room: closer, it is there.
-  The interface draws it, so it would lie over all of ours.
+  cover, and from afar it leaves (promise few-from-afar of that page). It is not drawn where the seals leave no room: closer, it is there.
+  It lies on the ground under all of ours. A hologram stands over it close by; from afar the sign leaves it free.
 - **others-stay.** Sites, caravans and settlements of other layers are not touched.
 - **a-row-is-whole.** Each row names a faction, a town, a ground, a seal, a lamp picture and a sign that exist.
 - **ships-on-and-switches.** On by default, saved, reset, applied at once.

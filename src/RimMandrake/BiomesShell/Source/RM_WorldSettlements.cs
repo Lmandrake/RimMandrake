@@ -553,15 +553,15 @@ namespace RimMandrake.Biomes
                 || Mathf.Abs(d.x) < 0.8f * r && d.y > 0f && d.y < SignUp;                                                   // the sign, the name, the beam
         }
 
-        /// <summary>A sign of another kind on the globe (RM_PlaceSigns), which the interface draws over everything of ours: it goes to the edge of the seal or
-        /// town that it would cover. c = its middle and half = half its width, in points of the interface, y down. False: it has no room, or a hologram
+        /// <summary>A sign of another kind on the globe (RM_PlaceSigns), which lies on the ground under everything of ours: it goes to the edge of the seal or
+        /// town that it would cover. c = its middle and half = half its width, in points of the interface, y down. False: it has no room, or from afar a hologram
         /// stands there; then it is not drawn.</summary>
         public static bool StepAside(ref Vector2 c, float half)
         {
             if (!Drawing || placedFor == Vector4.zero) return true;
             float scale = Prefs.UIScale, w = Screen.width / 2f, h = Screen.height / 2f, r = half * scale;
             var p = new Vector2(c.x * scale - w, h - c.y * scale);
-            if (holoOf != null && InHologram(p, r)) return false;
+            if (townShare < 0.5f && holoOf != null && InHologram(p, r)) return false;                           // close by the hologram stands over it as over the land
             for (int round = 0; round < 5; round++)
             {
                 bool calm = true;

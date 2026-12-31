@@ -287,7 +287,7 @@ namespace RimMandrake.Biomes
             // (an all-on seed missed the redraw when a saved-off toggle was turned on).
             worldLookShown = WorldLookKey();
             peaksShown = RM_BiomesSettings.worldSunPeaks;
-            placesShown = RM_BiomesSettings.placesShowAll;
+            placesShown = PlacesKey();
             canopyShown = RM_BiomesSettings.canopyEnabled;
             RM_BiomesSettings.Instance = settings;
             roster = ReadRoster(Path.Combine(content.RootDir, "Biomes.roster.xml"));
@@ -332,9 +332,9 @@ namespace RimMandrake.Biomes
                 canopyShown = RM_BiomesSettings.canopyEnabled;
                 RM_Canopy.Reprint();
             }
-            if (placesShown != RM_BiomesSettings.placesShowAll)
+            if (placesShown != PlacesKey())
             {
-                placesShown = RM_BiomesSettings.placesShowAll;
+                placesShown = PlacesKey();
                 RM_KnownPlaces.Redraw();
             }
             if (worldLookShown != WorldLookKey())
@@ -364,7 +364,9 @@ namespace RimMandrake.Biomes
             + RM_BiomesSettings.worldBiomeSwirls + "/" + RM_BiomesSettings.worldBiomeDecals + "/"
             + RM_BiomesSettings.worldChillUnlit + "/" + RM_BiomesSettings.worldTwilightGlass + "/"
             + RM_BiomesSettings.worldScaldBoils + "/" + RM_BiomesSettings.worldGreyMilk + "/" + RM_BiomesSettings.worldSeaFaces;
-        bool peaksShown = true, placesShown;
+        bool peaksShown = true;
+        int placesShown;
+        static int PlacesKey() => (RM_BiomesSettings.placesShowAll ? 1 : 0) + (RM_BiomesSettings.placesSigns ? 2 : 0);      // both change which landforms the planet draws
 
         // MOD_OPTIONS_RETROFIT_1: per-entry toggles live in the Scribed RM_BiomesSettings.enabled dictionary (absent key = on).
         // Scope AUDITED against the read site (2026-10-10): RM_BiomesGate.Apply writes BiomeDef.generatesNaturally, which only
@@ -487,8 +489,8 @@ namespace RimMandrake.Biomes
                     + "when the ship or a caravan stands near them.\n\nOn: every place shows on the world map. What the clan has found itself stays saved, so you can "
                     + "switch this off again.\n\nDefault: off. Takes effect at once.");
                 list.CheckboxLabeled("Signs on the world map", ref RM_BiomesSettings.placesSigns,
-                    "A small sign on each place that the clan knows, in one of five kinds: old works, water, land, a living or dead maw, and a vent. A place that the clan has "
-                    + "stripped keeps its sign in a faded form.\n\nOff: no signs. The painted ground and the text of the tile stay.\n\nDefault: on. Takes effect at once.");
+                    "A small painted thing in the land on each place that the clan knows: a launch gantry, a sealed vault, an oasis, a vent that smokes, giant bones and eleven more. "
+                    + "A place that the clan has stripped keeps it as a grey ruin.\n\nOff: no signs. The plain painted ground and the text of the tile stay.\n\nDefault: on. Takes effect at once.");
                 RM_BiomesSettings.placesThin = Mathf.Round(list.SliderLabeled("    Fewer signs from afar: "
                     + RM_BiomesSettings.placesThin.ToStringPercent() + " (default " + RM_BiomesSettings.DefaultThin.ToStringPercent() + ")",
                     RM_BiomesSettings.placesThin, 0f, 2f, 0.5f,
