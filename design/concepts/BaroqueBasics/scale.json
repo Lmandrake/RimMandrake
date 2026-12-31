@@ -1,5 +1,5 @@
 {
- "counted": "2026-12-31 10:51 PST",
+ "counted": "2026-12-31 11:00 PST",
  "groups": [
   {
    "id": "furniture",
@@ -336,7 +336,7 @@
    "pictures": 436,
    "looks4": 0,
    "looks2": 0,
-   "acting": 27,
+   "acting": 29,
    "examples": [
     "AncientConcreteBarrier",
     "AncientLamppost",
@@ -366,7 +366,7 @@
    "pictures": 253,
    "looks4": 1,
    "looks2": 0,
-   "acting": 42,
+   "acting": 44,
    "examples": [
     "Urn",
     "SculptureSmall",
@@ -976,6 +976,7 @@
     "AncientEnemyTerminal",
     "AncientExostriderRemains",
     "AncientGravEngine",
+    "AncientGravReactor",
     "AncientHatch",
     "AncientHermeticCrate",
     "AncientLamp",
@@ -992,6 +993,7 @@
     "AncientSmokeVent",
     "AncientTerminal",
     "AncientTerminal_Worshipful",
+    "AncientTerraformer",
     "AncientToxVent",
     "AncientTransportPod",
     "AncientUplink",
@@ -1011,6 +1013,7 @@
     "Harp",
     "Harpsichord",
     "InfiniteChemreactor",
+    "LifeSupportUnit",
     "MajorArchotechStructureStudiable",
     "MalfunctioningTransportPod",
     "MechCapsule",
@@ -1044,7 +1047,8 @@
     "VanometricPowerCell",
     "VoidMonolith",
     "VoidNode",
-    "VoidStructure"
+    "VoidStructure",
+    "WaspDroneTrap"
    ],
    "shows": {
     "light": 40,
@@ -1058,7 +1062,8 @@
     "broken": 3,
     "heat": 2,
     "fuel": 1,
-    "nofuel": 1
+    "nofuel": 1,
+    "trap": 1
    }
   },
   {
@@ -15263,7 +15268,9 @@
    "pictures": 4,
    "masks": 0,
    "looks": 1,
-   "acting": []
+   "acting": [
+    "found"
+   ]
   },
   {
    "id": "building_ancient_gravengine",
@@ -15379,7 +15386,9 @@
    "pictures": 1,
    "masks": 0,
    "looks": 1,
-   "acting": []
+   "acting": [
+    "found"
+   ]
   },
   {
    "id": "building_cerebrexcore_cerebrexcore_base",
@@ -15625,7 +15634,9 @@
    "pictures": 3,
    "masks": 0,
    "looks": 1,
-   "acting": []
+   "acting": [
+    "found"
+   ]
   },
   {
    "id": "building_orbitalscanner_orbitalscanner",
@@ -15693,7 +15704,9 @@
    "pictures": 1,
    "masks": 0,
    "looks": 1,
-   "acting": []
+   "acting": [
+    "found"
+   ]
   },
   {
    "id": "building_ancient_armoredturret_ancientarmoredturret_base",

@@ -163,6 +163,7 @@ def t_one_acting_family_for_one_thing() -> None:
             ({"pod", "fuel"}, True, "pods"), ({"work", "fuel", "heat"}, True, "fire"), ({"work", "power", "nopower"}, True, "powerbench"), ({"work"}, True, "handbench"),
             ({"fire", "fuel", "light"}, True, "fire"), ({"job", "power"}, True, "jobs"), ({"store"}, True, "storage"), ({"power", "nopower", "light"}, True, "lights"),
             ({"power", "nopower", "light", "broken"}, True, "plugged"), ({"power", "nopower"}, True, "plugged"), ({"power", "nopower"}, False, "found"),
+            ({"maker"}, False, "found"), ({"climate", "heat"}, False, "found"), ({"trap"}, False, "found"),       # a machine that a player cannot build
             (set(), True, None), (set(), False, None), ({"heat"}, True, None), ({"store"}, False, None)]
     wrong = [(sorted(t), b, a(set(t), b), w) for t, b, w in rows if a(set(t), b) != w]
     check("each thing follows the first rule that fits", not wrong, str(wrong))
@@ -212,12 +213,14 @@ def t_a_stale_census_stops_the_count() -> None:
     looks.write_text(json.dumps(LOOKS))
     S.read_acts, S.LOOKS = (lambda: ACTS), looks
     try:
-        for what, now in (("the game holds a family that the census lacks", in_game + [fam("things/building/new/thing", "NewThing")]),
-                          ("the game lacks a family that the census holds", in_game[1:]),
-                          ("the game holds another number of pictures", [dict(in_game[0], pics=in_game[0]["pics"][:1])] + in_game[1:])):
+        smithy, steel = in_game[1], in_game[6]
+        for what, first, now in (("the game holds a family that the census lacks", "things/building/new/thing", in_game + [fam("things/building/new/thing", "NewThing")]),
+                                 ("the game lacks a family that the census holds", smithy["path"], [f for f in in_game if f is not smithy]),
+                                 ("the game holds another number of pictures", steel["path"], [dict(f, pics=f["pics"][:1]) if f is steel else f for f in in_game])):
             V.read_game = lambda now=now: now
             said = run(["count", "--fresh", "--out", str(out)])
             check("%s: NOT COUNTED, and the list stays" % what, said.startswith("NOT COUNTED") and "stale" in said and out.read_text() == "the old list\n", said or "it counted")
+            check("%s: the first difference is named" % what, "(first: %s)" % first in said, said or "it counted")
         V.read_game = lambda: in_game
         said = run(["count", "--fresh", "--out", str(out)])
         got = json.loads(out.read_text()) if not said else {}

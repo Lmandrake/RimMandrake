@@ -192,7 +192,7 @@ def acting(t: set[str], built: bool) -> str | None:
     if "door" in t:
         return "doors"
     if not built:
-        return "found" if t & {"power", "fuel", "light", "second", "smoke", "job", "bar", "pod", "fire"} else None
+        return "found" if t & {"power", "maker", "fuel", "light", "second", "smoke", "job", "bar", "pod", "fire", "climate", "trap"} else None
     if t & {"battery", "maker"}:
         return "makers"
     if "climate" in t:
