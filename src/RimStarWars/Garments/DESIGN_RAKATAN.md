@@ -26,9 +26,11 @@ The numbers start from the garment of the game in the last column and wait for t
 | Gown of rank | `RSW_RakatanGown` | Middle and Shell; as the dress | social impact +10 % | rulers | yes | prestige robe |
 | Battle plate | `RSW_RakatanBattlePlate` | Middle and Shell; as the dress | heavy armour; slower | soldiers, seldom; special units | no | marine armour |
 | Warlord's harness | `RSW_RakatanWarlordHarness` | Middle and Shell; as the dress | armour | captains | no | recon armour |
-| Field leathers | `RSW_RakatanFieldLeathers` | Middle; torso, neck, shoulders, legs | light and cheap | the poorest, soldiers | yes | tribalwear |
+| Field leathers | `RSW_RakatanFieldLeathers` | Middle and Shell; torso, neck, shoulders, legs | light and cheap | the poorest, soldiers | yes | tribalwear |
 
-"Throat" is one new layer, `RSW_Throat`, over a coat and under what lies over the shoulders. From behind, coats of this dress are drawn over the head and under the hair (layer 54, and the throat rings 58), so that long hair (62) falls over the cape: one step apart the game drew a piece of the collar over the hair; the tall collar and the cowl lie over the hair. The tall collar also stands over the head from the side, because we look at its near half. The hair falls over the band of the circlet (layer 57).
+"Throat" is one new layer, `RSW_Throat`, over a coat and under what lies over the shoulders. From behind, coats of this dress are drawn over the head and under the hair (layer 54, and the throat rings 58), so that long hair (62) falls over the cape: one step apart the game drew a piece of the collar over the hair; the hair goes into the tall collar and the cowl and does not come out below them (`TucksHair`). The tall collar also stands over the head from the side, because we look at its near half. The hair falls over the band of the circlet (layer 57).
+
+No coat of another people goes over a coat of theirs: their wide stiff shoulders stood out behind a parka. The cowl from behind has no far rim and no dark hole; the head comes up out of it.
 
 No garment here paints an arm, a sleeve, a glove or a guard for the forearm: nobody in this game has arms, and they hung beside the body like things tied to it. From the side the capes fall over the flank instead.
 
@@ -43,4 +45,4 @@ The war helm, the battle plate, the harness and the crown cannot be made: those 
 
 ## Hair
 
-Some Rakatan have hair, about one in three; the share stands in the gene `RSW_RakatanHair` of the mod StarWarsRaces, with a switch. It is black, grows from behind the crown and leaves the front of the cone bare. Three hairstyles: long strands, a bound tail, a mane. No hairstyle of a man goes on that head, and these go on no other. Under the hood, the breather, the crown and the war helm the hair is pressed by the same rule as all hair (`src/RimMandrake/PaintedClothes/README.md`). From the front none of it shows then: it hangs down the back.
+Some Rakatan have hair, about one in three; the share stands in the gene `RSW_RakatanHair` of the mod StarWarsRaces, with a switch. It is black, grows from behind the crown and leaves the front of the cone bare. Three hairstyles: long strands, a bound tail, a mane. No hairstyle of a man goes on that head, and these go on no other. The hood, the breather, the crown and the war helm take all hair in (`src/RimMandrake/PaintedClothes/README.md`).

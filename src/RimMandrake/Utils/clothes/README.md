@@ -56,6 +56,6 @@ What the first set taught:
 - An open armhole in a side view is a black hole into an empty man, because no arm is ever drawn. `refit.py armholes` closes the cloth over it. The armholes of a vest worn over a shirt stay open.
 - Start a hat at the chin. A strap that ends under the chin of a man (y 358 of 512) crosses the mouth of a head that is moved, lifted or has a snout, so such a head gets the
   helmet without its strap. Never lift a strapped hat: the shell goes up and the strap with it, over the mouth.
-- A cloak hangs from the shoulders: its outline is the hanging hull of the body (`refit.hanging`), not the body's own waist, or it reads as two rags at the sides. It closes at the throat.
+- A cloak hangs from the shoulders: its outline is the hanging hull of the body (`refit.hanging`), not the body's own waist, or it reads as two rags at the sides. It closes at the throat. From the side its front goes out over the chest in a bow and comes in again to the hem (`refit.rounded`); a straight upright edge reads as a picture cut off.
 - Judge a garment on people of every body, from three sides, in the game: a cloak without a fat picture is a red cross, and only a fat person shows it.
   `src/RimStarWars/Armoury/selftest_worn_pictures.py` measures what was found so.

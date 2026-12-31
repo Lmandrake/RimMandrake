@@ -471,7 +471,9 @@ def unpre(p): a = p.copy(); a[..., :3] *= 255. / np.maximum(p[..., 3:], 1); retu
 def painted(piece, v):
     """One view of the painted sheet in the measure of the game, laid on its plan: a painter moves and scales a cut-out by some points."""
     f = QUEUE / "_artsrc" / ident(piece) / f"{ident(piece)}.png"; x, y, s = window(piece); c = VIEWS.index(v)
-    a = np.asarray(Image.open(f).convert("RGBA").resize((1536, 1024), Image.LANCZOS)).copy()[:512, c * 512:c * 512 + 512]; lab, n = N.label(a[..., 3] > 60)
+    row = np.pad(np.asarray(Image.open(f).convert("RGBA").resize((1536, 1024), Image.LANCZOS))[:512], ((0, 0), (64, 64), (0, 0))); lab, n = N.label(row[..., 3] > 60)
+    mine = max((b[1] for b in N.find_objects(lab) if c * 512 <= (b[1].start + b[1].stop) / 2 - 64 < c * 512 + 512), key=lambda b: b.stop - b.start, default=slice(c * 512 + 64, c * 512 + 576))
+    left = c * 512 + 64 + min(0, mine.start - 4 - (c * 512 + 64)) + max(0, mine.stop + 4 - (c * 512 + 576)); a = row[:, max(0, left):max(0, left) + 512].copy(); lab, n = N.label(a[..., 3] > 60)
     if not n: raise SystemExit(f"{piece} {v}: nothing is painted there")
     size = N.sum(lab > 0, lab, range(1, n + 1)) * [b[0].stop - b[0].start > 14 for b in N.find_objects(lab)]
     a[~N.binary_dilation(np.isin(lab, 1 + np.flatnonzero(size > max(40, .01 * size.max()))), iterations=2)] = 0      # a stray hair-thin line across the sheet is no part
@@ -513,7 +515,17 @@ def fitted(piece, v, get):
         a[gone] = 0; im = Image.fromarray(a, "RGBA")
     if k.get("head") and not k.get("hair"):                                       # no thin line of skin at the edge of what lies close to the skull
         im = Image.fromarray(np.where(N.binary_fill_holes(np.asarray(im)[..., 3] > 200)[..., None] & (np.asarray(im)[..., 3:] > 200), np.asarray(im) | np.array([0, 0, 0, 255], np.uint8), np.asarray(im)), "RGBA")
-    return im.crop((0, 0, 512, 512)) if k.get("head") else unpre(off_body(pre(im), v))
+    if k.get("head"): return im.crop((0, 0, 512, 512))
+    out = unpre(off_body(pre(im), v)); return without_far_rim(out) if piece == "cowl" and v == "north" else out
+
+
+def without_far_rim(im):
+    """The cowl from behind is drawn over the head: its painter showed the dark hole of its neck and the rim before the throat, and it lay before the head like an empty garment. Only the near rim stays, and the head comes up out of it."""
+    a = np.asarray(im).astype(np.float32).copy(); on = a[..., 3] > 128; tone = N.gaussian_filter(a[..., :3].mean(2), 1.5); first = np.argmax(on, 0); first[~on.any(0)] = 511; y, x = np.mgrid[0:512, 0:512]; top = int(first.min())
+    lab, n = N.label(on & (tone < 38) & (y > top + 6) & (y < top + 70)); size = N.sum(lab > 0, lab, range(1, n + 1)); hole = lab == 1 + int(np.argmax(size)); cols = np.flatnonzero(hole.sum(0) > 3); low = np.full(512, np.nan)
+    low[cols] = [np.flatnonzero(hole[:, c])[-1] for c in cols]; k = np.arange(512); side = low[cols[[0, -1]]] - 12      # beside the hole the rim turns down in a round shoulder
+    ends = np.interp(k, [cols[0] - 14, cols[0], cols[-1], cols[-1] + 14], [side[0] + 8, side[0], side[1], side[1] + 8]); low = np.where(np.isnan(low), ends, low); low = N.gaussian_filter1d(low, 3)
+    gone = (y < low[None] + 1) & (x > cols[0] - 30) & (x < cols[-1] + 30); a[..., 3] *= 1 - N.gaussian_filter(gone.astype(np.float32), 1); a[gone, 3] = 0; return Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGBA")
 
 
 def ground(piece, get):

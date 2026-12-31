@@ -34,9 +34,12 @@ What people wear, painted. Only pictures change: no def, no stat, nothing in a s
   a person alive in a vacuum; `noMasks` refuses a garment with the extension `OverTheMouth`. The menu of a right click gives the reason.
 - **There is one way for hair under headgear**, for every hairstyle and every hat of any mod, on every person: `HairPress` measures the pictures of the hats on the head and moves the hair of the
   whole hairstyle, row by row, inside the shell above the rim and close to the neck below it. No picture is made for a hairstyle or a hat, and none is needed: a new hat is right when its picture lies right
-  on the head. A closed helmet lets only long hair out, at the nape; where its shell ends above the nape, the skull keeps its hair. Under headgear made for one head only (`MadeForHeads`) the hair keeps
-  to the edge of the shell and hangs straight down: that head is no round skull, and from the front it hides what hangs at the nape. Headgear that leaves the crown bare (a band, a coronet, a mask) leaves the hair as it is. The mod Faces had a node of its own
+  on the head. A closed helmet lets only long hair out, at the nape; where its shell ends above the nape, the skull keeps its hair. Headgear made for one head only (`MadeForHeads`)
+  takes all hair in: on a long neck, what came out below its hem looked like a fringe sewn to it. Headgear that leaves the crown bare (a band, a coronet, a mask) leaves the hair as it is. The mod Faces had a node of its own
   for this; it stays silent while the switch `Hair shows below a hat` is on. At most 600 pictures are kept in memory. To look at it without the game: `../Utils/clothes/hair_under_hats.py`.
+- Hair goes into a stiff collar or a cowl and does not come out below it (`HairPress.Tucked`): the garment says so with `<li Class="RimMandrake.PaintedClothes.TucksHair" MayRequire="mandrake.rm.paintedclothes" />`.
+  The front view stays as it is. The program finds the edge of the cloth in its picture, by the head offset of the body and the width of the head type (`HeadShape`).
+- A robe that has the whole head in it (`FullHead`, the burka) must fit the head like a hat.
 - The width of the woman and of the thin person is a factor at the time of drawing (`Figure`: about a third), not a change of a picture; a garment cut for the game's own woman gets a part of it.
   A head type can ask the same for a lean body under a great head (`bodyFront`, `bodySide` of `HeadShape`): the Rakatan does, because his neck was a stalk under his cone.
   Each of these rules has a switch in the Mod Settings.

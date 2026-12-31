@@ -32,7 +32,7 @@ static class P {
   var t = new System.Diagnostics.Stopwatch(); int n = 0;
   foreach (var line in File.ReadAllLines(a[0])) {
    var q = line.Split('|'); var hair = L(q[0]); var hats = q[1].Split(',').Select(f => new HairPress.Hat(L(f))).ToArray();
-   t.Start(); var o = HairPress.Run(hair, hats, int.Parse(q[2]), (q[3][0] - 48 & 1) == 1, 1f, 1f, (q[3][0] - 48 & 2) == 2); t.Stop(); n++;
+   t.Start(); var o = q[3][0] >= '4' ? HairPress.Tucked(hair, hats.Select(h => new HairPress.Cloth(h.Image, q[2] == "1" ? 1.3f : 1.35f, q[2] == "1" ? 31f : 0f, 116f, q[3][0] == '5')).ToArray()) : HairPress.Run(hair, hats, int.Parse(q[2]), (q[3][0] - 48 & 1) == 1, 1f, 1f, (q[3][0] - 48 & 2) == 2); t.Stop(); n++;
    using var w = new BinaryWriter(File.Create(q[4])); if (o == null) { w.Write(0); w.Write(0); } else { w.Write(o.W); w.Write(o.H); w.Write(o.Rgba); } }
   Console.WriteLine(n + " pictures, " + t.ElapsedMilliseconds + " ms"); } }"""
 
@@ -73,7 +73,7 @@ HANGS = 3600                                                                # se
 
 
 def pressed(jobs):
-    """jobs: [(hair base, [hat pictures], view, closed: 1, and 2 more for a head of another shape)] -> [RGBA array at 512, or None when the hair is drawn whole]"""
+    """jobs: [(hair base, [hat pictures], view, closed: 1, and 2 more for a head of another shape; 4: a collar or a cowl on the body of a Rakatan, 5: the same, drawn over the hair)] -> [RGBA array at 512, or None when the hair is drawn whole]"""
     dotnet = shutil.which("dotnet") or str(Path.home() / ".dotnet/dotnet"); env = dict(os.environ, DOTNET_SYSTEM_GLOBALIZATION_INVARIANT="1")
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp); (tmp / "Program.cs").write_text(PROGRAM); seen = {}

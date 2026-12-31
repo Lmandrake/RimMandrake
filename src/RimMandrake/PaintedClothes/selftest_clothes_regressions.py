@@ -320,7 +320,7 @@ static class Test
     def test_hair_under_a_hat_is_drawn_as_the_hair_of_the_game(self):
         """The first film showed every head of hair white: the node named no colour, and the game then draws white."""
         node = (Path(__file__).parent / "Source/RM_HairUnderHat.cs").read_text()
-        for word in ("colorType = PawnRenderNodeProperties.AttachmentColorType.Hair", "baseLayer = 62f", "HairUnderHatWorker : PawnRenderNodeWorker_FlipWhenCrawling"):
+        for word in ("colorType = PawnRenderNodeProperties.AttachmentColorType.Hair", "HairLayer = 62f", "baseLayer = HairUnderHats.HairLayer", "HairUnderHatWorker : PawnRenderNodeWorker_FlipWhenCrawling"):
             self.assertIn(word, node)
 
     def test_hair_under_hat_honors_closed_helmet_with_skip_flags_and_hat_lift(self):
@@ -345,8 +345,9 @@ namespace HarmonyLib
         public HarmonyPatch(Type type, string method, params Type[] args) { }
         public HarmonyPatch(Type type, string method, Type[] args, ArgumentType[] kinds) { }
     }
+    public static class Priority { public const int Last = 0; }
     public class HarmonyMethod
-    {
+    { public int priority;
         public readonly MethodInfo Method;
         public HarmonyMethod(Type type, string name) => Method = AccessTools.Method(type, name);
     }
@@ -382,7 +383,7 @@ namespace Verse
     public class ModContentPack { public bool IsOfficialMod; }
     public class HeadTypeDef { public string defName; public List<DefModExtension> modExtensions; public ModContentPack modContentPack; public Vector2 hairMeshSize = new(1.5f, 1.5f); }
     public class HairDef { public bool noGraphic; }
-    public class BodyTypeDef { }
+    public class BodyTypeDef { public UnityEngine.Vector2 headOffset; }
     public static class DefDatabase<T> { public static readonly List<T> AllDefsListForReading = new(); }
     public struct Rot4
     {
@@ -466,8 +467,9 @@ namespace Verse
 namespace RimWorld
 {
     public class Apparel : Thing { public string WornGraphicPath => !def.apparel.wornGraphicPath.NullOrEmpty() ? def.apparel.wornGraphicPath : def.apparel.wornGraphicPaths?[0] ?? ""; }
+    public class DrawData { public float LayerForRot(Rot4 rot, float defaultLayer) => defaultLayer; }
     public class ApparelProperties
-    {
+    { public DrawData drawData;
         public object LastLayer;
         public string wornGraphicPath = "";
         public List<string> wornGraphicPaths;
@@ -491,7 +493,7 @@ namespace RimMandrake.PaintedClothes
 {
     public class ClosedHelmet : DefModExtension { }
     public static class PaintedPeople { public static bool Head(Pawn p) => false; }
-    public static class PaintedClothesSettings { public static bool painted = true, hatsMustFit = true, closedHelmets = true, hairUnderHats = true; }
+    public static class PaintedClothesSettings { public static bool painted = true, hatsMustFit = true, closedHelmets = true, hairUnderHats = true, fuller = true; }
     public static class Wardrobe
     {
         public enum Painter { Unknown, Us, ItsMod }
@@ -547,9 +549,17 @@ static class Test
         {
             apparel = new ApparelProperties { LastLayer = ApparelLayerDefOf.Overhead, wornGraphicPath = "painted_cap", bodyPartGroups = new List<object> { BodyPartGroupDefOf.UpperHead } }
         };
-        DefDatabase<ThingDef>.AllDefsListForReading.AddRange(new[] { closedWithFlags, visorOverFace, openDrawnCap, openPaintedCap });
+        var cone = new HeadTypeDef { defName = "Cone", modExtensions = new List<DefModExtension> { new HeadShape { noHats = true } } };
+        DefDatabase<HeadTypeDef>.AllDefsListForReading.Add(cone);
+        ThingDef Robe(params object[] parts) => new ThingDef { apparel = new ApparelProperties { LastLayer = new object(), wornGraphicPath = "robe", bodyPartGroups = parts.ToList() } };
+        ThingDef burka = Robe(BodyPartGroupDefOf.FullHead), parka = Robe(BodyPartGroupDefOf.UpperHead);
+        DefDatabase<ThingDef>.AllDefsListForReading.AddRange(new[] { closedWithFlags, visorOverFace, openDrawnCap, openPaintedCap, burka, parka });
         Heads.Install();
         HairUnderHats.Install();
+
+        var tall = new Pawn { story = new Story { headType = cone }, apparel = new ApparelTracker { WornApparel = new List<Apparel>() } };
+        if (Heads.Fits(burka.apparel, tall)) throw new Exception("a robe with the whole head in it goes on a head that no hat fits");
+        if (!Heads.Fits(parka.apparel, tall)) throw new Exception("a coat without a cover for the face is refused");
 
         var hair = new Graphic_Multi { path = "Long", Shader = ShaderDatabase.Cutout };
         Pawn Wearing(ThingDef d) => new() { story = new Story { headType = head }, apparel = new ApparelTracker { WornApparel = new List<Apparel> { new() { def = d } } } };

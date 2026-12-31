@@ -9,12 +9,16 @@
   6. Every class of ours that these defs and the genes name is in the DLL that ships (a source file that the project file does not list builds into nothing).
   7. The hairstyles are theirs alone: the gene that allows them stands in their xenotype, and the "no hair" gene does not.
   8. The Rakata can wear them: the head gene that the code asks for is a gene of their xenotype, and their genes force the thin body and no other.
-  9. The hair switch says that it acts on new hair only, not on what is on the map now.
+  9. Nothing of another people goes over their coats; hair goes into a collar and a cowl; from behind the head comes up out of the cowl.
+ 10. The hair switch says that it acts on new hair only, not on what is on the map now.
 """
 import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+import numpy as np
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE.parents[1]
@@ -70,6 +74,11 @@ caped = {n for n in coats if "Shell" in of(defs[n], "layers")}
 check("from behind, coat, throat rings and hair stand at least four layers apart", len(caped) >= 4 and all(50 < north[n] <= 54 for n in caped) and all(50 < north[n] <= 54 for n in coats if north[n]) and north["RSW_RakatanThroatRings"] == 58, {n: north[n] for n in coats})
 layer = lambda n, side: int(defs[n].findtext(f"apparel/drawData/{side}/layer") or 0)
 check("the hair falls over the circlet; the tall collar stands over the head from behind and from both sides", 50 < layer("RSW_RakatanCirclet", "defaultData") <= 58 and all(layer("RSW_RakatanTallCollar", s) > 75 for s in ("dataNorth", "dataEast", "dataWest")))
+
+check("no coat of another people goes over theirs: a shoulder stood out behind the parka", all({"Middle", "Shell"} <= of(defs[n], "layers") for n in coats))
+check("hair goes into the tall collar and the cowl", {n for n in defs if "TucksHair" in marks[n]} == neck)
+cowl = np.asarray(Image.open(HERE / "Textures/Things/Pawn/Humanlike/Apparel/RSW_RakatanCowl/RSW_RakatanCowl_Thin_north.png").convert("RGBA").resize((512, 512)))[..., 3] > 128; edge = np.argmax(cowl, 0)
+check("from behind the head comes up out of the cowl: only the near rim, lower in the middle than at its sides", edge[256] > edge[212] + 6 and edge[256] > edge[300] + 6, (int(edge[212]), int(edge[256]), int(edge[300])))
 
 tags = set().union(*(of(d, "tags") for d in defs.values())); asked = {}
 for f in (HERE / "Patches/RSW_ForsakenDress.xml", SRC / "RimUtinni/UtinniPatches/Patches/AncientsWearForsakenDress.xml"):

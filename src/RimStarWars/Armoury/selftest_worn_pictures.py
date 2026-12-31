@@ -43,7 +43,7 @@ def rim(path):
 
 class WornPictures(unittest.TestCase):
     def test_no_open_armhole_shelf_or_bare_belly_is_left(self):
-        for find in (refit.armholes, refit.belly, refit.snug, refit.gaunt): self.assertEqual([p for _, p, _ in find()], [], find.__name__)
+        for find in (refit.armholes, refit.belly, refit.snug, refit.gaunt, refit.collar_tip): self.assertEqual([p for _, p, _ in find()], [], find.__name__)
 
     def test_caps_sit_above_the_eyes_of_the_painted_heads(self):
         for c in hats.CAPS:
@@ -90,6 +90,23 @@ class WornPictures(unittest.TestCase):
                 self.assertLess(np.argmax(on[:, x]), jaw[x] + 8, f"{f}: the neck shows under the jaw at {x}")
             self.assertGreater(np.argmax(on[:, front]), jaw[front] - 40, f"{f}: the front edge runs up to the mouth like a board")
         self.assertGreater(seen, 20); self.assertEqual([p for _, p, _ in refit.eltex_robe()], [])
+
+    def test_the_front_of_a_long_cloak_is_no_straight_line(self):
+        """The film of Dec 30 2026: from the side every long cloak ended before the chest in one straight upright line, as if the picture was cut off there."""
+        n = 0
+        for name in refit.CLOAKS:
+            for f in sorted(TEX.glob(f"**/Immortalus_SithLords/Capes/{name}/apparel_*_east.png")):
+                on = np.asarray(Image.open(f).convert("RGBA").resize((512, 512), Image.LANCZOS))[..., 3] > 128; front = np.where(on.any(1), 511 - np.argmax(on[:, ::-1], 1), 0); rows = np.flatnonzero(on.any(1)); n += 1
+                self.assertGreater(front.max() - np.median(front[rows[-1] - 40:rows[-1] - 8]), 9, f)
+                thin = on & ~refit.N.binary_opening(on, np.ones((5, 1))); self.assertLess(thin[rows[0]:rows[0] + 30].sum(1).max(), 24, f"{f}: a thin line at the neckline")
+        self.assertGreater(n, 20)
+
+    def test_the_engineers_cap_covers_the_ears_between_cap_and_cloth(self):
+        """The film of Dec 30 2026: hair and ears looked out where the cloth is tied below the cap."""
+        for root in "OnPaintedBodies", "OnHighBrows":
+            for v in "south", "north":
+                on = np.asarray(refit.get("Armoury", f"RM_PaintedClothes/{root}/SWApparel/RebelEngineer/hat_{v}"))[..., 3] > 128
+                for y in range(240, 290): xs = np.flatnonzero(on[y]); self.assertGreater(min(256 - xs[0], xs[-1] - 256), 82, (root, v, y))
 
     def test_no_repainted_weapon_and_no_gaunt_body_has_the_black_line(self):
         for f in [TEX / f"{w}.png" for w in refit.WEAPONS] + [RSW / "StarWarsRaces/Textures" / f"{refit.GAUNT}_{v}.png" for v in VIEWS]: self.assertGreater(rim(f), 25, f.name)

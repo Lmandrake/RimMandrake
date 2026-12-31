@@ -40,6 +40,9 @@ def painted(folder):
     return out
 
 
+def rakatan_hair(): return {f.stem[:-6]: str(f)[:-10] for f in sorted((H.SRC / "RimStarWars/StarWarsRaces/Textures/RimMandrakeSW/Hair").glob("*_south.png"))}
+
+
 def alpha(f): return np.asarray(Image.open(f).convert("RGBA").resize((512, 512), Image.LANCZOS))[..., 3] > 128
 
 
@@ -121,20 +124,21 @@ class HairUnderHats(unittest.TestCase):
     def test_headgear_that_leaves_the_crown_bare_presses_nothing(self):
         p = next(p for p in self.hats if "SliceCapA" in p); self.assertTrue(all(self.made[p, "cloud", v] is None for v in VIEWS))
 
-    def test_a_head_of_another_shape_keeps_its_hair_at_the_edge_of_the_shell(self):
-        """The Rakatan: a cone. With the measures of a round skull black hair stood beside their war helm, and under the breather it lay in the middle of the cheek."""
-        gear = H.hats(own=True); hairs = {f.stem[:-6]: str(f)[:-10] for f in sorted((H.SRC / "RimStarWars/StarWarsRaces/Textures/RimMandrakeSW/Hair").glob("*_south.png"))}
-        self.assertGreater(len(gear), 3); self.assertGreater(len(hairs), 2); jobs = [(p, n, v) for p in gear for n in hairs for v in VIEWS]
-        made = dict(zip(jobs, H.pressed([(hairs[n], [gear[p][0][v]], v, 2 + gear[p][1]) for p, n, v in jobs]))); hung = 0
-        for (p, n, v), im in made.items():
-            self.assertIsNotNone(im, (p, n, v)); hair, hat = im[..., 3] > 128, alpha(gear[p][0][v]); low = np.maximum.accumulate(hat, 0)
-            crown = np.flatnonzero(hat[:, 226:286].any(1))[0]; self.assertEqual(hair[:max(0, crown - 2)].sum(), 0, (p, n, v, "over the top"))
-            if v == "south": self.assertEqual(hair.sum(), 0, (p, n, "beside the chin two cut strips hung in the air")); continue
-            if gear[p][1]: self.assertLess((hair & ~low).sum(), 60, (p, n, v)); continue
-            top = np.flatnonzero(hat[:, 226:286].sum(1) > 30)[0]
-            beside = hair & ~low; rows = np.flatnonzero(hat[:, :226].any(1) & hat[:, 286:].any(1)); self.assertLess(beside[top:top + 40].sum(), 60, (p, n, v, len(rows)))
-            hung += (hair & ~hat).sum() > 3000
-        self.assertGreater(hung, 8)
+    def test_headgear_for_a_head_of_another_shape_takes_all_hair_in(self):
+        """The Rakatan: a cone on a long neck. What came out below the hem of their hood hung on the gold collar like a black fringe (the film of Dec 30 2026)."""
+        gear = H.hats(own=True); hairs = rakatan_hair(); self.assertGreater(len(gear), 3); self.assertGreater(len(hairs), 2); jobs = [(p, n, v) for p in gear for n in hairs for v in VIEWS]
+        for (p, n, v), im in zip(jobs, H.pressed([(hairs[n], [gear[p][0][v]], v, 2 + gear[p][1]) for p, n, v in jobs])): self.assertIsNotNone(im, (p, n, v)); self.assertEqual((im[..., 3] > 0).sum(), 0, (p, n, v))
+
+    def test_hair_goes_into_a_collar_and_does_not_come_out_below_it(self):
+        """The film of Dec 30 2026: long hair went down behind the tall collar and hung out under its bottom edge."""
+        from rakatan import on_body
+        hairs = rakatan_hair(); root = H.SRC / "RimStarWars/Garments/Textures/Things/Pawn/Humanlike/Apparel"; jobs = [(c, n, v) for c in ("RSW_RakatanTallCollar", "RSW_RakatanCowl") for n in hairs for v in ("east", "north")]; before = 0
+        cloth = lambda c, v: root / c / f"{c}_Thin_{v}.png"
+        for (c, n, v), im in zip(jobs, H.pressed([(hairs[n], [cloth(c, v)], v, 4 if (c, v) == ("RSW_RakatanCowl", "east") else 5) for c, n, v in jobs])):
+            on = np.asarray(on_body(Image.open(cloth(c, v)).convert("RGBA"), v))[..., 3][:512, :512] > 128; whole, left = alpha(f"{hairs[n]}_{v}.png"), im[..., 3] > 128; below = np.maximum.accumulate(on, 0) & ~on
+            before += (whole & below).sum(); self.assertLess((left & below).sum(), 40, (c, n, v)); self.assertGreater(left.sum(), .3 * whole.sum(), (c, n, v))
+            xs = np.flatnonzero(on.any(0)); top = np.argmax(on, 0); self.assertLess(left[top[xs[0]] + 6:, :xs[0]].sum() + left[top[xs[-1]] + 6:, xs[-1] + 1:].sum(), 40, (c, n, v, "beside it"))
+        self.assertGreater(before, 5000)
 
 
 if __name__ == "__main__": unittest.main()

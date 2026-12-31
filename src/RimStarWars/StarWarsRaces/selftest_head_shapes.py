@@ -18,6 +18,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent; SRC = HERE.parents[1]; ARM = HERE.parent / "Armoury"
 sys.path.insert(0, str(SRC / "RimMandrake/Utils/clothes"))
 import hats                                                    # noqa: E402
+import refit                                                   # noqa: E402
 
 VIEWS = ("south", "east", "north")
 CHINLESS = ("", "OnPaintedBodies/", "OnHighBrows/"); CHINS = ("OnManChins/", "OnManChins/OnPaintedBodies/")
@@ -201,6 +202,13 @@ class ABroadHead(unittest.TestCase):
         """The helmet of the owner's picture, before its new cut: hundreds of points of cheek, jaw and ear stood beside it."""
         jaw = hats.open_jaw(*hats.BARS["Republic/trooper/Helmet"]); self.assertGreater(hats.leak(jaw)["south"], 400); self.assertGreater(hats.leak(jaw)["north"], 200)
         self.assertLess(max(hats.leak(hats.on_broad(jaw)).values()), hats.ENOUGH)
+
+    def test_a_helmet_that_shuts_the_head_in_covers_the_ears(self):
+        """The film of Dec 30 2026: a strip of ear and cheek stood out beside the marine helmet. UNMEASURED where the mod Faces has no copy."""
+        if hats.any_man("south") is None: self.skipTest("UNMEASURED: no painted heads on this machine")
+        for p in hats.GLASS:
+            if not refit.there(refit.GAME, f"RM_PaintedClothes/{refit.SLIM}/{p}_south"): continue
+            ims = {v: refit.get(refit.GAME, f"RM_PaintedClothes/{refit.SLIM}/{p}_{v}") for v in ("south", "north")}; self.assertLess(max(hats.leak(ims, hats.any_man).values()), hats.ENOUGH, p)
 
     def test_a_picture_for_a_broad_head_leaves_the_eyes_free(self):
         for path in hats.BARS: on = hat("OnHighBrows/", path, "south"); self.assertEqual((on[212:235, 200:230] | on[212:235, 282:312]).sum() if "LightBattle" not in path else 0, 0, path)

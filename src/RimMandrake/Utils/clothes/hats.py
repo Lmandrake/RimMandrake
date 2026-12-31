@@ -49,7 +49,7 @@ CHINCLOTH = {"RebelEngineer/hat": 0, "headwrap/openheadwrap": 16}           # fr
 BROAD = {"GenericMilitaryFatigues/hat": (1.10, 20, 1, 24), "Headbands/bandana": (1.04, 10, .72, 8), "Republic/officer/hat": (1.08, 0, 1, 18), "Sith/uniform/hat": (1.08, 0, 1, 20), "Sith/uniform/ensign/hat": (1.08, 0, 1, 18)}
 #   a head with the highest brow is broad too: there the cap is wider by the first number, and from behind it sits lower by the second; the band is narrower by the
 #   third, so that the horns and the crown stand above it; and from the front and the side it goes up by the fourth, or his eyes were gone under the brim
-PEAKS = {"Republic/officer/hat": (33, 26), "Sith/uniform/hat": (12, 14)}  # from the side: its tip, that hung before the eye, goes up by so much more, and its back by so much, or the cap stood tipped back
+PEAKS = {"Republic/trooper/Helmet": (-20, 0), "Republic/officer/hat": (33, 26), "Sith/uniform/hat": (12, 14)}  # from the side: its tip, that hung before the eye, goes up by so much more, and its back by so much, or the cap stood tipped back
 
 
 @lru_cache(maxsize=None)
@@ -157,8 +157,18 @@ def under_the_chin(ims):
         else:
             fill = np.asarray(remap(im, np.clip(158 + (y - 236) * .55, 0, 206), np.clip(256 + (x - 256) / .93, 0, S - 1))).astype(np.float32).copy(); fill[..., :3] *= (.86 - .22 * np.exp(-((y - 246) / 9).clip(0)))[..., None]
             fill[(y < 232) | (y > 318)] = 0; under = Image.fromarray(fill.clip(0, 255).astype(np.uint8), "RGBA"); under.alpha_composite(im); im = under
-        out[v] = im
+        out[v] = notched(im, v)
     return out
+
+
+
+def notched(im, v="north"):
+    """Hair and an ear looked out where the cloth is tied below the cap: the cloth goes on over the notch, in the shade. The opening for the face stays."""
+    a = np.asarray(im).astype(np.float32).copy(); on = a[..., 3] > 128; pad = 60; grown = N.distance_transform_edt(~np.pad(on, pad)) <= 44
+    new = (N.distance_transform_edt(grown) > 44)[pad:-pad, pad:-pad] & ~on; y, x = grid(); new &= (y > 225) & (y < (330 if v == "north" else 300)) & (x < 215 if v == "east" else np.abs(x - 256) > 40); lab = N.label(~on)[0]; new &= lab == lab[0, 0]
+    near = N.distance_transform_edt(~N.binary_erosion(on, iterations=4), return_indices=True)[1]
+    cloth = N.gaussian_filter(a[..., :3][near[0], near[1]], (3, 3, 0)) * (.60 + .16 * np.clip(N.distance_transform_edt(new) / 9, 0, 1))[..., None]; soft = N.gaussian_filter((new | on).astype(np.float32), .8); under = np.dstack([cloth, 255 * np.where(N.binary_dilation(new, iterations=2), soft, 0)])
+    return Image.alpha_composite(Image.fromarray(under.clip(0, 255).astype(np.uint8), "RGBA"), im)
 
 # ---- a head that is broad at the cheeks: the Gamorrean ------------------------------------------------------------------------------------------
 BROAD_HEAD = HERE.parents[2] / "RimStarWars/StarWarsRaces/Textures/RimMandrakeSW/Heads/Gamorrean"
@@ -190,18 +200,39 @@ def leak(ims, head=broad_head):
         h = head(v); row = np.arange(S); top = np.flatnonzero(on.any(1))[0]
         for a, b in zip(sides(on, v), sides(h, v)): out[v] += int(np.where((row < low - 10) & (row >= top) & (b > 0), np.clip(b - np.maximum(a, 0) - 1, 0, None), 0).sum())
         out[v] += int((h & (row < top)[:, None]).sum())
-        if v != "east" and 285 <= low < JAW[v] - 8: out[v] += int((h & (row > low)[:, None] & (np.abs(np.arange(S) - 256) > 70)).sum())          # the jaw bulges out under it
+        if head is broad_head and v != "east" and 285 <= low < JAW[v] - 8: out[v] += int((h & (row > low)[:, None] & (np.abs(np.arange(S) - 256) > 70)).sum())          # the jaw bulges out under it
     return out
 
 
-def on_broad(ims):
+PEOPLE = Path.home() / "hansolo/runs/Faces-20261223T230420Z/mod/Faces/Textures/RM_Faces/People"      # the painted heads of men and women of the mod Faces
+
+
+@lru_cache(maxsize=None)
+def any_man(v):
+    """What the painted heads of men and women cover, ears and all, as at least one in five of them does (one woman's ears stand out so far that a helmet for them is a barrel); None where the mod Faces has no copy on this machine."""
+    all_of = [np.asarray(Image.open(f).convert("RGBA").resize((S, S), Image.LANCZOS))[..., 3] > 128 for f in sorted(PEOPLE.glob(f"*/head_{v}.png")) if f.parent.name[:-1] in ("Man", "Woman")]
+    return np.mean(all_of, 0) >= .2 if all_of else None
+
+
+def over_the_ears(ims):
+    """A helmet that shuts the head in, from the front and from behind as wide as their ears: beside the marine helmet a strip of ear and cheek stood out. -> the changed views."""
+    if any_man("south") is None: return {}
+    two = {v: ims[v] for v in ("south", "north")}; new = on_broad(two, any_man, {}) or {}; return {v: im for v, im in new.items() if leak({v: two[v]}, any_man)[v] >= ENOUGH}
+
+
+def ears_like(ims, m, v):
+    """The mask of what the dye takes, moved as over_the_ears moves its picture."""
+    big = m.convert("RGB").resize((S, S), Image.LANCZOS); a = np.dstack([np.asarray(big), np.asarray(ims[v])[..., 3]]); return on_broad({v: Image.fromarray(a, "RGBA")}, any_man, {})[v].convert("RGB").resize(m.size, Image.LANCZOS)
+
+
+def on_broad(ims, broad_head=broad_head, JAW=JAW):
     """The same helmet or hood for a head with broad cheeks: its cheek pieces and its neck guard reach down to the jaw, and each row is as wide as the head needs. -> None when nothing stands out."""
-    if not any(leak(ims).values()): return None
+    if not any(leak(ims, broad_head).values()): return None
     out = {}; y, x = grid(); row = np.arange(S, dtype=float)
     for v, im in ims.items():
         low = ends_at(np.asarray(im)[..., 3] > 100, v); out[v] = im
         if low < 250: continue
-        if 285 <= low < JAW[v]: im = remap(im, np.interp(y, [0, 215, JAW[v], S - 1], [0, 215, low, S - 1 - JAW[v] + low]), x); low = JAW[v]
+        if 285 <= low < JAW.get(v, 0): im = remap(im, np.interp(y, [0, 215, JAW[v], S - 1], [0, 215, low, S - 1 - JAW[v] + low]), x); low = JAW[v]
         on = np.asarray(im)[..., 3] > 100; h = broad_head(v); top = np.flatnonzero(on.any(1))[0]; k = np.ones(S)
         for a, b in zip(sides(on, v), sides(h, v)):
             good = (row >= top + 6) & (row < low - 12) & (a > 0) & (b > 0); k = np.maximum(k, np.where(good, (b + 6) / np.maximum(a, 1), 1))

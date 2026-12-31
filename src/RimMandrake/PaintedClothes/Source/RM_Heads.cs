@@ -52,7 +52,12 @@ namespace RimMandrake.PaintedClothes
             foreach (HeadTypeDef head in DefDatabase<HeadTypeDef>.AllDefsListForReading) if (Mark(head) is HeadShape shape) shapes[head] = shape;
             foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
             {
-                if (d.apparel == null || !(d.apparel.LastLayer == ApparelLayerDefOf.Overhead || d.apparel.LastLayer == ApparelLayerDefOf.EyeCover)) continue;
+                if (d.apparel == null) continue;
+                if (!(d.apparel.LastLayer == ApparelLayerDefOf.Overhead || d.apparel.LastLayer == ApparelLayerDefOf.EyeCover))
+                {
+                    if (d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.FullHead)) worn[d.apparel] = d;      // a robe with the head in it (burka) is no hat, but it must fit the head
+                    continue;
+                }
                 hats.Add(d); worn[d.apparel] = d;
                 if (d.HasModExtension<ClosedHelmet>()) closed.Add(d);
                 if (d.GetModExtension<MadeForHeads>() is MadeForHeads made)

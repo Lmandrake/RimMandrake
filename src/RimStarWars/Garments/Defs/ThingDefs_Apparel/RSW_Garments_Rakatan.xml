@@ -445,6 +445,7 @@
     </apparel>
     <modExtensions>
       <li Class="RimMandrake.StarWars.Garments.MadeForTheRakatan" />
+      <li Class="RimMandrake.PaintedClothes.TucksHair" MayRequire="mandrake.rm.paintedclothes" />
     </modExtensions>
   </ThingDef>
 
@@ -508,6 +509,7 @@
     </apparel>
     <modExtensions>
       <li Class="RimMandrake.StarWars.Garments.MadeForTheRakatan" />
+      <li Class="RimMandrake.PaintedClothes.TucksHair" MayRequire="mandrake.rm.paintedclothes" />
     </modExtensions>
   </ThingDef>
 
@@ -920,8 +922,14 @@
         <li>Legs</li>
       </bodyPartGroups>
       <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanFieldLeathers/RSW_RakatanFieldLeathers</wornGraphicPath>
+      <drawData>
+        <dataNorth>
+          <layer>54</layer>
+        </dataNorth>
+      </drawData>
       <layers>
         <li>Middle</li>
+        <li>Shell</li>
       </layers>
       <tags>
         <li>RSW_RakatanFieldLeathers</li>

@@ -11,6 +11,9 @@ using Verse;
 
 namespace RimMandrake.PaintedClothes
 {
+    // On a stiff collar or a cowl: hair goes into it and does not come out below it.
+    public class TucksHair : DefModExtension { }
+
     // Hair under a hat, for every person, every hairstyle and every hat or helmet of any mod. The game leaves the hair out when the headgear covers the skull; this
     // node draws it then, pressed under the shell by RM_HairPress.cs. The pictures are made in memory, once for a hairstyle and what lies on it, on a worker thread;
     // until they are ready the person is drawn as the game does it. The mod Faces had a node of its own for its painted people, which cut the hair off in one straight
@@ -18,13 +21,14 @@ namespace RimMandrake.PaintedClothes
     public static class HairUnderHats
     {
         private const string Made = "RM_HairUnderHat";
+        public const float HairLayer = 62f;
         private const int Most = 600;                                // pictures kept: one of 512 x 512 holds about a third of a megabyte
         private const int StartsInOneFrame = 2;                      // each reads six pictures back from the graphics card, some milliseconds
 
         private sealed class Look
         {
             public string Key, Path; public bool Ready, Whole; public List<Pawn> Wearers = new List<Pawn>();
-            public Texture2D[] Hair; public Texture2D[][] Hats; public bool Closed, Own; public float Wide, High, Up;
+            public Texture2D[] Hair; public Texture2D[][] Hats; public bool[][] Over; public bool Closed, Own, Tucks; public float Wide, High, Up, Front, Side, Ahead, Down;
             public Picture[] Done; public Exception Fault;
         }
 
@@ -34,7 +38,7 @@ namespace RimMandrake.PaintedClothes
         private static readonly List<Texture2D> pictures = new List<Texture2D>();
         private static readonly Rot4[] sides = { Rot4.South, Rot4.East, Rot4.North };
         private static readonly string[] names = { "_south", "_east", "_north" };
-        private static readonly HashSet<ThingDef> hides = new HashSet<ThingDef>(), shuts = new HashSet<ThingDef>();
+        private static readonly HashSet<ThingDef> hides = new HashSet<ThingDef>(), shuts = new HashSet<ThingDef>(), tucks = new HashSet<ThingDef>();
         private static int count, working;
 
         public static void Install()
@@ -42,12 +46,14 @@ namespace RimMandrake.PaintedClothes
             foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
             {
                 if (d.apparel == null) continue;
+                if (d.HasModExtension<TucksHair>()) tucks.Add(d);
                 List<RenderSkipFlagDef> flags = d.apparel.renderSkipFlags; bool full = d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.FullHead);      // as PawnRenderTree.AdjustParms asks
                 if (flags != null ? flags.Contains(RenderSkipFlagDefOf.Hair) : full || d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.UpperHead)) hides.Add(d);
                 if (d.HasModExtension<ClosedHelmet>() || (flags != null ? flags.Contains(RenderSkipFlagDefOf.Eyes) : full)) shuts.Add(d);
             }
             var harmony = new Harmony(Wardrobe.HarmonyId + ".hair");
             harmony.Patch(AccessTools.Method(typeof(Root), nameof(Root.Update)), postfix: new HarmonyMethod(typeof(HairUnderHats), nameof(AfterUpdate)));
+            harmony.Patch(AccessTools.Method(typeof(PawnRenderNode_Hair), nameof(PawnRenderNode_Hair.GraphicFor)), postfix: new HarmonyMethod(typeof(HairUnderHats), nameof(AfterHair)) { priority = Priority.Last - 100 });    // after every mod that chooses the hair
             Type other = AccessTools.TypeByName("RM_Faces.RM_PawnRenderNode_HatHair"); MethodInfo has = other == null ? null : AccessTools.Method(other, "Has");
             if (has != null && has.ReturnType == typeof(bool)) harmony.Patch(has, prefix: new HarmonyMethod(typeof(HairUnderHats), nameof(BeforeFacesHas)));
         }
@@ -92,6 +98,30 @@ namespace RimMandrake.PaintedClothes
             return look.Fault != null ? null : look.Whole ? whole : GraphicDatabase.Get<Graphic_Multi>(look.Path, whole.Shader, whole.drawSize, whole.Color, whole.ColorTwo);
         }
 
+        private static void AfterHair(Pawn pawn, ref Graphic __result) => __result = Tucked(pawn, __result);
+
+        // The hair of this person as a collar or a cowl leaves it; as it was until the pictures are made.
+        public static Graphic Tucked(Pawn pawn, Graphic whole)
+        {
+            if (tucks.Count == 0 || !PaintedClothesSettings.hairUnderHats || pawn?.apparel == null || pawn.story?.bodyType == null || !(whole is Graphic_Multi) || whole.path == null || whole.path.StartsWith(Made) || whole.Shader == ShaderDatabase.Transparent) return whole;
+            List<Graphic> on = null; var over = new List<ApparelProperties>(); bool statue = pawn.Drawer.renderer.StatueColor.HasValue;
+            foreach (Apparel a in pawn.apparel.WornApparel)
+                if (tucks.Contains(a.def) && ApparelGraphicRecordGetter.TryGetGraphicApparel(a, pawn.story.bodyType, statue, out ApparelGraphicRecord rec) && rec.graphic is Graphic_Multi) { (on ??= new List<Graphic>()).Add(rec.graphic); over.Add(a.def.apparel); }
+            if (on == null) return whole;
+            Vector2 size = pawn.story.headType?.hairMeshSize ?? new Vector2(1.5f, 1.5f), head = pawn.story.bodyType.headOffset; HeadShape shape = PaintedClothesSettings.fuller ? Heads.Shape(pawn) : null;
+            string key = "tucked " + whole.path + "|" + string.Join("|", on.Select(g => g.path)) + "|" + size.x + "x" + size.y + "^" + head.x + "," + head.y + "|" + shape?.bodyFront + "," + shape?.bodySide;
+            if (!looks.TryGetValue(key, out Look look))
+            {
+                float cell = HairPress.Canvas / 1.5f;
+                look = looks[key] = new Look { Key = key, Path = Made + ++count + "/" + whole.path, Tucks = true, Wide = size.x / 1.5f, High = size.y / 1.5f, Front = shape?.bodyFront ?? 1f, Side = shape?.bodySide ?? 1f, Ahead = head.x * cell, Down = head.y * cell,
+                    Hair = sides.Select(s => Face(whole, s)).ToArray(), Hats = sides.Select(s => on.Select(g => Face(g, s)).Where(t => t != null).ToArray()).ToArray(),
+                    Over = sides.Select(s => on.Select((g, i) => (g, i)).Where(q => Face(q.g, s) != null).Select(q => (over[q.i].drawData?.LayerForRot(s, 0f) ?? 0f) > HairLayer).ToArray()).ToArray() };
+                asked.Enqueue(look);
+            }
+            if (!look.Ready) { if (!look.Wearers.Contains(pawn)) look.Wearers.Add(pawn); return whole; }
+            return look.Fault != null ? whole : GraphicDatabase.Get<Graphic_Multi>(look.Path, whole.Shader, whole.drawSize, whole.Color, whole.ColorTwo);
+        }
+
         private static Texture2D Face(Graphic g, Rot4 side) => g.MatAt(side)?.mainTexture as Texture2D;
 
         private static void AfterUpdate()
@@ -113,7 +143,11 @@ namespace RimMandrake.PaintedClothes
 
         private static void Work(Look look, Picture[] hair, HairPress.Hat[][] hats)
         {
-            try { look.Done = HairPress.Views(hair, hats, look.Closed, look.Wide, look.High, look.Own); }
+            try
+            {
+                if (look.Tucks) look.Done = hair.Select((h, i) => h == null || i == 0 ? h : HairPress.Tucked(h, hats[i].Select((c, n) => new HairPress.Cloth(c.Image, i == 1 ? look.Side : look.Front, i == 1 ? look.Ahead : 0f, look.Down, look.Over[i][n])).ToArray(), look.Wide, look.High)).ToArray();
+                else look.Done = HairPress.Views(hair, hats, look.Closed, look.Wide, look.High, look.Own);
+            }
             catch (Exception e) { look.Fault = e; }
         }
 
@@ -169,7 +203,7 @@ namespace RimMandrake.PaintedClothes
         private static readonly PawnRenderNodeProperties props = new PawnRenderNodeProperties
         {
             debugLabel = "RM hair pressed under a hat", nodeClass = typeof(HairUnderHatNode), workerClass = typeof(HairUnderHatWorker), parentTagDef = PawnRenderNodeTagDefOf.Head,
-            colorType = PawnRenderNodeProperties.AttachmentColorType.Hair, rotDrawMode = RotDrawMode.Fresh | RotDrawMode.Rotting, baseLayer = 62f, useGraphic = true       // as the hair of the game
+            colorType = PawnRenderNodeProperties.AttachmentColorType.Hair, rotDrawMode = RotDrawMode.Fresh | RotDrawMode.Rotting, baseLayer = HairUnderHats.HairLayer, useGraphic = true       // as the hair of the game
         };
         public override bool HumanlikeOnly => true;
         public override IEnumerable<(PawnRenderNode node, PawnRenderNode parent)> GetDynamicNodes(Pawn pawn, PawnRenderTree tree)

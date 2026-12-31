@@ -33,7 +33,14 @@ def there(mod, path): return (folder(mod) / "Textures" / f"{path}.png").exists()
 
 def hats():
     """Every open hat for each kind of head: up to its brow, and with its strap or chin bar only on the chin of a man."""
-    from hats import OURS, broad_one, broad_set, sets, snout_set
+    from hats import GLASS, OURS, broad_one, broad_set, ears_like, over_the_ears, sets, snout_set
+    for p in GLASS:
+        path = f"RM_PaintedClothes/{SLIM}/{p}"
+        if not there(GAME, path + "_south"): continue
+        old = {v: get(GAME, f"{path}_{v}") for v in VIEWS}
+        for v, im in over_the_ears(old).items():
+            yield GAME, f"{path}_{v}", im
+            if there(GAME, f"{path}_{v}m"): m = Image.open(folder(GAME) / "Textures" / f"{path}_{v}m.png"); yield GAME, f"{path}_{v}m", ears_like(old, m, v)
     for path, ims in sets(lambda p: get("Armoury", p)).items():
         for v, im in ims.items(): yield "Armoury", f"{path}_{v}", im
     for name in ("RSW_SunCap", "RSW_PatternedHood"):
@@ -141,7 +148,10 @@ def on_shoulders(im, b, v, faces=False):
         if not (faces and b == "Hulk"): t = np.clip((np.arange(S) - back) / 40, 0, 1); down = np.where(np.arange(S) < back, down, np.minimum(down, to) * (1 - t) + to * t)      # his neck is long and bare
     down = N.gaussian_filter1d(down, 9, mode="nearest"); t = np.clip((Y - first - 40) / (last - 20 - first - 40), 0, 1); t = t * t * (3 - 2 * t); y = np.arange(S, dtype=float); out = np.empty((S, S))
     for x in range(S): out[:, x] = np.interp(y, np.maximum.accumulate(y + down[x] * (1 - t[:, x])), y)
-    im = edge(remap(im, out, X)); return edge(before_the_belly(im, b, faces)) if v == "east" else im
+    im = edge(remap(im, out, X))
+    if v != "east": return im
+    p = np.asarray(edge(rounded(before_the_belly(im, b, faces), b, faces))).copy(); on = p[..., 3] > 20; hair = on & ~N.binary_opening(on, np.ones((6, 1))); hair[np.flatnonzero(on.any(1))[0] + 30:] = False      # a line one point thin at the neckline
+    p[N.binary_dilation(hair, iterations=1) & ~N.binary_opening(on, np.ones((6, 6)))] = 0; return Image.fromarray(p, "RGBA")
 
 
 AHEAD = dict(Male=.04, Female=.10, Thin=.09, Fat=.09, Hulk=.10)              # from the side the head stands so many cells before the middle of the body (headOffset in the game)
@@ -165,6 +175,17 @@ def before_the_belly(im, b, faces=False):
     more = np.clip(need - short, 0, None); more[r1 - 40:] = more[r1 - 40]; more = N.gaussian_filter1d(N.maximum_filter1d(more, 15), 10, mode="nearest"); front = int(np.flatnonzero(a[r0:r0 + 90].any(0))[-1]); clasp = int(np.argmax(a[:, front - 10]))
     t = np.clip((np.arange(S) - clasp - 14) / 40, 0, 1); more = (more * t * t * (3 - 2 * t))[:, None]; far = np.maximum(N.gaussian_filter1d(np.maximum(short, short[r1 - 40]), 9), 250)[:, None] - 30      # the last 30 points, with the clasp and the hem of the edge, keep their size
     return remap(im, Y, np.where(X < 190, X, np.where(X < far + more, 190 + (X - 190) * (far - 190) / (far + more - 190), np.minimum(X - more, S - 1))))
+
+
+def rounded(im, b, faces=False):
+    """From the side: the front edge fell from the chest to the ground dead straight, as if the picture was cut off there (the film of Dec 30 2026). It goes out over the chest
+    or the belly in a bow, comes in again below them as far as the body lets it, and turns away into shade."""
+    a = np.asarray(im)[..., 3] > 128; m = body_mask(b, "east", faces); Y, X = np.mgrid[0:S, 0:S].astype(float); rows = np.flatnonzero(a[:, 230:].any(1)); r0, r1 = rows[0], rows[-1]; y = np.arange(S)
+    last = lambda q: np.where(q.any(1), S - 1 - np.argmax(q[:, ::-1], 1), 0).astype(float); far = last(a); far[r1 + 1:] = far[r1]; far = N.gaussian_filter1d(far, 6, mode="nearest"); need = last(m); need[:r0 + 60] = 0; clasp = int(np.argmax(a[:, int(np.flatnonzero(a[r0:r0 + 90].any(0))[-1]) - 10]))
+    wide = max(r0 + 70, min(int(np.argmax(need)), r1 - 110)); t = np.clip((y - wide) / (r1 - wide), 0, 1); bow = np.clip((y - r0 - 20) / (wide - r0 - 20), 0, 1)
+    to = far - 40 * t ** 1.5 - 9 * np.sin(np.pi * (1 - bow)) * (y > r0 + 20) * (y < wide); to = np.minimum(np.maximum(to, need + 4), far); to = far - (far - N.gaussian_filter1d(to, 9, mode="nearest")) * np.clip((y - clasp - 28) / 34, 0, 1)      # the shoulder and the clasp stay
+    out = np.asarray(remap(im, Y, np.where(X < 200, X, np.minimum(200 + (X - 200) * ((far - 200) / np.maximum(to - 200, 1))[:, None], S - 1)))).copy()
+    shade = 1 - .38 * np.clip(1 - (to[:, None] - X) / 26, 0, 1) ** 1.6 * np.clip((Y - r0 - 40) / 50, 0, 1); out[..., :3] = (out[..., :3] * shade[..., None]).astype(np.uint8); return Image.fromarray(out, "RGBA")
 
 
 def closed_front(im, b, faces=False):
@@ -236,6 +257,24 @@ def gaunt():
         bone = np.where(inside, np.clip(grey / np.maximum(low, 1), .55, 1.), 1.); soft = N.gaussian_filter(N.gaussian_filter(inside.astype(np.float32), 5) * (1 - bone), 2.4)
         out = skin.copy(); out[..., :3] *= (1 - 1.15 * soft)[..., None]
         yield "StarWarsRaces", f"{GAUNT}_{v}", Image.fromarray(out.clip(0, 255).astype(np.uint8), "RGBA")
+
+
+def collar_tip():
+    """From the side the far tip of the open collar of the button shirt stood out before the throat like a small spike, also from under every coat (the film of Dec 30 2026)."""
+    for root in ("RM_PaintedClothes/", "RM_PaintedClothes/OnPaintedBodies/"):
+        for b in ("Male", "Female", "Thin", "Fat", "Hulk"):
+            path = f"{root}Things/Pawn/Humanlike/Apparel/ShirtButton/ShirtButton_{b}_east"
+            if not there(GAME, path): continue
+            a = np.asarray(get(GAME, path)).copy(); beyond = tip(a[..., 3] > 60)
+            if beyond.sum() < 20: continue                                          # done before
+            a[beyond] = 0; yield GAME, path, Image.fromarray(a, "RGBA")
+
+
+def tip(on):
+    """What stands out before the front line of a shirt, from the end of its neckline to its second button, narrower than 40 rows."""
+    front = np.where(on.any(1), S - 1 - np.argmax(on[:, ::-1], 1), 0).astype(float); rows = np.flatnonzero(on.any(1)); neck = rows[0] + int(np.argmax(front[rows[0]:rows[0] + 90] > front[rows[0]:rows[0] + 90].max() - 24))
+    line = front.copy(); q = slice(neck, rows[-1] + 1); line[q] = N.gaussian_filter1d(N.maximum_filter1d(N.minimum_filter1d(front[q], 41, mode="nearest"), 41, mode="nearest"), 3, mode="nearest"); y = np.arange(S)[:, None]
+    return on & (np.arange(S)[None] > line[:, None] + 2) & (y >= neck) & (y < neck + 90)
 
 
 def under_chin():
@@ -377,7 +416,7 @@ def weapons():
         o = Image.new("RGBA", (S, S)); o.alpha_composite(new, ((b[0] + b[2] - new.width) // 2, max(0, (b[1] + b[3] - new.height) // 2))); yield "Armoury", path, o
 
 
-ALL = (hats, cloaks, eltex_robe, straps, gaunt, under_chin, pack, ground, armholes, belly, snug, weapons)
+ALL = (hats, cloaks, eltex_robe, straps, gaunt, collar_tip, under_chin, pack, ground, armholes, belly, snug, weapons)
 
 
 def pictures(only=()):
