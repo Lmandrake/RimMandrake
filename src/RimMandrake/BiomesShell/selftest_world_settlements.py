@@ -344,6 +344,8 @@ def t_one_join(f):
     z, bad = bare(f[ZOOM]), []
     if "RM_WorldZoomKernel.BackToGround(__state.wanted, after, busy, ref held)" not in z or "PlanetLayer.Selected = ground;" not in z or "RM_WorldZoom.Patch(harmony);" not in f[LOOK]:
         bad.append("the wheel does not come back at the height where it went")
+    if not re.search(r"if \(was == null \|\| Find\.World == null\) return;.*now = PlanetLayer\.Selected;", z, re.S):
+        bad.append("a step of the camera while the game leaves the planet for its menu throws an error")
     if "if (!Prefs.ZoomSwitchWorldLayer || Current.ProgramState != ProgramState.Playing) return;" not in z:
         bad.append("it acts against the player's own switch of the game")
     if not re.search(r"if \(now != heldIn \|\|[^;]*\) heldIn = null;.*if \(now != was\).*bool held = heldIn == was;.*ref held\);\s*heldIn = held \? was : null;", z, re.S):
@@ -607,6 +609,7 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_one_join, ZOOM, "PlanetLayer.Selected = ground;", ""),
     (t_one_join, ZOOM, "if (!Prefs.ZoomSwitchWorldLayer || Current", "if (Current"),
     (t_one_join, ZOOM, "now != heldIn || ", ""),
+    (t_one_join, ZOOM, "was == null || Find.World == null", "was == null"),
     (t_one_join, ZOOM, "heldIn = held ? was : null;", ""),
     (t_one_join, MOD, "rocks zoom wheel", "rocks"),
     (t_one_join, ZOOM, "lastLayer(d) = layer;", ""),

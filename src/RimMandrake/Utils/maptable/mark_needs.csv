@@ -156,6 +156,7 @@ mutator,RSW_DeadSarlaccCave,yes,land,1-3,,,,,,,,,,
 mutator,RSW_SarlaccLair,yes,RM_Stillsand;RM_LongShade;RM_LeaningScrub;RM_Wastes;RM_FloodedCanyon;RM_Pyrelands,1-3,,,,,,,,,,a pit in dry ground
 mutator,RSW_WildGalacticPlants,yes,RM_Stillsand;RM_LeaningScrub;RM_Wastes,,,,,,,,,,,
 mutator,RSW_WildTattooinePlants,yes,RM_Stillsand;RM_LeaningScrub;RM_Wastes,,,,,,,,,,,
+mutator,RUT_FallLine,yes,land,,,,,,,,,,,wrecks fall here; it stands on the tiles of the land named Fall Line (stamp_names.py)
 mutator,River,yes,land,,,yes,,,River,,,,,which of the four a tile gets is the rule of the river edits (edits.py)
 mutator,RiverConfluence,yes,land,,,yes,,,River,,,,,which of the four a tile gets is the rule of the river edits (edits.py)
 mutator,RiverDelta,yes,land,,beside,yes,,,River,,,,,which of the four a tile gets is the rule of the river edits (edits.py)

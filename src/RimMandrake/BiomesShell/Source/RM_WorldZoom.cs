@@ -56,8 +56,10 @@ namespace RimMandrake.Biomes
 
         static void After(WorldCameraDriver __instance, State __state)
         {
-            PlanetLayer was = __state.layer, now = PlanetLayer.Selected;
-            if (was == null || now == null) return;
+            PlanetLayer was = __state.layer;
+            if (was == null || Find.World == null) return;      // the game went to its menu between the two halves
+            PlanetLayer now = PlanetLayer.Selected;
+            if (now == null) return;
             if (now != heldIn || !RM_BiomesSettings.worldZoomJoined || !Prefs.ZoomSwitchWorldLayer) heldIn = null;      // a press of a button forgets it
             if (!RM_BiomesSettings.worldZoomJoined) return;
             if (now != was)
