@@ -1,0 +1,1 @@
+Cutting a clear-background picture to a palette with imagequant turns every clear point black, so the game's smooth sampling draws a dark rim: keep some palette places for clear points that hold the colour of the nearest edge (src/RimMandrake/Utils/repaint/repaint_mod.py, 16 of 256).

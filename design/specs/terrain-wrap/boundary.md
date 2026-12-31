@@ -30,6 +30,9 @@ which draws a thin grid line at every repeat. Items: RIMMANDRAKE_JUDGE_THIRTY_TW
 
 - **check-finds-frame-and-wrap.** `check` passes tileable noise, fails the same noise with a 1-px dark frame, and fails
   content that does not wrap.
+- **a-joint-on-the-repeat-is-no-line.** A laid floor (planks, slabs, bricks) has a joint on the repeat, and the game's own floors do too. An edge step
+  passes when 8 or more steps inside the picture on that axis are about as strong (`LAID_LINES`, `LAID_SLACK`). An edge darker than the picture's own
+  joints fails, and one or two lines inside excuse nothing. `heal` on such a floor would smear its joints.
 - **heal-repairs-and-keeps-size-and-mode.** `heal` makes a framed and a non-wrapping file pass `check`, keeps the size
   and the mode (RGBA included), and keeps a clean file's centre close to the original.
 - **manifest-reads-live-bytes-verdict-and-tiling.** `manifest` passes a KEEP terrain row whose live bytes are the

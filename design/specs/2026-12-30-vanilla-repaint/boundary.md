@@ -1,10 +1,14 @@
-# BOUNDARY: the base game's own pictures go out as guide sheets and come back painted, judged and in their own places, Design Version 0.1.0
+# BOUNDARY: the base game's own pictures go out as guide sheets and come back painted, judged and in their own places, and ship as the mod Repaint, Design Version 0.2.0
 
 Line: `RIMMANDRAKE_FILL_THE_CODEX_ART_QUEUE_BEFORE_ITS_REFILL`, written 2026-12-30. The user, that day: "We will absolutely be repainting all of
 vanilla for our total conversion".
 
-Code: `src/RimMandrake/Utils/repaint/vanilla_repaint.py`. Tests: `src/RimMandrake/Utils/repaint/selftest_vanilla_repaint.py`, each `t_` function
-one promise by name. No test asks a live model or draws.
+Code: `src/RimMandrake/Utils/repaint/vanilla_repaint.py` (order, cut, judge) and `src/RimMandrake/Utils/repaint/repaint_mod.py` (the mod
+`src/RimMandrake/Repaint` from what passed). Tests: `src/RimMandrake/Utils/repaint/selftest_vanilla_repaint.py`, each `t_` function one promise by
+name, for both. No test asks a live model or draws.
+
+The mod: `src/RimMandrake/Repaint` (packageId `mandrake.rm.repaint`), the first part of the big mod Baroque Basics (`src/big_mods.json`). It replaces
+the game's pictures at the game's own paths. It is pictures only and has no switch between the old and the new look, so it has no settings screen.
 
 ## ACCEPTS
 
@@ -30,10 +34,21 @@ one promise by name. No test asks a live model or draws.
 - **what-is-kept-is-never-ordered.** A path that a mod of ours ships, doors, walls and all that joins, clothes and living beasts are left out.
 - **an-unknown-name-is-said.** An order for a name that is not in the list stops with that name.
 
+- **the-mod-leaves-out-what-may-not-ship.** What the judge of the contact sheet dropped, a picture of another mod (droids and people of films and games
+  among them), a door, a path that another mod of ours ships, a thing of which not every picture passed, and what `LEAVE_OUT` in `repaint_mod.py`
+  names. Each one is listed with its reason in `infrastructure/state/evidence/2026-12-31-repaint-mod/left_out.txt`.
+- **an-expansion-that-is-absent-costs-nothing.** The pictures of an expansion stand in a folder that the game opens only with that expansion.
+- **a-stored-picture-fits-the-game.** 128 pixels a cell, 256 to 1024, each edge a power of two (a sign: 128); a mask has the size of its picture; a
+  clear point beside the edge has the colour of the edge, so that no dark rim shows; no file is over 50 MB.
+- **a-picture-counts-once.** (PLANNED: RIMMANDRAKE_BAROQUE_BASICS_MAKE_THE_BIG_MOD_MOVE_SHARED_WORK) The game reads a folder of pictures from each mod and from its own data and keeps both pictures of one name. One Harmony
+  patch in the mod (`src/RimMandrake/Repaint/Source/OnePictureOnce.cs`) keeps one of each. Without it, a meal cannot be drawn at all and a stack
+  shows a wrong size. Test: the live reading in `infrastructure/state/evidence/2026-12-31-repaint-mod/README.md`; no offline test can show it.
+
 ## RETURNS
 
 - `<work>/passed/<the game's texture path>.png`, with the game's mask beside it, and `<work>/book.json` with every sheet, verdict and judge.
-- Nothing is installed. Which mod ships these pictures, and when, is not decided here.
+- `repaint_mod.py build` writes the mod's `Textures` folders; `repaint_mod.py check` names each fault of the pictures that stand in the mod.
+- The pictures of ours that still show a donor's drawing (`extra.json`, cat Donor) are not in Repaint: each belongs in the mod that ships its path.
 
 ## NOT PROMISED
 

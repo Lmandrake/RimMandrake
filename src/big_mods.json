@@ -151,6 +151,19 @@
         {"folder": "RimMandrake/PaintedClothes", "name": "Painted Clothes", "note": "The painted garments of the game, and the offer to take the black line off the garments of other mods."}
       ]
     },
+    "basics": {
+      "name": "Baroque Basics",
+      "tier": "RimMandrake",
+      "packageId": "mandrake.rm.basics",
+      "target": "RimMandrake.Basics",
+      "joined": false,
+      "description": "The base game itself, painted anew and made better.",
+      "parts": [
+        {"folder": "RimMandrake/Repaint", "name": "Repaint", "note": "The game's own pictures painted again, at the game's own paths. No switch between the old and the new look. It stands first: a later mod that brings its own picture of the same thing wins."},
+        {"folder": "RimMandrake/MachineLooks", "name": "Machine Looks", "planned": "Several styles for one thing. It is on hold until the design pass with the user; no folder has landed here."},
+        {"folder": "RimMandrake/SharedWorkSpots", "name": "Shared Work Spots", "walk": {"run": "SharedWorkSpots", "verdict": "20261221T183951Z", "build": "0.3.9"}}
+      ]
+    },
     "kinetic_arms": {
       "name": "Kinetic Arms",
       "tier": "RimMandrake",
@@ -290,7 +303,6 @@
   },
   "alone": [
     {"folder": "RimMandrake/FlowWorks", "name": "FlowWorks"},
-    {"folder": "RimMandrake/SharedWorkSpots", "name": "Shared Work Spots", "walk": {"run": "SharedWorkSpots", "verdict": "20261221T183951Z", "build": "0.3.9"}},
     {"folder": "RimMandrake/ExplosiveKnockback", "name": "Explosive Knockback", "walk": {"run": "ExplosiveKnockback", "verdict": "20261221T213937Z", "build": "0.4.4"}},
     {"folder": "RimMandrake/GimmeSomeSlack", "name": "Gimme Some Slack"},
     {"folder": "RimMandrake/LivingFaces", "name": "Living Faces", "planned": "The Living Faces build starts from 2026-12-23; no folder has landed here."},

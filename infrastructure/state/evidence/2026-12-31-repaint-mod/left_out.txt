@@ -1,0 +1,17 @@
+Passed paintings that are NOT in the mod Repaint, written by src/RimMandrake/Utils/repaint/repaint_mod.py build.
+the game's picture path | the thing | pictures | why
+
+things/building/ancient/blastdoor/ancientblastdoor_top | the top part of an ancient blast door | 2 | a door: his decision on doors is open
+things/building/ornatedoor/ornatedoor2x1_top | the top part of a wide ornate door | 2 | a door: his decision on doors is open
+things/building/securitydoor/securitydoor2x1_top | the top part of a wide heavy security door | 2 | a door: his decision on doors is open
+jds/things/b2_ha_super_battle_droid | heavy B2 super battle droid of Star Wars | 3 | it is a picture of another mod, not of the game (droids and people of films and games among them)
+kotor/droid/hk/hk_head | head of an HK assassin droid of the Old Republic | 3 | it is a picture of another mod, not of the game (droids and people of films and games among them)
+kotor/droid/r8009/r8009 | R8009 utility droid of the Old Republic | 3 | it is a picture of another mod, not of the game (droids and people of films and games among them)
+outerrim/droid/hk/body/naked_male | body of an HK assassin droid | 3 | it is a picture of another mod, not of the game (droids and people of films and games among them)
+outerrim/droid/hk/head/head | head of an HK assassin droid | 3 | it is a picture of another mod, not of the game (droids and people of films and games among them)
+outerrim/items/droidarmor | droid armour plates | 1 | it is a picture of another mod, not of the game (droids and people of films and games among them)
+outerrim/items/droidfunctionmodule | droid function module | 1 | it is a picture of another mod, not of the game (droids and people of films and games among them)
+outerrim/items/droidprogram/droidprogram | droid program cartridge, in seven colours | 7 | it is a picture of another mod, not of the game (droids and people of films and games among them)
+outerrim/items/droidrepairkit/droidrepairkit | droid repair kit, one, two and three stacked | 3 | it is a picture of another mod, not of the game (droids and people of films and games among them)
+things/pawn/humanlike/heads/female/female_bone_normal | bare skull head of a female person | 3 | it is a picture of another mod, not of the game (droids and people of films and games among them)
+things/pawn/humanlike/heads/male/male_bone_normal | bare skull head of a male person | 3 | it is a picture of another mod, not of the game (droids and people of films and games among them)

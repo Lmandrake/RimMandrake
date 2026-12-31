@@ -14,7 +14,8 @@ A FAMILY is one picture path of the game with all its pictures: the sides of a b
 pictures of the game (twelve small signs), each in its own place of a grid; the painter paints over them, so the outline, the size and the parts stay
 and the game's tint masks still fit. Three sides painted at once by one hand agree in colour and parts, and one drawing gives up to twelve pictures.
 `judge` cuts the sheet, lays each picture back on the place of the game's own, and has picture_judge.py (never the painter) compare them.
-Passed pictures lie in <work>/passed/<the game's texture path>.png with the game's mask beside them. NOTHING is installed: no mod reads that folder.
+Passed pictures lie in <work>/passed/<the game's texture path>.png with the game's mask beside them. This program installs nothing:
+repaint_mod.py makes the mod src/RimMandrake/Repaint (a part of Baroque Basics) from that folder.
 Page: design/specs/2026-12-30-vanilla-repaint/boundary.md.
 
 Left out: doors (his decision of Dec 30 2026 is open), walls and all that joins (linked atlases), living beasts ("No vanilla beasts in Utinni
@@ -59,7 +60,8 @@ def read_game() -> list[dict]:
     import census
     import time_budget
     idx, ours = census.picture_index(), {re.sub(r".*Textures/", "", p)[:-4].lower() for p in subprocess.run(
-        ["git", "-C", str(HERE), "ls-files", "--full-name", ":/src/*/Textures/*.png"], capture_output=True, text=True, check=True, timeout=time_budget.CALL_S).stdout.splitlines()}
+        ["git", "-C", str(HERE), "ls-files", "--full-name", ":/src/*/Textures/*.png"], capture_output=True, text=True, check=True, timeout=time_budget.CALL_S).stdout.splitlines()
+                                       if not p.startswith("src/RimMandrake/Repaint/")}       # the mod that ships these paintings keeps nothing from being painted
     if len(ours) < 1000:
         raise RuntimeError("git names only %d pictures of ours: that is not this repository" % len(ours))
     txt = lambda e, t: (e.findtext(t) or "").strip()

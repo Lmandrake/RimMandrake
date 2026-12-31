@@ -80,6 +80,21 @@ def t_check_finds_frame_and_wrap(d):
     ok(any("wrap" in x for x in TW.problems(p_ramp)), "content that does not wrap fails: %s" % TW.problems(p_ramp))
 
 
+def t_a_joint_on_the_repeat_is_no_line(d):
+    def planks(every, edge=0.7, n=256):
+        a = tileable(n).astype(float)
+        for x in range(every, n, every):          # a joint of two points each `every` points, one of them on the repeat
+            a[:, x - 1] *= 0.7
+            a[:, x] *= 0.75
+        a[:, -1] *= edge
+        a[:, 0] *= edge
+        return np.clip(a, 0, 255).astype(np.uint8)
+    laid, dark, two = (save(planks(*x), d, "laid_%d.png" % i) for i, x in enumerate(((16,), (16, 0.2), (100,))))
+    ok(TW.problems(laid) == [], "a floor of 16 planks with a joint on the repeat passes: %s" % TW.problems(laid))
+    ok(any("frame" in x for x in TW.problems(dark)), "the same floor with an edge darker than its joints fails: %s" % TW.problems(dark))
+    ok(any("frame" in x for x in TW.problems(two)), "two lines inside do not make a laid floor: %s" % TW.problems(two))
+
+
 def t_heal_repairs_and_keeps_size_and_mode(d):
     clean = tileable()
     framed = framed_of(clean)
@@ -234,7 +249,7 @@ def t_install_refuses_framed_repeating_terrain(d):
 def main():
     d = tempfile.mkdtemp(prefix="st_terrain_wrap_")
     try:
-        for t in (t_check_finds_frame_and_wrap, t_heal_repairs_and_keeps_size_and_mode,
+        for t in (t_check_finds_frame_and_wrap, t_a_joint_on_the_repeat_is_no_line, t_heal_repairs_and_keeps_size_and_mode,
                   t_small_textures, t_manifest_corrupt_picture_exits_unmeasured,
                   t_manifest_reads_live_bytes_verdict_and_tiling, t_census_skips_decals_and_owed_rows,
                   t_install_refuses_framed_repeating_terrain):

@@ -226,6 +226,61 @@ def t_an_unknown_name_is_said():
         check("a name that is not in the list stops the order", "stol" in str(e))
 
 
+# ------------------------------------------------------------------ the mod Repaint (repaint_mod.py)
+def t_the_mod_leaves_out_what_may_not_ship():
+    import repaint_mod as M
+    game = "/x/ludeon.rimworld.core/textures/Things/%s.png"
+
+    def fam(path, n=1, file=game):
+        return dict(path="things/" + path, pics=[dict(key="things/%s_%d" % (path, i), file=file % ("%s_%d" % (path, i)), mask=None) for i in range(n)])
+    have = {"things/%s_%d.png" % (p, i) for p in ("a/stool", "a/ornatedoor2x1_top", "a/casketopendoor", "a/vent", "a/lamp") for i in range(2)} | {"things/a/bench_0.png"}
+    out = {p: M.why_out(fam(p, 2, f), have, {"things/a/lamp_1"}, {"a_vent"}) for p, f in (
+        ("a/stool", game), ("a/casketopendoor", game), ("a/ornatedoor2x1_top", game), ("a/vent", game), ("a/lamp", game), ("a/bench", game), ("a/droid", "/src/Droidworks/Textures/Things/%s.png"))}
+    check("a whole thing of the game goes in, the open lid of a casket too", out["a/stool"] is None and out["a/casketopendoor"] is None, str(out))
+    for p, word in (("a/ornatedoor2x1_top", "door"), ("a/vent", "judge"), ("a/lamp", "another mod of ours"), ("a/bench", "bench_1"), ("a/droid", "another mod, not of the game")):
+        check("%s stays out and the reason says why" % p, word in str(out[p]), str(out[p]))
+
+
+def t_a_stored_picture_fits_the_game():
+    import numpy as np
+    import repaint_mod as M
+    sizes = {"a stool": M.size_for((1, 1), False, (64, 64), (640, 640)), "a bench": M.size_for((3.5, 1.5), False, (224, 96), (1120, 480)), "a wreck": M.size_for((13, 13), False, (1664, 1664), (1664, 1664)),
+             "a rough painting": M.size_for((2, 2), False, (64, 64), (128, 128)), "a sign": M.size_for((1, 1), True, (64, 64), (384, 384)), "a wide sign": M.size_for((1, 1), True, (128, 64), (384, 192))}
+    check("128 pixels a cell in powers of two, 256 to 1024; a sign 128 in its own shape", sizes == {"a stool": (256, 256), "a bench": (512, 256), "a wreck": (1024, 1024),
+          "a rough painting": (128, 128), "a sign": (128, 128), "a wide sign": (128, 64)}, str(sizes))
+    src, dst = ROOM / "painted.png", ROOM / "stored.png"
+    im = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    ImageDraw.Draw(im).ellipse((100, 100, 400, 400), fill=(200, 150, 90, 255))
+    im.save(src)
+    M.store(str(src), str(dst), (256, 256), False, False)
+    a = np.asarray(Image.open(dst).convert("RGBA")).astype(int)
+    clear, body = a[..., 3] == 0, a[..., 3] > 250
+    check("no clear point is dark, the body keeps its colour, the corner is clear", abs(a[clear][:, :3] - (200, 150, 90)).max() <= 20 and abs(a[body][:, :3] - (200, 150, 90)).mean() <= 3 and a[2, 2, 3] == 0,
+          "%s %s" % (a[clear][:, :3].min(0), a[body][:, :3].min(0)))
+
+
+def t_an_expansion_that_is_absent_costs_nothing():
+    import shutil
+    import repaint_mod as M
+    mod = ROOM / "mod"
+
+    def put(rel, size=(256, 256)):
+        (mod / rel).parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGBA", size, (9, 9, 9, 255)).save(mod / rel)
+    put("Textures/Things/A/Bed_south.png")
+    put("Biotech/Textures/Things/A/Crib.png")
+    check("without the folder rules, each expansion is a fault", sum("LoadFolders" in f for f in M.faults(mod, set())) == 5)
+    shutil.copy(M.MOD / "LoadFolders.xml", mod / "LoadFolders.xml")
+    check("with the mod's own LoadFolders.xml there is no fault", M.faults(mod, set()) == [], str(M.faults(mod, set())))
+    put("Textures/Things/A/Bed_southm.png", (128, 128))
+    put("Anomaly/Textures/Things/A/Crib.png")
+    put("Textures/Things/A/Odd.png", (300, 256))
+    bad = " ".join(M.faults(mod, {"things/a/bed_south"}))
+    for word in ("bed_south: its mask has another size", "Crib.png stands in Biotech and in Anomaly", "Odd.png: a size of 300 x 256", "Bed_south.png: another mod of ours"):
+        check("the check says: %s" % word, word.lower() in bad.lower(), bad)
+    check("a mod with no picture is not clean", M.faults(ROOM / "none", set())[0].startswith("COULD NOT LOOK"))
+
+
 def main() -> int:
     import shutil
     try:
@@ -240,6 +295,9 @@ def main() -> int:
         t_no_verdict_is_no_pass()
         t_what_is_kept_is_never_ordered()
         t_an_unknown_name_is_said()
+        t_the_mod_leaves_out_what_may_not_ship()
+        t_a_stored_picture_fits_the_game()
+        t_an_expansion_that_is_absent_costs_nothing()
     finally:
         shutil.rmtree(ROOM, ignore_errors=True)
     print("%d check(s) failed" % len(FAILS) if FAILS else "all green")

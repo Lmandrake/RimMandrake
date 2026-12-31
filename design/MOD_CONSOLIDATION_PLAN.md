@@ -45,7 +45,11 @@ Two of these moves are not made yet. Creature Behaviors and Windswept (folder `M
 
 ### What stays alone
 
-FlowWorks, Droidworks (with the droid voices), Living Faces, Shared Work Spots, Explosive Knockback and Gimme Some Slack each ship alone.
+FlowWorks, Droidworks (with the droid voices), Living Faces, Explosive Knockback and Gimme Some Slack each ship alone.
+
+### Baroque Basics is the home of changes to the base game itself
+
+Mandrake named it on 2026-12-31 (`S20261231T090150Z-82ca`): it "will likely include more than just graphics but some improvements too". Its first part is Repaint, which is pictures only: a painting takes the place of the game's own picture at the same path, with no switch between the two. Machine Looks (`design/concepts/MachineLooks/plan.md`) gives one thing several styles, and stays on hold until its design pass with him. Shared Work Spots moved here from the mods that ship alone.
 
 ### Joined, never melted
 
@@ -63,10 +67,11 @@ Each part keeps its folder, its tests, its own program file and its own settings
 | Shipworks | general | Gravship Landing, Acoustic Scanner, Keel Hoist, Mine Shaft, Deep Drill, Solar Mirrors, Atmospheric Base |
 | Salvage | general | Wrecked Machines, Assailant Salvage |
 | Graffiti and Looks | general | Graffiti, Luminous Pigment, Flame Statues, Rust Chrome, Painted Clothes |
+| Baroque Basics | general | Repaint (the game's own pictures painted again), Machine Looks (several styles for one thing; on hold), Shared Work Spots |
 | Kinetic Arms | general | Kinetic Arms, Warcasket |
 | Core | general | Creature Behaviors, Oracle, Lore Stages, the draw-order rule, the general fixes |
 | Living Faces | general | the face engine, human and mechanoid faces |
-| Three alone | general | Shared Work Spots; Explosive Knockback; Gimme Some Slack |
+| Two alone | general | Explosive Knockback; Gimme Some Slack |
 | Droidworks | Star Wars | Droidworks, droid voices |
 | Star Wars Technology | Star Wars | Arms, Balance, Jawa Ion Weapons, Bacta, Desert Vehicle Reskin |
 | Star Wars Cuisine | Star Wars | Cuisine, Cold Storage |

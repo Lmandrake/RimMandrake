@@ -45,6 +45,8 @@ from PIL import Image
 
 FRAME_MAX = 2.0   # luminance levels an edge row/column may sit below its neighbour (donors: 0-2; our frames: 3-26)
 WRAP_MAX = 1.5    # wrap step over the interior neighbour step (donors 0.97-1.22; repaired 0.97-1.23; broken 1.6-6.2)
+LAID_LINES = 8    # so many steps inside a picture, as strong as the step at its edge, make that edge a joint of a laid floor
+LAID_SLACK = 1.25 # the paint of one joint differs from the next
 DECAL_ALPHA_SHARE = 0.01   # share of pixels below full alpha that makes a decal (FlowWorks debris flakes: 0.986-1.0;
                            # every opaque ground in the repo: 0.0, measured 2026-12-02 over the 74 Terrain files)
 CENSUS_GLOB = "src/Rim*/*/Textures/Terrain/**"
@@ -71,10 +73,26 @@ def wrap_ratio(a):
     return wrap / inner if inner else 0.0
 
 
+def laid(a):
+    """(frame, wrap): is the step at the edge one of the picture's own lines? A laid floor (planks, slabs, bricks) has a joint on the repeat, as strong
+    as the joints inside it. True when, on each axis, LAID_LINES or more steps inside the picture are about as strong as the step at the edge."""
+    frame = wrap = True
+    for rows in (a, a.T):
+        if len(rows) < 2 * LAID_LINES:
+            return False, False
+        mean, step = rows.mean(1), np.sort(abs(np.diff(rows, axis=0)).mean(1))[-LAID_LINES]
+        line = np.sort(abs(np.diff(mean[1:-1])))[-LAID_LINES]
+        frame &= max(mean[1] - mean[0], mean[-2] - mean[-1]) <= max(FRAME_MAX, LAID_SLACK * line)
+        wrap &= abs(rows[0] - rows[-1]).mean() <= LAID_SLACK * step
+    return frame, wrap
+
+
 def problems(p):
     a = _lum(p)
     out = []
     f, r = frame_step(a), wrap_ratio(a)
+    f_laid, r_laid = laid(a) if f > FRAME_MAX or r > WRAP_MAX else (False, False)
+    f, r = 0.0 if f_laid else f, 0.0 if r_laid else r
     if f > FRAME_MAX:
         out.append("frame: edge rows %.1f levels darker than their neighbours (max %.1f)" % (f, FRAME_MAX))
     if r > WRAP_MAX:

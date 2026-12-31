@@ -196,7 +196,11 @@
    ["Aftermath on Ash'karr", "", "People", "", "", ["AftermathRites"]],
    ["Lore Stages on Ash'karr", "", "Mechanic", "", "", ["ScarlandsLadder"]],
    ["Star Wars Building Plans", "", "Mechanic", "", "", ["StructureInjectionsSW"]],
-   ["Ash'karr Building Plans", "", "Mechanic", "", "", ["StructureInjectionsRUT"]]
+   ["Ash'karr Building Plans", "", "Mechanic", "", "", ["StructureInjectionsRUT"]],
+   ["Repaint", "The base game's own pictures, painted again.", "Looks", "", "", ["Repaint"]],
+   ["Machine Looks", "One machine in several styles. It waits for the design pass with the owner.", "Looks", "", "", ["MachineLooks"]],
+   ["Painted Clothes", "The clothes of the game, painted again for every body.", "Looks", "", "", ["PaintedClothes"]],
+   ["Garments", "Star Wars clothes.", "Looks", "", "", ["Garments"]]
   ]}
  ],
  "not_scheduled": {"title": "Patches and test tools", "sub": "Kept working, never scheduled as mods of their own.", "folders": ["MandrakePatches", "StarWarsPatches", "UtinniPatches", "KotORBandolierNorthFix", "HugeThingsTestRaces", "ModernFittingsCandidates", "LoadTracer", "NullTexTrace", "RimDefDump", "PlanetPresetPrime", "BirthHatchDemo"]}

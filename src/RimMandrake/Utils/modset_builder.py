@@ -297,6 +297,13 @@ TIERS = {
         "forbid": ["glitchgoblin.invisibleconduitcont"],
         "dlc": True,
     },
+    "repaint_walk": {
+        "why": "The review map of Repaint, the first part of Baroque Basics (2026-12-31): the game with all five expansions, the "
+               "bridge and the mod alone, so that every picture on the map is ours or the game's own. No Gimme Some Slack: it "
+               "draws its own cords, batteries and lamps over the pictures that this list is for.",
+        "want": [BRIDGE, CHARACTER_EDITOR, "mandrake.rm.repaint"],
+        "dlc": True,
+    },
     "builds_biomes": {
         "why": "Live def-resolve proof of the biome-mod content built 2026-10-03 (Abyss, Stillsand, Scarlands, "
                "Contagion suites run through the situational re-run job). Those mods are folded into the "

@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""repaint_mod.py: the passed paintings of the game's own pictures, made into the mod src/RimMandrake/Repaint.
+
+    repaint_mod.py build      write the mod's Textures folders from <work>/passed; prints what went in, what stayed out and why, and the sizes
+    repaint_mod.py check      the faults of the pictures that stand in the mod (no work folder needed); exit 1 on a fault
+
+A picture goes in at the game's own texture path, so the game takes it in place of its own. Pictures of an expansion stand in a folder that the game
+opens only with that expansion (LoadFolders.xml). `build` leaves out, and names in infrastructure/state/evidence/2026-12-31-repaint-mod/left_out.txt:
+what the sheet judge dropped, what LEAVE_OUT below names, what shows a named character of a film or a game, doors (his decision is open), what another
+mod of ours ships at the same path, and a thing of which not every picture has passed.
+
+A painting is stored at the size of the house rule (128 pixels a cell, a power of two, 256 to 1024; a sign 128). Clear points take the colour of the
+nearest painted point: a clear point that is black makes a dark ragged rim when the game shows the picture small.
+Page: design/specs/2026-12-30-vanilla-repaint/boundary.md. Needs scipy and imagequant: ~/.venvs/rwgfx/bin/python3.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import subprocess
+import sys
+import tempfile
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+MOD = ROOT / "src/RimMandrake/Repaint"
+DROPPED = ROOT / "infrastructure/state/evidence/2026-12-30-codex-art-night/dropped_by_the_sheet_judge.txt"
+OUT = ROOT / "infrastructure/state/evidence/2026-12-31-repaint-mod/left_out.txt"
+PACKS = {"core": "", "royalty": "Royalty", "ideology": "Ideology", "biotech": "Biotech", "anomaly": "Anomaly", "odyssey": "Odyssey"}
+DOORS = re.compile(r"(?<!open)door\w*(_|$)", re.I)      # the open lid of a casket is no door
+LEAVE_OUT: dict[str, str] = {}      # {the family's path in lower case: why}: a fault that was seen in the running game
+WRITER = "script:src/RimMandrake/Utils/repaint/repaint_mod.py"
+MOST_BYTES = 50_000_000             # GitHub refuses a large file; the rule of this repository
+sys.path.insert(0, str(HERE))
+
+
+def rel_of(file: str) -> str:
+    return re.sub(r"^.*?/textures/", "", file, flags=re.I)
+
+
+def pack_of(file: str) -> str | None:
+    m = re.search(r"/ludeon\.rimworld\.(\w+)/", file)
+    return m.group(1) if m else None
+
+
+def ours() -> set[str]:
+    """The texture paths, without their ending, that our other mods ship."""
+    got = subprocess.run(["git", "-C", str(ROOT), "ls-files", ":/src/*/Textures/*"], capture_output=True, text=True, check=True, timeout=600).stdout.splitlines()
+    return {rel_of("/" + p).rsplit(".", 1)[0].lower() for p in got if not p.startswith("src/RimMandrake/Repaint/")}
+
+
+def dropped_ids(text: str) -> set[str]:
+    return {ln.split("|")[0].strip() for ln in text.splitlines() if "|" in ln}
+
+
+def why_out(f: dict, have: set[str], taken: set[str], dropped: set[str]) -> str | None:
+    """Why no picture of this family goes in; None: it goes in."""
+    if any(pack_of(p["file"]) is None for p in f["pics"]):
+        return "it is a picture of another mod, not of the game (droids and people of films and games among them)"
+    fid = re.sub(r"[^a-z0-9]+", "_", f["path"].replace("things/", "", 1))
+    if fid in dropped:
+        return "the judge of the contact sheet called it broken"
+    if f["path"] in LEAVE_OUT:
+        return LEAVE_OUT[f["path"]]
+    if DOORS.search(f["path"].rsplit("/", 1)[-1]):
+        return "a door: his decision on doors is open"
+    if any(rel_of(p["file"])[:-4].lower() in taken for p in f["pics"]):
+        return "another mod of ours ships a picture at this path"
+    gone = [p["key"].rsplit("/", 1)[-1] for p in f["pics"] if rel_of(p["file"]).lower() not in have]
+    if gone:
+        return "not every picture of it has passed: %s" % ", ".join(gone)
+    return None
+
+
+def up(n: float) -> int:
+    return 2 ** math.ceil(math.log2(max(n, 1)) - 1e-9)
+
+
+def size_for(cells: tuple[float, float], sign: bool, old: tuple[int, int], new: tuple[int, int]) -> tuple[int, int]:
+    """The stored size. Each edge a power of two, else the game cuts the small copies and the thing flickers when it is seen from afar. The game stretches a
+    picture over its place, so another shape than the thing's changes nothing; a sign is drawn by its own shape and keeps it."""
+    if sign:
+        k = min(up(max(old)) if max(old) > 128 else 128, 256) / max(old)
+        return max(4, round(old[0] * k / 4) * 4), max(4, round(old[1] * k / 4) * 4)
+    long_ = min(1024, max(256, up(max(cells) * 128)))
+    long_ = max(min(long_, up(max(new))), min(1024, up(max(old))))       # no finer than the painting is, no coarser than the game's own
+    short = up(long_ * min(new) / max(new) * .99)
+    return (long_, short) if new[0] >= new[1] else (short, long_)
+
+
+def few_colours(im):
+    """The picture in 256 colours of its own: half the size on disk, 1 to 2 of 255 away from the full one, which is less than the game's own packing changes.
+    The clear points near the edge keep their colours in 16 of the 256: the packing program alone would make each clear point black."""
+    import imagequant
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(im.convert("RGBA"))
+    clear = a[..., 3] == 0
+    if not clear.any():
+        return imagequant.quantize_pil_image(im.convert("RGBA"), dithering_level=.6, max_colors=256)
+    q = imagequant.quantize_pil_image(im, dithering_level=.6, max_colors=240)
+    idx, pal, al = np.asarray(q).copy(), np.zeros((256, 3), np.uint8), np.full(256, 0, np.uint8)
+    n = int(idx.max()) + 1
+    rgba = np.asarray(q.convert("RGBA"))
+    first = np.unique(idx, return_index=True)
+    for i, at in zip(*first):
+        pal[i], al[i] = rgba.reshape(-1, 4)[at][:3], rgba.reshape(-1, 4)[at][3]
+    rim, of = np.unique(a[clear][:, :3], axis=0, return_inverse=True)
+    if len(rim) > 16:
+        few = Image.fromarray(a[clear][:, :3][None].copy(), "RGB").quantize(16, kmeans=2)
+        rim, of = np.asarray(few.getpalette()[:48], np.uint8).reshape(-1, 3), np.asarray(few).ravel()
+    pal[n:n + len(rim)] = rim
+    idx[clear] = n + of.ravel()
+    out = Image.fromarray(idx.astype(np.uint8), "P")
+    out.putpalette(pal.ravel().tolist())
+    out.info["transparency"] = bytes(al.tolist())
+    return out
+
+
+def store(src: str, dst: str, size: tuple[int, int], solid: bool, mask: bool) -> int:
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+    im = Image.open(src)
+    if mask or solid:
+        im = im.convert("RGB").resize(size, Image.LANCZOS if not mask else Image.BOX if size[0] <= im.width else Image.BILINEAR)
+    else:
+        im = im.convert("RGBA").resize(size, Image.LANCZOS)
+        a = np.asarray(im).copy()
+        a[a[..., 3] < 6, 3] = 0
+        seen = a[..., 3] > 100
+        if seen.any() and not seen.all():
+            far, (iy, ix) = ndimage.distance_transform_edt(~seen, return_indices=True)
+            near = (a[..., 3] <= 100) & (far <= 12)
+            a[..., :3][near] = a[iy, ix][..., :3][near]
+            a[..., :3][far > 12] = a[..., :3][seen].mean(0)
+        im = Image.fromarray(a, "RGBA")
+    Path(dst).parent.mkdir(parents=True, exist_ok=True)
+    few_colours(im).save(dst, optimize=True)
+    return Path(dst).stat().st_size
+
+
+def put_in(mod: Path, made: dict[Path, Path]) -> dict:
+    """The made pictures into the mod through the art ledger, the only door into a Textures folder: a picture that is no longer wanted leaves by it too."""
+    sys.path.insert(0, str(HERE.parent / "art"))
+    import artledger
+    done = Counter()
+    for p in sorted(mod.rglob("Textures/**/*.png")):
+        if p not in made:
+            done[artledger.retire(p, reason=WRITER)["status"]] += 1
+    for dst, src in sorted(made.items()):
+        done[artledger.install_bytes(dst, src.read_bytes(), reason=WRITER)["status"]] += 1
+    return dict(done)
+
+
+def build(mod: Path = MOD, out: Path = OUT) -> dict:
+    from PIL import Image
+    import vanilla_repaint as V
+    work = V.WORK / "passed"
+    have = {str(p.relative_to(work)).lower(): p for p in work.rglob("*.png")}
+    if not have:
+        raise SystemExit("no passed pictures in %s" % work)
+    taken, dropped = ours(), dropped_ids(DROPPED.read_text())
+    jobs, left, seen = {}, [], set()
+    for f in V.read_census():
+        got = [p for p in f["pics"] if rel_of(p["file"]).lower() in have]
+        if not got or f["path"] in seen:
+            continue
+        seen.add(f["path"])
+        why = why_out(f, set(have), taken, dropped)
+        if why:
+            left.append((f["path"], f["label"] or f["names"][0], len(got), why))
+            continue
+        for p in f["pics"]:
+            rel = rel_of(p["file"])
+            src = have[rel.lower()]
+            with Image.open(src) as a, Image.open(p["file"]) as b:
+                size = size_for(V.cells(p, f), f["cat"] == "Icon", b.size, a.size)
+            folder = mod / PACKS[pack_of(p["file"])] / "Textures"
+            jobs[str(folder / rel)] = (str(src), str(folder / rel), size, f["cat"] == "ground", False)
+            if p["mask"]:          # the game takes a mask only at the size of its picture
+                m = rel_of(p["mask"])
+                jobs[str(folder / m)] = (str(have[m.lower()]), str(folder / m), size, False, True)
+    with tempfile.TemporaryDirectory(prefix="repaint-") as room, ProcessPoolExecutor() as pool:
+        made = {j[1]: (j[0], str(Path(room) / Path(j[1]).relative_to(mod)), *j[2:]) for j in jobs.values()}
+        total = sum(pool.map(store, *zip(*made.values()), chunksize=8))
+        changed = put_in(mod, {Path(dst): Path(j[1]) for dst, j in made.items()})
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("Passed paintings that are NOT in the mod Repaint, written by src/RimMandrake/Utils/repaint/repaint_mod.py build.\n"
+                   "the game's picture path | the thing | pictures | why\n\n" + "".join("%s | %s | %d | %s\n" % x for x in sorted(left, key=lambda x: (x[3], x[0]))))
+    px = sum(w * h for _, _, (w, h), _, _ in jobs.values())
+    return dict(changed=changed, files=len(jobs), masks=sum(j[4] for j in jobs.values()), things=len(seen) - len(left), left_things=len(left), left_pictures=sum(x[2] for x in left),
+                MB_on_disk=round(total / 1e6, 1), MB_in_video_memory=round(px * 4 / 3 / 1e6), MB_in_video_memory_with_compression_off=round(px * 16 / 3 / 1e6))
+
+
+def faults(mod: Path = MOD, taken: set[str] | None = None) -> list[str]:
+    """What is wrong with the pictures that stand in the mod."""
+    from PIL import Image
+    out, at, size = [], {}, {}
+    taken = ours() if taken is None else taken
+    for pack, d in PACKS.items():
+        base = mod / d / "Textures"
+        for p in sorted(base.rglob("*")) if base.is_dir() else ():
+            if not p.is_file():
+                continue
+            rel = str(p.relative_to(base))
+            if p.suffix != ".png":
+                out.append("%s: no picture" % p)
+                continue
+            key = rel[:-4].lower()
+            if key in at:
+                out.append("%s stands in %s and in %s" % (rel, at[key], d or "Core"))
+            at[key] = d or "Core"
+            if key in taken:
+                out.append("%s: another mod of ours ships this path" % rel)
+            if p.stat().st_size > MOST_BYTES:
+                out.append("%s: over 50 MB" % rel)
+            with Image.open(p) as im:
+                size[key] = im.size
+            w, h = size[key]
+            if key.startswith(("things/", "terrain/")) and (w & (w - 1) or h & (h - 1)) or w % 4 or h % 4 or max(w, h) > 1024:
+                out.append("%s: a size of %d x %d" % (rel, w, h))
+    if not at:
+        return ["COULD NOT LOOK: no picture stands in %s (a slim clone? scratch_clone.py shape . --media src/RimMandrake/Repaint)" % mod]
+    for k, s in size.items():
+        for m in (k + "_m", k + "m"):
+            if m in size and size[m] != s:
+                out.append("%s: its mask has another size" % k)
+    folders = mod / "LoadFolders.xml"
+    text = folders.read_text() if folders.is_file() else ""
+    for d in PACKS.values():
+        if d and text.count('<li IfModActive="Ludeon.RimWorld.%s">%s</li>' % (d, d)) != 2:
+            out.append("LoadFolders.xml does not open %s with its expansion alone, on 1.6 and on 1.7" % d)
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("act", choices=("build", "check"))
+    if ap.parse_args().act == "build":
+        print(json.dumps(build(), indent=1))
+    bad = faults()
+    print("\n".join("FAULT  " + b for b in bad) or "no fault")
+    print(dict(Counter((p.relative_to(MOD).parts[0] if p.relative_to(MOD).parts[0] != "Textures" else "Core") for p in MOD.rglob("Textures/**/*.png"))))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
