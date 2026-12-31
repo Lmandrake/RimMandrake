@@ -443,6 +443,8 @@ def route_switch(d: dict, live) -> dict | None:
         return None
     if DRY:
         return {"route": (0, "dry run: the route would go to %s" % d["to"])}
+    if AR.login_answers(d["to"])[0] is False:       # never the machine-wide switch: it would close every window for it
+        return {"route": (1, AR.note_text(AR.dead_notes()[d["to"]], "this machine"))}
     try:
         rec = AR.write_route(d["to"], "the plan's switch %s -> %s: %s" % (live, d["to"], d.get("why") or ""), by="plan")
     except (OSError, RuntimeError) as e:
@@ -500,6 +502,28 @@ def route_guard(meter: dict, plan: dict, procs_fn=None, kill=None, move_seat=Non
         rec.update({"seat": out["seat"], "errors": out["why"] or None})
         log(rec)
     return out
+
+
+def tell_dead_logins(tell=None) -> list:
+    """account_route.mend on this machine, and one Conductor log line for each dead login not told yet (the page
+    design/specs/2026-12-20-per-process-accounts/boundary.md, a-dead-login-is-told-from-each-machine). -> those told."""
+    import account_plan_machines as MS
+    import account_route as AR
+    import game_names as GN
+    state = load_state()
+    was = state.get("dead_logins_told") or {}
+    notes = AR.mend()
+    said = {a: x["at"] for a, x in notes.items() if was.get(a) == x["at"]}
+    new = [x for a, x in sorted(notes.items()) if a not in said]
+    try:
+        for x in new:
+            (tell or MS.tell_dead)(GN.machine(), x)
+            said[x["account"]] = x["at"]
+            log({"do": "dead_login", "acted": bool(x.get("to")), "live": x["account"], "to": x.get("to"), "why": x["why"]})
+    finally:
+        if said != was:
+            save_state({**load_state(), "dead_logins_told": said})
+    return new
 
 
 def move_one_seat(seats, to):
@@ -609,6 +633,10 @@ def check(decide, load_plan, dry: bool = False, now=None, meter_fn=meter_now, po
             route_guard(levelled(meter_fn(), plan.get("level_model")), plan)
         except Exception as e:  # noqa: BLE001  the guard never breaks the plan's pass
             log({"do": "route_guard", "acted": False, "why": "%s: %s" % (type(e).__name__, e)})
+        try:    # each pass: the login that the route names still works, else the route moves and it is told
+            tell_dead_logins()
+        except Exception as e:  # noqa: BLE001
+            log({"do": "dead_login", "acted": False, "why": "%s: %s" % (type(e).__name__, e)})
         resume_stopped_runs()
     return rc
 

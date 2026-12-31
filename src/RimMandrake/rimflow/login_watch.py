@@ -15,7 +15,9 @@ Each tick (schedule key `login_watch`; off when absent or enabled false):
              a timeout is no reading, and blind_alarm_n of those in a row alarm login:blind, so a changed CLI cannot
              hide an outage. confirm_n failures in a row are a dead login, so one bad process never holds the fleet.
              It reads, it never refreshes on purpose, and it runs the same command account_usage has run every 15 min
-             since the switch tooling went on HOLD.
+             since the switch tooling went on HOLD. `auth status` reads a file and says loggedIn true for a login whose
+             refresh is refused (2026-12-31, Guardian), so the Dispatcher's reader (login_obs) also asks
+             account_route.login_answers of a vault: it tests, by one use, a login whose access token has run out.
   dead       alarm login:expired:<epoch> (ledger note + Conductor log, per outage, again every alarm_every_s) naming the
              healthy logins and the exact way back; rings, recovers and role launches hold through the same gate an
              account switch uses, so dead runs stop eating the daily limits.

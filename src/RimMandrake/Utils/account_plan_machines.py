@@ -61,9 +61,19 @@ def machine_readback(alias, step=None):
 
 def guard_machine(alias, emergency_pct):
     """account_actuator.route_guard on the machine behind `alias`, by its own code and readings: the detached runs of an
-    account at or under `emergency_pct` stop (stop_resume carries them on), and one seat window moves."""
+    account at or under `emergency_pct` stop (stop_resume carries them on), and one seat window moves. Its answer holds
+    `dead_logins` (account_route.dead_notes there) while a login there is dead."""
     ok, ans = remote_step(alias, {"do": "guard", "emergency_pct": emergency_pct}, SSH_DEADLINE_S)
     return ok, (json.dumps(ans.get("guard")) if ok and isinstance(ans, dict) else ans)
+
+
+def tell_dead(name, note):
+    """One Conductor log line on this machine for a dead login of the machine `name`. Raises when it is not written."""
+    import time
+    import account_route as AR
+    import detached_helper as DH
+    import game_names as GN
+    DH.conductor_line(AR.note_text(note, GN.show_machine(name)), time.time(), head="NEEDS CONDUCTOR")
 
 
 def send_notice(alias, n):
@@ -134,15 +144,22 @@ elif a["do"] == "route":        # the account new processes start on there (per-
     import account_route as AR
     if a.get("set"):
         bad = None if a["set"] == AR.login() else AR.vault_problem(a["set"])
-        out = {"ok": False, "why": bad} if bad else {"ok": True, "route": AR.write_route(a["set"], a.get("why") or "",
-                                                                                          by="plan")}
+        ok, dead = AR.login_answers(a["set"]) if not bad and hasattr(AR, "login_answers") else (None, "")
+        if bad:
+            out = {"ok": False, "why": bad}
+        elif ok is False:
+            out = {"ok": False, "dead": True, "why": "the login of %s there is dead: %s" % (a["set"], dead)}
+        else:
+            out = {"ok": True, "route": AR.write_route(a["set"], a.get("why") or "", by="plan")}
     else:
         r = AR.read_route()
         out = {"ok": True, "route": r, "usable": bool(r) and AR.usable(r["account"]), "login": AR.login()}
 elif a["do"] == "guard":        # the end of an account there, per process (account_actuator.route_guard)
     import account_actuator as ACT
     g = ACT.route_guard(ACT.levelled(ACT.meter_now()), {"account_end": {"emergency_pct": a["emergency_pct"]}})
-    out = {"ok": True, "guard": g}
+    import account_route as AR      # the login that the route there names still works, else the route moves (mend)
+    dead = AR.mend() if hasattr(AR, "mend") else {}
+    out = {"ok": True, "guard": {**(g or {}), "dead_logins": dead} if dead else g}
 elif a["do"] == "kick":         # the continuations that waited for the switch, and the runs a stop killed there
     import left_open_continue as LOC, stop_resume as SR
     out = {"ok": True, "said": "%s; %s" % (SR.kick(plan_dir=a["plan_dir"]), LOC.kick_waiting(plan_dir=a["plan_dir"]))}
@@ -210,6 +227,8 @@ def switch_machine(alias, name, account, step=None):
                                             "why": "the account plan's switch of %s" % name}, SSH_DEADLINE_S)
     if ok:
         return True, "route: new Claude processes on %s start on %s; no window stopped" % (name, account)
+    if isinstance(ans, dict) and ans.get("dead"):       # `use` would close every window there for a login that fails
+        return False, ans.get("why")
     return fleet_machine(alias, name, account)
 
 

@@ -14,7 +14,8 @@ is a symlink to the same entry of ~/.claude, so sessions, transcripts, settings,
 every account (share()). Claude Code rewrites .credentials.json by tmp file and rename (strace, 2026-12-20), so the
 grant itself can never be a link.
 
-    account_route.py dir                  the config dir for a new process now ("" = the login); the cause on stderr
+    account_route.py dir                  the config dir for a new process now ("" = the login); the cause on stderr;
+                                          a route whose login no longer works is moved first (start())
     account_route.py show [--json]        the route, the login, and each account's processes
     account_route.py set <acct> --why ... point new processes at <acct>
     account_route.py share <acct>         link <acct>'s vault to ~/.claude now (merges its own state first)
@@ -27,6 +28,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -38,6 +40,11 @@ KEEP = (".credentials.json", ".claude.json", "backups", "capture.json")   # the 
 # And skills: Claude Code makes the folder by itself in a vault that has none, and a window that starts there has no
 # personal skill (2026-12-23: the Conductor's question-card, "Unknown skill").
 LIVE_SHARED = ("sessions", "projects", "skills")
+# Names that stand for a moment: a lock (.oauth_refresh.lock, its .owner, history.jsonl.lock) or a file being written
+# (.claude.json.tmp.48342.c74...). Never linked, never merged, and an old link to one is taken away. A link to a lock that
+# is gone can be neither taken nor made (EEXIST): 2026-12-31 on Guardian a share during a refresh of ~/.claude linked
+# .oauth_refresh.lock, and no process on system's vault could refresh its login once the access token ran out.
+PASSING_RX = re.compile(r"\.lock(\.|$)|\.tmp(\.|$)")
 LIVE_PLAN_DIR = "/mnt/d/ClaudeWork/rimmandrake/switching_plan"           # account_actuator.LIVE_OUT
 
 
@@ -166,6 +173,159 @@ def vault_problem(account: str) -> str | None:
 def usable(account: str) -> bool:
     """May a process be routed to <account> now: it is the login, or its vault holds a good login."""
     return account == login() or vault_problem(account) is None
+
+
+# ---------------------------------------------------------------- does the login of a vault still work?
+# A vault can read well (`claude auth status`: loggedIn true) while its login is dead: the access token has run out and
+# the refresh fails. 2026-12-31 on Guardian that state ended each run that started on system from 12:30 PM PST. Only a
+# use of the login shows it, so a login is tested when its access token has run out, by the switcher's own `warm` (one
+# short model call, which refreshes a good login: the first run there would have done the same).
+# budget: danger=a dead route asked by each start and each pass, about 33 s of the CLI's retries each time; evidence=that
+# budget: many starts in ten minutes wait once; a renewed credential ends the verdict at once; longest=33 s (2026-12-31)
+DEAD_REUSE_S = 600
+# budget: danger=a hung switcher holds a launch for ever; evidence=its own claude call ends at 180 s and its lock wait has
+# budget: no end; a cut test is no reading and the launch goes on; longest=33 s (Guardian, 2026-12-31)
+WARM_DEADLINE_S = 600
+
+
+def _switcher() -> str | None:
+    """claude-account; None in a test world that brings none, so no check ever refreshes a live login."""
+    if os.environ.get("RM_CLAUDE_ACCOUNT"):
+        return os.environ["RM_CLAUDE_ACCOUNT"]
+    if os.environ.get("RM_UNDER_SELFTEST") or os.environ.get("RM_DOOR_NO_LIVE_READS"):
+        return None
+    return shutil.which("claude-account") or str(Path.home() / ".local" / "bin" / "claude-account")
+
+
+def token_end(account: str) -> float | None:
+    """When the access token in <account>'s vault runs out (epoch s); None when its credential does not say."""
+    v = ((_json(vault(account) / ".credentials.json", {}) or {}).get("claudeAiOauth") or {}).get("expiresAt")
+    return v / 1000 if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 else None
+
+
+def _notes_file() -> Path | None:
+    f = route_file()
+    return f.with_name("dead_logins.json") if f else None
+
+
+def dead_notes() -> dict:
+    """-> {account: {"account", "at", "tested" (epoch), "token_end", "why", "to", "why_not"}}: each login of this machine
+    that was found dead and has not been renewed since. A refresh or a new sign-in changes the credential: its note is
+    then no longer true and is left out."""
+    d = _json(_notes_file()) if _notes_file() else None
+    return {a: x for a, x in d.items() if isinstance(x, dict) and x.get("token_end") == token_end(a)} if isinstance(
+        d, dict) else {}
+
+
+def _keep_note(account: str, **fields) -> dict:
+    f = _notes_file()
+    with open(accounts_dir() / ".dead.lock", "a") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        notes = dead_notes()
+        now = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+        notes[account] = {"account": account, "at": now, "to": None, "why_not": "", **notes.get(account, {}), **fields}
+        f.parent.mkdir(parents=True, exist_ok=True)
+        tmp = f.with_name(f.name + ".tmp")
+        tmp.write_text(json.dumps(notes, sort_keys=True))
+        os.replace(tmp, f)
+    return notes[account]
+
+
+def login_answers(account: str) -> tuple:
+    """-> (True | False | None, why): does the login in <account>'s vault still work? True without a test while its access
+    token is valid. None: no reading (the machine login, which nothing here refreshes; a network fault; no switcher), and
+    then nothing may be decided by it. False is written as a note (dead_notes)."""
+    if account == login():
+        return None, "%s is the machine login: nothing here refreshes it" % account
+    end = token_end(account)
+    if end is None:
+        return None, "%s's credential names no end of its access token" % account
+    if end > time.time() + 60:
+        return True, ""
+    old = dead_notes().get(account)
+    if old and 0 <= time.time() - (old.get("tested") or 0) < DEAD_REUSE_S:
+        return False, old["why"]
+    exe = _switcher()
+    if exe is None or route_file() is None:
+        return None, "a test world with no switcher of its own"
+    share(account)                      # takes away a link to a lock that is gone (PASSING_RX): the refresh needs the lock
+    try:
+        r = subprocess.run([exe, "--json", "warm", account], stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                           timeout=WARM_DEADLINE_S)
+        said = str(json.loads(r.stdout)["results"][account]["result"])
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError) as e:
+        return None, "the login of %s could not be tested: %s" % (account, type(e).__name__)
+    if not said.startswith("failed"):
+        return True, said
+    if said != "failed-auth":
+        return None, "the test of the login of %s ended %s: no reading" % (account, said)
+    if token_end(account) != end:       # another process renewed it during the test
+        return True, "renewed by another process"
+    why = "its access token ran out at %s and a refresh is refused (%s)" % (
+        datetime.fromtimestamp(end).astimezone().strftime("%Y-%m-%d %H:%M %Z"), said)
+    _keep_note(account, tested=time.time(), token_end=end, why=why)
+    return False, why
+
+
+def room() -> list:
+    """The accounts of the plan whose week is over its line, in the plan's order. Raises what a reader raises."""
+    import account_plan as AP
+    import account_usage as AU
+    now = time.time()
+    rules, why = AP.rules_now()
+    if rules is None:
+        raise RuntimeError(why)
+    rows = AU.read_now(now).get("accounts") or {}
+    out = []
+    for a in rules["order"]:
+        left = (AP.reading(rows.get(a) or {}, now) or {}).get("left")
+        line = (rules["accounts"].get(a) or {}).get("leave_pct_left")
+        if left is not None and line is not None and left > line and AP.closed_short_window(rows.get(a), now) is None:
+            out.append(a)
+    return out
+
+
+def _carrier(dead: str) -> tuple:
+    """-> (the account that takes the route from <dead>, "") or (None, why none does). The machine login, as for each
+    vault that cannot carry a process; with none there, the plan's next account with room whose own login works."""
+    lg = login()
+    if lg and lg != dead:
+        return lg, ""
+    if (route_file().parent / "HOLD").exists():
+        return None, "the plan's HOLD stands (%s)" % (route_file().parent / "HOLD")
+    try:
+        names = room()
+    except Exception as e:  # noqa: BLE001  could not look: nothing moves on an unknown level
+        return None, "the levels of the other accounts could not be read (%s: %s)" % (type(e).__name__, e)
+    for a in names:
+        if a != dead and vault_problem(a) is None and login_answers(a)[0] is not False:
+            return a, ""
+    return None, "no account has room and a login that works"
+
+
+def mend() -> dict:
+    """Test the login that the route names and move the route off a dead one. Run by each start (start()) and by each pass
+    of the account plan, on this machine and on each other one. -> dead_notes()."""
+    r = read_route()
+    if r and r["account"] != login() and vault_problem(r["account"]) is None:
+        dead = r["account"]
+        ok, why = login_answers(dead)
+        if ok is False:
+            to, why_not = _carrier(dead)
+            if to:
+                write_route(to, "the login of %s is dead: %s" % (dead, why), by="dead-login")
+            _keep_note(dead, to=to, why_not=why_not)
+    return dead_notes()
+
+
+def note_text(note: dict, machine: str) -> str:
+    """The line a person reads."""
+    then = ("New runs there start on %s." % note["to"] if note.get("to") else
+            "The route still names it, so new runs there FAIL (%s)." % note["why_not"] if note.get("why_not") else
+            "The plan may not route to it.")
+    return ("the login of %s on %s is dead: %s. %s Way back, on %s: `claude-account warm %s`; when it says failed-auth "
+            "again, a new sign-in: `claude-account enroll %s` (skill rimflow-operations, section 3)." % (
+                note["account"], machine, note.get("why"), then, machine, note["account"], note["account"]))
 
 
 # ---------------------------------------------------------------- processes
@@ -443,6 +603,10 @@ def share(account: str, users_fn=None) -> dict:
                 continue
             p = v / name
             target = home / name
+            if PASSING_RX.search(name):
+                if p.is_symlink():
+                    p.unlink()
+                continue
             if p.is_symlink():
                 continue
             if busy is None:
@@ -469,7 +633,7 @@ def share(account: str, users_fn=None) -> dict:
                                           (users_fn or (lambda a: census().get(a, [])))(account))):
             out["linked"].append(".claude.json mcpServers and first-run state")
         for name in sorted(os.listdir(home)):
-            if name in KEEP or name.endswith(".tmp") or ".credentials.json" in name:
+            if name in KEEP or PASSING_RX.search(name) or ".credentials.json" in name:
                 continue
             p = v / name
             if p.exists() or p.is_symlink():
@@ -584,6 +748,20 @@ def pick(run_account=None) -> dict:
     return {"account": want, "dir": str(vault(want)), "why": why}
 
 
+def start(run_account=None) -> dict:
+    """pick() for a process that starts now, after a test of the login it would start on: never on one that is known dead
+    while another account can carry it."""
+    p = pick(run_account)
+    if not p["dir"] or login_answers(p["account"])[0] is not False:
+        return p
+    if run_account and p["account"] == run_account:
+        q = start()
+        return {**q, "why": "the login of %s, which this run names, is dead; %s" % (run_account, q["why"])}
+    mend()
+    q = pick()
+    return q if q["account"] != p["account"] else {**p, "why": p["why"] + "; ITS LOGIN IS DEAD and nothing takes over"}
+
+
 _ACCOUNT_RX = re.compile(r'"accountUuid":"([0-9a-fA-F-]{36})"')    # a quoted one in a message is escaped: no match
 
 
@@ -693,7 +871,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "dir":
         try:
-            p = pick(os.environ.get(RUN_ACCOUNT))
+            p = start(os.environ.get(RUN_ACCOUNT))
         except Exception as e:  # noqa: BLE001  a launch never fails for the route: the old launch
             print("account_route: %s: %s; the machine login" % (type(e).__name__, e), file=sys.stderr)
             print("")
@@ -706,6 +884,8 @@ def main(argv=None) -> int:
             print("REFUSED: %s is not in %s" % (a.account, accounts_dir() / "accounts.tsv"))
             return 2
         bad = None if a.account == login() else vault_problem(a.account)
+        if not bad and login_answers(a.account)[0] is False:
+            bad = note_text(dead_notes()[a.account], "this machine")
         if bad:
             print("REFUSED: %s" % bad)
             return 2
@@ -728,12 +908,15 @@ def main(argv=None) -> int:
         print(json.dumps(c) if a.json else "\n".join("%s: %d (%s)" % (k, len(v), " ".join(map(str, v)))
                                                        for k, v in sorted(c.items())) or "no Claude process")
         return 0
-    info = {"route": read_route(), "login": login(), "pick": pick(), "processes": {k: len(v) for k, v in c.items()}}
+    info = {"route": read_route(), "login": login(), "pick": pick(), "processes": {k: len(v) for k, v in c.items()},
+            "dead_logins": dead_notes()}
     if a.json:
         print(json.dumps(info, indent=1))
     else:
         print("new processes: %s (%s)" % (info["pick"]["account"], info["pick"]["why"]))
         print("machine login: %s" % (info["login"] or ("none (~/.claude holds no login)" if login_blank() else "UNKNOWN")))
+        for note in dead_notes().values():
+            print("DEAD: %s" % note_text(note, "this machine"))
         print("processes by account: %s" % (", ".join("%s %d" % kv for kv in sorted(info["processes"].items())) or "none"))
     return 0
 

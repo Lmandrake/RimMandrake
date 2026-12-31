@@ -2588,7 +2588,12 @@ def login_obs(sch):
         return got["rows"]
 
     def read(store):
-        return LW.probe(claude_exe(), cfg["probe_timeout_s"], store["dir"])
+        ok, why = LW.probe(claude_exe(), cfg["probe_timeout_s"], store["dir"])
+        if ok and store["dir"] and store["account"]:    # `auth status` reads a file: only a use shows a refused refresh
+            works, cause = account_route().login_answers(store["account"])
+            if works is False:
+                return False, cause
+        return ok, why
 
     def others():
         return [dict(s, account=s["account"] or "~/.claude", reading=read(s)) for s in stores() if not s["route"]]

@@ -126,9 +126,12 @@ claude-account fleet-stop | fleet-start          # the two halves, e.g. a hard s
 - The timed pass arms, switches and disarms in one pass. If the machine was armed before the pass, it stays armed.
 - From a script, prefer `systemd-run`. Never use a shell that a window owns.
 - Let nothing else call `use`. It moves a login out of its vault, and `use` refuses while a run uses that vault.
-- **A dead login:** point new runs at a good account with `python3 src/RimMandrake/Utils/account_route.py set <acct> --why
-  "..."`, then sign the dead one in again with `claude-account enroll <acct>`. Never copy a login file from one store to
-  another (`~/.claude`, `~/.claude-accounts/<acct>`): two stores with one refresh token sign each other out.
+- **A dead login:** first run `python3 src/RimMandrake/Utils/account_route.py share <acct>` and then `claude-account warm
+  <acct>` on the machine that shows it. `renewed` means that the login works, and nobody signs in (2026-12-31: a link to a
+  refresh lock that was gone looked like a dead login). `claude auth status` proves nothing: it reads a file. Only on a
+  second `failed-auth` sign it in again with `claude-account enroll <acct>`. The route leaves a dead login by itself, and
+  `account_route.py show` names it. Never copy a login file from one store to another (`~/.claude`,
+  `~/.claude-accounts/<acct>`): two stores with one refresh token sign each other out.
 - The plan owns the machine. To go to an account, ask the plan: `./acct switch <account> --now`. To stop it:
   `./acct hold --for 2h`. A switch made with `claude-account use` is a hand switch: the plan keeps that account until
   it is finished.

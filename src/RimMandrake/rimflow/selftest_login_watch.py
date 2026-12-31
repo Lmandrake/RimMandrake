@@ -123,7 +123,8 @@ def test_other_logins():
 
 def test_the_dispatcher_probes_the_route_login():
     """The live case: ~/.claude blank, the route on lukas's vault, runs on system's vault."""
-    keep = {k: os.environ.get(k) for k in ("RM_ACCOUNTS_DIR", "RM_CLAUDE_HOME", "RM_CLAUDE_JSON", "RM_ACCOUNT_ROUTE_FILE")}
+    keep = {k: os.environ.get(k) for k in ("RM_ACCOUNTS_DIR", "RM_CLAUDE_HOME", "RM_CLAUDE_JSON", "RM_ACCOUNT_ROUTE_FILE",
+                                            "RM_CLAUDE_ACCOUNT")}
     exe, cd = D.claude_exe, None
     with tempfile.TemporaryDirectory() as d:
         try:
@@ -153,6 +154,18 @@ def test_the_dispatcher_probes_the_route_login():
             got = lo["others"]()
             check("the login that a live run uses is probed too", [(r["account"], r["reading"][0], r["pids"]) for r in got]
                   == [("system", False, [5])])
+            # 2026-12-31 on Guardian: `auth status` said loggedIn true for a login whose refresh failed (all runs 401)
+            sw = d + "/claude-account"
+            with open(sw, "w") as f:
+                f.write("#!/bin/sh\necho '{\"results\": {\"lukas\": {\"result\": \"failed-auth\"}}}'\nexit 1\n")
+            os.chmod(sw, 0o755)
+            os.environ["RM_CLAUDE_ACCOUNT"] = sw
+            for left, want in ((-60, False), (3600, True)):
+                with open(d + "/acc/lukas/.credentials.json", "w") as f:
+                    json.dump({"claudeAiOauth": {"refreshToken": "t", "expiresAt": (time.time() + left) * 1000}}, f)
+                got = D.login_obs({"login_watch": {"enabled": True}})["probe"]()
+                check("a login that reads well and whose access token ends %d s from now probes %s" % (left, want),
+                      got[0] is want and (want or "refresh is refused" in got[1]))
         finally:
             D.claude_exe = exe
             if cd:

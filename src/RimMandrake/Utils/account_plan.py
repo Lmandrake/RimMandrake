@@ -2665,7 +2665,7 @@ def dur(s):
 
 
 def push_machines(plan, f, now, account_of=None, send=None, runs_of=None, switch=None, order=None, stop=None,
-                  kick=None, carry=True, guard=None, readback=None, fleet=None) -> dict:
+                  kick=None, carry=True, guard=None, readback=None, fleet=None, tell=None) -> dict:
     """Each machine of the plan gets the plan's decision for the account that it is on, from the readings of this pass.
     -> {machine: {ok, account, state, line}}. Never raises: a machine that could not be reached is said, and its own
     gate refuses new runs once its notice is older than NOTICE_FRESH_S. With `carry` (the pass that drives, as this
@@ -2715,6 +2715,8 @@ def push_machines(plan, f, now, account_of=None, send=None, runs_of=None, switch
                 steps = [sw["line"] if sw else None, ("the Fleet windows: " + fl["line"]) if fl else None]
                 if any(steps):
                     rec["step"] = "; ".join(x for x in steps if x)
+                if prev.get("dead_logins"):
+                    rec["dead_logins"] = prev["dead_logins"]
                 write_atomic(keep, rec)
             out[name] = {"ok": bool(ok), "account": account, "state": n["state"], "drain": n["drain"],
                          "line": ("sent: " + (n["message"] or "nothing is refused")) if ok else
@@ -2728,6 +2730,8 @@ def push_machines(plan, f, now, account_of=None, send=None, runs_of=None, switch
                     "emergency_pct", 1))
                 if not gok:
                     out[name]["guard"] = "COULD NOT LOOK: the route guard there: %s" % gsaid
+                elif machine_dead_logins(name, rec, gsaid, tell or MS.tell_dead):
+                    write_atomic(keep, rec)
             if carry and ok and n["state"] == "none":
                 kok, said = kick(m["ssh"])
                 out[name]["kick"] = said if kok else "COULD NOT LOOK: left_open_continue there: %s" % said
@@ -2735,6 +2739,31 @@ def push_machines(plan, f, now, account_of=None, send=None, runs_of=None, switch
             out[name] = {"ok": False, "account": None, "state": None, "drain": None,
                          "line": "COULD NOT LOOK: %s: %s" % (type(e).__name__, e)}
     return out
+
+
+def machine_dead_logins(name, rec, said, tell) -> bool:
+    """The dead logins that the guard of the machine `name` names (account_route.dead_notes there), told once each and kept
+    in its record `rec` until that machine names them no more. -> True when rec changed. A line that was not written is
+    left out of rec, so the next pass tells it."""
+    try:
+        new = (json.loads(said) or {}).get("dead_logins") or {}
+    except (TypeError, ValueError, AttributeError):
+        new = {}
+    old, kept = rec.get("dead_logins") or {}, {}
+    for a, x in sorted(new.items()):
+        if (old.get(a) or {}).get("at") != x.get("at"):
+            try:
+                tell(name, x)
+            except Exception as e:  # noqa: BLE001  the pass goes on, and the next one tells it
+                print("the dead login of %s on %s was not told: %s: %s" % (a, name, type(e).__name__, e), file=sys.stderr)
+                continue
+        kept[a] = x
+    if kept == old:
+        return False
+    rec.pop("dead_logins", None)
+    if kept:
+        rec["dead_logins"] = kept
+    return True
 
 
 def machine_lines(plan, now) -> list:
@@ -2752,6 +2781,9 @@ def machine_lines(plan, now) -> list:
             "" if age * 60 <= NOTICE_FRESH_S else ": it now refuses new runs, could not look",
             "; the pass there: %s" % n["step"] if n.get("step") else "; its last switch: %s at %s" % (
                 n["switch"].get("line"), n["switch"].get("at")) if isinstance(n.get("switch"), dict) else ""))
+        for x in (n.get("dead_logins") or {}).values():
+            import account_route as AR
+            out.append("  DEAD: " + AR.note_text(x, GN.show_machine(name)))
     return out
 
 

@@ -103,6 +103,26 @@ as before."
   (COULD NOT LOOK, FAILED) leaves the config as it was, is one NEEDS CONDUCTOR line in the Conductor log, and never
   stops the window. 2026-12-22 8:59 PM PST on Archmagi [measured]: the Conductor's restart from lukas to system waited at
   "Do you trust this folder?", because the system vault had no entry for `/home/mandrake/rm/bench`.
+- **a-lock-or-a-half-written-file-is-never-shared.** A name that stands for a moment (`*.lock`, `*.lock.*`, `*.tmp`,
+  `*.tmp.*`: `PASSING_RX`) is never linked into a vault and never merged into `~/.claude`, and `share(A)` takes away a
+  link to one that an earlier share left, also while a process runs with A's vault. 2026-12-31 on Guardian [measured]: a
+  start at 6:49:33 AM PST ran `share` while `~/.claude` refreshed its login, and linked `.oauth_refresh.lock` into the
+  vault of system. The lock went, the link led nowhere, and no process there could take the refresh lock. When the access
+  token ran out at 12:30 PM PST every run on system ended on "401 OAuth access token has expired". `claude-account warm
+  system` read `failed-auth` with the link and `renewed` one second after the link was gone: no new sign-in was needed.
+- **a-route-never-stays-on-a-dead-login.** `login_answers(A)` says whether the login in A's vault still works. A valid
+  access token is True with no test. When it has run out, the switcher's own `claude-account warm A` uses it once (one
+  short model call, which renews a good login); only `failed-auth` is dead, and a network or rate-limit fault is no
+  reading. Each start (`start()`, behind `account_route.py dir`) and each pass of the account plan (`mend()`) tests the
+  account of the route. A dead one loses the route (`by: dead-login`) to the machine login, or, with none, to the next
+  account in the plan's order that has room and a login that works. Under the plan's HOLD, or when no account can take
+  over, the route stays and the note says that new runs fail. `account_route.py set` and the plan's switch refuse a dead
+  account, and that refusal never falls to the machine-wide `claude-account use`.
+- **a-dead-login-is-told-from-each-machine.** A dead login is kept in `dead_logins.json` beside `route.json` until its
+  credential changes (a refresh or a new sign-in). The pass on Archmagi writes one `NEEDS CONDUCTOR` line in the Conductor
+  log for each, for its own and, by the guard step of the same pass, for each other machine; a line that could not be
+  written is tried at the next pass. `./acct status` and `account_route.py show` print it while it stands. Guardian has no
+  Dispatcher and nobody reads a log there: on 2026-12-31 four launches were lost in 33 minutes and nothing said why.
 - **no-merge-under-a-live-process.** While a Claude process runs with A's vault, `share(A)` merges none of the vault's
   own entries but `sessions`, `projects` and `skills`; the route then still points new processes at the vault and says so.
 - **a-vault-in-use-shares-sessions-and-transcripts.** While a process runs with A's vault, `share(A)` still turns the
@@ -182,4 +202,10 @@ as before."
 
 ## LIMITS
 
-- none new. The route read is a file read (no timeout needed); `claude-account` calls keep the actuator's 600 s.
+- The route read is a file read (no timeout needed); `claude-account` calls keep the actuator's 600 s.
+- `WARM_DEADLINE_S` = 600 s on the test of a login. Danger: a hung switcher holds a launch for ever. A cut test is no
+  reading, and the launch goes on. Longest measured: 33 s (a dead login), 10 s (a renewed one), Guardian, 2026-12-31.
+- `DEAD_REUSE_S` = 600 s: a dead verdict is used again for ten minutes. Danger: each start and each pass waits 33 s for
+  an answer that is known. A changed credential ends the verdict at once.
+- A login that the server revokes while its access token is still valid is not seen by the test. Its runs end on a 401
+  until that token runs out (at most 8 h).

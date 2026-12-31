@@ -239,6 +239,33 @@ def t_a_vault_shares_the_state():
           and link.is_symlink() and not list(HOME.glob("settings.json.from-*")))
 
 
+def t_a_lock_or_a_half_written_file_is_never_shared():
+    """2026-12-31 on Guardian: share() ran while a refresh of ~/.claude's login held .oauth_refresh.lock, and linked it.
+    The lock went, the link stayed and led nowhere, and no process on that vault could take its own refresh lock."""
+    n = "a-lock-or-a-half-written-file-is-never-shared"
+    names = (".oauth_refresh.lock", ".oauth_refresh.lock.owner", "history.jsonl.lock", ".claude.json.tmp.48342.c744909cf291")
+    world()
+    v = ACC / "lukas"
+    for x in names:
+        (HOME / x).write_text("held by ~/.claude")
+    AR.share("lukas", users_fn=lambda a: [])
+    check(n + ": one that stands in ~/.claude gets no link in the vault",
+          not [x for x in names if os.path.lexists(v / x)], [x for x in names if os.path.lexists(v / x)])
+    check(n + ": the lasting entries are still linked", (v / "settings.json").is_symlink())
+    for x in names:
+        (HOME / x).unlink()
+        if not os.path.lexists(v / x):
+            os.symlink(HOME / x, v / x)
+    AR.share("lukas", users_fn=lambda a: [4242])
+    check(n + ": a link that an earlier share left is taken away, also while a process uses the vault",
+          not [x for x in names if os.path.lexists(v / x)], [x for x in names if os.path.lexists(v / x)])
+    os.mkdir(v / ".oauth_refresh.lock")                     # what Claude Code does: EEXIST on a link that leads nowhere
+    AR.share("lukas", users_fn=lambda a: [])
+    check(n + ": the vault's own lock stays its own and never lands in ~/.claude",
+          (v / ".oauth_refresh.lock").is_dir() and not (v / ".oauth_refresh.lock").is_symlink()
+          and not os.path.lexists(HOME / ".oauth_refresh.lock"))
+
+
 def t_the_user_mcp_servers_follow():
     n = "the-user-mcp-servers-follow"
     world()
@@ -816,6 +843,198 @@ def t_another_machine_switches_per_process():
               (out, r.stderr[-300:]))
 
 
+def dead_world(result, left_s=-60, steven=False):
+    """world() with the route on lukas, whose access token ends `left_s` from now, and a switcher whose `warm` answers
+    `result` ("renewed" also writes a new access token) and counts its calls. -> calls(): how many warms ran."""
+    world()
+    for a in ("lukas",) + (("steven",) if steven else ()):
+        (ACC / a / ".credentials.json").write_text(json.dumps({"claudeAiOauth": {
+            "refreshToken": "x", "expiresAt": (time.time() + left_s) * 1000,
+            "refreshTokenExpiresAt": (time.time() + 86400 * 30) * 1000}}))
+        (ACC / a / ".claude.json").write_text(json.dumps({"oauthAccount": {"emailAddress": EMAIL[a]}}))
+    AR.write_route("lukas", "test", by="plan")
+    log = TMP / "warms"
+    log.write_text("")
+    exe = TMP / "claude-account-warm"
+    exe.write_text("""#!%s
+import json, sys, time
+a = sys.argv[-1]
+assert sys.argv[1:3] == ["--json", "warm"], sys.argv
+open(%r, "a").write(a + "\\n")
+res = json.loads(%r)
+res = res.get(a, "renewed") if isinstance(res, dict) else res
+if res == "renewed":
+    p = %r + "/" + a + "/.credentials.json"
+    d = json.load(open(p)); d["claudeAiOauth"]["expiresAt"] = (time.time() + 28800) * 1000; json.dump(d, open(p, "w"))
+print(json.dumps({"ok": not res.startswith("failed"), "results": {a: {"result": res}}}))
+sys.exit(0 if not res.startswith("failed") else 1)
+""" % (sys.executable, str(log), json.dumps(result), str(ACC)))
+    exe.chmod(0o755)
+    os.environ["RM_CLAUDE_ACCOUNT"] = str(exe)
+    return lambda: log.read_text().split()
+
+
+def t_a_route_never_stays_on_a_dead_login():
+    """2026-12-31 on Guardian: the route stood on system, whose vault read fine (`claude auth status`: loggedIn true) and
+    whose refresh failed; each run that started there from 12:30 to 1:03 PM PST ended on a 401 and nobody was told."""
+    n = "a-route-never-stays-on-a-dead-login"
+    route = lambda: (AR.read_route() or {}).get("account")  # noqa: E731
+    try:
+        calls = dead_world("failed-auth")
+        d, why, rc = dir_cli()
+        check(n + ": the new process starts on the machine login", rc == 0 and d == "", (rc, d, why))
+        check(n + ": the route is moved there, by its own name", route() == "system"
+              and AR.read_route()["by"] == "dead-login", AR.read_route())
+        note = AR.dead_notes().get("lukas") or {}
+        check(n + ": a note names the account, where new runs go and why", note.get("to") == "system"
+              and "failed-auth" in note.get("why", ""), note)
+        check(n + ": one test, one short model call", calls() == ["lukas"], calls())
+        r = subprocess.run([sys.executable, str(HERE / "account_route.py"), "set", "lukas", "--why", "x"],
+                           capture_output=True, text=True, timeout=60)
+        check(n + ": `set` refuses the dead account and tests it no second time so soon", r.returncode == 2
+              and "REFUSED" in r.stdout and route() == "system" and calls() == ["lukas"], (r.stdout, calls()))
+        got = ACT.route_switch({"to": "lukas", "why": "test"}, "system")
+        check(n + ": the plan's switch to it fails and never falls to the machine-wide `use`", got is not None
+              and got["route"][0] == 1 and route() == "system", got)
+        cred = json.loads((ACC / "lukas" / ".credentials.json").read_text())
+        cred["claudeAiOauth"]["expiresAt"] += 1000
+        (ACC / "lukas" / ".credentials.json").write_text(json.dumps(cred))
+        check(n + ": a new sign-in or a refresh ends the note", AR.dead_notes() == {}, AR.dead_notes())
+
+        calls = dead_world("renewed")
+        d, why, _ = dir_cli()
+        check(n + ": an idle login whose access token ran out is refreshed and used", d == str(ACC / "lukas")
+              and calls() == ["lukas"] and route() == "lukas", (d, why, calls()))
+        calls = dead_world("failed-auth", left_s=3600)
+        d, _, _ = dir_cli()
+        check(n + ": a login with a valid access token is not tested", d == str(ACC / "lukas") and calls() == [],
+              (d, calls()))
+        for res in ("failed-network", "failed-rate-limit"):
+            calls = dead_world(res)
+            d, _, _ = dir_cli()
+            check(n + ": %s proves nothing about the login: the route stays" % res, d == str(ACC / "lukas")
+                  and calls() == ["lukas"] and route() == "lukas" and AR.dead_notes() == {}, (d, calls()))
+
+        dead_world("failed-auth")
+        os.environ["RM_RUN_ACCOUNT"] = "lukas"
+        AR.write_route("system", "test", by="plan")
+        d, _, _ = dir_cli()
+        check(n + ": a run named for a dead account starts on the route, and the route is not touched", d == ""
+              and AR.read_route()["by"] == "plan", (d, AR.read_route()))
+        os.environ.pop("RM_RUN_ACCOUNT")
+
+        real = AR.room
+        try:
+            dead_world({"lukas": "failed-auth"}, steven=True)
+            (HOME / ".credentials.json").write_text("{}")
+            AR.room = lambda: ["lukas", "steven"]
+            got = AR.start()
+            check(n + ": with no machine login the next account of the plan with room takes the route",
+                  got["account"] == "steven" and route() == "steven", (got, AR.read_route()))
+            dead_world("failed-auth", steven=True)
+            (HOME / ".credentials.json").write_text("{}")
+            got = AR.start()
+            check(n + ": when no account answers the route stays, and the note says that new runs fail",
+                  route() == "lukas" and AR.dead_notes()["lukas"]["to"] is None
+                  and "no account" in AR.dead_notes()["lukas"]["why_not"], AR.dead_notes())
+            dead_world({"lukas": "failed-auth"}, steven=True)
+            (HOME / ".credentials.json").write_text("{}")
+            (TMP / "out" / "HOLD").write_text("his hold")
+            AR.start()
+            check(n + ": under the plan's HOLD nothing moves; the note says so", route() == "lukas"
+                  and "HOLD" in AR.dead_notes()["lukas"]["why_not"], AR.dead_notes())
+        finally:
+            AR.room = real
+    finally:
+        os.environ.pop("RM_CLAUDE_ACCOUNT", None)
+        os.environ.pop("RM_RUN_ACCOUNT", None)
+
+
+def t_a_dead_login_is_told_from_each_machine():
+    """A following machine has no reader of its log: its note comes back with the guard step of each pass."""
+    n = "a-dead-login-is-told-from-each-machine"
+    import account_plan as AP
+    import account_plan_machines as MS
+    real_run = MS.subprocess.run
+    calls = []
+    MS.subprocess.run = lambda argv, **k: calls.append(argv) or subprocess.CompletedProcess(argv, 0, "", "")
+    try:
+        ok, said = MS.switch_machine("box-wsl", "box", "lukas",
+                                     step=lambda a, args, t: (False, {"why": "its login is dead", "dead": True}))
+        check(n + ": a machine that says the login is dead gets no `claude-account use`", not ok and not calls
+              and "dead" in said, (ok, said, calls))
+    finally:
+        MS.subprocess.run = real_run
+    try:
+        dead_world("failed-auth")
+        env = {**os.environ, "PYTHONPATH": "%s:%s" % (HERE, HERE.parent / "rimflow")}
+
+        def step(args):
+            r = subprocess.run([sys.executable, "-", json.dumps(args)], input=MS.REMOTE_STEP, capture_output=True,
+                               text=True, timeout=120, env=env, cwd=str(HERE.parents[2]))
+            return json.loads(r.stdout.split("REMOTE_STEP ")[-1]) if "REMOTE_STEP " in r.stdout else r.stderr
+        got = step({"do": "guard", "emergency_pct": 1})
+        note = ((got.get("guard") or {}).get("dead_logins") or {}).get("lukas") or {}
+        check(n + ": the guard step of a pass tests the route there, moves it and brings the note back",
+              got.get("ok") and note.get("to") == "system" and AR.read_route()["account"] == "system", got)
+        got = step({"do": "route", "set": "lukas"})
+        check(n + ": the route step there refuses the dead account by name", got.get("ok") is False
+              and got.get("dead") is True, got)
+    finally:
+        os.environ.pop("RM_CLAUDE_ACCOUNT", None)
+
+    try:
+        dead_world("failed-auth")
+        here = []
+        for _ in range(2):
+            ACT.tell_dead_logins(tell=lambda m, x: here.append((x["account"], x["to"])))
+        check(n + ": the pass on this machine moves the route and tells it once", here == [("lukas", "system")]
+              and AR.read_route()["account"] == "system", (here, AR.read_route()))
+        dead_world("renewed")
+        ACT.tell_dead_logins(tell=lambda m, x: here.append(x["account"]))
+        check(n + ": a login that works is not told", len(here) == 1, here)
+    finally:
+        os.environ.pop("RM_CLAUDE_ACCOUNT", None)
+
+    pm = AP.first_plan()
+    pm["machines"] = {"box": {"ssh": "box-wsl"}}
+    now, told = time.time(), []
+    frame = {"now": now, "live": "system", "runs": 0, "switches": [],
+             "rows": {a: {"source": "MEASURED", "week_pct_left": 60, "week_pct_used": 40,
+                          "week_resets_at": AP.iso(now + 86400 * 2), "age_min": 1, "stale": False}
+                      for a in ("system", "lukas", "steven")}}
+    note = {"system": {"account": "system", "at": "2026-12-31T12:35:00-08:00", "to": "lukas", "why": "failed-auth"}}
+
+    def one_pass(answer, t):
+        return AP.push_machines(pm, frame, t, account_of=lambda a: ("lukas", None), send=lambda a, x: (True, ""),
+                                runs_of=lambda a: ([], None), switch=lambda *a: (True, ""), carry=False,
+                                guard=lambda a, e: answer, tell=lambda m, x: told.append((m, x["account"])))
+    good = (True, json.dumps({"dead_logins": note}))
+    one_pass(good, now)
+    check(n + ": the pass tells a dead login of another machine", told == [("box", "system")], told)
+    one_pass(good, now + 300)
+    one_pass((False, "ssh timed out"), now + 600)
+    one_pass(good, now + 900)
+    check(n + ": once, also over a pass that could not look", told == [("box", "system")], told)
+    check(n + ": ./acct status names it", "login of system" in " ".join(AP.machine_lines(pm, now + 900)),
+          AP.machine_lines(pm, now + 900))
+    one_pass((True, "null"), now + 1200)
+    check(n + ": the line goes when the login works again", "login of" not in " ".join(AP.machine_lines(pm, now + 1200)))
+    one_pass(good, now + 1500)
+    check(n + ": a second death is told again", len(told) == 2, told)
+
+    def broken(m, x):
+        raise OSError("no log")
+    told.clear()
+    one_pass((True, "null"), now + 1800)
+    out = AP.push_machines(pm, frame, now + 2100, account_of=lambda a: ("lukas", None), send=lambda a, x: (True, ""),
+                           runs_of=lambda a: ([], None), switch=lambda *a: (True, ""), carry=False,
+                           guard=lambda a, e: good, tell=broken)
+    one_pass(good, now + 2400)
+    check(n + ": a line that could not be written is tried again at the next pass", out["box"]["ok"]
+          and told == [("box", "system")], (out, told))
+
+
 def t_a_seat_window_starts_in_a_trusted_folder():
     """2026-12-22 8:59 PM PST on Archmagi: the Conductor's restart from lukas to system stopped at "Do you trust this
     folder?", because the vault it moved to had no entry for its folder."""
@@ -924,6 +1143,7 @@ def main():
     t_an_unusable_vault_falls_back_to_the_login()
     t_a_seat_window_starts_in_a_trusted_folder()
     t_a_vault_shares_the_state()
+    t_a_lock_or_a_half_written_file_is_never_shared()
     t_the_user_mcp_servers_follow()
     t_a_vault_keeps_the_onboarding_state()
     t_no_merge_under_a_live_process()
@@ -941,6 +1161,8 @@ def main():
     t_an_ending_account_stops_only_its_own()
     t_one_seat_moves_at_a_time()
     t_another_machine_switches_per_process()
+    t_a_route_never_stays_on_a_dead_login()
+    t_a_dead_login_is_told_from_each_machine()
     print("%d FAIL" % len(FAILS) if FAILS else "ALL OK")
     return 1 if FAILS else 0
 
