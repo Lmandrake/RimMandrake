@@ -9,6 +9,7 @@ An animal needs a voice when the game would play nothing for it, or a sound of t
 Design: design/specs/2026-12-31-voice-booth/boundary.md. Checks: selftest_voice_booth.py.
 Exit 0 done; 1 an animal has no kind in booth_animals.txt, or a name there is no animal of ours; 2 a bad call.
 """
+import argparse
 import collections
 import json
 import os
@@ -21,6 +22,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = Path(os.environ.get("SOUND_REPO") or HERE.parents[3])
 DATA = HERE / "booth_animals.txt"
+# budget: danger=a hung git holds the build for good; longest=1 s
+CALL_S = 600
 CALLS = (("call", "Call", "It says this by itself, every minute or so."),
          ("angry", "Angry", "It says this when it attacks."),
          ("hurt", "Hurt", "It says this when it is hit."),
@@ -216,7 +219,7 @@ def picture(repo, tex, listing):
     for end in ("_east", "", "_south"):
         hit = listing.get((tex + end).lower())
         if hit:
-            raw = subprocess.run(["git", "-C", str(repo), "show", "HEAD:" + hit], capture_output=True, check=True).stdout
+            raw = subprocess.run(["git", "-C", str(repo), "show", "HEAD:" + hit], capture_output=True, check=True, timeout=CALL_S).stdout
             return Image.open(io.BytesIO(raw)).convert("RGBA")
     return None
 
@@ -228,7 +231,7 @@ def build(dest, repo=REPO):
         return 1
     dest = Path(dest)
     (dest / "pictures").mkdir(parents=True, exist_ok=True)
-    names = subprocess.run(["git", "-C", str(repo), "ls-tree", "-r", "--name-only", "HEAD", "src"], capture_output=True, text=True, check=True).stdout
+    names = subprocess.run(["git", "-C", str(repo), "ls-tree", "-r", "--name-only", "HEAD", "src"], capture_output=True, text=True, check=True, timeout=CALL_S).stdout
     listing = {m[1].lower(): m[0] for m in re.finditer(r"^src/.*?/Textures/(.*)\.png$", names, re.M)}
     bare = []
     for a in rows:
@@ -248,11 +251,13 @@ def build(dest, repo=REPO):
 
 
 def main(argv):
-    if argv[:1] == ["build"] and len(argv) == 2:
-        return build(argv[1])
-    if argv != ["list"]:
-        print(__doc__)
-        return 2
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sp = ap.add_subparsers(dest="do", required=True)
+    sp.add_parser("list")
+    sp.add_parser("build").add_argument("dest")
+    a = ap.parse_args(argv)
+    if a.do == "build":
+        return build(a.dest)
     rows, faults = animals()
     for a in rows:
         print(f"{a['id']:34} {a['kind']:9} size {a['size']:<5g} heard {a['heard']:.3f}  {a['name']}" + (f" (+{len(a['also'])})" if a["also"] else ""))

@@ -41,6 +41,8 @@ MAX_BYTES = 100_000_000
 # the browser itself refuses to send anything from this page to another address
 ONLY_HERE = "default-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; form-action 'none'; frame-ancestors 'none'"
 ALIVE_S = 300           # how often the server asks itself for the page and writes alive.json
+# budget: danger=a hung pip, git or ./sound holds a command for good; longest=34 s (the whole build)
+CALL_S = 1800
 NAME = r"[A-Za-z][A-Za-z0-9_]{0,60}"
 STAMP = r"\d{8}-\d{6}-\d{3}"
 EVENT = {"call": "Call", "angry": "Angry", "hurt": "Wounded", "death": "Death"}     # the names that the sound roster uses
@@ -340,18 +342,19 @@ def serve(folder, port):
 def env(*more):
     """The Python of the changes, with these packages too. -> its path."""
     py = ENV / "bin" / "python"
-    if not py.exists() or subprocess.run([str(py), "-c", "import " + ", ".join(["numpy", "scipy", "parselmouth", "PIL", *more])], capture_output=True).returncode:
+    if not py.exists() or subprocess.run([str(py), "-c", "import " + ", ".join(["numpy", "scipy", "parselmouth", "PIL", *more])], capture_output=True, timeout=CALL_S).returncode:
         uv = shutil.which("uv")
-        subprocess.run([uv, "venv", "-q", "--allow-existing", str(ENV)] if uv else [sys.executable, "-m", "venv", str(ENV)], check=True)
+        subprocess.run([uv, "venv", "-q", "--allow-existing", str(ENV)] if uv else [sys.executable, "-m", "venv", str(ENV)],
+                       check=True, timeout=CALL_S)
         subprocess.run([uv, "pip", "install", "-q", "--python", str(py), *NEEDS, *more] if uv else
-                       [str(py), "-m", "pip", "install", "-q", *NEEDS, *more], check=True)
+                       [str(py), "-m", "pip", "install", "-q", *NEEDS, *more], check=True, timeout=CALL_S)
     return str(py)
 
 
 def build(dest):
     dest = Path(dest).resolve()
     dest.mkdir(parents=True, exist_ok=True)
-    rc = subprocess.run([env(), str(HERE / "booth_animals.py"), "build", str(dest)]).returncode
+    rc = subprocess.run([env(), str(HERE / "booth_animals.py"), "build", str(dest)], timeout=CALL_S).returncode
     if rc:
         return rc
     for name in ("booth.py", "booth_dsp.py", "booth_page.html"):
@@ -371,10 +374,12 @@ def picks(folder, add):
         if not add:
             continue
         sound = [str(HERE.parents[3] / "sound")]
-        if subprocess.run([*sound, "show", need], capture_output=True).returncode:
+        if subprocess.run([*sound, "show", need], capture_output=True, timeout=CALL_S).returncode:
             mod = "/".join(a["file"].split("/")[:3])
-            rc |= subprocess.run([*sound, "need", "add", need, "--family", "voice", "--mod", mod, "--desc", f"{a['name']}: {call}"]).returncode
-        rc |= subprocess.run([*sound, "add", need, str(file), "--origin", "owned", "--source", f"voice booth, take {take['id']}, change {kept['key']}"]).returncode
+            rc |= subprocess.run([*sound, "need", "add", need, "--family", "voice", "--mod", mod, "--desc", f"{a['name']}: {call}"],
+                                 timeout=CALL_S).returncode
+        rc |= subprocess.run([*sound, "add", need, str(file), "--origin", "owned", "--source", f"voice booth, take {take['id']}, change {kept['key']}"],
+                             timeout=CALL_S).returncode
     print(f"{len(rows)} kept")
     return 1 if rc else 0
 
