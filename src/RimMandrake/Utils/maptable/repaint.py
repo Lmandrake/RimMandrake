@@ -772,7 +772,11 @@ def after(p, path):
     if wrong:
         raise E.Refused("%d tiles are not as the list found them (first: %d)" % (len(wrong), wrong[0][0]))
     q = p.with_tiles({t: s for t, (_, s) in tiles.items()})
-    q.regions.update({row["uniqueID"]: row for _, row in regions})
+    for was, row in regions:
+        if row is None:
+            q.regions.pop(was["uniqueID"], None)
+        else:
+            q.regions[row["uniqueID"]] = row
     return q
 
 

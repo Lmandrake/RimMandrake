@@ -159,9 +159,13 @@ Enforcement of the live promises: none, a game with pictures is needed; `prove_w
   the live game: the sheet read upside down, dark ink on the red ranges, and names cut by the seals of settlements.
 - Small signs that `RM_Marks` paints into the ground are not world objects: a name does not slide off them. `build.py` keeps the lines
   off the marked tiles of the plan instead.
-- Read live on ArchSmall, 2026-12-31 9:43 AM PST, on the build of main (`prove_world_names_live.py`, 7 of 7): 53 regions in the save and 53
-  names; 38 letters drawn with the whole globe in view; names of the game 23 with ours off and 0 with ours on; letters at camera heights
-  800, 910, 1000, 1090: 38, 38, 0, 0; a frame that lays the letters again takes 0.070 ms at most (the bar is 2.0).
+- Read live on ArchBig, 2026-12-31 11:55 AM PST (`prove_world_names_live.py`, 7 of 7), on the save `ASHKARR_ALL_LOOK_SMALL_2026-12-31`: 52
+  regions in the save and 52 names; 30 letters drawn with the whole globe in view; names of the game 23 with ours off and 0 with ours on;
+  letters at camera heights 800, 910, 1000, 1090: 30, 30, 0, 0; a frame that lays the letters again takes 0.089 ms at most (the bar is 2.0).
+  1,199 tiles carry `RUT_FallLine`, the start tile 17007 among them. 43 asteroids stand in the sky.
+- A save of the small list keeps pawns whose job belongs to a mod that is not loaded. In `ASHKARR_LOOK_MARKS_AND_ISLANDS_2026-12-31` two
+  colonists wash at a basin of Dubs Bad Hygiene; the job has no def there, and the bar of the colonists throws an error in each frame, until
+  the log is full and shows nothing more. In the all-look save the two jobs are taken out of the file, and it loads without that error.
 - What the last fresh judge still refused, with the pictures of that round (each is a choice between two harms, so none was changed):
   - A sign of a marked place can touch a letter (THE KILN from the whole globe, ASHFALL RANGE at middle height). A sign is larger on the
     screen than its tile from far out. To avoid the signs in the game too would take more great names off the whole globe.
