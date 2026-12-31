@@ -159,6 +159,9 @@ namespace RimMandrake.Biomes
         // THE LINE OF ASTEROIDS (RM_AsteroidLine.cs, his words of 2026-12-30: "They should orbit around the terminator"). New asteroids only.
         public static bool asteroidLine = true;
 
+        // A ship may land on a tile of impassable mountains (RM_LandOnPeaks.cs). Off: the game's own refusal. Applies at once.
+        public static bool landOnPeaks = true;
+
         // MARKED PLACES (RM_KnownPlaces.cs, his card of 2026-12-30: "Famous ones shown, the rest found by flying over them or landing near them both").
         // The distances are in tiles; why 5 and 3: design/specs/2026-12-30-marked-places/boundary.md. At once.
         public const float DefaultFlightReach = 5f, DefaultStandReach = 3f;
@@ -224,6 +227,7 @@ namespace RimMandrake.Biomes
             Scribe_Collections.Look(ref enabled, "enabled", LookMode.Value, LookMode.Value);
             Scribe_Values.Look(ref ownedCaravanCarriers, "ownedCaravanCarriers", true);
             Scribe_Values.Look(ref asteroidLine, "asteroidLine", true);
+            Scribe_Values.Look(ref landOnPeaks, "landOnPeaks", true);
             Scribe_Values.Look(ref placesShowAll, "placesShowAll", false);
             Scribe_Values.Look(ref placesSigns, "placesSigns", true);
             Scribe_Values.Look(ref placesFlightReach, "placesFlightReach", DefaultFlightReach);
@@ -463,6 +467,17 @@ namespace RimMandrake.Biomes
                     + "trade caravan can reach the Weeping Stones or the Stillsand, whose only pack animals they are.\n\n"
                     + "Default: on. Takes effect on the next game start (it edits faction defs while the game loads).");
                 RimMandrake.Shared.SettingsKitDrawer.ResetButton(list, () => RM_BiomesSettings.ownedCaravanCarriers = true);
+                list.GapLine();
+            }
+
+            if (string.IsNullOrWhiteSpace(searchQuery)
+                || RimMandrake.Shared.SettingsKitCore.Matches("gravship land landing impassable mountains peaks contagion", searchQuery))
+            {
+                list.CheckboxLabeled("A gravship can land on impassable mountains [now]", ref RM_BiomesSettings.landOnPeaks,
+                    "The highest peaks, such as those of the Contagion, take a ship like any other mountain. People on foot still cannot cross them: whoever "
+                    + "walks off such a map comes out on the nearest open ground and cannot walk back to the ship.\n\n"
+                    + "Off: the game refuses such a tile, as it does without this mod.\n\nDefault: on. Takes effect at once. A ship that already stands there stays.");
+                RimMandrake.Shared.SettingsKitDrawer.ResetButton(list, () => RM_BiomesSettings.landOnPeaks = true);
                 list.GapLine();
             }
 

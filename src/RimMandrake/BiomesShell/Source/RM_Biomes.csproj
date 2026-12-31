@@ -53,6 +53,7 @@
     <Compile Include="RM_PlaceSigns.cs" />
     <Compile Include="RM_AsteroidLineKernel.cs" />
     <Compile Include="RM_AsteroidLine.cs" />
+    <Compile Include="RM_LandOnPeaks.cs" />
     <Compile Include="RM_WorldSettlements.cs" />
     <Compile Include="RM_WorldZoomKernel.cs" />
     <Compile Include="RM_WorldZoom.cs" />

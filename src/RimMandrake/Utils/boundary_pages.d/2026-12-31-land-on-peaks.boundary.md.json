@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-31-land-on-peaks/boundary.md",
+  "tests": "src/RimMandrake/BiomesShell/selftest_land_on_peaks.py"
+}

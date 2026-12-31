@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- a test game only: the engine holds the whole hull of the Utinni, as the field extenders and Bigger Gravship of the full mod list do -->
+  <Operation Class="PatchOperationReplace"><xpath>Defs/ThingDef[defName="GravEngine"]/statBases/SubstructureSupport</xpath><value><SubstructureSupport>9000</SubstructureSupport></value></Operation>
+  <Operation Class="PatchOperationReplace"><xpath>Defs/ThingDef[defName="GravEngine"]/comps/li[@Class="CompProperties_SubstructureFootprint"]/radius</xpath><value><radius>56</radius></value></Operation>
+</Patch>
