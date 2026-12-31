@@ -60,7 +60,10 @@ rakatan_heads = ({li.text for li in defined[head].findall("forcedHeadTypes/li")}
 check("what lies on the head is made for a head of ours", bool(rakatan_heads) and all((n in onhead) == ("MadeForHeads" in marks[n]) for n in defs) and all((listed := [li.text for li in marks[n]["MadeForHeads"].findall("heads/li")]) and all(h in rakatan_heads for h in listed) for n in onhead))
 check("the war helm alone shuts the head in", {n for n in defs if "ClosedHelmet" in marks[n]} == {"RSW_RakatanWarHelm"} and {"Hair", "Beard", "Eyes"} <= of(defs["RSW_RakatanWarHelm"], "renderSkipFlags"))
 
-named = {(mod, c) for mod, f in [(HERE, HERE / "Defs/ThingDefs_Apparel/RSW_Garments_Rakatan.xml")] + [(RACES, f) for f in (RACES / "Defs/GeneDefs").glob("*.xml")] for c in re.findall(r'<li Class="(RimMandrake\.StarWars\.[\w.]+)"', f.read_text())}
+def classes(f):
+    """Every class of ours that a file of defs names: a Class attribute, or the text of an element (geneClass, thingClass, nodeClass)."""
+    return {s for e in ET.parse(f).getroot().iter() for s in (e.get("Class", ""), (e.text or "").strip()) if re.fullmatch(r"RimMandrake\.StarWars\.[\w.]+", s)}
+named = {(mod, c) for mod, f in [(HERE, HERE / "Defs/ThingDefs_Apparel/RSW_Garments_Rakatan.xml")] + [(RACES, f) for f in (RACES / "Defs/GeneDefs").glob("*.xml")] for c in classes(f)}
 built = {mod: b"".join(p.read_bytes() for p in mod.glob("Assemblies/*.dll")) for mod in (HERE, RACES)}
 check("every class that the defs name is in the built mod", named and all(c.rsplit(".", 1)[1].encode() in built[mod] for mod, c in named), [c for mod, c in named if c.rsplit(".", 1)[1].encode() not in built[mod]])
 
