@@ -156,10 +156,23 @@ def test_the_dispatcher_probes_the_route_login():
                   == [("system", False, [5])])
             # 2026-12-31 on Guardian: `auth status` said loggedIn true for a login whose refresh failed (all runs 401)
             sw = d + "/claude-account"
+            os.environ["RM_CLAUDE_ACCOUNT"] = sw
+            # only a refused refresh says dead: a crashed switcher or a network fault is no reading of the login
+            net = json.dumps({"results": {"lukas": {"result": "failed-network"}}})
+            for name, body in (("an unreadable reply", "echo 'Traceback: boom' >&2; exit 1"),
+                               ("failed-network", "echo '%s'; exit 1" % net)):
+                with open(d + "/acc/lukas/.credentials.json", "w") as f:
+                    json.dump({"claudeAiOauth": {"refreshToken": "t", "expiresAt": (time.time() - 60) * 1000}}, f)
+                asked = d + "/asked-" + name.split()[-1]
+                with open(sw, "w") as f:
+                    f.write("#!/bin/sh\ntouch '%s'\n%s\n" % (asked, body))
+                os.chmod(sw, 0o755)
+                got = D.login_obs({"login_watch": {"enabled": True}})["probe"]()
+                check("an ended access token and a switcher test that gives %s: asked, not read as dead" % name,
+                      os.path.exists(asked) and got[0] is not False)
             with open(sw, "w") as f:
                 f.write("#!/bin/sh\necho '{\"results\": {\"lukas\": {\"result\": \"failed-auth\"}}}'\nexit 1\n")
             os.chmod(sw, 0o755)
-            os.environ["RM_CLAUDE_ACCOUNT"] = sw
             for left, want in ((-60, False), (3600, True)):
                 with open(d + "/acc/lukas/.credentials.json", "w") as f:
                     json.dump({"claudeAiOauth": {"refreshToken": "t", "expiresAt": (time.time() + left) * 1000}}, f)
