@@ -1,0 +1,1 @@
+World map: a sign or icon that OnGUI draws lies over every mesh of the world camera, whatever the render queue of the mesh: metal seals at queue 3611 were covered by the marked-place signs. Two looks of the world map that landed on one day each passed their own live proof and still clashed; run one live proof on the merged build before you call either done.

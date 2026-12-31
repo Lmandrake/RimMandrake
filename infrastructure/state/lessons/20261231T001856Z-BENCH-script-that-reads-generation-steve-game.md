@@ -1,0 +1,1 @@
+A script that reads the generation of a Steve game's hold must take it from the CLAIMED line ('gen N'), not from the file in RIMFLOW_DRIVER_LOCK: game_instance.py env Steve1 prints no such variable, and each bridge call is then refused with DriverHeldError by one's own hold.
