@@ -7,6 +7,7 @@
 The user, 2026-12-30: "They are vital when they're needed, but they tend to outlive their usefulness and need retirement."
 So each limit says what it is, who set it, when, and when it ends, and OLD when it stands longer than OLD_DAYS or has no end.
 
+A leave line whose step says what its share is kept for (`why` begins `for <word>`) carries that word as `for`.
 Sources, each read at the call: the account plan (its leave lines, holds and pins), history.jsonl beside it (who set a line, and
 when), and the switches of the control store (`./pipe off all ...`, with or without --provider). A source that cannot be read is
 named under `could_not_look`, for the accounts it speaks of; it is never "no limit".
@@ -82,9 +83,19 @@ def added_by(hist, kind, key, entry):
     return None
 
 
-def limit(what, who, at, ends, source, now):
-    return {"what": what, "who": who or "unknown", "set_at": at, "ends": ends, "source": source,
-            "old": ends is None or (at is not None and now - at > OLD_DAYS * 86400)}
+def limit(what, who, at, ends, source, now, kept_for=None):
+    out = {"what": what, "who": who or "unknown", "set_at": at, "ends": ends, "source": source,
+           "old": ends is None or (at is not None and now - at > OLD_DAYS * 86400)}
+    if kept_for:
+        out["for"] = kept_for
+    return out
+
+
+def kept_for(step):
+    """-> the one word that says what a step's leave line keeps its share for, or None. The word is the plan's: a step whose
+    `why` begins `for <word>` (./acct step set agy why="for audio: ...") says it; the Ops screen prints it beside RES."""
+    m = re.match(r"\s*for\s+([A-Za-z][A-Za-z0-9_-]*)", str(step.get("why") or ""), re.I)
+    return m.group(1).lower() if m else None
 
 
 def _changes(plan, a, env, now):
@@ -126,7 +137,7 @@ def line_limit(plan, a, env, hist):
         low = min(ahead, default=None)
         if low and low[0] < rl["line"]:
             what += ", down to %s%% by %s" % (AP.g(low[0]), AP.datetime.fromtimestamp(low[1], AP.TZ).strftime("%a %-I %p"))
-    return limit(what, who, at, min(ends) if ends else None, "./acct plan, step %s" % s["name"], now)
+    return limit(what, who, at, min(ends) if ends else None, "./acct plan, step %s" % s["name"], now, kept_for(s))
 
 
 def stops(plan, now):

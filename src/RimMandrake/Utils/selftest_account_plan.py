@@ -3182,6 +3182,15 @@ def t_limits_name_each_limit_in_force():
     check(n + ": a line with no end is OLD", one("steven") and one("steven")["ends"] is None and one("steven")["old"], got)
     check(n + ": the floor of a Claude account and a meter's 0 are no limit", one("lukas") is None and one("codex") is None, got)
     check(n + ": text: `no limit` for lukas", re.search(r"(?m)^lukas +no limit$", AL.text(got)), AL.text(got))
+    # what a share is kept for: the step's own word, and none where the step gives none
+    check(n + ": a line with no `for` in its step has no `for`", "for" not in one("steven") and "for" not in one("system"), got)
+    acct("step", "set", "steven", "why=for audio: a part is kept for sound work", "--owner-said", "partly reserved for Audio work")
+    got2 = AL.gather(on_disk(), f, read_stops=lambda p, now: [])["accounts"]
+    check(n + ": a step whose why begins `for audio` gives its line the word audio, and changes nothing else of it",
+          got2["steven"][0].get("for") == "audio" and "for" not in got2["system"][0]
+          and {k: v for k, v in got2["steven"][0].items() if k != "for"} == one("steven"), got2)
+    check(n + ": only a why that begins with `for <word>` names it", [AL.kept_for({"why": w}) for w in (
+        "For Audio work", "from switching_plan.json", "kept for audio", "", None, "for")] == ["audio", None, None, None, None, None])
     # an undo that brings an older line back does not change who set it, nor when
     name = next(x["name"] for x in on_disk()["steps"] if x["use"] == "system")
     acct("step", "set", name, "leave=40", "--why", "an agent")
