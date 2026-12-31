@@ -271,14 +271,14 @@ def collar_tip():
 
 
 def collar_front():
-    """From the side the neckline of the plain shirt rose again before a thick neck, to a tip that stood off the throat of a Gamorrean (the film of Dec 30 2026). Its front falls away from
-    the slit to the chest; the cloth below it is drawn down with it."""
-    for b in ("Fat", "Hulk"):
+    """From the side the neckline of the plain shirt rose again before a thick neck, to a tip that stood off the throat of a Gamorrean (the film of Dec 30 2026). On the hulk its front falls
+    away from the slit to the chest; on the fat body it runs level, for his chest stands out below the chin wherever the neckline drops. The cloth below it is drawn down with it."""
+    for b, slope, grow in (("Fat", 0., 5), ("Hulk", .5, 1)):
         path = f"RM_PaintedClothes/Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic_{b}_east"
         if not there(GAME, path): continue
         im = get(GAME, path); on = np.asarray(im)[..., 3] > 128; front = int(np.flatnonzero(on.any(0))[-1]); x0 = front - 70; top = np.where(on.any(0), np.argmax(on, 0), S - 1).astype(float)
         if (np.maximum.accumulate(top[x0 - 5:front - 3]) - top[x0 - 5:front - 3]).max() <= 4: continue                                              # done before
-        x = np.arange(S); first = top[x0:x0 + 12].max(); down = np.where(x > x0, np.clip(first + .5 * (x - x0) - top, 0, None), 0.); down = N.gaussian_filter1d(down, 3); down[front + 1:] = down[front]
+        x = np.arange(S); first = top[x0:x0 + 12].max(); down = np.where(x > x0, np.clip(first + slope * (x - x0) - top, 0, None), 0.); down = N.gaussian_filter1d(N.maximum_filter1d(down, grow), 3); down[front + 1:] = down[front]
         y = np.arange(S, dtype=float); Y, X = np.mgrid[0:S, 0:S].astype(float); out = np.empty((S, S))
         for c in range(S):                                                       # the cloth at the top edge goes down so far, and less the farther below it
             t = np.clip((y - top[c]) / 80, 0, 1); out[:, c] = np.interp(y, np.maximum.accumulate(y + down[c] * (1 - t * t * (3 - 2 * t))), y)

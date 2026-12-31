@@ -812,6 +812,14 @@ static class Test
             front = int(np.flatnonzero(on.any(0))[-1]); top = np.argmax(on, 0)[front - 75:front - 3]
             self.assertLessEqual(int((np.maximum.accumulate(top) - top).max()), 4, body)
 
+    def test_the_front_of_the_plain_shirt_does_not_drop_off_a_fat_chest(self):
+        """The first cure of the stiff tip let the neckline fall away to the front: before a fat man the chest then stood out below his chin as a pale lump (judge, Dec 31 2026)."""
+        import numpy as np
+        path = Path(__file__).parent / "Textures/RM_PaintedClothes/Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic_Fat_east.png"
+        on = np.asarray(Image.open(path).convert("RGBA").resize((512, 512), Image.LANCZOS))[..., 3] > 128
+        front = int(np.flatnonzero(on.any(0))[-1]); top = np.argmax(on, 0)
+        self.assertLessEqual(int(top[front - 15] - top[front - 70]), 14)
+
     def test_the_neck_of_the_painted_hulk_stands_in_his_collars(self):
         """The far rim of a deep collar lies behind his neck, the near rim before it; a low neckline goes up to his neck from the side and nothing hangs over the edge that it had."""
         import numpy as np
