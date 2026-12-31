@@ -111,7 +111,9 @@ done
 # ended, because its run still holds it.
 CARRY_SH = """echo LINKED 1>&2
 { d exec %(container)s sh -c 'tail -c +'"$1"' -F "${RW:-/rw}/save/Logs/Player.log" 2>/dev/null'
-  if [ "$(d inspect -f '{{.State.Running}}' %(container)s 2>/dev/null)" = true ]; then echo LOG_DROPPED 1>&2; else echo GAME_ENDED 1>&2; fi
+  sleep 1       # docker writes down the end of a container a moment after the end of its reader
+  case "$(d inspect -f '{{.State.Running}} {{.State.OOMKilled}}' %(container)s 2>/dev/null)" in
+    "true "*) echo LOG_DROPPED 1>&2;; "false true") echo GAME_ENDED OUT_OF_MEMORY 1>&2;; *) echo GAME_ENDED 1>&2;; esac
 } </dev/null & t=$!
 while read -r l; do echo "$l" > "$R/lease"; done
 kill $t 2>/dev/null
@@ -313,7 +315,9 @@ class Far:
                     continue
                 return "its keeper on Archmagi ended, so it has no bridge and its log stands still; " + again
             if k.get("link") == "ended":
-                return "its game ended at %s, and nobody stopped it; %s" % (at, again)
+                why = (": its virtual machine of %s GB had no memory left, so do less in one start (each new map takes more)"
+                       % VM.split("--memory ")[1].split()[0] if "OUT_OF_MEMORY" in (k.get("why") or "") else ", and nobody stopped it")
+                return "its game ended at %s%s; %s" % (at, why, again)
             if k.get("link") == "down":
                 return "%s does not answer since %s: its bridge and its log stand still" % (MACHINE, at)
             return None
@@ -847,14 +851,16 @@ class Far:
                 link.open()
             why = link.ended()
             if why:
-                tell("down", why)
+                if "LOG_DROPPED" not in link._said():       # Nomad answers then: the next look opens the connection again
+                    tell("down", why)
                 if _by_lan(link.p.args):
                     forget_lan()
                 link.close()
             else:
                 link.beat()
                 if link.up():
-                    tell("ended" if link.game_ended() else "up")
+                    ended = link.game_ended()
+                    tell("ended" if ended else "up", ended)
             cur, problem = self.holder()
             free = 0 if problem or (cur and cur.get("generation") == ses.get("gen")) else free + 1
             if free >= 2:                   # two looks: a lock that is renewed is away from its place for a moment
@@ -905,8 +911,8 @@ class _Link:
         return said[-1] if said else "the connection ended"
 
     def game_ended(self):
-        """The container of the game does not run, while Nomad and this connection do."""
-        return "GAME_ENDED" in self._said()
+        """-> the far half's word that the container of the game does not run, while Nomad and this connection do, or None."""
+        return next((x for x in self._said() if x.startswith("GAME_ENDED")), None)
 
     def up(self):
         """Nomad runs the far half of this connection: ssh has opened the port here before that."""

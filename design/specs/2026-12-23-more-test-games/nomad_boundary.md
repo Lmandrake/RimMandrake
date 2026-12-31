@@ -67,7 +67,8 @@ The promises below say NomadH1 and hold for each of them.
   Danger: on 2026-12-31 three healthy games read "Nomad does not answer since 09:21", the time at which the ended connection had
   come up, and a worker was sent to repair them.
 - **a-held-game-that-ended-says-so.** When the container of a held game ends and nobody stopped it, `query` and `state` say within
-  one sign of life (30 s) that the game ended, and give the launch that starts it again. The hold stays the run's, and no program
+  one sign of life (30 s) that the game ended, and give the launch that starts it again. When Linux ended the game because its
+  virtual machine had no memory left, they say that (NomadH1 three times on 2026-12-31, a run that made many maps). The hold stays the run's, and no program
   starts the game for the run: the run must know that its map is gone. A keeper that died is named as the cause too.
 - **a-log-reader-that-ended-alone-is-opened-again.** When docker drops the reader of the log while the game runs, the keeper opens
   a new connection, and the log goes on at the right byte.

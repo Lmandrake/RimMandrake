@@ -114,7 +114,8 @@ a = a[2:]
 if a[0] == "ps": os.path.exists(CONT) and print("HAS nomadh" + (end_ or "1"))
 elif a[0] == "inspect":
     if not os.path.exists(CONT): sys.exit(1)
-    p = pid(); a[2] == "{{.State.Running}}" and (print("true" if p else "false"), sys.exit(0))
+    p = pid(); oom = os.path.exists(os.path.join(box, "oom")) and not p
+    a[2].startswith("{{.State.Running}}") and (print("true" if p else "false", "true" if oom else "false"), sys.exit(0))
     print("IS", "true" if p else "false", p, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
 elif a[0] == "rm": end(); os.path.exists(CONT) and os.remove(CONT)
 elif a[0] == "stop":
@@ -253,7 +254,7 @@ def fresh():
             pass
     if os.path.exists(os.path.join(INST, "nomad_answer.json")):
         os.remove(os.path.join(INST, "nomad_answer.json"))
-    for f in ("free_kb", "cache_kb", "full_at_load", "full_disk", "dead_engine", "stopped", "up", "calls.log", "ssh.log", "home/nomadh1/lease", "home/nomadh1/guard.log"):
+    for f in ("free_kb", "cache_kb", "full_at_load", "full_disk", "dead_engine", "oom", "stopped", "up", "calls.log", "ssh.log", "home/nomadh1/lease", "home/nomadh1/guard.log"):
         if os.path.exists(os.path.join(BOX, f)):
             os.remove(os.path.join(BOX, f))
     if mac()[1]:
@@ -404,9 +405,15 @@ def t_a_held_game_that_ended_says_so():
     with contextlib.redirect_stdout(out):
         N.main(["state", "NomadH1"])
     check("its game ended" in out.getvalue(), "the state command says it too", out.getvalue())
+    check("memory" not in q["line"], "a game that ended for another reason is not said to be out of memory", q["line"])
     rc, text = GI.launch("NomadH1", wait=True, wait_s=30)
     check(rc == 0 and "bridge up" in text and mac() == (True, True) and until(lambda: H1.link_words() is None),
           "the run's next launch brings it back", (rc, text, H1.link_words()))
+    # NomadH1, 2026-12-31: Linux killed the game three times in 28 minutes, and only the kernel's log in the machine said why
+    write(os.path.join(BOX, "oom"), "")
+    os.killpg(int(read(os.path.join(BOX, "container"))), signal.SIGKILL)
+    check(until(lambda: "no memory left" in GL.query("j")["line"]) and "5 GB" in GL.query("j")["line"],
+          "a game that Linux killed for its memory says so, with the size of its machine", GL.query("j")["line"])
 
 
 def t_a_log_reader_that_ended_alone_is_opened_again():
@@ -418,8 +425,9 @@ def t_a_log_reader_that_ended_alone_is_opened_again():
     check(len(pids) == 1, "one reader of the log runs", pids)
     for p in pids:
         os.kill(int(p), signal.SIGKILL)
-    n = read(log).count("\n")
-    check(until(lambda: read(log).count("\n") > n + 5), "the log grows again under the same start", read(log)[-200:])
+    n, said = read(log).count("\n"), set()
+    check(until(lambda: said.add(H1.link_words()) or read(log).count("\n") > n + 5), "the log grows again under the same start", read(log)[-200:])
+    check(not [x for x in said if x and "does not answer" in x], "and Nomad was never said to be away", said)
     check(until(lambda: H1.link_words() is None) and mac() == (True, True), "and the game was not touched", H1.link_words())
     GI.stop(name="j")
     check(read(log) == read(os.path.join(BOX, "rw/save/Logs/Player.log")) and read(log).endswith("last words\n"),
