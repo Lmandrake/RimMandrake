@@ -44,7 +44,7 @@ namespace RimMandrake.PaintedClothes
                 if (d.apparel == null) continue;
                 List<RenderSkipFlagDef> flags = d.apparel.renderSkipFlags; bool full = d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.FullHead);      // as PawnRenderTree.AdjustParms asks
                 if (flags != null ? flags.Contains(RenderSkipFlagDefOf.Hair) : full || d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.UpperHead)) hides.Add(d);
-                if (flags != null ? flags.Contains(RenderSkipFlagDefOf.Eyes) : full || d.HasModExtension<ClosedHelmet>()) shuts.Add(d);
+                if (d.HasModExtension<ClosedHelmet>() || (flags != null ? flags.Contains(RenderSkipFlagDefOf.Eyes) : full)) shuts.Add(d);
             }
             var harmony = new Harmony(Wardrobe.HarmonyId + ".hair");
             harmony.Patch(AccessTools.Method(typeof(Root), nameof(Root.Update)), postfix: new HarmonyMethod(typeof(HairUnderHats), nameof(AfterUpdate)));
@@ -80,7 +80,7 @@ namespace RimMandrake.PaintedClothes
                 if (ApparelGraphicRecordGetter.TryGetGraphicApparel(a, pawn.story.bodyType, statue, out ApparelGraphicRecord rec) && rec.graphic is Graphic_Multi) on.Add(rec.graphic);
             }
             if (on.Count == 0) return null;                                                      // a hat that draws itself in another way
-            Vector2 size = pawn.story.headType?.hairMeshSize ?? new Vector2(1.5f, 1.5f); float up = Heads.LieAsPainted(pawn) ? 0f : Heads.Shape(pawn)?.up ?? 0f;
+            Vector2 size = pawn.story.headType?.hairMeshSize ?? new Vector2(1.5f, 1.5f); float up = Heads.HatUp(new PawnDrawParms { pawn = pawn, facing = Rot4.South });
             string key = whole.path + "|" + string.Join("|", on.Select(g => g.path)) + "|" + closed + size.x + "x" + size.y + "^" + up;
             if (!looks.TryGetValue(key, out Look look))
             {

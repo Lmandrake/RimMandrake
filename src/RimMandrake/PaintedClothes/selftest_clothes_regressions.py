@@ -187,7 +187,7 @@ namespace RimWorld
     public class ApparelProperties
     {
         public object LastLayer;
-        public string wornGraphicPath;
+        public string wornGraphicPath = "";
         public List<string> wornGraphicPaths;
         public List<object> bodyPartGroups = new();
         public bool PawnCanWear(Pawn pawn, bool _) => true;
@@ -256,10 +256,16 @@ static class Test
             apparel = new ApparelProperties { LastLayer = ApparelLayerDefOf.Overhead, wornGraphicPath = "unknown", bodyPartGroups = new List<object> { BodyPartGroupDefOf.FullHead } },
             modExtensions = new List<DefModExtension> { new ClosedHelmet() }
         };
-        DefDatabase<ThingDef>.AllDefsListForReading.Add(warHelm); DefDatabase<ThingDef>.AllDefsListForReading.Add(mansHelm);
+        var ownClosed = new ThingDef
+        {
+            apparel = new ApparelProperties { LastLayer = ApparelLayerDefOf.Overhead, wornGraphicPath = "unknown", bodyPartGroups = new List<object> { BodyPartGroupDefOf.FullHead } },
+            modExtensions = new List<DefModExtension> { new ClosedHelmet() }
+        };
+        DefDatabase<ThingDef>.AllDefsListForReading.Add(warHelm); DefDatabase<ThingDef>.AllDefsListForReading.Add(mansHelm); DefDatabase<ThingDef>.AllDefsListForReading.Add(ownClosed);
         var cone = new HeadTypeDef { defName = "Cone", modExtensions = new List<DefModExtension> { new HeadShape { noHats = true, noMasks = true } } };
+        var coneByList = new HeadTypeDef { defName = "ConeByList", modExtensions = new List<DefModExtension> { new HeadShape { noHats = true, noMasks = true, madeForIt = new List<ThingDef> { ownClosed } } } };
         var horned = new HeadTypeDef { defName = "Horned", modExtensions = new List<DefModExtension> { new HeadShape { noHats = true, noMasks = true } } };
-        DefDatabase<HeadTypeDef>.AllDefsListForReading.Add(cone); DefDatabase<HeadTypeDef>.AllDefsListForReading.Add(horned);
+        DefDatabase<HeadTypeDef>.AllDefsListForReading.Add(cone); DefDatabase<HeadTypeDef>.AllDefsListForReading.Add(coneByList); DefDatabase<HeadTypeDef>.AllDefsListForReading.Add(horned);
         var head = new HeadTypeDef
         {
             modExtensions = new List<DefModExtension>
@@ -292,6 +298,7 @@ static class Test
         // The war helm of a cone goes on a cone, and from then on no closed helmet of a man does. Another odd head keeps the closed helmets.
         Pawn Of(HeadTypeDef h) => new Pawn { story = new Story { headType = h } };
         if (!Heads.Fits(warHelm.apparel, Of(cone)) || Heads.Fits(mansHelm.apparel, Of(cone)) || !Heads.Fits(mansHelm.apparel, Of(horned))) throw new Exception("the war helm of the cone");
+        if (!Heads.Fits(ownClosed.apparel, Of(coneByList)) || Heads.Fits(mansHelm.apparel, Of(coneByList))) throw new Exception("a closed helmet listed in HeadShape.madeForIt");
 
         // A garment with several pictures of its own (the slice cap) was taken for one that nobody painted, and hovered.
         pawn.apparel.WornApparel[0] = new Apparel { def = several };
@@ -315,6 +322,254 @@ static class Test
         node = (Path(__file__).parent / "Source/RM_HairUnderHat.cs").read_text()
         for word in ("colorType = PawnRenderNodeProperties.AttachmentColorType.Hair", "baseLayer = 62f", "HairUnderHatWorker : PawnRenderNodeWorker_FlipWhenCrawling"):
             self.assertIn(word, node)
+
+    def test_hair_under_hat_honors_closed_helmet_with_skip_flags_and_hat_lift(self):
+        """A ClosedHelmet with renderSkipFlags stays closed, and HairUnderHats lifts a hat shell only when Heads.HatUp actually lifts it."""
+        run = run_csharp("""
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using HarmonyLib;
+using RimMandrake.PaintedClothes;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace HarmonyLib
+{
+    public enum ArgumentType { Normal, Out }
+    public class HarmonyPatch : Attribute
+    {
+        public HarmonyPatch(Type type, string method, params Type[] args) { }
+        public HarmonyPatch(Type type, string method, Type[] args, ArgumentType[] kinds) { }
+    }
+    public class HarmonyMethod
+    {
+        public readonly MethodInfo Method;
+        public HarmonyMethod(Type type, string name) => Method = AccessTools.Method(type, name);
+    }
+    public static class AccessTools
+    {
+        public static Type TypeByName(string name) => typeof(AccessTools).Assembly.GetType(name);
+        public static MethodInfo Method(Type type, string name) =>
+            type.GetMethod(name, BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+    }
+    public class Harmony
+    {
+        public Harmony(string id) { }
+        public Harmony CreateClassProcessor(Type type) => this;
+        public void Patch() { }
+        public void Patch(MethodInfo original, HarmonyMethod prefix = null, HarmonyMethod postfix = null) { }
+    }
+}
+
+namespace UnityEngine
+{
+    public class Object { public static void Destroy(Object o) { } }
+    public struct Vector2 { public float x, y; public Vector2(float x, float y) { this.x = x; this.y = y; } }
+    public class Texture2D : Object { }
+    public class Material { public Texture2D mainTexture = new(); }
+    public class Shader { }
+    public struct Color { }
+}
+
+namespace Verse
+{
+    public class DefModExtension { }
+    public class Root { public void Update() { } }
+    public class ModContentPack { public bool IsOfficialMod; }
+    public class HeadTypeDef { public string defName; public List<DefModExtension> modExtensions; public ModContentPack modContentPack; public Vector2 hairMeshSize = new(1.5f, 1.5f); }
+    public class HairDef { public bool noGraphic; }
+    public class BodyTypeDef { }
+    public static class DefDatabase<T> { public static readonly List<T> AllDefsListForReading = new(); }
+    public struct Rot4
+    {
+        public static readonly Rot4 North = new(0), East = new(1), South = new(2);
+        private readonly int v;
+        private Rot4(int v) => this.v = v;
+        public static bool operator ==(Rot4 a, Rot4 b) => a.v == b.v;
+        public static bool operator !=(Rot4 a, Rot4 b) => a.v != b.v;
+        public override bool Equals(object o) => o is Rot4 r && r.v == v;
+        public override int GetHashCode() => v;
+    }
+    public struct PawnDrawParms { public Pawn pawn; public Rot4 facing; public ulong skipFlags; }
+    public class PawnRenderer { public Color? StatueColor; public void SetAllGraphicsDirty() { } }
+    public class PawnDrawer { public PawnRenderer renderer = new(); }
+    public class Story { public HeadTypeDef headType; public HairDef hairDef = new(); public BodyTypeDef bodyType = new(); }
+    public class ApparelTracker { public List<Apparel> WornApparel = new(); }
+    public class Thing { public ThingDef def; }
+    public class Pawn
+    {
+        public ApparelTracker apparel = new();
+        public Story story = new();
+        public PawnDrawer Drawer = new();
+        public bool Discarded;
+        public object Named(string label) => this;
+    }
+    public class ThingDef
+    {
+        public ApparelProperties apparel;
+        public bool IsApparel => apparel != null;
+        public object equippedStatOffsets;
+        public List<DefModExtension> modExtensions;
+        public T GetModExtension<T>() where T : DefModExtension => modExtensions?.OfType<T>().FirstOrDefault();
+        public bool HasModExtension<T>() where T : DefModExtension => GetModExtension<T>() != null;
+    }
+    public class Graphic
+    {
+        public string path;
+        public Shader Shader;
+        public Vector2 drawSize;
+        public Color Color, ColorTwo;
+        public Material MatAt(Rot4 side) => new();
+    }
+    public class Graphic_Multi : Graphic { }
+    public static class GraphicDatabase
+    {
+        public static T Get<T>(string path, Shader shader, Vector2 drawSize, Color c1, Color c2) where T : Graphic, new() => new() { path = path };
+    }
+    public static class ShaderDatabase { public static readonly Shader Transparent = new(), Cutout = new(); }
+    public class RenderSkipFlagDef { public ulong bit; public static explicit operator ulong(RenderSkipFlagDef d) => d.bit; }
+    public static class RenderSkipFlagDefOf { public static readonly RenderSkipFlagDef Hair = new() { bit = 1 }, Eyes = new() { bit = 2 }; }
+    [Flags] public enum RotDrawMode { Fresh = 1, Rotting = 2 }
+    public class PawnRenderNodeProperties
+    {
+        public enum AttachmentColorType { Hair }
+        public string debugLabel; public Type nodeClass, workerClass; public object parentTagDef;
+        public AttachmentColorType colorType; public RotDrawMode rotDrawMode; public float baseLayer; public bool useGraphic;
+    }
+    public static class PawnRenderNodeTagDefOf { public static readonly object Head = new(); }
+    public class PawnRenderTree { public bool ShouldAddNodeToTree(PawnRenderNodeProperties p) => true; }
+    public class PawnRenderNode { public PawnRenderNode(Pawn p, PawnRenderNodeProperties props, PawnRenderTree tree) { } public virtual Graphic GraphicFor(Pawn p) => null; }
+    public class PawnRenderNode_Hair : PawnRenderNode { public PawnRenderNode_Hair(Pawn p, PawnRenderNodeProperties props, PawnRenderTree tree) : base(p, props, tree) { } }
+    public class PawnRenderNodeWorker_FlipWhenCrawling { public virtual bool CanDrawNow(PawnRenderNode node, PawnDrawParms parms) => true; }
+    public abstract class DynamicPawnRenderNodeSetup
+    {
+        public virtual bool HumanlikeOnly => false;
+        public abstract IEnumerable<(PawnRenderNode node, PawnRenderNode parent)> GetDynamicNodes(Pawn pawn, PawnRenderTree tree);
+    }
+    public static class Log
+    {
+        public static void Warning(string message) => throw new Exception(message);
+        public static void ErrorOnce(string message, int key) => throw new Exception(message);
+    }
+    public static class FixtureExtensions
+    {
+        public static bool NullOrEmpty(this string text) => string.IsNullOrEmpty(text);
+        public static string Translate(this string text, object arg) => text;
+        public static float GetStatOffsetFromList(this object offsets, object stat) => 0f;
+    }
+}
+
+namespace RimWorld
+{
+    public class Apparel : Thing { public string WornGraphicPath => !def.apparel.wornGraphicPath.NullOrEmpty() ? def.apparel.wornGraphicPath : def.apparel.wornGraphicPaths?[0] ?? ""; }
+    public class ApparelProperties
+    {
+        public object LastLayer;
+        public string wornGraphicPath = "";
+        public List<string> wornGraphicPaths;
+        public List<object> bodyPartGroups = new();
+        public List<RenderSkipFlagDef> renderSkipFlags;
+        public bool PawnCanWear(Pawn pawn, bool _) => true;
+    }
+    public struct ApparelGraphicRecord { public Graphic graphic; public Apparel sourceApparel; public ApparelGraphicRecord(Graphic g, Apparel a) { graphic = g; sourceApparel = a; } }
+    public static class ApparelGraphicRecordGetter
+    {
+        public static bool TryGetGraphicApparel(Apparel a, BodyTypeDef b, bool statue, out ApparelGraphicRecord rec)
+        { rec = new ApparelGraphicRecord(new Graphic_Multi { path = a.WornGraphicPath, Shader = ShaderDatabase.Cutout }, a); return true; }
+    }
+    public static class ApparelLayerDefOf { public static readonly object Overhead = new(), EyeCover = new(); }
+    public static class BodyPartGroupDefOf { public static readonly object FullHead = new(), UpperHead = new(), Eyes = new(); }
+    public static class StatDefOf { public static readonly object VacuumResistance = new(); }
+    public static class EquipmentUtility { public static bool CanEquip(Thing thing, Pawn pawn, out string cantReason, bool _) { cantReason = null; return true; } }
+}
+
+namespace RimMandrake.PaintedClothes
+{
+    public class ClosedHelmet : DefModExtension { }
+    public static class PaintedPeople { public static bool Head(Pawn p) => false; }
+    public static class PaintedClothesSettings { public static bool painted = true, hatsMustFit = true, closedHelmets = true, hairUnderHats = true; }
+    public static class Wardrobe
+    {
+        public enum Painter { Unknown, Us, ItsMod }
+        public const string HarmonyId = "fixture", LogTag = "[hair fixture]", Ours = "RM_PaintedClothes/";
+        public static readonly Dictionary<string, Texture2D> Mine = new();
+        public static Painter PaintedBy(string path) => path == "painted_cap" ? Painter.ItsMod : Painter.Unknown;
+        public static bool Drawn(string path) => false;
+        public static Picture Read(Texture2D t) => new(16, 16, new byte[16 * 16 * 4]);
+        public static Texture2D Write(Picture p, string name) => new();
+        public static void RedrawAll() { }
+    }
+}
+
+static class Test
+{
+    static (bool closed, float up) Ask(Pawn p, Graphic hair)
+    {
+        HairUnderHats.Pressed(p, hair);
+        var q = (IEnumerable)typeof(HairUnderHats).GetField("asked", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
+        object last = null; foreach (object item in q) last = item;
+        Type t = last.GetType();
+        return ((bool)t.GetField("Closed").GetValue(last), (float)t.GetField("Up").GetValue(last));
+    }
+
+    static void Main()
+    {
+        var head = new HeadTypeDef { defName = "HighHead", modExtensions = new List<DefModExtension> { new HeadShape { up = 0.2f } } };
+        DefDatabase<HeadTypeDef>.AllDefsListForReading.Add(head);
+        var closedWithFlags = new ThingDef
+        {
+            apparel = new ApparelProperties
+            {
+                LastLayer = ApparelLayerDefOf.Overhead, wornGraphicPath = "closed_flags",
+                bodyPartGroups = new List<object> { BodyPartGroupDefOf.FullHead },
+                renderSkipFlags = new List<RenderSkipFlagDef> { RenderSkipFlagDefOf.Hair }
+            },
+            modExtensions = new List<DefModExtension> { new ClosedHelmet() }
+        };
+        var visorOverFace = new ThingDef
+        {
+            apparel = new ApparelProperties
+            {
+                LastLayer = ApparelLayerDefOf.Overhead, wornGraphicPath = "visor_face",
+                bodyPartGroups = new List<object> { BodyPartGroupDefOf.UpperHead, BodyPartGroupDefOf.Eyes },
+                renderSkipFlags = new List<RenderSkipFlagDef> { RenderSkipFlagDefOf.Hair }
+            }
+        };
+        var openDrawnCap = new ThingDef
+        {
+            apparel = new ApparelProperties { LastLayer = ApparelLayerDefOf.Overhead, wornGraphicPath = "drawn_cap", bodyPartGroups = new List<object> { BodyPartGroupDefOf.UpperHead } }
+        };
+        var openPaintedCap = new ThingDef
+        {
+            apparel = new ApparelProperties { LastLayer = ApparelLayerDefOf.Overhead, wornGraphicPath = "painted_cap", bodyPartGroups = new List<object> { BodyPartGroupDefOf.UpperHead } }
+        };
+        DefDatabase<ThingDef>.AllDefsListForReading.AddRange(new[] { closedWithFlags, visorOverFace, openDrawnCap, openPaintedCap });
+        Heads.Install();
+        HairUnderHats.Install();
+
+        var hair = new Graphic_Multi { path = "Long", Shader = ShaderDatabase.Cutout };
+        Pawn Wearing(ThingDef d) => new() { story = new Story { headType = head }, apparel = new ApparelTracker { WornApparel = new List<Apparel> { new() { def = d } } } };
+
+        var (closed1, up1) = Ask(Wearing(closedWithFlags), hair);
+        if (!closed1) throw new Exception("ClosedHelmet with renderSkipFlags was treated as open");
+        if (up1 != 0f) throw new Exception("ClosedHelmet shell was lifted by " + up1 + " even though Heads.HatUp is 0");
+
+        var (closed2, up2) = Ask(Wearing(visorOverFace), hair);
+        if (closed2 || up2 != 0f) throw new Exception("Unpainted overFace headgear was lifted by " + up2 + " (closed=" + closed2 + ")");
+
+        var (closed3, up3) = Ask(Wearing(openDrawnCap), hair);
+        if (closed3 || Math.Abs(up3 - 0.2f / 1.5f * HairPress.Canvas) > 0.01f) throw new Exception("Unpainted open cap lost its lift: " + up3);
+
+        var (closed4, up4) = Ask(Wearing(openPaintedCap), hair);
+        if (closed4 || up4 != 0f) throw new Exception("Painted open cap was lifted by " + up4);
+    }
+}
+""", "RM_HairUnderHat.cs", "RM_Heads.cs", "RM_HeadRules.cs", "RM_HairPress.cs", "RM_Unline.cs")
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
     def test_a_hat_that_presses_the_hair_in_one_view_only(self):
         """The slice cap covers the crown from the front and not from behind; the view without a picture showed another side, and the back of the head was bald."""
@@ -340,10 +595,27 @@ static class Test
         if (made[2] != hair) throw new Exception("no whole hair behind");
         if (HairPress.Views(all, new[] { On(band), On(band), On(band) }, false) != null) throw new Exception("a band presses hair");
         if (HairPress.Views(new[] { hair, null, hair }, new[] { On(cap), On(cap), On(cap) }, false)[1] != null) throw new Exception("a view without hair");
+        if (HairPress.Run(hair, Array.Empty<HairPress.Hat>(), 2, true) == null) throw new Exception("closed helmet with empty view");
+        if (HairPress.Run(hair, new[] { new HairPress.Hat(Block(150, 130, 240, 230)) }, 1, true) == null) throw new Exception("closed helmet empty on face side");
     }
 }
 """, "RM_HairPress.cs", "RM_Unline.cs")
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+    def test_glazed_preserves_outer_rim_colour_on_semi_transparent_edges(self):
+        """Glazing a helmet's visor must not premultiply and darken semi-transparent outer edges away from the visor."""
+        import numpy as np
+        import hats
+
+        im = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rectangle((148, 138, 364, 362), fill=(240, 240, 240, 128))
+        d.rectangle((150, 140, 362, 360), fill=(240, 240, 240, 255))
+        d.rectangle((210, 220, 302, 290), fill=(0, 0, 0, 0))
+        out, new = hats.glazed(im, "south")
+        self.assertTrue(new.any())
+        a = np.asarray(out)
+        self.assertEqual(tuple(int(v) for v in a[139, 256]), (240, 240, 240, 128))
 
     def test_between_uses_the_painted_source_body(self):
         import numpy as np

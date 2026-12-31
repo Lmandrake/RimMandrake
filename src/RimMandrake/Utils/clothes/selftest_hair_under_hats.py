@@ -99,10 +99,10 @@ class HairUnderHats(unittest.TestCase):
         for p in closed:
             for n in ("cloud", "long", "crop"):
                 made = [self.made[p, n, v] for v in VIEWS]
-                if made[0] is None: continue
+                for v, m in zip(VIEWS, made): self.assertIsNotNone(m, (p, n, v))
                 self.assertEqual(made[0].sum(), 0, (p, n, "front")); self.assertEqual(made[1][:, 256:].sum(), 0, (p, n, "before the neck"))
                 if n != "long": self.assertLess((made[2] & ~self.shell[p, "north"]).sum() + (made[1] & ~self.shell[p, "east"]).sum(), 200, (p, n))
-            nape += made and self.made[p, "long", "north"] is not None and (self.made[p, "long", "north"] & ~self.shell[p, "north"]).sum() > 1500
+            nape += (self.made[p, "long", "north"] & ~self.shell[p, "north"]).sum() > 1500
         self.assertGreater(nape, 12)
 
     def test_a_short_crop_leaves_nothing_under_a_deep_hat(self):

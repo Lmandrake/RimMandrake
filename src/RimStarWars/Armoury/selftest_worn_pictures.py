@@ -83,7 +83,11 @@ class WornPictures(unittest.TestCase):
             self.assertLess(refit.bare_front(cloth, b, faces), 400, f"{f}: chest or belly stands before it")
             if faces and b == "Hulk": continue                                               # his neck is long and bare
             jaw, back = refit.under_the_jaw(b); on = np.asarray(cloth)[..., 3] > 128; front = np.flatnonzero(on.any(0))[-1] - 12
-            for x in range(back + 40, min(front - 36, back + 100), 6): self.assertLess(np.argmax(on[:, x]), jaw[x] + 8, f"{f}: the neck shows under the jaw at {x}")
+            cols = range(back + 40, min(front - 36, back + 100), 6)
+            self.assertTrue(cols, f"{f}: cloak ends before the jaw")
+            for x in cols:
+                self.assertTrue(on[:, x].any(), f"{f}: bare column under the jaw at {x}")
+                self.assertLess(np.argmax(on[:, x]), jaw[x] + 8, f"{f}: the neck shows under the jaw at {x}")
             self.assertGreater(np.argmax(on[:, front]), jaw[front] - 40, f"{f}: the front edge runs up to the mouth like a board")
         self.assertGreater(seen, 20); self.assertEqual([p for _, p, _ in refit.eltex_robe()], [])
 

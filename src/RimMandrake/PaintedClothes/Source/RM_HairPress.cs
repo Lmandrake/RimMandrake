@@ -147,7 +147,7 @@ namespace RimMandrake.PaintedClothes
                     }
                     if (outer[y] > 30f) last = y;
                 }
-                int low = Rim; if (closed) for (int y = Rim; y < Canvas; y++) for (int d = 10; d < 60; d++) if (On(y, d)) low = y;
+                int low = Rim; if (closed) for (int y = Math.Max(0, Rim); y < Canvas; y++) for (int d = 10; d < 60; d++) if (On(y, d)) low = y;
                 Nothing = last - low < (closed ? 2 * Lock : Lock) || closed && last < BelowTheChin;
                 Soft(outer, true); Soft(inner, false);
                 for (int y = 0; y < Canvas; y++)

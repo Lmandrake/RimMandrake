@@ -265,10 +265,9 @@ def glazed(im, v, rows=None):
     ys, xs = np.nonzero(new); w = max(np.ptp(xs), 1); u = (x - xs.min()) / w + .35 * (y - ys.min()) / max(np.ptp(ys), 1)      # a soft slanting light on the upper part
     tone = tone + 34 * np.exp(-((u - .42) / .11) ** 2) * np.clip(1 - 1.4 * t, 0, 1); tone = tone * (.55 + .45 * np.clip(rim / 7, 0, 1))
     glass = np.dstack([tone * .86, tone * .97, tone * 1.12, np.full((S, S), 255.)]); under = N.binary_dilation(new, iterations=3) & ~new
-    k = N.gaussian_filter(new.astype(float), .8); out = np.zeros_like(a); al = a[..., 3:] / 255
-    base = np.where((new | under)[..., None], glass, 0); base[..., 3] = 255 * np.where(new, 1, np.where(under & (a[..., 3] > 0), 1, k))
-    out[..., :3] = a[..., :3] * al + base[..., :3] * (1 - al); out[..., 3] = np.maximum(a[..., 3], base[..., 3])
-    return Image.fromarray(out.clip(0, 255).astype(np.uint8), "RGBA"), new
+    k = N.gaussian_filter(new.astype(float), .8)
+    base = np.where((new | under)[..., None], glass, 0); base[..., 3] = 255 * np.where(new, 1, np.where(under, np.where(a[..., 3] > 0, 1, k), 0))
+    return Image.alpha_composite(Image.fromarray(base.clip(0, 255).astype(np.uint8), "RGBA"), im), new
 
 
 def hull(m):

@@ -56,10 +56,11 @@ namespace RimMandrake.PaintedClothes
                 hats.Add(d); worn[d.apparel] = d;
                 if (d.HasModExtension<ClosedHelmet>()) closed.Add(d);
                 if (d.GetModExtension<MadeForHeads>() is MadeForHeads made)
-                    foreach (KeyValuePair<HeadTypeDef, HeadShape> e in shapes) if (made.heads.Contains(e.Key.defName)) { e.Value.madeForIt.Add(d); e.Value.ownHelmet |= closed.Contains(d); }
+                    foreach (KeyValuePair<HeadTypeDef, HeadShape> e in shapes) if (made.heads.Contains(e.Key.defName)) e.Value.madeForIt.Add(d);
                 if (d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.FullHead) || d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.Eyes)) overFace.Add(d);
-                switch (Wardrobe.PaintedBy(d.apparel.wornGraphicPath ?? d.apparel.wornGraphicPaths?.FirstOrDefault())) { case Wardrobe.Painter.Us: gamesOwn.Add(d); break; case Wardrobe.Painter.ItsMod: ours.Add(d); break; }
+                switch (Wardrobe.PaintedBy(!d.apparel.wornGraphicPath.NullOrEmpty() ? d.apparel.wornGraphicPath : d.apparel.wornGraphicPaths?.FirstOrDefault())) { case Wardrobe.Painter.Us: gamesOwn.Add(d); break; case Wardrobe.Painter.ItsMod: ours.Add(d); break; }
             }
+            foreach (HeadShape s in shapes.Values) s.ownHelmet = s.madeForIt.Any(closed.Contains);
             var harmony = new Harmony(Wardrobe.HarmonyId + ".heads");
             harmony.CreateClassProcessor(typeof(HatFits)).Patch();
             harmony.CreateClassProcessor(typeof(HatFitsReason)).Patch();
