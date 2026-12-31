@@ -188,6 +188,15 @@ def t_one_sky(f):
     return bad
 
 
+def t_town_lights_give_way(f):
+    """Over the ground the lights of towns that have no town of ours come only with the orbit: they do not show under and between the seals."""
+    code = re.sub(r"//.*", "", f[CODE])
+    if "lights = !down || !RM_WorldSettlements.Drawing || RM_WorldSettlements.LightsOurs ? 1f : orbit;" in code \
+            and "float share = e.Key.clouds ? cloudShare : e.Key.shape == RM_WorldEffectDef.Shape.Towns ? lights : 1f;" in code:
+        return []
+    return ["the lights of towns show under and between the seals"]
+
+
 def t_the_rings_are_one_thing(f):
     """The disc of the C# is the disc of the shader, and the shadow has the switch of the rings."""
     code, shared = f[CODE], re.sub(r"//.*", "", f["RM_WorldFxRings.glsl"])
@@ -298,6 +307,8 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_one_sky, CODE, "down ? RM_WorldZoom.Orbit(RM_WorldZoom.Height) : 1f", "1f"),
     (t_one_sky, "rows", "<clouds>true</clouds>", ""),
     (t_one_sky, "rows", "World/RM_Clouds/Clouds", "World/RM_Clouds/Cloud"),
+    (t_town_lights_give_way, CODE, "? lights : 1f", "? 1f : 1f"),
+    (t_town_lights_give_way, CODE, "RM_WorldSettlements.LightsOurs ? 1f : orbit;", "RM_WorldSettlements.LightsOurs ? 1f : 1f;"),
     (t_the_rings_are_one_thing, CODE, "ringOuter = 2.36f", "ringOuter = 2.1f"),
     (t_the_rings_are_one_thing, "RM_WorldFxRings.glsl", "smoothstep(2.20, 2.34, r)", "smoothstep(2.20, 2.60, r)"),
     (t_the_rings_are_one_thing, "RM_WorldFxRings.glsl", "smoothstep(1.47, 1.52, r)", "smoothstep(1.20, 1.52, r)"),
@@ -410,7 +421,7 @@ def t_live_proof_exits_unmeasured():
 def main():
     f = load()
     checks = (t_every_row_is_whole, t_ships_on_and_switches, t_the_clock_and_strength_reach_each_shader, t_marks_and_names_stay_on_top,
-              t_no_undefined_ramps, t_night_only, t_no_window_over_water, t_one_sky, t_the_rings_are_one_thing,
+              t_no_undefined_ramps, t_night_only, t_no_window_over_water, t_one_sky, t_town_lights_give_way, t_the_rings_are_one_thing,
               t_clouds_seam_free_grad, t_rings_uniform_derivatives)
     bad = ([(c.__name__, w) for c in checks for w in c(f)]
            + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]

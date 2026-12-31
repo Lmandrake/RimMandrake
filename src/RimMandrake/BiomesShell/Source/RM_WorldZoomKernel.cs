@@ -38,8 +38,24 @@ namespace RimMandrake.Biomes
         /// <summary>How far two seals of one people stand apart, as a chord on a planet of radius 1. 0 close by: there every settlement has its own.</summary>
         public static double Reach(double height) => Widest * Math.Max(0.0, Math.Min(1.0, (height - ThinFrom) / (ThinMost - ThinFrom)));
 
-        /// <summary>A step of the wheel in the view from orbit that ends below the join goes back to the ground. A view that was below it already was chosen
-        /// by the button of the game, and stays until the game's own end of the orbit. busy: something in orbit is chosen, or a target is being picked.</summary>
-        public static bool BackToGround(double before, double after, bool busy) => !busy && before >= Join && after < Join;
+        /// <summary>How the ground of a place faces the camera, for the thinning of the seals: 1 from straight above, 0 at the rim. along: the cosine between the
+        /// place and the point under the camera. Above ThinMost, where Reach grows no more, it is taken as from ThinMost: the true value goes on rising with
+        /// the height, and a seal that was left out would come back on the way out.</summary>
+        public static double Faces(double along, double height)
+        {
+            double h = Math.Min(height, ThinMost) / 100.0;
+            return (h * along - 1.0) / Math.Sqrt(h * h - 2.0 * h * along + 1.0);
+        }
+
+        /// <summary>A step of the wheel in the view from orbit: true when it goes back to the ground, which a step inward that ends below the join does.
+        /// busy: something in orbit is chosen, or a target is being picked; then the orbit stays, and held remembers it, so that the first step in after that
+        /// goes back. A view below the join with nothing held was chosen by the button of the game, and stays until the game's own end of the orbit.</summary>
+        public static bool BackToGround(double before, double after, bool busy, ref bool held)
+        {
+            if (after >= Join) { held = false; return false; }
+            if (after >= before || !(held || before >= Join)) return false;
+            held = busy;
+            return !busy;
+        }
     }
 }

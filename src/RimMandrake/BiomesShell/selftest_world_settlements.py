@@ -58,6 +58,7 @@ def load():
     f["pictures"] = "\n".join(subprocess.run(["git", "-C", ROOT, "ls-files", "-co", "--exclude-standard", d], capture_output=True, text=True, check=True).stdout
                               for d in ("src/RimUtinni/UtinniPatches/Textures/World", "src/RimMandrake/TerminalBiomes/Textures/World"))
     f["factions"] = "\n".join(sorted(GAME_FACTIONS | our_factions()))
+    f["prove_zoom"] = read(os.path.join(HERE, "prove_world_zoom_live.py"))
     return f
 
 
@@ -80,11 +81,18 @@ static class P {
       if (c[0] == "town") { at.Add(new[] { D(c[2]), D(c[3]), D(c[4]) }); family.Add(c[1]); }
       else if (c[0] == "always") always.Add(new[] { D(c[1]), D(c[2]), D(c[3]) });
       else if (c[0] == "height") Console.WriteLine(string.Join(" ", new[] { RM_WorldZoomKernel.Ground(D(c[1])), RM_WorldZoomKernel.Orbit(D(c[1])), RM_WorldZoomKernel.Shrink(D(c[1])), RM_WorldZoomKernel.Reach(D(c[1])), RM_WorldZoomKernel.Leave(D(c[1]), 0), RM_WorldZoomKernel.Leave(D(c[1]), 0.5), RM_WorldZoomKernel.Leave(D(c[1]), 1) }.Select(S)));
-      else if (c[0] == "back") Console.WriteLine(RM_WorldZoomKernel.BackToGround(D(c[1]), D(c[2]), c[3] == "1"));
+      else if (c[0] == "walk") {                        // the wheel step by step: from a height, then height:busy for each step
+        double at_ = D(c[1]); bool held = false; var said = new List<string>();
+        for (int i = 2; i < c.Length; i++) {
+          if (c[i][0] == '=') { at_ = D(c[i].Substring(1)); said.Add("0"); continue; }        // the height was set without the wheel
+          string[] s = c[i].Split(':'); said.Add(RM_WorldZoomKernel.BackToGround(at_, D(s[0]), s[1] == "1", ref held) ? "1" : "0"); at_ = D(s[0]);
+        }
+        Console.WriteLine(string.Join("", said));
+      }
       else if (c[0] == "stands") {
         part = part ?? RM_KnownPlacesKernel.Part(at, family, always);
         string[] facing = c[2].Split(',');
-        Console.WriteLine("=" + string.Join(",", Enumerable.Range(0, at.Count).Where(i => RM_KnownPlacesKernel.Shows(part[i], RM_WorldZoomKernel.Reach(D(c[1])), D(facing[facing.Length == 1 ? 0 : i])) >= 0.5)));
+        Console.WriteLine("=" + string.Join(",", Enumerable.Range(0, at.Count).Where(i => RM_KnownPlacesKernel.Shows(part[i], RM_WorldZoomKernel.Reach(D(c[1])), RM_WorldZoomKernel.Faces(D(facing[facing.Length == 1 ? 0 : i]), D(c[1]))) >= 0.5)));
       }
     }
   }
@@ -94,7 +102,14 @@ CSPROJ = """<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</Out
 <Nullable>disable</Nullable><ImplicitUsings>disable</ImplicitUsings></PropertyGroup></Project>"""
 HEIGHTS = [125, 160, 180, 190, 200, 215, 230, 260, 300, 340, 380, 425, 500, 576, 620, 700, 794, 819, 850, 900, 950, 1000, 1050, 1099, 1100, 1250, 1400]
 OVER = [16882, 17011, 8735, 20791, 11909, 3638]                    # the tiles that the camera stands over: day, sand, dark, edge
-BACK = [(1130, 1099, 0, True), (1100, 1080, 0, True), (1130, 1100, 0, False), (1130, 1099, 1, False), (900, 880, 0, False), (460, 430, 0, False), (1050, 1130, 0, False)]
+WALKS = [  # (what, the height before, the steps as height:busy, at which of them the ground comes back)
+    ("a step past the join", 1130, "1099:0", "1"), ("a step from the join", 1100, "1080:0", "1"), ("a step that ends at the join", 1130, "1100:0", "0"),
+    ("busy in orbit", 1130, "1099:1", "0"), ("chosen by the button below the join", 900, "880:0", "0"), ("the button, near the end of the orbit", 460, "430:0", "0"),
+    ("a step out", 1050, "1130:0", "0"),
+    ("the asteroid let go below the join", 1200, "900:1 880:0", "01"), ("busy for two steps", 1200, "900:1 880:1 860:0", "001"),
+    ("a step out before the step in", 1200, "900:1 950:0 930:0", "001"),
+    ("out past the join forgets it", 1200, "900:1 1150:0 =900 880:0", "0000"),
+]
 SCREEN = 1368.0
 
 
@@ -120,8 +135,8 @@ def facing(at, over, height):
 
 
 def run(f, dotnet, where):
-    q = ["town %s %r %r %r" % ((n,) + v) for n, v in TOWNS] + ["always %r %r %r" % v for v in OWN] + ["height %d" % h for h in HEIGHTS] + ["back %d %d %d" % b[:3] for b in BACK]
-    q += ["stands %d 1" % h for h in HEIGHTS] + ["stands %d %s" % (h, ",".join("%.6f" % facing(v, e, h) for _, v in TOWNS)) for e in EYES for h in HEIGHTS]
+    q = ["town %s %r %r %r" % ((n,) + v) for n, v in TOWNS] + ["always %r %r %r" % v for v in OWN] + ["height %d" % h for h in HEIGHTS] + ["walk %d %s" % w[1:3] for w in WALKS]
+    q += ["stands %d 1" % h for h in HEIGHTS] + ["stands %d %s" % (h, ",".join("%.6f" % dot(v, e) for _, v in TOWNS)) for e in EYES for h in HEIGHTS]
     for name, text in (("Zoom.cs", f[KERNEL]), ("Places.cs", f[PLACES]), ("Harness.cs", HARNESS), ("Zoom.csproj", CSPROJ), ("in.txt", "\n".join(q))):
         with open(os.path.join(where, name), "w", encoding="utf-8") as h:
             h.write(text)
@@ -131,13 +146,13 @@ def run(f, dotnet, where):
         if r.returncode:
             raise RuntimeError("dotnet %s exited %d: %s" % (cmd[0][:5], r.returncode, (r.stdout + r.stderr)[-1500:]))
     out = [l.strip() for l in r.stdout.replace("\r", "").split("\n") if l.strip()]
-    n, b = len(HEIGHTS), len(BACK)
+    n, b = len(HEIGHTS), len(WALKS)
     if len(out) != n + b + n + n * len(EYES):
         raise RuntimeError("the kernel gave %d answers to %d questions" % (len(out), n + b + n + n * len(EYES)))
     say = [[float(x) for x in l.split()] for l in out[:n]]
     stands = [dict(zip(HEIGHTS, ([int(x) for x in l[1:].split(",") if x] for l in out[at:at + n]))) for at in range(n + b, len(out), n)]
     return dict({k: dict(zip(HEIGHTS, (v[i] for v in say))) for i, k in enumerate(("ground", "orbit", "shrink", "reach", "first", "middle", "last"))},
-                back=[l == "True" for l in out[n:n + b]], flat=stands[0], seen=stands[1:])
+                walks=out[n:n + b], flat=stands[0], seen=stands[1:])
 
 
 def wide(h):
@@ -201,9 +216,28 @@ def k_seals_shrink_and_thin(k):
     return bad
 
 
+def k_seals_only_go(k):
+    """seals-shrink-and-thin: on the way out none comes. Asked of each camera, while the seals have not all left: a seal that was wholly on the planet and
+    left out at one height does not stand at a greater one. One nearer the rim than that is not drawn, and comes as the planet shows more of itself."""
+    bad, focal = [], SCREEN / 2 / math.tan(math.radians(10))
+    for e, seen in zip(EYES, k["seen"]):
+        for a, b in zip(HEIGHTS, HEIGHTS[1:]):
+            if b >= 1000:
+                break
+            disc = focal * math.tan(math.asin(100 / a))
+            r = 0.037 * SCREEN / 2 * k["shrink"][a] * (0.4 + 0.6 * k["ground"][a])
+            for i in set(seen[b]) - set(seen[a]):
+                v = TOWNS[i][1]
+                deg = max(-1.0, min(1.0, dot(v, e)))
+                spot = focal * 100 * math.sqrt(1 - deg * deg) / (a - 100 * deg)
+                if facing(v, e, a) > 0 and (disc - spot) / r >= 1.2:
+                    bad.append("from the height %d to %d the seal of settlement %d comes, %.2f toward the camera" % (a, b, i, facing(v, e, b)))
+    return bad
+
+
 def k_one_join(k):
     """one-join: the wheel comes back where it went; what the button chose below that height stays."""
-    bad = ["a step from %d to %d%s: %s" % (b[0], b[1], ", busy in orbit" if b[2] else "", said) for b, said in zip(BACK, k["back"]) if said != b[3]]
+    bad = ["%s (from %d, %s): the ground came back at %s, wanted %s" % (w[:3] + (said, w[3])) for w, said in zip(WALKS, k["walks"]) if said != w[3]]
     o = k["orbit"]
     if o[1100] != 1 or o[1000] != 0 or not 0 < o[1050] < 1:
         bad.append("what belongs to the orbit does not come before the change of layer")
@@ -262,7 +296,7 @@ def t_seals_apart_and_inside(f):
     rim = re.search(r"t\.near = Smooth\((-?[\d.]+)f, ([\d.]+)f, \(disc - t\.spot\.magnitude\) / Radius\(t\)\);", place)
     if not rim or float(rim[1]) < 0 or float(rim[2]) < 1 or not re.search(r"t\.seal = share \* t\.near \*", place):
         bad.append("a seal may hang over the rim")
-    if "RM_KnownPlacesKernel.Shows(t.parts, reach, Vector3.Dot(t.at, -d.normalized))" not in place or "reach = RM_WorldZoomKernel.Reach(far)" not in place:
+    if "RM_KnownPlacesKernel.Shows(t.parts, reach, RM_WorldZoomKernel.Faces(Vector3.Dot(t.at, toward), far))" not in place or "reach = RM_WorldZoomKernel.Reach(far)" not in place:
         bad.append("the seals do not thin out toward the rim, where they would crowd")
     if not re.search(r"on = 1\.0 - smoothstep\(vWind\.w - [\d.]+, vWind\.w \+ 0\.0\d, length\(q - vWind\.yz\)\);\s*light \+= on \*", bare(f[SEAL])):
         bad.append("the glow of a seal goes on past the planet")
@@ -298,10 +332,12 @@ def t_one_height_one_view(f):
 def t_one_join(f):
     """The kernel half is k_one_join."""
     z, bad = bare(f[ZOOM]), []
-    if "RM_WorldZoomKernel.BackToGround(__state.wanted, after, busy)" not in z or "PlanetLayer.Selected = ground;" not in z or "RM_WorldZoom.Patch(harmony);" not in f[LOOK]:
+    if "RM_WorldZoomKernel.BackToGround(__state.wanted, after, busy, ref held)" not in z or "PlanetLayer.Selected = ground;" not in z or "RM_WorldZoom.Patch(harmony);" not in f[LOOK]:
         bad.append("the wheel does not come back at the height where it went")
-    if "!Prefs.ZoomSwitchWorldLayer" not in z or "after >= __state.wanted" not in z:
-        bad.append("it acts against the player's own switch of the game, or with no turn of the wheel")
+    if "if (!Prefs.ZoomSwitchWorldLayer || Current.ProgramState != ProgramState.Playing) return;" not in z:
+        bad.append("it acts against the player's own switch of the game")
+    if not re.search(r"if \(now != heldIn \|\|[^;]*\) heldIn = null;.*if \(now != was\).*bool held = heldIn == was;.*ref held\);\s*heldIn = held \? was : null;", z, re.S):
+        bad.append("a refused crossing is not remembered, or outlives a change of layer")
     if not re.search(r"d\.altitude = camera - layer\.ExtraCameraAltitude;.*decay\(d\) = layer\.ExtraCameraAltitude - offset\(d\);\s*lastLayer\(d\) = layer;", z, re.S) \
             or "camera = __instance.altitude + offset(__instance) + decay(__instance)" not in z:
         bad.append("the camera jumps at the change of layer")
@@ -309,8 +345,11 @@ def t_one_join(f):
         bad.append("the clouds come at once with the change of layer")
     m, reset = f[MOD], f[MOD].split("public static void ResetWorldLook()")[1].split("}")[0]
     if "public static bool worldZoomJoined = true;" not in m or '"worldZoomJoined", true);' not in m or "worldZoomJoined = true;" not in reset \
-            or not re.search(r"CheckboxLabeled\([^;]*ref RM_BiomesSettings\.worldZoomJoined", m) or "!RM_BiomesSettings.worldZoomJoined) return;" not in z:
+            or not re.search(r"CheckboxLabeled\([^;]*ref RM_BiomesSettings\.worldZoomJoined", m) or "if (!RM_BiomesSettings.worldZoomJoined) return;" not in z:
         bad.append("it has no switch that ships on, is saved and is reset")
+    words = re.search(r'Matches\("(world map look[^"]*)", searchQuery\)', m)
+    if not words or not {"zoom", "wheel"} <= set(words.group(1).split()):
+        bad.append("a search for zoom or wheel hides the switch of the zoom")
     return bad
 
 
@@ -479,6 +518,23 @@ def t_the_hide_button_places_again(f):
     return [] if seen else ["a press of the button that hides the icons does not place the seals again"]
 
 
+def t_live_zoom_row(f):
+    """The row of the live proof of the zoom that reads seals-shrink-and-thin, asked about walks made here: it fails when a seal comes back on the way out."""
+    proof = {"__file__": os.path.join(HERE, "prove_world_zoom_live.py"), "__name__": "zoom_proof"}
+    exec(compile(f["prove_zoom"], proof["__file__"], "exec"), proof)
+
+    def walk(*steps):
+        return [{"way": "out", "height": h, "seals": len(o) + 1, "others": o} for h, o in steps]
+    said = (("seals that only go", walk((600, [1, 2, 3]), (700, [1, 2]), (1050, [])), True),
+            ("the same count of another seal", walk((600, [1, 2, 3]), (700, [1, 4]), (1050, [])), False),
+            ("10, 6 and 12 seals", walk((600, list(range(10))), (700, list(range(6))), (800, list(range(12))), (1050, [])), False),
+            ("a seal that comes below the whole globe", walk((300, [1]), (500, [1, 2]), (600, [1, 2]), (1050, [])), True))
+    bad = ["%s: the row says %s" % (what, "PASS" if not ok else "FAIL") for what, w, ok in said if proof["shrink_and_thin"](w, (0, 0))[1] is not ok]
+    if '"others": sorted(t for t, s in stand.items() if not s[0] and s[1] > 0.05),' not in f["prove_zoom"] or 'row("seals-shrink-and-thin", *shrink_and_thin(walk, ' not in f["prove_zoom"]:
+        bad.append("the walk does not keep the seals of others, or the row is not read from them")
+    return bad
+
+
 def t_dll_built_from_source():
     rows_ = [l.split() for l in read(DLL + ".srchash").splitlines() if l.strip()]
     with open(DLL, "rb") as fh:
@@ -494,6 +550,9 @@ def t_dll_built_from_source():
 
 
 MUTANTS = (  # (the check that must go red, file, old, new)
+    (t_live_zoom_row, "prove_zoom", " and not back)", ")"),
+    (t_live_zoom_row, "prove_zoom", "if q[\"height\"] >= least and", "if False and"),
+    (t_live_zoom_row, "prove_zoom", "\"others\": sorted(t for t, s", "\"others\": sorted(0 for t, s"),
     (t_every_settlement_is_seen, CODE, "if (!__result && Ours(worldObject)) __result = true;", ""),
     (t_every_settlement_is_seen, CODE, "RM_BiomesSettings.worldSettlements && ready", "RM_BiomesSettings.worldSettlements"),
     (t_every_settlement_is_seen, CODE, "ready = false; tellGame = true;", "tellGame = true;"),
@@ -502,7 +561,8 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_seals_apart_and_inside, CODE, "Quad(from, right, up, t, t.spot, Shape(t),", "Quad(from, right, up, t, t.spot * 0.9f, Shape(t),"),
     (t_seals_apart_and_inside, CODE, "t.near = t.seal = 0f;", "t.near = t.seal = 0f; t.spot += Vector2.one;"),
     (t_seals_apart_and_inside, CODE, "t.near = Smooth(0.2f, 1.2f,", "t.near = Smooth(-1f, 0.2f,"),
-    (t_seals_apart_and_inside, CODE, "RM_KnownPlacesKernel.Shows(t.parts, reach, Vector3.Dot(t.at, -d.normalized))", "RM_KnownPlacesKernel.Shows(t.parts, reach, 1.0)"),
+    (t_seals_apart_and_inside, CODE, "RM_WorldZoomKernel.Faces(Vector3.Dot(t.at, toward), far)", "1.0"),
+    (t_seals_apart_and_inside, CODE, "RM_WorldZoomKernel.Faces(Vector3.Dot(t.at, toward), far)", "Vector3.Dot(t.at, -d.normalized)"),
     (t_seals_shrink_and_thin, CODE, "* (float)RM_WorldZoomKernel.Shrink(far);", ";"),
     (t_seals_shrink_and_thin, CODE, LEAVES, ";"),
     (t_seals_shrink_and_thin, CODE, "t.turn = t.s.Tile.tileId * 0.6180339887498949 % 1.0;", ""),
@@ -514,12 +574,15 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_one_height_one_view, CODE, "float far = from.magnitude, marks", "float far = Find.WorldCameraDriver.altitude, marks"),
     (t_one_height_one_view, PLACES, "FadeSeconds = 0.2,", "FadeSeconds = 2.0,"),
     (t_one_join, ZOOM, "PlanetLayer.Selected = ground;", ""),
-    (t_one_join, ZOOM, "after >= __state.wanted || !Prefs.ZoomSwitchWorldLayer ||", "after >= __state.wanted ||"),
+    (t_one_join, ZOOM, "if (!Prefs.ZoomSwitchWorldLayer || Current", "if (Current"),
+    (t_one_join, ZOOM, "now != heldIn || ", ""),
+    (t_one_join, ZOOM, "heldIn = held ? was : null;", ""),
+    (t_one_join, MOD, "rocks zoom wheel", "rocks"),
     (t_one_join, ZOOM, "lastLayer(d) = layer;", ""),
     (t_one_join, FX, "Mathf.SmoothDamp(cloudShare, orbit,", "Mathf.SmoothDamp(cloudShare, down ? 0f : 1f,"),
     (t_one_join, LOOK, "RM_WorldZoom.Patch(harmony);", ""),
     (t_one_join, MOD, '"worldZoomJoined", true);', '"worldZoomJoined", false);'),
-    (t_one_join, ZOOM, "|| !RM_BiomesSettings.worldZoomJoined) return;", ") return;"),
+    (t_one_join, ZOOM, "if (!RM_BiomesSettings.worldZoomJoined) return;", ""),
     (t_seals_apart_and_inside, SEAL, "light += on * ", "light += "),
     (t_others_stay, CODE, "!__result && Ours(worldObject)", "!__result"),
     (t_others_stay, CODE, "__result != 0f && Ours(wo)", "__result != 0f"),
@@ -587,9 +650,13 @@ KERNEL_MUTANTS = (  # (the check that must go red, file, old, new)
     (k_seals_shrink_and_thin, KERNEL, "Widest = 0.7", "Widest = 0.35"),
     (k_seals_shrink_and_thin, KERNEL, "FadeFrom = 820.0", "FadeFrom = 999.0"),
     (k_seals_shrink_and_thin, KERNEL, "LeaveFrom + turn * (FadeGone - LeaveOver - LeaveFrom)", "LeaveFrom"),
-    (k_one_join, KERNEL, "!busy && before >= Join && after < Join", "before >= Join && after < Join"),
-    (k_one_join, KERNEL, "before >= Join && after < Join", "after < Join"),
-    (k_one_join, KERNEL, "before >= Join && after < Join", "after < 425.0"),
+    (k_seals_only_go, KERNEL, "Math.Min(height, ThinMost) / 100.0", "height / 100.0"),
+    (k_one_join, KERNEL, "return !busy;", "return true;"),
+    (k_one_join, KERNEL, "!(held || before >= Join)", "false"),
+    (k_one_join, KERNEL, "!(held || before >= Join)", "before < Join"),
+    (k_one_join, KERNEL, "held = busy;", "held = false;"),
+    (k_one_join, KERNEL, "{ held = false; return false; }", "return false;"),
+    (k_one_join, KERNEL, "if (after >= Join)", "if (after >= 425.0)"),
     (k_one_join, KERNEL, "(height - FadeGone) / (Join - FadeGone)", "height - Join"),
 )
 
@@ -605,10 +672,10 @@ def main():
     os.makedirs(scratch, exist_ok=True)
     where = tempfile.mkdtemp(prefix="worldzoom_", dir=scratch)
     atexit.register(shutil.rmtree, where, ignore_errors=True)
-    on_kernel = (k_one_stands_for_its_neighbours, k_seals_apart, k_seals_shrink_and_thin, k_one_join)
+    on_kernel = (k_one_stands_for_its_neighbours, k_seals_apart, k_seals_shrink_and_thin, k_seals_only_go, k_one_join)
     checks = (t_every_settlement_is_seen, t_seals_apart_and_inside, t_seals_shrink_and_thin, t_one_height_one_view, t_one_join, t_others_stay, t_signs_beside_the_seals, t_lit_once, t_the_click_finds_the_picture, t_town_or_seal, t_dark_behind_the_hologram, t_own_is_marked,
               t_a_row_is_whole, t_the_shaders_are_whole, t_over_and_under, t_ships_on_and_switches,
-              t_the_hide_button_places_again)
+              t_the_hide_button_places_again, t_live_zoom_row)
     k = run(f, dotnet, where)
     bad = [(c.__name__, w) for c in on_kernel for w in c(k)] + [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
     if not bad:

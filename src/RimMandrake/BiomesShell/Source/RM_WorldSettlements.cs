@@ -486,7 +486,7 @@ namespace RimMandrake.Biomes
                 if (t.depth <= 1f || Vector3.Dot(t.at, toward) <= rim) { t.faded = -1.0; continue; }                    // behind the planet
                 t.spot = new Vector2(Vector3.Dot(d, right), Vector3.Dot(d, up)) / t.depth * focal;
                 t.near = Smooth(0.2f, 1.2f, (disc - t.spot.magnitude) / Radius(t));                                  // at the rim it goes: each is wholly on the planet
-                double stands = t.ring ? 1.0 : marks <= 0f ? 0.0 : RM_KnownPlacesKernel.Shows(t.parts, reach, Vector3.Dot(t.at, -d.normalized));
+                double stands = t.ring ? 1.0 : marks <= 0f ? 0.0 : RM_KnownPlacesKernel.Shows(t.parts, reach, RM_WorldZoomKernel.Faces(Vector3.Dot(t.at, toward), far));
                 t.faded = RM_KnownPlacesKernel.Fade(t.faded, stands, step);
                 fading |= t.faded > 0.0 && t.faded < 1.0;
                 float share = t.built ? sealShare : 1f;

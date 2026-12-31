@@ -152,7 +152,8 @@ class Bench:
             at = V[s["tile"]]; d = at * R - eye; depth = -float(d @ n)
             if float(at @ n) <= rim: continue
             spot = np.array([d @ right, d @ up]) / depth * focal; p = s["p"]; mine = s["name"] in own; bare = p in blank
-            lit = .5 + .5 * at[0]; share = 1.0 if mine or bare else seal; size = own_px if mine else px; faces = -float(at @ d) / float(np.linalg.norm(d))
+            lit = .5 + .5 * at[0]; share = 1.0 if mine or bare else seal; size = own_px if mine else px
+            along, high = float(at @ n), min(alt, zoomed("ThinMost")) / R; faces = (high * along - 1) / math.sqrt(high * high - 2 * high * along + 1)      # RM_WorldZoomKernel.Faces
             stands = mine or reach <= 0 or part[id(s)] * faces / reach >= 1.075
             turn = s["tile"] * 0.6180339887498949 % 1.0; goes = zoomed("LeaveFrom") + turn * (zoomed("FadeGone") - zoomed("LeaveOver") - zoomed("LeaveFrom"))
             m = smooth(.2, 1.2, (disc - float(np.linalg.norm(spot))) / size)

@@ -38,6 +38,21 @@ ALL = 0.9                                                  # the part of the pic
 SETTLE_S = 20.0                                            # danger: a camera that never stops holds the proof. It stops in under 2 s.
 
 
+def came_back(walk, least=576):
+    """(height, tiles) for each step of the way out, from the height `least` on, at which a seal of another people stands that did not stand a step before."""
+    w = [p for p in walk if p["way"] == "out"]
+    return [(q["height"], sorted(set(q["others"]) - set(p["others"]))) for p, q in zip(w, w[1:]) if q["height"] >= least and set(q["others"]) - set(p["others"])]
+
+
+def shrink_and_thin(walk, widths):
+    """The row seals-shrink-and-thin from the steps of the walk: what it says, and whether it holds. widths: of the seals at the heights 420 and 794."""
+    globe = [p for p in walk if p["way"] == "out" and p["height"] >= 576]
+    few, far = max(p["seals"] for p in globe), max(p["seals"] for p in walk if p["way"] in ("out", "in") and p["height"] >= 1000)
+    back = came_back(walk)
+    return ("whole globe: at most %d seals; on the way out %s; come back on the way out: %s; from 1000 on at most %d; width at 420 %.0f, at 794 %.0f"
+            % ((few, [p["seals"] for p in globe], back or "none", far) + tuple(widths)), 1 < few <= FEW and far <= 1 and not back)
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--game", required=True)
@@ -91,6 +106,7 @@ def main():
                 layer, height = settle()
                 stand = seals() if note else {}
                 walk.append({"way": way, "layer": layer, "height": round(height, 1), "own": any(s[0] and s[1] > 0.9 for s in stand.values()), "seals": sum(1 for s in stand.values() if s[1] > 0.05),
+                             "others": sorted(t for t, s in stand.items() if not s[0] and s[1] > 0.05),
                              "width": max([s[2] for s in stand.values() if not s[0]] or [0])})
                 return layer, height
 
@@ -158,10 +174,7 @@ def main():
                 row("the-seals-come-back", "the seals of others go between %s and are back between %s" % (gone, again), bool(gone and again) and again[1] <= gone[1] and gone[0] <= again[0])
                 mine = [p for p in walk if p["way"] in ("out", "in")]
                 row("own-is-marked", "seen at %d of %d steps" % (sum(p["own"] for p in mine), len(mine)), all(p["own"] for p in mine))
-                globe = [p for p in mine if p["way"] == "out" and p["height"] >= 576]
-                few, far = max(p["seals"] for p in globe), max(p["seals"] for p in mine if p["height"] >= 1000)
-                row("seals-shrink-and-thin", "whole globe: at most %d seals; on the way out %s; from 1000 on at most %d; width at 420 %.0f, at 794 %.0f" % (
-                    few, [p["seals"] for p in globe], far, *(max([s[2] for s in seen["out", h][1].values() if not s[0]] or [0]) for h in (420, 794))), 1 < few <= FEW and far <= 1)
+                row("seals-shrink-and-thin", *shrink_and_thin(walk, [max([s[2] for s in seen["out", h][1].values() if not s[0]] or [0]) for h in (420, 794)]))
 
                 begin()
                 bad, said = [], []

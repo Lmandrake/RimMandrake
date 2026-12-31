@@ -19,6 +19,7 @@ namespace RimMandrake.Biomes
     {
         static AccessTools.FieldRef<WorldCameraDriver, float> wanted, offset, decay;
         static AccessTools.FieldRef<WorldCameraDriver, PlanetLayer> lastLayer;
+        static PlanetLayer heldIn;      // the layer where a step past the join was refused because something was chosen there
 
         public static void Patch(Harmony h)
         {
@@ -56,7 +57,9 @@ namespace RimMandrake.Biomes
         static void After(WorldCameraDriver __instance, State __state)
         {
             PlanetLayer was = __state.layer, now = PlanetLayer.Selected;
-            if (was == null || now == null || !RM_BiomesSettings.worldZoomJoined) return;
+            if (was == null || now == null) return;
+            if (now != heldIn || !RM_BiomesSettings.worldZoomJoined || !Prefs.ZoomSwitchWorldLayer) heldIn = null;      // a press of a button forgets it
+            if (!RM_BiomesSettings.worldZoomJoined) return;
             if (now != was)
             {
                 // the game changed the layer: this step of the wheel, counted from where the camera was to go
@@ -65,11 +68,14 @@ namespace RimMandrake.Biomes
                 return;
             }
             float after = wanted(__instance) + was.ExtraCameraAltitude;
-            if (after >= __state.wanted || !Prefs.ZoomSwitchWorldLayer || Current.ProgramState != ProgramState.Playing) return;
+            if (!Prefs.ZoomSwitchWorldLayer || Current.ProgramState != ProgramState.Playing) return;
             PlanetLayer ground = was.zoomInToLayer;
             if (ground == null || !ground.IsRootSurface || !was.Def.isSpace) return;
             bool busy = Find.WorldSelector.NumSelectedObjects > 0 || Find.WorldTargeter.IsTargeting;
-            if (!RM_WorldZoomKernel.BackToGround(__state.wanted, after, busy)) return;
+            bool held = heldIn == was;
+            bool back = RM_WorldZoomKernel.BackToGround(__state.wanted, after, busy, ref held);
+            heldIn = held ? was : null;
+            if (!back) return;
             PlanetLayer.Selected = ground;
             Stand(__instance, ground, __state.camera, after);
         }

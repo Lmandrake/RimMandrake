@@ -544,7 +544,7 @@ namespace RimMandrake.Biomes
             }
 
             if (string.IsNullOrWhiteSpace(searchQuery)
-                || RimMandrake.Shared.SettingsKitCore.Matches("world map look orbit satellite low sun sunset painted relief explorer chart ink paper style planet borders blend sea depth water coast roads rivers highway hills mountains swirls abyss rot decals glyphs marks chill films unlit twilight glass scald boil boiling steam bubbles grey milk milky salt crystals faces living effects lava forge aurora umbra glow moss night lights towns windows settlements seals icons hologram ash fire pyrelands smoke lightning storm sand shimmer glint rust cathedral snow frost ice cold dust asteroids belt rubble gravel rocks", searchQuery))
+                || RimMandrake.Shared.SettingsKitCore.Matches("world map look orbit satellite low sun sunset painted relief explorer chart ink paper style planet borders blend sea depth water coast roads rivers highway hills mountains swirls abyss rot decals glyphs marks chill films unlit twilight glass scald boil boiling steam bubbles grey milk milky salt crystals faces living effects lava forge aurora umbra glow moss night lights towns windows settlements seals icons hologram ash fire pyrelands smoke lightning storm sand shimmer glint rust cathedral snow frost ice cold dust asteroids belt rubble gravel rocks zoom wheel", searchQuery))
             {
                 WorldMapLookChoice(list);
                 list.CheckboxLabeled("Planet: soft borders between biomes [now]", ref RM_BiomesSettings.worldBorderBlend,
