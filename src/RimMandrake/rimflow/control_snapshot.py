@@ -98,7 +98,7 @@ def use_snapshot():
 def _refusal(decl, row):
     """-> None when this code's declaration accepts the stored value of `row`, else why it refuses it."""
     try:
-        decl.value_type.checked(json.loads(row["value"]))
+        S._readable(decl, json.loads(row["value"]))
     except (ValueError, TypeError, OverflowError) as exc:
         return "%s: %s" % (decl.name, exc)
     return None
@@ -340,7 +340,7 @@ def snapshot_setting(name, *, path=None, now=None, max_age_s=STALE_COPY_S):
     if decl.name not in doc["settings"]:
         raise S._missing(decl)
     try:
-        return decl.value_type.checked(doc["settings"][decl.name])
+        return S._readable(decl, doc["settings"][decl.name])
     except (ValueError, TypeError, OverflowError) as exc:
         raise S.SettingUnreadable(f"{decl.name}: invalid snapshot value: {exc}") from exc
 
@@ -355,7 +355,7 @@ def snapshot_settings(names, *, path=None, now=None, max_age_s=STALE_COPY_S, doc
         if decl.name not in doc["settings"]:
             raise S._missing(decl)
         try:
-            out[decl.name] = decl.value_type.checked(doc["settings"][decl.name])
+            out[decl.name] = S._readable(decl, doc["settings"][decl.name])
         except (ValueError, TypeError, OverflowError) as exc:
             raise S.SettingUnreadable(f"{decl.name}: invalid snapshot value: {exc}") from exc
     return out

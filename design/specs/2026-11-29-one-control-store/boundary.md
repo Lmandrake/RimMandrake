@@ -114,6 +114,11 @@ Deterministic Python (his requirement):
   then starts nothing and names the setting. Named exception (`account-plan` machine-safety brake floors, the Conductor,
   2026-11-30 2:33 AM PST): see §NAMED EXCEPTIONS below — no new run starts, and the timed pass's brakes still act on
   the code-defined floors so an unreadable store never exhausts an account before its reset.
+- **a-field-from-newer-code-blinds-no-reader.** A stored map may hold a field that the declaration of older code does not
+  name. Each reader (`setting()`, the batch reads, the copy on SteveDesktop, the admission, the restore) then gives the
+  value with that field in it, and stderr names the field once per process. The fields that the declaration names are
+  checked as before, and a required one that is absent is still unreadable. A write from such code is refused, so older
+  code never drops the field.
 - **a-missing-row-is-a-stop.** A declared setting with no row is a stop: `setting()` raises `SettingMissing` with the
   name and the command of the migration step that writes its first row. No reader falls back to a default.
 - **no-reader-falls-back-to-a-default.** The census test is red on a reader that catches `SettingUnreadable` or

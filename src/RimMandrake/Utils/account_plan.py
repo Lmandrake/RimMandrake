@@ -377,9 +377,10 @@ def problems(plan, writing=False) -> list:
         if s["name"] in seen:
             out.append(f"{tag}: the name is used twice; repair: ./acct step rm {s['name']}")
         seen.add(s["name"])
-        extra = sorted(set(s) - STEP_KEYS)
-        if extra:
-            out.append(f"{tag}: unknown field(s) {extra}; repair: ./acct step set {s['name']} {extra[0]}=")
+        extra = unknown_fields(s)
+        if extra and writing:       # a reader goes on by the fields that it knows, and its gate names the others (can_use)
+            out.append(f"{tag}: unknown field(s) {extra}; this copy of the code ({HERE}) may be older than the plan; repair: "
+                       f"change the plan with the ./acct of a clone that is level with main")
         a = s.get("use")
         if a not in accts:
             out.append(f"{tag}: `use` names no account of the plan ({sorted(accts)})")
@@ -436,7 +437,7 @@ def problems(plan, writing=False) -> list:
             if accts[a].get("kind") != "meter":     # a Claude account's gate asks no kind: the field would bind nothing there
                 out.append(f"{tag}: `reserve_for` is only for a meter account (not Claude account {a}); "
                            f"repair: ./acct step set {s['name']} reserve_for=")
-            elif not reserved_kinds(s) or set(reserved_kinds(s)) - set(job_kinds()):
+            elif writing and (not reserved_kinds(s) or set(reserved_kinds(s)) - set(job_kinds())):   # a reader: no job is of a kind it does not know
                 out.append(f"{tag}: `reserve_for` names kinds of job from {', '.join(job_kinds())}, not "
                            f"{s['reserve_for']!r}; repair: ./acct step set {s['name']} reserve_for=<kind>[,<kind>]")
     ms = plan.get("machines", {})
@@ -1235,6 +1236,14 @@ def step_over(step, env) -> bool:
     return any(e is not None and e <= env.now for e in ends)
 
 
+def unknown_fields(step) -> list:
+    """The fields of a stored step that this code does not know: a newer clone wrote them. The contract that lets a reader go on
+    without them: an optional field may only let MORE through than a reader without it does (reserve_for: the kept kinds go under
+    the line). A field that narrows is a stop (`./pipe off`), which every copy reads. Enforced by: selftest_account_plan.py
+    t_a_field_that_a_reader_does_not_know_blinds_no_gate, which asks for a case of each new field."""
+    return sorted(set(step) - STEP_KEYS)
+
+
 def job_kinds():
     """The kinds of job (control.JOB_KINDS): the one list, read by each gate, `./pipe off --except-kind` and `reserve_for`."""
     return _rimflow_mods()[0].JOB_KINDS
@@ -1273,6 +1282,8 @@ def rule_of(plan, a, env):
             out["keep_window"] = s["keep_window"]
         if s.get("reserve_for"):
             out["reserve_for"] = reserved_kinds(s)
+        if unknown_fields(s):
+            out["unknown"] = unknown_fields(s)
         if s.get("schedule") is not None:
             out.update(note=ln["note"], schedule=ln["schedule"])
         return out
@@ -2184,6 +2195,9 @@ def can_use(plan, f, a, carried=False, kind=None):
     if not r["ok"]:
         return COULD_NOT_LOOK, "COULD NOT LOOK: %s reads %s (%s)" % (a, r["state"], r.get("why") or "no cause given")
     tail = " (line schedule: %s)" % rl["note"] if rl.get("note") else " (line schedule)" if "note" in rl else ""
+    if rl.get("unknown") and r["left"] <= rl["line"]:
+        tail += "; step %s has field(s) %s that this copy of the code does not know, and it may let some kinds of job go: the " \
+                "./acct of a clone that is level with main knows" % (rl["step"], ", ".join(rl["unknown"]))
     if r["left"] > rl["line"]:
         return OK, "yes: %s has %s%% left, over its %s%% line%s" % (
             a, g(r["left"]), g(rl["line"]), " (reset day: the line is lifted)" if rl["reset_day"] else tail)

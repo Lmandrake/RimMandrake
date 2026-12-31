@@ -157,8 +157,9 @@ class ValueType:
             return "bool, int, float, or str"
         return "bool (true or false)"
 
-    def checked(self, value):
-        """Return a value of this type, or raise ValueError."""
+    def checked(self, value, unknown=None):
+        """Return a value of this type, or raise ValueError. unknown: None for a writer, which refuses a map key that the
+        declaration does not name; a list for a reader (_readable), which keeps such a key as stored and puts its name there."""
         if value is None and self.nullable:
             return None
         if self.kind == "bool" and type(value) is bool:
@@ -180,20 +181,22 @@ class ValueType:
             if self.elements:
                 if len(value) != len(self.elements):
                     raise ValueError(self.allowed())
-                return [vt.checked(item) for vt, item in zip(self.elements, value)]
-            return [self.item.checked(item) for item in value]
+                return [vt.checked(item, unknown) for vt, item in zip(self.elements, value)]
+            return [self.item.checked(item, unknown) for item in value]
         if self.kind == "map" and isinstance(value, dict):
             if self.key_type is not None:
                 if not self._in_range(len(value)):
                     raise ValueError(self.allowed())
-                return {self.key_type.checked(k): self.item.checked(v) for k, v in value.items()}
-            if value.keys() <= set(self.keys):
+                return {self.key_type.checked(k): self.item.checked(v, unknown) for k, v in value.items()}
+            extra = value.keys() - set(self.keys)
+            if not extra or unknown is not None:
                 if self.required and not set(self.required) <= value.keys():
                     raise ValueError(self.allowed())
-                if self.fields:
-                    by_key = dict(self.fields)
-                    return {key: by_key[key].checked(item) for key, item in value.items()}
-                return {key: self.item.checked(item) for key, item in value.items()}
+                if extra:
+                    unknown.extend(sorted(extra))
+                by_key = dict(self.fields)
+                return {key: item if key in extra else by_key.get(key, self.item).checked(item, unknown)
+                        for key, item in value.items()}
         raise ValueError(self.allowed())
 
     def _in_range(self, number):
@@ -1355,9 +1358,27 @@ def _json(value):
     return json.dumps(value, sort_keys=True, allow_nan=False)
 
 
+_SAID_UNKNOWN = set()       # (setting, field) that this process has named on stderr
+
+
+def _readable(d, value):
+    """The one check of a STORED value for a reader. A field that this code's declaration does not name came from newer code:
+    the value stands with the field in it, and stderr names the field once per process. A writer refuses it (_validate), so
+    older code never drops the field. Danger guarded: on 2026-12-30 one new optional field in account_plan.steps made the
+    account plan unreadable for every frozen tool copy and every clone behind main, and their gates sent the jobs."""
+    unknown = []
+    value = d.value_type.checked(value, unknown)
+    new = sorted({(d.name, field) for field in unknown} - _SAID_UNKNOWN)
+    if new:
+        _SAID_UNKNOWN.update(new)
+        print(f"control_settings: {d.name} has field(s) {', '.join(f for _, f in new)} that this copy of the code does not "
+              f"know ({HERE}); every other field is read", file=sys.stderr)
+    return value
+
+
 def _decode(d, row):
     try:
-        return d.value_type.checked(json.loads(row["value"], object_pairs_hook=_unique_keys))
+        return _readable(d, json.loads(row["value"], object_pairs_hook=_unique_keys))
     except (ValueError, TypeError, OverflowError) as exc:
         raise SettingUnreadable(f"{d.name}: invalid stored value {row['value']!r}: {exc}") from exc
 
@@ -1446,7 +1467,7 @@ def setting(name, p=None, *, conn=None):
 
 def admission_refusal(conn, expected):
     """A launch decision is stale if any value it used has changed."""
-    expected = _validate(expected)
+    expected = _validate(expected, read=True)
     for name, value in expected.items():
         try:
             current = setting(name, conn=conn)
@@ -1457,7 +1478,8 @@ def admission_refusal(conn, expected):
     return None
 
 
-def _validate(values, *, text=False, decls=None):
+def _validate(values, *, text=False, decls=None, read=False):
+    """The values under their canonical names, each checked. read: they were read from the store, by _readable's rule."""
     if not isinstance(values, Mapping) or not values:
         raise C.Refused("give at least one setting name and value")
     reg = DECLARATIONS if decls is None else decls
@@ -1465,7 +1487,7 @@ def _validate(values, *, text=False, decls=None):
     for name, value in values.items():
         d = _lookup(name, reg, "setting")
         try:
-            checked = d.value_type.parse(value) if text else d.value_type.checked(value)
+            checked = d.value_type.parse(value) if text else _readable(d, value) if read else d.value_type.checked(value)
             source, factor = SETTING_ALIASES.get(name, (name, 1))
             if source not in reg:
                 source, factor = name, 1
@@ -1473,7 +1495,7 @@ def _validate(values, *, text=False, decls=None):
                 if checked % factor:
                     raise ValueError("the presence duration must be whole minutes")
                 checked //= factor
-            checked = reg[source].value_type.checked(checked)
+            checked = _readable(reg[source], checked) if read else reg[source].value_type.checked(checked)
             if source in result and result[source] != checked:
                 raise ValueError("conflicting writes to the same presence duration")
             result[source] = checked
@@ -1825,7 +1847,7 @@ def copy_settings(decls, SNAP):
             lines.append(str(_missing(d)))
             continue
         try:
-            val = d.value_type.checked(doc["settings"][d.name])
+            val = _readable(d, doc["settings"][d.name])
         except (ValueError, TypeError, OverflowError) as exc:
             lines.append(f"{d.name}: UNREADABLE in the copy: {exc}")
             continue
@@ -2047,7 +2069,7 @@ def _replay_settings(conn, act):
         declaration = DECLARATIONS.get(name)
         if declaration is not None:
             try:
-                declaration.value_type.checked(value)
+                _readable(declaration, value)
             except (ValueError, TypeError, OverflowError) as exc:
                 raise ValueError(f"{name}={value!r} requires {declaration.value_type.allowed()}") from exc
         row = conn.execute("SELECT value FROM settings WHERE name=?", (name,)).fetchone()

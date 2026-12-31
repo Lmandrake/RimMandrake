@@ -3213,6 +3213,57 @@ def t_a_share_is_kept_for_kinds_of_work_by_a_field():
     check(n + ": a `why` that names no kind of work is a note", rc == AP.OK, said)
 
 
+# A new optional field of a step: a case where it matters, as {step fields}. The contract is in AP.unknown_fields.
+OPTIONAL_SINCE_FROZEN_COPIES = {"reserve_for": "audio"}
+FIELDS_THAT_EVERY_COPY_KNOWS = {"name", "use", "leave", "schedule", "warn", "until", "when", "from", "ends", "ends_at_reset_of",
+                                "keep_window", "why", "by"}
+
+
+def t_a_field_that_a_reader_does_not_know_blinds_no_gate():
+    """2026-12-30: `reserve_for` came into the plan, and each copy with older code answered COULD NOT LOOK for every account."""
+    n = "a_field_that_a_reader_does_not_know_blinds_no_gate"
+    low, high = F("lukas", FAR, codex=CX(20, 48)), F("lukas", FAR, codex=CX(60, 48))
+    ask = lambda f, k="other", p=None: AP.meter_answer("codex", NOW, plan=p, kind=k, door=AP.door_of(k), f=f)
+    fresh(plan(codex={"leave": 25}))
+    steps = on_disk()["steps"]
+    steps[AP.find_step(on_disk(), "codex")]["from_newer_code"] = "x"
+    tamper_store("account_plan.steps", json.dumps(steps))
+    with contextlib.redirect_stderr(io.StringIO()):
+        p, why = AP.load_plan()
+        check(n + ": the plan is read", p is not None, why)
+        if p is None:
+            return
+        check(n + ": over the line a job goes", ask(high)[0] == AP.OK, ask(high))
+        check(n + ": at the line it stops, and the answer names the field", ask(low)[0] == AP.NO and "from_newer_code" in ask(low)[1], ask(low))
+        check(n + ": an account whose step has no such field reads as before", "from_newer_code" not in str(AP.can_use(p, high, "lukas")),
+              AP.can_use(p, high, "lukas"))
+        before = store_snap()
+        try:
+            rc, said = acct("line", "codex", "30", "--why", "an agent")
+        except AP.Refused as e:
+            rc, said = AP.REFUSED, str(e)
+        check(n + ": this copy writes no plan that it does not know whole", rc == AP.REFUSED and "level with main" in said
+              and store_snap() == before, (rc, said))
+    # a kind of work that this code does not know
+    fresh(plan(codex={"leave": 25, "reserve_for": "audio"}))
+    tamper_store("account_plan.steps", json.dumps(on_disk()["steps"]).replace('"audio"', '"audio,singing"'))
+    p, why = AP.load_plan()
+    check(n + ": a kept kind that this code does not know blinds nothing", p is not None and ask(low, "audio", p)[0] == AP.OK
+          and ask(low, "other", p)[0] == AP.NO, why)
+    # the contract: a reader without the field never says yes where a reader with the field says no
+    news = AP.STEP_KEYS - FIELDS_THAT_EVERY_COPY_KNOWS
+    check(n + ": each new field has its case in OPTIONAL_SINCE_FROZEN_COPIES", news == set(OPTIONAL_SINCE_FROZEN_COPIES), news)
+    for field in sorted(news & set(OPTIONAL_SINCE_FROZEN_COPIES)):
+        fresh(plan(codex={"leave": 25, field: OPTIONAL_SINCE_FROZEN_COPIES[field]}))
+        p = on_disk()
+        grid = [(left, k) for left in (0, 1, 20, 25, 26, 60, 100) for k in AP.job_kinds()]
+        knows = {c: ask(F("lukas", FAR, codex=CX(c[0], 48)), c[1], p)[0] for c in grid}
+        with patch.object(AP, "STEP_KEYS", AP.STEP_KEYS - {field}), patch.object(AP, "reserved_kinds", lambda s: []):
+            lacks = {c: ask(F("lukas", FAR, codex=CX(c[0], 48)), c[1], p)[0] for c in grid}
+        wrong = [c for c in grid if lacks[c] == AP.OK and knows[c] != AP.OK]
+        check(n + ": a reader without `%s` lets nothing through that the field stops" % field, not wrong and lacks != knows, (wrong, knows, lacks))
+
+
 def t_limits_show_each_refusal_of_the_gate():
     """The gate is asked for each kind of work on each account, over a made-up plan for each kind of rule that can refuse; each
     refusal must have a limit that names the kind and carries a sign. Page: ~/dev/Ops draws `sign`."""
@@ -4362,7 +4413,7 @@ def main():
               t_ls_the_week_ahead_follows_the_schedule, t_ls_status_plan_forecast_show_the_schedule,
               t_ls_measures_count_the_reserve, t_ls_a_reset_read_a_week_ahead_is_the_week_start,
               t_plan_lists_no_step_that_has_ended, t_the_pass_takes_ended_steps_out_of_the_plan,
-              t_a_share_is_kept_for_kinds_of_work_by_a_field, t_limits_show_each_refusal_of_the_gate,
+              t_a_share_is_kept_for_kinds_of_work_by_a_field, t_a_field_that_a_reader_does_not_know_blinds_no_gate, t_limits_show_each_refusal_of_the_gate,
               t_limits_say_where_each_account_is_live, t_limits_name_each_limit_in_force, t_a_limit_that_cannot_be_read_is_said, t_readings_say_when_a_run_saves,
               t_a_cached_codex_reading_is_aged_when_read,
                  t_can_use_is_the_one_answer_for_a_new_run):

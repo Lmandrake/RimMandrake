@@ -2085,8 +2085,58 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
             refused(S.SettingUnreadable, lambda: S.setting(key), "missing")
 
 
+def t_a_field_from_newer_code_blinds_no_reader(tmp):
+    """2026-12-30: one new optional field in account_plan.steps blinded each copy of the code that was older."""
+    import control_snapshot as SNAP
+    row = "lane.rows"
+
+    def rows_of(*fields):       # the declaration as older or newer code has it
+        typed = (("name", S.ValueType("str", bounds=(1, 9))), ("leave", S.ValueType("int", bounds=(0, 100))), *fields)
+        kind = S.ValueType("map", keys=tuple(k for k, _ in typed), fields=typed, required=("name", "leave"))
+        return S.registry([declared(row, S.ValueType("list", bounds=(1, 9), item=kind), ("rows",)),
+                           declared("lane.weights", S.ValueType("map", item=S.ValueType("int", bounds=(0, 5)), keys=keys), ("weights",))])
+    keys = ("probe", "later")
+    newer = rows_of(("keep_for", S.ValueType("str", bounds=(1, 9))))
+    keys = ("probe",)
+    older = rows_of()
+    value, weights = [{"name": "a", "leave": 5, "keep_for": "audio"}, {"name": "b", "leave": 7}], {"probe": 2, "later": 3}
+    db = tmp / "control.db"
+    C.init(db)
+    os.environ["RM_CONTROL_DB"] = str(db)
+    (tmp / SOURCE).write_text(json.dumps({"rows": value, "weights": weights}), encoding="utf-8")
+    copy, sent = tmp / "copy.json", time.time()
+    with patch.object(S, "DECLARATIONS", newer), patch.object(S, "RULES", {}):
+        S.migrate(STEP, root=tmp)
+        assert S.setting(row) == value
+        C.export_acts(tmp / "acts.jsonl", p=db)
+    with patch.object(S, "DECLARATIONS", older), patch.object(S, "RULES", {}), patch.object(S, "_SAID_UNKNOWN", set(), create=True):
+        err = io.StringIO()
+        with redirect_stderr(err):
+            assert S.setting(row) == value and S.setting(row, p=db) == value and S.setting("lane.weights") == weights
+            assert S.read_snapshot([row, "lane.weights"]) == {row: value, "lane.weights": weights}
+            SNAP.write_local(SNAP.build(p=db, now=sent), copy)
+            with patch.dict(os.environ, {"RM_CONTROL_SNAPSHOT": str(copy)}):
+                assert S.setting(row) == value and S.read_snapshot([row]) == {row: value}
+                assert any("keep_for" in x and "UNREADABLE" not in x for x in S.copy_settings([older[row]], SNAP))
+            with closing(C.read(db)) as conn:
+                assert S.admission_refusal(conn, {row: value}) is None, "a launch that read the row may not start"
+            with patch.object(C, "db_path", return_value=tmp / "elsewhere.db"):
+                code, output = restore_command(tmp / "acts.jsonl", tmp / "restored.db")
+        said = err.getvalue()
+        assert said.count("keep_for") == 1 and row in said and "later" in said, f"the unknown field is named once: {said}"
+        # what this code does know is still checked, and a writer refuses what it does not know
+        before = acts(db)
+        refused(C.Refused, lambda: S.set_values({row: value}, WHY), row, "requires")
+        assert acts(db) == before
+        for bad in ([{"name": "a", "leave": 500, "keep_for": "audio"}], [{"name": "a", "keep_for": "audio"}]):
+            with closing(sqlite3.connect(db)) as c, c:
+                c.execute("UPDATE settings SET value=? WHERE name=?", (json.dumps(bad), row))
+            refused(S.SettingUnreadable, lambda: S.setting(row), row, "invalid stored value")
+
+
 def main():
     tests = (
+        t_a_field_from_newer_code_blinds_no_reader,
         t_corrupt_owner_hold_extra_raises_setting_unreadable,
         t_seed_fixture_store_reads_each_source_once_in_one_txn,
         t_read_snapshot_with_rev_reads_copy_once,

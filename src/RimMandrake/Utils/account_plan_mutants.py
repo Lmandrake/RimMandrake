@@ -260,6 +260,12 @@ PLANTS = [
     ("a_share_is_kept_for_kinds_of_work_by_a_field", P, '                    s["reserve_for"] = kept\n', '                    pass\n'),
     ("a_share_is_kept_for_kinds_of_work_by_a_field", P, '    elif k == "why" and kind_in_words(v):', '    elif False:'),
     ("a_share_is_kept_for_kinds_of_work_by_a_field", "rimflow/codex_art_only.py", '(k in DOOR_KIND.values() and door == "ask")', '(k == "art" and door == "ask")'),
+    # the fault of 2026-12-30: a new field blinded each older copy
+    ("a_field_that_a_reader_does_not_know_blinds_no_gate", P, '        if extra and writing:', '        if extra:'),
+    ("a_field_that_a_reader_does_not_know_blinds_no_gate", P, '        if extra and writing:', '        if False:'),
+    ("a_field_that_a_reader_does_not_know_blinds_no_gate", P, '            elif writing and (not reserved_kinds(s)', '            elif (not reserved_kinds(s)'),
+    ("a_field_that_a_reader_does_not_know_blinds_no_gate", P, '    if rl.get("unknown") and r["left"] <= rl["line"]:', '    if False:'),
+    ("a_field_that_a_reader_does_not_know_blinds_no_gate", "rimflow/control_settings.py", '            if not extra or unknown is not None:', '            if not extra:'),
     # the fault of 2026-12-30: the gate refused what the screen did not say
     ("limits_show_each_refusal_of_the_gate", L, '        refused = [k for k in every if AP.can_use(plan, f, a, kind=k)[0] == AP.NO]', '        refused = []'),
     ("limits_show_each_refusal_of_the_gate", L, '            out[a] += refused_unnamed(plan, f, a, out[a], live)', '            pass'),

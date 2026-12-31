@@ -328,6 +328,13 @@ only when another target is healthier) are checked in `src/RimMandrake/Utils/sel
   decides its kind (`codex_art_only.kind_of`), so a question that its caller names audio is none. A temporary line keeps the field.
   The gate and `./acct limits` read this one field. A step's `why` is a note that no gate reads: a `why` that begins `for <kind>` is
   refused with the command that sets the field. A Claude step takes no such field, because a Claude account's gate asks no kind.
+- **a_field_that_a_reader_does_not_know_blinds_no_gate.** A copy of the code that is older than a field of a step reads the plan by
+  the fields that it knows. Over the line a job goes; at or under it the job stops, and the answer names the field and says that a
+  current `./acct` may let more through. No other account changes. Such a copy writes no plan: the refusal sends the writer to a
+  clone that is level with main. A kind in `reserve_for` that the copy does not know is no fault. The contract of a new field of a
+  step: it may only let more through than a reader without it does; what narrows is a stop (`./pipe off`), which every copy reads.
+  The test asks for a case of each new field and compares both readers over every kind and level.
+  Case: `reserve_for` came into the plan on 2026-12-30, and each frozen tool copy answered COULD NOT LOOK for every account.
 - **a_limit_that_cannot_be_read_is_said.** A store that cannot be read is named for each account that it speaks of, the exit is
   2, and none of these accounts reads `no limit`.
 - **readings_say_when_a_run_saves.** Each Claude line of `./acct readings` ends with `save at N%`: the warning percent of the
