@@ -1,0 +1,175 @@
+[
+ {
+  "id": "tallowback_views",
+  "thing": "the walking giant of the biome, as big as a house, 8.5 cells, all three views",
+  "kind": "animal",
+  "cells": 8.5,
+  "draw": "A hill of pale, layered, weathered wax carried on two rows of many short thick legs. Long runs of set wax hang down its flanks like a slumped candle; darker amber in the folds and under the belly. A row of small steady blue-white flames burns along the ridge of its spine from old black wicks. A small, low, blunt head with three tiny amber eyes a side, almost hidden under the front of the hill. Old, slow, heavy, calm; no teeth, no horns, no fur. Realistic, not cartoon, matte except where wax or crystal shines; an alien living thing of a propane world.",
+  "def": "RM_Tallowback",
+  "put": "mod/AuroralUmbra/Textures/Things/Pawn/Animal/RM_Tallowback/RM_Tallowback_{facing}.png",
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "run": "AuroralUmbra-20261231T011558Z"
+ },
+ {
+  "id": "dishback_views",
+  "thing": "the middle grazer of the biome, cow-sized, 3 cells, all three views",
+  "kind": "animal",
+  "cells": 3,
+  "draw": "A heavy, low, four-legged browser with slate-grey ridged hide and a long blunt drooping snout for cropping leaves. Grown out of its back is one wide shallow bowl of ridged, half-clear blue-green glass, open to the sky, with dark clear fuel lying in it. A few short pale spines behind the jaw. The bowl is part of the body, not a load on it. Realistic, not cartoon, matte except where wax or crystal shines; an alien living thing of a propane world.",
+  "def": "RM_Dishback",
+  "put": "mod/AuroralUmbra/Textures/Things/Pawn/Animal/RM_Dishback/RM_Dishback_{facing}.png",
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "run": "AuroralUmbra-20261231T011558Z"
+ },
+ {
+  "id": "rasplet_views",
+  "thing": "a small slow animal that scrapes films off the ice, all three views",
+  "kind": "animal",
+  "cells": 1,
+  "draw": "A flat oval creature the size of a cat, belly pressed to the ice, its back a stack of overlapping pale blue-grey glassy plates with a row of small violet points along each side. Under its front edge a fringe of thin glass teeth, two short stiff feelers above, no eyes. Realistic, not cartoon; an alien living thing of a propane world.",
+  "def": "RM_Rasplet",
+  "put": "mod/AuroralUmbra/Textures/Things/Pawn/Animal/RM_Rasplet/RM_Rasplet_{facing}.png",
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "run": "AuroralUmbra-20261231T011558Z"
+ },
+ {
+  "id": "seamstrider_views",
+  "thing": "a tall thin-legged animal that walks from plant to plant and sips fuel, all three views",
+  "kind": "animal",
+  "cells": 2,
+  "draw": "A lean creature as tall as a person on four very thin jointed legs of pale crystal. A narrow grey-violet body like a drawn drop, a short neck and a small head with a long thin beak that curves down to the ground. Low violet spines on its back. Its belly is a clear sac of glowing gold fuel. Realistic, not cartoon; an alien living thing of a propane world.",
+  "def": "RM_Seamstrider",
+  "put": "mod/AuroralUmbra/Textures/Things/Pawn/Animal/RM_Seamstrider/RM_Seamstrider_{facing}.png",
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "run": "AuroralUmbra-20261231T011558Z"
+ },
+ {
+  "id": "ashmote_views",
+  "thing": "a small swarm of ash-grey grazing motes, one animal of many flecks, 1 cell, all three views",
+  "kind": "animal",
+  "cells": 1,
+  "draw": "A loose flat drift of about forty tiny ash-grey glassy flecks, each with hair-thin legs, thick in the middle and ragged at the edge, a few with a violet glint. It moves as one animal. Seen at game angle, low on the ground. Realistic, not cartoon, matte except where wax or crystal shines; an alien living thing of a propane world.",
+  "def": "RM_Ashmote",
+  "put": "mod/AuroralUmbra/Textures/Things/Pawn/Animal/RM_Ashmote/RM_Ashmote_{facing}.png",
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "run": "AuroralUmbra-20261231T011558Z"
+ },
+ {
+  "id": "tallowback_views_v2",
+  "thing": "the walking giant of the biome, as big as a house, 8.5 cells, all three views",
+  "kind": "animal",
+  "cells": 8.5,
+  "draw": "A hill of pale, layered, weathered wax on two rows of many short thick legs, long runs of set wax down its flanks like a slumped candle, darker amber in the folds and belly, a row of small steady blue-white flames along the ridge of its back, a small low blunt head with three tiny amber eyes a side. Old, slow, calm; no teeth, horns or fur. It is as long as it is wide and as tall seen from any side: the front, side and rear views have the same height, the same leg thickness and the same head size. Realistic, not cartoon, matte except where wax or crystal shines; an alien living thing of a propane world.",
+  "def": "RM_Tallowback",
+  "put": "mod/AuroralUmbra/Textures/Things/Pawn/Animal/RM_Tallowback/RM_Tallowback_{facing}.png",
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "run": "AuroralUmbra-20261231T011558Z"
+ },
+ {
+  "id": "ashmote_views_v2",
+  "thing": "a small swarm of ash-grey grazing motes, one animal of many flecks, 1 cell, all three views",
+  "kind": "animal",
+  "cells": 1,
+  "draw": "About a dozen separate pale ash-grey motes drifting as one loose flat patch. Each mote is a small fat glassy bead with hair-thin legs, a few with a violet glint. Wide empty gaps show between every mote and the next: no mote touches or overlaps another, there is no mound and no heap. The same scatter, the same size of mote and the same low flat patch in all three views. Realistic, not cartoon, matte except where wax or crystal shines; an alien living thing of a propane world.",
+  "def": "RM_Ashmote",
+  "put": "mod/AuroralUmbra/Textures/Things/Pawn/Animal/RM_Ashmote/RM_Ashmote_{facing}.png",
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "run": "AuroralUmbra-20261231T011558Z"
+ },
+ {
+  "id": "tallowback_views_v3",
+  "thing": "the walking giant of the biome, as big as a house, 8.5 cells, all three views",
+  "kind": "animal",
+  "cells": 8.5,
+  "draw": "A ROUND dome of pale layered weathered wax, as long as it is wide, like a giant beehive-shaped candle stump, carried on a ring of many short thick legs that all show the same thickness. Long runs of set wax down its flanks, darker amber in the folds, a crown of small steady blue-white flames on top, a small low blunt head with tiny amber eyes under the front rim. Because the body is round, it has exactly the same height and the same width seen from the front, from the side and from behind; only the small head shows which way it faces. Old, slow, calm; no teeth, horns or fur. Realistic, not cartoon, matte except where the wax shines; an alien living thing of a propane world.",
+  "def": "RM_Tallowback",
+  "put": "mod/AuroralUmbra/Textures/Things/Pawn/Animal/RM_Tallowback/RM_Tallowback_{facing}.png",
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "run": "AuroralUmbra-20261231T011558Z"
+ },
+ {
+  "id": "mark_bythebook_v2",
+  "thing": "the mark of a droid craftsman that is working by the book, shown 14 to 24 pixels high beside the word",
+  "kind": "icon",
+  "draw": "An open book seen from the front, as two solid white page shapes with a clear gap between them; nothing drawn inside the pages, no holes. A flat white silhouette like a road-sign symbol: pure solid white, no shading, no texture, no grey, no outline, thick simple forms that read at 16 pixels.",
+  "put": "mod/ExpertOffers/Textures/RM_EO/Marks/ByTheBook.png (64 x 64, white on clear, tinted in the game)",
+  "run": "ExpertOffers-20261225T073953Z"
+ },
+ {
+  "id": "ammerhul_walk_v2",
+  "thing": "the ammerhul, a giant beast clamped to great trunks",
+  "kind": "animal",
+  "cells": 8,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "def": "RM_Ammerhul",
+  "draw": "A vast low round dome like a limpet as big as a house: a shell of dark brown heartwood plates laid in growth rings, a pale worn seam along its middle, old amber sap stains, and a skirt of many short thick clasping feet all round the rim; a blunt dark knob of a head half under the front. The shell is a true round dome: exactly as wide and as tall seen from the front, from the side and from behind. All three views are the same animal at the same scale and fill the same width.",
+  "put": "Textures/Things/Pawn/Animal/RM_Ammerhul/RM_Ammerhul_{facing}.png",
+  "run": "FeverWood-20261222T180345Z"
+ },
+ {
+  "id": "tessick_walk_v2",
+  "thing": "the tessick, a tiny film-rasper seen in swarms",
+  "kind": "animal",
+  "cells": 0.6,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "def": "RM_Tessick",
+  "draw": "A tiny insect with a flat pale silver-grey OVAL back crossed by four broad darker bands, and a fringe of short fine dark legs all round. Simple and bright, one pale oval when very small. It lies flat on the ground. In every view, the rear view too, it is the same low flat oval with the same four bands, only turned; never a cone, never tall, never stacked.",
+  "put": "Textures/Things/Pawn/Animal/RM_Tessick/RM_Tessick_{facing}.png",
+  "run": "FeverWood-20261222T180345Z"
+ },
+ {
+  "id": "tessick_walk_v3",
+  "thing": "the tessick, a tiny film-rasper seen in swarms",
+  "kind": "animal",
+  "cells": 0.6,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "def": "RM_Tessick",
+  "draw": "A tiny insect seen from almost straight above: a nearly round flat pale silver-grey disc with exactly four broad darker bands across it and a fringe of short fine dark legs evenly all round. Simple and bright. In all three views it is that same round flat disc of the same size with four bands; only two tiny dark feelers show which way it faces (toward the viewer, to the side, away). Never a cone, a tower or a loaf.",
+  "put": "Textures/Things/Pawn/Animal/RM_Tessick/RM_Tessick_{facing}.png",
+  "run": "FeverWood-20261222T180345Z"
+ }
+]

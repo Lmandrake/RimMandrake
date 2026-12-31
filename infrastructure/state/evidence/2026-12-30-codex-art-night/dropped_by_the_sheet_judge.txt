@@ -1,0 +1,18 @@
+Pictures that passed their own judge and that the fresh judge of the contact sheet called broken (claude-opus-5-6, 2026-12-31). Install none of them.
+
+wish_builderstandins_rm_hf_staplebar_r2 | hf_staplebar_r2 | stray twisted twig-like spikes stick out above and below the middle of the bar
+wish_standins_rut_gene_b1_vividskin | gene_b1_vividskin | head chopped off along a nearly straight edge at eye level, with the eyes and top of the head missing
+building_misc_tempcontrol_vent | vent | plain riveted metal plate with no slats, grille or opening, so it does not read as a vent
+pawn_humanlike_hairs_shavetopbraid | a hair style called "shave top braid" | the shaved part is a blurry rectangular patch with a smeared, faded-out straight bottom edge, not a clean hair shape
+ui_abilities_resurrect | the sign of resurrect | garbled white strands melted over the hand and fused into a malformed, wrench-like fragment
+ui_icons_genes_gene_neversleep | the sign of never sleep | visible letter "Z" shapes in the art behind the red cross
+pawn_fleshmassnucleus | fleshmass nucleus | plain grey metal/stone geodesic ball, clearly not a fleshmass nucleus (no flesh at all)
+pawn_humanlike_heads_none_average_stump | the stump of a neck of a head that is gone | reads as a plain grey rounded block, not recognisable as a neck stump
+plant_ambrosia_leafless | the ambrosia bush with its leaves fallen, bare and dry | a T-shaped wooden post wrapped in rope, not an ambrosia bush
+plant_graygrass_leafless | the grey grass with its leaves fallen, bare and dry | grass tufts chopped by straight edges (flat-cut base on the top-left tuft, vertical cut at the right side)
+plant_treepolux_immature | the young, half-grown treepolux, not yet bearing | stray purple tube looped around the trunk like a handle, a garbled part
+plant_brambles_leaflesssnowy | the brambles plant under a dusting of snow | reads as snow-covered boulders, not a brambles plant
+plant_brambles_polluted | the brambles plant sickened by pollution, dark, blotched and drooping | a cluster of mushrooms, not a brambles plant
+plant_treearchean_snowy | the tree archean plant under a dusting of snow | snow-covered flat rocks, not a tree
+item_book_schematic_schematic_open | a rolled technical drawing lying open while it is read | shows an open hardback book, not a rolled technical drawing
+building_power_watermillgenerator_watermillgeneratorblades | the paddle wheel blades of a water mill generator | two bare rails chopped off straight at the right edge with a single plank at the left, does not read as paddle wheel blades

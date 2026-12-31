@@ -1265,5 +1265,28 @@
   "def": "RM_HuskHatch",
   "put": "Warscar mod: Textures/Things/RM_HuskHatch.png",
   "cells": 3.0
+ },
+ {
+  "id": "rut_docket_buba_v2",
+  "thing": "docket (Buba Nokk) (an item)",
+  "draw": "A worn, torn strip of counting-house paper with rows of plain tally strokes, two small blank playing-card shapes and one red thumbprint. Absolutely no letters, no words, no numerals, no writing of any kind. Real worn materials of a harsh desert world, serious, never a toy.",
+  "kind": "thing",
+  "def": "RUT_Docket_Buba",
+  "put": "Inhabited mod: Textures/Things/RUT_Docket_Buba.png",
+  "cells": 0.6
+ },
+ {
+  "id": "rut_greatstation_v2",
+  "thing": "station (a building or fixture)",
+  "draw": "A great ROUND work station: a circular dais of pale fused stone, a warm empty round bed in its middle, and nine thin folded jointed arms of dull greened bronze with dark glass joints spaced evenly all round the rim and bent inward over the bed. It is radially symmetrical: the same round structure, the same height and width, seen from the front, side and back; no wall, door, vault or arch. Worn by sand and time, serious, never a toy.",
+  "kind": "building",
+  "def": "RUT_GreatStation",
+  "put": "StoneBelow mod: Textures/Things/RUT_GreatStation.png",
+  "cells": 8,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ]
  }
 ]

@@ -566,5 +566,85 @@
   "kind": "ground",
   "def": "RM_Channel_Superdeep",
   "put": "Textures/Terrain/RM_Channel_Superdeep.png"
+ },
+ {
+  "id": "ground_rm_hf_kerbpaving_v2",
+  "thing": "kerb (a ground, laid as a repeating square)",
+  "draw": "Bronze-green stone paving of small straight-cut blocks, all the same size, in straight courses with tight joints. Seen straight down from above. An even, fine-grained surface: no single large object, ring, patch or mark that would show as a grid when the square repeats. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_HF_KerbPaving",
+  "put": "Textures/Terrain/RM_HF_KerbPaving.png"
+ },
+ {
+  "id": "ground_rm_hf_bed_v2",
+  "thing": "bed (a ground, laid as a repeating square)",
+  "draw": "Dark crumbly garden soil, even all over, with a few very small pale grains. Seen straight down from above. An even, fine-grained surface: no single large object, ring, patch or mark that would show as a grid when the square repeats. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_HF_Bed",
+  "put": "Textures/Terrain/RM_HF_Bed.png"
+ },
+ {
+  "id": "ground_rsw_bodydust_v2",
+  "thing": "pressed dust (a ground, laid as a repeating square)",
+  "draw": "Pale dry pressed dust with only very small faint flecks of bone and grit, all the same tone. Seen straight down from above. An even, fine-grained surface: no single large object, ring, patch or mark that would show as a grid when the square repeats. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RSW_BodyDust",
+  "put": "Textures/Terrain/RSW_BodyDust.png"
+ },
+ {
+  "id": "ground_rut_cleandeckinlay_v2",
+  "thing": "inlaid line (a ground, laid as a repeating square)",
+  "draw": "Worn dark metal deck plate with ONE thin straight line of paler metal let into it, running exactly level from the left edge to the right edge through the middle, unbroken and the same width at both edges. Seen straight down from above. Worn, matte, quiet.",
+  "kind": "ground",
+  "def": "RUT_CleanDeckInlay",
+  "put": "Textures/Terrain/RUT_CleanDeckInlay.png"
+ },
+ {
+  "id": "ground_rut_crossingwater_v2",
+  "thing": "cold river (a ground, laid as a repeating square)",
+  "draw": "Dark, cold, silent river water, nearly black teal, with faint fine ripple lines running one way. Nothing in it or on it: no slabs, no stones, no marks, no letters. Seen straight down from above. An even, fine-grained surface: no single large object, ring, patch or mark that would show as a grid when the square repeats. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RUT_CrossingWater",
+  "put": "Textures/Terrain/RUT_CrossingWater.png"
+ },
+ {
+  "id": "ground_rm_channelsink_v2",
+  "thing": "river sink (a ground, laid as a repeating square)",
+  "draw": "Deep black water over a bottomless sink, with many fine faint streaks of current all bending downward into darkness. Nothing floats in it: no crates, no tools, no people. Seen straight down from above. An even, fine-grained surface: no single large object, ring, patch or mark that would show as a grid when the square repeats. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_ChannelSink",
+  "put": "Textures/Terrain/RM_ChannelSink.png"
+ },
+ {
+  "id": "ground_rm_gt_boughtop_v2",
+  "thing": "great bough (a ground, laid as a repeating square)",
+  "draw": "The top of one huge tree limb seen close: hard grey-brown wood with long grain and shallow cracks running straight from left to right, with a little thin short moss in the cracks. No leaves, no tufts, no stones. Seen straight down from above. An even, fine-grained surface: no single large object, ring, patch or mark that would show as a grid when the square repeats. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_GT_BoughTop",
+  "put": "Textures/Terrain/RM_GT_BoughTop.png"
+ },
+ {
+  "id": "ground_rm_gt_ringplatform_v2",
+  "thing": "deadfall platform (a ground, laid as a repeating square)",
+  "draw": "A tight floor of split logs laid flat side by side, flat faces up, running straight from left to right and pegged with small wooden pegs, small gaps of shadow between them. No trunk, no hole, no ring, no collar. Seen straight down from above. An even, fine-grained surface: no single large object, ring, patch or mark that would show as a grid when the square repeats. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_GT_RingPlatform",
+  "put": "Textures/Terrain/RM_GT_RingPlatform.png"
+ },
+ {
+  "id": "ground_rm_gt_openair_v2",
+  "thing": "open air (a ground, laid as a repeating square)",
+  "draw": "Looking straight down into a very deep drop: soft pale blue-grey mist, with only faint, blurred, far-away dim shapes of treetops showing through it. No sharp leaves, nothing that looks solid to walk on. Seen straight down from above. An even, fine-grained surface: no single large object, ring, patch or mark that would show as a grid when the square repeats. Worn, matte, quiet, so that things that stand on it stay clear.",
+  "kind": "ground",
+  "def": "RM_GT_OpenAir",
+  "put": "Textures/Terrain/RM_GT_OpenAir.png"
+ },
+ {
+  "id": "ground_rm_hf_kerbpaving_v3",
+  "thing": "kerb (a ground, laid as a repeating square)",
+  "draw": "Bronze-green stone paving of small square blocks, every block the same middle tone, every joint equally thin and only slightly darker, the same from corner to corner. No border, no frame, no lighter or darker band anywhere. Seen straight down from above. Worn, matte, quiet.",
+  "kind": "ground",
+  "def": "RM_HF_KerbPaving",
+  "put": "Textures/Terrain/RM_HF_KerbPaving.png"
  }
 ]
