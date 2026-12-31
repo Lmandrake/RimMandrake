@@ -11,7 +11,7 @@
    "why": "art only again: the one design job of his order of 9:54 AM Dec 31 has started; the week reads 100% since his larger plan"
   }
  ],
- "last_act_at": 1798749162.0013885,
+ "last_act_at": 1798753539.064173,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -47,10 +47,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1471,
+ "rev": 1472,
  "schema": 1,
- "sent_at": 1798749253.8715796,
- "sent_at_utc": "2026-12-31T20:34:13Z",
+ "sent_at": 1798754284.1252072,
+ "sent_at_utc": "2026-12-31T21:58:04Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -901,17 +901,6 @@
    "scope": "art:vanilla",
    "until": null,
    "why": "a night of the vanilla repaint spent 21 points of a Codex week before the user had talked about art styles"
-  },
-  {
-   "act": "ct_001471",
-   "at_pacific": "2026-12-31 12:32:42 PM PST",
-   "date": "2026-12-31",
-   "extra": "{\"temporary_stop\": {\"what\": \"new claims of ArchBig\", \"why\": \"the user looks at the world map himself on ArchBig\", \"expected_end\": \"not stated\", \"expected_end_at\": null, \"ages_out_at\": 1798835562.0013885, \"started_at\": 1798749162.0013885, \"stated_by\": \"user\", \"owner_words\": \"Neither game allows me to look in the foreground right now.\", \"targets\": [\"game:a\"], \"missing\": [\"expected_end\", \"ages_out\"]}}",
-   "layer": "control",
-   "said": "Neither game allows me to look in the foreground right now.",
-   "scope": "game:a",
-   "until": 1798835562.0013885,
-   "why": "the user looks at the world map himself on ArchBig"
   },
   {
    "act": "ct_001172",
