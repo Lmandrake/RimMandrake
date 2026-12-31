@@ -266,9 +266,10 @@ def store(src: str, dst: str, size: tuple[int, int], solid: bool, mask: bool, bo
         seen = a[..., 3] > 100
         if seen.any() and not seen.all():
             far, (iy, ix) = ndimage.distance_transform_edt(~seen, return_indices=True)
-            near = (a[..., 3] <= 100) & (far <= 12)
+            clear = a[..., 3] == 0          # a half-clear point is seen in play: it keeps its own colour
+            near = clear & (far <= 12)
             a[..., :3][near] = a[iy, ix][..., :3][near]
-            a[..., :3][far > 12] = a[..., :3][seen].mean(0)
+            a[..., :3][clear & (far > 12)] = a[..., :3][seen].mean(0)
         im = Image.fromarray(a, "RGBA")
     Path(dst).parent.mkdir(parents=True, exist_ok=True)
     few_colours(im).save(dst, optimize=True)

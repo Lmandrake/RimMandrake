@@ -258,6 +258,15 @@ def t_a_stored_picture_fits_the_game():
     clear, body = a[..., 3] == 0, a[..., 3] > 250
     check("no clear point is dark, the body keeps its colour, the corner is clear", abs(a[clear][:, :3] - (200, 150, 90)).max() <= 20 and abs(a[body][:, :3] - (200, 150, 90)).mean() <= 3 and a[2, 2, 3] == 0,
           "%s %s" % (a[clear][:, :3].min(0), a[body][:, :3].min(0)))
+    im = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(im)
+    draw.rectangle((40, 40, 215, 215), fill=(120, 80, 40, 255))             # a brown frame
+    draw.rectangle((70, 70, 185, 185), fill=(150, 200, 255, 80))           # a light blue pane in it, seen through
+    im.save(src)
+    M.store(str(src), str(dst), (256, 256), False, False)
+    a = np.asarray(Image.open(dst).convert("RGBA")).astype(int)
+    pane = a[75:181, 75:181]                  # one side of the pane lies near the frame, its middle far from it
+    check("a half-clear area beside a solid body keeps its own colour and clearness", abs(pane - (150, 200, 255, 80)).max() <= 6, "%s %s" % (a[128, 75], a[128, 128]))
 
 
 def t_a_painting_out_of_its_place_is_put_right():
@@ -342,9 +351,51 @@ def t_a_material_keeps_its_colour():
     check("what takes a colour is known: a material, a colour of the def, an ideogram; an oven keeps the painter's colour; a fish of COLOUR takes the game's", says_ == [True, True, True, False, True], str(says_))
 
 
+def built_mod_check():
+    """build() itself, on one Core thing with a mask and one Biotech thing; the art ledger is stood in for."""
+    import repaint_mod as M
+
+    def thing(pack, name, side, mask=False):
+        rel = "Things/B/%s_%s" % (name, side)
+        path = "../ludeon.rimworld.%s/textures/%s" % (pack, rel)      # beside ROOM/Textures, as the census names the game's own
+        f = family("b/" + name.lower(), ("_" + side,))
+        f["pics"] = [dict(key=rel.lower(), file=os.path.normpath(picture(path, (20, 30, 107, 99))),
+                           mask=os.path.normpath(picture(path + "m", (20, 30, 107, 99), (255, 0, 0))) if mask else None)]
+        return f
+    set_up(thing("core", "Stool", "south", mask=True), thing("biotech", "Crib", "north"))
+    for rel, size in (("Stool_south", 640), ("Stool_southm", 512), ("Crib_north", 640)):
+        p = V.WORK / "passed/Things/B" / (rel + ".png")
+        p.parent.mkdir(parents=True, exist_ok=True)
+        im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        ImageDraw.Draw(im).rectangle((size // 4, size // 4, size * 3 // 4, size * 3 // 4), fill=(200, 150, 90, 255))
+        im.save(p)
+    mod, got = ROOM / "built", {}
+
+    def put_in(mod_, made):          # read while the made pictures still stand
+        for dst, src in made.items():
+            with Image.open(src) as im:
+                got[str(dst.relative_to(mod_))] = (im.size, im.convert("RGBA").getchannel("A").point(lambda v: 255 * (v > 110)).getbbox())
+        return {}
+    (ROOM / "none_dropped.txt").write_text("")
+    was = M.ours, M.put_in, M.DROPPED, M.PUT_RIGHT, M.ALSO
+    M.ours, M.put_in, M.DROPPED = set, put_in, ROOM / "none_dropped.txt"
+    M.PUT_RIGHT = {"things/b/stool_south": (0, 0, .5, 1)}
+    M.ALSO = {"things/b/crib_north": [("_south", None, 1)]}
+    try:
+        M.build(mod, ROOM / "left_out.txt")
+    finally:
+        M.ours, M.put_in, M.DROPPED, M.PUT_RIGHT, M.ALSO = was
+    check("the build puts a picture of the game into Textures and one of an expansion into that expansion's folder",
+          set(got) == {"Textures/Things/B/Stool_south.png", "Textures/Things/B/Stool_southm.png", "Biotech/Textures/Things/B/Crib_north.png", "Biotech/Textures/Things/B/Crib_south.png"}, str(sorted(got)))
+    size, box = got.get("Textures/Things/B/Stool_south.png", ((0, 0), None))
+    check("the built mask has the size of its picture", got.get("Textures/Things/B/Stool_southm.png", (None,))[0] == size, str(got))
+    check("the build puts a picture that PUT_RIGHT names into its box", box is not None and box[0] == 0 and abs(box[2] - size[0] // 2) <= 1, "%s %s" % (size, box))
+
+
 def t_an_expansion_that_is_absent_costs_nothing():
     import shutil
     import repaint_mod as M
+    built_mod_check()
     mod = ROOM / "mod"
 
     def put(rel, size=(256, 256)):
