@@ -1,0 +1,2 @@
+Stable Audio Open started from real droid recordings (audio to audio) leaves the droid at noise sigma 10 and above: hums, bells, hits. A LoRA layer (rank 16) tuned on the real recordings keeps the voice even at sigma 100. Take recordings with a tone, crowd, engine or hiss under the voice out of the tuning pack first, because the layer learns the background too. Scripts: ~/dev/MandrakeAudio/droid_remix/tune.py and diffuse.py.
+item: RIMMANDRAKE_DROID_VOICE_REMIX_FEED_REAL_DROID_RECORDINGS_TO
