@@ -11,7 +11,7 @@
    "why": "Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art"
   }
  ],
- "last_act_at": 1798728804.8696468,
+ "last_act_at": 1798731690.0580735,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -39,10 +39,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1459,
+ "rev": 1461,
  "schema": 1,
- "sent_at": 1798729618.628556,
- "sent_at_utc": "2026-12-31T15:06:58Z",
+ "sent_at": 1798732319.128873,
+ "sent_at_utc": "2026-12-31T15:51:59Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
