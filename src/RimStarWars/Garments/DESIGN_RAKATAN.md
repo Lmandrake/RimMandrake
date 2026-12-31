@@ -28,7 +28,9 @@ The numbers start from the garment of the game in the last column and wait for t
 | Warlord's harness | `RSW_RakatanWarlordHarness` | Middle and Shell; as the dress | armour | captains | no | recon armour |
 | Field leathers | `RSW_RakatanFieldLeathers` | Middle; torso, neck, shoulders, legs | light and cheap | the poorest, soldiers | yes | tribalwear |
 
-"Throat" is one new layer, `RSW_Throat`, over a coat and under what lies over the shoulders. From behind, coats of this dress are drawn over the head and under the hair (layer 54, and the throat rings 58), so that long hair (62) falls over the cape: one step apart the game drew a piece of the collar over the hair; the tall collar and the cowl lie over the hair.
+"Throat" is one new layer, `RSW_Throat`, over a coat and under what lies over the shoulders. From behind, coats of this dress are drawn over the head and under the hair (layer 54, and the throat rings 58), so that long hair (62) falls over the cape: one step apart the game drew a piece of the collar over the hair; the tall collar and the cowl lie over the hair. The tall collar also stands over the head from the side, because we look at its near half. The hair falls over the band of the circlet (layer 57).
+
+No garment here paints an arm, a sleeve, a glove or a guard for the forearm: nobody in this game has arms, and they hung beside the body like things tied to it. From the side the capes fall over the flank instead.
 
 The war helm, the battle plate, the harness and the crown cannot be made: those who knew how are dead. They come with the sleepers who wear them.
 
@@ -41,4 +43,4 @@ The war helm, the battle plate, the harness and the crown cannot be made: those 
 
 ## Hair
 
-Some Rakatan have hair, about one in three; the share stands in the gene `RSW_RakatanHair` of the mod StarWarsRaces, with a switch. It is black, grows from behind the crown and leaves the front of the cone bare. Three hairstyles: long strands, a bound tail, a mane. No hairstyle of a man goes on that head, and these go on no other. Under the hood, the breather, the crown and the war helm the hair is pressed by the same rule as all hair (`src/RimMandrake/PaintedClothes/README.md`).
+Some Rakatan have hair, about one in three; the share stands in the gene `RSW_RakatanHair` of the mod StarWarsRaces, with a switch. It is black, grows from behind the crown and leaves the front of the cone bare. Three hairstyles: long strands, a bound tail, a mane. No hairstyle of a man goes on that head, and these go on no other. Under the hood, the breather, the crown and the war helm the hair is pressed by the same rule as all hair (`src/RimMandrake/PaintedClothes/README.md`). From the front none of it shows then: it hangs down the back.

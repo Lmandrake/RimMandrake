@@ -55,6 +55,12 @@
       <renderSkipFlags>
         <li>None</li>
       </renderSkipFlags>
+      <!-- under the hair (62): the hair falls over the band -->
+      <drawData>
+        <defaultData>
+          <layer>57</layer>
+        </defaultData>
+      </drawData>
       <layers>
         <li>Overhead</li>
       </layers>
@@ -411,10 +417,17 @@
         <li>Neck</li>
       </bodyPartGroups>
       <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanTallCollar/RSW_RakatanTallCollar</wornGraphicPath>
+      <!-- from behind and from the side its near half stands over the head -->
       <drawData>
         <dataNorth>
           <layer>89</layer>
         </dataNorth>
+        <dataEast>
+          <layer>89</layer>
+        </dataEast>
+        <dataWest>
+          <layer>89</layer>
+        </dataWest>
       </drawData>
       <layers>
         <li>RSW_OverShoulders</li>

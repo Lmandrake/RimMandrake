@@ -105,7 +105,8 @@ def circlet(p, v):
     k = grown(p.m["skull"], 4); y, x = p.y, p.x
     if v == "east":
         mid = 212 - .19 * (x - 142)
-        p.fill(BRONZE, k & (np.abs(y - mid) < 15)).paint(BLACK, np.abs(y - mid) < 7).disc(BRONZE, 296, 184, 34, 58).disc(GEM, 299, 184, 18, 38)
+        p.fill(BRONZE, k & (np.abs(y - mid) < 15)).paint(BLACK, np.abs(y - mid) < 7)
+        for c, w, h in ((BRONZE, 15, 30), (GEM, 7, 19)): p.poly(c, *[(279 + (w * np.cos(t)) * .87 + (h * np.sin(t)) * .5, 188 - (w * np.cos(t)) * .5 + (h * np.sin(t)) * .87) for t in np.linspace(0, 2 * np.pi, 40)])
     else:
         bow = (190 if v == "south" else 214) + (.0016 if v == "south" else -.0016) * (x - 256) ** 2
         p.fill(BRONZE, k & (np.abs(y - bow) < 15)).paint(BLACK, np.abs(y - bow) < 7)
@@ -123,7 +124,7 @@ def hood(p, v):
     y, x = p.y, p.x
     if v == "south":
         p.fill(BLOOD, _hood_front(p, 8, 176, 366)).lines(GOLD, 5, (209, 346), (208, 310)).lines(GOLD, 5, (209, 236), (218, 206), (236, 184), (256, 177)).line(GOLD, 5, (256, 176), (256, 100))
-        p.cut(grown(p.m["stalk"], 3))
+        p.paint(GOLD, grown(p.m["stalk"], 9)).cut(grown(p.m["stalk"], 3))
     elif v == "north":
         p.fill(BLOOD, grown(p.m["skull"], 8) & (y < 372)).line(GOLD, 5, (256, 96), (256, 368)).lines(BLACK, 3, (204, 232), (230, 222), (256, 232)); p.line(BRONZE, 9, (202, 340), (228, 350), (256, 353), (284, 350), (310, 340))
     else:
@@ -168,9 +169,9 @@ def crown(p, v):
         p.poly(PLATE, (256, 18), (266, 70), (286, 40), (292, 92), (312, 146), (322, 216), (326, 262), (298, 276), (278, 322), (256, 352), (234, 322), (214, 276), (186, 262), (190, 216), (200, 146), (220, 92), (226, 40), (246, 70))
         p.poly(BRONZE, (256, 40), (264, 110), (266, 270), (256, 318), (246, 270), (248, 110)).both(BRONZE, (187, 240), (186, 262), (214, 276), (234, 322), (256, 352), (256, 336), (240, 310), (222, 262)).lines(BRONZE, 5, (222, 92), (212, 146), (206, 226))
     else:
-        p.poly(PLATE, (150, 20), (172, 66), (186, 30), (206, 76), (232, 88), (272, 138), (306, 192), (330, 232), (322, 246), (296, 236), (262, 244), (210, 252), (176, 300), (148, 330), (134, 290), (130, 220), (130, 140), (142, 96))
-        p.poly(BRONZE, (330, 232), (322, 246), (296, 236), (262, 244), (210, 252), (176, 300), (148, 330), (140, 306), (166, 276), (200, 234), (262, 222), (302, 214)).line(BRONZE, 5, (166, 70), (156, 140), (158, 226)).line(BRONZE, 5, (206, 84), (246, 146), (276, 206))
-        p.line(PLATE, 13, (286, 208), (318, 166), (322, 118)).line(PLATE, 8, (318, 166), (322, 100), (304, 40)).line(BRIGHT, 3, (296, 196), (315, 160), (317, 100), (304, 50))
+        p.poly(PLATE, (152, 104), (150, 58), (168, 92), (176, 40), (192, 78), (206, 14), (222, 78), (246, 100), (276, 144), (304, 194), (320, 234), (318, 248), (264, 254), (222, 274), (196, 310), (182, 344), (158, 330), (138, 294), (130, 220), (134, 146))
+        p.poly(BRONZE, (206, 14), (222, 78), (246, 100), (276, 144), (304, 194), (320, 234), (304, 232), (286, 200), (258, 154), (230, 116), (210, 96)).poly(BRONZE, (321, 230), (318, 250), (264, 256), (222, 276), (196, 312), (182, 346), (168, 334), (184, 296), (212, 258), (260, 238), (304, 232)).line(BRONZE, 5, (170, 88), (158, 160), (162, 280))
+        p.line(BLACK, 19, (246, 226), (262, 184), (262, 128)).line(BLACK, 12, (262, 128), (256, 84), (240, 34)).line(PLATE, 13, (246, 226), (262, 184), (262, 128)).line(PLATE, 8, (262, 128), (256, 84), (240, 34)).line(BRIGHT, 3, (250, 206), (260, 176), (259, 120), (243, 46)).disc(BRONZE, 246, 226, 24)
 
 
 def breather(p, v):
@@ -178,58 +179,57 @@ def breather(p, v):
     if v == "south":
         p.fill(BRONZE, k & (y < 150 + .012 * (x - 256) ** 2)).paint(LEATHER, y > 138 + .012 * (x - 256) ** 2).lines(LEATHER, 8, (200, 306), (190, 262), (197, 200), (206, 160))
         p.both(LEATHER, (204, 250), (166, 256), (166, 290), (204, 296)).discs(PLATE, 150, 272, 60, 62).discs(BRONZE, 146, 272, 46, 48).discs(YELLOW, 146, 272, 31, 33)
-        p.poly(PLATE, (226, 288), (256, 278), (286, 288), (300, 324), (284, 360), (256, 370), (228, 360), (212, 324)).lines(LEATHER, 9, (216, 318), (198, 306)).lines(STEEL, 14, (232, 346), (214, 364), (206, 388)).disc(BRONZE, 256, 328, 44, 42).disc(BLACK, 256, 328, 28, 26)
+        p.poly(PLATE, (226, 288), (256, 278), (286, 288), (300, 324), (284, 360), (256, 370), (228, 360), (212, 324)).lines(LEATHER, 9, (216, 318), (198, 306)).both(STEEL, (236, 340), (214, 334), (200, 356), (222, 372)).both(BRONZE, (214, 334), (200, 356), (207, 360), (220, 338)).disc(BRONZE, 256, 328, 44, 42).disc(BLACK, 256, 328, 28, 26)
     elif v == "north":
         p.fill(BRONZE, k & (y < 268 - .006 * (x - 256) ** 2)).paint(LEATHER, y > 254 - .006 * (x - 256) ** 2).line(PLATE, 5, (256, 100), (256, 250)).line(LEATHER, 9, (196, 322), (226, 332), (256, 335), (286, 332), (316, 322)).poly(BRONZE, (242, 322), (270, 322), (270, 346), (242, 346))
         p.both(LEATHER, (206, 250), (166, 254), (166, 288), (206, 294)).discs(PLATE, 150, 270, 60, 62).discs(BRONZE, 150, 270, 40, 42)
     else:
         p.fill(BRONZE, k & p.within((60, 40), (212, 80), (246, 140), (262, 200), (236, 222), (200, 222), (150, 236), (60, 250))).line(LEATHER, 12, (218, 104), (248, 150), (257, 196), (234, 218), (200, 217), (150, 230))
-        p.line(LEATHER, 9, (152, 300), (210, 322), (300, 326)).line(LEATHER, 8, (254, 200), (276, 250), (290, 318)).poly(PLATE, (292, 298), (322, 292), (352, 306), (358, 334), (346, 358), (312, 368), (288, 350)).disc(BRONZE, 344, 330, 32, 42).disc(BLACK, 349, 330, 18, 28).line(STEEL, 14, (312, 352), (296, 368), (282, 388))
+        p.line(LEATHER, 9, (152, 300), (210, 322), (300, 326)).line(LEATHER, 8, (254, 200), (276, 250), (290, 318)).poly(PLATE, (292, 298), (322, 292), (352, 306), (358, 334), (346, 358), (312, 368), (288, 350)).disc(BRONZE, 344, 330, 32, 42).disc(BLACK, 349, 330, 18, 28).poly(STEEL, (296, 344), (322, 352), (314, 380), (288, 372)).poly(BRONZE, (290, 366), (316, 374), (314, 382), (287, 374))
         p.poly(LEATHER, (286, 258), (324, 258), (324, 298), (286, 294)).disc(PLATE, 344, 278, 60, 62).disc(BRONZE, 350, 278, 44, 50).disc(YELLOW, 354, 278, 28, 34)
 
 
 # ---- for the neck and the body. From the front and the side the head stands over them, from behind they lie over the head. ------------------------
 
 def tall_collar(p, v):
+    """It stands on the shoulders and opens upward and outward like a cup; the cone stands free above it."""
     if v == "south":
-        p.poly(BRONZE, (182, 372), (158, 330), (164, 240), (178, 170), (200, 122), (226, 132), (256, 140), (286, 132), (312, 122), (334, 170), (348, 240), (354, 330), (330, 372), (292, 408), (256, 452), (220, 408))
-        p.poly(BLACK, (188, 366), (167, 328), (173, 242), (187, 174), (204, 136), (228, 143), (256, 151), (284, 143), (308, 136), (325, 174), (339, 242), (345, 328), (324, 366), (288, 400), (256, 438), (224, 400))
-        p.lines(BRONZE, 9, (206, 340), (226, 372), (256, 402)).both(BLOOD, (190, 340), (180, 300), (184, 240), (196, 190), (206, 160), (212, 200), (206, 330))
+        p.poly(BRONZE, (186, 372), (164, 330), (150, 262), (140, 188), (190, 214), (256, 236), (322, 214), (372, 188), (362, 262), (348, 330), (326, 372), (292, 402), (256, 432), (220, 402))
+        p.poly(BLACK, (192, 366), (172, 327), (159, 260), (151, 204), (190, 224), (256, 247), (322, 224), (361, 204), (353, 260), (340, 327), (320, 366), (288, 394), (256, 419), (224, 394))
+        p.lines(BRONZE, 9, (206, 342), (226, 370), (256, 392)).both(BLOOD, (194, 342), (178, 322), (166, 258), (159, 215), (190, 231), (214, 240), (210, 332))
     elif v == "north":
-        p.poly(BRONZE, (170, 396), (156, 330), (162, 240), (176, 170), (200, 120), (226, 130), (256, 136), (286, 130), (312, 120), (336, 170), (350, 240), (356, 330), (342, 396), (300, 424), (256, 438), (212, 424))
-        p.poly(BLACK, (178, 390), (165, 328), (171, 242), (185, 174), (204, 134), (228, 141), (256, 147), (284, 141), (308, 134), (327, 174), (341, 242), (347, 328), (334, 390), (298, 414), (256, 427), (214, 414))
-        p.line(BRONZE, 7, (256, 144), (256, 430)).lines(BRONZE, 6, (194, 160), (208, 260), (206, 396))
+        p.poly(BRONZE, (176, 388), (164, 330), (150, 262), (138, 184), (190, 222), (256, 248), (322, 222), (374, 184), (362, 262), (348, 330), (336, 388), (300, 402), (256, 407), (212, 402))
+        p.poly(BLACK, (184, 381), (173, 328), (159, 260), (149, 202), (188, 232), (256, 259), (324, 232), (363, 202), (353, 260), (339, 328), (328, 381), (298, 392), (256, 397), (214, 392))
+        p.line(BRONZE, 7, (256, 254), (256, 402)).lines(BRONZE, 6, (196, 230), (208, 300), (214, 396))
     else:
-        p.poly(BRONZE, (302, 402), (276, 366), (230, 352), (190, 320), (166, 270), (160, 200), (170, 134), (146, 122), (116, 176), (98, 250), (100, 330), (124, 392), (190, 424), (256, 432))
-        p.poly(BLACK, (291, 399), (270, 374), (226, 361), (182, 326), (157, 272), (151, 200), (158, 142), (148, 137), (125, 180), (107, 252), (109, 328), (131, 384), (194, 414), (254, 422)).line(BRONZE, 6, (136, 162), (128, 250), (142, 330), (190, 380), (250, 400))
+        p.poly(BRONZE, (76, 190), (128, 232), (170, 292), (212, 340), (252, 370), (288, 386), (288, 410), (250, 414), (196, 408), (146, 394), (124, 358), (104, 300), (88, 244))
+        p.poly(BLACK, (88, 212), (121, 240), (162, 299), (206, 349), (248, 379), (279, 393), (278, 401), (249, 405), (198, 399), (152, 386), (132, 353), (113, 297), (98, 243)).line(BRONZE, 6, (106, 230), (142, 310), (190, 370), (240, 396))
 
 
 def cowl(p, v):
     y, x = p.y, p.x
     if v == "south":
-        p.poly(BLACK, (170, 300), (186, 262), (212, 250), (300, 250), (326, 262), (342, 300), (356, 346), (346, 392), (306, 420), (256, 430), (206, 420), (166, 392), (156, 346))
-        p.lines(PLATE, 10, (176, 330), (196, 372), (256, 396)).lines(PLATE, 8, (172, 370), (210, 402), (256, 413)).line(PLATE, 8, (206, 352), (256, 376), (306, 352))
-    elif v == "north":
-        p.poly(BLACK, (174, 306), (198, 274), (232, 262), (256, 268), (280, 262), (314, 274), (338, 306), (356, 350), (348, 396), (308, 428), (256, 444), (204, 428), (164, 396), (156, 350))
-        p.line(PLATE, 10, (184, 316), (218, 346), (256, 354), (294, 346), (328, 316)).line(PLATE, 8, (172, 366), (212, 394), (256, 404), (300, 394), (340, 366))
+        p.poly(BLACK, (170, 300), (186, 262), (212, 250), (300, 250), (326, 262), (342, 300), (352, 342), (342, 384), (306, 412), (256, 422), (206, 412), (170, 384), (160, 342))
+        p.lines(PLATE, 10, (176, 330), (196, 368), (256, 390)).lines(PLATE, 8, (172, 366), (210, 396), (256, 406)).line(PLATE, 8, (206, 348), (256, 372), (306, 348))
+    elif v == "north":                                                             # the hood lies thrown back: its open mouth on top, its bag and its tip down the back
+        p.poly(BLACK, (174, 306), (198, 274), (232, 262), (256, 268), (280, 262), (314, 274), (338, 306), (352, 346), (342, 386), (318, 412), (292, 452), (256, 506), (220, 452), (194, 412), (170, 386), (160, 346))
+        p.poly(PLATE, (196, 306), (222, 284), (256, 290), (290, 284), (316, 306), (300, 330), (256, 344), (212, 330)).poly((26, 24, 28), (208, 308), (228, 296), (256, 301), (284, 296), (304, 308), (292, 322), (256, 333), (220, 322)).lines(PLATE, 7, (200, 350), (222, 400), (252, 470)).lines(PLATE, 7, (172, 360), (200, 392), (222, 402))
     else:
-        p.poly(BLACK, (300, 366), (262, 346), (214, 332), (168, 300), (142, 268), (118, 276), (100, 312), (96, 360), (120, 404), (180, 432), (248, 436), (292, 412))
-        p.line(PLATE, 10, (120, 300), (140, 344), (196, 376), (288, 388)).line(PLATE, 8, (108, 348), (142, 392), (206, 412), (276, 408))
+        p.poly(BLACK, (292, 362), (262, 346), (214, 332), (168, 300), (142, 268), (118, 276), (102, 312), (96, 366), (84, 420), (70, 480), (108, 462), (146, 428), (196, 428), (248, 424), (288, 402))
+        p.poly((26, 24, 28), (142, 280), (124, 288), (114, 316), (132, 330), (160, 312)).line(PLATE, 8, (146, 272), (122, 280), (108, 314), (130, 338), (168, 314)).line(PLATE, 9, (138, 344), (196, 372), (284, 384)).line(PLATE, 7, (110, 356), (104, 410), (80, 468))
 
 
 def throat_rings(p, v):
     y, x = p.y, p.x
     if v == "east":
-        q = lambda a, b, c, d: [(a, b), (c, d)]
-        for i, (y0, l, r) in enumerate(((330, 194, 280), (350, 186, 284), (370, 176, 286))):
-            p.poly(PLATE, (l, y0 - 8), (r, y0 + 10), (r + 2, y0 + 28), (l - 6, y0 + 10)).line(BRONZE, 3, (l - 5, y0 + 9), (r + 2, y0 + 27)).poly(BLACK, (r - 34, y0 + 7), (r - 20, y0 + 10), (r - 19, y0 + 18), (r - 33, y0 + 15))
-        p.poly(PLATE, (168, 382), (288, 402), (292, 420), (254, 424), (160, 400))
+        for i, (y0, l, r) in enumerate(((318, 166, 291), (335, 160, 292), (352, 153, 291))):
+            top = [(l + (r - l) * t, y0 - 8 + 18 * t + 9 * np.sin(np.pi * t)) for t in np.linspace(0, 1, 15)]; at = lambda t, dy: (lambda q: (q[0], q[1] + dy))(top[round(t * 14)])
+            p.poly(PLATE, *top, *[(a, b + 17) for a, b in top[::-1]]).line(BRONZE, 3, *[(a, b + 16) for a, b in top]); [p.poly(BLACK, at(t, 5), at(t + .1, 5), at(t + .1, 10), at(t, 10)) for t in (.18, .46, .74)]
     else:
-        bow = .0045 * (x - 256) ** 2 * (-1 if v == "south" else 1); y0 = 330 if v == "south" else 326
-        for i, half in enumerate((56, 60, 66)):
-            top = y0 + i * 20; p.fill(PLATE, (np.abs(x - 256) < half) & (y - bow > top) & (y - bow < top + 21)).fill(BRONZE, (np.abs(x - 256) < half) & (y - bow > top + 17) & (y - bow < top + 21))
-            if v == "south": p.fill(BLACK, (np.abs(np.abs(x - 256) - 14) < 6) & (y - bow > top + 5) & (y - bow < top + 13))
-        p.poly(PLATE, (184, 380), (222, 388), (256, 392), (290, 388), (328, 380), (322, 402), (256, 420), (190, 402)) if v == "south" else p.poly(PLATE, (184, 392), (256, 384), (328, 392), (322, 408), (256, 416), (190, 408))
+        bow = .003 * (x - 256) ** 2 * (-1 if v == "south" else 1); y0 = 326 if v == "south" else 304
+        for i, half in enumerate((63, 69, 74)):
+            top = y0 + i * 17; p.fill(PLATE, (np.abs(x - 256) < half) & (y - bow > top) & (y - bow < top + 18)).fill(BRONZE, (np.abs(x - 256) < half) & (y - bow > top + 14) & (y - bow < top + 18))
+            if v == "south": p.fill(BLACK, (np.abs(np.abs(x - 256) - 14) < 6) & (y - bow > top + 4) & (y - bow < top + 11))
 
 
 def _cape_behind(p, v, c, edge, low=590, wide=122):
@@ -238,6 +238,12 @@ def _cape_behind(p, v, c, edge, low=590, wide=122):
     if v == "south": p.both(edge, (196, 312), (170, 330), (m, low), (206, low - 14)).both(c, (200, 318), (176, 334), (m + 9, low - 9), (206, low - 22))
     elif v == "north": p.poly(edge, (196, 306), (316, 306), (344, 330), (512 - m, low), (300, low + 8), (212, low + 8), (m, low), (168, 330)).poly(c, (198, 314), (314, 314), (337, 334), (512 - m - 10, low - 8), (300, low - 1), (212, low - 1), (m + 10, low - 8), (175, 334))
     else: p.poly(edge, (236, 306), (190, 306), (150, 340), (60, low), (120, low + 6), (190, low - 4), (228, 420)).poly(c, (234, 314), (192, 313), (157, 344), (71, low - 8), (121, low - 3), (182, low - 12), (220, 420))
+
+
+def _cape_side(p, c, edge, low=590):
+    """From the side the cape hangs from the shoulder over the flank and hides all behind it."""
+    p.poly(edge, (222, 312), (186, 306), (150, 340), (60, low), (120, low + 6), (184, low - 4), (196, 520), (212, 430)).poly(c, (212, 316), (187, 314), (157, 344), (71, low - 8), (121, low - 3), (176, low - 12), (187, 518), (203, 428))
+    p.line(edge, 3, (176, 350), (140, 450), (112, low - 10)).line(edge, 3, (196, 360), (170, 460), (150, low - 10))
 
 
 def _trunk(p, c, grow, y0, y1, flare=0):
@@ -254,23 +260,23 @@ def tunic(p, v):
         p.poly(GOLD, (180, 306), (332, 306), (348, 336), (300, 372), (256, 384), (212, 372), (164, 336)); [p.lines(BRONZE, 4, (256 - a, 306), (256 - a * 1.35, 376 - a * .45)) for a in (0, 24, 48)]; return
     _trunk(p, RED, 7, 300, 566, 6)
     if v == "south":
-        p.both(BRONZE, (186, 404), (169, 412), (171, 460), (175, 496), (188, 500)).poly(HIDE, (222, 390), (290, 390), (284, 458), (228, 458)); [p.line(LEATHER, 3, (224, k), (288, k)) for k in (408, 424, 440)]
+        p.poly(HIDE, (222, 390), (290, 390), (284, 458), (228, 458)); [p.line(LEATHER, 3, (224, k), (288, k)) for k in (408, 424, 440)]
         p.poly(GOLD, (180, 312), (332, 312), (350, 340), (300, 372), (256, 424), (212, 372), (162, 340)); [p.lines(BRONZE, 4, (256 - a, 318), (256 - a * 1.4, 412 - a * 1.02)) for a in (0, 20, 40, 60)]
         p.poly(GOLD, (180, 458), (332, 458), (334, 478), (178, 478)).poly(GOLD, (224, 476), (288, 476), (284, 548), (256, 562), (228, 548)).poly(RED, (232, 480), (280, 480), (277, 542), (256, 552), (235, 542)).poly(GOLD, (250, 480), (262, 480), (262, 548), (250, 548))
     else:
-        p.poly(GOLD, (206, 306), (284, 330), (300, 356), (262, 400), (214, 366), (180, 340)); [p.line(BRONZE, 4, (a, 318 + (a - 220) * .3), (a + (a - 240) * .5, 372 + (a - 240) * .2)) for a in (222, 242, 262, 280)]
-        rows = grown(p.m["trunk"], 8); p.paint(GOLD, rows & (np.abs(y - 462 - .22 * (x - 200)) < 10)).poly(BLOOD, (174, 388), (214, 398), (192, 502), (154, 492)).poly(BRONZE, (180, 394), (207, 401), (194, 446), (186, 494), (162, 488), (166, 440)).poly(GOLD, (214, 478), (240, 482), (226, 552), (200, 556))
+        _cape_side(p, RED, GOLD); p.poly(GOLD, (206, 306), (284, 330), (300, 356), (262, 400), (214, 366), (180, 340)); [p.line(BRONZE, 4, (a, 318 + (a - 220) * .3), (a + (a - 240) * .5, 372 + (a - 240) * .2)) for a in (222, 242, 262, 280)]
+        p.poly(GOLD, (208, 452), (264, 460), (260, 480), (203, 474)).poly(GOLD, (222, 478), (246, 481), (232, 556), (206, 560)).poly(HIDE, (222, 404), (276, 396), (268, 456), (210, 450))
 
 
 def gown(p, v):
     y, x = p.y, p.x; _trunk(p, INDIGO, 8, 298, 592, 34)
     if v == "south":
         p.poly(BRONZE, (206, 330), (306, 330), (318, 372), (256, 408), (194, 372)).poly(INDIGO, (212, 324), (300, 324), (308, 366), (256, 394), (204, 366)).lines(BRONZE, 6, (180, 330), (206, 384), (226, 450)).poly(BRONZE, (204, 432), (308, 432), (292, 470), (256, 520), (220, 470)).poly(BLACK, (222, 440), (290, 440), (280, 466), (256, 502), (232, 466)).line(LAMP, 5, (244, 450), (268, 450), (246, 466), (266, 474), (256, 488))
-        p.lines(BRONZE, 6, (236, 494), (222, 586)).lines(BRONZE, 7, (150, 584), (200, 588), (256, 590)).both(BLACK, (186, 420), (168, 430), (164, 512), (186, 520)).lines(BRONZE, 5, (165, 510), (187, 517)).lines(BRONZE, 5, (170, 432), (187, 424))
+        p.lines(BRONZE, 6, (236, 494), (222, 586)).lines(BRONZE, 7, (150, 584), (200, 588), (256, 590))
     elif v == "north":
         p.poly(BRONZE, (196, 318), (316, 318), (326, 372), (256, 410), (186, 372)).poly(INDIGO, (204, 312), (308, 312), (316, 366), (256, 396), (196, 366)).line(BRONZE, 6, (256, 398), (256, 588)).lines(BRONZE, 7, (150, 584), (200, 588), (256, 590)).poly(BRONZE, (182, 440), (330, 440), (332, 456), (180, 456))
     else:
-        p.poly(BRONZE, (196, 312), (286, 330), (294, 372), (262, 402), (182, 372)).poly(INDIGO, (200, 308), (280, 324), (286, 366), (258, 390), (190, 364)); p.paint(BRONZE, np.abs(y - 446 - .2 * (x - 200)) < 8).poly(BRONZE, (232, 448), (262, 452), (252, 500), (238, 512)).poly(BLACK, (184, 402), (212, 410), (190, 508), (160, 498)).line(BRONZE, 5, (161, 496), (190, 505)).line(BRONZE, 7, (72, 584), (150, 590), (232, 584)).line(BRONZE, 6, (246, 510), (238, 586))
+        p.poly(BRONZE, (196, 312), (286, 330), (294, 372), (262, 402), (182, 372)).poly(INDIGO, (200, 308), (280, 324), (286, 366), (258, 390), (190, 364)); p.paint(BRONZE, np.abs(y - 446 - .2 * (x - 200)) < 8).poly(BRONZE, (232, 448), (262, 452), (252, 500), (238, 512)).line(BRONZE, 7, (72, 584), (150, 590), (232, 584)).line(BRONZE, 6, (246, 510), (238, 586))
 
 
 def battle_plate(p, v):
@@ -281,10 +287,11 @@ def battle_plate(p, v):
     if v == "south":
         p.both(BRONZE, (196, 312), (156, 316), (128, 350), (140, 396), (178, 384), (192, 352)).both(PLATE, (190, 322), (160, 326), (140, 352), (148, 380), (172, 372), (184, 348)).lines(YELLOW, 4, (150, 356), (168, 344), (184, 338))
         p.both(BRONZE, (252, 340), (204, 330), (196, 376), (222, 414), (252, 404)).lines(YELLOW, 5, (210, 346), (208, 372), (226, 398), (246, 394)).poly(BLUE, (256, 352), (264, 368), (256, 384), (248, 368)).both(BLACK, (250, 416), (206, 420), (212, 462), (250, 470)).lines(BRONZE, 5, (212, 432), (250, 438)).lines(BRONZE, 5, (216, 450), (250, 456))
-        p.poly(BRONZE, (180, 470), (256, 482), (332, 470), (328, 492), (256, 508), (184, 492)).both(PLATE, (250, 506), (190, 494), (186, 546), (214, 570), (248, 556)).lines(YELLOW, 4, (200, 508), (202, 542), (218, 558)).both(BRONZE, (186, 412), (166, 420), (162, 482), (156, 504), (170, 498), (174, 510), (190, 494))
+        p.poly(BRONZE, (180, 470), (256, 482), (332, 470), (328, 492), (256, 508), (184, 492)).both(PLATE, (250, 506), (190, 494), (186, 546), (214, 570), (248, 556)).lines(YELLOW, 4, (200, 508), (202, 542), (218, 558))
     else:
+        _cape_side(p, BLACK, PLATE)
         p.poly(BRONZE, (200, 304), (252, 316), (260, 356), (226, 398), (172, 380), (166, 340)).poly(PLATE, (206, 314), (246, 324), (250, 354), (222, 384), (182, 370), (178, 342)).line(YELLOW, 4, (188, 352), (216, 340), (244, 344)).poly(BRONZE, (262, 334), (292, 346), (290, 400), (250, 410)).line(YELLOW, 5, (278, 350), (276, 394)).line(BLUE, 5, (236, 420), (262, 426))
-        p.paint(BRONZE, np.abs(y - 478 - .2 * (x - 200)) < 11).poly(BLACK, (172, 402), (214, 412), (194, 494), (178, 520), (144, 508), (148, 474)).poly(BRONZE, (179, 408), (206, 415), (188, 484), (178, 510), (168, 494), (152, 500), (156, 474)).line(YELLOW, 4, (196, 510), (180, 550))
+        p.paint(BRONZE, (np.abs(y - 478 - .2 * (x - 200)) < 11) & (x > 206)).line(YELLOW, 4, (226, 510), (214, 550))
 
 
 def harness(p, v):
@@ -299,9 +306,9 @@ def harness(p, v):
         for i, k in enumerate((420, 436, 452)): p.lines(LAMP, 5, (196 + i * 4, k - 6), (222, k + 4), (240, k + 2)).lines(PLATE, 6, (197 + i * 4, k + 3), (222, k + 12), (240, k + 10))
         p.poly(PLATE, (180, 464), (332, 464), (330, 484), (182, 484)).poly(BLACK, (228, 480), (284, 480), (278, 560), (256, 582), (234, 560)).lines(SILVER, 4, (236, 488), (242, 552), (256, 572)).line(SILVER, 4, (246, 496), (256, 540), (266, 496))
     else:
-        p.paint(TROUSER, (y > 486) & (x < 236)).poly(PLATE, (214, 306), (176, 304), (130, 270), (134, 336), (174, 376), (232, 368)).line(SILVER, 4, (176, 306), (134, 276)).poly(BLACK, (270, 330), (244, 296), (222, 300), (232, 390), (284, 404), (298, 372)).line(SILVER, 6, (236, 302), (244, 388)).line(LAMP, 7, (293, 368), (282, 400))
+        p.paint(TROUSER, (y > 486) & (x < 236)); _cape_side(p, BLACK, BRONZE); p.poly(PLATE, (214, 306), (176, 304), (130, 270), (134, 336), (174, 376), (232, 368)).line(SILVER, 4, (176, 306), (134, 276)).poly(BLACK, (270, 330), (244, 296), (222, 300), (232, 390), (278, 402), (290, 372)).line(SILVER, 6, (236, 302), (244, 388)).line(LAMP, 7, (276, 362), (269, 394))
         for i, k in enumerate((408, 424, 440)): p.line(LAMP, 5, (214 - i * 3, k - 8), (246 - i * 3, k + 2), (268 - i * 4, k + 2))
-        p.paint(PLATE, np.abs(y - 468 - .2 * (x - 200)) < 10).poly(BLACK, (216, 476), (244, 480), (236, 560), (214, 578), (204, 556)).line(SILVER, 4, (230, 488), (220, 562))
+        p.paint(PLATE, (np.abs(y - 468 - .2 * (x - 200)) < 10) & (x > 206)).poly(BLACK, (216, 476), (244, 480), (236, 560), (214, 578), (204, 556)).line(SILVER, 4, (230, 488), (220, 562))
 
 
 def field_leathers(p, v):
@@ -348,11 +355,11 @@ PIECES = {
     what="a broad stiff band of dark metal between two rolled bronze edges that lies round the middle of a tall cone-shaped skull; in front, on the brow, it carries a heavy oval bronze setting with a large black-green stone with one deep soft light in it; behind, a plain clasp. Only the band and the setting are there: over it and under it the picture stays empty.",
     item="the circlet lying flat, the jewel in front", colour="Bronze edges, near-black band, black-green stone. "),
  "tall_collar": dict(plan=tall_collar, name="RSW_RakatanTallCollar", kind="tall standing collar",
-    what="a stiff collar of thick black cloth over a frame that stands up behind the head and frames a tall cone-shaped skull from behind, almost as high as the skull; its edge all round is a strong angular rib of worn bronze, and two more ribs run up inside it; in front it closes on the chest in a deep point with a double bronze edge. In the front view we look at its dark red lined inside on both sides of the head and it ends below in the point on the chest; in the side view it stands behind the neck and comes forward and down to the chest; in the back view we see its outside, one closed shell with a bronze rib down the middle.",
+    what="a stiff collar of thick black cloth over a frame that stands on the shoulders behind the head and opens upward and outward like a cup, half as high as the tall cone-shaped skull, which stands free above it; its edge all round is a strong angular rib of worn bronze, and two more ribs run up inside it; in front it closes on the chest in a deep point with a double bronze edge. In the front view we look at its dark red lined inside on both sides of the head and it ends below in the point on the chest; in the side view we see the outside of its near half: it sits close on the shoulder and the breast, leans out behind the head to a high corner and slopes forward and down to the throat; in the back view we see its outside: narrow at the shoulders, wider at the top, with two high outer corners and a rim that dips between them, and a bronze rib down the middle.",
     item="the collar standing on its base, its high back behind, the bronze edges clear", colour="Black cloth, light enough that every fold reads, deep red lining, worn bronze ribs. "),
  "cowl": dict(plan=cowl, name="RSW_RakatanCowl", kind="dark cowl",
-    what="a deep loose cowl of heavy soft dark cloth that lies round the neck and on the shoulders in three or four thick rolled folds, with its wide hood thrown back and lying in a soft heap behind the neck. No head is in it and it is never pulled up.",
-    item="the cowl lying in a soft ring of folds", colour="The cloth is a very dark warm grey-brown, almost black, light enough that every fold reads clearly from far. "),
+    what="a cowl of heavy soft dark cloth with its hood thrown back: it lies round the neck and on the shoulders in two or three thick rolled folds, and behind it the empty hood hangs down between the shoulders like a loose bag that ends in a soft point. In the back view we look at the hood: its wide open mouth lies on top with a thick rolled rim round a dark hollow, below it the bag narrows down to its hanging tip. In the side view the bag of the hood hangs behind the shoulders. No head is in it and it is never pulled up.",
+    item="the cowl lying with its hood spread out, the dark open mouth of the hood on show", colour="The cloth is a very dark warm grey-brown, almost black, light enough that every fold reads clearly from far. "),
  "war_helm": dict(plan=war_helm, name="RSW_RakatanWarHelm", head=True, hard=True, kind="closed war helm",
     what="a closed war helm for a head like a tall cone that leans back, with an eye on a stalk at each side: " + MAKE + "Angular plates close the whole cone; a long bronze ridge runs from the peak down between two dark sunk cheek plates to a point at the chin; at each side an armoured angular sleeve encloses the eyestalk and ends in a deep bronze socket in which one round eye lens is lit bright yellow, and narrow lines of light run in the joints between the plates. It is one solid closed thing: no face and no opening. In the back view the sleeves are seen from behind, without lenses.",
     item="the war helm alone, seen from the front and a little from the side, both sleeves with their lit eyes clear", colour="Dark blue-grey metal light enough to read from far, worn bronze. " + GLOW),
@@ -360,25 +367,25 @@ PIECES = {
     what="a tight hood of thick dark red leather that is drawn over the whole of a tall cone-shaped skull like a second skin and leaves only the face and, at each side, the place of an eyestalk open; one raised seam with a dull gold cord runs from the brow over the crown and down behind, the edge round the face is a flat gold braid, at the nape it is held by a narrow bronze band. It lies close: no fold hangs, no tip.",
     item="the empty hood lying on its side, its open face and gold seam on show", colour="Dark red leather light enough to read from far, dull gold braid and seam. "),
  "crown": dict(plan=crown, name="RSW_RakatanCrown", head=True, hard=True, kind="tall horned crown of rank",
-    what="the crown of a ruler with a head like a tall cone: " + MAKE + "A close tall sheath of long narrow plates covers the whole cone and ends above it in three sharp spikes, the middle one the longest; a broad bronze guard goes round the brow and comes to a sharp point between the eyes, where a small red light is set; from the brow two long slender horns of dark metal sweep out and up, thin and pointed; behind, the sheath runs down into one long point on the nape. Under the brow guard the face stays free and empty.",
+    what="the crown of a ruler with a head like a tall cone: " + MAKE + "A close tall sheath of long narrow plates covers the whole cone; a bronze ridge runs from the brow up its front edge and ends above it in one very long sharp spike, with shorter spikes beside and behind it; a broad bronze guard goes round the brow and comes to a sharp point between the eyes, where a small red light is set; from the brow two long slender horns of dark metal sweep out and up, thin and pointed; behind, the sheath runs down into one long point on the nape. Under the brow guard the face stays free and empty.",
     item="the crown standing, spikes and both horns up, seen from the front", colour="Dark blue-grey metal light enough to read from far, worn smooth bronze. "),
  "breather": dict(plan=breather, name="RSW_RakatanBreather", head=True, kind="breathing mask with eye cups",
-    what="the gear of a soldier for bad air and hard light, for a head like a tall cone with an eye on a stalk at each side: a dark metal mask over mouth and nose with a round filter in the middle and two short ribbed tubes that hang down from it; on each eyestalk a metal cup with a big round lens that is lit yellow, joined by a leather sleeve that closes round the whole stalk; a smooth hard bronze cap over the back and the top of the cone with a leather edge; narrow leather straps join the parts. Between the parts there is only empty background: the brow and the cheeks stay open. In the back view the cap, the backs of the two cups and one strap with a buckle.",
-    item="the mask with its two tubes in front, both lit eye cups and the smooth cap behind it", colour="Dark worn metal, dull bronze cap and rims, brown leather, warm yellow lit lenses. "),
+    what="the gear of a soldier for bad air and hard light, for a head like a tall cone with an eye on a stalk at each side: a dark metal mask over mouth and nose with a round filter in the middle and two short round filter cans set close under it at both sides, no hose and no tube; on each eyestalk a metal cup with a big round lens that is lit yellow, joined by a leather sleeve that closes round the whole stalk; a smooth hard bronze cap over the back and the top of the cone with a leather edge; narrow leather straps join the parts. Between the parts there is only empty background: the brow and the cheeks stay open. In the back view the cap, the backs of the two cups and one strap with a buckle.",
+    item="the mask with its two filter cans in front, both lit eye cups and the smooth cap behind it", colour="Dark worn metal, dull bronze cap and rims, brown leather, warm yellow lit lenses. "),
  "throat_rings": dict(plan=throat_rings, name="RSW_RakatanThroatRings", hard=True, kind="neck collar of metal rings",
-    what="a neck collar made of three close rings of dark metal, one over the other, tight round the throat, each ring of short flat plates with a small slot in the middle of each plate and a thin bronze lower edge; below them one wider plate lies on the collar bones.",
+    what="a neck collar made of three close rings of dark metal, one over the other, tight round the throat, each ring of short flat plates with a small slot in the middle of each plate and a thin bronze lower edge. The rings go all the way round the neck: at both sides of each picture they turn away from us and grow darker.",
     item="the ring collar alone, standing, seen from the front and a little from above", colour="Dark blue-grey metal light enough to read from far, thin bronze edges. "),
  "tunic": dict(plan=tunic, name="RSW_RakatanTunic", kind="warrior's tunic with a long cape",
-    what="the dress of a warrior of an old empire: a red knee-long tunic; on the shoulders and the chest a wide collar of stiff gold cloth in sharp pressed pleats like an open fan that comes to a point on the breast; below it a panel of tan wrapped leather; a broad gold belt, from which a narrow red panel with gold edges hangs in front; at each flank the bronze guard of a forearm lies close to the body; and from the shoulders a long red cape that falls behind to the ankles in three or four deep folds. In the front view the cape shows only at both sides behind the trunk, in the back view the cape covers everything under the pleated collar.",
+    what="the dress of a warrior of an old empire: a red knee-long tunic; on the shoulders and the chest a wide collar of stiff gold cloth in sharp pressed pleats like an open fan that comes to a point on the breast; below it a panel of tan wrapped leather; a broad gold belt, from which a narrow red panel with gold edges hangs in front; and from the shoulders a long red cape that falls behind to the ankles in three or four deep folds. In the front view the cape shows only at both sides behind the trunk, in the side view it hangs from the shoulder over the whole flank and hides the belt behind it, in the back view the cape covers everything under the pleated collar.",
     item="the red tunic folded, its pleated gold collar and gold belt on top, a corner of the cape beside it", colour="Strong wine red cloth, dull gold, bronze, tan leather. "),
  "gown": dict(plan=gown, name="RSW_RakatanGown", kind="long closed gown of rank",
-    what="the gown of a ruler or a priest: one closed robe of heavy dark blue-black cloth from the throat to the ground, wide at the hem, falling in long straight folds; a high stiff neck piece with a pointed bronze edge on the breast; bronze borders with angular corners along the front and the hem; at the waist a large bronze belt plate that ends below in a sharp point, with an angular sign in it that is lit red; at each flank the long stiff cuff of a sleeve, edged with bronze, close to the body.",
+    what="the gown of a ruler or a priest: one closed robe of heavy dark blue-black cloth from the throat to the ground, wide at the hem, falling in long straight folds; a high stiff neck piece with a pointed bronze edge on the breast; bronze borders with angular corners along the front and the hem; at the waist a large bronze belt plate that ends below in a sharp point, with an angular sign in it that is lit red.",
     item="the dark gown folded, the pointed bronze belt plate with its red sign on top", colour="Dark blue-black cloth light enough that every fold reads clearly, worn smooth bronze, one red light. "),
  "battle_plate": dict(plan=battle_plate, name="RSW_RakatanBattlePlate", hard=False, kind="suit of battle plate with a dark cape",
-    what="a full suit of battle armour: " + MAKE + "Broad pointed shoulder plates in two layers, a breastplate of two hard bronze wings with a small blue light between them, a waist of narrow dark plates like the belly of an insect, a bronze belt, long thigh plates, and at each flank a clawed gauntlet that lies close to the body; narrow lines of light run in the joints. Behind it a long plain dark cape that falls to the ankles. In the front view the cape shows only at both sides behind the armour, in the back view it covers everything under the shoulder plates.",
-    item="the breastplate with its lines of light standing upright, one shoulder plate and a clawed gauntlet beside it", colour="Dark blue-grey metal light enough to read from far, worn smooth bronze, cape of dark grey cloth. " + GLOW),
+    what="a full suit of battle armour: " + MAKE + "Broad pointed shoulder plates in two layers, a breastplate of two hard bronze wings with a small blue light between them, a waist of narrow dark plates like the belly of an insect, a bronze belt, and long thigh plates; narrow lines of light run in the joints. Behind it a long plain dark cape that falls to the ankles. In the front view the cape shows only at both sides behind the armour, in the side view it hangs from the shoulder over the whole flank, in the back view it covers everything under the shoulder plates.",
+    item="the breastplate with its lines of light standing upright, one shoulder plate beside it", colour="Dark blue-grey metal light enough to read from far, worn smooth bronze, cape of dark grey cloth. " + GLOW),
  "harness": dict(plan=harness, name="RSW_RakatanWarlordHarness", kind="warlord's harness with a long cape",
-    what="the harness of a warlord: a high stiff black collar that stands open at both sides of the neck and goes over into a square black breast panel with silver edges, on it one red stripe in the middle and at each side of it an angular silver sign; under it curved dark ribs with red light between them; at each shoulder a black shoulder blade like a wing that runs out into one long sharp spike with a silver edge; a dark belt; in front a long narrow black hanging with silver lines that ends in a point; red trousers beside it and black knee blades below; and behind a long black cape with an angular pattern of bronze lines. In the front view the cape shows only at both sides behind the trunk, in the back view it covers everything under the collar and the shoulder blades.",
+    what="the harness of a warlord: a high stiff black collar that stands open at both sides of the neck and goes over into a square black breast panel with silver edges, on it one red stripe in the middle and at each side of it an angular silver sign; under it curved dark ribs with red light between them; at each shoulder a black shoulder blade like a wing that runs out into one long sharp spike with a silver edge; a dark belt; in front a long narrow black hanging with silver lines that ends in a point; red trousers beside it and black knee blades below; and behind a long black cape with an angular pattern of bronze lines. In the front view the cape shows only at both sides behind the trunk, in the side view it hangs from the shoulder over the flank down to the ground and the red trousers show only in front of it, in the back view it covers everything under the collar and the shoulder blades.",
     item="the black breast panel with its red stripe and silver signs, one spiked shoulder blade beside it, the patterned cape folded under them", colour="Black leather and metal light enough that every part reads, dull silver, deep red, red light between the ribs, bronze pattern. "),
  "field_leathers": dict(plan=field_leathers, name="RSW_RakatanFieldLeathers", kind="hunter's field leathers",
     what="the plain dress of a poor hunter: a short jerkin of rough tan hide; over the shoulders a wide stiff collar of thick brown leather with cut angular edges and a stitched border; one dark strap slanting over the chest with a bronze ring; a broad belt with a round bronze boss, from which a torn dark red cloth hangs in front and behind; at each flank a leather arm guard close to the body. Everything is worn, mended and sun-bleached.",
@@ -393,7 +400,7 @@ for _k in HAIRS.values():
     _k.update(head=True, hair=True, what=_k["what"] + " The front view shows only what is seen of it beside and above the empty place of the head; that place stays empty. In the side view the front of the skull stays bare and empty.",
               colour="The hair is pale neutral grey, almost white in the light, with clear darker strands, because the game dyes it later; a ring on it is worn bronze. ")
 ALL = {**PIECES, **HAIRS}
-VERSION = {}                                 # the painting that is used; all others: v1
+VERSION = {**dict.fromkeys(("circlet", "hood", "breather", "tunic", "gown", "battle_plate", "harness", "cowl"), "v2"), **dict.fromkeys(("crown", "tall_collar", "throat_rings"), "v3")}      # the painting that is used; all others: v1
 
 
 @lru_cache(None)
@@ -420,7 +427,7 @@ SHEET = ("This guide sheet has three columns and two rows: front view, side view
 
 def words(piece):
     k = ALL[piece]
-    return (SHEET.format(kind=k["kind"]) + k["what"] + " " + orders.PLAN + ("" if k.get("head") else "The wearer has a trunk only, without arms and legs, and the garment ends where the outline ends. ") + k["colour"]
+    return (SHEET.format(kind=k["kind"]) + k["what"] + " " + orders.PLAN + ("" if k.get("head") else "The wearer has a trunk only, without arms and legs: no sleeve, no arm, no glove and no hand is painted, and the garment ends where the outline ends. ") + k["colour"]
             + (HAND.replace("a few big folds and seams that show what it is made of and how it hangs on a round body, ", "") + HARD if k.get("hard") else HAND.replace("on a round body", "on a lean body")) + orders.KEEP)
 
 
@@ -466,7 +473,16 @@ def painted(piece, v):
     f = QUEUE / "_artsrc" / ident(piece) / f"{ident(piece)}.png"; x, y, s = window(piece); c = VIEWS.index(v)
     a = np.asarray(Image.open(f).convert("RGBA").resize((1536, 1024), Image.LANCZOS)).copy()[:512, c * 512:c * 512 + 512]; lab, n = N.label(a[..., 3] > 60)
     if not n: raise SystemExit(f"{piece} {v}: nothing is painted there")
-    size = N.sum(lab > 0, lab, range(1, n + 1)); a[~N.binary_dilation(np.isin(lab, 1 + np.flatnonzero(size > max(40, .01 * size.max()))), iterations=2)] = 0
+    size = N.sum(lab > 0, lab, range(1, n + 1)) * [b[0].stop - b[0].start > 14 for b in N.find_objects(lab)]
+    a[~N.binary_dilation(np.isin(lab, 1 + np.flatnonzero(size > max(40, .01 * size.max()))), iterations=2)] = 0      # a stray hair-thin line across the sheet is no part
+    Y, X = np.mgrid[0:512, 0:512]; Y, X = (Y - 8) * s / 496 + y, (X - 8) * s / 496 + x                        # the places of the plan
+    if piece == "harness" and v == "south": a[(Y > 568) & (np.abs(np.abs(X - 256) - 38) < 16)] = 0     # two dark points below the trousers looked like feet
+    if piece == "tunic" and v == "east": a[(X > 292) & (Y < 392)] = 0                                      # a corner of the collar stood out before the chest
+    if piece == "tunic" and v == "north": a[(np.abs(X - 256) > 84) & (Y < 345)] = 0
+    if piece == "breather" and v == "north":                                      # the strap at the nape lies on the skull, above the edge of an armour
+        low = np.where((Y > 306)[..., None], a, 0); a[Y > 306] = 0; up = round(30 * 496 / s); a[:-up] = np.maximum(a[:-up], low[up:])
+    if piece == "gown" and v == "north":                                          # its painter showed the inside of the neck piece, which lies behind the nape
+        Y, X = np.mgrid[0:512, 0:512]; a[(np.abs(X - 312) < 96) & (Y < 45 + 15 * np.sqrt(np.clip(1 - ((X - 312) / 97) ** 2, 0, 1)))] = 0
     p = pre(a); want = np.asarray(plan(piece, v))[..., 3] > 127; Y, X = np.mgrid[0:H, 0:W].astype(float); k = 496 / s
     on, was = N.zoom(p[..., 3] > 127, 1, order=0), None
     def at(sx, sy, dx, dy): cx, cy = x + s / 2, y + s / 2; return ((Y - cy - dy) / sy + cy - y) * k + 8, ((X - cx - dx) / sx + cx - x) * k + 8
@@ -491,6 +507,10 @@ def fitted(piece, v, get):
     if piece == "hair_mane" and v == "south":                                     # its painter left a gap at each eye stalk: what hangs behind the head shows there
         back = np.asarray(get(piece, "north").transpose(Image.FLIP_LEFT_RIGHT)).astype(float).copy(); back[..., :3] *= .72; back[grown(masks(v)["head"], -2)] = 0
         under = Image.fromarray(back.astype(np.uint8), "RGBA"); under.alpha_composite(im); im = under
+    if k.get("hair") and v == "south":                                            # from the front all hair hangs behind the stalks, and behind the neck: under the chin it was a beard
+        a = np.asarray(im).copy(); y, x = np.mgrid[0:H, 0:W]; head = masks(v)["head"]; off = np.abs(x - 256)
+        gone = grown(masks(v)["stalk"], 1) | head & (y > 236) | head & (off < 56 * np.sqrt(np.clip((y - 120) / 90., 0, 1))) | (y > (262 if piece == "hair_mane" else 290)) & (off < (300 if piece == "hair_mane" else 48 + .1 * (y - 290)))
+        a[gone] = 0; im = Image.fromarray(a, "RGBA")
     if k.get("head") and not k.get("hair"):                                       # no thin line of skin at the edge of what lies close to the skull
         im = Image.fromarray(np.where(N.binary_fill_holes(np.asarray(im)[..., 3] > 200)[..., None] & (np.asarray(im)[..., 3:] > 200), np.asarray(im) | np.array([0, 0, 0, 255], np.uint8), np.asarray(im)), "RGBA")
     return im.crop((0, 0, 512, 512)) if k.get("head") else unpre(off_body(pre(im), v))
@@ -536,8 +556,8 @@ def order(piece, v):
     """How the game stacks them: from the front and the side the body's clothes, the head, the hair, the headgear; from behind the head, the clothes, the hair, what lies over the shoulders."""
     k = ALL[piece]
     if k.get("hair"): return 4
-    if k.get("head"): return 5
-    return {"field_leathers": 0, "throat_rings": 3.5 if v == "north" else 1.5, "tall_collar": 6 if v == "north" else 1.8, "cowl": 6 if v == "north" else 1.8}.get(piece, 3 if v == "north" else 1)
+    if k.get("head"): return 3.9 if piece == "circlet" else 5
+    return {"field_leathers": 0, "throat_rings": 3.5 if v == "north" else 1.5, "tall_collar": 1.8 if v == "south" else 6, "cowl": 6 if v == "north" else 1.8}.get(piece, 3 if v == "north" else 1)
 
 
 def sheet(pieces, out, get, zoom=.5, start=0):

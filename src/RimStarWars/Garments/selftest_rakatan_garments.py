@@ -62,6 +62,8 @@ check("one collar, one coat, one headgear at a time", not both(*neck) and not an
 
 north = {n: int(d.findtext("apparel/drawData/dataNorth/layer") or 0) for n, d in defs.items()}
 check("from behind, coat, throat rings and hair stand at least four layers apart", all(50 < north[n] <= 54 for n in coats if north[n]) and north["RSW_RakatanThroatRings"] == 58, {n: north[n] for n in coats})
+layer = lambda n, side: int(defs[n].findtext(f"apparel/drawData/{side}/layer") or 0)
+check("the hair falls over the circlet; the tall collar stands over the head from behind and from both sides", 50 < layer("RSW_RakatanCirclet", "defaultData") <= 58 and all(layer("RSW_RakatanTallCollar", s) > 75 for s in ("dataNorth", "dataEast", "dataWest")))
 
 tags = set().union(*(of(d, "tags") for d in defs.values())); asked = {}
 for f in (HERE / "Patches/RSW_ForsakenDress.xml", SRC / "RimUtinni/UtinniPatches/Patches/AncientsWearForsakenDress.xml"):

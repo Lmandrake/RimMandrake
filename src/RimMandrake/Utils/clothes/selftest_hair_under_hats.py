@@ -131,9 +131,10 @@ class HairUnderHats(unittest.TestCase):
             self.assertIsNotNone(im, (p, n, v)); hair, hat = im[..., 3] > 128, alpha(gear[p][0][v]); low = np.maximum.accumulate(hat, 0)
             crown = np.flatnonzero(hat[:, 226:286].any(1))[0]; self.assertEqual(hair[:max(0, crown - 2)].sum(), 0, (p, n, v, "over the top"))
             if gear[p][1]: self.assertLess((hair & ~low).sum(), 60, (p, n, v)); continue
+            if v == "south": self.assertEqual(hair.sum(), 0, (p, n, "beside the chin two cut strips hung in the air")); continue
             beside = hair & ~low; rows = np.flatnonzero(hat[:, :226].any(1) & hat[:, 286:].any(1)); self.assertLess(beside[crown:crown + 40].sum(), 60, (p, n, v, len(rows)))
             hung += (hair & ~hat).sum() > 3000
-        self.assertGreater(hung, 12)
+        self.assertGreater(hung, 8)
 
 
 if __name__ == "__main__": unittest.main()
