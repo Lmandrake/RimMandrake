@@ -25,7 +25,7 @@ namespace RimMandrake.SouthDrawsFront
             public ushort[] underItems;   // of those, the ones under the Item layer
             public readonly List<Seen_> frame = new List<Seen_>();
             public readonly HashSet<(int, int, int, int)> tiles = new HashSet<(int, int, int, int)>();
-            public readonly List<IntVec3> reprint = new List<IntVec3>();
+            public readonly Dictionary<int, bool> before = new Dictionary<int, bool>();   // cells whose count changed since the last frame: were pictures over it?
             public bool any, reprintAll;
         }
 
@@ -80,7 +80,7 @@ namespace RimMandrake.SouthDrawsFront
                 foreach (int i in p.cells)
                 {
                     c.pictures[i]--;
-                    if (p.underItems) ItemsChange(p.map, c, i, -1);
+                    if (p.underItems) ItemsChange(c, i, -1);
                 }
             p.cells.Clear();
         }
@@ -98,7 +98,7 @@ namespace RimMandrake.SouthDrawsFront
             {
                 p.cells.Add(i);
                 c.pictures[i]++;
-                if (p.underItems) ItemsChange(map, c, i, 1);
+                if (p.underItems) ItemsChange(c, i, 1);
             }
         }
 
@@ -111,12 +111,11 @@ namespace RimMandrake.SouthDrawsFront
                     yield return z * map.Size.x + x;
         }
 
-        private static void ItemsChange(Map map, Cells c, int cell, int by)
+        private static void ItemsChange(Cells c, int cell, int by)
         {
-            bool before = c.underItems[cell] > 0;
+            if (!c.before.ContainsKey(cell))
+                c.before.Add(cell, c.underItems[cell] > 0);
             c.underItems[cell] = (ushort)(c.underItems[cell] + by);
-            if (before != c.underItems[cell] > 0)
-                c.reprint.Add(map.cellIndices.IndexToCell(cell));
         }
 
         /// <summary>A big picture that a mod draws every frame.</summary>
@@ -141,7 +140,7 @@ namespace RimMandrake.SouthDrawsFront
                 || !c.tiles.Add((Mathf.RoundToInt(x0 * 4f), Mathf.RoundToInt(x1 * 4f), Mathf.RoundToInt(z0 * 4f), Mathf.RoundToInt(z1 * 4f))))
                 return;
             foreach (int i in Over(map, x0, x1, z0, z1))   // items are printed: a picture that stayed so long is taken to stay
-                ItemsChange(map, c, i, 1);
+                ItemsChange(c, i, 1);
         }
 
         private static bool InFrame(Map map, Cells c, IntVec3 at, bool items)
@@ -194,15 +193,21 @@ namespace RimMandrake.SouthDrawsFront
             if (c.reprintAll)
                 ___map.mapDrawer.WholeMapChanged(MapMeshFlagDefOf.Things);
             else
-                foreach (IntVec3 at in c.reprint)
+                foreach (KeyValuePair<int, bool> kv in c.before)
+                {
+                    // A layer that was made again as it was takes its pictures away and lays them down: nothing changed.
+                    if (kv.Value == c.underItems[kv.Key] > 0)
+                        continue;
+                    IntVec3 at = ___map.cellIndices.IndexToCell(kv.Key);
                     foreach (Thing t in at.GetThingList(___map))
                         if (t.def.category == ThingCategory.Item)
                         {
                             ___map.mapDrawer.MapMeshDirty(at, MapMeshFlagDefOf.Things);
                             break;
                         }
+                }
             c.reprintAll = false;
-            c.reprint.Clear();
+            c.before.Clear();
         }
 
         /// <summary>For the live probe: how many cells lie under printed pictures (all, and those under the Item layer), and the pictures

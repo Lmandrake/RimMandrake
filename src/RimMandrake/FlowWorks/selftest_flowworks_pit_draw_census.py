@@ -110,8 +110,8 @@ for f in ("Band.cs", "SouthDrawsFrontPatches.cs"):
     SITES["SouthDrawsFront/Source/" + f] = (
         "LISTED: draws no picture. It changes the height at which every standing thing's picture is drawn (Graphics.DrawMesh, Print), "
         "after the realtime gate and the print cut decided whether and how much of it is drawn")
-for f in ("Asteroids", "Belt", "Effects", "Names", "Settlements"):
-    SITES["BiomesShell/Source/RM_World%s.cs" % f] = "LISTED: the planet's view (WorldCameraManager.WorldLayer); no pit is there"
+for f in ("WorldAsteroids", "WorldBelt", "WorldEffects", "WorldNames", "WorldSettlements", "PlaceSigns"):
+    SITES["BiomesShell/Source/RM_%s.cs" % f] = "LISTED: the planet's view (WorldCameraManager.WorldLayer); no pit is there"
 
 SITES["CreatureBehaviors/Source/RM_Floating.cs"] = (
     "ROUTED realtime gate: a floating creature's ground shadow, drawn inside its pawn's or corpse's DynamicDrawPhase (hidden with "

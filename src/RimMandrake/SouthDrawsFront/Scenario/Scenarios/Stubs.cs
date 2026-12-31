@@ -250,7 +250,8 @@ namespace Verse
         public int regenerated;
         public void RegenerateEverythingNow() => regenerated++;
         public void WholeMapChanged(object flag) => regenerated++;
-        public void MapMeshDirty(IntVec3 c, object flag) { }
+        public int dirty;
+        public void MapMeshDirty(IntVec3 c, object flag) => dirty++;
     }
     [System.Flags] public enum MeshParts { None = 0, Verts = 1, Tris = 2, Colors = 4, All = 127 }
     public class LayerSubMesh

@@ -427,6 +427,28 @@ public static partial class Scenarios
         var underB = Beast("under the second", again, 62.5f, 62.5f, 0f, 1.5f);
         Check("after every place is read again, who is under each of two pictures is still drawn over it",
             Y(underA, 23 * Layer) > a.verts[0].y && Y(underB, 23 * Layer) > b.verts[0].y, Y(underA, 23 * Layer) + " " + Y(underB, 23 * Layer));
+
+        // An item is printed. A layer that is made again as it was must not print it again: that would make the layer again, for ever.
+        var steady = new Map(250);
+        var roots = new MapDrawLayer(steady);
+        Thing log = Make<Thing>("log on a root", steady, 32, 32, 18, ThingCategory.Item);
+        if (!steady.listerThings.All.Contains(log)) steady.listerThings.All.Add(log);
+        LayerSubMesh root = Quad(30f, 30f, 4f, 17 * Layer + 0.33f, roots);
+        void Again(bool with)
+        {
+            Band.ClearSubMeshesPrefix(roots, MeshParts.All);
+            Band.GetSubMeshPostfix(roots, root);
+            if (with) Band.LayerFinalizePrefix(root, MeshParts.All);
+        }
+        Again(true);
+        OverPlaces.FrameDone(steady);
+        steady.mapDrawer.dirty = 0;
+        Again(true);
+        OverPlaces.FrameDone(steady);
+        Check("a map layer made again as it was does not print the items under it again", steady.mapDrawer.dirty == 0, steady.mapDrawer.dirty.ToString());
+        Again(false);
+        OverPlaces.FrameDone(steady);
+        Check("... made again without its picture, it does, once", steady.mapDrawer.dirty == 1, steady.mapDrawer.dirty.ToString());
     }
 
     static void TheProbe()
