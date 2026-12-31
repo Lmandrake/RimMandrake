@@ -444,6 +444,15 @@ def t_collect_import_refs_skips_unbound_expressions():
     ok(imported == {mod} and refs == [(mod, "stable", "import"), (mod, "required", "import")] and not gone,
        "collect_import_refs_skips_unbound_expressions: direct and nested imports retain their required exports")
     ok(not visits, "collect_import_refs_skips_unbound_expressions: expression child walks=%d, expected 0" % len(visits))
+    # A parameter or a local assignment shadows the alias in its own scope only.
+    source = ("import callee as M\n"
+              "def param(M):\n    return M.from_param()\n"
+              "def local():\n    M = object()\n    return M.from_local()\n"
+              "def real():\n    return M.kept()\n")
+    _, refs, _ = VP._collect_import_refs(
+        "src/RimMandrake/rimflow/caller.py", source, {mod}, {"callee": [mod]}, set(), {})
+    ok(refs == [(mod, "kept", "attr")],
+       f"collect_import_refs_skips_unbound_expressions: a shadowed alias adds no reference: {refs}")
 
 
 def t_collect_import_refs_keeps_conditional_guards():
