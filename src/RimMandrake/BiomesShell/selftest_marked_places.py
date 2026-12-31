@@ -428,6 +428,10 @@ def t_each_kind_has_a_rule(f):
             bad.append("%s counts %s, the page's table says %s" % (n, counted, GIFTS.get(idea, [])))
     if len({k.findtext("order") for k in ks.values()}) != len(ks):
         bad.append("two kinds have one order: which sign a tile with both shows is chance")
+    # the crater of the Kiln is no plan row: the page gives it one join, its landmark. Its five tiles of the mutator RUT_Kiln are not five places
+    joins = sorted(key for key, n in of.items() if snake(n) == "glassed_crater")
+    if joins != [("landmarks", "RUT_Landmark_Kiln")]:
+        bad.append("the glassed crater is joined by %s, not by its one landmark" % joins)
     for r in plan_rows(f):
         # by its landmark, and by its mutators alone: a tile without the landmark shows the same, and a mutator that no kind owns would show on an unknown tile
         own = [ks[of[("mutators", m)]] for m in re.split(r"[;, ]+", r["mutators"]) if ("mutators", m) in of]
@@ -741,6 +745,7 @@ KERNEL_MUTANTS = (
 )
 K = "src/RimMandrake/TerminalBiomes/Defs/MarkedPlaces/RM_MarkedPlaces.xml"
 BEAST = "src/RimStarWars/SWBestiary/Defs/DonorPackPort/RSW_SarlaccMarks.xml"
+KILN = "src/RimUtinni/UtinniPatches/Defs/LandmarkDefs/RUT_Kiln.xml"
 VENTS = "src/RimMandrake/EnvironmentalHazards/Defs/RetiredMutatorPorts/RM_RetiredMutatorPorts_Shared.xml"
 DEF_MUTANTS = (
     (K, "<order>10</order><famous>true</famous>", "<order>10</order>"),
@@ -750,6 +755,8 @@ DEF_MUTANTS = (
     (K, "<way>Goods</way><leftAtMost>0.2</leftAtMost>", "<way>Goods</way><leftAtMost>0.5</leftAtMost>"),      # the old vault
     (BEAST, "<order>11</order>", "<order>12</order>"),
     (VENTS, "RimMandrake.Biomes.RM_MarkedAs", "RimMandrake.Biomes.RM_MarkedOff"),
+    (KILN, "RimMandrake.Biomes.RM_MarkedAs", "RimMandrake.Biomes.RM_MarkedOff"),      # the crater has no sign
+    (K, "<order>5</order>", "<order>5</order><mutators><li>RUT_Kiln</li></mutators>"),      # five signs for one crater
 )
 GAME_MUTANTS = (
     (t_signs_ask_the_rules, SIGN, "RM_BiomesSettings.placesThin * ", ""),

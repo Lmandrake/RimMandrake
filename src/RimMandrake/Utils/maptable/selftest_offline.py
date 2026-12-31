@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """selftest_offline.py - offline.py on a small save of ten tiles: what it writes, what it leaves, and what it refuses."""
 import base64
+import json
 import os
 import struct
 import sys
+import tempfile
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -52,6 +54,17 @@ def refused(fn, word):
     return False
 
 
+def list_refused(field, value):
+    """of_list on a list of one edit that changes a tile and, beside it, a settlement or the name of a region."""
+    edit = {"n": 1, "tiles": {"3": [BEFORE[3].line(), AFTER[3].line()]}, "places": [], "regions": []}
+    edit[field] = [value]
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "list.jsonl")
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps({"sitting": "test"}) + "\n" + json.dumps(edit) + "\n")
+        return refused(lambda: O.of_list(path), "changes a settlement or the name of a region")
+
+
 def main():
     bad, text = [], save()
     was = O.state(text, near, NAMES)
@@ -71,6 +84,13 @@ def main():
         bad.append("a change of the height is dropped without a word")
     if not refused(lambda: O.write(text, BEFORE, {3: AFTER[3], 2: BEFORE[2]}, near, NAMES), "does not hold the list"):
         bad.append("a river link with one end is written")
+    other = tile(3, rivers={2: "Creek"}, mutators=["Dunes", "RUT_Kiln"], landmark=("RUT_Landmark_Other", "Other", False), region=9)
+    if not refused(lambda: O.write(out, AFTER, {**AFTER, 3: other}, near, NAMES), "puts a new landmark"):
+        bad.append("a landmark is put over one that stands: the save holds its tile twice")
+    if not list_refused("places", [None, {"def": "Settlement", "tile": 3, "faction": "F", "name": "Town"}]):
+        bad.append("a list that changes a settlement is taken, and the settlement is dropped without a word")
+    if not list_refused("regions", [None, {"uniqueID": 9, "name": "Waste"}]):
+        bad.append("a list that changes the name of a region is taken, and the name is dropped without a word")
     print("\n".join("FAIL " + b for b in bad) or "PASS offline.py: writes, leaves and refuses as its head says")
     return 1 if bad else 0
 
