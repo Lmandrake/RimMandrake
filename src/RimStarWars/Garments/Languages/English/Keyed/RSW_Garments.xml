@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <RSW_HeadDoesNotFit>{PAWN_nameDef}'s head does not fit inside it</RSW_HeadDoesNotFit>
+  <RSW_CutForTheForsaken>It was cut for the Forsaken, for a skull like a leaning cone and a lean body. {PAWN_nameDef} has neither.</RSW_CutForTheForsaken>
 </LanguageData>

@@ -24,6 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 BODIES, SIDES = ("Male", "Female", "Thin", "Fat", "Hulk"), ("south", "east", "north")
+ONE_BODY = {"MadeForTheRakatan"}                                             # the rule in the code of the garment lets only the thin body put it on
 HEAD = {"Overhead", "EyeCover"}
 SETS = "RM_PaintedClothes/"
 BACK_IS_FRONT = {"SWApparel/Accessories/bandolier_traveler/Apparel", "SWApparel/Accessories/bandolier_chewbacca/Apparel"}
@@ -74,7 +75,7 @@ def look(src):
     for mod, d, paths in garments(src):
         name = d.findtext("defName") or "?"; layers = {x.text for x in d.findall("apparel/layers/li")}
         if d.tag == "ThingDef" and not layers: faults.append(f"{name}: its layers are not known"); continue
-        stages = d.findtext("apparel/developmentalStageFilter") or "Adult"; bodies = [b for b in BODIES if "Adult" in stages] + (["Child"] if "Child" in stages else [])
+        stages = d.findtext("apparel/developmentalStageFilter") or "Adult"; cut = ONE_BODY & {str(e.get("Class")).rsplit(".", 1)[-1] for e in d.findall("modExtensions/li")}; bodies = [b for b in BODIES if "Adult" in stages and (not cut or b == "Thin")] + (["Child"] if "Child" in stages else [])
         for path in paths:
             pack = "Belt" in layers and (d.find("apparel/wornGraphicData") is None or (d.findtext("apparel/wornGraphicData/renderUtilityAsPack") or "false").lower() == "true")
             flat = bool(layers & HEAD) or pack or d.tag == "ThingStyleDef" and any(f"{path}_{s}" in textures for s in SIDES)

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The ancients are Rakatan (AncientsAreRakata.xml), whom everyone alive calls the Forsaken, and no hat of a man goes on that head. They come in their own dress:
+     the garments of RimStarWars: Garments (RSW_Garments_Rakatan.xml), asked for by tag. Without that mod, or with its switch for strangers off, no garment has the tag
+     and they dress as before. A kind that is not in the game, or that names garments of its own, is left alone. -->
+<Patch>
+  <!-- the common soldier -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnKindDef[defName="AncientSoldier"]/specificApparelRequirements</xpath>
+    <nomatch Class="PatchOperationConditional">
+      <xpath>Defs/PawnKindDef[defName="AncientSoldier"]</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/PawnKindDef[defName="AncientSoldier"]</xpath>
+        <value>
+          <specificApparelRequirements>
+            <li>
+              <requiredTag>RSW_Wear_ForsakenBodySoldier</requiredTag>
+            </li>
+            <li>
+              <alternateTagChoices>
+                <li>
+                  <tag>RSW_Wear_ForsakenHeadSoldier</tag>
+                  <chance>0.45</chance>
+                </li>
+              </alternateTagChoices>
+            </li>
+            <li>
+              <alternateTagChoices>
+                <li>
+                  <tag>RSW_Wear_ForsakenNeckSoldier</tag>
+                  <chance>0.2</chance>
+                </li>
+              </alternateTagChoices>
+            </li>
+          </specificApparelRequirements>
+        </value>
+      </match>
+    </nomatch>
+  </Operation>
+  <!-- the captain leads bare-headed or with the circlet -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnKindDef[defName="AncientSoldier_Leader"]/specificApparelRequirements</xpath>
+    <nomatch Class="PatchOperationConditional">
+      <xpath>Defs/PawnKindDef[defName="AncientSoldier_Leader"]</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/PawnKindDef[defName="AncientSoldier_Leader"]</xpath>
+        <value>
+          <specificApparelRequirements>
+            <li>
+              <requiredTag>RSW_Wear_ForsakenBodyLeader</requiredTag>
+            </li>
+            <li>
+              <alternateTagChoices>
+                <li>
+                  <tag>RSW_Wear_ForsakenHeadLeader</tag>
+                  <chance>0.6</chance>
+                </li>
+              </alternateTagChoices>
+            </li>
+          </specificApparelRequirements>
+        </value>
+      </match>
+    </nomatch>
+  </Operation>
+  <!-- special units and the executioner in full plate -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnKindDef[defName="AncientSoldierBoss"]/specificApparelRequirements</xpath>
+    <nomatch Class="PatchOperationConditional">
+      <xpath>Defs/PawnKindDef[defName="AncientSoldierBoss"]</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/PawnKindDef[defName="AncientSoldierBoss"]</xpath>
+        <value>
+          <specificApparelRequirements>
+            <li>
+              <requiredTag>RSW_Wear_ForsakenBodyElite</requiredTag>
+            </li>
+            <li>
+              <alternateTagChoices>
+                <li>
+                  <tag>RSW_Wear_ForsakenHeadElite</tag>
+                  <chance>0.85</chance>
+                </li>
+              </alternateTagChoices>
+            </li>
+          </specificApparelRequirements>
+        </value>
+      </match>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnKindDef[defName="AncientSoldierBossN"]/specificApparelRequirements</xpath>
+    <nomatch Class="PatchOperationConditional">
+      <xpath>Defs/PawnKindDef[defName="AncientSoldierBossN"]</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/PawnKindDef[defName="AncientSoldierBossN"]</xpath>
+        <value>
+          <specificApparelRequirements>
+            <li>
+              <requiredTag>RSW_Wear_ForsakenBodyElite</requiredTag>
+            </li>
+            <li>
+              <alternateTagChoices>
+                <li>
+                  <tag>RSW_Wear_ForsakenHeadElite</tag>
+                  <chance>0.85</chance>
+                </li>
+              </alternateTagChoices>
+            </li>
+          </specificApparelRequirements>
+        </value>
+      </match>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnKindDef[defName="AncientSlaughter"]/specificApparelRequirements</xpath>
+    <nomatch Class="PatchOperationConditional">
+      <xpath>Defs/PawnKindDef[defName="AncientSlaughter"]</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/PawnKindDef[defName="AncientSlaughter"]</xpath>
+        <value>
+          <specificApparelRequirements>
+            <li>
+              <requiredTag>RSW_Wear_ForsakenBodyElite</requiredTag>
+            </li>
+            <li>
+              <alternateTagChoices>
+                <li>
+                  <tag>RSW_Wear_ForsakenHeadElite</tag>
+                  <chance>1.0</chance>
+                </li>
+              </alternateTagChoices>
+            </li>
+          </specificApparelRequirements>
+        </value>
+      </match>
+    </nomatch>
+  </Operation>
+  <!-- the sentinel -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnKindDef[defName="AncientMallGuards"]/specificApparelRequirements</xpath>
+    <nomatch Class="PatchOperationConditional">
+      <xpath>Defs/PawnKindDef[defName="AncientMallGuards"]</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/PawnKindDef[defName="AncientMallGuards"]</xpath>
+        <value>
+          <specificApparelRequirements>
+            <li>
+              <requiredTag>RSW_Wear_ForsakenBodySoldier</requiredTag>
+            </li>
+            <li>
+              <alternateTagChoices>
+                <li>
+                  <tag>RSW_Wear_ForsakenHeadSoldier</tag>
+                  <chance>0.6</chance>
+                </li>
+              </alternateTagChoices>
+            </li>
+          </specificApparelRequirements>
+        </value>
+      </match>
+    </nomatch>
+  </Operation>
+</Patch>

@@ -3128,6 +3128,30 @@
       </wholeNameSymbols>
     </symbolPack>
   </GeneDef>
+  <!-- The game's "no hair" gene left every Rakata bald. No hairstyle of a human fits the cone, and the three of Defs/Misc/RSW_RakatanHair.xml fit nobody else. -->
+  <GeneDef ParentName="GeneHairStyleBase">
+    <defName>RSW_RakatanHair</defName>
+    <label>crown hair</label>
+    <description>Most carriers of this gene are bald. On some, long hair grows from behind the crown and falls down the back; the front of the skull stays bare.</description>
+    <iconPath>UI/Icons/Genes/Gene_HairStyleLongOnly</iconPath>
+    <displayOrderInCategory>55</displayOrderInCategory>
+    <hairTagFilter>
+      <whitelist>true</whitelist>
+      <tags>
+        <li>Bald</li>
+        <li>RSW_RakatanHair</li>
+      </tags>
+    </hairTagFilter>
+    <exclusionTags>
+      <li>HairStyle</li>
+    </exclusionTags>
+    <modExtensions>
+      <li Class="RimMandrake.StarWars.Races.RSW_HairOfItsOwn">
+        <styleTag>RSW_RakatanHair</styleTag>
+        <share>0.35</share>
+      </li>
+    </modExtensions>
+  </GeneDef>
   <GeneDef ParentName="GeneVoiceBase">
     <defName>RSW_SandVoiceGene</defName>
     <label>Devolved voice</label>

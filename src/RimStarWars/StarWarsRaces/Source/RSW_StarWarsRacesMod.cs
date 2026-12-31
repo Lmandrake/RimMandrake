@@ -13,6 +13,7 @@ namespace RimMandrake.StarWars.Races
         public static bool bothanWrenduiFurEnabled = true;
         public static bool abednedoTunnelBornEnabled = true;
         public static bool faceTattoosOnAliens = false;
+        public static bool rakataHair = true;
 
         /// <summary>The switch a species condition names in its XML `setting` field. An unknown or empty name reads
         /// ON, so a typo in a def can never silently disable a mechanic; selftest_species_character_genes checks
@@ -35,6 +36,7 @@ namespace RimMandrake.StarWars.Races
             Scribe_Values.Look(ref bothanWrenduiFurEnabled, "bothanWrenduiFurEnabled", true);
             Scribe_Values.Look(ref abednedoTunnelBornEnabled, "abednedoTunnelBornEnabled", true);
             Scribe_Values.Look(ref faceTattoosOnAliens, "faceTattoosOnAliens", false);
+            Scribe_Values.Look(ref rakataHair, "rakataHair", true);
         }
 
         public void DoWindowContents(Rect inRect)
@@ -63,11 +65,14 @@ namespace RimMandrake.StarWars.Races
                 list.GapLine();
             }
 
-            if (Group(list, "Looks", RimMandrake.Shared.SettingScope.Now, new[] { "faceTattoosOnAliens" }))
+            if (Group(list, "Looks", RimMandrake.Shared.SettingScope.Now, new[] { "faceTattoosOnAliens", "rakataHair" }))
             {
                 list.CheckboxLabeled("Face tattoos on alien heads", ref faceTattoosOnAliens,
                     "Shipped default: OFF. The game's face tattoos are drawn for a human face and lie across the snout, eyes or "
                   + "mask of an alien one, so they are not shown on it. The pawn keeps its tattoo. On: they are drawn.");
+                list.CheckboxLabeled("Some Rakata have hair", ref rakataHair,
+                    "Shipped default: ON. About one Rakata in three has hair, long and black, that grows from behind the crown. Off: every new "
+                  + "Rakata is bald. Nobody who is already here loses or grows hair.");
                 list.GapLine();
             }
 

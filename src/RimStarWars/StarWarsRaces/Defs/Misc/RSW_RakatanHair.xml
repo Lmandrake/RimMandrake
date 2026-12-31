@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The hair of the Rakatan: it grows from behind the crown of the cone, falls down the back and leaves the front bare. Painted for that one head (RSW_Rakatan) by
+     Utils/clothes/rakatan.py, pale, so that the game dyes it. Only carriers of the gene RSW_RakatanHair have it (Source/RSW_HairOfItsOwn.cs). -->
+<Defs>
+
+  <HairDef>
+    <defName>RSW_RakatanHair_Long</defName>
+    <label>Rakatan long strands</label>
+    <category>Tribal</category>
+    <styleGender>Any</styleGender>
+    <styleTags>
+      <li>RSW_RakatanHair</li>
+    </styleTags>
+    <texPath>RimMandrakeSW/Hair/RSW_RakatanHair_Long</texPath>
+    <requiredGene>RSW_RakatanHair</requiredGene>
+  </HairDef>
+
+  <HairDef>
+    <defName>RSW_RakatanHair_Tail</defName>
+    <label>Rakatan bound tail</label>
+    <category>Tribal</category>
+    <styleGender>Any</styleGender>
+    <styleTags>
+      <li>RSW_RakatanHair</li>
+    </styleTags>
+    <texPath>RimMandrakeSW/Hair/RSW_RakatanHair_Tail</texPath>
+    <requiredGene>RSW_RakatanHair</requiredGene>
+  </HairDef>
+
+  <HairDef>
+    <defName>RSW_RakatanHair_Mane</defName>
+    <label>Rakatan mane</label>
+    <category>Tribal</category>
+    <styleGender>Any</styleGender>
+    <styleTags>
+      <li>RSW_RakatanHair</li>
+    </styleTags>
+    <texPath>RimMandrakeSW/Hair/RSW_RakatanHair_Mane</texPath>
+    <requiredGene>RSW_RakatanHair</requiredGene>
+  </HairDef>
+
+</Defs>

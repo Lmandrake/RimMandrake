@@ -141,7 +141,7 @@ class Items(unittest.TestCase):
                 for x in d.findall("modExtensions/li"):
                     if x.get("Class") == CLOSED:
                         self.assertEqual(x.get("MayRequire"), "mandrake.rm.paintedclothes", d.findtext("defName")); found[d.findtext("defName")] = {g.text for g in d.findall("apparel/bodyPartGroups/li")}
-        self.assertEqual(len(found), 19); self.assertLessEqual({"RSW_SwoopCowl", "RSW_BrainLinkHelmet"}, set(found))
+        self.assertEqual(len(found), 20); self.assertLessEqual({"RSW_SwoopCowl", "RSW_BrainLinkHelmet"}, set(found))
         self.assertEqual([k for k, v in found.items() if "FullHead" not in v], [])
 
     def test_no_item_waits_for_the_mod_that_our_races_replaced(self):

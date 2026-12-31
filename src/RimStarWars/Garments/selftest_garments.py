@@ -24,7 +24,7 @@ def check(name, ok, detail=""):
     if not ok: fails.append(name)
 
 
-entries = [d for f in (HERE / "Defs/ThingDefs_Apparel").glob("*.xml") for d in ET.parse(f).getroot()]
+entries = [d for f in (HERE / "Defs/ThingDefs_Apparel").glob("*.xml") for d in ET.parse(f).getroot() if f.name != "RSW_Garments_Rakatan.xml"]     # those: selftest_rakatan_garments.py
 defs = {d.findtext("defName"): d for d in entries}
 check("each garment has a unique defName", len(defs) == len(entries))
 of = lambda d, tag: {li.text for li in d.find("apparel/" + tag)}

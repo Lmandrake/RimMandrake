@@ -13,6 +13,7 @@ bodies and heads, and offer to take the thick black line off the garments of oth
 | into the mod | `fit.py --install` | the fitted pictures and masks go to `PaintedClothes/Textures/RM_PaintedClothes` |
 | in the game | `live_looks.py` | each look on five people of five bodies in a running game, near and at play zoom |
 | our own garments | `own_looks.py`, `own_cuts.py`; `orders.py file own`, `fit.py own`, `fit.py --install-own` | garments that no picture of the game stands behind (the mod RimStarWars: Garments): words, outlines, ground pictures |
+| the Rakatan | `rakatan.py file`, `fit`, `worn`, `install` | headgear, dress and hair for the one head that is a cone: plans to its measure, sheets, fitted pictures (`../../../RimStarWars/Garments/DESIGN_RAKATAN.md`) |
 | pictures that sit badly | `refit.py <out>`, `refit.py --install` | worn pictures of the Armoury and one body picture set right by program from the painting that is there; a second run finds nothing to do |
 | hats on heads | `hats.py`, installed by `refit.py --install hats` | every open hat of the Armoury in the sets of pictures for the kinds of heads: strap under the chin, no strap, high brow |
 | hair under hats | `hair_under_hats.py`, `selftest_hair_under_hats.py` | runs the game's own program (`PaintedClothes/Source/RM_HairPress.cs`) on every hairstyle and every hat: a sheet to look at, and the test |

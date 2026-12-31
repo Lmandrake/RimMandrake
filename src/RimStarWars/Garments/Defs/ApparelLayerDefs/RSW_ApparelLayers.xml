@@ -8,4 +8,11 @@
     <drawOrder>250</drawOrder>
   </ApparelLayerDef>
 
+  <!-- Rings close round the throat, over a coat and under a collar or a cowl. -->
+  <ApparelLayerDef>
+    <defName>RSW_Throat</defName>
+    <label>round the throat</label>
+    <drawOrder>240</drawOrder>
+  </ApparelLayerDef>
+
 </Defs>

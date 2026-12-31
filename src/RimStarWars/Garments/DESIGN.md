@@ -1,6 +1,6 @@
 # RimStarWars: Garments. The design
 
-Twenty-two garments of our own, from the 21 ideas that Mandrake chose on 2026-12-27 (`Transient/biome_ffar/apparello_pick_sheet_2026-12-27.decisions.json`). The ideas are his picks; every drawing, name, number and line of text is ours. Design Version 1.0.0.
+Twenty-two garments of our own, from the 21 ideas that Mandrake chose on 2026-12-27 (`Transient/biome_ffar/apparello_pick_sheet_2026-12-27.decisions.json`). The ideas are his picks; every drawing, name, number and line of text is ours. Design Version 1.0.0. The thirteen garments of the Rakatan have a page of their own: `DESIGN_RAKATAN.md`.
 
 ## Where it lives, and why
 

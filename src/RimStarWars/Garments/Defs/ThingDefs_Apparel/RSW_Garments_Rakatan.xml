@@ -1,0 +1,930 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the Rakatan wear: the people whom everyone alive calls the Forsaken. Their skull is a cone that leans back, with the eyes on stalks, so nothing that was made
+     for a man fits them, and nothing here fits a man (MadeForTheRakatan). Each piece is painted for the lean body and for that one head. The war helm, the battle plate,
+     the harness and the crown cannot be made any more. Why each is as it is: ../../DESIGN_RAKATAN.md. Numbers start from the garment of the game named there and wait
+     for the balance pass. The tags RSW_Wear_Forsaken... are asked for by the kinds that wear them (Patches/RSW_ForsakenDress.xml and UtinniPatches). -->
+<Defs>
+
+  <ThingDef ParentName="HatMakeableBase">
+    <defName>RSW_RakatanCirclet</defName>
+    <label>Forsaken circlet</label>
+    <description>A band of old bronze with one dark jewel at the brow. The Forsaken wore it as other peoples wear a crown, and expected to be obeyed.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanCirclet/RSW_RakatanCirclet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <costList>
+      <Steel>15</Steel>
+      <Gold>15</Gold>
+    </costList>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+      </recipeUsers>
+      <researchPrerequisite>Smithing</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>250</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToMake>6000</WorkToMake>
+      <Mass>0.3</Mass>
+      <EquipDelay>0.8</EquipDelay>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <equippedStatOffsets>
+      <SocialImpact>0.1</SocialImpact>
+    </equippedStatOffsets>
+    <thingCategories Inherit="False">
+      <li>Headgear</li>
+    </thingCategories>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanCirclet/RSW_RakatanCirclet</wornGraphicPath>
+      <renderSkipFlags>
+        <li>None</li>
+      </renderSkipFlags>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>RSW_RakatanCirclet</li>
+        <li>RSW_Wear_ForsakenHeadLeader</li>
+        <li>RSW_Wear_ForsakenHeadPlain</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+    </apparel>
+    <modExtensions>
+      <li Class="RimMandrake.StarWars.Garments.MadeForTheRakatan" />
+      <li Class="RimMandrake.PaintedClothes.MadeForHeads" MayRequire="mandrake.rm.paintedclothes">
+        <heads>
+          <li>RSW_Rakatan</li>
+        </heads>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="HatMakeableBase">
+    <defName>RSW_RakatanHood</defName>
+    <label>Forsaken hood</label>
+    <description>A tight hood of dark red cloth with gold seams, cut for a skull like a leaning cone. The face and both eyes on their stalks stay free.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanHood/RSW_RakatanHood</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <costList>
+      <Cloth>45</Cloth>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <displayPriority>250</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>3000</WorkToMake>
+      <Mass>0.3</Mass>
+      <ArmorRating_Sharp>0.16</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.05</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.12</ArmorRating_Heat>
+      <Insulation_Cold>8</Insulation_Cold>
+      <Insulation_Heat>4</Insulation_Heat>
+      <EquipDelay>0.8</EquipDelay>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Headgear</li>
+    </thingCategories>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanHood/RSW_RakatanHood</wornGraphicPath>
+      <renderSkipFlags>
+        <li>Hair</li>
+        <li>Beard</li>
+      </renderSkipFlags>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>RSW_RakatanHood</li>
+        <li>RSW_Wear_ForsakenHeadSoldier</li>
+        <li>RSW_Wear_ForsakenHeadPlain</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+    </apparel>
+    <modExtensions>
+      <li Class="RimMandrake.StarWars.Garments.MadeForTheRakatan" />
+      <li Class="RimMandrake.PaintedClothes.MadeForHeads" MayRequire="mandrake.rm.paintedclothes">
+        <heads>
+          <li>RSW_Rakatan</li>
+        </heads>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="HatBase">
+    <defName>RSW_RakatanCrown</defName>
+    <label>Forsaken crown of rank</label>
+    <description>A tall sheath of dark metal over the whole skull, with bronze edges, a row of spikes and two horns that sweep up from the brow. Nobody alive can say what rank it was, only that it was high.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanCrown/RSW_RakatanCrown</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <costList>
+      <Gold>50</Gold>
+      <Plasteel>20</Plasteel>
+    </costList>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>30000</WorkToMake>
+      <Mass>1.2</Mass>
+      <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.3</ArmorRating_Heat>
+      <Insulation_Cold>2</Insulation_Cold>
+      <Insulation_Heat>1</Insulation_Heat>
+      <EquipDelay>2</EquipDelay>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <equippedStatOffsets>
+      <SocialImpact>0.2</SocialImpact>
+    </equippedStatOffsets>
+    <thingCategories Inherit="False">
+      <li>Headgear</li>
+    </thingCategories>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanCrown/RSW_RakatanCrown</wornGraphicPath>
+      <renderSkipFlags>
+        <li>Hair</li>
+        <li>Beard</li>
+      </renderSkipFlags>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>RSW_RakatanCrown</li>
+        <li>RSW_Wear_ForsakenHeadRuler</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+    </apparel>
+    <modExtensions>
+      <li Class="RimMandrake.StarWars.Garments.MadeForTheRakatan" />
+      <li Class="RimMandrake.PaintedClothes.MadeForHeads" MayRequire="mandrake.rm.paintedclothes">
+        <heads>
+          <li>RSW_Rakatan</li>
+        </heads>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="HatBase">
+    <defName>RSW_RakatanWarHelm</defName>
+    <label>Forsaken war helm</label>
+    <description>A closed helm of angular bronze plates over the whole skull, with an armoured sleeve for each eye. Light runs between the plates. The last people to meet these in numbers did not leave a description.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanWarHelm/RSW_RakatanWarHelm</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <generateCommonality>0.3</generateCommonality>
+    <costList>
+      <Plasteel>40</Plasteel>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToMake>21000</WorkToMake>
+      <Mass>1.5</Mass>
+      <ArmorRating_Sharp>1.06</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.45</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.54</ArmorRating_Heat>
+      <Insulation_Cold>4</Insulation_Cold>
+      <Insulation_Heat>2</Insulation_Heat>
+      <EquipDelay>4</EquipDelay>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <equippedStatOffsets>
+      <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">-0.1</SlaveSuppressionOffset>
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.67</VacuumResistance>
+    </equippedStatOffsets>
+    <thingCategories Inherit="False">
+      <li>ArmorHeadgear</li>
+    </thingCategories>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>FullHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanWarHelm/RSW_RakatanWarHelm</wornGraphicPath>
+      <renderSkipFlags>
+        <li>Hair</li>
+        <li>Beard</li>
+        <li>Eyes</li>
+        <li>RSW_Ears</li>
+      </renderSkipFlags>
+      <layers>
+        <li>Overhead</li>
+        <li>EyeCover</li>
+      </layers>
+      <tags>
+        <li>RSW_RakatanWarHelm</li>
+        <li>RSW_Wear_ForsakenHeadSoldier</li>
+        <li>RSW_Wear_ForsakenHeadElite</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <useDeflectMetalEffect>true</useDeflectMetalEffect>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+    </apparel>
+    <modExtensions>
+      <li Class="RimMandrake.StarWars.Garments.MadeForTheRakatan" />
+      <li Class="RimMandrake.PaintedClothes.ClosedHelmet" MayRequire="mandrake.rm.paintedclothes" />
+      <li Class="RimMandrake.PaintedClothes.MadeForHeads" MayRequire="mandrake.rm.paintedclothes">
+        <heads>
+          <li>RSW_Rakatan</li>
+        </heads>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="HatMakeableBase">
+    <defName>RSW_RakatanBreather</defName>
+    <label>Forsaken breather</label>
+    <description>A mask with short tubes for the mouth, a metal cup with a lit yellow lens for each eye, and a cap for the back of the skull. It keeps tox gas out of the mouth and the eyes, and hard light too.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanBreather/RSW_RakatanBreather</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <generateCommonality>0.6</generateCommonality>
+    <costList>
+      <Steel>20</Steel>
+      <Chemfuel>20</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+      <researchPrerequisite>Machining</researchPrerequisite>
+      <displayPriority>250</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToMake>6000</WorkToMake>
+      <Mass>0.4</Mass>
+      <ArmorRating_Sharp>0.18</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.3</ArmorRating_Blunt>
+      <Insulation_Cold>1.5</Insulation_Cold>
+      <Insulation_Heat>2</Insulation_Heat>
+      <EquipDelay>0.8</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <ToxicEnvironmentResistance>0.8</ToxicEnvironmentResistance>
+    </equippedStatOffsets>
+    <thingCategories Inherit="False">
+      <li>Headgear</li>
+    </thingCategories>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <!-- not FullHead: for a mask on the whole head the mod Living Faces folds the eye stalks in and paints eyes on the skull; for one on the eyes it draws none -->
+      <bodyPartGroups>
+        <li>UpperHead</li>
+        <li>Eyes</li>
+        <li>Mouth</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanBreather/RSW_RakatanBreather</wornGraphicPath>
+      <renderSkipFlags>
+        <li>Hair</li>
+        <li>Beard</li>
+      </renderSkipFlags>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>RSW_RakatanBreather</li>
+        <li>RSW_Wear_ForsakenHeadSoldier</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+      <immuneToToxGasExposure>true</immuneToToxGasExposure>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+    </apparel>
+    <modExtensions>
+      <li Class="RimMandrake.StarWars.Garments.MadeForTheRakatan" />
+      <li Class="RimMandrake.PaintedClothes.MadeForHeads" MayRequire="mandrake.rm.paintedclothes">
+        <heads>
+          <li>RSW_Rakatan</li>
+        </heads>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_RakatanTallCollar</defName>
+    <label>Forsaken tall collar</label>
+    <description>A dark collar with bronze edges that stands up behind the head and frames it. It serves no purpose except to be looked at.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanTallCollar/RSW_RakatanTallCollar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <costList>
+      <Leather_Plain>20</Leather_Plain>
+      <Steel>10</Steel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+      <displayPriority>250</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>5000</WorkToMake>
+      <Mass>0.8</Mass>
+      <ArmorRating_Sharp>0.1</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.05</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.05</ArmorRating_Heat>
+      <Insulation_Cold>1</Insulation_Cold>
+      <Insulation_Heat>1</Insulation_Heat>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <SocialImpact>0.05</SocialImpact>
+    </equippedStatOffsets>
+    <thingCategories Inherit="False">
+      <li>Apparel</li>
+    </thingCategories>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>Neck</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanTallCollar/RSW_RakatanTallCollar</wornGraphicPath>
+      <drawData>
+        <dataNorth>
+          <layer>89</layer>
+        </dataNorth>
+      </drawData>
+      <layers>
+        <li>RSW_OverShoulders</li>
+      </layers>
+      <tags>
+        <li>RSW_RakatanTallCollar</li>
+        <li>RSW_Wear_ForsakenNeckPlain</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+    </apparel>
+    <modExtensions>
+      <li Class="RimMandrake.StarWars.Garments.MadeForTheRakatan" />
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_RakatanCowl</defName>
+    <label>Forsaken cowl</label>
+    <description>A heap of dark cloth round the neck, pulled up to the jaw. The skull stays bare above it.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanCowl/RSW_RakatanCowl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <costList>
+      <Cloth>40</Cloth>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <displayPriority>250</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>2000</WorkToMake>
+      <Mass>0.5</Mass>
+      <ArmorRating_Sharp>0.05</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.03</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.05</ArmorRating_Heat>
+      <Insulation_Cold>5</Insulation_Cold>
+      <Insulation_Heat>6</Insulation_Heat>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Apparel</li>
+    </thingCategories>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>Neck</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanCowl/RSW_RakatanCowl</wornGraphicPath>
+      <drawData>
+        <dataNorth>
+          <layer>89</layer>
+        </dataNorth>
+      </drawData>
+      <layers>
+        <li>RSW_OverShoulders</li>
+      </layers>
+      <tags>
+        <li>RSW_RakatanCowl</li>
+        <li>RSW_Wear_ForsakenNeckPlain</li>
+        <li>RSW_Wear_ForsakenNeckSoldier</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+    </apparel>
+    <modExtensions>
+      <li Class="RimMandrake.StarWars.Garments.MadeForTheRakatan" />
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_RakatanThroatRings</defName>
+    <label>Forsaken throat rings</label>
+    <description>Three rings of dark metal plates that close round the throat. A people that settled its quarrels with its teeth had a use for them.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanThroatRings/RSW_RakatanThroatRings</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <costList>
+      <Steel>30</Steel>
+    </costList>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+      </recipeUsers>
+      <researchPrerequisite>Smithing</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+      <displayPriority>250</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>140</MaxHitPoints>
+      <WorkToMake>8000</WorkToMake>
+      <Mass>1.2</Mass>
+      <ArmorRating_Sharp>0.4</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.2</ArmorRating_Heat>
+      <EquipDelay>3</EquipDelay>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ApparelArmor</li>
+    </thingCategories>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>Neck</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanThroatRings/RSW_RakatanThroatRings</wornGraphicPath>
+      <drawData>
+        <dataNorth>
+          <layer>58</layer>
+        </dataNorth>
+      </drawData>
+      <layers>
+        <li>RSW_Throat</li>
+      </layers>
+      <tags>
+        <li>RSW_RakatanThroatRings</li>
+        <li>RSW_Wear_ForsakenNeckPlain</li>
+        <li>RSW_Wear_ForsakenNeckSoldier</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+    </apparel>
+    <modExtensions>
+      <li Class="RimMandrake.StarWars.Garments.MadeForTheRakatan" />
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_RakatanTunic</defName>
+    <label>Forsaken warrior's dress</label>
+    <description>A red tunic with a pleated collar of gold cloth, a broad belt, bronze guards for the arms and a long red cape.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanTunic/RSW_RakatanTunic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <costList>
+      <Cloth>90</Cloth>
+      <Leather_Plain>25</Leather_Plain>
+      <Steel>20</Steel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <displayPriority>250</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToMake>14000</WorkToMake>
+      <Mass>3</Mass>
+      <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.25</ArmorRating_Heat>
+      <Insulation_Cold>18</Insulation_Cold>
+      <Insulation_Heat>9</Insulation_Heat>
+      <EquipDelay>3</EquipDelay>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Apparel</li>
+    </thingCategories>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanTunic/RSW_RakatanTunic</wornGraphicPath>
+      <drawData>
+        <dataNorth>
+          <layer>54</layer>
+        </dataNorth>
+      </drawData>
+      <layers>
+        <li>Middle</li>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>RSW_RakatanTunic</li>
+        <li>RSW_Wear_ForsakenBodySoldier</li>
+        <li>RSW_Wear_ForsakenBodyPlain</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+    </apparel>
+    <modExtensions>
+      <li Class="RimMandrake.StarWars.Garments.MadeForTheRakatan" />
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_RakatanGown</defName>
+    <label>Forsaken gown of rank</label>
+    <description>A long closed gown the colour of a night sky, with bronze edges, a high neck and a pointed plate at the belt that still glows red.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanGown/RSW_RakatanGown</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <costList>
+      <Cloth>110</Cloth>
+      <Gold>10</Gold>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <displayPriority>250</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToMake>20000</WorkToMake>
+      <Mass>1.5</Mass>
+      <ArmorRating_Sharp>0.08</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.04</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.1</ArmorRating_Heat>
+      <Insulation_Cold>20</Insulation_Cold>
+      <Insulation_Heat>6</Insulation_Heat>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <SocialImpact>0.1</SocialImpact>
+    </equippedStatOffsets>
+    <thingCategories Inherit="False">
+      <li>Apparel</li>
+    </thingCategories>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanGown/RSW_RakatanGown</wornGraphicPath>
+      <drawData>
+        <dataNorth>
+          <layer>54</layer>
+        </dataNorth>
+      </drawData>
+      <layers>
+        <li>Middle</li>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>RSW_RakatanGown</li>
+        <li>RSW_Wear_ForsakenBodyRuler</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+    </apparel>
+    <modExtensions>
+      <li Class="RimMandrake.StarWars.Garments.MadeForTheRakatan" />
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelBase">
+    <defName>RSW_RakatanBattlePlate</defName>
+    <label>Forsaken battle plate</label>
+    <description>Layered dark plates with angular bronze edges and lines of light between them. A dark cape hangs from the shoulders. The makers are long dead, and the plate has not noticed.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanBattlePlate/RSW_RakatanBattlePlate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <generateCommonality>0.2</generateCommonality>
+    <costList>
+      <Plasteel>100</Plasteel>
+      <Uranium>20</Uranium>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <MaxHitPoints>340</MaxHitPoints>
+      <WorkToMake>60000</WorkToMake>
+      <Mass>12</Mass>
+      <ArmorRating_Sharp>1.06</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.45</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.54</ArmorRating_Heat>
+      <Insulation_Cold>68</Insulation_Cold>
+      <Insulation_Heat>10</Insulation_Heat>
+      <EquipDelay>14</EquipDelay>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.25</MoveSpeed>
+      <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">-0.3</SlaveSuppressionOffset>
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.3</VacuumResistance>
+    </equippedStatOffsets>
+    <thingCategories Inherit="False">
+      <li>ApparelArmor</li>
+    </thingCategories>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanBattlePlate/RSW_RakatanBattlePlate</wornGraphicPath>
+      <drawData>
+        <dataNorth>
+          <layer>54</layer>
+        </dataNorth>
+      </drawData>
+      <layers>
+        <li>Middle</li>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>RSW_RakatanBattlePlate</li>
+        <li>RSW_Wear_ForsakenBodySoldier</li>
+        <li>RSW_Wear_ForsakenBodyElite</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <useDeflectMetalEffect>true</useDeflectMetalEffect>
+      <soundWear>Wear_PowerArmor</soundWear>
+      <soundRemove>Remove_PowerArmor</soundRemove>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+    </apparel>
+    <modExtensions>
+      <li Class="RimMandrake.StarWars.Garments.MadeForTheRakatan" />
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelBase">
+    <defName>RSW_RakatanWarlordHarness</defName>
+    <label>Forsaken warlord's harness</label>
+    <description>A black breastplate with a high collar and spiked shoulder blades, red light between the ribs, and a long cape. It was made for people who led from the front, or at least wished to look so.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanWarlordHarness/RSW_RakatanWarlordHarness</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <generateCommonality>0.5</generateCommonality>
+    <costList>
+      <Plasteel>80</Plasteel>
+      <Uranium>10</Uranium>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <MaxHitPoints>280</MaxHitPoints>
+      <WorkToMake>55000</WorkToMake>
+      <Mass>9</Mass>
+      <ArmorRating_Sharp>0.92</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.4</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.46</ArmorRating_Heat>
+      <Insulation_Cold>64</Insulation_Cold>
+      <Insulation_Heat>9</Insulation_Heat>
+      <EquipDelay>12</EquipDelay>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <equippedStatOffsets>
+      <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">-0.3</SlaveSuppressionOffset>
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.3</VacuumResistance>
+    </equippedStatOffsets>
+    <thingCategories Inherit="False">
+      <li>ApparelArmor</li>
+    </thingCategories>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanWarlordHarness/RSW_RakatanWarlordHarness</wornGraphicPath>
+      <drawData>
+        <dataNorth>
+          <layer>54</layer>
+        </dataNorth>
+      </drawData>
+      <layers>
+        <li>Middle</li>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>RSW_RakatanWarlordHarness</li>
+        <li>RSW_Wear_ForsakenBodyLeader</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <useDeflectMetalEffect>true</useDeflectMetalEffect>
+      <soundWear>Wear_PowerArmor</soundWear>
+      <soundRemove>Remove_PowerArmor</soundRemove>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+    </apparel>
+    <modExtensions>
+      <li Class="RimMandrake.StarWars.Garments.MadeForTheRakatan" />
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_RakatanFieldLeathers</defName>
+    <label>Forsaken field leathers</label>
+    <description>A leather harness with stiff wide shoulders over a coarse shirt, and wrapped legs. This is what the poorest and the wildest of them hunted in.</description>
+    <techLevel>Neolithic</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanFieldLeathers/RSW_RakatanFieldLeathers</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <tradeability>Sellable</tradeability>
+    <costList>
+      <Leather_Plain>60</Leather_Plain>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <displayPriority>250</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToMake>4000</WorkToMake>
+      <Mass>1.5</Mass>
+      <ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.06</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.1</ArmorRating_Heat>
+      <Insulation_Cold>10</Insulation_Cold>
+      <Insulation_Heat>6</Insulation_Heat>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>Apparel</li>
+    </thingCategories>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_RakatanFieldLeathers/RSW_RakatanFieldLeathers</wornGraphicPath>
+      <layers>
+        <li>Middle</li>
+      </layers>
+      <tags>
+        <li>RSW_RakatanFieldLeathers</li>
+        <li>RSW_Wear_ForsakenBodySoldier</li>
+        <li>RSW_Wear_ForsakenBodyPlain</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+    </apparel>
+    <modExtensions>
+      <li Class="RimMandrake.StarWars.Garments.MadeForTheRakatan" />
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

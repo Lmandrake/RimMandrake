@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Rakatan of the mod StarWarsRaces come in their own clothes (Defs/ThingDefs_Apparel/RSW_Garments_Rakatan.xml). A tag that no garment has asks for nothing, so with
+     the switch "Strangers arrive in these clothes" off they dress as before. The Forsaken sleepers of the campaign: UtinniPatches/Patches/AncientsWearForsakenDress.xml. -->
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnKindDef[defName="RSW_RimMandrakeRakata_Kind"]/specificApparelRequirements</xpath>
+    <nomatch Class="PatchOperationConditional">
+      <xpath>Defs/PawnKindDef[defName="RSW_RimMandrakeRakata_Kind"]</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/PawnKindDef[defName="RSW_RimMandrakeRakata_Kind"]</xpath>
+        <value>
+          <specificApparelRequirements>
+            <li>
+              <requiredTag>RSW_Wear_ForsakenBodyPlain</requiredTag>
+            </li>
+            <li>
+              <alternateTagChoices>
+                <li>
+                  <tag>RSW_Wear_ForsakenHeadPlain</tag>
+                  <chance>0.4</chance>
+                </li>
+              </alternateTagChoices>
+            </li>
+            <li>
+              <alternateTagChoices>
+                <li>
+                  <tag>RSW_Wear_ForsakenNeckPlain</tag>
+                  <chance>0.25</chance>
+                </li>
+              </alternateTagChoices>
+            </li>
+          </specificApparelRequirements>
+        </value>
+      </match>
+    </nomatch>
+  </Operation>
+</Patch>

@@ -24,6 +24,20 @@ namespace RimMandrake.StarWars.Garments
         }
     }
 
+    // On a garment cut for the Rakatan: a cone of a skull that leans back, eyes on stalks, and the lean body that carries it. There is no picture of it on another body.
+    public class MadeForTheRakatan : DefModExtension
+    {
+        public const string Head = "RSW_RakatanHead";
+
+        public static bool Fits(Pawn pawn)
+        {
+            if (pawn.genes == null || pawn.story?.bodyType != BodyTypeDefOf.Thin) return false;
+            List<Gene> genes = pawn.genes.GenesListForReading;
+            for (int i = 0; i < genes.Count; i++) if (genes[i].Active && genes[i].def.defName == Head) return true;
+            return false;
+        }
+    }
+
     // On the work apron: a shirt worn under it takes no wear of the day.
     public class SparesClothesUnder : DefModExtension { }
 
@@ -74,6 +88,7 @@ namespace RimMandrake.StarWars.Garments
     public static class Garments
     {
         private static readonly Dictionary<ApparelProperties, NeedsPlainHead> closed = new Dictionary<ApparelProperties, NeedsPlainHead>();
+        private static readonly HashSet<ApparelProperties> rakatan = new HashSet<ApparelProperties>();
         private static readonly Dictionary<ThingDef, List<string>> tags = new Dictionary<ThingDef, List<string>>();
 
         static Garments()
@@ -82,6 +97,7 @@ namespace RimMandrake.StarWars.Garments
             {
                 if (d.apparel == null) continue;
                 if (d.GetModExtension<NeedsPlainHead>() is NeedsPlainHead rule) closed[d.apparel] = rule;
+                if (d.HasModExtension<MadeForTheRakatan>()) rakatan.Add(d.apparel);
                 if (d.modContentPack == GarmentsMod.Pack) tags[d] = d.apparel.tags;
             }
             HideEars();
@@ -108,8 +124,11 @@ namespace RimMandrake.StarWars.Garments
                 e.Key.apparel.tags = GarmentsSettings.strangersWear ? e.Value : new List<string>();
         }
 
-        public static bool Fits(ApparelProperties garment, Pawn pawn) =>
-            !GarmentsSettings.helmetNeedsHead || pawn == null || !closed.TryGetValue(garment, out NeedsPlainHead rule) || rule.Fits(pawn);
+        // No switch for the clothes of the Rakatan: on any other body they would be a red cross.
+        public static bool Fits(ApparelProperties garment, Pawn pawn) => pawn == null || HeadGoesIn(garment, pawn) && (!rakatan.Contains(garment) || MadeForTheRakatan.Fits(pawn));
+
+        private static bool HeadGoesIn(ApparelProperties garment, Pawn pawn) =>
+            !GarmentsSettings.helmetNeedsHead || !closed.TryGetValue(garment, out NeedsPlainHead rule) || rule.Fits(pawn);
 
         public static bool Spared(Pawn pawn, Thing worn)
         {
@@ -134,7 +153,7 @@ namespace RimMandrake.StarWars.Garments
         {
             if (!__result || !thing.def.IsApparel || Garments.Fits(thing.def.apparel, pawn)) return;
             __result = false;
-            cantReason = "RSW_HeadDoesNotFit".Translate(pawn.Named("PAWN"));
+            cantReason = (thing.def.HasModExtension<MadeForTheRakatan>() ? "RSW_CutForTheForsaken" : "RSW_HeadDoesNotFit").Translate(pawn.Named("PAWN"));
         }
     }
 
