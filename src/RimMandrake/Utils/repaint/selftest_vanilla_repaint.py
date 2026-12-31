@@ -250,9 +250,12 @@ def t_a_hold_stops_an_order_of_the_games_garments():
     control.switch(H.SCOPE, True, "a test", extra={"standing": {"rule": "until the talk"}})
     held = ask("cowboyhat", "marine@Fat")
     import own_looks
-    own = ask(next(iter(own_looks.OWN)))
+    own_slug = next(iter(own_looks.OWN))
+    own = ask(own_slug)
+    mixed = ask(own_slug, "cowboyhat")
     control.switch(H.SCOPE, False, "a test")
     check("a garment of the game is refused, one of ours goes on", "NOT ORDERED" in held and H.LIFT in held and "it went on" in own, held[-300:] + own[-300:])
+    check("a mixed order carrying a garment of the game is refused too", "NOT ORDERED" in mixed and H.LIFT in mixed, mixed[-300:])
     check("after the lift the game's garment goes on", "it went on" in ask("cowboyhat"))
 
 

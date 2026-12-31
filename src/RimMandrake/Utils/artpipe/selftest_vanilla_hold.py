@@ -108,6 +108,8 @@ def t_held_jobs_do_not_fill_the_queue():
         import donor_regen_jobs as D
         S.ok("the feeder of the owed pictures counts so too", D.in_flight(q.root) == len(OWN), str(D.in_flight(q.root)))
         S.ok("the idle feeder counts only what can be drawn", (full, idle_fill.depth(q.root)) == (len(HELD + OWN), len(OWN)), str(idle_fill.depth(q.root)))
+        (q.pending / (HELD[0] + ".json")).rename(q.active / (HELD[0] + ".json"))
+        S.ok("a repaint already with a painter still counts as in flight", (H.in_flight(q.root), idle_fill.depth(q.root), D.in_flight(q.root)) == (len(OWN) + 1,) * 3, str(H.in_flight(q.root)))
         hold(False)
 
 

@@ -913,8 +913,10 @@ def t_a_held_repaint_waits_for_no_painter(self):
     """`art` and `away` of real_fx: a picture that art:vanilla holds is not one that waits."""
     sys.path.append(os.path.join(W.REPO, "src/RimMandrake/Utils/artpipe"))
     import vanilla_hold
-    ctl = types.ModuleType("control")
+    ctl, tg = types.ModuleType("control"), types.ModuleType("timers_guard")
     ctl.blocked = lambda spec: None
+    tg.load_pauses = lambda: {}
+    tg.load_held = lambda: {}
     for sub in ("pending", "active"):
         os.makedirs(os.path.join(self.d, "artpipe", sub))
     for name in ("artpipe/throughput.jsonl", "artpipe/pending/vrp_0001_bench.json", "artpipe/pending/wish_lamp.json"):
@@ -922,11 +924,12 @@ def t_a_held_repaint_waits_for_no_painter(self):
 
     def runner(a, *r, **k):
         return subprocess.CompletedProcess(a, 0, "inactive\n", "")
-    with unittest.mock.patch.dict(sys.modules, {"control": ctl}), unittest.mock.patch.object(W, "DATA", self.d):
-        away = W.real_fx(runner, act=False)["away"]
+    with unittest.mock.patch.dict(sys.modules, {"control": ctl, "timers_guard": tg}), unittest.mock.patch.object(W, "DATA", self.d):
+        fx = W.real_fx(runner, act=False)
         for why, n in ((None, 2), ("held", 1)):
             with unittest.mock.patch.object(vanilla_hold, "why", lambda: why):
-                self.assertEqual(away()["pending"], n, "the hold says %s" % why)
+                self.assertEqual(fx["art"]()["pending"], n, "art: the hold says %s" % why)
+                self.assertEqual(fx["away"]()["pending"], n, "away: the hold says %s" % why)
 
 
 def t_monolith_is_never_reached(self):
