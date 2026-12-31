@@ -527,8 +527,11 @@ def t_the_return_sweep_frees_an_idle_landed_clone_of_another_repo():
     name = "the-return-sweep-frees-an-idle-landed-clone-of-another-repo"
     with tempfile.TemporaryDirectory(prefix="pool_foreign_") as tmp:
         base = Path(tmp)
-        ours, other, root = base / "ours.git", base / "other.git", base / "pool"
+        ours, other, root = base / "ours.git", base / "gh/Lmandrake/other.git", base / "pool"
         root.mkdir()
+        other.parent.mkdir(parents=True)
+        url = "git@github.com:Lmandrake/other.git"      # GitHub is a folder here: a global insteadOf names it
+        (base / "gitconfig").write_text(f'[url "file://{base}/gh/"]\n\tinsteadOf = git@github.com:\n')
 
         def commit(work, path, text):
             (work / path).write_text(text)
@@ -543,8 +546,10 @@ def t_the_return_sweep_frees_an_idle_landed_clone_of_another_repo():
             commit(work, ".gitignore", "out/\n")
             git(work, "push", "-q", "origin", "HEAD:main")
         names = ("landed", "unpushed", "stashed", "untracked", "ignored", "busy", "fresh", "lender", "run.det", "warm-x")
+        git(other, "config", "uploadpack.allowFilter", "true")
         for n in names:
             git(base, "clone", "-q", str(other), str(root / n))
+            git(root / n, "remote", "set-url", "origin", url)
         git(base, "clone", "-q", str(ours), str(root / "mine"))
         commit(root / "unpushed", "a.txt", "a\n")
         (root / "stashed/who.txt").write_text("changed\n")
@@ -564,6 +569,8 @@ def t_the_return_sweep_frees_an_idle_landed_clone_of_another_repo():
         tip = git(ours, "rev-parse", "main")
         with patch.object(sc, "pool_roots", return_value=[root]), patch.object(sr, "mirror_tips", return_value=[tip]), \
                 patch.object(sr, "origin_mirrors", return_value=[ours]), \
+                patch.object(sr, "state_dir", return_value=base / "state"), \
+                patch.dict(os.environ, {"GIT_CONFIG_GLOBAL": str(base / "gitconfig")}), \
                 patch.object(sc, "clone_idle_s", side_effect=lambda c: 60 if c.name == "fresh" else sc.FOREIGN_IDLE_S), \
                 patch.object(sc, "clone_in_use", side_effect=lambda c: c.name == "busy"):
             blind = Borrows()

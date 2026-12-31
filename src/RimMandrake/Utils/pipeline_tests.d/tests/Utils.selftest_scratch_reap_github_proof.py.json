@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_scratch_reap_github_proof.py",
+  "inputs": [
+    "src/RimMandrake/Utils/scratch_reap.py",
+    "design/specs/2026-12-31-reaper-asks-github/boundary.md"
+  ],
+  "seconds": 10
+}

@@ -27,7 +27,7 @@ Verdicts:
            disk pressure never shortens it. A clone's .git, .git/index, .git/objects/** and .git/info/** do not count:
            a read or a repack is not work in the clone.
   DELETE   old, and nothing in it is missing elsewhere.
-  ARCHIVE  old, and it holds a commit the mirror lacks (any readable ref, reflog or stash; a local tracking ref proves
+  ARCHIVE  old, and it holds a commit the mirror and its own GitHub origin lack (any readable ref, reflog or stash; a local tracking ref proves
            nothing, and a dead one holds nothing; a clone whose bundle is over the cap keeps only the objects GitHub's main
            and tags do not reach, make_residual),
            a dirty or untracked file, ignored files that are not build output, or loose session files: preserve the
@@ -1840,9 +1840,106 @@ def reflog_tips(c: Path) -> tuple[set[str], str | None]:
     return tips, None
 
 
+GITHUB_URL = re.compile(r"(?:git@github\.com:|ssh://git@github\.com/|https://github\.com/)[\w.-]+/[\w.-]+")
+# budget: danger=a hung network call holds the cleaner, and the disk fills; evidence=none seen, a hang guard; longest=28s (measured 2026-12-31: every commit of RimMandrake, 103,159 of them, into an empty repo)
+GITHUB_PROOF_S = 600
+_GITHUB_COMMITS: dict[str, Path | None] = {}
+
+
+def github_commits(url: str) -> Path | None:
+    """A bare repo of our own whose refs/gh/* are every branch and tag of GitHub's `url` now, commits only (43 MB for
+    RimMandrake), or None (could not look). Asked once a process. Nothing is borrowed while it fetches, so each commit in
+    it came from GitHub. Maintenance is off: with the mirror borrowed, it packed 14 GB of borrowed objects into the
+    43 MB repo (2026-12-31). A repo that a fetch fails in is dropped, and the next process makes it again."""
+    if url not in _GITHUB_COMMITS:
+        repo = state_dir() / "github_proof" / f"{hashlib.sha1(url.encode()).hexdigest()[:12]}.git"
+        ok = True
+        if not repo.is_dir():
+            repo.parent.mkdir(parents=True, exist_ok=True)
+            ok = _github_git(repo.parent, "init", "-q", "--bare", str(repo)).returncode == 0
+        for k, v in (("gc.auto", "0"), ("maintenance.auto", "false")):
+            ok = ok and _github_git(repo, "config", k, v).returncode == 0
+        ok = ok and _github_git(repo, "fetch", "-q", "--prune", "--no-tags", "--no-write-fetch-head", "--filter=tree:0", url,
+                                "+refs/heads/*:refs/gh/heads/*", "+refs/tags/*:refs/gh/tags/*").returncode == 0
+        if not ok:
+            shutil.rmtree(repo, ignore_errors=True)
+        _GITHUB_COMMITS[url] = repo if ok else None
+    return _GITHUB_COMMITS[url]
+
+
+def _github_git(repo: Path, *a: str, stdin: str = "", lend: Path | None = None, lazy: bool = False) -> subprocess.CompletedProcess:
+    """git in the proof repo; `lend` lets one call read a clone's objects, `lazy` lets it fetch a missing tree from GitHub."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_") or k in ("GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM")}
+    env.update(GIT_TERMINAL_PROMPT="0", GIT_NO_REPLACE_OBJECTS="1")
+    if not lazy:
+        env["GIT_NO_LAZY_FETCH"] = "1"
+    if lend is not None:
+        env["GIT_ALTERNATE_OBJECT_DIRECTORIES"] = os.pathsep.join([str(lend / ".git" / "objects"), *read_objects()])
+    try:
+        r = subprocess.run(["git", "-C", str(repo), *a], capture_output=True, env=env, timeout=GITHUB_PROOF_S,
+                           input=stdin.encode("utf-8", "surrogateescape"))
+    except (OSError, subprocess.SubprocessError) as e:
+        return subprocess.CompletedProcess(a, 124, "", str(e))
+    return subprocess.CompletedProcess(a, r.returncode, r.stdout.decode("utf-8", "surrogateescape"),
+                                       r.stderr.decode("utf-8", "surrogateescape"))
+
+
+def landed_on_github(c: Path, tips: set[str], tags: set[str]) -> bool:
+    """True when the clone's own GitHub origin holds everything `tips` reach: each annotated tag in `tags` is a ref there,
+    and each commit is reached by a branch or tag there, or has a twin there (author, author time and subject the same, and
+    each changed path left with the same mode and bytes: a rebase or `git am` leaves such a pair). The clone is only read,
+    and its refs prove nothing. An origin that is no GitHub URL, or anything that cannot be read, is False."""
+    got = git(c, "config", "--local", "--get-all", "remote.origin.url").stdout.split("\n")
+    url = got[0]
+    if got[1:] != [""] or not GITHUB_URL.fullmatch(url) or object_format(c) != "sha1":
+        return False
+    repo = github_commits(url)
+    if repo is None:
+        return False
+    fe = _github_git(repo, "for-each-ref", "--format=%(objectname)", "refs/gh/")
+    held = set(fe.stdout.split())
+    if fe.returncode or not held or not tags <= held:
+        return False
+    nots = "".join(f"^{x}\n" for x in sorted(held))
+    r = _github_git(repo, "rev-list", "--stdin", stdin="".join(x + "\n" for x in sorted(tips)) + nots, lend=c)
+    if r.returncode:
+        return False
+    left = set(r.stdout.split())
+    if not left:
+        return True
+    mark = f"<{os.urandom(16).hex()}>"                          # a subject may hold any fixed mark
+
+    def told(*a: str, stdin: str) -> dict[str, str] | None:
+        x = _github_git(repo, "log", *a, "--stdin", "-z", f"--format=%H{mark}%at %ae %s", stdin=stdin, lend=c)
+        rows = [rec.split(mark, 1) for rec in x.stdout.split("\0") if rec]
+        return None if x.returncode or any(len(w) != 2 for w in rows) else {w[0]: w[1] for w in rows}
+    mine = told("--no-walk=unsorted", stdin="".join(x + "\n" for x in sorted(left)))
+    theirs = told(stdin="".join(x + "\n" for x in sorted(held)))
+    if mine is None or theirs is None or set(mine) != left:
+        return False
+    by_key: dict[str, set[str]] = {}
+    for sha, key in theirs.items():
+        by_key.setdefault(key, set()).add(sha)
+    if any(key not in by_key for key in mine.values()):
+        return False
+    twins = set().union(*(by_key[key] for key in mine.values()))
+    a, b = f"<{os.urandom(16).hex()}>", f"<{os.urandom(16).hex()}>"
+    x = _github_git(repo, "log", "--no-walk=unsorted", "--stdin", "--no-renames", "--no-abbrev", "--raw", "-z",
+                    "--diff-merges=first-parent", f"--format={a}%H %at{b}", stdin="".join(s + "\n" for s in sorted(left | twins)),
+                    lend=c, lazy=True)
+    recs = [_parse_commit_digest_rec(rec, b) for rec in x.stdout.split(a)[1:]]
+    if x.returncode or any(rec is None for rec in recs):
+        return False
+    digest = {rec[0]: rec[2] for rec in recs if rec}
+    if set(digest) != left | twins:
+        return False
+    return all(any(digest[t] == digest[sha] for t in by_key[key]) for sha, key in mine.items())
+
+
 def unique_commits(c: Path, dead: list[str] | None = None) -> tuple[list[str], int, list[str], str | None]:
     """(heads to bundle, commits the mirror lacks, commits like main's with other content, error). Every readable ref,
-    HEAD, stash and reflog entry counts. Only the mirror proves a push: a local tracking ref is local. A dead ref
+    HEAD, stash and reflog entry counts. Only the mirror proves a push, and for what the mirror lacks, the clone's own
+    GitHub origin (landed_on_github): a local tracking ref is local. A dead ref
     refuses unless dead_ref_harmless, which names it in `dead`; a dangling origin/HEAD is not listed at all."""
     fe = git(c, "for-each-ref", "--format=%(objectname) %(refname)")     # no %(objecttype): one dead ref would kill the list
     said = [x for x in fe.stderr.splitlines() if x.strip() and not GONE_LENDER.match(x)]    # judged elsewhere
@@ -1883,6 +1980,8 @@ def unique_commits(c: Path, dead: list[str] | None = None) -> tuple[list[str], i
         return [], 0, [], f"cannot list commits ({r.stderr.strip()})"
     unique = r.stdout.split()
     own_tags = {sha for sha, _ in refs if typ.get(sha) == "tag" and sha not in nots}    # its commit may be pushed; its text is not
+    if (unique or own_tags) and landed_on_github(c, tips, own_tags):
+        return [], 0, [], None
     if not unique:
         return sorted(own_tags), len(own_tags), [], None
     d = commit_digests(c, "--no-walk=unsorted", "--stdin", stdin="\n".join(sorted(unique)) + "\n")
@@ -4668,6 +4767,7 @@ def main(argv=None) -> int:
     _CORPUS = _VOCAB = _MIRROR_TIPS = _CANON = _ARCHIVE_ROOT = _MAIN_KEYS = _PROVED = _COMMITTED_SAVES = _BEAT_DIR = None
     _FORMATS.clear()
     _TRUE_TIP.clear()
+    _GITHUB_COMMITS.clear()
     _reset_corpus_cache()
     _reset_walk_cache()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])

@@ -1745,10 +1745,12 @@ def foreign_kept(c: Path, borrows) -> str:
         return "a process works in it"
     if reasons := borrows.hold + borrows.of(c):
         return "; ".join(map(str, reasons[:2]))
-    if git("rev-list", "-n", "1", "--branches", "--tags", "HEAD", "--not", "--remotes", cwd=c, timeout=120):
-        return "it holds a commit that its remote lacks"
-    if git("stash", "list", cwd=c, timeout=60):
-        return "it holds a stash"
+    import scratch_reap as sr
+    _, n, changed, err = sr.unique_commits(c)   # the reaper's one decider: each ref, stash and reflog entry, asked of GitHub
+    if err:
+        return f"its commits cannot be read: {err}"
+    if n or changed:
+        return "it holds a commit or a stash that its GitHub remote lacks, or GitHub cannot be read"
     left = [e for e in git("--no-optional-locks", "status", "--porcelain", "--ignored", "--untracked-files=all",
                            cwd=c, timeout=300).splitlines() if e.strip() and "__pycache__/" not in e]
     return "it holds %d changed, untracked or ignored path(s)" % len(left) if left else ""
