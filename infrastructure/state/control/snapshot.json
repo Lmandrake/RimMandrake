@@ -11,7 +11,7 @@
    "why": "Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art"
   }
  ],
- "last_act_at": 1798731690.0580735,
+ "last_act_at": 1798734087.9281876,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -39,10 +39,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1461,
+ "rev": 1462,
  "schema": 1,
- "sent_at": 1798732319.128873,
- "sent_at_utc": "2026-12-31T15:51:59Z",
+ "sent_at": 1798734119.3949564,
+ "sent_at_utc": "2026-12-31T16:21:59Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -883,6 +883,17 @@
    "scope": "all",
    "until": 1799199900.0,
    "why": "Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art"
+  },
+  {
+   "act": "ct_001462",
+   "at_pacific": "2026-12-31 08:21:27 AM PST",
+   "date": "2026-12-31",
+   "extra": "{\"temporary_stop\": {\"what\": \"new starts on game:b\", \"why\": \"the user's walk: Stone Below, asked 8:19 AM PST\", \"expected_end\": \"2026-12-31 12:00\", \"expected_end_at\": 1798747200.0, \"ages_out_at\": 1798747200.0, \"started_at\": 1798734087.9281876, \"stated_by\": \"conductor\", \"owner_words\": null, \"targets\": [\"game:b\"], \"missing\": [\"what\"]}}",
+   "layer": "control",
+   "said": null,
+   "scope": "game:b",
+   "until": 1798747200.0,
+   "why": "the user's walk: Stone Below, asked 8:19 AM PST"
   },
   {
    "act": "ct_001172",
