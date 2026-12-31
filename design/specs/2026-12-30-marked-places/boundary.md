@@ -61,12 +61,13 @@ The whole globe is a picture first. So the higher the camera, the farther apart 
 The mod shows what the planet carries, and no stamp had put the plan on the planet: the old marks of the world stood there. `stamp.py` takes them off and puts
 the plan's own. The second cause was the drawing: each known place had its sign at every height.
 
-Signs in one view, read by `prove_place_signs_live.py` on ArchBig (window 3032x1840, 2026-12-30), on the save as it was and on the copy that `marks_on_rules_2.jsonl` stamped:
+Signs in one view, read by `prove_place_signs_live.py` on ArchBig (window 3032x1840, 2026-12-30), on the save as it was and on the copy that `marks_on_rules_2.jsonl` stamped
+(the thinned save was read before whole-or-gone, the plan after it):
 
 | camera | the save, every sign | the save, thinned | the plan, every sign | the plan, thinned |
 |---|---|---|---|---|
-| whole globe, day (620) | 404 | 29 | 59 | 21 |
-| whole globe, dark (620) | 136 | 12 | 33 | 9 |
+| whole globe, day (620) | 404 | 29 | 59 | 17 |
+| whole globe, dark (620) | 136 | 12 | 33 | 8 |
 | middle, day (260) | 80 | 44 | 10 | 10 |
 | close, day (128) | 6 | 6 | 1 | 1 |
 
