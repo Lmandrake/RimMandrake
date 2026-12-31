@@ -101,6 +101,14 @@
     <gifts><li><way>Goods</way><leftAtMost>0.2</leftAtMost></li></gifts>
   </RimMandrake.Biomes.RM_MarkKindDef>
 
+  <!-- a place that a great weapon destroyed. No def here is one: the mod that has such a place says so with RM_MarkedAs -->
+  <RimMandrake.Biomes.RM_MarkKindDef>
+    <defName>RM_Mark_GlassedCrater</defName>
+    <label>glassed crater</label>
+    <description>A town stood here until one great blast. Its ground is glass, and the stumps of its domes ring the rim.</description>
+    <sign>Land</sign><picture>World/RM_Marks/GlassedCrater</picture><order>5</order><famous>true</famous><neverSpent>true</neverSpent>
+  </RimMandrake.Biomes.RM_MarkKindDef>
+
   <!-- ===== the old vents: before the ruin that each of them stands in ===== -->
   <RimMandrake.Biomes.RM_MarkKindDef>
     <defName>RM_Mark_OldVent</defName>

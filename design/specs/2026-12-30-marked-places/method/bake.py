@@ -1,11 +1,11 @@
-"""bake.py - the painted signs of the marked places, from the sheets of the picture model (assets/sheet.webp, assets/spent.webp and assets/sarlacc.webp).
+"""bake.py - the painted signs of the marked places, from the sheets of the picture model (assets/sheet.webp, assets/spent.webp, assets/sarlacc.webp and assets/kiln.webp).
 
   python3 bake.py --out DIR            writes DIR/<picture>.png and <picture>_Spent.png
   python3 bake.py --install            installs them in the mods through the art ledger
 
 A sheet has sixteen things in four rows of four, in the order of prompts.py. This program cuts each one out, lets its foot thin out into the land and lays
 one soft shadow to the right, away from the light that the whole map has (the mountain Cloudthief: method/summit.py of the world map look). A kind that is
-never spent has no spent picture. The living and the dead sarlacc have a sheet of their own, and their landmark icons (four of each on one picture) come from it too. Page: ../boundary.md. The pictures are this program and the two sheets; nobody edits them by hand.
+never spent has no spent picture. The living and the dead sarlacc have a sheet of their own, and their landmark icons (four of each on one picture) come from it too. So does the glassed crater of the Kiln. Page: ../boundary.md. The pictures are this program and the two sheets; nobody edits them by hand.
 """
 import argparse
 import os
@@ -30,6 +30,7 @@ STEAM = {"OldVent": 0.36}                       # the upper share of the cell th
 NEVER = ("Oasis", "GreatCavern", "DeadSarlacc", "OldVent")      # never spent
 HOME = {"Sarlacc": "RimStarWars/SWBestiary/Textures/World/RSW_Marks", "DeadSarlacc": "RimStarWars/SWBestiary/Textures/World/RSW_Marks"}      # the beast's own mod ships its signs
 PAIR = {"Sarlacc": 0.76, "DeadSarlacc": 0.62}                   # on assets/sarlacc.webp, left and right: how wide each is on its picture. The tongues of the living one reach past its box
+KILN_WIDE = 0.80                                                # how wide the crater of the Kiln is on its picture: the widest sign, for it took a whole town
 ICONS = ("RimStarWars/SWBestiary/Textures/World/Landmarks", "RimUtinni/AshkarrLandmarkArt/Textures/World/Landmarks/Ashkarr")      # RSW_Sarlacc and RSW_DeadSarlacc, in both
 TURNS = (-13, 6, 15, -4)                        # degrees: the four icons of one landmark; more would turn the light
 MARKS = "RimMandrake/TerminalBiomes/Textures/World/RM_Marks"
@@ -79,10 +80,13 @@ def hollow(piece):
 
 
 def one(name, turn=0):
-    """A sarlacc from its own sheet, in the middle of a square: (piece, the cell that paint() scales by)."""
-    sheet = Image.open(os.path.join(HERE, "..", "assets", "sarlacc.webp")).convert("RGBA")
-    half, i = sheet.width // 2, list(PAIR).index(name)
-    im = sheet.crop((i * half, 0, (i + 1) * half, sheet.height))
+    """A sarlacc or the crater of the Kiln from its own sheet, in the middle of a square: (piece, the cell that paint() scales by)."""
+    if name in PAIR:
+        sheet = Image.open(os.path.join(HERE, "..", "assets", "sarlacc.webp")).convert("RGBA")
+        half, i = sheet.width // 2, list(PAIR).index(name)
+        im = sheet.crop((i * half, 0, (i + 1) * half, sheet.height))
+    else:
+        im = Image.open(os.path.join(HERE, "..", "assets", "kiln.webp")).convert("RGBA")
     if turn:
         im = im.rotate(turn, Image.BICUBIC, expand=True)
     a = np.asarray(im).astype(float).copy()
@@ -96,7 +100,7 @@ def one(name, turn=0):
     thing = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     y, x = (side - thing.shape[0]) // 2, (side - thing.shape[1]) // 2
     out[y:y + thing.shape[0], x:x + thing.shape[1]] = thing
-    return (hollow(out) if name == "DeadSarlacc" else out), wide * BOX / PAIR[name]
+    return (hollow(out) if name == "DeadSarlacc" else out), wide * BOX / PAIR.get(name, KILN_WIDE)
 
 
 def paint(piece, cell, pad, tall, steam, seed, thin=True, fringe=0, funnel=0):
@@ -204,6 +208,15 @@ def pictures():
             icons.paste(middle, (512 * (i % 2), 512 * (i // 2)))
         for folder in ICONS:
             out["%s/RSW_%s.png" % (folder, name)] = icons
+    piece, cell = one("GlassedCrater")
+    out[MARKS + "/GlassedCrater.png"] = paint(piece, cell, 0, 0.10, 0, 11, thin=False)
+    icons = Image.new("RGBA", (1024, 1024))
+    for i, turn in enumerate(TURNS):
+        piece, cell = one("GlassedCrater", turn)
+        middle = Image.new("RGBA", (512, 512))
+        middle.paste(paint(piece, cell, 0, 0.10, 0, 12 + i, thin=False).resize((512, 512), Image.LANCZOS), (round(512 * (0.5 - MIDX)), 0))
+        icons.paste(middle, (512 * (i % 2), 512 * (i // 2)))
+    out["RimUtinni/AshkarrLandmarkArt/Textures/World/Landmarks/Ashkarr/RUT_Kiln.png"] = icons
     return out
 
 
@@ -211,8 +224,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out")
     ap.add_argument("--install", action="store_true")
+    ap.add_argument("--only", help="only the pictures whose path has this word")
     a = ap.parse_args()
-    made = pictures()
+    made = {p: im for p, im in pictures().items() if not a.only or a.only in p}
     if a.out:
         os.makedirs(a.out, exist_ok=True)
         for p, im in made.items():

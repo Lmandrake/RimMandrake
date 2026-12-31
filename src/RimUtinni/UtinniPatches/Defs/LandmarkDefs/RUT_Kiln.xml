@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The crater of the Kiln: the landmark of the middle tile of the five that carry the mark RUT_Kiln (TileMutatorDefs/RUT_Kiln.xml). Placed by hand on the
+     planet, never by world generation (commonality 0). The icon is made by design/specs/2026-12-30-marked-places/method/bake.py. -->
+<Defs>
+
+  <LandmarkDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>RUT_Landmark_Kiln</defName>
+    <label>blast crater</label>
+    <description>The greatest Hutt town on Ash'karr stood here, until a detonator hidden in its own cargo burned it to glass in one day.</description>
+    <iconTexturePath>World/Landmarks/Ashkarr/RUT_Kiln</iconTexturePath>
+    <atlasSize>(2, 2)</atlasSize>
+    <commonality>0</commonality>
+    <category>structure</category>
+    <nameMaker>NamerLandmark_Ruins</nameMaker>
+    <mutatorChances>
+      <RUT_Kiln Required="True"/>
+    </mutatorChances>
+    <modExtensions>
+      <li Class="RimMandrake.Biomes.RM_MarkedAs" MayRequire="mandrake.rm.biomes"><kind>RM_Mark_GlassedCrater</kind></li>
+    </modExtensions>
+  </LandmarkDef>
+
+</Defs>

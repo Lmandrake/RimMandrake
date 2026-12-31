@@ -42,6 +42,7 @@ landmark,RSW_Sarlacc,yes,,,,,,,,,,,RSW_SarlaccLair,
 landmark,RUT_ColdLavaTube,yes,,,,,,,,,,,Cavern,
 landmark,RUT_ComplexStructures,no,,,,,,,,,,,,the plan: a picture with nothing behind it
 landmark,RUT_GapingDoom,yes,,,,,,,,,,,RSW_DeadSarlaccCave,
+landmark,RUT_Landmark_Kiln,yes,,,,,,,,,,,RUT_Kiln,
 landmark,RUT_Lightfall,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
 landmark,RUT_LightlessSink,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (PHYSICS)
 landmark,RUT_ShadowedOverhang,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
@@ -157,6 +158,7 @@ mutator,RSW_SarlaccLair,yes,RM_Stillsand;RM_LongShade;RM_LeaningScrub;RM_Wastes;
 mutator,RSW_WildGalacticPlants,yes,RM_Stillsand;RM_LeaningScrub;RM_Wastes,,,,,,,,,,,
 mutator,RSW_WildTattooinePlants,yes,RM_Stillsand;RM_LeaningScrub;RM_Wastes,,,,,,,,,,,
 mutator,RUT_FallLine,yes,land,,,,,,,,,,,wrecks fall here; it stands on the tiles of the land named Fall Line (stamp_names.py)
+mutator,RUT_Kiln,yes,RM_Wastes,,,,,,,,,,,the crater of the great Hutt town: it stands on its five tiles and nowhere else
 mutator,River,yes,land,,,yes,,,River,,,,,which of the four a tile gets is the rule of the river edits (edits.py)
 mutator,RiverConfluence,yes,land,,,yes,,,River,,,,,which of the four a tile gets is the rule of the river edits (edits.py)
 mutator,RiverDelta,yes,land,,beside,yes,,,River,,,,,which of the four a tile gets is the rule of the river edits (edits.py)

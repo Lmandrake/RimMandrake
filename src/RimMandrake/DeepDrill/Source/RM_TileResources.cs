@@ -82,6 +82,23 @@ namespace RimMandrake.DeepDrill
         }
     }
 
+    /// <summary>The game's "rich in X" and Vanilla Exploration Expanded's "devoid of X" pick X by the place among all rocks marked as a resource
+    /// (isResourceRock), so a brine bed, a fossil seam or a trunk of heartwood came out as an ore: "devoid of spent electrode bed". Both read
+    /// one blacklist, that of MineralRich, and read it once, on the first tile that is shown. So every rock that is no ore goes on it as the game starts.</summary>
+    [StaticConstructorOnStartup]
+    public static class RM_OnlyOresAreNamed
+    {
+        static RM_OnlyOresAreNamed()
+        {
+            TileMutatorDef rich = DefDatabase<TileMutatorDef>.GetNamedSilentFail("MineralRich");
+            if (rich == null) return;
+            if (rich.resourceBlacklist == null) rich.resourceBlacklist = new List<ThingDef>();
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefs)
+                if (d.building?.mineableThing != null && d.building.isResourceRock && !RM_TileResourceKernel.TileMayName(d.defName) && !rich.resourceBlacklist.Contains(d))
+                    rich.resourceBlacklist.Add(d);
+        }
+    }
+
     /// <summary>RM_MineralDevoid: after the rock is laid, every ore vein becomes the plain rock of its place.</summary>
     public class RM_TileMutatorWorker_MineralDevoid : TileMutatorWorker
     {

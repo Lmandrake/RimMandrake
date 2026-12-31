@@ -38,13 +38,15 @@ METHOD = os.path.dirname(BAKE)
 BENCH = os.path.join(HERE, "bench_place_signs.py")
 ART = (os.path.join(RM, "TerminalBiomes", "Textures", "World", "RM_Marks"), os.path.join(os.path.dirname(RM), "RimStarWars", "SWBestiary", "Textures", "World", "RSW_Marks"))
 ICONS = ["src/%s/RSW_%s.png" % (m, n) for m in ("RimStarWars/SWBestiary/Textures/World/Landmarks", "RimUtinni/AshkarrLandmarkArt/Textures/World/Landmarks/Ashkarr") for n in ("Sarlacc", "DeadSarlacc")]
+ICONS.append("src/RimUtinni/AshkarrLandmarkArt/Textures/World/Landmarks/Ashkarr/RUT_Kiln.png")
 KERNEL, GAME, STOCK, SIGN, MOD = "RM_KnownPlacesKernel.cs", "RM_KnownPlaces.cs", "RM_PlaceStock.cs", "RM_PlaceSigns.cs", "RM_BiomesMod.cs"
 LOOKS, PEAKS = "RM_WorldLooks.cs", "RM_WorldPeaks.cs"
 FILES = (KERNEL, GAME, STOCK, SIGN, MOD, LOOKS, PEAKS)
 # the plan's kinds and the user's picked option: sarlaccs, giant bones, oases and launch sites show on day one
-FAMOUS = {"launch_site", "sarlacc", "dead_sarlacc", "giant_bones", "oasis"}
-NEVER = {"oasis", "great_cavern", "dead_sarlacc", "old_vent"}
-FAMILY = {"sarlacc": "Maw", "dead_sarlacc": "Maw", "oasis": "Oasis", "old_vent": "Vent", "great_cavern": "Land", "rich_lode": "Land", "giant_bones": "Land"}
+FAMOUS = {"launch_site", "sarlacc", "dead_sarlacc", "giant_bones", "oasis", "glassed_crater"}
+NEVER = {"oasis", "great_cavern", "dead_sarlacc", "old_vent", "glassed_crater"}
+AFTER_THE_PLAN = {"glassed_crater"}      # kinds that came after the plan: the crater of the Kiln
+FAMILY = {"sarlacc": "Maw", "dead_sarlacc": "Maw", "oasis": "Oasis", "old_vent": "Vent", "great_cavern": "Land", "rich_lode": "Land", "giant_bones": "Land", "glassed_crater": "Land"}
 KIND = "RimMandrake.Biomes.RM_MarkKindDef"
 # the page's table "When a place is spent": the way each gift of a kind is counted and the share that may be left; a kind that is never spent has none
 GIFTS = {"old_vault": [("Goods", 0.2), ("Things", 0.0)], "old_garrison": [("Goods", 0.2)], "fuel_works": [("Goods", 0.2)], "ruins": [("Goods", 0.2)],
@@ -406,7 +408,7 @@ def t_each_kind_has_a_rule(f):
     bad = []
     plan = {r["idea"] for r in plan_rows(f)}
     have = {snake(n) for n in ks}
-    if have != plan or len(ks) != 16:
+    if have != plan | AFTER_THE_PLAN or len(ks) != 17:
         bad.append("the defs have the kinds %s, the plan %s" % (sorted(have - plan), sorted(plan - have)))
     for n, k in ks.items():
         idea, gifts = snake(n), k.findall("gifts/li")
@@ -538,7 +540,7 @@ def t_signs_ship(f):
     bad = ["no picture of %s" % ", ".join(sorted(map(str, want - have)))] if want - have else []
     if have - want:
         bad.append("pictures that no kind asks for: %s" % ", ".join(sorted(have - want)))
-    if len({k.findtext("picture") for k in kinds(f)[0].values()}) != 16:
+    if len({k.findtext("picture") for k in kinds(f)[0].values()}) != 17:
         bad.append("two kinds have one picture")
     return bad
 

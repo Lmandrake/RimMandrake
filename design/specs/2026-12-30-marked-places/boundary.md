@@ -4,10 +4,10 @@ Code: `src/RimMandrake/BiomesShell/Source/RM_KnownPlacesKernel.cs` (the rules, w
 finding, the letter), `RM_PlaceStock.cs` (what a place gives and what is left of it), `RM_PlaceSigns.cs` (the signs and the text of the tile), all in that folder;
 `src/RimMandrake/BiomesShell/prove_marked_places_live.py` (the live proof of the rules);
 `src/RimMandrake/BiomesShell/prove_place_signs_live.py` (the live proof of the signs from afar); `src/RimMandrake/Utils/maptable/stamp.py` (the plan's marks as a list of edits).
-Data: `src/RimMandrake/TerminalBiomes/Defs/MarkedPlaces/` (14 of the 16 kinds, five landmark defs and one letter). The two sarlacc kinds stand with the beast, in
+Data: `src/RimMandrake/TerminalBiomes/Defs/MarkedPlaces/` (15 of the 17 kinds, five landmark defs and one letter). The two sarlacc kinds stand with the beast, in
 `src/RimStarWars/SWBestiary/Defs/DonorPackPort/RSW_SarlaccMarks.xml`.
-Signs: 28 pictures, `World/RM_Marks/*.png` of Terminal Biomes and `World/RSW_Marks/*.png` of the Star Wars Bestiary. `method/bake.py` beside this page cuts them
-from three painted sheets (`assets/sheet.webp`, `assets/spent.webp`, `assets/sarlacc.webp`) and makes the landmark icons `RSW_Sarlacc` and `RSW_DeadSarlacc` too; `method/prompts.py` holds the words that the sheets were painted from, `method/draw.sh` asks for them.
+Signs: 29 pictures, `World/RM_Marks/*.png` of Terminal Biomes and `World/RSW_Marks/*.png` of the Star Wars Bestiary. `method/bake.py` beside this page cuts them
+from four painted sheets (`assets/sheet.webp`, `assets/spent.webp`, `assets/sarlacc.webp`, `assets/kiln.webp`) and makes the landmark icons `RSW_Sarlacc`, `RSW_DeadSarlacc` and `RUT_Kiln` too; `method/prompts.py` holds the words that the sheets were painted from, `method/draw.sh` asks for them.
 The light on them: `src/RimMandrake/TerminalBiomes/1.7/Shaders/RM_WorldPlaceSign.frag.glsl` with its def beside it.
 Without a game: `src/RimMandrake/BiomesShell/bench_place_signs.py` lays them with the real shader over a picture of the map.
 Selftest: `python3 src/RimMandrake/BiomesShell/selftest_marked_places.py`.
@@ -22,7 +22,7 @@ sign stays, marked as spent".
 
 ## How it works
 
-- **A marked place** is a tile of the surface that carries a landmark or a tile mutator of one of the 16 kinds (`RM_MarkKindDef`).
+- **A marked place** is a tile of the surface that carries a landmark or a tile mutator of one of the 17 kinds (`RM_MarkKindDef`).
   A def joins a kind by the extension `RM_MarkedAs`, which its own mod declares. No tile number stands
   anywhere, so a planet that is painted again has its own places. A landmark outranks a mutator, then `order` of the def decides which kind the sign shows.
 - **The state** of a place is unknown, known or spent, and `RM_KnownPlaces.StateOf` is the one place that says which. Three things make it known: a rule
@@ -38,9 +38,13 @@ sign stays, marked as spent".
   its kinds that can be spent is stripped. Then its giving mutators leave the tile, so that a second landing is not a full store again, and the
   sign, the name and the landmark stay.
 
+**The glassed crater** is the 17th kind and came after the plan: the Kiln, the great Hutt town that a detonator in its cargo burned to glass. It stands once on the planet,
+as the landmark `RUT_Landmark_Kiln` of Utinni Patches on tile 11183, among five tiles with the mutator `RUT_Kiln`. The mutator alone is no marked place, so the crater
+has one sign and not five. `world/map_table/kiln.jsonl` puts it on the planet with the dead end of the old river and the broken road.
+
 ## The signs from afar
 
-**A sign is a small painted thing that lies in the land.** Each of the 16 kinds has its own picture: a launch gantry, a sealed vault, a pool in a ring of green, a
+**A sign is a small painted thing that lies in the land.** Each of the 17 kinds has its own picture: a launch gantry, a sealed vault, a pool in a ring of green, a
 vent that smokes. It lies flat on the ground north up, under the marks of settlements, the marks of the game and the names. Its foot thins out into the land (an oasis runs out into damp ground and grass), the
 dust on it has the colour of its biome, and its shadow falls to the right like that of the mountains. On the night side it is as dark as the land there, with a faint
 glow round it. What makes it easy to find is its shadow and, from afar, a little soft dark round it: no rim and no flat colour. The spent form is the same
@@ -117,7 +121,7 @@ themselves. Both are sliders.
 | Uplink | one secret | it is hacked, or gone |
 | Sarlacc | the beast | no pit is left |
 | Giant bones | the skeletons | at most 20% of them are left |
-| Oasis, great cavern, dead sarlacc, old vent | water, shelter, a cave of bone, an old machine that breathes | never |
+| Oasis, great cavern, dead sarlacc, old vent, glassed crater | water, shelter, a cave of bone, an old machine that breathes, ground of glass | never |
 
 - The numbers stand in the defs. Value is the game's market value. Goods that the clan brought do not count: of each thing at most as many count as were there at the start.
 - A place with two kinds needs both stripped. A place whose own kind is never spent is never spent.
@@ -155,7 +159,7 @@ themselves. Both are sliders.
 - **each-kind-has-a-rule.** Each of the 16 kinds has a family, a text, and either a count or the word never; each called-out tile of the plan has a kind.
 - **hidden-from-every-text.** Each method in the list of the swap really reads a hidden thing, or the log says so at start.
 - **all-shown.** The switch makes each place known and writes nothing to the save.
-- **signs-ship.** Each of the 16 kinds has its own picture, and a spent form if it can be spent; no picture is left that no kind asks for. A sign steps aside for the seal, town or hologram of a settlement
+- **signs-ship.** Each of the 17 kinds has its own picture, and a spent form if it can be spent; no picture is left that no kind asks for. A sign steps aside for the seal, town or hologram of a settlement
   (`../2026-12-30-world-map-settlements/boundary.md`, promise signs-beside-the-seals).
 - **painted-and-not-flat.** Each picture has many colours and a soft shadow to the right; no two are alike; the spent form has lost its colour.
 - **a-living-sarlacc-is-not-a-dead-one.** On the sign and on the landmark icon the living one has red tongues that reach past its rim, so its outline is a star; the dead one,

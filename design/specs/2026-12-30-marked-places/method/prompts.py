@@ -35,6 +35,16 @@ SPENT = ("Image 1 is a sheet of sixteen painted places. Paint the same sheet aga
 "the same angle, the same light from the left, and still known as the same thing, but dead. What could be carried off is gone: panels, doors, ships, pods, machines, lights, ore. Only the bare broken bones of each are left, "
 "collapsed lower, half buried in grey dust. All colour is gone out of them: cold ash grey and dark umber, no gold, no red, no white, no green, no light, no steam. "
 "Fully transparent background with real alpha, no ground, no shadow on the ground.\n{strange}{style}")
+# The Kiln: one place of the planet, on a sheet of its own (assets/kiln.webp).
+KILN = ("One single picture: one lonely place on a wild desert planet, as a pilot sees it from a high ship, in the middle of a square, filling 80 percent of it. "
+"Fully transparent background with real alpha: only the thing itself, no ground round it, no sand, no disc and no shadow on the ground; its outer edge is uneven and natural.\n"
+"Image 1 shows other signs of the same planet map: match their light, their natural colour, their size of detail and their rich painted surface, but copy none of them.\n"
+"The thing: the glassed blast crater where a great detonator destroyed a whole desert town a long time ago. One very wide shallow round bowl with a raised torn rim. "
+"Its floor is a sheet of dark bottle-green and black glass that melted out of the sand, cracked in long lines from the middle, with one bright glint of the sun on it. "
+"The scorched rim is burnt rust-red and black and throws short dark rays of burnt ground outward. Round the rim stand the melted stumps of seven low rounded mud-white domes, "
+"slumped and dripped toward the outside like candle wax, broken open like eggshells, small beside the crater. The crater is a pit, not a mountain: nothing rises in its middle, no water, no lava, no smoke, no teeth. "
+"Seen from high in the air at a steep downward angle, about 60 degrees down, so the bowl is a wide oval. Strong low sun from the LEFT and a little from above: the inner wall at the right is bright and warm, the inner wall at the left is in deep shade. "
+"One big bold shape, so that it is still known as a crater when the picture is shrunk to 30 pixels.\n{strange}{style}")
 WHERE = ("first", "second", "third", "fourth")
 
 
@@ -54,6 +64,10 @@ def sarlacc():
         return fh.read()
 
 
+def kiln():
+    return KILN.format(style=STYLE, strange=STRANGE)
+
+
 if __name__ == "__main__":
     import sys
-    print({"sheet": sheet, "spent": spent, "sarlacc": sarlacc}[sys.argv[1]]())
+    print({"sheet": sheet, "spent": spent, "sarlacc": sarlacc, "kiln": kiln}[sys.argv[1]]())
