@@ -11,9 +11,11 @@ namespace RimMandrake.GravshipLanding
         public static bool revealOutdoorsBeforeLanding = true;
         // The landing rule (the owner, 2026-12-25). Each default is his rule.
         public static bool crushOnLanding = true;
-        public static float trunkRefusalSize = 6f;
+        public static float trunkRefusalSize = 12f;
         public static float waterOverhangShare = 0.1f;
         public static int boulderCells = 9;
+        public static int rockSpurCells = 5;
+        public static bool showLandingGuide = true;
         public static bool thrustersNeverBlocked = true;
 
         public override void ExposeData()
@@ -21,9 +23,11 @@ namespace RimMandrake.GravshipLanding
             base.ExposeData();
             Scribe_Values.Look(ref revealOutdoorsBeforeLanding, "revealOutdoorsBeforeLanding", true);
             Scribe_Values.Look(ref crushOnLanding, "crushOnLanding", true);
-            Scribe_Values.Look(ref trunkRefusalSize, "trunkRefusalSize", 6f);
+            Scribe_Values.Look(ref trunkRefusalSize, "trunkRefusalSize", 12f);
             Scribe_Values.Look(ref waterOverhangShare, "waterOverhangShare", 0.1f);
             Scribe_Values.Look(ref boulderCells, "boulderCells", 9);
+            Scribe_Values.Look(ref rockSpurCells, "rockSpurCells", 5);
+            Scribe_Values.Look(ref showLandingGuide, "showLandingGuide", true);
             Scribe_Values.Look(ref thrustersNeverBlocked, "thrustersNeverBlocked", true);
         }
 
@@ -35,23 +39,30 @@ namespace RimMandrake.GravshipLanding
             list.Begin(view);
             searchQuery = RimMandrake.Shared.SettingsKitDrawer.SearchBox(list, searchQuery);
 
-            if (Group(list, "Landing on rough ground", RimMandrake.Shared.SettingScope.Now, new[] { "crushOnLanding", "trunkRefusalSize", "waterOverhangShare", "boulderCells" }))
+            if (Group(list, "Landing on rough ground", RimMandrake.Shared.SettingScope.Now, new[] { "crushOnLanding", "showLandingGuide", "trunkRefusalSize", "waterOverhangShare", "boulderCells", "rockSpurCells" }))
             {
                 list.CheckboxLabeled("Crush what is in the way", ref crushOnLanding,
-                    "The ship destroys what stands under its hull: machines, buildings, ruins, plants, small trees, boulders, steam geysers. "
-                  + "Great trees, mountain rock, lava, deep water and people still stop it. You see which of your own things would go before you confirm. "
+                    "The ship destroys what stands under its hull: machines, buildings, ruins, plants, trees, boulders, thin rock, steam geysers. "
+                  + "The greatest trees, mountain rock, lava and deep water still stop it. People and animals are moved aside. You see which of your own things would go before you confirm. "
                   + "Off: the base game's rule, which refuses almost any building.");
                 if (crushOnLanding)
                 {
+                    list.CheckboxLabeled("Show where the ship can land", ref showLandingGuide,
+                        "While you hold the ship over a map: green ground with an outline is where the whole ship fits, the way it is turned now. "
+                      + "Red bars mark what stops it: great trunks, mountain rock, lava, deep water. Turn the ship and the green changes with it. "
+                      + "Off: only the ship's own outline shows what stops it.");
                     list.Label((TaggedString)("Trees this wide stop the ship: " + trunkRefusalSize.ToString("0.#") + " cells"), -1f,
-                        "Measured as the tree is drawn now, so the sapling of a giant is crushed.");
+                        "Measured as the tree is drawn now, so the sapling of a giant is crushed. At 12 only a titanic tree stops the ship. At 6 the great jungles have no place for a ship as large as the Utinni.");
                     trunkRefusalSize = Mathf.Round(list.Slider(trunkRefusalSize, 2f, 20f) * 2f) / 2f;
                     list.Label((TaggedString)("Hull that may hang over deep water: " + waterOverhangShare.ToStringPercent()), -1f,
                         "The share of the ship's cells that may stand over water too deep to walk in. More than this, and the ship refuses.");
                     waterOverhangShare = Mathf.Round(list.Slider(waterOverhangShare, 0f, 0.5f) * 100f) / 100f;
                     list.Label((TaggedString)("Largest rock that counts as a boulder: " + boulderCells + " cells"), -1f,
-                        "A rock of this many joined cells or fewer, with no mountain above it, is pressed into the ground. Anything larger is mountain. 0: every rock wall stops the ship.");
+                        "A rock of this many joined cells or fewer, with no mountain above it, is pressed into the ground.");
                     boulderCells = Mathf.RoundToInt(list.Slider(boulderCells, 0f, 40f));
+                    list.Label((TaggedString)("Thickest rock wall that the ship breaks: " + rockSpurCells + " cells"), -1f,
+                        "A ridge or a spur no thicker than this, with no mountain above it, is crushed, however long it is. Anything thicker is mountain. 0 here and for boulders: every rock wall stops the ship.");
+                    rockSpurCells = Mathf.RoundToInt(list.Slider(rockSpurCells, 0f, 12f));
                 }
                 list.GapLine();
             }

@@ -46,8 +46,8 @@ def make_ext(brk):
         if "error" in brk:
             return {"success": True, "result": "ERROR NullReferenceException: x"}
         if p.get("method") == "ProofLandingRule":
-            return {"success": True, "result": "soft=%d/13 mountain=%d/16 lava=%d/1 trunk=%d/1 boulder0=1/1 off=%d/1 crushed=%d/13 left=%d" % (
-                12 if "soft" in brk else 13, 0 if "mountain" in brk else 16, 0 if "lava" in brk else 1, 0 if "trunk" in brk else 1,
+            return {"success": True, "result": "soft=%d/13 mountain=%d/64 lava=%d/1 trunk=%d/1 boulder0=1/1 off=%d/1 crushed=%d/13 left=%d" % (
+                12 if "soft" in brk else 13, 0 if "mountain" in brk else 64, 0 if "lava" in brk else 1, 0 if "trunk" in brk else 1,
                 0 if "gate" in brk else 1, 12 if "crushed" in brk else 13, 1 if "rubble" in brk else 0)}
         return {"success": True, "result": "outdoor=%d/416 interiorFogged=%d/9 off_unfogged=%d nonarrival_unfogged=%d" % (
             200 if "partial" in brk else 416, 4 if "leak" in brk else 9,

@@ -45,7 +45,7 @@ namespace RimMandrake.GravshipLanding
         public static void Prefix() { current = RM_LandingJudge.Active ? new LandingReport() : null; last = null; }
 
         [HarmonyPostfix]
-        public static void Postfix(List<IntVec3> validCells, List<IntVec3> invalidCells, ref AcceptanceReport __result)
+        public static void Postfix(Designator_MoveGravship __instance, List<IntVec3> validCells, List<IntVec3> invalidCells, ref AcceptanceReport __result)
         {
             LandingReport report = current;
             if (report == null) return;
@@ -59,7 +59,11 @@ namespace RimMandrake.GravshipLanding
                 validCells.RemoveAll(wet.Contains);
                 invalidCells?.AddRange(report.waterCells);
             }
-            if (!report.Accepted) __result = report.Reason;
+            if (!report.Accepted)
+            {
+                string hint = validCells == null ? null : RM_LandingGuide.Hint(__instance.marker, UI.MouseCell());
+                __result = hint == null ? report.Reason : report.Reason + "\n" + hint;
+            }
         }
 
         [HarmonyFinalizer]
@@ -71,7 +75,13 @@ namespace RimMandrake.GravshipLanding
     public static class Patch_MoveGravship_SelectedUpdate
     {
         [HarmonyPostfix]
-        public static void Postfix() { if (RM_LandingJudge.Active) LossText.Outline(Patch_MoveGravship_ValidGravshipLocation.last); }
+        public static void Postfix(Designator_MoveGravship __instance)
+        {
+            if (!RM_LandingJudge.Active) return;
+            LossText.Outline(Patch_MoveGravship_ValidGravshipLocation.last);
+            RM_LandingGuide.Step(__instance.marker, Find.CurrentMap);
+            RM_LandingGuide.Draw(__instance.marker.GravshipRotation.AsInt);
+        }
     }
 
     [HarmonyPatch(typeof(Designator_MoveGravship), nameof(Designator_MoveGravship.DrawMouseAttachments))]
@@ -108,15 +118,18 @@ namespace RimMandrake.GravshipLanding
             return shown;
         }
 
+        /// <summary>The base game forgets the marker after its confirm button, also when the landing was refused there. This gives it back.</summary>
+        internal static void GiveBack(WorldComponent_GravshipController controller)
+        {
+            if (refusedAtConfirm == null) return;
+            if (refusedAtConfirm.Spawned) controller.Notify_LandingAreaConfirmationStarted(refusedAtConfirm);
+            refusedAtConfirm = null;
+        }
+
         [HarmonyPostfix]
         public static void Postfix(WorldComponent_GravshipController __instance)
         {
-            // The base game forgets the marker after its confirm button, also when the landing was refused there. Give it back.
-            if (refusedAtConfirm != null)
-            {
-                if (refusedAtConfirm.Spawned) __instance.Notify_LandingAreaConfirmationStarted(refusedAtConfirm);
-                refusedAtConfirm = null;
-            }
+            GiveBack(__instance);
             if (!RM_LandingJudge.Active || !__instance.LandingAreaConfirmationInProgress || Find.ScreenshotModeHandler.Active || !WorldRendererUtility.DrawingMap) return;
             var m = Marker?.GetValue(__instance) as GravshipLandingMarker;
             if (m == null || !m.Spawned || m.Map != Find.CurrentMap || Find.DesignatorManager.SelectedDesignator is Designator_MoveGravship) return;
@@ -140,14 +153,16 @@ namespace RimMandrake.GravshipLanding
         [HarmonyPostfix]
         public static void Postfix(GravshipLandingMarker __instance)
         {
-            if (!RM_LandingJudge.Active || !__instance.Spawned || __instance.gravship == null || Find.DesignatorManager.SelectedDesignator is Designator_MoveGravship) return;
+            if (!RM_LandingJudge.Active || !__instance.Spawned || __instance.gravship == null) return;
+            RM_LandingGuide.Step(__instance, __instance.Map);      // made ready while the ship stands, so that it is there when the player takes the ship up
+            if (Find.DesignatorManager.SelectedDesignator is Designator_MoveGravship) return;
             LandingReport r = Patch_GravshipController_OnGUI.ReportFor(__instance);
             if (r.refusedCells.Count > 0) GenDraw.DrawFieldEdges(r.refusedCells, ColorLibrary.Red);
             LossText.Outline(r);
         }
     }
 
-    // The confirm. The map can change after the ship was placed, so the rule is asked once more. People do not refuse here: they are moved.
+    // The confirm. The map can change after the ship was placed, so the rule is asked once more.
     [HarmonyPatch(typeof(GravshipLandingMarker), nameof(GravshipLandingMarker.BeginLanding))]
     public static class Patch_LandingMarker_BeginLanding
     {
@@ -157,8 +172,9 @@ namespace RimMandrake.GravshipLanding
         {
             if (!RM_LandingJudge.Active || !__instance.Spawned) return true;
             RM_LandingJudge.Forget();
+            RM_LandingGuide.Forget();
             LandingReport r = RM_LandingJudge.Report(__instance.GravshipCells, __instance.Position, __instance.Map);
-            if (!r.refusedByMoreThanPawns) return true;
+            if (r.Accepted) return true;
             Messages.Message(r.Reason, MessageTypeDefOf.RejectInput, false);
             Patch_GravshipController_OnGUI.refusedAtConfirm = __instance;
             return false;
@@ -210,57 +226,43 @@ namespace RimMandrake.GravshipLanding
         }
     }
 
-    // Every new map keeps a clearing for the ship. Vanilla Gravship Expanded turns the base game's step off and leaves the ship over the
-    // jungle as it grew; then this does the step's work. When the base game did it, this changes nothing.
+    // Arrival on a new map. The base game cuts a clearing in the shape of the ship; the Utinni needs none. The ship is given a place that the
+    // ground already has, and only a map with no such place opens a hollow (RM_Arrival). A spot from a site or a quest stays as it was set.
     [HarmonyPatch(typeof(GenStep_ReserveGravshipArea), nameof(GenStep_ReserveGravshipArea.Generate))]
     public static class Patch_ReserveGravshipArea
     {
         // First: Harmony skips a later prefix that takes the map when another mod's prefix has turned the original off.
         [HarmonyPrefix]
         [HarmonyPriority(Priority.First)]
-        public static void Prefix(out bool __state) { __state = MapGenerator.PlayerStartSpotValid; }
-
-        [HarmonyPostfix]
-        public static void Postfix(Map map, GenStepParams parms, bool __state, bool __runOriginal)
+        public static bool Prefix(Map map, GenStepParams parms)
         {
-            if (__runOriginal || !RM_LandingJudge.Active || parms.gravship == null) return;
-            if (MapGenerator.TryGetVar<bool>("GravshipSpawnSet", out bool set) && set) return;
-            var used = MapGenerator.GetOrGenerateVar<List<CellRect>>("UsedRects");
-            HashSet<IntVec3> cells = GravshipPlacementUtility.GetCellsAdjacentToSubstructure(parms.gravship.OccupiedRects, 2);
-            bool regions = map.regionAndRoomUpdater.Enabled;
-            map.regionAndRoomUpdater.Enabled = true;
-            try
-            {
-                // The other mod's spot was chosen for one cell. A spot from before this step belongs to a site or a quest and stays.
-                if (!__state) GenStep_ReserveGravshipArea.SetStartSpot(map, cells, used);
-                if (!MapGenerator.PlayerStartSpotValid) return;
-                IntVec3 root = MapGenerator.PlayerStartSpot;
-                foreach (CellRect r in parms.gravship.OccupiedRects) used.Add(r.MovedBy(root).ExpandedBy(2));
-                GravshipPlacementUtility.ClearArea(map, root, cells, GravshipPlacementUtility.ClearMode.AllButNonTreePlants);
-            }
-            finally { map.regionAndRoomUpdater.Enabled = regions; }
+            MapGenerator.SetVar(RM_Arrival.FreeVar, false);
+            if (!RM_LandingJudge.Active || parms.gravship == null || MapGenerator.PlayerStartSpotValid) return true;
+            if (MapGenerator.TryGetVar<bool>("GravshipSpawnSet", out bool set) && set) return true;
+            MapGenerator.SetVar(RM_Arrival.FreeVar, true);
+            RM_Arrival.Reserve(map, parms.gravship);
+            return false;
         }
     }
 
-    // Plants and ruins come after the clearing was made. A great trunk or a wall that came into it goes, so the ship's first place is one
-    // it can land on.
+    // Plants, ruins and people came after the place was chosen. The ship goes to the nearest place that is good now.
     [HarmonyPatch(typeof(GenStep_GravshipMarker), nameof(GenStep_GravshipMarker.Generate))]
-    public static class Patch_GravshipMarker_ClearTrunks
+    public static class Patch_GravshipMarker_Settle
     {
         [HarmonyPrefix]
         [HarmonyPriority(Priority.First)]
-        public static void Prefix(Map map, GenStepParams parms)
+        public static void Prefix(Map map, GenStepParams parms, out bool __state)
         {
+            __state = false;
             if (!RM_LandingJudge.Active || parms.gravship == null || !MapGenerator.PlayerStartSpotValid) return;
-            IntVec3 root = MapGenerator.PlayerStartSpot;
-            GravshipPlacementUtility.ClearArea(map, root, GravshipPlacementUtility.GetCellsAdjacentToSubstructure(parms.gravship.OccupiedRects, 2), GravshipPlacementUtility.ClearMode.BlockingBuildingsOnly);
-            foreach (IntVec3 c in parms.gravship.Foundations.Keys.Select(k => k + root))
-            {
-                if (!c.InBounds(map)) continue;
-                List<Thing> things = map.thingGrid.ThingsListAt(c);
-                for (int i = things.Count - 1; i >= 0; i--) if (RM_LandingJudge.IsGreatTrunk(things[i])) things[i].Destroy();
-            }
+            if (!MapGenerator.TryGetVar<bool>(RM_Arrival.FreeVar, out bool free) || !free) return;
+            RM_Arrival.Settle(map, parms.gravship);
+            if (MapGenerator.TryGetVar<bool>(RM_Arrival.NoClearingVar, out bool already) && already) return;
+            MapGenerator.SetVar(RM_Arrival.NoClearingVar, __state = true);       // the base game's step then puts the marker down and clears nothing
         }
+
+        [HarmonyFinalizer]
+        public static void Finalizer(bool __state) { if (__state) MapGenerator.SetVar(RM_Arrival.NoClearingVar, false); }
     }
 
     // "Let it take off even if the thrusters are blocked. The grav engine just goes straight up" (the owner, 2026-09-05).

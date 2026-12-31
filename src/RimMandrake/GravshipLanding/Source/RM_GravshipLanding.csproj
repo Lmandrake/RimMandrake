@@ -42,6 +42,13 @@
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitCore.cs" Link="Shared\SettingsKitCore.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitDrawer.cs" Link="Shared\SettingsKitDrawer.cs" />
     <Compile Include="Kernel\RM_CrushKernel.cs" />
+    <Compile Include="Kernel\RM_RockKernel.cs" />
+    <Compile Include="Kernel\RM_FieldKernel.cs" />
+    <Compile Include="Kernel\RM_AreaMesh.cs" />
+    <Compile Include="RM_FieldReader.cs" />
+    <Compile Include="RM_LandingGuide.cs" />
+    <Compile Include="RM_Arrival.cs" />
+    <Compile Include="RM_LandingCensus.cs" />
     <Compile Include="Patch_GenStep_GravshipMarker.cs" />
     <Compile Include="RM_LandingJudge.cs" />
     <Compile Include="RM_Crusher.cs" />

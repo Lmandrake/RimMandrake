@@ -24,22 +24,26 @@ sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "EnvironmentalHazard
 sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 SETTINGS = "RimMandrake.GravshipLanding.GravshipLandingSettings"
 PROOF = "RimMandrake.GravshipLanding.GravshipLandingProof"
+GUIDE = "RimMandrake.GravshipLanding.RM_LandingGuide"
 BIOME = "RM_Greentide"
-BIG_TREE = "RM_Veluthar"                 # drawn 8.6 to 11.5 cells
+BIG_TREE = "RM_Greatbole"                # drawn 14 cells and more
+MIDDLE_TREE = "RM_Veluthar"              # drawn 8.6 to 11.5 cells: crushed
 OLD_MAP_QUESTION = ("Verse.Dialog_MessageBox", "Dialog_MessageBox")
 WANT = (
-    ("arrival_place_accepted", "the clearing that a new jungle map keeps for the ship lets it down, great trunks and all"),
-    ("crush_accepted", "machines, walls, chunks, a small tree and a boulder under the hull: the ship may land"),
+    ("arrival_place_accepted", "the ship waits over a place of the jungle as it grew, and may land there"),
+    ("no_clearing", "the ground under the waiting ship is jungle, not a clearing in the shape of the ship"),
+    ("green_is_a_promise", "every sampled place of the green ground lets the ship down by the base game's own gate, and every other sampled place refuses"),
+    ("crush_accepted", "machines, walls, chunks, two trees and a boulder under the hull: the ship may land"),
     ("own_battery_named", "the player's own battery is named before the confirm"),
-    ("big_tree_refused", "a tree drawn 6 cells or more refuses, and the message names it"),
-    ("mountain_refused", "a rock mass of 25 cells refuses, and the message names it"),
+    ("big_tree_refused", "a tree drawn 12 cells or more refuses, and the message names it"),
+    ("mountain_refused", "a rock mass of 8 by 8 cells refuses, and the message names it"),
     ("lava_refused", "shallow lava refuses, and the message names it"),
     ("bole_refused", "the core of a great bole refuses, and the message names it"),
     ("natural_boles_refused", "every great bole that grew on the map refuses"),
     ("half_water_refused", "half the hull over deep water refuses"),
     ("small_overhang_accepted", "a twentieth of the hull over deep water: the ship may land"),
     ("refused_confirm_keeps_ship", "a confirm on refused ground is turned down and the ship still waits"),
-    ("person_refused", "a person under the hull refuses at the choice of place"),
+    ("person_accepted", "a person under the hull does not refuse: the landing moves them aside"),
     ("landed", "the ship came down there"),
     ("all_crushed", "nothing that stood under the hull is left"),
     ("hull_whole", "every hull cell has its foundation, the cells over water too"),
@@ -121,14 +125,23 @@ def live(cutscene=False):
     on = {p: ask(*p) for p in grid}
     off = held_at("crushOnLanding", "False", lambda: {p: ask(*p) for p in grid})
     count = lambda d: sum(1 for v in d.values() if v["accepted"])
-    wider = {12: held_at("trunkRefusalSize", 12, lambda: count({p: ask(*p) for p in grid}))}
+    wider = {6: held_at("trunkRefusalSize", 6, lambda: count({p: ask(*p) for p in grid}))}
     why = collections.Counter(r for v in on.values() if not v["accepted"] for r in str(v.get("reason")).split("\n"))
-    print("places of the jungle that let the ship down, of %d: rule %d; base game %d; trunk limit raised %s; refusals %s" % (len(grid), count(on), count(off), wider, why.most_common(8)), flush=True)
+    print("places of the jungle that let the ship down, of %d: rule %d; base game %d; trunk limit lowered %s; refusals %s" % (len(grid), count(on), count(off), wider, why.most_common(8)), flush=True)
     mark = PA.thing_cells(call, "GravshipLandingMarker")
     need(bool(mark), "the ship's marker stands on the map")
     px, pz = mark[0]
     first = ask(px, pz)
     row("arrival_place_accepted", first["accepted"], "engine at %d,%d: %s" % (px, pz, first.get("reason") or "accepted"))
+
+    end = time.time() + 60          # the guide reads the map a slice a frame
+    while time.time() < end and not str((call("jawa/static_call", type=GUIDE, method="Sample", args="40") or {}).get("result")).startswith("turn"):
+        time.sleep(0.5)
+    said = str((call("jawa/static_call", type=GUIDE, method="Sample", args="40") or {}).get("result"))
+    need(said.startswith("turn"), "the guide answers (%s)" % said[:120])
+    yes, no = ([tuple(map(int, p.split(","))) for p in part.split(";") if p] for part in said.split("|")[1:3])
+    wrong = [p for p in yes if not ask(*p)["accepted"]] + [p for p in no if ask(*p)["accepted"]]
+    row("green_is_a_promise", len(yes) >= 5 and len(no) >= 5 and not wrong, "%d green places and %d others asked, %d answered otherwise %s; %s" % (len(yes), len(no), len(wrong), wrong[:4], said.split("|")[0]))
 
     cores = PA.thing_cells(call, "RM_GreatboleCore")
     seen = [((x, z), ask(x, z)) for x, z in cores if 20 < x < size - 20 and 20 < z < size - 20]
@@ -141,7 +154,9 @@ def live(cutscene=False):
     rect = lambda b: "%d,%d,%d,%d" % b
     things = lambda b: [t for t in call("jawa/list_things", rect=rect(b), limit=3000).get("things") or [] if t["def"] != "GravshipLandingMarker"]
     B = X, Z, W, H = box(first)
-    print("place %s box %s, %d things grew there" % ((px, pz), B, len(things(B))), flush=True)
+    grew = [t for t in things(B) if str(t["def"]).startswith("RM_")]
+    beside = [t for t in things((max(0, X - W // 2), Z, W // 2, H)) if str(t["def"]).startswith("RM_")]
+    row("no_clearing", len(grew) >= len(beside) / 2.0 and len(grew) > 50, "%d things of the jungle in the ship's box %s, %d in the half box beside it" % (len(grew), B, len(beside)))
     soil = lambda r: call("jawa/set_terrain_batch", ops="Soil:" + r)
     clear = lambda r: call("jawa/destroy_batch", rects=r, categories="All")
 
@@ -155,9 +170,10 @@ def live(cutscene=False):
     call("jawa/spawn_batch", ops="ShipChunk:%d,%d;ChunkGranite:%d,%d" % (px + 1, pz - 7, px + 4, pz - 7))
     call("jawa/spawn_batch", ops=";".join("Granite:%d,%d" % (px - 5 + i % 3, pz - 4 + i // 3) for i in range(9)))
     print("oak: %s" % str(call("jawa/set_plants", ops="Plant_TreeOak:%d,%d,1,1" % (px - 1, pz - 4), growth=1.0, clearFirst=False))[:200], flush=True)
+    call("jawa/set_plants", ops="%s:%d,%d,1,1" % (MIDDLE_TREE, px + 5, pz - 3), growth=1.0, clearFirst=False)
     call("jawa/build_batch", ops="Battery:%d,%d" % (px + 3, pz - 4), faction="player")
     there = collections.Counter(t["def"] for t in things(B))
-    staged = {k: there.get(k, 0) for k in ("Wall", "Turret_MiniTurret", "ShipChunk", "ChunkGranite", "Plant_TreeOak", "Granite", "Battery")}
+    staged = {k: there.get(k, 0) for k in ("Wall", "Turret_MiniTurret", "ShipChunk", "ChunkGranite", "Plant_TreeOak", MIDDLE_TREE, "Granite", "Battery")}
     need(all(staged.values()) and staged["Granite"] >= 9, "staged %s" % staged)
     v = ask(px, pz, True)
     base = held_at("crushOnLanding", "False", lambda: ask(px, pz))
@@ -165,19 +181,19 @@ def live(cutscene=False):
 
     # What refuses: staged one at a time on one spot, then taken away.
     sx, sz = px + 4, pz + 4
-    spot = "%d,%d,5,5" % (sx - 2, sz - 2)
+    spot = "%d,%d,8,8" % (sx - 2, sz - 2)
 
     def refuses(name, stage, word):
         clear(spot), soil(spot)
-        stage()
+        said = stage()
         got = ask(px, pz, True)
-        row(name, not got["accepted"] and word.lower() in str(got.get("reason")).lower(), str(got.get("reason")))
+        row(name, not got["accepted"] and word.lower() in str(got.get("reason")).lower(), str(got.get("reason") or "accepted; staged: %s; on the spot: %s" % (str(said)[:300], sorted({t["def"] for t in things((sx - 2, sz - 2, 8, 8))}))))
         return got
-    refuses("mountain_refused", lambda: call("jawa/spawn_batch", ops=";".join("Granite:%d,%d" % (sx - 2 + i % 5, sz - 2 + i // 5) for i in range(25))), "granite")
+    refuses("mountain_refused", lambda: call("jawa/spawn_batch", ops=";".join("Granite:%d,%d" % (sx - 2 + i % 8, sz - 2 + i // 8) for i in range(64))), "granite")
     refuses("lava_refused", lambda: call("jawa/set_terrain_batch", ops="LavaShallow:%d,%d,1,1" % (sx, sz)), "lava")
     call("jawa/set_terrain_batch", ops="Soil:" + spot, clearOverlays=True)
     refuses("bole_refused", lambda: call("jawa/spawn_batch", ops="RM_GreatboleCore:%d,%d" % (sx, sz)), "greatbole core")
-    refuses("big_tree_refused", lambda: call("jawa/set_plants", ops="%s:%d,%d,1,1" % (BIG_TREE, sx, sz), growth=1.0, clearFirst=False), "trunk")
+    refuses("big_tree_refused", lambda: call("jawa/spawn_batch", ops="%s:%d,%d" % (BIG_TREE, sx, sz)), "trunk")     # spawned: a neighbour's trunk can hold the ground against planting
     turned = str((call("jawa/static_call", type=PROOF, method="PressConfirm", args="go") or {}).get("result"))
     time.sleep(3)
     st = call("jawa/gravship_status")
@@ -200,7 +216,7 @@ def live(cutscene=False):
     # The tree beside the hull, and who stands under it.
     tree = (X - 2, pz)
     clear("%d,%d,1,1" % tree), soil("%d,%d,1,1" % tree)
-    call("jawa/set_plants", ops="%s:%d,%d,1,1" % (BIG_TREE, tree[0], tree[1]), growth=1.0, clearFirst=False)
+    call("jawa/spawn_batch", ops="%s:%d,%d" % (BIG_TREE, tree[0], tree[1]))
     tree_id = [t["id"] for t in things((tree[0], tree[1], 1, 1)) if t["def"] == BIG_TREE]
     need(bool(tree_id), "a great tree stands two cells from the hull")
     report = str((call("jawa/static_call", type=PROOF, method="PendingReport", args="go") or {}).get("result"))
@@ -211,7 +227,7 @@ def live(cutscene=False):
     mine = [p for p in call("jawa/list_pawns", rect=rect(B), faction="player").get("pawns") or []]
     need(len(mine) >= 2, "a colonist and a dog stand under the hull (%d)" % len(mine))
     person = ask(px, pz, True)
-    row("person_refused", not person["accepted"], str(person.get("reason")))
+    row("person_accepted", person["accepted"], str(person.get("reason") or "accepted"))
 
     before = things(B)
     if not cutscene:
@@ -275,7 +291,12 @@ def pictures(call, x, z, name):
     call("rimworld/jump_camera_to_cell", x=x, z=z)
     call("rimworld/set_camera_zoom", rootSize=24)
     time.sleep(2)
-    print("picture: %s" % (call("jawa/take_screenshot", fileName="landing_" + name) or {}).get("filePath"), flush=True)
+    try:
+        print("picture: %s" % (call("jawa/take_screenshot", fileName="landing_" + name) or {}).get("filePath"), flush=True)
+    except Exception as ex:
+        if type(ex).__name__ != "HeadlessGameError":
+            raise
+        print("picture %s: none, a game with no window" % name, flush=True)
     time.sleep(1)
 
 

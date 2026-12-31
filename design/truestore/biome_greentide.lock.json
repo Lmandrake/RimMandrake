@@ -39,12 +39,18 @@
    }
   },
   {
-   "statement": "The landing Utinni crushes most things here: machines, smaller plants and boulders are destroyed. Only really huge things threaten the ship, such as a tree of size 6 or higher, mountain rock or lava. It cannot land on a greatbole or on a large body of water (2026-12-25). [HISWORDS:3911]",
+   "statement": "The landing Utinni crushes most things here: machines, plants, trees and boulders are destroyed. Only really huge things threaten the ship: a titanic tree, mountain rock or lava (2026-12-25; the size of the tree is DELEGATED, 2026-12-31: see `the_ship.md`). It cannot land on a greatbole or on a large body of water (2026-12-25). [HISWORDS:3911] [SAID:3641]",
    "sources": {
     "HISWORDS:3911": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "{\"id\": \"S20261225T222734Z-fea2\", \"at\": \"2026-12-25T22:27:34Z\", \"kind\": \"typed\", \"words\": \"Comments for the Greentide ecosystem. 1) We must ensure that the Utinni vessel when landing can utterly crush most things without inconvenience so that it can land in complex ecosystems like this. Only really HUGE things that have structural trunks like a size 6 or higher tree, mountain rock, lava, etc. can threaten it. Machines get destroyed, smaller plants are crushed, boulders are pressed into the ground (all of this just reads \\\"destroyed\\\" in the game, not tracked). Of course you can't land on a great bole or on significant bodies of water, though extending a little over them is ok. Otherwise we have to make big panding pads in every distant jungle, and that makes no sense. 2) question card me for the other topics on this sheet.\", \"subjects\": [\"the_ship\", \"biome_greentide\"], \"about\": \"the landing Utinni crushes most things; only huge trunks threaten it\"}"
+      "{\"id\": \"toolu_017fSddfrsR983VpXQR3GsPn#1\", \"at\": \"2026-12-23T18:51:47Z\", \"kind\": \"card\", \"words\": \"They keep it you go on. You are told the campaign is kind of over but it doesn’t stop you from living and building anyway in true rimworld style. And that’s ok.\", \"subjects\": [\"factions\", \"ways_to_win\", \"the_ship\"], \"about\": \"give the Empire the ship: they keep it, you live on\", \"question\": \"FACTIONS. You said everyone has a price, and the Empire's price is your ship. The ship is also your home and the heart of the campaign.  What happens if you really hand the ship to the Empire?\", \"options\": [[\"You can steal it back (Recommended)\", \"Why: losing it starts a story. Your clan walks away alive, and the ship stands in an Imperial yard. Buys: the greatest heist in the game. Costs: a yard to build, and a game without a ship until then. Recommended: theft is what Jawas do.\"], [\"The game ends there\", \"Why: a true price. Buys: a dark, clear ending of its own, and little to build. Costs: nobody picks it except by despair, so it is hardly a choice.\"], [\"They take part of it\", \"Why: a price you can survive. They strip an engine or a hall and leave. Buys: a real choice each time. Costs: it is less than what you said they want.\"], [\"They keep it; you go on\", \"Why: the clan outlives its ship. Buys: a hard second life on the ground. Costs: most of the campaign needs the ship, so much of it would stop.\"]]}"
+     ]
+    },
+    "SAID:3641": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-31T22:06:08Z\", \"eid\": \"S20261231T220608Z-84d4\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261231T220608Z-84d4\", \"session\": \"20084050-4784-418d-96d5-aac3072cbd0a\", \"source\": \"typed\", \"words\": \"I'm thinking that we should really work to make the Utinni vessel be able to crush-land a LOT of maps, so we don't have to build hoaky landing pads into every map with a big \\\"land here\\\" sign. Make that ship robust, but then show in red where it simply cannot go... ONLY those really resistant places as we've discussed. Make sense? Let's build that right now if it isn't already. (still walking)\"}"
      ]
     }
    }
@@ -63,9 +69,9 @@
    }
   },
   {
-   "statement": "The danger stays flat as the players master the jungle: \"the player improves, the jungle does not scale\" (2026-09-25). [HISWORDS:1211]",
+   "statement": "The danger stays flat as the players master the jungle: \"the player improves, the jungle does not scale\" (2026-09-25). [HISWORDS:1488]",
    "sources": {
-    "HISWORDS:1211": {
+    "HISWORDS:1488": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Greentide/design.md:302.w1\", \"at\": \"2026-09-25T20:00:00Z\", \"kind\": \"concept\", \"words\": \"danger stays FLAT as players master the jungle; the player improves, the jungle does not scale.\", \"subjects\": [\"biome_greentide\", \"the_game\"], \"about\": \"the jungle's danger stays flat while the player improves\", \"context\": \"He decided this on a card about the Greentide.\"}"
@@ -96,9 +102,9 @@
    }
   },
   {
-   "statement": "Animals wear trails through the jungle, one cell wide and with only grass on them, from bay to bay and down to the water. The trails carry dangers: maddrick plants wait at pinches beside mud, and the vurrak hunts where a trail meets water (2026-12-25). [HISWORDS:3915]",
+   "statement": "Animals wear trails through the jungle, one cell wide and with only grass on them, from bay to bay and down to the water. The trails carry dangers: maddrick plants wait at pinches beside mud, and the vurrak hunts where a trail meets water (2026-12-25). [HISWORDS:4271]",
    "sources": {
-    "HISWORDS:3915": {
+    "HISWORDS:4271": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01FcSCkXpvuBrPDsExmy5iXJ#3\", \"at\": \"2026-12-25T22:37:05Z\", \"kind\": \"card\", \"words\": \"Yes, with dangers on them (Recommended)\", \"subjects\": [\"biome_greentide\", \"creatures\"], \"about\": \"animals wear trails through the Greentide, with dangers on them\", \"question\": \"Should animals wear trails through the jungle? A trail would be one cell wide with only grass on it, so it is quick to walk. It would run from bay to bay and down to the water, on under 1% of the land. The build has nothing like it. The choice is yes or no: do you want trails?\", \"picked\": [[\"Yes, with dangers on them (Recommended)\", \"Why: the easy way through pristine jungle is somebody's way. Maddrick plants wait at pinches beside mud, the vurrak hunts where a trail meets water, and yearning fruit grows along it. Gains: a tempting, risky second road. Cost: new map code, and slightly less resistance. My pick: it adds a real choice.\"]], \"options\": [[\"Yes, with dangers on them (Recommended)\", \"Why: the easy way through pristine jungle is somebody's way. Maddrick plants wait at pinches beside mud, the vurrak hunts where a trail meets water, and yearning fruit grows along it. Gains: a tempting, risky second road. Cost: new map code, and slightly less resistance. My pick: it adds a real choice.\"], [\"No trails\", \"Why: pristine jungle resists on every cell, exactly as you walked it. Gains: the only easy ways are the great roots and what the crew cuts, and there is less to build. Cost: maddrick, yearning fruit and bones need other places, and animals leave less of a mark on the land.\"]]}"
@@ -107,9 +113,9 @@
    }
   },
   {
-   "statement": "A bay, the soft black silt between two great roots, is a wall of leaf and not of trunks. The giant trees stand on firm ground, so a line of great crowns marks a root, a riverbank or rock (2026-12-25). [HISWORDS:3913]",
+   "statement": "A bay, the soft black silt between two great roots, is a wall of leaf and not of trunks. The giant trees stand on firm ground, so a line of great crowns marks a root, a riverbank or rock (2026-12-25). [HISWORDS:4269]",
    "sources": {
-    "HISWORDS:3913": {
+    "HISWORDS:4269": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01FcSCkXpvuBrPDsExmy5iXJ#1\", \"at\": \"2026-12-25T22:37:05Z\", \"kind\": \"card\", \"words\": \"Leaf mounds, giants on firm ground (Recommended)\", \"subjects\": [\"biome_greentide\"], \"about\": \"Greentide bays are leaf mounds; the giant trees stand on firm ground\", \"question\": \"How tall should the Greentide's bays be? A bay is the soft black silt between two great roots. Every choice keeps a plant on nearly every cell and stays about as slow to cross as today. What changes is where the tall trees stand. Counts are estimates for one map from the design script; no game has run it. Your landing rule matters here: trees 6 cells or larger stop the ship.  Which bays do you want?\", \"picked\": [[\"Leaf mounds, giants on firm ground (Recommended)\", \"Why: a line of great crowns always marks a root, a riverbank or rock, so a crew finds a road by eye. About 800 tall trees. Gains: a readable map, and bays where the ship can land. Cost: bays are a wall of leaf, no longer of trunks. My pick: it fits your landing rule best.\"]], \"options\": [[\"Leaf mounds, giants on firm ground (Recommended)\", \"Why: a line of great crowns always marks a root, a riverbank or rock, so a crew finds a road by eye. About 800 tall trees. Gains: a readable map, and bays where the ship can land. Cost: bays are a wall of leaf, no longer of trunks. My pick: it fits your landing rule best.\"], [\"Thin giants over the bays too\", \"Why: the canopy closes everywhere, closer to what you walked. About 1,200 tall trees. Gains: more forest overhead, and roots still work as roads. Cost: roots show less clearly from far out, and giants in the bays leave the ship fewer landing places.\"], [\"As many tall trees as today\", \"Why: the look you love stays untouched; only low plants and ground get ordered. About 10,000 tall trees. Gains: least change. Cost: tall trees no longer tell you where the ground is firm, and the ship will rarely find a clear place without cutting one.\"]]}"
@@ -129,9 +135,9 @@
    }
   },
   {
-   "statement": "The trees take damage from fire but do not catch fire themselves (2026-09-22). [HISWORDS:1092]",
+   "statement": "The trees take damage from fire but do not catch fire themselves (2026-09-22). [HISWORDS:1367]",
    "sources": {
-    "HISWORDS:1092": {
+    "HISWORDS:1367": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/greentide_tree_roster_2026-09-22.md:119.w1\", \"at\": \"2026-09-22T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Fire will harm and burn things, but no they do not catch fire themselves, just take damage.\", \"subjects\": [\"biome_greentide\", \"fire_smoke_and_ash\"], \"about\": \"Greentide trees take fire damage but do not catch fire\", \"context\": \"He was speaking of the trees of the Greentide.\"}"
@@ -159,9 +165,9 @@
    }
   },
   {
-   "statement": "The greatbole as an anima focus and the tree servants are settings, and in Utinni both are off (2026-09-23). [HISWORDS:1129]",
+   "statement": "The greatbole as an anima focus and the tree servants are settings, and in Utinni both are off (2026-09-23). [HISWORDS:1405]",
    "sources": {
-    "HISWORDS:1129": {
+    "HISWORDS:1405": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md:362.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I had only meant that the player could switch either or both on in the mod settings should they wish to include it in their campaign in that way. For Utinni, both will be switched off of course.\", \"subjects\": [\"biome_greentide\", \"the_game\"], \"about\": \"two greatbole options are settings, both off in Utinni\", \"context\": \"He was speaking of the greatbole as an anima focus and of tree servants.\"}"
@@ -170,9 +176,9 @@
    }
   },
   {
-   "statement": "The roots of the Greatbole reach out over the map as huge single roots that taper, and they are walkable roads above the jungle, even where the tree itself is not in sight. The present tangle of small roots stays as another kind of firm ground (2026-12-25). [HISWORDS:3854]",
+   "statement": "The roots of the Greatbole reach out over the map as huge single roots that taper, and they are walkable roads above the jungle, even where the tree itself is not in sight. The present tangle of small roots stays as another kind of firm ground (2026-12-25). [HISWORDS:4210]",
    "sources": {
-    "HISWORDS:3854": {
+    "HISWORDS:4210": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261225T151514Z-a4f7\", \"at\": \"2026-12-25T15:15:14Z\", \"kind\": \"typed\", \"words\": \"[Image #10] I like that you tried for the root causeways. They really should be huge drawn roots of the Greatbole reaching out and twisting through the jungle, even if the greatbole itself isn't visible or onscreen. Currently it's shown as simply a mass of tangled smaller roots, and that's a good baseline if we can't get better. But I'd really like them to be actual individual roots that are drawn tapering around the map and are walkable roads \\\"above\\\" the rest of the jungle. We can keep your current root tangle as a different kind of stable terrain as well.\", \"subjects\": [\"biome_greentide\", \"art_and_look\"], \"about\": \"root causeways should be huge single Greatbole roots, walkable above the jungle\"}"
@@ -181,9 +187,9 @@
    }
   },
   {
-   "statement": "Under the great crown the floor is a mix of growth as dense and slow as outside and low growth that is soft to walk. He added: \"If we're missing smaller plants that can thrive in the undergrowth, make more.\" (2026-12-25) [HISWORDS:3914]",
+   "statement": "Under the great crown the floor is a mix of growth as dense and slow as outside and low growth that is soft to walk. He added: \"If we're missing smaller plants that can thrive in the undergrowth, make more.\" (2026-12-25) [HISWORDS:4270]",
    "sources": {
-    "HISWORDS:3914": {
+    "HISWORDS:4270": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01FcSCkXpvuBrPDsExmy5iXJ#2\", \"at\": \"2026-12-25T22:37:05Z\", \"kind\": \"card\", \"words\": \"A mix of 1 and 2. If we're missing smaller plants that can thrive in the undergrowth, make more.\", \"subjects\": [\"biome_greentide\"], \"about\": \"under the great crown: dense growth mixed with low, soft growth\", \"question\": \"What grows on the floor under the great crown? The crown is the one giant tree's round of permanent shade, about a sixth of a map that has the tree. No leaf plant grows there in any choice; glowing and hanging growth takes its place. How hard should it be to walk?\", \"options\": [[\"As dense and slow as outside (Recommended)\", \"Why: you said you love the absurdly dense resistance of pristine jungle. Glowing caps taller than a person fill every cell, with stranglers along the roots. Gains: true to your words everywhere. Cost: the dark differs by colour and glow, not by feel. My pick: it follows your own words.\"], [\"Low growth, soft to walk\", \"Why: the dark becomes a place of its own, open and strange after the wall of leaf. A mat of runners with single glowing caps. Gains: the crew walks in gladly and sees far. Cost: a sixth of the map stops resisting, and the great tree is easy to reach.\"]]}"
@@ -192,9 +198,9 @@
    }
   },
   {
-   "statement": "A map can have more than one greatbole, or (rarely) none at all (2026-12-25). [HISWORDS:3916]",
+   "statement": "A map can have more than one greatbole, or (rarely) none at all (2026-12-25). [HISWORDS:4272]",
    "sources": {
-    "HISWORDS:3916": {
+    "HISWORDS:4272": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261225T223806Z-9232\", \"at\": \"2026-12-25T22:38:06Z\", \"kind\": \"typed\", \"words\": \"And there can be more than one greatbole on each map, or (rarely) none at all\", \"subjects\": [\"biome_greentide\"], \"about\": \"a map may have more than one Greatbole, or rarely none\"}"
@@ -203,9 +209,9 @@
    }
   },
   {
-   "statement": "Zoomed all the way out, the map shows the canopy as a green cover with open patches. The Greatbole must show there as \"a TRULY massive canopy\" that reaches far beyond its trunk, and each patch of canopy may take the color of the largest plant below it. The shade under it is one vast region, never a grid of round shade spots (2026-12-06 and 2026-12-25). [HISWORDS:3852]",
+   "statement": "Zoomed all the way out, the map shows the canopy as a green cover with open patches. The Greatbole must show there as \"a TRULY massive canopy\" that reaches far beyond its trunk, and each patch of canopy may take the color of the largest plant below it. The shade under it is one vast region, never a grid of round shade spots (2026-12-06 and 2026-12-25). [HISWORDS:4208]",
    "sources": {
-    "HISWORDS:3852": {
+    "HISWORDS:4208": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261225T150923Z-a763\", \"at\": \"2026-12-25T15:09:23Z\", \"kind\": \"typed\", \"words\": \"[Image #8] I zoomed all the way out. This is so cool! I love the green canopy display with open patches shown. We should have this feature on all maps to show the really big vegetation, even when it's sparse. BUT, the Greatbole is missing! There should be a TRULY massive canopy over the Greatbole region extending FAR beyond it's trunkwood. That was the original motivation for this view actually. And we likely want to make the different canopy \\\"cells\\\" you drew colored by the actual species growing beneath them (the largest one present).\", \"subjects\": [\"biome_greentide\", \"art_and_look\", \"biomes_overview\"], \"about\": \"the canopy view is loved; every map gets it, Greatbole massive\"}"
@@ -272,21 +278,21 @@
    }
   },
   {
-   "statement": "Overgrown plants burst with fruit, die, and sow sprouts beside themselves, so the place churns without end: strange, alien and almost frightening. The wet jungle does not explode, but a dry plant in it can burst. [HISWORDS:1083] [HISWORDS:1084] [HISWORDS:1087]",
+   "statement": "Overgrown plants burst with fruit, die, and sow sprouts beside themselves, so the place churns without end: strange, alien and almost frightening. The wet jungle does not explode, but a dry plant in it can burst. [HISWORDS:1354] [HISWORDS:1355] [HISWORDS:1358]",
    "sources": {
-    "HISWORDS:1083": {
+    "HISWORDS:1354": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/explosive_plant_growth_design.md:103.w1\", \"at\": \"2026-09-21T20:00:00Z\", \"kind\": \"concept\", \"words\": \"add sprouts next to it that keep going to keep the churn. And the fruit. So I guess this is a reversing back to the fruit burst at the top, plus the plant dies and makes babies too. Endless churn. That's good.\", \"subjects\": [\"biomes_overview\", \"biome_greentide\"], \"about\": \"overgrown plants burst with fruit, die and sow sprouts, endless churn\", \"context\": \"He was speaking of plants that grow explosively in the wet biomes.\"}"
      ]
     },
-    "HISWORDS:1084": {
+    "HISWORDS:1355": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/explosive_plant_growth_design.md:170.w1\", \"at\": \"2026-09-21T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Churn, fruit glut, let it be strange and alien and almost frightening. Just not explosive in the wet jungles.\", \"subjects\": [\"biome_greentide\", \"biomes_overview\", \"art_and_look\"], \"about\": \"jungle growth is alien and almost frightening, just not explosive\", \"context\": \"He was speaking of plant growth in the wet jungles.\"}"
      ]
     },
-    "HISWORDS:1087": {
+    "HISWORDS:1358": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimUtinni/explosive_plant_growth_roster.md:125.1\", \"at\": \"2026-09-21T20:00:00Z\", \"kind\": \"concept\", \"words\": \"A dry plant in the greentide can burst.\", \"subjects\": [\"biome_greentide\"], \"about\": \"a dry plant in the Greentide can burst\", \"context\": \"He was speaking of the hubba gourd and the plants that burst.\"}"
@@ -295,9 +301,9 @@
    }
   },
   {
-   "statement": "The undergrowth is tall and broad enough that a colonist cannot see over it or past it. [HISWORDS:1107]",
+   "statement": "The undergrowth is tall and broad enough that a colonist cannot see over it or past it. [HISWORDS:1382]",
    "sources": {
-    "HISWORDS:1107": {
+    "HISWORDS:1382": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/GREENTIDE_PLANT_SIGHT_BLOCK_ENGINE_1.md:74.w1\", \"at\": \"2026-09-22T20:00:00Z\", \"kind\": \"concept\", \"words\": \"tall and broad enough that a colonist cannot see over or past them,\", \"subjects\": [\"biome_greentide\", \"art_and_look\"], \"about\": \"plants so tall and broad that a colonist cannot see past\", \"context\": \"He was speaking of the understory plants of the Greentide.\"}"
@@ -306,9 +312,9 @@
    }
   },
   {
-   "statement": "The trees hum at slightly different pitches, so the sound changes as a person walks through a grove. [HISWORDS:1116]",
+   "statement": "The trees hum at slightly different pitches, so the sound changes as a person walks through a grove. [HISWORDS:1392]",
    "sources": {
-    "HISWORDS:1116": {
+    "HISWORDS:1392": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:events:2026-09-23T03:47:10Z@10757:ownerSaid\", \"at\": \"2026-09-23T03:47:10Z\", \"kind\": \"ledger\", \"words\": \"Would it be mechanically possible in Rimworld to have different trees hum at slightly different frequencies, producing a soundscape that changes as you walk through the grove? that's pretty magical...\", \"subjects\": [\"sound\", \"biome_greentide\"], \"about\": \"trees that hum at different pitches as you walk through the grove\", \"ticket\": \"GREENTIDE_HUMMING_GROVE_1\"}"
@@ -317,9 +323,9 @@
    }
   },
   {
-   "statement": "The great tree and the sinking mud can each be switched on in other biomes, for a player who does not want the whole jungle. [HISWORDS:824]",
+   "statement": "The great tree and the sinking mud can each be switched on in other biomes, for a player who does not want the whole jungle. [HISWORDS:1088]",
    "sources": {
-    "HISWORDS:824": {
+    "HISWORDS:1088": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:events:2026-09-12T02:49:56Z@7564:ownerSaid\", \"at\": \"2026-09-12T02:49:56Z\", \"kind\": \"ledger\", \"words\": \"For the greatbole the mod should have options to enable the various special contents (such as the greatbole and sinking mud) in other biomes as well once installed even if the player doesn't want the whole biome inserted. Lots of mod options. In fact, all of our mods should have superb mod options support to tailor behavior and turn certain options on and off. Please write a ticket for that across all mods so far and make it a requirement on all future mods too.\", \"subjects\": [\"the_game\", \"biome_greentide\", \"biomes_overview\"], \"about\": \"every mod has rich options; greatbole and sinking mud in other biomes\", \"ticket\": \"MOD_OPTIONS_RETROFIT_1\"}"
@@ -328,15 +334,15 @@
    }
   },
   {
-   "statement": "No dianoga and no sytheclaw live here. [HISWORDS:1139] [HISWORDS:1576]",
+   "statement": "No dianoga and no sytheclaw live here. [HISWORDS:1415] [HISWORDS:1890]",
    "sources": {
-    "HISWORDS:1139": {
+    "HISWORDS:1415": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/FEVERWOOD_DIANOGA_PRISON_1.md:106.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"It's a mistake to have dianoga in the GreenTime. It belongs only in tank prisons and the Fever Wood. Create something new and terrifying for the Green Tide.\", \"subjects\": [\"biome_greentide\", \"biome_fever_wood\", \"creatures\"], \"about\": \"no dianoga in the Greentide, create something new and terrifying\"}"
      ]
     },
-    "HISWORDS:1576": {
+    "HISWORDS:1890": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Greentide/rewrite_choices.md:478.1\", \"at\": \"2026-10-08T20:00:00Z\", \"kind\": \"concept\", \"words\": \"This should not be in this biome\", \"subjects\": [\"biome_greentide\", \"creatures\"], \"about\": \"the sytheclaw does not belong in the Greentide\", \"context\": \"He was speaking of the sytheclaw.\"}"
@@ -390,15 +396,15 @@
    }
   },
   {
-   "statement": "A rescue from the mud is complete on firm ground nearby, with a way out that serves victim and helper. [HISWORDS:2516] [HISWORDS:2479]",
+   "statement": "A rescue from the mud is complete on firm ground nearby, with a way out that serves victim and helper. [HISWORDS:2866] [HISWORDS:2829]",
    "sources": {
-    "HISWORDS:2516": {
+    "HISWORDS:2866": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1794374772200797028:byCard\", \"at\": \"2026-11-11T05:26:12Z\", \"kind\": \"ledger\", \"words\": \"Greentide: What leads the daily struggle -> 1, Defend an inhabited foothold; What neglect costs -> 1, Recovery first, abandonment after prolonged neglect; When a rescue is complete (general trapping-terrain rule) -> 1, On nearby firm ground\", \"subjects\": [\"biome_greentide\"], \"about\": \"defend an inhabited foothold; recover from neglect; rescue ends on firm ground\", \"ticket\": \"RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS\"}"
      ]
     },
-    "HISWORDS:2479": {
+    "HISWORDS:2829": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Greentide/design.md:107.w1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"a usable escape for victim and helper\", \"subjects\": [\"biome_greentide\"], \"about\": \"a rescue from mud needs an escape for victim and helper\", \"context\": \"He was answering a card on people who sink in the mud of the Greentide.\"}"
@@ -407,15 +413,15 @@
    }
   },
   {
-   "statement": "The dhollock (first named the Gristle) lies unseen in deep water and lunges: \"creepy, determined from the water, predictable but tense\". [HISWORDS:3850] [HISWORDS:1577]",
+   "statement": "The dhollock (first named the Gristle) lies unseen in deep water and lunges: \"creepy, determined from the water, predictable but tense\". [HISWORDS:4206] [HISWORDS:1891]",
    "sources": {
-    "HISWORDS:3850": {
+    "HISWORDS:4206": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261225T150605Z-af88\", \"at\": \"2026-12-25T15:06:05Z\", \"kind\": \"typed\", \"words\": \"I love the dhollock! It's creepy, determined from the water, predictable but tense. It was part of the  builder's demonstration of the dhollock (Gristle)\", \"subjects\": [\"creatures\", \"biome_greentide\"], \"about\": \"loves the dhollock: creepy, determined from the water, predictable but tense\"}"
      ]
     },
-    "HISWORDS:1577": {
+    "HISWORDS:1891": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Greentide/rewrite_choices.md:479.1\", \"at\": \"2026-10-08T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Rename the Gristle, make it realistic\", \"subjects\": [\"creatures\", \"art_and_look\", \"biome_greentide\"], \"about\": \"the Gristle gets a new name and a realistic look\"}"
@@ -438,9 +444,9 @@
    }
   },
   {
-   "statement": "The illisk are a shoal of toothy fish, crazy fast, and nearly nothing but explosives kills them. [HISWORDS:1151]",
+   "statement": "The illisk are a shoal of toothy fish, crazy fast, and nearly nothing but explosives kills them. [HISWORDS:1427]",
    "sources": {
-    "HISWORDS:1151": {
+    "HISWORDS:1427": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/GREENTIDE_ILLISK_BUILD_1.md:3.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Illisk should be a shoal of toothy fish (pirahnna essentially) that are crazy fast and nearly unkillable except with explosives.\", \"subjects\": [\"creatures\", \"biome_greentide\"], \"about\": \"the Illisk is a fast shoal of toothy fish, nearly unkillable\"}"
@@ -465,21 +471,21 @@
    }
   },
   {
-   "statement": "Some of its \"animals\" are hostile plants that move. The gallowroot waits rooted and still; one of its leaves twitches now and then for a careful eye, and it wakes when others of its kind wake near it: a swarm. [HISWORDS:1114] [HISWORDS:1104] [HISWORDS:1105]",
+   "statement": "Some of its \"animals\" are hostile plants that move. The gallowroot waits rooted and still; one of its leaves twitches now and then for a careful eye, and it wakes when others of its kind wake near it: a swarm. [HISWORDS:1390] [HISWORDS:1379] [HISWORDS:1380]",
    "sources": {
-    "HISWORDS:1114": {
+    "HISWORDS:1390": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:events:2026-09-23T02:55:04Z@10755:ownerSaid\", \"at\": \"2026-09-23T02:55:04Z\", \"kind\": \"ledger\", \"words\": \"But yes we should ALSO make some \\\"animals\\\" that are hostile mobile plants too, that's cool.\", \"subjects\": [\"creatures\", \"biome_greentide\"], \"about\": \"some animals are hostile plants that move\", \"ticket\": \"HOSTILE_MOBILE_PLANTS_1\"}"
      ]
     },
-    "HISWORDS:1104": {
+    "HISWORDS:1379": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:479.1\", \"at\": \"2026-09-22T20:00:00Z\", \"kind\": \"concept\", \"words\": \"a small animation that one of its leaves occasionally twitches if you watch carefully\", \"subjects\": [\"creatures\", \"biomes_overview\", \"biome_greentide\"], \"about\": \"The gallowroot gives itself away by a leaf twitch\", \"context\": \"The gallowroot, a hostile plant.\"}"
      ]
     },
-    "HISWORDS:1105": {
+    "HISWORDS:1380": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:480.1\", \"at\": \"2026-09-22T20:00:00Z\", \"kind\": \"concept\", \"words\": \"activates if others of its own kind activate nearby: swarm\", \"subjects\": [\"creatures\", \"biomes_overview\", \"biome_greentide\"], \"about\": \"The gallowroot wakes when its neighbours wake\", \"context\": \"The gallowroot, a hostile plant.\"}"
@@ -488,15 +494,15 @@
    }
   },
   {
-   "statement": "One kind of tool, the stench grenade, drives off all the animals of the biome. It is a greenish bladder. [HISWORDS:1106] [HISWORDS:3858]",
+   "statement": "One kind of tool, the stench grenade, drives off all the animals of the biome. It is a greenish bladder. [HISWORDS:1381] [HISWORDS:4214]",
    "sources": {
-    "HISWORDS:1106": {
+    "HISWORDS:1381": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/GREENTIDE_GRENADE_WEAPONS_1.md:30.w1\", \"at\": \"2026-09-22T20:00:00Z\", \"kind\": \"concept\", \"words\": \"one tool, all the biome's animals.\", \"subjects\": [\"biome_greentide\", \"technology_and_arms\", \"creatures\"], \"about\": \"one stench tool repels all the biome's animals, wasps too\", \"context\": \"The option he chose for the stench grenade of the Greentide.\"}"
      ]
     },
-    "HISWORDS:3858": {
+    "HISWORDS:4214": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261225T151922Z-9a9d\", \"at\": \"2026-12-25T15:19:22Z\", \"kind\": \"typed\", \"words\": \"Stench grenades work great, though their image needs work: they look like world war 2 style grenades, they should just be the greenish bladders you made the bottom of the grenades out of.\", \"subjects\": [\"technology_and_arms\", \"biome_greentide\", \"art_and_look\"], \"about\": \"stench grenades work great but should look like greenish bladders only\"}"
@@ -505,9 +511,9 @@
    }
   },
   {
-   "statement": "The yearning fruit is huge, sweet and everywhere, and wants to be eaten: hunger comes back early, filth follows, and the eater waddles for a while. The name stays. [HISWORDS:1675] [DESIGN:114-115]",
+   "statement": "The yearning fruit is huge, sweet and everywhere, and wants to be eaten: hunger comes back early, filth follows, and the eater waddles for a while. The name stays. [HISWORDS:1999] [DESIGN:114-115]",
    "sources": {
-    "HISWORDS:1675": {
+    "HISWORDS:1999": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1791819098107341940:byCard\", \"at\": \"2026-10-12T15:31:38Z\", \"kind\": \"ledger\", \"words\": \"Keep yearning fruit? → Keep \\\"yearning fruit\\\"\", \"subjects\": [\"biome_greentide\"], \"about\": \"the yearning fruit keeps its name\", \"ticket\": \"GREENTIDE_SHIPPING_NAMES_1\"}"
@@ -536,15 +542,15 @@
    }
   },
   {
-   "statement": "The Frenzy is the sickness of this jungle: the sick work faster and faster and then fall into a coma. It kills if nobody treats it, but it can be treated in the coma, after the rapid work. A crew can give it to a person on purpose. [HISWORDS:1098] [HISWORDS:1099]",
+   "statement": "The Frenzy is the sickness of this jungle: the sick work faster and faster and then fall into a coma. It kills if nobody treats it, but it can be treated in the coma, after the rapid work. A crew can give it to a person on purpose. [HISWORDS:1373] [HISWORDS:1374]",
    "sources": {
-    "HISWORDS:1098": {
+    "HISWORDS:1373": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Greentide/rewrite_choices.md:465.1\", \"at\": \"2026-09-22T20:00:00Z\", \"kind\": \"concept\", \"words\": \"It will kill you if not treated, but you can treat it in the coma stage after benefiting from the rapid work.\", \"subjects\": [\"biome_greentide\"], \"about\": \"the frenzy kills untreated, but heals in coma after rapid work\", \"context\": \"He was speaking of the Frenzy, a sickness of the Greentide.\"}"
      ]
     },
-    "HISWORDS:1099": {
+    "HISWORDS:1374": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Greentide/rewrite_choices.md:465.q63\", \"at\": \"2026-09-22T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Can purposely infect someone.\", \"subjects\": [\"biome_greentide\"], \"about\": \"the Frenzy can be given to someone on purpose\", \"context\": \"The Frenzy, the Greentide's sickness that brings rapid work and then a coma.\"}"
@@ -582,15 +588,15 @@
    }
   },
   {
-   "statement": "The daily struggle is to defend an inhabited foothold. Neglect gives warnings first, then costs clearing and hauling, and in the end can force the crew out with supplies left behind. [HISWORDS:2516] [HISWORDS:2480]",
+   "statement": "The daily struggle is to defend an inhabited foothold. Neglect gives warnings first, then costs clearing and hauling, and in the end can force the crew out with supplies left behind. [HISWORDS:2866] [HISWORDS:2830]",
    "sources": {
-    "HISWORDS:2516": {
+    "HISWORDS:2866": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1794374772200797028:byCard\", \"at\": \"2026-11-11T05:26:12Z\", \"kind\": \"ledger\", \"words\": \"Greentide: What leads the daily struggle -> 1, Defend an inhabited foothold; What neglect costs -> 1, Recovery first, abandonment after prolonged neglect; When a rescue is complete (general trapping-terrain rule) -> 1, On nearby firm ground\", \"subjects\": [\"biome_greentide\"], \"about\": \"defend an inhabited foothold; recover from neglect; rescue ends on firm ground\", \"ticket\": \"RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS\"}"
      ]
     },
-    "HISWORDS:2480": {
+    "HISWORDS:2830": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Greentide/design.md:134.w1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Recovery first, abandonment after prolonged neglect: warnings allow intervention, late response costs clearing and hauling, and continued neglect can force evacuation with supplies left behind.\", \"subjects\": [\"biome_greentide\"], \"about\": \"neglect in the Greentide costs work first, then forces evacuation\", \"context\": \"He was answering a card on neglect in the Greentide.\"}"
@@ -599,9 +605,9 @@
    }
   },
   {
-   "statement": "Growth comes into doors and blocks them. Clearing by hand, grazing animals, paving and dry air hold it off. The dry-air blower at a doorway is a special kind of room cooler, never a heater. [HISWORDS:1575] [DESIGN:126-133]",
+   "statement": "Growth comes into doors and blocks them. Clearing by hand, grazing animals, paving and dry air hold it off. The dry-air blower at a doorway is a special kind of room cooler, never a heater. [HISWORDS:1889] [DESIGN:126-133]",
    "sources": {
-    "HISWORDS:1575": {
+    "HISWORDS:1889": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Greentide/rewrite_choices.md:476.1\", \"at\": \"2026-10-08T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Just add this as a special kind of room cooler. No one wants a room heater in that biome...\", \"subjects\": [\"biome_greentide\", \"homes_and_furniture\"], \"about\": \"the blower is a special room cooler, not a heater\", \"context\": \"He was speaking of the blower of the Greentide.\"}"
@@ -623,9 +629,9 @@
    }
   },
   {
-   "statement": "The jungle wears a landed hull. [HISWORDS:2757]",
+   "statement": "The jungle wears a landed hull. [HISWORDS:3107]",
    "sources": {
-    "HISWORDS:2757": {
+    "HISWORDS:3107": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01WvsQ9uYect4NZkqnuASgvp#4\", \"at\": \"2026-11-18T23:15:20Z\", \"kind\": \"card\", \"words\": \"Yes in 0.1.0. It's easy, and most of the biome already talk about this. Heat. Acid. Rough weather turbulence in the arpproach. Heat or cold. Different kinds of shields or armor. It's in there.\", \"subjects\": [\"the_ship\", \"biomes_overview\"], \"about\": \"biomes wear on the ship's hull already in 0.1.0\", \"question\": \"Each pilot biome also asked whether the place itself harms the landed ship's hull (FeverWood water, the Greentide hull rasp you did not choose on 2026-10-02, Abyss etchfall). Today only things that fall or explode can damage the ship. Should biomes wear on the hull?\"}"
@@ -760,9 +766,9 @@
    }
   },
   {
-   "statement": "A great tree dies as \"an ultra-violent catastrophe, with huge logs smashing down destroying everything\" in its way. It leaves for good a sunken stump crater, a field of vast fallen trunk pieces, and a hollow standing husk to build in. [HISWORDS:1123] [HARVEST:97-103]",
+   "statement": "A great tree dies as \"an ultra-violent catastrophe, with huge logs smashing down destroying everything\" in its way. It leaves for good a sunken stump crater, a field of vast fallen trunk pieces, and a hollow standing husk to build in. [HISWORDS:1399] [HARVEST:97-103]",
    "sources": {
-    "HISWORDS:1123": {
+    "HISWORDS:1399": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"concept:Wildsteam/WORDS:45.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"An ultra-violent catastrophe, with huge logs smashing down destroying everything in its wake. Buildings, animals, anything gets crushed by all the falling debris.\", \"subjects\": [\"factions\", \"biomes_overview\", \"biome_greentide\"], \"about\": \"a great tree dies as an ultra-violent, crushing catastrophe\", \"context\": \"He was speaking of the death of a great tree of the Wildsteam's harvest.\"}"
@@ -783,9 +789,9 @@
    }
   },
   {
-   "statement": "The sealant closes off only some areas; the rest of the tree heals, stays alive and can be harvested. \"Once dead, it's dead.\" [HISWORDS:1126]",
+   "statement": "The sealant closes off only some areas; the rest of the tree heals, stays alive and can be harvested. \"Once dead, it's dead.\" [HISWORDS:1402]",
    "sources": {
-    "HISWORDS:1126": {
+    "HISWORDS:1402": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md:104.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The sealant only seals SOME areas, while the rest of the tree heals and remains alive and harvestable. Once dead, it's dead.\", \"subjects\": [\"biome_greentide\"], \"about\": \"sealant closes some areas; the rest of the tree lives\", \"context\": \"He was speaking of the greatbole, the giant tree.\"}"
@@ -794,9 +800,9 @@
    }
   },
   {
-   "statement": "The toxin-sealed floor shows where the tree is safe. What is left in an unsealed room is sealed into the wood, and most of it can be mined back out. [HISWORDS:3846]",
+   "statement": "The toxin-sealed floor shows where the tree is safe. What is left in an unsealed room is sealed into the wood, and most of it can be mined back out. [HISWORDS:4202]",
    "sources": {
-    "HISWORDS:3846": {
+    "HISWORDS:4202": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261225T145946Z-f274\", \"at\": \"2026-12-25T14:59:46Z\", \"kind\": \"typed\", \"words\": \"The toxin-sealed floor is a good call, to denote where the tree is \\\"safe\\\" now. The torch just gets sealed in by the tree... yes, that's the right call. I thought at first the three would crush anything left within, but most things would be minable back out, so let's leave it like that.\", \"subjects\": [\"biome_greentide\"], \"about\": \"the toxin-sealed floor marks where the Greatbole is safe\"}"
@@ -861,9 +867,9 @@
    }
   },
   {
-   "statement": "One great purple fruit gives very filling steaks, seed, and the Royal Rind, one of the most valuable luxury materials of the world. Clothing of Royal Rind guards against extreme heat and cold and needs only simple craft. [HISWORDS:1210] [HARVEST:141-160]",
+   "statement": "One great purple fruit gives very filling steaks, seed, and the Royal Rind, one of the most valuable luxury materials of the world. Clothing of Royal Rind guards against extreme heat and cold and needs only simple craft. [HISWORDS:1487] [HARVEST:141-160]",
    "sources": {
-    "HISWORDS:1210": {
+    "HISWORDS:1487": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimMandrake/scald_steam_and_hazards_spec.md:474.w1\", \"at\": \"2026-09-25T20:00:00Z\", \"kind\": \"concept\", \"words\": \"To make clothing out of the Royal Rind would render you immune to heat and cold to extreme levels, yes. Neolithic, yes. Yes, deep water should burn harder. Yes, a native would need a gene, but we don't have any plans for that at this time\", \"subjects\": [\"biome_the_scald\", \"faces_hair_and_clothes\", \"creatures\", \"technology_and_arms\", \"biome_greentide\"], \"about\": \"Royal Rind clothing guards against extreme heat and cold\"}"
@@ -897,9 +903,9 @@
    }
   },
   {
-   "statement": "The grubs are arch-backed, spiny, purple as the fruit, and NASTY to deal with. They eat only the fruit, defend it, breed fast while it lasts, and go mad with hunger when it runs out. They give meat and valued spines. [HISWORDS:1127] [HARVEST:182-194]",
+   "statement": "The grubs are arch-backed, spiny, purple as the fruit, and NASTY to deal with. They eat only the fruit, defend it, breed fast while it lasts, and go mad with hunger when it runs out. They give meat and valued spines. [HISWORDS:1403] [HARVEST:182-194]",
    "sources": {
-    "HISWORDS:1127": {
+    "HISWORDS:1403": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md:161.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"those grubs are NASTY to deal with.\", \"subjects\": [\"biome_greentide\", \"creatures\"], \"about\": \"the greatbole grubs are nasty to deal with\", \"context\": \"He was speaking of the grubs that guard the best material of the greatbole.\"}"
@@ -942,9 +948,9 @@
    }
   },
   {
-   "statement": "Wildsteam pilgrims travel between great trees to learn the wisdom in each tree's song. Sealed rooms do not offend them; open cuts do. Near a Wildsteam village, a few sit in the crew's open cut and sing until the wood closes, while goodwill falls. Those who see a Great Shaking attack. [HISWORDS:1128] [QUESTIONS:25-26]",
+   "statement": "Wildsteam pilgrims travel between great trees to learn the wisdom in each tree's song. Sealed rooms do not offend them; open cuts do. Near a Wildsteam village, a few sit in the crew's open cut and sing until the wood closes, while goodwill falls. Those who see a Great Shaking attack. [HISWORDS:1404] [QUESTIONS:25-26]",
    "sources": {
-    "HISWORDS:1128": {
+    "HISWORDS:1404": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md:324.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"from one to another to learn the wisdom each teaches in its song.\", \"subjects\": [\"biome_greentide\", \"factions\"], \"about\": \"pilgrims go from tree to tree to learn their songs\", \"context\": \"He was speaking of the pilgrims who visit the greatboles.\"}"

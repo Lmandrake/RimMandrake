@@ -38,7 +38,7 @@ namespace RimMandrake.GravshipLanding.SelfTest
             t("a thing the game cannot destroy refuses", () => { var f = Thing(); f.destroyable = false; Is(ThingVerdict.Unbreakable, f); });
             t("a steam geyser is crushed", () => { var f = Thing(); f.destroyable = false; f.floorVent = true; Is(ThingVerdict.Crush, f); });
             t("a wastepack keeps its own refusal", () => { var f = Thing(); f.forbidsLanding = true; Is(ThingVerdict.Forbidden, f); });
-            t("a person refuses", () => { var f = Thing(); f.isPawn = f.protectedPawn = true; Is(ThingVerdict.Person, f); });
+            t("a person is told apart from a thing", () => { var f = Thing(); f.isPawn = f.protectedPawn = true; Is(ThingVerdict.Person, f); });
             t("a wild animal does not refuse", () => { var f = Thing(); f.isPawn = true; Is(ThingVerdict.Crush, f); });
             t("a casket with a living person refuses", () => { var f = Thing(); f.holdsPeople = true; Is(ThingVerdict.Occupied, f); });
 
@@ -77,30 +77,30 @@ namespace RimMandrake.GravshipLanding.SelfTest
                 var rows = new string[60]; for (int i = 0; i < 60; i++) rows[i] = new string('#', 60);
                 var w = new Rocks(rows); True(!RM_CrushKernel.IsBoulder(w, 30, 30, 9), "a mountain"); True(w.Asked < 200, w.Asked + " cells asked");
             });
-            t("a person alone refuses only as a pawn", () =>
+            t("a person refuses nowhere: the ship moves people aside", () =>
             {
                 CellOutcome o = RM_CrushKernel.CombineCell(GroundVerdict.Ground, new[] { ThingVerdict.Person }, false, false);
-                True(o.refused && o.refusedByPawn && o.blockerIndex == 0 && o.blocker == ThingVerdict.Person && !o.blockedByMountain && !o.blockedByFog, "pawn alone");
+                True(!o.refused && !o.blockedByFog && !RM_CrushKernel.CombineCell(GroundVerdict.Ground, new[] { ThingVerdict.Person }, false, true).refused, "pawn alone");
             });
-            t("a later non-pawn blocker on a pawn's cell beats the pawn", () =>
+            t("a wastepack on a person's cell still refuses", () =>
             {
                 CellOutcome o = RM_CrushKernel.CombineCell(GroundVerdict.Ground, new[] { ThingVerdict.Person, ThingVerdict.Forbidden }, false, false);
-                True(o.refused && !o.refusedByPawn && o.blockerIndex == 1 && o.blocker == ThingVerdict.Forbidden, "pawn + wastepack: refusedByPawn=" + o.refusedByPawn + " blocker=" + o.blocker);
+                True(o.refused && o.blockerIndex == 1 && o.blocker == ThingVerdict.Forbidden, "pawn + wastepack: blocker=" + o.blocker);
             });
-            t("a thick mountain roof over a pawn beats the pawn", () =>
+            t("a thick mountain roof over a person refuses", () =>
             {
                 CellOutcome o = RM_CrushKernel.CombineCell(GroundVerdict.Ground, new[] { ThingVerdict.Person }, true, false);
-                True(o.refused && !o.refusedByPawn && o.blockedByMountain && o.blockerIndex == -1, "pawn + thick roof: refusedByPawn=" + o.refusedByPawn + " mountain=" + o.blockedByMountain);
+                True(o.refused && o.blockedByMountain && o.blockerIndex == -1, "pawn + thick roof: mountain=" + o.blockedByMountain);
             });
-            t("a fogged refusal never stays pawn-only", () =>
+            t("a refusal under fog is told as fog, and fog alone refuses nothing", () =>
             {
-                CellOutcome o = RM_CrushKernel.CombineCell(GroundVerdict.Ground, new[] { ThingVerdict.Person }, false, true);
-                True(o.refused && !o.refusedByPawn && o.blockedByFog, "fogged pawn: refusedByPawn=" + o.refusedByPawn + " fog=" + o.blockedByFog);
+                True(RM_CrushKernel.CombineCell(GroundVerdict.Ground, new[] { ThingVerdict.MountainRock }, false, true).blockedByFog, "fogged rock");
+                True(!RM_CrushKernel.CombineCell(GroundVerdict.Ground, new ThingVerdict[0], false, true).refused, "fog alone");
             });
             t("rock under a thick mountain roof still names the rock", () =>
             {
                 CellOutcome o = RM_CrushKernel.CombineCell(GroundVerdict.Ground, new[] { ThingVerdict.MountainRock }, true, false);
-                True(o.refused && !o.refusedByPawn && !o.blockedByMountain && o.blockerIndex == 0 && o.blocker == ThingVerdict.MountainRock, "rock + thick roof");
+                True(o.refused && !o.blockedByMountain && o.blockerIndex == 0 && o.blocker == ThingVerdict.MountainRock, "rock + thick roof");
             });
             cases = n;
             return fails;

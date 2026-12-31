@@ -6,30 +6,30 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 - The user's line for it: "Abundance with teeth: everything grows, and everything sinks. Fight the jungle every day or lose your base to it." [DESIGN:46-47]
 - It is not an oasis. It is an open free-for-all. [DESIGN:40]
-- The landing Utinni crushes most things here: machines, smaller plants and boulders are destroyed. Only really huge things threaten the ship, such as a tree of size 6 or higher, mountain rock or lava. It cannot land on a greatbole or on a large body of water (2026-12-25). [HISWORDS:3911]
+- The landing Utinni crushes most things here: machines, plants, trees and boulders are destroyed. Only really huge things threaten the ship: a titanic tree, mountain rock or lava (2026-12-25; the size of the tree is DELEGATED, 2026-12-31: see `the_ship.md`). It cannot land on a greatbole or on a large body of water (2026-12-25). [HISWORDS:3911] [SAID:3641]
 - The jungle is filled with truly intimidating dangers: plants, beasts, diseases and insects. Against them stand tremendous abundance of food, unique medicines, and endless ingredients for cooking. [DESIGN:42-44]
-- The danger stays flat as the players master the jungle: "the player improves, the jungle does not scale" (2026-09-25). [HISWORDS:1211]
+- The danger stays flat as the players master the jungle: "the player improves, the jungle does not scale" (2026-09-25). [HISWORDS:1488]
 - The jungle visibly grows: not like an animal that moves, but plainly bigger as the player watches. [WORDS:12]
 - Almost no cell is free of lush foliage. It is choked, intimidating to hack through, and very hard to move in. [WORDS:14]
-- Animals wear trails through the jungle, one cell wide and with only grass on them, from bay to bay and down to the water. The trails carry dangers: maddrick plants wait at pinches beside mud, and the vurrak hunts where a trail meets water (2026-12-25). [HISWORDS:3915]
-- A bay, the soft black silt between two great roots, is a wall of leaf and not of trunks. The giant trees stand on firm ground, so a line of great crowns marks a root, a riverbank or rock (2026-12-25). [HISWORDS:3913]
+- Animals wear trails through the jungle, one cell wide and with only grass on them, from bay to bay and down to the water. The trails carry dangers: maddrick plants wait at pinches beside mud, and the vurrak hunts where a trail meets water (2026-12-25). [HISWORDS:4271]
+- A bay, the soft black silt between two great roots, is a wall of leaf and not of trunks. The giant trees stand on firm ground, so a line of great crowns marks a root, a riverbank or rock (2026-12-25). [HISWORDS:4269]
 - Its wild trees have bizarre names and are of at least ten kinds, beside the one huge tree. [WORDS:15]
-- The trees take damage from fire but do not catch fire themselves (2026-09-22). [HISWORDS:1092]
+- The trees take damage from fire but do not catch fire themselves (2026-09-22). [HISWORDS:1367]
 - The greatbole is a tree so vast that the game cannot show it. Its trunk is a blob of wood on the map, edged with bark as stone is edged, which a crew mines like rock, tunnels into, and can live inside. The wood slowly heals back. Its crown, above the screen, shades a vast part of the map. [WORDS:10-11] [WORDS:7-8]
-- The greatbole as an anima focus and the tree servants are settings, and in Utinni both are off (2026-09-23). [HISWORDS:1129]
-- The roots of the Greatbole reach out over the map as huge single roots that taper, and they are walkable roads above the jungle, even where the tree itself is not in sight. The present tangle of small roots stays as another kind of firm ground (2026-12-25). [HISWORDS:3854]
-- Under the great crown the floor is a mix of growth as dense and slow as outside and low growth that is soft to walk. He added: "If we're missing smaller plants that can thrive in the undergrowth, make more." (2026-12-25) [HISWORDS:3914]
-- A map can have more than one greatbole, or (rarely) none at all (2026-12-25). [HISWORDS:3916]
-- Zoomed all the way out, the map shows the canopy as a green cover with open patches. The Greatbole must show there as "a TRULY massive canopy" that reaches far beyond its trunk, and each patch of canopy may take the color of the largest plant below it. The shade under it is one vast region, never a grid of round shade spots (2026-12-06 and 2026-12-25). [HISWORDS:3852]
+- The greatbole as an anima focus and the tree servants are settings, and in Utinni both are off (2026-09-23). [HISWORDS:1405]
+- The roots of the Greatbole reach out over the map as huge single roots that taper, and they are walkable roads above the jungle, even where the tree itself is not in sight. The present tangle of small roots stays as another kind of firm ground (2026-12-25). [HISWORDS:4210]
+- Under the great crown the floor is a mix of growth as dense and slow as outside and low growth that is soft to walk. He added: "If we're missing smaller plants that can thrive in the undergrowth, make more." (2026-12-25) [HISWORDS:4270]
+- A map can have more than one greatbole, or (rarely) none at all (2026-12-25). [HISWORDS:4272]
+- Zoomed all the way out, the map shows the canopy as a green cover with open patches. The Greatbole must show there as "a TRULY massive canopy" that reaches far beyond its trunk, and each patch of canopy may take the color of the largest plant below it. The shade under it is one vast region, never a grid of round shade spots (2026-12-06 and 2026-12-25). [HISWORDS:4208]
 - The trees throw big patches of shade, with bright sunlit ground between that plainly shines. This holds in every heavily grown biome. [WORDS:19]
 - Its fish are exotic: weird water worms, eels, parasitic moving plants, toothy tadpoles, spiked eels. [WORDS:16]
 - Very small, numerous wasps boil out of hives fixed to plants. Each is easy to kill and its sting is a small irritation, but many stings add up fast and overwhelm. [WORDS:18]
 - PROPOSED (the design of 2026-11-18): it is a gallery jungle a few tiles wide along the rivers that fall from the storm peaks, through country under full desert sun. The rivers steam and the steam cannot rise, so a hot fog rolls low over black mud. The crash of falling trees is the sound of the place. It is a destination, not a home: the jungle starts to take the landing site back on the first day. [DESIGN:35-38] [DESIGN:49-54]
-- Overgrown plants burst with fruit, die, and sow sprouts beside themselves, so the place churns without end: strange, alien and almost frightening. The wet jungle does not explode, but a dry plant in it can burst. [HISWORDS:1083] [HISWORDS:1084] [HISWORDS:1087]
-- The undergrowth is tall and broad enough that a colonist cannot see over it or past it. [HISWORDS:1107]
-- The trees hum at slightly different pitches, so the sound changes as a person walks through a grove. [HISWORDS:1116]
-- The great tree and the sinking mud can each be switched on in other biomes, for a player who does not want the whole jungle. [HISWORDS:824]
-- No dianoga and no sytheclaw live here. [HISWORDS:1139] [HISWORDS:1576]
+- Overgrown plants burst with fruit, die, and sow sprouts beside themselves, so the place churns without end: strange, alien and almost frightening. The wet jungle does not explode, but a dry plant in it can burst. [HISWORDS:1354] [HISWORDS:1355] [HISWORDS:1358]
+- The undergrowth is tall and broad enough that a colonist cannot see over it or past it. [HISWORDS:1382]
+- The trees hum at slightly different pitches, so the sound changes as a person walks through a grove. [HISWORDS:1392]
+- The great tree and the sinking mud can each be switched on in other biomes, for a player who does not want the whole jungle. [HISWORDS:1088]
+- No dianoga and no sytheclaw live here. [HISWORDS:1415] [HISWORDS:1890]
 
 ## What a crew takes away
 
@@ -39,24 +39,24 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 ## What lives and grows here, and what it does
 
 - Everything sinks in the black mud. Whatever loose thing is left on it, a stockpile too, goes under; a marker stays, and the thing can be dug out as it was. People mire by stages. [DESIGN:104-109]
-- A rescue from the mud is complete on firm ground nearby, with a way out that serves victim and helper. [HISWORDS:2516] [HISWORDS:2479]
-- The dhollock (first named the Gristle) lies unseen in deep water and lunges: "creepy, determined from the water, predictable but tense". [HISWORDS:3850] [HISWORDS:1577]
+- A rescue from the mud is complete on firm ground nearby, with a way out that serves victim and helper. [HISWORDS:2866] [HISWORDS:2829]
+- The dhollock (first named the Gristle) lies unseen in deep water and lunges: "creepy, determined from the water, predictable but tense". [HISWORDS:4206] [HISWORDS:1891]
 - PROPOSED (the design): just before the dhollock lunges, the noise of the jungle drops away, so players learn to fear a quiet jungle. [DESIGN:119-122]
-- The illisk are a shoal of toothy fish, crazy fast, and nearly nothing but explosives kills them. [HISWORDS:1151]
+- The illisk are a shoal of toothy fish, crazy fast, and nearly nothing but explosives kills them. [HISWORDS:1427]
 - The vurrak is a stretch of riverbank that rises and bites the moment real weight lands on it, crew, trooper or beast. Something light only shows where it is. The game stops the first time one is seen. (Card of 2026-10-03) [DESIGN:221-226]
-- Some of its "animals" are hostile plants that move. The gallowroot waits rooted and still; one of its leaves twitches now and then for a careful eye, and it wakes when others of its kind wake near it: a swarm. [HISWORDS:1114] [HISWORDS:1104] [HISWORDS:1105]
-- One kind of tool, the stench grenade, drives off all the animals of the biome. It is a greenish bladder. [HISWORDS:1106] [HISWORDS:3858]
-- The yearning fruit is huge, sweet and everywhere, and wants to be eaten: hunger comes back early, filth follows, and the eater waddles for a while. The name stays. [HISWORDS:1675] [DESIGN:114-115]
+- Some of its "animals" are hostile plants that move. The gallowroot waits rooted and still; one of its leaves twitches now and then for a careful eye, and it wakes when others of its kind wake near it: a swarm. [HISWORDS:1390] [HISWORDS:1379] [HISWORDS:1380]
+- One kind of tool, the stench grenade, drives off all the animals of the biome. It is a greenish bladder. [HISWORDS:1381] [HISWORDS:4214]
+- The yearning fruit is huge, sweet and everywhere, and wants to be eaten: hunger comes back early, filth follows, and the eater waddles for a while. The name stays. [HISWORDS:1999] [DESIGN:114-115]
 - PROPOSED (the design): trees fall for three reasons, their own fast growth, big insects that gnaw at the foot, and herds that shoulder them over. A fall gives a warning, then breaks what is under it. [DESIGN:116-118]
-- The Frenzy is the sickness of this jungle: the sick work faster and faster and then fall into a coma. It kills if nobody treats it, but it can be treated in the coma, after the rapid work. A crew can give it to a person on purpose. [HISWORDS:1098] [HISWORDS:1099]
+- The Frenzy is the sickness of this jungle: the sick work faster and faster and then fall into a coma. It kills if nobody treats it, but it can be treated in the coma, after the rapid work. A crew can give it to a person on purpose. [HISWORDS:1373] [HISWORDS:1374]
 - Flu and malaria do not live here. [DESIGN:138-142]
 - PROPOSED (the design): rarely the steam lifts for a few hours and the jungle stands naked under the full sun. The grazers run for shade, and everything can see everything. [DESIGN:143-146]
 
 ## Living here, and leaving
 
-- The daily struggle is to defend an inhabited foothold. Neglect gives warnings first, then costs clearing and hauling, and in the end can force the crew out with supplies left behind. [HISWORDS:2516] [HISWORDS:2480]
-- Growth comes into doors and blocks them. Clearing by hand, grazing animals, paving and dry air hold it off. The dry-air blower at a doorway is a special kind of room cooler, never a heater. [HISWORDS:1575] [DESIGN:126-133]
-- The jungle wears a landed hull. [HISWORDS:2757]
+- The daily struggle is to defend an inhabited foothold. Neglect gives warnings first, then costs clearing and hauling, and in the end can force the crew out with supplies left behind. [HISWORDS:2866] [HISWORDS:2830]
+- Growth comes into doors and blocks them. Clearing by hand, grazing animals, paving and dry air hold it off. The dry-air blower at a doorway is a special kind of room cooler, never a heater. [HISWORDS:1889] [DESIGN:126-133]
+- The jungle wears a landed hull. [HISWORDS:3107]
 - PROPOSED (the design): the wear is a living rasp that spreads on wet outside metal. A crew scrapes it off, blows dry air on it, or raises the light screen; it dies when the ship leaves the jungle, and it never stops a launch. [DESIGN:161-187]
 - Canopy and steam hide a ship from orbit by one step each, two together. When the steam lifts, its step is lost for that time. (Cards of 2026-11-18 and 2026-11-19) [DESIGN:155-160]
 - Green wood does not burn; seasoned wood does. Drying it is slow work for a settlement, and dried greenwood is what the jungle exports. Fuel from sap is settlement work too, so a crew buys it and does not make it (2026-09-07). [DESIGN:189-196]
@@ -66,16 +66,16 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 ## Taking from the great tree
 
 - The more wood is taken from a great tree, the louder it answers. First comes the Great Shaking: fruit and grubs rain down, and what is built inside is damaged. Then the wood closes on the diggers faster than a pick can cut, and the tree heals whole. Only explosives take enough to kill it. [HARVEST:29-42]
-- A great tree dies as "an ultra-violent catastrophe, with huge logs smashing down destroying everything" in its way. It leaves for good a sunken stump crater, a field of vast fallen trunk pieces, and a hollow standing husk to build in. [HISWORDS:1123] [HARVEST:97-103]
-- The sealant closes off only some areas; the rest of the tree heals, stays alive and can be harvested. "Once dead, it's dead." [HISWORDS:1126]
-- The toxin-sealed floor shows where the tree is safe. What is left in an unsealed room is sealed into the wood, and most of it can be mined back out. [HISWORDS:3846]
+- A great tree dies as "an ultra-violent catastrophe, with huge logs smashing down destroying everything" in its way. It leaves for good a sunken stump crater, a field of vast fallen trunk pieces, and a hollow standing husk to build in. [HISWORDS:1399] [HARVEST:97-103]
+- The sealant closes off only some areas; the rest of the tree heals, stays alive and can be harvested. "Once dead, it's dead." [HISWORDS:1402]
+- The toxin-sealed floor shows where the tree is safe. What is left in an unsealed room is sealed into the wood, and most of it can be mined back out. [HISWORDS:4202]
 - The tree speaks: an ultra-deep bass that drifts. Its pitch rises as wood is cut, it turns discordant near a limit, and the harmony comes back only when the tree has healed. [HARVEST:225-240]
 - Rooms inside keep the steady temperature of deep ground, because of the water that rises through the wood. [HARVEST:275-279]
 - Now and then a fruit or two and a few grubs fall by themselves, so fruit can be had without a wound to the tree. [HARVEST:117-121]
-- One great purple fruit gives very filling steaks, seed, and the Royal Rind, one of the most valuable luxury materials of the world. Clothing of Royal Rind guards against extreme heat and cold and needs only simple craft. [HISWORDS:1210] [HARVEST:141-160]
-- The grubs are arch-backed, spiny, purple as the fruit, and NASTY to deal with. They eat only the fruit, defend it, breed fast while it lasts, and go mad with hunger when it runs out. They give meat and valued spines. [HISWORDS:1127] [HARVEST:182-194]
+- One great purple fruit gives very filling steaks, seed, and the Royal Rind, one of the most valuable luxury materials of the world. Clothing of Royal Rind guards against extreme heat and cold and needs only simple craft. [HISWORDS:1487] [HARVEST:141-160]
+- The grubs are arch-backed, spiny, purple as the fruit, and NASTY to deal with. They eat only the fruit, defend it, breed fast while it lasts, and go mad with hunger when it runs out. They give meat and valued spines. [HISWORDS:1403] [HARVEST:182-194]
 - A seed grows only beside water, and so fast that a player can watch it climb. [HARVEST:166-171]
-- Wildsteam pilgrims travel between great trees to learn the wisdom in each tree's song. Sealed rooms do not offend them; open cuts do. Near a Wildsteam village, a few sit in the crew's open cut and sing until the wood closes, while goodwill falls. Those who see a Great Shaking attack. [HISWORDS:1128] [QUESTIONS:25-26]
+- Wildsteam pilgrims travel between great trees to learn the wisdom in each tree's song. Sealed rooms do not offend them; open cuts do. Near a Wildsteam village, a few sit in the crew's open cut and sing until the wood closes, while goodwill falls. Those who see a Great Shaking attack. [HISWORDS:1404] [QUESTIONS:25-26]
 - To the Wildsteam, to kill a great tree is the worst thing a crew can do. To plant one is the atonement. [HARVEST:299-306]
 
 ## What he switched off, and what stays
@@ -119,3 +119,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | HISWORDS | `design/truestore/his_words/words.jsonl` |
 | HARVEST | `old-designs:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md` |
 | QUESTIONS | `/home/mandrake/hansolo/concepts/Wildsteam/QUESTIONS_DEEP.md` |
+| SAID | `infrastructure/state/said/said.jsonl` |

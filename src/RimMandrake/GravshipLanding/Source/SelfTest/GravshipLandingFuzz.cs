@@ -214,6 +214,7 @@ namespace RimMandrake.GravshipLanding.SelfTest
                 ("world", () => World(N(8000), S(1))),
                 ("units", () => Units()),
                 ("crush", () => { var l = CrushRuleTests.Run(out int n); Cases += n; Steps += n; return l; }),
+                ("field", () => { var l = FieldTests.Run((int)(300 * scale), oneSeed ?? 1, out int n); Cases += n; Steps += n; return l; }),
             };
             foreach (var f in fam)
             {

@@ -160,20 +160,23 @@ def cells_of(call, defname, x0, z0, r=3):
 
 def build_ship(call):
     """prove_gravship.py's ship (its recipe knows each engine gate). Returns the pad's corner (X, Z)."""
-    site = next(((X, Z) for Z in range(40, 211, 24) for X in range(30, 211, 24) if roof_free(call, X, Z)), None)
-    need(site is not None, "a roof-free, dry 20x20 site")
-    X, Z = site
-    call("jawa/destroy_batch", rects=f"{X-1},{Z-8},22,29", categories="Plant,Item,Filth,Building")
-    call("jawa/set_substructure_batch", action="set", rect=f"{X},{Z},20,20", doLeavings=False)
-    holes = []
-    for _ in range(2):
-        tl = call("jawa/get_terrain_layers", rect=f"{X},{Z},20,20", limit=400)
-        holes = [c for c in tl.get("cells", []) if not c.get("isSubstructure")]
-        if not holes:
-            break
-        call("jawa/set_terrain_batch", ops=";".join(f"Soil:{c['x']},{c['z']},1,1" for c in holes))
+    sites = [(X, Z) for Z in range(40, 211, 24) for X in range(30, 211, 24) if roof_free(call, X, Z)]
+    need(bool(sites), "a roof-free, dry 20x20 site")
+    deck = lambda: [bool(c.get("isSubstructure")) for c in call("jawa/get_terrain_layers", rect=f"{X},{Z},20,20", limit=400).get("cells", [])]
+    for X, Z in sites:
+        if any(deck()):          # another ship stands here
+            continue
+        call("jawa/destroy_batch", rects=f"{X-1},{Z-8},22,29", categories="Plant,Item,Filth,Building")
         call("jawa/set_substructure_batch", action="set", rect=f"{X},{Z},20,20", doLeavings=False)
-    need(not holes, "substructure covers the pad")
+        if sum(deck()) < 400:    # soil where the ground refused; a floor laid on the ground refuses still, and the next site is tried
+            tl = call("jawa/get_terrain_layers", rect=f"{X},{Z},20,20", limit=400)
+            call("jawa/set_terrain_batch", ops=";".join(f"Soil:{c['x']},{c['z']},1,1" for c in tl.get("cells", []) if not c.get("isSubstructure")))
+            call("jawa/set_substructure_batch", action="set", rect=f"{X},{Z},20,20", doLeavings=False)
+        if sum(deck()) == 400:
+            break
+        call("jawa/set_substructure_batch", action="remove", rect=f"{X},{Z},20,20", doLeavings=False)
+    else:
+        need(False, "substructure covers the pad on one of %d sites" % len(sites))
     for op in (f"GravEngine:{X+10},{Z+10}", f"PilotConsole:{X+5},{Z+10}", f"ChemfuelTank:{X+14},{Z+10}",
                f"SmallThruster:{X+10},{Z+1},0"):
         r = call("jawa/build_batch", ops=op, faction="PlayerColony")
@@ -245,30 +248,41 @@ def ready_to_fly(call):
     need(False, "thruster reports no failing gate")
 
 
-def pick_target(call, used):
-    """A launchable neighbour tile, not used before, set to BIOME. Returns the tile id."""
-    origin = call("jawa/gravship_status")["engines"][0]["tile"]
+def near_tiles(call, origin):
+    """Tiles to ask about, the nearest first: the two rings of neighbours; for a game on another machine, whose file is not read here, any tiles."""
     csv_path = os.path.join(os.environ.get("TEMP", r"C:\Windows\Temp"), "arrival_letter_neighbors.csv")
     call("jawa/world_neighbors", path=csv_path)
     nbr = {}
-    with open(csv_path) as fh:
-        for line in fh:
-            parts = line.strip().split(",")
-            if parts and parts[0].isdigit():
-                nbr[int(parts[0])] = [int(p) for p in parts[1:] if p.strip().lstrip("-").isdigit()]
+    try:
+        with open(csv_path) as fh:
+            for line in fh:
+                parts = line.strip().split(",")
+                if parts and parts[0].isdigit():
+                    nbr[int(parts[0])] = [int(p) for p in parts[1:] if p.strip().lstrip("-").isdigit()]
+    except FileNotFoundError:
+        import random
+        taken = {o.get("tile") for o in call("jawa/world_objects_get", limit=100000).get("objects") or []}
+        n = call("jawa/world_info_get")["tilesCount"]
+        return [t for t in random.Random(origin).sample(range(n), min(n, 6000)) if t not in taken]
     ring = list(nbr.get(origin, []))
-    ring += [t2 for t in ring for t2 in nbr.get(t, [])]
-    for t in dict.fromkeys(ring):
+    return ring + [t2 for t in ring for t2 in nbr.get(t, [])]
+
+
+def pick_target(call, used):
+    """A launchable tile on dry ground, not used before, set to BIOME. Returns the tile id."""
+    origin = call("jawa/gravship_status")["engines"][0]["tile"]
+    for t in dict.fromkeys(near_tiles(call, origin)):
         if t == origin or t < 0 or t in used:
             continue
-        if not call("jawa/gravship_launch_check", targetTile=t).get("wouldLaunch"):
+        chk = call("jawa/gravship_launch_check", targetTile=t)
+        if not chk.get("wouldLaunch") or (chk.get("targetElevation") or 1) <= 0:
             continue
         call("jawa/world_tile_set", tiles=str(t), biome=BIOME)
         call("jawa/world_commit")
         chk = call("jawa/gravship_launch_check", targetTile=t)
         if chk.get("wouldLaunch") and chk.get("targetBiome") == BIOME:
             return t
-    need(False, "a launchable neighbour tile that takes biome %s" % BIOME)
+    need(False, "a launchable tile that takes biome %s" % BIOME)
 
 
 def labelled(row):

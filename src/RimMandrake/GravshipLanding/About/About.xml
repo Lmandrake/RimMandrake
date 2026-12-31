@@ -9,7 +9,9 @@
   </supportedVersions>
   <description>A gravship is the size of a village. It should not need a landing pad in every jungle.
 
-Your ship now crushes what is in the way when it lands: machines, buildings, ruins, plants, small trees, boulders and steam geysers. They are simply gone, with no rubble. Only the truly huge stops it: a great tree (6 cells wide or more), mountain rock, lava, a great bole, or too much deep water under the hull. A little of the hull may hang over the water.
+Your ship now crushes what is in the way when it lands: machines, buildings, ruins, plants, trees, boulders, thin rock and steam geysers. They are simply gone, with no rubble. Only the truly huge stops it: a titanic tree (12 cells wide or more), mountain rock, lava, a great bole, or too much deep water under the hull. A little of the hull may hang over the water.
+
+While you hold the ship over a map, green ground with an outline shows where the whole ship fits, the way it is turned now. Red bars show what stops it. A new map keeps no square clearing for the ship: the ship waits over a place that the ground already has.
 
 Before you confirm, you see what the landing would destroy of your own, and the things of a quest. When the ship cannot land, the message names what stands in the way. People and tame animals under the hull are moved aside.
 

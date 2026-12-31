@@ -1,0 +1,67 @@
+// Verse-free: the flat shapes that the landing guide draws. Cells become as few rectangles as rows allow, and the outline runs along the
+// border of each area, never inside it. Made on a worker thread; RM_LandingGuide gives the arrays to the graphics card.
+using System.Collections.Generic;
+
+namespace RimMandrake.GravshipLanding
+{
+    /// <summary>Rectangles in map cells: x0, z0, x1, z1, four numbers each.</summary>
+    public sealed class AreaRects
+    {
+        public readonly List<float> fill = new List<float>();
+        public readonly List<int> edges = new List<int>();      // border pieces on the cell lines, x0, z0, x1, z1: one of the two spans is 0
+        public int areas;
+
+        public static AreaRects Of(bool[] on, int w, int h)
+        {
+            var a = new AreaRects();
+            // Rows of joined cells, and a row that repeats the one below it only makes that rectangle taller.
+            var open = new Dictionary<long, int>();             // (x0, x1) -> index of its rectangle in fill
+            for (int z = 0; z < h; z++)
+            {
+                var next = new Dictionary<long, int>();
+                for (int x = 0; x < w; x++)
+                {
+                    if (!on[z * w + x]) continue;
+                    int x0 = x;
+                    while (x < w && on[z * w + x]) x++;
+                    long key = ((long)x0 << 32) | (uint)x;
+                    if (open.TryGetValue(key, out int at)) a.fill[at + 3] = z + 1;
+                    else { at = a.fill.Count; a.fill.Add(x0); a.fill.Add(z); a.fill.Add(x); a.fill.Add(z + 1); }
+                    next[key] = at;
+                }
+                open = next;
+            }
+            for (int z = 0; z <= h; z++)
+                for (int x = 0; x < w; x++)
+                {
+                    int x0 = x;
+                    while (x < w && At(on, w, h, x, z) != At(on, w, h, x, z - 1)) x++;
+                    if (x > x0) { a.edges.Add(x0); a.edges.Add(z); a.edges.Add(x); a.edges.Add(z); }
+                }
+            for (int x = 0; x <= w; x++)
+                for (int z = 0; z < h; z++)
+                {
+                    int z0 = z;
+                    while (z < h && At(on, w, h, x, z) != At(on, w, h, x - 1, z)) z++;
+                    if (z > z0) { a.edges.Add(x); a.edges.Add(z0); a.edges.Add(x); a.edges.Add(z); }
+                }
+            bool[] seen = RM_FieldKernel.BodiesOver(on, w, h, 0, out a.areas);
+            return a;
+        }
+
+        private static bool At(bool[] on, int w, int h, int x, int z) { return x >= 0 && z >= 0 && x < w && z < h && on[z * w + x]; }
+
+        /// <summary>The outline as rectangles of one width, square at each corner.</summary>
+        public static float[] Lines(List<int> edges, float width)
+        {
+            float half = width / 2f;
+            var r = new float[edges.Count];
+            for (int i = 0; i < edges.Count; i += 4)
+            {
+                r[i] = edges[i] - half; r[i + 1] = edges[i + 1] - half;
+                r[i + 2] = edges[i + 2] + half; r[i + 3] = edges[i + 3] + half;
+            }
+            return r;
+        }
+    }
+}

@@ -1,9 +1,9 @@
 """validation.py -- modcheck suite for RimMandrake: Gravship Landing (mandrake.rm.gravshiplanding).
 
 First north-star script (GRAVSHIP_LANDING_FIRST_SCRIPT_1). Walk: design/validation_walks/RimMandrake/GravshipLanding.md.
-Two parts, no defs. THE LANDING RULE (setting crushOnLanding, with trunkRefusalSize, waterOverhangShare, boulderCells): the ship
-crushes what is under its hull, and only a great trunk, mountain rock, lava, a great bole, deep water past the overhang and people
-stop it. THE REVEAL (revealOutdoorsBeforeLanding): Patch_GenStep_GravshipMarker_Generate.Postfix unfogs every unroofed fogged cell of
+Two parts, no defs. THE LANDING RULE (setting crushOnLanding, with trunkRefusalSize, waterOverhangShare, boulderCells, rockSpurCells): the ship
+crushes what is under its hull, and only a great trunk, mountain rock, lava, a great bole, deep water past the overhang
+stop it. THE GUIDE (showLandingGuide): green where the whole ship fits, red where something stops it. THE REVEAL (revealOutdoorsBeforeLanding): Patch_GenStep_GravshipMarker_Generate.Postfix unfogs every unroofed fogged cell of
 a gravship-ARRIVAL map before the landing picker shows. thrustersNeverBlocked opens the take-off. A real flight with real landings is
 prove_landing_crush.py (a scene of minutes that destroys the map it leaves), not this suite.
 
@@ -16,7 +16,7 @@ CHAINS
                         walled+roofed room: outdoors all unfogged, interior 9/9 fogged, setting off and non-arrival
                         unfog nothing (GRAVSHIPLANDING_COVERAGE_GAPS_1). A real arrival-generated map stays unreached.
   landing_rule          GravshipLandingProof.ProofLandingRule asks the base game's own gate about staged ground: wall, battery, ship
-                        chunk, oak and a 9-cell boulder are let through; a 16-cell rock mass, lava and a trunk over the limit refuse; the
+                        chunk, oak and a 9-cell boulder are let through; a rock mass of 8 by 8, lava and a trunk over the limit refuse; the
                         switch off gives the base game's refusal back; then the crush leaves nothing. thruster_gate reads the take-off patch.
 
 STATIC: `python3 validation.py` -> `STATIC: PASS (0 findings)`; needs no game.
@@ -230,7 +230,7 @@ def _build_suite():
         kv = {}
         for name, key, toggle, says in (
                 ("ordinary_things_are_let_through", "soft", "crushOnLanding", "wall, battery, ship chunk, oak and boulder cells let through"),
-                ("mountain_rock_refuses", "mountain", "boulderCells", "cells of a 16-cell rock mass that refuse"),
+                ("mountain_rock_refuses", "mountain", "boulderCells", "cells of an 8 by 8 rock mass that refuse"),
                 ("lava_refuses", "lava", "crushOnLanding", "lava cells that refuse"),
                 ("a_trunk_over_the_limit_refuses", "trunk", "trunkRefusalSize", "trunks over the limit that refuse"),
                 ("boulder_setting_zero_refuses_every_rock", "boulder0", "boulderCells", "boulder cells that refuse at 0"),

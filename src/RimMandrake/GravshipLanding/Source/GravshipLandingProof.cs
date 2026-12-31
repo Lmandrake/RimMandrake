@@ -91,6 +91,45 @@ namespace RimMandrake.GravshipLanding
             return "NO MARKER";
         }
 
+        internal static GravshipLandingMarker Waiting()
+        {
+            foreach (Map map in Find.Maps)
+                foreach (Thing t in map.listerThings.ThingsOfDef(ThingDefOf.GravshipLandingMarker))
+                    if (t is GravshipLandingMarker m && m.gravship != null) return m;
+            return null;
+        }
+
+        /// <summary>The player's own move tool in the hand, for the ship that waits: for a picture of what the player sees.</summary>
+        public static string HoldShip(string args)
+        {
+            GravshipLandingMarker m = Waiting();
+            if (m == null) return "REFUSED: no ship waits";
+            Find.DesignatorManager.Select(new Designator_MoveGravship(m.Map, m));
+            return "held";
+        }
+
+        /// <summary>For a proof with the hull of the Utinni on a save that has a smaller ship: the flying ship gets these deck cells too
+        /// ("z:x0,x1;...", from its engine). Between the launch and the arrival, so that the new map is made for the large ship.</summary>
+        public static string WidenShip(string hullText)
+        {
+            RimWorld.Planet.Gravship ship = Current.Game.Gravship;
+            if (ship == null) return "REFUSED: no ship is flying";
+            System.Type t = typeof(RimWorld.Planet.Gravship);
+            var deck = HarmonyLib.AccessTools.Field(t, "foundations")?.GetValue(ship) as Dictionary<IntVec3, TerrainDef>;
+            var box = HarmonyLib.AccessTools.Method(t, "UpdateBoundingBoxes");
+            var kept = HarmonyLib.AccessTools.Field(t, "tmpFoundations");
+            if (deck == null || box == null || kept == null) return "ERROR: Gravship.foundations, tmpFoundations or UpdateBoundingBoxes is gone";
+            int was = deck.Count;
+            foreach (KeyValuePair<int, int> c in RM_LandingCensus.ParseHull(hullText).Cells())
+            {
+                var cell = new IntVec3(c.Key, 0, c.Value);
+                if (!deck.ContainsKey(cell)) deck[cell] = TerrainDefOf.Substructure;
+            }
+            box.Invoke(ship, new object[] { new HashSet<IntVec3>(deck.Keys) });
+            kept.SetValue(ship, null);
+            return "deck " + was + " -> " + ship.Foundations.Count + ", box " + ship.Bounds.Width + "x" + ship.Bounds.Height;
+        }
+
         /// <summary>What a click on the game's own "Confirm landing" button does, for the ship that waits: the landing begins, and the
         /// controller forgets its marker. Vanilla Gravship Expanded puts its own method behind the button, so that one is called there.</summary>
         public static string PressConfirm(string args)
@@ -107,7 +146,9 @@ namespace RimMandrake.GravshipLanding
             }
             marker.BeginLanding(controller);
             field.SetValue(controller, null);
-            return "pressed";
+            if (!GenCommandLine.CommandLineArgPassed("Headless")) return "pressed";
+            Patch_GravshipController_OnGUI.GiveBack(controller);        // a game with no window draws no screen, and the mod does this while it draws
+            return "pressed, in a game with no window";
         }
 
         /// <summary>The landing rule on staged ground, asked through the base game's own gate (so an unattached patch reads as the
@@ -134,14 +175,15 @@ namespace RimMandrake.GravshipLanding
             if (rock == null || lava == null || tree == null) return "REFUSED: no rock, lava or oak def";
             bool wasOn = GravshipLandingSettings.crushOnLanding;
             float wasTrunk = GravshipLandingSettings.trunkRefusalSize, wasWater = GravshipLandingSettings.waterOverhangShare;
-            int wasBoulder = GravshipLandingSettings.boulderCells;
+            int wasBoulder = GravshipLandingSettings.boulderCells, wasSpur = GravshipLandingSettings.rockSpurCells;
             var terrain = new Dictionary<IntVec3, TerrainDef>();
             var staged = new List<Thing>();
             try
             {
                 GravshipLandingSettings.crushOnLanding = true;
-                GravshipLandingSettings.trunkRefusalSize = 6f;
+                GravshipLandingSettings.trunkRefusalSize = 12f;
                 GravshipLandingSettings.boulderCells = 9;
+                GravshipLandingSettings.rockSpurCells = 5;
                 foreach (IntVec3 c in rect) foreach (Thing t in c.GetThingList(map).ToList()) if (t.def.destroyable && !(t is Pawn)) t.Destroy();
                 System.Func<ThingDef, ThingDef, int, int, Thing> put = (d, stuff, x, z) =>
                 {
@@ -162,7 +204,7 @@ namespace RimMandrake.GravshipLanding
                 var soft = new List<Thing> { wall, machine, chunk, oak };
                 for (int i = 0; i < 9; i++) soft.Add(put(rock, null, 2 + i % 3, 6 + i / 3));
                 var mountain = new List<Thing>();
-                for (int i = 0; i < 16; i++) mountain.Add(put(rock, null, 12 + i % 4, 12 + i / 4));
+                for (int i = 0; i < 64; i++) mountain.Add(put(rock, null, 12 + i % 8, 12 + i / 8));
                 IntVec3 lavaCell = new IntVec3(rect.minX + 4, 0, rect.minZ + 15);
                 terrain[lavaCell] = lavaCell.GetTerrain(map);
                 map.terrainGrid.SetTerrain(lavaCell, lava);
@@ -172,10 +214,11 @@ namespace RimMandrake.GravshipLanding
                 bool lavaStops = !((AcceptanceReport)gate.Invoke(null, new object[] { lavaCell, map })).Accepted;
                 GravshipLandingSettings.trunkRefusalSize = 1f;
                 bool trunkStops = !lets(oak);
-                GravshipLandingSettings.trunkRefusalSize = 6f;
-                GravshipLandingSettings.boulderCells = 0;
+                GravshipLandingSettings.trunkRefusalSize = 12f;
+                GravshipLandingSettings.boulderCells = GravshipLandingSettings.rockSpurCells = 0;
                 bool noBoulder = !lets(soft[4]);
                 GravshipLandingSettings.boulderCells = 9;
+                GravshipLandingSettings.rockSpurCells = 5;
                 GravshipLandingSettings.crushOnLanding = false;
                 bool offStops = !lets(wall);
                 GravshipLandingSettings.crushOnLanding = true;
@@ -196,6 +239,7 @@ namespace RimMandrake.GravshipLanding
                 GravshipLandingSettings.trunkRefusalSize = wasTrunk;
                 GravshipLandingSettings.waterOverhangShare = wasWater;
                 GravshipLandingSettings.boulderCells = wasBoulder;
+                GravshipLandingSettings.rockSpurCells = wasSpur;
                 foreach (Thing t in staged) if (!t.Destroyed) t.Destroy(DestroyMode.Vanish);
                 foreach (var kv in terrain) map.terrainGrid.SetTerrain(kv.Key, kv.Value);
                 RM_LandingJudge.Forget();

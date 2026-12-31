@@ -52,11 +52,13 @@
   landing on top of them. Slag landing on the hulk deck afterwards is fine
   and wanted — junk on a wreck deck is the correct picture.
 
-  🔴 ScatterValidator_AvoidUsedRects IS THE ONE THAT PROTECTS THE CAMPAIGN.
-  The gravship lands on this map. GenStep_ReserveGravshipArea at order 600
-  registers that landing area as a used rect; this validator is what stops a
-  73 x 16 wreck being stamped through it. Do not remove it to make placement
-  easier — a hulk under the gravship is the failure this line prevents.
+  ScatterValidator_AvoidUsedRects keeps the wreck off the ground that another
+  step has marked as its own (ruins, sites, the land of a lone island). The
+  gravship marks no ground: with the mod Gravship Landing the ship is given its
+  place after everything has grown, beside ruins and wrecks when there is room
+  (RM_Arrival.cs). Without that mod, or with its crush rule off, the game's own
+  GenStep_ReserveGravshipArea marks the ship's ground at order 600, and this
+  validator keeps the 73 x 16 wreck out of it. Do not remove it.
 
   Deliberately NOT used: ScattererValidator_Buildable. It was tried and
   reasoned away rather than forgotten. To cover a 73-wide prefab its radius

@@ -20,8 +20,6 @@ namespace RimMandrake.TileFeatures
         private const double ShapeFrequency = 0.015, RaggedFrequency = 0.045;
         private const float ShapeStrength = 35f, MacroFrequency = 0.006f, MacroStrength = 30f;
 
-        private const int TrunkReach = 8;
-
         private RM_IslandPlan plan;
         private ModuleBase distance, ragged;
         private bool harbor;
@@ -71,50 +69,6 @@ namespace RimMandrake.TileFeatures
             MapGenFloatGrid elevation = MapGenerator.Elevation;
             foreach (IntVec3 c in map.AllCells)
                 elevation[c] = Mathf.Min(elevation[c], RM_LandformGeometry.IslandHeightCap(c.x, c.z, plan, clearPlace, (float)ragged.GetValue(c)));
-        }
-
-        /// <summary>Later steps know nothing of the ship: wreck fields, great trees and vents fall on its ground too. At the end the game's own
-        /// clearing for a ship takes out what stops one, and with it (Huge Things) every great tree with its root there. The ring holds the
-        /// roots whose trunk would reach in; only cells with a tree count there, so no wall of the marked place is touched.</summary>
-        public static void ClearLanding(Map map)
-        {
-            if (!TryPlan(map, out RM_IslandPlan plan)) return;
-            CellRect landing = RectOf(plan.landing);
-            HashSet<IntVec3> cells = new HashSet<IntVec3>(landing.Cells);
-            foreach (IntVec3 c in landing.ExpandedBy(TrunkReach).ClipInsideMap(map))
-                if (c.GetPlant(map)?.def.plant.IsTree == true) cells.Add(c);
-            GravshipPlacementUtility.ClearArea(map, IntVec3.Zero, cells, GravshipPlacementUtility.ClearMode.BlockingBuildingsOnly);
-            FirmGround(map, landing);
-        }
-
-        /// <summary>What the game's clearing leaves, and a ship cannot stand on: a vent that nothing destroys, and deep sand or mud. The soft
-        /// cells take the ground that most of the landing has.</summary>
-        private static void FirmGround(Map map, CellRect landing)
-        {
-            Dictionary<TerrainDef, int> firm = new Dictionary<TerrainDef, int>();
-            List<IntVec3> soft = new List<IntVec3>();
-            HashSet<Thing> stuck = new HashSet<Thing>();
-            foreach (IntVec3 c in landing)
-            {
-                foreach (Thing t in c.GetThingList(map))
-                    if (t.def.building != null && !t.def.building.canLandGravshipOn) stuck.Add(t);
-                TerrainDef ground = c.GetTerrain(map);
-                if (!GenConstruct.CanBuildOnTerrain(TerrainDefOf.Substructure, c, map, Rot4.North)) soft.Add(c);
-                else if (ground.natural) firm[ground] = firm.TryGetValue(ground, out int n) ? n + 1 : 1;
-            }
-            bool was = Thing.allowDestroyNonDestroyable;
-            Thing.allowDestroyNonDestroyable = true;
-            try
-            {
-                foreach (Thing t in stuck) t.Destroy(DestroyMode.Vanish);
-            }
-            finally
-            {
-                Thing.allowDestroyNonDestroyable = was;
-            }
-            if (firm.Count == 0) return;
-            TerrainDef most = firm.MaxBy(kv => kv.Value).Key;
-            foreach (IntVec3 c in soft) map.terrainGrid.SetTerrain(c, most);
         }
 
         /// <summary>Does another mark of the tile build a structure, or fill a lake? Then the hills leave the ground of the marked place too.
@@ -236,14 +190,6 @@ namespace RimMandrake.TileFeatures
             TerrainDef ground = c.GetTerrain(map);
             return !ground.IsWater && !ground.avoidWander && !ground.dangerous && c.GetRoom(map)?.PsychologicallyOutdoors == true;
         }
-    }
-
-    // The ship's ground is cleared when the map is done: a biome lays its vents and gardens after the last step of the generator.
-    [HarmonyPatch(typeof(MapComponentUtility), nameof(MapComponentUtility.MapGenerated))]
-    [RimMandrake.Shared.PatchFeature("Lone island: nothing on the ship's ground stops a ship", typeof(RM_TileFeaturesSettings), "landformsEnabled")]
-    public static class Patch_MapComponentUtility_MapGenerated
-    {
-        public static void Postfix(Map map) => RM_TileMutatorWorker_LoneIsland.ClearLanding(map);
     }
 
     // The harbor looks for its house nearest to the middle of the map and runs its dock towards the middle. On an island both ask from

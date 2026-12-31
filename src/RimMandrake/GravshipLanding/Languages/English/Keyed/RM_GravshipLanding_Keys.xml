@@ -10,4 +10,8 @@
   <RM_GravshipLanding_WillDestroy>The landing will destroy: {0}.</RM_GravshipLanding_WillDestroy>
   <RM_GravshipLanding_QuestMark>(quest)</RM_GravshipLanding_QuestMark>
   <RM_GravshipLanding_AndMore>and {0} more kinds</RM_GravshipLanding_AndMore>
+  <RM_GravshipLanding_AtMouse>At the mouse: {0}</RM_GravshipLanding_AtMouse>
+  <RM_GravshipLanding_DeepWater>deep water, which holds only the rim of the hull.</RM_GravshipLanding_DeepWater>
+  <RM_GravshipLanding_TurnTheShip>Turned this way, the ship fits nowhere here. Turn it.</RM_GravshipLanding_TurnTheShip>
+  <RM_GravshipLanding_NoRoomAtAll>The ship fits nowhere on this map, whichever way it is turned.</RM_GravshipLanding_NoRoomAtAll>
 </LanguageData>
