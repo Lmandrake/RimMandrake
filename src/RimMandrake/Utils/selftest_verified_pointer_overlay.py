@@ -522,7 +522,38 @@ def t_overlay_reuses_unchanged_restoration_check():
            "overlay_reuses_unchanged_restoration_check: new hand edit rechecked and preserved")
 
 
+def t_overlay_allows_a_break_the_pointer_holds():
+    """A missing name that the pointer's own pair has is not made by the overlay: it must not refuse the overlay.
+    The instance, 2026-12-31: a one-line change to ashkarr_paint.py, which has called four names that
+    ashkarr_settle.py lacks since 2026-08, turned the whole runner overlay off (verified_pointer-20261231201332)."""
+    with tempfile.TemporaryDirectory(prefix="vp_old_break_") as tmp:
+        _, _, repo, root, land = make_fixture(tmp)
+        callee = "src/RimMandrake/Utils/callee.py"
+        caller = "src/RimMandrake/Utils/caller.py"
+        broken = "import callee\n\ndef go():\n    return callee.never_there()\n"
+        pointer = land({callee: "stable = 1\n", caller: broken}, "pointer")
+        head = land({caller: broken + "# one line changed\n"}, "head")
+        git(repo, "fetch", "-q", "origin")
+        git(repo, "checkout", "-q", head)
+        VP.write(pointer, root)
+        refused = None
+        try:
+            (laid, why), _ = quiet(VP.lay, repo, root)
+        except VP.OverlayRefused as exc:
+            refused, laid, why = exc, 0, None
+        ok(refused is None and why is None and laid == 1 and read(os.path.join(repo, caller)) == broken,
+           f"overlay_allows_a_break_the_pointer_holds: pointer bytes laid: laid={laid} refused={refused!r}")
+        quiet(VP.give_back, repo)
+        # Bytes that are not the pointer's still answer for their own missing names.
+        desired = {caller: "%s %s" % VP._tree_entry(repo, pointer, caller)}
+        write(os.path.join(repo, caller), broken + "# a hand\n")
+        problems = VP.check_overlay_imports(repo, head, head, desired, {caller}, [caller], pointer=pointer)
+        ok(problems == [(caller, callee, "missing attribute 'never_there'")],
+           f"overlay_allows_a_break_the_pointer_holds: a hand's caller is still refused: {problems}")
+
+
 def main():
+    t_overlay_allows_a_break_the_pointer_holds()
     t_overlay_imports_grep_reads_only_python_callers()
     t_collect_import_refs_skips_unbound_expressions()
     t_collect_import_refs_keeps_conditional_guards()

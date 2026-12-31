@@ -940,9 +940,10 @@ def _read_source_blobs(repo, specs):
     return result
 
 
-def check_overlay_imports(repo, head_rev, target_rev, overlay_desired, overlaid_py, hand_paths=()):
+def check_overlay_imports(repo, head_rev, target_rev, overlay_desired, overlaid_py, hand_paths=(), pointer=None):
     """Check that Python files in the post-overlay tree import together and no overlaid/dropped file breaks a caller's
-    imports or module attribute accesses. -> sorted list of (caller_path, callee_path, detail)."""
+    imports or module attribute accesses. A mismatch whose two files both hold `pointer`'s own bytes (or are absent
+    there too) is not one the overlay makes, and is left out. -> sorted list of (caller_path, callee_path, detail)."""
     overlaid_py = {p for p in overlaid_py if is_code(p) and p.endswith(".py")}
     if not overlaid_py:
         return []
@@ -1100,6 +1101,11 @@ def check_overlay_imports(repo, head_rev, target_rev, overlay_desired, overlaid_
                     continue
             detail = f"cannot import name '{attr_name}'" if kind == "import" else f"missing attribute '{attr_name}'"
             problems.add((caller, callee, detail))
+    if pointer and problems:
+        specs = {p: f"{pointer}:{p}" for c, d, _ in problems for p in (c, d)}
+        at_pointer = _read_source_blobs(repo, specs.values())
+        own = {p for p, spec in specs.items() if read_source(p) == at_pointer[spec]}
+        problems = {x for x in problems if not (x[0] in own and x[1] in own)}
     return sorted(problems)
 
 
@@ -1165,7 +1171,8 @@ class Overlay:
         if not overlaid_py:
             return []
         return check_overlay_imports(
-            self.repo, head_rev or self.head, self.head, overlay_desired, overlaid_py, hand_paths=hand_list)
+            self.repo, head_rev or self.head, self.head, overlay_desired, overlaid_py, hand_paths=hand_list,
+            pointer=self.pointer)
 
     def check_or_refuse(self, head_rev=None, say=print, effective_hand=None):
         """Verify overlay import compatibility; refuse (recording ok=False, raising an alarm naming both files, and
@@ -1180,7 +1187,8 @@ class Overlay:
         if self._checked_sig == sig:
             return
         problems = check_overlay_imports(
-            self.repo, head_rev or self.head, self.head, overlay_desired, overlaid_py, hand_paths=hand_list)
+            self.repo, head_rev or self.head, self.head, overlay_desired, overlaid_py, hand_paths=hand_list,
+            pointer=self.pointer)
         if problems:
             parts = [f"{caller} -> {callee}: {detail}" for caller, callee, detail in problems[:5]]
             extra = f" (+{len(problems) - 5} more)" if len(problems) > 5 else ""
