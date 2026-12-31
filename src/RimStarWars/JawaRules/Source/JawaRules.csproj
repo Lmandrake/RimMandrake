@@ -22,7 +22,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>JawaRules</AssemblyName>
     <RootNamespace>JawaRules</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.3.6</Version>
 
     <OutputPath>..\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -49,9 +49,18 @@
     <Compile Include="Kernel\RSW_JawaRulesKernel.cs" />
     <Compile Include="JawaRules.cs" />
     <Compile Include="RSW_JawaRulesSettings.cs" />
-    <Compile Include="PawnRenderNodeWorker_JawaHoodFallback.cs" />
-    <Compile Include="Patch_JawaHoodSwimming.cs" />
     <Compile Include="ThoughtWorker_RSW_Stinky.cs" />
+    <Compile Include="Kit\RSW_JawaKitDefs.cs" />
+    <Compile Include="Kit\RSW_JawaKit.cs" />
+    <Compile Include="Kit\RSW_JawaKitNodes.cs" />
+    <Compile Include="Kit\RSW_JawaKitProof.cs" />
+    <Compile Include="Kit\RSW_JawaWear.cs" />
+    <Compile Include="Kit\RSW_SecondHands.cs" />
+    <Compile Include="Kit\RSW_LoadForTwo.cs" />
+    <Compile Include="Kit\RSW_ToolRack.cs" />
+    <Compile Include="..\..\..\RimMandrake\_Shared\SalvageRule\RM_SalvageRule.cs" Link="Shared\RM_SalvageRule.cs" />
+    <Compile Include="..\..\..\RimMandrake\_Shared\SalvageRule\RM_SalvageRuleKernel.cs" Link="Shared\RM_SalvageRuleKernel.cs" />
+    <Compile Include="Kit\RSW_HelperRules.cs" />
     <Compile Include="..\..\..\RimMandrake\_Shared\SettingsKit\SettingsKitCore.cs" Link="Shared\SettingsKitCore.cs" />
     <Compile Include="..\..\..\RimMandrake\_Shared\SettingsKit\SettingsKitDrawer.cs" Link="Shared\SettingsKitDrawer.cs" />
   </ItemGroup>

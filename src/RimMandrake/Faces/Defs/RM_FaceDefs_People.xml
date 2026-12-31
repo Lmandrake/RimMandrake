@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- written by tools/people_make.py: the first people of the new hand -->
+  <HeadTypeDef>
+    <defName>RM_Head_ManA</defName>
+    <graphicPath>RM_Faces/People/ManA/head</graphicPath>
+    <gender>Male</gender>
+    <randomChosen>false</randomChosen>
+    <hairMeshSize>(1.5, 1.5)</hairMeshSize>
+    <beardMeshSize>(1.5, 1.5)</beardMeshSize>
+  </HeadTypeDef>
+  <RM_Faces.RM_FaceDef>
+    <defName>RM_Face_ManA</defName>
+    <label>ManA</label>
+    <headPaths><li>RM_Faces/People/ManA/head</li></headPaths>
+    <!-- over --><overHelm>(0.01, -0.006, 1.09)</overHelm>
+    <paintedEyes>true</paintedEyes>
+    <profileShift>(0.023, 0)</profileShift>
+    <bodySkin>Human</bodySkin>
+    <!-- losses -->
+    <cuts>
+      <li><key>Nose</key><path>RM_Faces/People/ManA/cut_nose</path><east>(0.58984, 0.46094, 0.14062, 0.18945)</east></li>
+      <li><key>Jaw</key><path>RM_Faces/People/ManA/cut_jaw</path><south>(0.30859, 0.56250, 0.37891, 0.16406)</south><east>(0.30273, 0.56055, 0.42773, 0.16602)</east></li>
+      <li><key>EarR</key><path>RM_Faces/People/ManA/cut_earR</path><south>(0.29297, 0.31055, 0.10938, 0.37305)</south><north>(0.63477, 0.46289, 0.05273, 0.13867)</north><east>(0.28125, 0.27734, 0.29102, 0.44531)</east></li>
+      <li><key>EarL</key><path>RM_Faces/People/ManA/cut_earL</path><south>(0.60352, 0.31055, 0.10352, 0.38086)</south><north>(0.31250, 0.46289, 0.05273, 0.13867)</north></li>
+    </cuts>
+    <!-- /losses -->
+    <parts>
+      <!-- wounds -->
+      <li>
+        <kind>MarkBruise</kind>
+        <tex>RM_Faces/Marks/bruise</tex>
+        <southPos>(0.5822, 0.5476)</southPos>
+        <southSize>(0.0900, 0.0690)</southSize>
+        <eastPos>(0.5563, 0.5466)</eastPos>
+        <eastSize>(0.0900, 0.0690)</eastSize>
+        <shader>Transparent</shader>
+        <grows>false</grows>
+      </li>
+      <li>
+        <kind>MarkScar</kind>
+        <tex>RM_Faces/Marks/scar</tex>
+        <southPos>(0.4296, 0.4954)</southPos>
+        <southSize>(0.1000, 0.1395)</southSize>
+        <eastPos>(0.6113, 0.4944)</eastPos>
+        <eastSize>(0.0800, 0.1395)</eastSize>
+        <shader>Transparent</shader>
+        <grows>false</grows>
+      </li>
+      <!-- /wounds -->
+    <!-- losses -->
+      <li><kind>Loss</kind><loss>EyeR</loss><tex>RM_Faces/People/ManA/lost_eyeR</tex><southPos>(0.43359, 0.49219)</southPos><southSize>(0.20703, 0.23438)</southSize><eastPos>(0.60547, 0.48438)</eastPos><eastSize>(0.17969, 0.19531)</eastSize><grows>false</grows></li>
+      <li><kind>Loss</kind><loss>EyeL</loss><tex>RM_Faces/People/ManA/lost_eyeL</tex><southPos>(0.57227, 0.48730)</southPos><southSize>(0.20703, 0.24414)</southSize><grows>false</grows></li>
+      <li><kind>Loss</kind><loss>Nose</loss><tex>RM_Faces/People/ManA/lost_nose</tex><southPos>(0.50293, 0.56738)</southPos><southSize>(0.18164, 0.21680)</southSize><eastPos>(0.63086, 0.55566)</eastPos><eastSize>(0.08203, 0.18945)</eastSize><grows>false</grows></li>
+    <!-- /losses -->
+      <li><kind>Brow</kind><tex>RM_Faces/People/ManA/brow</tex><southPos>(0.5020, 0.4473)</southPos><southSize>(0.2852, 0.1367)</southSize><eastPos>(0.6025, 0.4473)</eastPos><eastSize>(0.1660, 0.1367)</eastSize><layer>53.5</layer><grows>false</grows></li>
+      <li><kind>EyeRight</kind><tex>RM_Faces/People/ManA/lidR</tex><southPos>(0.4346, 0.4854)</southPos><southSize>(0.1035, 0.0645)</southSize><eastPos>(0.6113, 0.4844)</eastPos><eastSize>(0.0703, 0.0586)</eastSize><layer>57.4</layer><grows>false</grows></li>
+      <li><kind>EyeLeft</kind><tex>RM_Faces/People/ManA/lidL</tex><southPos>(0.5742, 0.4854)</southPos><southSize>(0.1055, 0.0645)</southSize><layer>57.4</layer><grows>false</grows></li>
+      <li><kind>Mouth</kind><hideWith><li>Jaw</li></hideWith><tex>RM_Faces/People/ManA/jaw</tex><southPos>(0.5020, 0.6465)</southPos><southSize>(0.2695, 0.1445)</southSize><eastPos>(0.5986, 0.6465)</eastPos><eastSize>(0.1816, 0.1445)</eastSize><layer>55.6</layer><grows>false</grows></li>
+      <li><kind>Mouth</kind><hideWith><li>Jaw</li></hideWith><tex>RM_Faces/People/ManA/mouth</tex><southPos>(0.5020, 0.6289)</southPos><southSize>(0.1250, 0.0742)</southSize><eastPos>(0.6445, 0.6270)</eastPos><eastSize>(0.1094, 0.0703)</eastSize><grows>false</grows></li>
+    <!-- made -->
+      <li><kind>Loss</kind><loss>EarR</loss><made>true</made><tex>RM_Faces/People/ManA/made_earR</tex><southPos>(0.34863, 0.51172)</southPos><southSize>(0.06641, 0.18945)</southSize><eastPos>(0.42676, 0.53613)</eastPos><eastSize>(0.11719, 0.17578)</eastSize><northPos>(0.66113, 0.53174)</northPos><northSize>(0.05273, 0.13379)</northSize><shader>Transparent</shader><layer>57.2</layer><grows>false</grows></li>
+      <li><kind>Loss</kind><loss>EarL</loss><made>true</made><tex>RM_Faces/People/ManA/made_earL</tex><southPos>(0.65088, 0.51416)</southPos><southSize>(0.06738, 0.17676)</southSize><northPos>(0.34033, 0.53076)</northPos><northSize>(0.04980, 0.13574)</northSize><shader>Transparent</shader><layer>57.2</layer><grows>false</grows></li>
+      <li><kind>Loss</kind><loss>Jaw</loss><made>true</made><tex>RM_Faces/People/ManA/made_jaw</tex><southPos>(0.50244, 0.65625)</southPos><southSize>(0.25684, 0.09180)</southSize><eastPos>(0.54590, 0.65234)</eastPos><eastSize>(0.24609, 0.09961)</eastSize><shader>Transparent</shader><layer>57.2</layer><grows>false</grows></li>
+    <!-- /made -->
+    </parts>
+    <slots><li><key>eyes</key><label>eyes</label><options><li><key>brown</key><label>brown</label><weight>4</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/ManA/eyeR_brown</tex><southPos>(0.4336, 0.4854)</southPos><southSize>(0.0820, 0.0449)</southSize><eastPos>(0.6113, 0.4844)</eastPos><eastSize>(0.0508, 0.0391)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/ManA/eyeL_brown</tex><southPos>(0.5732, 0.4854)</southPos><southSize>(0.0840, 0.0449)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li><li><key>hazel</key><label>hazel</label><weight>2</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/ManA/eyeR_hazel</tex><southPos>(0.4336, 0.4854)</southPos><southSize>(0.0820, 0.0449)</southSize><eastPos>(0.6113, 0.4844)</eastPos><eastSize>(0.0508, 0.0391)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/ManA/eyeL_hazel</tex><southPos>(0.5732, 0.4854)</southPos><southSize>(0.0840, 0.0449)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li><li><key>grey</key><label>grey</label><weight>1.5</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/ManA/eyeR_grey</tex><southPos>(0.4336, 0.4854)</southPos><southSize>(0.0820, 0.0449)</southSize><eastPos>(0.6113, 0.4844)</eastPos><eastSize>(0.0508, 0.0391)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/ManA/eyeL_grey</tex><southPos>(0.5732, 0.4854)</southPos><southSize>(0.0840, 0.0449)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li><li><key>green</key><label>green</label><weight>1</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/ManA/eyeR_green</tex><southPos>(0.4336, 0.4854)</southPos><southSize>(0.0820, 0.0449)</southSize><eastPos>(0.6113, 0.4844)</eastPos><eastSize>(0.0508, 0.0391)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/ManA/eyeL_green</tex><southPos>(0.5732, 0.4854)</southPos><southSize>(0.0840, 0.0449)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li><li><key>blue</key><label>blue</label><weight>1.5</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/ManA/eyeR_blue</tex><southPos>(0.4336, 0.4854)</southPos><southSize>(0.0820, 0.0449)</southSize><eastPos>(0.6113, 0.4844)</eastPos><eastSize>(0.0508, 0.0391)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/ManA/eyeL_blue</tex><southPos>(0.5732, 0.4854)</southPos><southSize>(0.0840, 0.0449)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li></options></li></slots>
+  </RM_Faces.RM_FaceDef>
+  <HeadTypeDef>
+    <defName>RM_Head_ManB</defName>
+    <graphicPath>RM_Faces/People/ManB/head</graphicPath>
+    <gender>Male</gender>
+    <randomChosen>false</randomChosen>
+    <hairMeshSize>(1.5, 1.5)</hairMeshSize>
+    <beardMeshSize>(1.5, 1.5)</beardMeshSize>
+  </HeadTypeDef>
+  <RM_Faces.RM_FaceDef>
+    <defName>RM_Face_ManB</defName>
+    <label>ManB</label>
+    <headPaths><li>RM_Faces/People/ManB/head</li></headPaths>
+    <!-- over --><overHelm>(0.01, -0.006, 1.09)</overHelm>
+    <paintedEyes>true</paintedEyes>
+    <profileShift>(0.023, 0)</profileShift>
+    <bodySkin>Human</bodySkin>
+    <!-- losses -->
+    <cuts>
+      <li><key>Nose</key><path>RM_Faces/People/ManB/cut_nose</path><east>(0.58984, 0.46094, 0.14062, 0.19141)</east></li>
+      <li><key>Jaw</key><path>RM_Faces/People/ManB/cut_jaw</path><south>(0.30859, 0.56250, 0.38086, 0.16406)</south><east>(0.30469, 0.56250, 0.42578, 0.16406)</east></li>
+      <li><key>EarR</key><path>RM_Faces/People/ManB/cut_earR</path><south>(0.29297, 0.31055, 0.10938, 0.37891)</south><north>(0.63477, 0.46289, 0.05273, 0.13867)</north><east>(0.28125, 0.27734, 0.29102, 0.44531)</east></li>
+      <li><key>EarL</key><path>RM_Faces/People/ManB/cut_earL</path><south>(0.60352, 0.31055, 0.10352, 0.38086)</south><north>(0.31250, 0.46289, 0.05273, 0.13867)</north></li>
+    </cuts>
+    <!-- /losses -->
+    <parts>
+      <!-- wounds -->
+      <li>
+        <kind>MarkBruise</kind>
+        <tex>RM_Faces/Marks/bruise</tex>
+        <southPos>(0.5822, 0.5496)</southPos>
+        <southSize>(0.0900, 0.0690)</southSize>
+        <eastPos>(0.5573, 0.5496)</eastPos>
+        <eastSize>(0.0900, 0.0690)</eastSize>
+        <shader>Transparent</shader>
+        <grows>false</grows>
+      </li>
+      <li>
+        <kind>MarkScar</kind>
+        <tex>RM_Faces/Marks/scar</tex>
+        <southPos>(0.4296, 0.4954)</southPos>
+        <southSize>(0.1000, 0.1434)</southSize>
+        <eastPos>(0.6123, 0.4954)</eastPos>
+        <eastSize>(0.0800, 0.1434)</eastSize>
+        <shader>Transparent</shader>
+        <grows>false</grows>
+      </li>
+      <!-- /wounds -->
+    <!-- losses -->
+      <li><kind>Loss</kind><loss>EyeR</loss><tex>RM_Faces/People/ManB/lost_eyeR</tex><southPos>(0.43359, 0.48730)</southPos><southSize>(0.20703, 0.24414)</southSize><eastPos>(0.60547, 0.48535)</eastPos><eastSize>(0.17969, 0.19727)</eastSize><grows>false</grows></li>
+      <li><kind>Loss</kind><loss>EyeL</loss><tex>RM_Faces/People/ManB/lost_eyeL</tex><southPos>(0.57227, 0.48730)</southPos><southSize>(0.20703, 0.24414)</southSize><grows>false</grows></li>
+      <li><kind>Loss</kind><loss>Nose</loss><tex>RM_Faces/People/ManB/lost_nose</tex><southPos>(0.50293, 0.56738)</southPos><southSize>(0.18164, 0.21680)</southSize><eastPos>(0.63086, 0.55664)</eastPos><eastSize>(0.08203, 0.19141)</eastSize><grows>false</grows></li>
+    <!-- /losses -->
+      <li><kind>Brow</kind><tex>RM_Faces/People/ManB/brow</tex><southPos>(0.5020, 0.4473)</southPos><southSize>(0.2852, 0.1367)</southSize><eastPos>(0.6025, 0.4473)</eastPos><eastSize>(0.1660, 0.1367)</eastSize><layer>53.5</layer><grows>false</grows></li>
+      <li><kind>EyeRight</kind><tex>RM_Faces/People/ManB/lidR</tex><southPos>(0.4346, 0.4854)</southPos><southSize>(0.1035, 0.0684)</southSize><eastPos>(0.6123, 0.4854)</eastPos><eastSize>(0.0723, 0.0645)</eastSize><layer>57.4</layer><grows>false</grows></li>
+      <li><kind>EyeLeft</kind><tex>RM_Faces/People/ManB/lidL</tex><southPos>(0.5742, 0.4854)</southPos><southSize>(0.1055, 0.0684)</southSize><layer>57.4</layer><grows>false</grows></li>
+      <li><kind>Mouth</kind><hideWith><li>Jaw</li></hideWith><tex>RM_Faces/People/ManB/jaw</tex><southPos>(0.5020, 0.6465)</southPos><southSize>(0.2695, 0.1445)</southSize><eastPos>(0.5986, 0.6465)</eastPos><eastSize>(0.1816, 0.1445)</eastSize><layer>55.6</layer><grows>false</grows></li>
+      <li><kind>Mouth</kind><hideWith><li>Jaw</li></hideWith><tex>RM_Faces/People/ManB/mouth</tex><southPos>(0.5020, 0.6289)</southPos><southSize>(0.1250, 0.0742)</southSize><eastPos>(0.6445, 0.6270)</eastPos><eastSize>(0.1094, 0.0703)</eastSize><grows>false</grows></li>
+    <!-- made -->
+      <li><kind>Loss</kind><loss>EarR</loss><made>true</made><tex>RM_Faces/People/ManB/made_earR</tex><southPos>(0.34863, 0.51855)</southPos><southSize>(0.06641, 0.17578)</southSize><eastPos>(0.42871, 0.53613)</eastPos><eastSize>(0.11328, 0.17383)</eastSize><northPos>(0.66113, 0.53174)</northPos><northSize>(0.05273, 0.13379)</northSize><shader>Transparent</shader><layer>57.2</layer><grows>false</grows></li>
+      <li><kind>Loss</kind><loss>EarL</loss><made>true</made><tex>RM_Faces/People/ManB/made_earL</tex><southPos>(0.65283, 0.52051)</southPos><southSize>(0.06348, 0.16406)</southSize><northPos>(0.34033, 0.53076)</northPos><northSize>(0.04980, 0.13574)</northSize><shader>Transparent</shader><layer>57.2</layer><grows>false</grows></li>
+      <li><kind>Loss</kind><loss>Jaw</loss><made>true</made><tex>RM_Faces/People/ManB/made_jaw</tex><southPos>(0.50098, 0.65576)</southPos><southSize>(0.26367, 0.09277)</southSize><eastPos>(0.56299, 0.64990)</eastPos><eastSize>(0.21191, 0.10449)</eastSize><shader>Transparent</shader><layer>57.2</layer><grows>false</grows></li>
+    <!-- /made -->
+    </parts>
+    <slots><li><key>eyes</key><label>eyes</label><options><li><key>brown</key><label>brown</label><weight>4</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/ManB/eyeR_brown</tex><southPos>(0.4336, 0.4854)</southPos><southSize>(0.0859, 0.0488)</southSize><eastPos>(0.6113, 0.4854)</eastPos><eastSize>(0.0547, 0.0449)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/ManB/eyeL_brown</tex><southPos>(0.5732, 0.4854)</southPos><southSize>(0.0879, 0.0488)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li><li><key>hazel</key><label>hazel</label><weight>2</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/ManB/eyeR_hazel</tex><southPos>(0.4336, 0.4854)</southPos><southSize>(0.0859, 0.0488)</southSize><eastPos>(0.6113, 0.4854)</eastPos><eastSize>(0.0547, 0.0449)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/ManB/eyeL_hazel</tex><southPos>(0.5732, 0.4854)</southPos><southSize>(0.0879, 0.0488)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li><li><key>grey</key><label>grey</label><weight>1.5</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/ManB/eyeR_grey</tex><southPos>(0.4336, 0.4854)</southPos><southSize>(0.0859, 0.0488)</southSize><eastPos>(0.6113, 0.4854)</eastPos><eastSize>(0.0547, 0.0449)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/ManB/eyeL_grey</tex><southPos>(0.5732, 0.4854)</southPos><southSize>(0.0879, 0.0488)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li><li><key>green</key><label>green</label><weight>1</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/ManB/eyeR_green</tex><southPos>(0.4336, 0.4854)</southPos><southSize>(0.0859, 0.0488)</southSize><eastPos>(0.6113, 0.4854)</eastPos><eastSize>(0.0547, 0.0449)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/ManB/eyeL_green</tex><southPos>(0.5732, 0.4854)</southPos><southSize>(0.0879, 0.0488)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li><li><key>blue</key><label>blue</label><weight>1.5</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/ManB/eyeR_blue</tex><southPos>(0.4336, 0.4854)</southPos><southSize>(0.0859, 0.0488)</southSize><eastPos>(0.6113, 0.4854)</eastPos><eastSize>(0.0547, 0.0449)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/ManB/eyeL_blue</tex><southPos>(0.5732, 0.4854)</southPos><southSize>(0.0879, 0.0488)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li></options></li></slots>
+  </RM_Faces.RM_FaceDef>
+  <HeadTypeDef>
+    <defName>RM_Head_ManC</defName>
+    <graphicPath>RM_Faces/People/ManC/head</graphicPath>
+    <gender>Male</gender>
+    <randomChosen>false</randomChosen>
+    <hairMeshSize>(1.5, 1.5)</hairMeshSize>
+    <beardMeshSize>(1.5, 1.5)</beardMeshSize>
+  </HeadTypeDef>
+  <RM_Faces.RM_FaceDef>
+    <defName>RM_Face_ManC</defName>
+    <label>ManC</label>
+    <headPaths><li>RM_Faces/People/ManC/head</li></headPaths>
+    <!-- over --><overHelm>(0.01, -0.006, 1.09)</overHelm>
+    <paintedEyes>true</paintedEyes>
+    <profileShift>(0.023, 0)</profileShift>
+    <bodySkin>Human</bodySkin>
+    <!-- losses -->
+    <cuts>
+      <li><key>Nose</key><path>RM_Faces/People/ManC/cut_nose</path><east>(0.58984, 0.46094, 0.14062, 0.19141)</east></li>
+      <li><key>Jaw</key><path>RM_Faces/People/ManC/cut_jaw</path><south>(0.30859, 0.56250, 0.38086, 0.16406)</south><east>(0.30469, 0.56250, 0.42578, 0.16406)</east></li>
+      <li><key>EarR</key><path>RM_Faces/People/ManC/cut_earR</path><south>(0.29297, 0.31055, 0.10938, 0.38086)</south><north>(0.63477, 0.46289, 0.05273, 0.13867)</north><east>(0.28125, 0.27734, 0.29102, 0.44531)</east></li>
+      <li><key>EarL</key><path>RM_Faces/People/ManC/cut_earL</path><south>(0.60352, 0.31055, 0.10352, 0.38086)</south><north>(0.31250, 0.46289, 0.05273, 0.13867)</north></li>
+    </cuts>
+    <!-- /losses -->
+    <parts>
+      <!-- wounds -->
+      <li>
+        <kind>MarkBruise</kind>
+        <tex>RM_Faces/Marks/bruise</tex>
+        <southPos>(0.5822, 0.5515)</southPos>
+        <southSize>(0.0900, 0.0690)</southSize>
+        <eastPos>(0.5573, 0.5515)</eastPos>
+        <eastSize>(0.0900, 0.0690)</eastSize>
+        <shader>Transparent</shader>
+        <grows>false</grows>
+      </li>
+      <li>
+        <kind>MarkScar</kind>
+        <tex>RM_Faces/Marks/scar</tex>
+        <southPos>(0.4296, 0.4954)</southPos>
+        <southSize>(0.1000, 0.1473)</southSize>
+        <eastPos>(0.6123, 0.4954)</eastPos>
+        <eastSize>(0.0800, 0.1473)</eastSize>
+        <shader>Transparent</shader>
+        <grows>false</grows>
+      </li>
+      <!-- /wounds -->
+    <!-- losses -->
+      <li><kind>Loss</kind><loss>EyeR</loss><tex>RM_Faces/People/ManC/lost_eyeR</tex><southPos>(0.43359, 0.48730)</southPos><southSize>(0.20703, 0.24414)</southSize><eastPos>(0.60547, 0.48535)</eastPos><eastSize>(0.17969, 0.19727)</eastSize><grows>false</grows></li>
+      <li><kind>Loss</kind><loss>EyeL</loss><tex>RM_Faces/People/ManC/lost_eyeL</tex><southPos>(0.57227, 0.48730)</southPos><southSize>(0.20703, 0.24414)</southSize><grows>false</grows></li>
+      <li><kind>Loss</kind><loss>Nose</loss><tex>RM_Faces/People/ManC/lost_nose</tex><southPos>(0.50293, 0.56738)</southPos><southSize>(0.18164, 0.21680)</southSize><eastPos>(0.63086, 0.55664)</eastPos><eastSize>(0.08203, 0.19141)</eastSize><grows>false</grows></li>
+    <!-- /losses -->
+      <li><kind>Brow</kind><tex>RM_Faces/People/ManC/brow</tex><southPos>(0.5020, 0.4473)</southPos><southSize>(0.2852, 0.1367)</southSize><eastPos>(0.6025, 0.4473)</eastPos><eastSize>(0.1660, 0.1367)</eastSize><layer>53.5</layer><grows>false</grows></li>
+      <li><kind>EyeRight</kind><tex>RM_Faces/People/ManC/lidR</tex><southPos>(0.4346, 0.4854)</southPos><southSize>(0.1035, 0.0723)</southSize><eastPos>(0.6123, 0.4854)</eastPos><eastSize>(0.0762, 0.0645)</eastSize><layer>57.4</layer><grows>false</grows></li>
+      <li><kind>EyeLeft</kind><tex>RM_Faces/People/ManC/lidL</tex><southPos>(0.5742, 0.4854)</southPos><southSize>(0.1055, 0.0723)</southSize><layer>57.4</layer><grows>false</grows></li>
+      <li><kind>Mouth</kind><hideWith><li>Jaw</li></hideWith><tex>RM_Faces/People/ManC/jaw</tex><southPos>(0.5020, 0.6465)</southPos><southSize>(0.2695, 0.1445)</southSize><eastPos>(0.5986, 0.6465)</eastPos><eastSize>(0.1816, 0.1445)</eastSize><layer>55.6</layer><grows>false</grows></li>
+      <li><kind>Mouth</kind><hideWith><li>Jaw</li></hideWith><tex>RM_Faces/People/ManC/mouth</tex><southPos>(0.5020, 0.6289)</southPos><southSize>(0.1250, 0.0742)</southSize><eastPos>(0.6445, 0.6270)</eastPos><eastSize>(0.1094, 0.0703)</eastSize><grows>false</grows></li>
+    <!-- made -->
+      <li><kind>Loss</kind><loss>EarR</loss><made>true</made><tex>RM_Faces/People/ManC/made_earR</tex><southPos>(0.34863, 0.51953)</southPos><southSize>(0.06641, 0.17383)</southSize><eastPos>(0.42920, 0.53564)</eastPos><eastSize>(0.11230, 0.17285)</eastSize><northPos>(0.66113, 0.53174)</northPos><northSize>(0.05273, 0.13379)</northSize><shader>Transparent</shader><layer>57.2</layer><grows>false</grows></li>
+      <li><kind>Loss</kind><loss>EarL</loss><made>true</made><tex>RM_Faces/People/ManC/made_earL</tex><southPos>(0.65234, 0.52246)</southPos><southSize>(0.06445, 0.16406)</southSize><northPos>(0.34033, 0.53076)</northPos><northSize>(0.04980, 0.13574)</northSize><shader>Transparent</shader><layer>57.2</layer><grows>false</grows></li>
+      <li><kind>Loss</kind><loss>Jaw</loss><made>true</made><tex>RM_Faces/People/ManC/made_jaw</tex><southPos>(0.50049, 0.65527)</southPos><southSize>(0.26465, 0.09375)</southSize><eastPos>(0.56299, 0.64941)</eastPos><eastSize>(0.21191, 0.10547)</eastSize><shader>Transparent</shader><layer>57.2</layer><grows>false</grows></li>
+    <!-- /made -->
+    </parts>
+    <slots><li><key>eyes</key><label>eyes</label><options><li><key>brown</key><label>brown</label><weight>4</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/ManC/eyeR_brown</tex><southPos>(0.4336, 0.4854)</southPos><southSize>(0.0898, 0.0527)</southSize><eastPos>(0.6113, 0.4863)</eastPos><eastSize>(0.0586, 0.0469)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/ManC/eyeL_brown</tex><southPos>(0.5732, 0.4854)</southPos><southSize>(0.0918, 0.0527)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li><li><key>hazel</key><label>hazel</label><weight>2</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/ManC/eyeR_hazel</tex><southPos>(0.4336, 0.4854)</southPos><southSize>(0.0898, 0.0527)</southSize><eastPos>(0.6113, 0.4863)</eastPos><eastSize>(0.0586, 0.0469)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/ManC/eyeL_hazel</tex><southPos>(0.5732, 0.4854)</southPos><southSize>(0.0918, 0.0527)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li><li><key>grey</key><label>grey</label><weight>1.5</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/ManC/eyeR_grey</tex><southPos>(0.4336, 0.4854)</southPos><southSize>(0.0898, 0.0527)</southSize><eastPos>(0.6113, 0.4863)</eastPos><eastSize>(0.0586, 0.0469)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/ManC/eyeL_grey</tex><southPos>(0.5732, 0.4854)</southPos><southSize>(0.0918, 0.0527)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li><li><key>green</key><label>green</label><weight>1</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/ManC/eyeR_green</tex><southPos>(0.4336, 0.4854)</southPos><southSize>(0.0898, 0.0527)</southSize><eastPos>(0.6113, 0.4863)</eastPos><eastSize>(0.0586, 0.0469)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/ManC/eyeL_green</tex><southPos>(0.5732, 0.4854)</southPos><southSize>(0.0918, 0.0527)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li><li><key>blue</key><label>blue</label><weight>1.5</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/ManC/eyeR_blue</tex><southPos>(0.4336, 0.4854)</southPos><southSize>(0.0898, 0.0527)</southSize><eastPos>(0.6113, 0.4863)</eastPos><eastSize>(0.0586, 0.0469)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/ManC/eyeL_blue</tex><southPos>(0.5732, 0.4854)</southPos><southSize>(0.0918, 0.0527)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li></options></li></slots>
+  </RM_Faces.RM_FaceDef>
+  <HeadTypeDef>
+    <defName>RM_Head_WomanB</defName>
+    <graphicPath>RM_Faces/People/WomanB/head</graphicPath>
+    <gender>Female</gender>
+    <randomChosen>false</randomChosen>
+    <hairMeshSize>(1.5, 1.5)</hairMeshSize>
+    <beardMeshSize>(1.5, 1.5)</beardMeshSize>
+  </HeadTypeDef>
+  <RM_Faces.RM_FaceDef>
+    <defName>RM_Face_WomanB</defName>
+    <label>WomanB</label>
+    <headPaths><li>RM_Faces/People/WomanB/head</li></headPaths>
+    <!-- over --><overHelm>(0.01, -0.006, 1.09)</overHelm>
+    <paintedEyes>true</paintedEyes>
+    <profileShift>(0.048, 0)</profileShift>
+    <bodySkin>Human</bodySkin>
+    <!-- losses -->
+    <cuts>
+      <li><key>Nose</key><path>RM_Faces/People/WomanB/cut_nose</path><east>(0.58984, 0.45703, 0.14062, 0.19336)</east></li>
+      <li><key>Jaw</key><path>RM_Faces/People/WomanB/cut_jaw</path><south>(0.31641, 0.55859, 0.37305, 0.16797)</south><east>(0.29883, 0.55859, 0.42969, 0.16797)</east></li>
+      <li><key>EarR</key><path>RM_Faces/People/WomanB/cut_earR</path><south>(0.30469, 0.30469, 0.10547, 0.38281)</south><north>(0.62891, 0.46680, 0.05273, 0.13281)</north><east>(0.28125, 0.28516, 0.28906, 0.43164)</east></li>
+      <li><key>EarL</key><path>RM_Faces/People/WomanB/cut_earL</path><south>(0.59766, 0.31445, 0.10156, 0.37891)</south><north>(0.31641, 0.46680, 0.05273, 0.13281)</north></li>
+    </cuts>
+    <!-- /losses -->
+    <parts>
+      <!-- wounds -->
+      <li>
+        <kind>MarkBruise</kind>
+        <tex>RM_Faces/Marks/bruise</tex>
+        <southPos>(0.5783, 0.5456)</southPos>
+        <southSize>(0.0900, 0.0690)</southSize>
+        <eastPos>(0.5563, 0.5446)</eastPos>
+        <eastSize>(0.0900, 0.0690)</eastSize>
+        <shader>Transparent</shader>
+        <grows>false</grows>
+      </li>
+      <li>
+        <kind>MarkScar</kind>
+        <tex>RM_Faces/Marks/scar</tex>
+        <southPos>(0.4364, 0.4924)</southPos>
+        <southSize>(0.1000, 0.1414)</southSize>
+        <eastPos>(0.6113, 0.4914)</eastPos>
+        <eastSize>(0.0800, 0.1414)</eastSize>
+        <shader>Transparent</shader>
+        <grows>false</grows>
+      </li>
+      <!-- /wounds -->
+    <!-- losses -->
+      <li><kind>Loss</kind><loss>EyeR</loss><tex>RM_Faces/People/WomanB/lost_eyeR</tex><southPos>(0.43945, 0.48828)</southPos><southSize>(0.19141, 0.21484)</southSize><eastPos>(0.60449, 0.48047)</eastPos><eastSize>(0.17773, 0.19531)</eastSize><grows>false</grows></li>
+      <li><kind>Loss</kind><loss>EyeL</loss><tex>RM_Faces/People/WomanB/lost_eyeL</tex><southPos>(0.56836, 0.48242)</southPos><southSize>(0.19141, 0.22656)</southSize><grows>false</grows></li>
+      <li><kind>Loss</kind><loss>Nose</loss><tex>RM_Faces/People/WomanB/lost_nose</tex><southPos>(0.50391, 0.56348)</southPos><southSize>(0.17188, 0.22070)</southSize><eastPos>(0.63770, 0.55371)</eastPos><eastSize>(0.09570, 0.19336)</eastSize><grows>false</grows></li>
+    <!-- /losses -->
+      <li><kind>Brow</kind><tex>RM_Faces/People/WomanB/brow</tex><southPos>(0.5020, 0.4473)</southPos><southSize>(0.2852, 0.1367)</southSize><eastPos>(0.6025, 0.4473)</eastPos><eastSize>(0.1660, 0.1367)</eastSize><layer>53.5</layer><grows>false</grows></li>
+      <li><kind>EyeRight</kind><tex>RM_Faces/People/WomanB/lidR</tex><southPos>(0.4414, 0.4824)</southPos><southSize>(0.0977, 0.0664)</southSize><eastPos>(0.6113, 0.4814)</eastPos><eastSize>(0.0703, 0.0605)</eastSize><layer>57.4</layer><grows>false</grows></li>
+      <li><kind>EyeLeft</kind><tex>RM_Faces/People/WomanB/lidL</tex><southPos>(0.5703, 0.4824)</southPos><southSize>(0.1016, 0.0664)</southSize><layer>57.4</layer><grows>false</grows></li>
+      <li><kind>Mouth</kind><hideWith><li>Jaw</li></hideWith><tex>RM_Faces/People/WomanB/jaw</tex><southPos>(0.5020, 0.6436)</southPos><southSize>(0.2695, 0.1387)</southSize><eastPos>(0.5977, 0.6465)</eastPos><eastSize>(0.1797, 0.1445)</eastSize><layer>55.6</layer><grows>false</grows></li>
+      <li><kind>Mouth</kind><hideWith><li>Jaw</li></hideWith><tex>RM_Faces/People/WomanB/mouth</tex><southPos>(0.5059, 0.6279)</southPos><southSize>(0.1250, 0.0762)</southSize><eastPos>(0.6465, 0.6230)</eastPos><eastSize>(0.1094, 0.0703)</eastSize><grows>false</grows></li>
+    <!-- made -->
+      <li><kind>Loss</kind><loss>EarR</loss><made>true</made><tex>RM_Faces/People/WomanB/made_earR</tex><southPos>(0.35693, 0.51807)</southPos><southSize>(0.06152, 0.16699)</southSize><eastPos>(0.42871, 0.54346)</eastPos><eastSize>(0.10938, 0.17480)</eastSize><northPos>(0.65430, 0.53271)</northPos><northSize>(0.05078, 0.12598)</northSize><shader>Transparent</shader><layer>57.2</layer><grows>false</grows></li>
+      <li><kind>Loss</kind><loss>EarL</loss><made>true</made><tex>RM_Faces/People/WomanB/made_earL</tex><southPos>(0.64502, 0.52441)</southPos><southSize>(0.06543, 0.17188)</southSize><northPos>(0.34375, 0.53320)</northPos><northSize>(0.05078, 0.12695)</northSize><shader>Transparent</shader><layer>57.2</layer><grows>false</grows></li>
+      <li><kind>Loss</kind><loss>Jaw</loss><made>true</made><tex>RM_Faces/People/WomanB/made_jaw</tex><southPos>(0.50293, 0.65820)</southPos><southSize>(0.25195, 0.08984)</southSize><eastPos>(0.52832, 0.64258)</eastPos><eastSize>(0.28320, 0.11914)</eastSize><shader>Transparent</shader><layer>57.2</layer><grows>false</grows></li>
+    <!-- /made -->
+    </parts>
+    <slots><li><key>eyes</key><label>eyes</label><options><li><key>brown</key><label>brown</label><weight>4</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/WomanB/eyeR_brown</tex><southPos>(0.4395, 0.4814)</southPos><southSize>(0.0820, 0.0449)</southSize><eastPos>(0.6094, 0.4814)</eastPos><eastSize>(0.0547, 0.0410)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/WomanB/eyeL_brown</tex><southPos>(0.5693, 0.4814)</southPos><southSize>(0.0840, 0.0449)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li><li><key>hazel</key><label>hazel</label><weight>2</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/WomanB/eyeR_hazel</tex><southPos>(0.4395, 0.4814)</southPos><southSize>(0.0820, 0.0449)</southSize><eastPos>(0.6094, 0.4814)</eastPos><eastSize>(0.0547, 0.0410)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/WomanB/eyeL_hazel</tex><southPos>(0.5693, 0.4814)</southPos><southSize>(0.0840, 0.0449)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li><li><key>grey</key><label>grey</label><weight>1.5</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/WomanB/eyeR_grey</tex><southPos>(0.4395, 0.4814)</southPos><southSize>(0.0820, 0.0449)</southSize><eastPos>(0.6094, 0.4814)</eastPos><eastSize>(0.0547, 0.0410)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/WomanB/eyeL_grey</tex><southPos>(0.5693, 0.4814)</southPos><southSize>(0.0840, 0.0449)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li><li><key>green</key><label>green</label><weight>1</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/WomanB/eyeR_green</tex><southPos>(0.4395, 0.4814)</southPos><southSize>(0.0820, 0.0449)</southSize><eastPos>(0.6094, 0.4814)</eastPos><eastSize>(0.0547, 0.0410)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/WomanB/eyeL_green</tex><southPos>(0.5693, 0.4814)</southPos><southSize>(0.0840, 0.0449)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li><li><key>blue</key><label>blue</label><weight>1.5</weight><parts><li><kind>EyeRight</kind><tex>RM_Faces/People/WomanB/eyeR_blue</tex><southPos>(0.4395, 0.4814)</southPos><southSize>(0.0820, 0.0449)</southSize><eastPos>(0.6094, 0.4814)</eastPos><eastSize>(0.0547, 0.0410)</eastSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li><li><kind>EyeLeft</kind><tex>RM_Faces/People/WomanB/eyeL_blue</tex><southPos>(0.5693, 0.4814)</southPos><southSize>(0.0840, 0.0449)</southSize><shader>Cutout</shader><own>true</own><layer>57.2</layer><grows>false</grows></li></parts></li></options></li></slots>
+  </RM_Faces.RM_FaceDef>
+  <HairDef>
+    <defName>RM_Hair_Swept</defName>
+    <label>swept back</label>
+    <styleGender>Any</styleGender>
+    <texPath>RM_Faces/Hair/Swept</texPath>
+  </HairDef>
+  <HairDef>
+    <defName>RM_Hair_Loose</defName>
+    <label>loose</label>
+    <styleGender>Any</styleGender>
+    <texPath>RM_Faces/Hair/Loose</texPath>
+  </HairDef>
+  <HairDef>
+    <defName>RM_Hair_Locs</defName>
+    <label>locs</label>
+    <styleGender>Any</styleGender>
+    <texPath>RM_Faces/Hair/Locs</texPath>
+  </HairDef>
+  <BeardDef>
+    <defName>RM_Beard_Boxed</defName>
+    <label>boxed beard</label>
+    <styleGender>Male</styleGender>
+    <texPath>RM_Faces/Beards/Boxed</texPath>
+  </BeardDef>
+  <BeardDef>
+    <defName>RM_Beard_Full</defName>
+    <label>full beard</label>
+    <styleGender>Male</styleGender>
+    <texPath>RM_Faces/Beards/Full</texPath>
+  </BeardDef>
+  <BeardDef>
+    <defName>RM_Beard_Sides</defName>
+    <label>side whiskers</label>
+    <styleGender>Male</styleGender>
+    <styleTags>
+      <li>guy762Tag_Sideburns</li>
+    </styleTags>
+    <texPath>RM_Faces/Beards/Sides</texPath>
+  </BeardDef>
+</Defs>

@@ -1,6 +1,6 @@
 """hair_under_hats.py: hair under every hat, made by the very program of the game (PaintedClothes/Source/RM_HairPress.cs), to look at and to measure.
     python3 hair_under_hats.py <out.png> [hats: a word in their paths] [hairs: Long,Cloud,...]     each hairstyle under each hat from the front, the side and behind
-The test is selftest_hair_under_hats.py. The hairstyles: those of the mod Faces where a copy is on this machine, and the game's own (art/vanilla_art.py extract)."""
+The test is selftest_hair_under_hats.py. The hairstyles: those of the mod Faces where this clone holds its pictures, and the game's own (art/vanilla_art.py extract)."""
 import argparse
 import os
 import re
@@ -21,7 +21,7 @@ SRC = HERE.parents[2]
 MOD = SRC / "RimMandrake/PaintedClothes"
 VIEWS, S = ("south", "east", "north"), 512
 SETS = "RM_PaintedClothes/OnManChins/OnPaintedBodies/", "RM_PaintedClothes/OnManChins/", "RM_PaintedClothes/OnPaintedBodies/", "RM_PaintedClothes/", ""
-FACES = [Path.home() / "hansolo/runs/Faces-20261223T230420Z/mod/Faces/Textures/RM_Faces/Hair"]
+FACES = [SRC / "RimMandrake/Faces/Textures/RM_Faces/Hair"]
 GAME = Path("/mnt/d/ClaudeWork/rimmandrake/scratch/vanilla_tex/ludeon.rimworld.core")
 GAMES = "Afro", "Bob", "Bowlcut", "Bravo", "Burgundy", "Cleopatra", "Curly", "Cute", "Decent", "Flowy", "Princess", "Long", "Elder", "Braidbun", "Wavy", "Shaved", "Mop", "Topdog"
 CLOSED, MADE = "RimMandrake.PaintedClothes.ClosedHelmet", "RimMandrake.PaintedClothes.MadeForHeads"

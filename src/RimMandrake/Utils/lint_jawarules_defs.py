@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Offline lint of JawaRules (mandrake.rsw.jawarules): the XML it ships (the always-on hood node patch, the kept-hood marker) and the C# it
-compiles, plus the cross-file facts the hood rule leans on. The shared generic lint resolves only src/RimMandrake classes and expects Defs/,
+"""Offline lint of JawaRules (mandrake.rsw.jawarules): the XML it ships (the kit's records and patches) and the C# it
+compiles, plus the cross-file facts the robe and hood lean on. The shared generic lint resolves only src/RimMandrake classes and expects Defs/,
 so this tool carries its own checks:
 
-  jr-hood      the patch names classes that exist in this assembly, targets a GeneDef and a hood ThingDef that exist, the fallback node draws
-               below ordinary headgear (baseLayer 65 under 71 / 90), has the robe's colour, and its texture exists on disk; the kept-hood marker is a DefModExtension
-  jr-flags     the kernel's flag constants are the measured engine bits (Headgear 0x20, Clothes 0x40; the source comment cites them) and the C#
-               ApparelFlags is exactly Clothes | Headgear
+  jr-names     every JawaRules class that a def or a patch of the mod names exists in this assembly
+  jr-hood      the Armoury's Jawa robe and hood, which the patch puts on the kit's layers, exist, and so do those layers; no picture in the mod
+               lies at a path of the Armoury (the mod loaded later wins there, for everybody who wears the garment)
   jr-xenotype  the Jawa xenotype name the mod compares against is defined
   jr-labels    the world-label transpiler constants (0.3 / 0.6, 0.4 / 1.5, four lift hits) match the settings defaults the sliders start at
   jr-settings  each Scribe default equals its field initializer, key = field
@@ -46,7 +45,7 @@ def main(argv):
     E = lambda c, m: errs.append(f"ERROR {c}: {m}")
     W = lambda c, m: warns.append(f"WARN  {c}: {m}")
     I = lambda c, m: info.append(f"INFO  {c}: {m}")
-    cs = {os.path.relpath(p, base): LA.strip_cs(read(p)) for p in glob.glob(os.path.join(base, "*.cs")) + glob.glob(os.path.join(base, "Kernel", "*.cs"))}
+    cs = {os.path.relpath(p, base): LA.strip_cs(read(p)) for p in glob.glob(os.path.join(base, "*.cs")) + glob.glob(os.path.join(base, "Kernel", "*.cs")) + glob.glob(os.path.join(base, "Kit", "*.cs"))}
     compiled = set()
     for rel, t in cs.items():
         for n in re.findall(r"\b(?:public|internal)\s+(?:static\s+|abstract\s+|sealed\s+)*(?:class|enum|struct)\s+(\w+)", t):
@@ -60,13 +59,15 @@ def main(argv):
             E("jr-kernel", f"{rel} is not in JawaRules.csproj (compiles into nothing)")
     kern = cs[os.path.join("Kernel", "RSW_JawaRulesKernel.cs")]
 
-    # jr-hood
-    patch = os.path.join(mod, "Patches", "RSW_JawaHood.xml")
-    ptxt = read(patch)
-    root = ET.fromstring(ptxt.encode("utf-8"))
-    for m in re.finditer(r"(?:Class=\"|<workerClass>)(RimMandrake\.StarWars\.JawaRules\.\w+)", ptxt):
-        if m.group(1) not in compiled:
-            E("jr-hood", f"the patch names {m.group(1)}, which this assembly does not compile")
+    # jr-names
+    named = 0
+    for p in glob.glob(os.path.join(mod, "Defs", "**", "*.xml"), recursive=True) + glob.glob(os.path.join(mod, "Patches", "*.xml")):
+        for m in re.finditer(r"(?:Class=\"|>)(RimMandrake\.StarWars\.JawaRules\.\w+)(?=[\"<])", read(p)):
+            named += 1
+            if m.group(1) not in compiled:
+                E("jr-names", f"{os.path.relpath(p, mod)} names {m.group(1)}, which this assembly does not compile")
+    if not named:
+        E("jr-names", "no def and no patch names a JawaRules class: the check reads nothing")
     all_defs = {}
     for p in glob.glob(os.path.join(src_root, "RimStarWars", "**", "*.xml"), recursive=True):
         try:
@@ -77,32 +78,19 @@ def main(argv):
             n = d.findtext("defName")
             if n:
                 all_defs.setdefault(n.strip(), set()).add(d.tag)
-    gene = re.search(r'Defs/GeneDef\[defName="(\w+)"\]', ptxt).group(1)
-    hood = re.search(r'Defs/ThingDef\[defName="(\w+)"\]', ptxt).group(1)
-    if "GeneDef" not in all_defs.get(gene, ()):
-        E("jr-hood", f"the patch targets GeneDef {gene}, defined by no Defs folder")
-    if "ThingDef" not in all_defs.get(hood, ()):
-        E("jr-hood", f"the patch targets ThingDef {hood}, defined by no Defs folder")
-    layer = re.search(r"<baseLayer>(\d+)</baseLayer>", ptxt)
-    if not layer or int(layer.group(1)) >= 71:
-        E("jr-hood", f"the fallback hood's baseLayer {layer.group(1) if layer else '(none)'} must stay under ordinary headgear (71)")
-    if not root.findtext(".//renderNodeProperties/li/color"):
-        E("jr-hood", "the fallback hood names no color: the game draws the grey picture white on a Jawa with no hood on")
-    tex = re.search(r"<texPath>([^<]+)</texPath>", ptxt).group(1)
-    found = glob.glob(os.path.join(src_root, "RimStarWars", "*", "Textures", *tex.split("/")) + "*.png")
-    if not found:
-        E("jr-hood", f"the fallback hood texture {tex} exists in no Textures folder (a bare Jawa head, magenta)")
-    if "DefModExtension" not in cs["Patch_JawaHoodSwimming.cs"].split("class RSW_KeepHoodWhileSwimming")[1][:40]:
-        E("jr-hood", "RSW_KeepHoodWhileSwimming is not a DefModExtension")
-    # jr-flags
-    km = dict(re.findall(r"public const int Headgear = (0x[0-9A-Fa-f]+), Clothes = (0x[0-9A-Fa-f]+)", kern) and [("Headgear", re.search(r"Headgear = (0x[0-9A-Fa-f]+)", kern).group(1)), ("Clothes", re.search(r"Clothes = (0x[0-9A-Fa-f]+)", kern).group(1))])
-    swim_src = read(os.path.join(base, "Patch_JawaHoodSwimming.cs"))
-    if int(km.get("Headgear", "0"), 16) != 0x20 or int(km.get("Clothes", "0"), 16) != 0x40:
-        E("jr-flags", f"kernel flag bits {km} differ from the measured engine bits (Headgear 0x20, Clothes 0x40)")
-    if "Headgear 0x20" not in swim_src or "Clothes 0x40" not in swim_src:
-        W("jr-flags", "the source comment no longer cites the measured bits Headgear 0x20 / Clothes 0x40")
-    if "ApparelFlags = PawnRenderFlags.Clothes | PawnRenderFlags.Headgear" not in re.sub(r"\s+", " ", swim_src):
-        E("jr-flags", "JawaHoodRender.ApparelFlags is not Clothes | Headgear")
+    # jr-hood
+    ptxt = read(os.path.join(mod, "Patches", "RSW_JawaHood.xml"))
+    worn, layers = set(re.findall(r'defName="(\w+)"', ptxt)), set(re.findall(r"<layers><li>(\w+)</li></layers>", ptxt))
+    if not worn or not layers:
+        E("jr-hood", "RSW_JawaHood.xml puts no garment on a layer")
+    for kind, names in (("ThingDef", worn), ("ApparelLayerDef", layers)):
+        for n in sorted(names):
+            if kind not in all_defs.get(n, ()):
+                E("jr-hood", f"the patch names {kind} {n}, defined by no Defs folder")
+    arm, own = (os.path.join(src_root, "RimStarWars", m, "Textures") for m in ("Armoury", "JawaRules"))
+    for p in glob.glob(os.path.join(own, "**", "*.png"), recursive=True):
+        if os.path.exists(os.path.join(arm, os.path.relpath(p, own))):
+            E("jr-hood", f"{os.path.relpath(p, own)} lies at a path of the Armoury and hides the Armoury's picture")
     # jr-xenotype
     xeno = re.search(r'JawaXenotype = "(\w+)"', cs["JawaRules.cs"]).group(1)
     if "XenotypeDef" not in all_defs.get(xeno, ()):
@@ -154,9 +142,8 @@ def main(argv):
         E("jr-kernel", "the kernel imports Verse/RimWorld/UnityEngine/HarmonyLib (the fuzz build would break)")
     if "Kernel\\RSW_JawaRulesKernel.cs" not in csproj:
         E("jr-kernel", "JawaRules.csproj does not list Kernel\\RSW_JawaRulesKernel.cs")
-    for rel, need in (("Patch_JawaHoodSwimming.cs", "RSW_HoodKernel.Postfix("), ("PawnRenderNodeWorker_JawaHoodFallback.cs", "RSW_HoodKernel.FallbackDraws("),
-                      ("PawnRenderNodeWorker_JawaHoodFallback.cs", "RSW_HoodKernel.RealHoodIsDrawing("), ("JawaRules.cs", "RSW_RulesKernel.SowResult("),
-                      ("JawaRules.cs", "RSW_RulesKernel.NeedsPetName("), ("JawaRules.cs", "RSW_RulesKernel.ForceKind("), ("RSW_JawaRulesSettings.cs", "RSW_RulesKernel.Current(")):
+    for rel, need in (("JawaRules.cs", "RSW_RulesKernel.SowResult("), ("JawaRules.cs", "RSW_RulesKernel.BornJawa("), ("JawaRules.cs", "RSW_RulesKernel.NeedsPetName("),
+                      ("JawaRules.cs", "RSW_RulesKernel.ForceKind("), ("RSW_JawaRulesSettings.cs", "RSW_RulesKernel.Current(")):
         if need not in cs[rel]:
             E("jr-kernel", f"{rel} no longer calls {need}")
 
@@ -167,19 +154,19 @@ def main(argv):
 
 
 PLANTS = [
-    ("patch names a ghost class", "Patches/RSW_JawaHood.xml", "PawnRenderNodeWorker_JawaHoodFallback</workerClass>", "PawnRenderNodeWorker_JawaHoodFallbak</workerClass>"),
-    ("patch targets a ghost gene", "Patches/RSW_JawaHood.xml", 'Defs/GeneDef[defName="RSW_Jawa_Head_Plain"]/renderNodeProperties', 'Defs/GeneDef[defName="RSW_Jawa_Head_Plainn"]/renderNodeProperties'),
-    ("fallback hood over headgear", "Patches/RSW_JawaHood.xml", "<baseLayer>65</baseLayer>", "<baseLayer>80</baseLayer>"),
-    ("fallback texture ghost", "Patches/RSW_JawaHood.xml", "SWApparel/Robes/jawa/hood</texPath>", "SWApparel/Robes/jawa/hoodd</texPath>"),
-    ("kernel flag bits drift", "Source/Kernel/RSW_JawaRulesKernel.cs", "Headgear = 0x20, Clothes = 0x40", "Headgear = 0x40, Clothes = 0x20"),
-    ("apparel flags drift", "Source/Patch_JawaHoodSwimming.cs", "PawnRenderFlags.Clothes | PawnRenderFlags.Headgear;", "PawnRenderFlags.Clothes;"),
+    ("a patch names a ghost class", "Patches/RSW_JawaKit_GearKinds.xml", "JawaRules.RSW_JawaGearRule", "JawaRules.RSW_JawaGearRul"),
+    ("a def names a ghost class", "Defs/Kit/RSW_JawaKit_SecondHands.xml", "JawaRules.JobDriver_RSW_CallSecond", "JawaRules.JobDriver_RSW_CallSecondd"),
+    ("patch targets a ghost robe", "Patches/RSW_JawaHood.xml", 'Defs/ThingDef[defName="guy762_Robes_jawa"]', 'Defs/ThingDef[defName="guy762_Robes_jawaa"]'),
+    ("patch puts the hood on a ghost layer", "Patches/RSW_JawaHood.xml", "<li>RSW_JawaHoodLayer</li>", "<li>RSW_JawaHoodLayerr</li>"),
+    ("a picture hides the Armoury's", "Textures/SWApparel/Robes/jawa/hood.png", None, "png"),
     ("xenotype name drift", "Source/JawaRules.cs", 'JawaXenotype = "RSW_MandrakeJawa"', 'JawaXenotype = "RSW_MandrakeJawaa"'),
     ("label constant drift", "Source/JawaRules.cs", "public const float WantedAlpha = 0.6f;", "public const float WantedAlpha = 0.5f;"),
     ("lift hits drift", "Source/JawaRules.cs", "ExpectedHits = 4", "ExpectedHits = 3"),
-    ("settings default drift", "Source/RSW_JawaRulesSettings.cs", 'Scribe_Values.Look(ref swimHoodEnabled, "swimHoodEnabled", true);', 'Scribe_Values.Look(ref swimHoodEnabled, "swimHoodEnabled", false);'),
+    ("settings default drift", "Source/RSW_JawaRulesSettings.cs", 'Scribe_Values.Look(ref tooBigEnabled, "tooBigEnabled", true);', 'Scribe_Values.Look(ref tooBigEnabled, "tooBigEnabled", false);'),
     ("kernel imports Verse", "Source/Kernel/RSW_JawaRulesKernel.cs", "using System;", "using System;\nusing Verse;"),
     ("kernel missing from csproj", "Source/JawaRules.csproj", '<Compile Include="Kernel\\RSW_JawaRulesKernel.cs" />', ""),
-    ("postfix lost its kernel", "Source/Patch_JawaHoodSwimming.cs", "RSW_HoodKernel.Postfix(", "HoodKernelPostfix("),
+    ("sow rule lost its kernel", "Source/JawaRules.cs", "RSW_RulesKernel.SowResult(", "SowResult("),
+    ("kit file missing from csproj", "Source/JawaRules.csproj", '<Compile Include="Kit\\RSW_ToolRack.cs" />', ""),
 ]
 
 
@@ -199,11 +186,14 @@ def plant_check():
             dst = os.path.join(td, "RimStarWars")
             os.makedirs(dst)
             shutil.copytree(os.path.join(SRC, "RimStarWars", "JawaRules"), os.path.join(dst, "JawaRules"), ignore=shutil.ignore_patterns("__pycache__", "Assemblies", "bin", "obj", "SelfTest"))
-            # the defs and the one texture it leans on live in other mods: mirror just those
+            # the defs and the one picture folder it leans on live in other mods: mirror just those
             for other, sub in (("StarWarsRaces", "Defs"), ("Armoury", "Defs"), ("Armoury", os.path.join("Textures", "SWApparel", "Robes", "jawa"))):
                 shutil.copytree(os.path.join(SRC, "RimStarWars", other, sub), os.path.join(dst, other, sub), dirs_exist_ok=True)
             if name is not None:
                 f = os.path.join(dst, "JawaRules", rel)
+                if old is None:         # a file that must not be there
+                    os.makedirs(os.path.dirname(f), exist_ok=True); open(f, "w").write(new)
+                    old = new
                 t = open(f, encoding="utf-8").read()
                 if old not in t:
                     print("PLANT TARGET NOT FOUND:", name)

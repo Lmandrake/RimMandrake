@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The head tilt is a subworker on the game's own Head node (hair, hats and our parts are its children), and one on
+       Body for machines whose face is on the body. A list another mod already made is added to, never replaced. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Head"]/subworkerClasses</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Head"]/subworkerClasses</xpath>
+      <value><li>RM_Faces.RM_HeadActSubWorker</li></value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Head"]</xpath>
+      <value><subworkerClasses><li>RM_Faces.RM_HeadActSubWorker</li></subworkerClasses></value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Body"]/subworkerClasses</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Body"]/subworkerClasses</xpath>
+      <value><li>RM_Faces.RM_BodyActSubWorker</li></value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Body"]</xpath>
+      <value><subworkerClasses><li>RM_Faces.RM_BodyActSubWorker</li></subworkerClasses></value>
+    </nomatch>
+  </Operation>
+  <!-- A deep fringe of the game on a painted head, when our hair is switched off. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]//li[nodeClass="PawnRenderNode_Hair"]/subworkerClasses</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]//li[nodeClass="PawnRenderNode_Hair"]/subworkerClasses</xpath>
+      <value><li>RM_Faces.RM_FringeSubWorker</li></value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]//li[nodeClass="PawnRenderNode_Hair"]</xpath>
+      <value><subworkerClasses><li>RM_Faces.RM_FringeSubWorker</li></subworkerClasses></value>
+    </nomatch>
+  </Operation>
+  <!-- Mechanoids are drawn by the Misc tree. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnRenderTreeDef[defName="Misc"]/root/children/li[tagDef="Body"]/subworkerClasses</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Misc"]/root/children/li[tagDef="Body"]/subworkerClasses</xpath>
+      <value><li>RM_Faces.RM_BodyActSubWorker</li></value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Misc"]/root/children/li[tagDef="Body"]</xpath>
+      <value><subworkerClasses><li>RM_Faces.RM_BodyActSubWorker</li></subworkerClasses></value>
+    </nomatch>
+  </Operation>
+  <!-- Headgear is moved on a head whose eyes sit higher or further out than a man's (a record's hatSouth, hatEast). -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Head"]/children/li[tagDef="ApparelHead"]/subworkerClasses</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Head"]/children/li[tagDef="ApparelHead"]/subworkerClasses</xpath>
+      <value><li>RM_Faces.RM_HatSubWorker</li></value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Head"]/children/li[tagDef="ApparelHead"]</xpath>
+      <value><subworkerClasses><li>RM_Faces.RM_HatSubWorker</li></subworkerClasses></value>
+    </nomatch>
+  </Operation>
+</Patch>

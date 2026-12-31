@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RSW_JawaKit_CutForSmall>made for a Jawa, and nobody else can wear it</RSW_JawaKit_CutForSmall>
+  <RSW_JawaKit_RackTooSmall>its frame is cut for a small body, no bigger than a Jawa's or a child's</RSW_JawaKit_RackTooSmall>
+  <RSW_TooBig_Gun>The gun is too big for one small person</RSW_TooBig_Gun>
+  <RSW_TooBig_HeavyGun>The weapon is too heavy for one small person and is set down before each shot</RSW_TooBig_HeavyGun>
+  <RSW_Second_Need>The gun is too big for one: it needs a second pair of hands</RSW_Second_Need>
+  <RSW_Second_NeedHeavy>The weapon is too heavy for one. It is set down before each shot, and aiming takes twice as long until a second pair of hands steadies it.</RSW_Second_NeedHeavy>
+  <RSW_Second_With>{0} steadies the gun</RSW_Second_With>
+  <RSW_Second_Coming>{0} is coming to steady the gun</RSW_Second_Coming>
+  <RSW_TooBig_Armour>Armour made for a tall person</RSW_TooBig_Armour>
+  <RSW_Second_Call>Second</RSW_Second_Call>
+  <RSW_Second_CallDesc>Pick somebody to steady this gun. The second follows and does not shoot. While the second stands beside the shooter, the gun aims at its normal speed and throws nobody back.</RSW_Second_CallDesc>
+  <RSW_Second_Release>Release {0}</RSW_Second_Release>
+  <RSW_Second_ReleaseDesc>Stop the second from steadying this gun. A colonist stays drafted and goes back to work only when you undraft them. A droid goes back to its work at once. Without a second, the gun takes longer to aim.</RSW_Second_ReleaseDesc>
+  <RSW_Second_Report>steadying the gun of {0}</RSW_Second_Report>
+  <RSW_Second_NoOrders>{0} is helping of its own will and takes no orders meanwhile.</RSW_Second_NoOrders>
+  <RSW_Rack_TakeApart>Take {0} apart here</RSW_Rack_TakeApart>
+  <RSW_Rack_Drop>Drop the rack</RSW_Rack_Drop>
+  <RSW_Rack_DropDesc>Slip out of the straps at once and leave the tool rack standing here. Its wearer is quick again, and anybody small enough can put it back on.</RSW_Rack_DropDesc>
+  <RSW_Load_NoHands>Too heavy for one small person, and no free hands are in reach</RSW_Load_NoHands>
+  <RSW_Load_TooHeavyForTwo>Too heavy even for two</RSW_Load_TooHeavyForTwo>
+  <RSW_Load_OutsideArea>Too heavy for one small person, and those with free hands are not allowed to go there</RSW_Load_OutsideArea>
+  <RSW_Load_NotAllowed>one of the two is not allowed to go there</RSW_Load_NotAllowed>
+  <RSW_Load_NoPlace>no storage takes it</RSW_Load_NoPlace>
+  <RSW_Load_OrderAlone>Order a Jawa to haul it: if no second can come to help, he drags it alone, slowly</RSW_Load_OrderAlone>
+  <RSW_Load_Drag>Drags {0} alone, too heavy for one small person</RSW_Load_Drag>
+  <RSW_Load_Taken>somebody else is already busy with it</RSW_Load_Taken>
+  <RSW_Load_Calling>calling a second for {0}</RSW_Load_Calling>
+  <RSW_Load_With>carrying {0} with {1}</RSW_Load_With>
+  <RSW_Load_Lead>Carries it with {0}</RSW_Load_Lead>
+  <RSW_Load_Coming>{0} is coming to help</RSW_Load_Coming>
+  <RSW_Load_Together>Carry {0} together</RSW_Load_Together>
+  <RSW_Load_Speed>Carrying a load with {0}, at the speed of the slower one</RSW_Load_Speed>
+</LanguageData>

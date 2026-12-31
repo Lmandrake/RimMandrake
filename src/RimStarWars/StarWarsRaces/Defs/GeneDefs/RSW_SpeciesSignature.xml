@@ -33,7 +33,7 @@
     <label>ultraviolet vision</label>
     <labelShortAdj>UV-sighted</labelShortAdj>
     <description>Carriers of this gene see into the ultraviolet as well as the visible spectrum. Colours and detail that other eyes miss are plain to them, so their sight is sharper than a baseline human's. This is not dark vision: with no light to see by, they are as blind as anyone.</description>
-    <iconPath>UI/Icons/Genes/Gene_GrayEyes</iconPath>
+    <iconPath>UI/Icons/Genes/RSW_UltravioletVision</iconPath>
     <displayCategory>Miscellaneous</displayCategory>
     <displayOrderInCategory>62</displayOrderInCategory>
     <capMods>
@@ -50,8 +50,8 @@
     <defName>RSW_AntioxRespiration</defName>
     <label>antiox respiration</label>
     <labelShortAdj>antiox-breathing</labelShortAdj>
-    <description>Oxygen is poison to carriers of this gene. Away from their homeworld they breathe only through an antiox mask that strips oxygen from the air and feeds them a filtered mix. The same filter keeps out tox gas and rot stink, and blunts environmental toxins.</description>
-    <iconPath>UI/Icons/Genes/Gene_PartialToxicityResistance</iconPath>
+    <description>Oxygen is poison to the people who carry this gene, so away from their homeworld they live behind an antiox mask that strips it out of the air. They see to that themselves. A colony has no mask to make for them, and ordinary air does them no harm. Behind that filter tox gas does not burn their eyes or lungs, and the stink of rot does not trouble them. Both still get through in part. Tox gas, fallout and polluted ground poison them half as fast as others, and a long stay among rotting corpses can still give them lung rot. Do not leave them standing in it.</description>
+    <iconPath>UI/Icons/Genes/RSW_AntioxRespiration</iconPath>
     <displayCategory>ResistanceAndWeakness</displayCategory>
     <displayOrderInCategory>25</displayOrderInCategory>
     <immuneToToxGasExposure>true</immuneToToxGasExposure>
@@ -72,8 +72,8 @@
     <defName>RSW_LightAbsorbingFur</defName>
     <label>light-absorbing fur</label>
     <labelShortAdj>shadow-furred</labelShortAdj>
-    <description>Carriers of this gene have fur that absorbs visible light, so out of direct sunlight they read as little more than a shadow. Under a roof or at night, animals notice them late when they hunt and melee attackers struggle to land a blow. In open daylight the effect is lost.</description>
-    <iconPath>UI/Icons/Genes/Gene_Furskin</iconPath>
+    <description>Carriers of this gene have fur that drinks in visible light, so out of the sun they look like little more than a shadow. Under a roof or at night, the animals they hunt are less likely to turn on them, and they dodge blows in close fighting a little more often. In open daylight both gains are lost. The fur does not hide them from enemies or from gunfire.</description>
+    <iconPath>UI/Icons/Genes/RSW_LightAbsorbingFur</iconPath>
     <displayCategory>Miscellaneous</displayCategory>
     <displayOrderInCategory>63</displayOrderInCategory>
     <statOffsets>

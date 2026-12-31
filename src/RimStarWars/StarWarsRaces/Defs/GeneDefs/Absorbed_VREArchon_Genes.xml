@@ -19,7 +19,7 @@
       <li>AG_Gestation</li>
       <li>AG_Fertility</li>
     </exclusionTags>
-    <description>Carriers of this gene develop a child during pregnancy much faster. Pregnancy lasts 3 bimesters - 12 days.</description>
+    <description>Carriers of this gene have short pregnancies. All three trimesters go by half again as fast, so a pregnancy lasts about 12 days instead of the usual 18. That leaves less time to get ready for the child.</description>
     <iconPath>UI/Icons/Genes/Gene_PregnancyShort</iconPath>
     <displayCategory>Reproduction</displayCategory>
     <displayOrderInCategory>115.3</displayOrderInCategory>

@@ -110,7 +110,7 @@ def _declared_genes():
     with open(path, "r", encoding="utf-8") as f:
         xml = f.read()
     m = re.search(r"<genes>(.*?)</genes>", xml, re.S)
-    return re.findall(r"<li>\s*([A-Za-z0-9_]+)\s*</li>", m.group(1)) if m else []
+    return re.findall(r"<li(?:\s[^>]*)?>\s*([A-Za-z0-9_]+)\s*</li>", m.group(1)) if m else []
 
 
 def _spawn_pawn_forced_xenotype(t, kind_def, xenotype, count=1):

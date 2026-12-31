@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every number is a first number for the later normalization (concept/TOOL_RACK.md). -->
+<Defs>
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_ToolRack</defName>
+    <label>walking tool rack</label>
+    <description>An arch of old pipe that a Jawa straps on his back, hung with tools, cable, a lantern and a bed roll. With it he carries about twice as much (a small body gets half of the gain listed below), builds and mends faster, and can take a machine or a piece of metal gear apart where it lies. A night on the ground does not trouble him, for he has his own roll. The price is his legs: he walks slowly and is worse at dodging a blow, so it is no thing to wear to a fight. Only a small body fits the straps, and nobody puts it on until told to.</description>
+    <graphicData>
+      <texPath>RSW_JawaKit/Item/Rack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8, 0.8)</drawSize>
+    </graphicData>
+    <thingCategories><li>Apparel</li></thingCategories>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <recipeUsers Inherit="False">
+        <li>CraftingSpot</li>
+      </recipeUsers>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToMake>6000</WorkToMake>
+      <Mass>9</Mass>
+      <EquipDelay>6</EquipDelay>
+    </statBases>
+    <tickerType>Normal</tickerType>
+    <comps>
+      <li Class="RimMandrake.StarWars.JawaRules.CompProperties_RSW_RackLantern" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(217,160,82,0)</glowColor>
+      </li>
+    </comps>
+    <equippedStatOffsets>
+      <!-- The game multiplies a worn carrying gain by the size of the body: a Jawa of 0.5 gets 40 of these 80. -->
+      <CarryingCapacity>80</CarryingCapacity>
+      <ConstructionSpeed>0.25</ConstructionSpeed>
+      <GeneralLaborSpeed>0.15</GeneralLaborSpeed>
+      <MoveSpeed>-0.6</MoveSpeed>
+      <MeleeDodgeChance>-5</MeleeDodgeChance>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>Waist</li></bodyPartGroups>
+      <layers><li>Belt</li></layers>
+    </apparel>
+    <modExtensions>
+      <li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Rack</kind></li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

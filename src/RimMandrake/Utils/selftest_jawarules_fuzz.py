@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """Approach B fuzz of the JawaRules kernel (src/RimStarWars/JawaRules/Source/Kernel/RSW_JawaRulesKernel.cs), no game.
 
-Seeded fuzz with explicit invariants: the swim-hood postfix and the always-on fallback hood against a fake render engine (flag masking, headgear
-visibility, other gates) so a swimming Jawa keeps its real hood, nothing else changes, and the fallback draws exactly when the real hood will not
-(hood); the no-sow / relations / pet-name / pawn-kind-redress gates on evolving pawn populations (rules). Built through winbuild.stage_build
+Seeded fuzz with explicit invariants: the no-sow / relations / pet-name / pawn-kind-redress gates on evolving pawn populations (rules). Built through winbuild.stage_build
 (dotnet.exe is Windows-native), then run.
 
-    python3 src/RimMandrake/Utils/selftest_jawarules_fuzz.py [--fuzz-scale F] [--fuzz-seed N] [--fuzz-only hood|rules]
+    python3 src/RimMandrake/Utils/selftest_jawarules_fuzz.py [--fuzz-scale F] [--fuzz-seed N] [--fuzz-only rules]
 
 A failing case is shrunk and printed as `family seed N: message | actions`; --fuzz-seed N replays it.
 """

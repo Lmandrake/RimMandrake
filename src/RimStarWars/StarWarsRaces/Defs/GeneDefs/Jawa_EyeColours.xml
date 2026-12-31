@@ -98,8 +98,8 @@
     <defName>RSW_Jawa_Eyes_HugeOrange</defName>
     <label>orange huge eyes</label>
     <labelShortAdj>big-eyed</labelShortAdj>
-    <description>Carriers of this gene have huge orange eyes that catch the light in the dark.</description>
-    <iconPath>UI/Icons/Genes/Gene_BigYellowEyes</iconPath>
+    <description>Carriers of this gene have huge orange eyes that glow by themselves, like two small lamps under a hood. You can see them in full darkness, and the colour helps to tell one Jawa from another. The glow is only for looks: it does not light a room or help them see in the dark.</description>
+    <iconPath>UI/Icons/Genes/RSW_Jawa_Eyes_HugeOrange</iconPath>
     <displayOrderInCategory>1775</displayOrderInCategory>
     <renderNodeProperties>
       <li Class="PawnRenderNodeProperties_Eye">
@@ -145,8 +145,8 @@
     <defName>RSW_Jawa_Eyes_HugeAmber</defName>
     <label>amber huge eyes</label>
     <labelShortAdj>big-eyed</labelShortAdj>
-    <description>Carriers of this gene have huge amber eyes, deep and slow to blink.</description>
-    <iconPath>UI/Icons/Genes/Gene_BigYellowEyes</iconPath>
+    <description>Carriers of this gene have huge amber eyes, a warm gold that glows steadily and never blinks. They show in full darkness, and they are yellower than the orange kind, which helps to tell one Jawa from another. The glow is only for looks: it does not light a room or help them see in the dark.</description>
+    <iconPath>UI/Icons/Genes/RSW_Jawa_Eyes_HugeAmber</iconPath>
     <displayOrderInCategory>1776</displayOrderInCategory>
     <renderNodeProperties>
       <li Class="PawnRenderNodeProperties_Eye">

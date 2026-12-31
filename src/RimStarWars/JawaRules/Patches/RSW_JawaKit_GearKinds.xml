@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Garments that the kit would sort wrongly by their layers and body parts. Under: nothing shows. Belt: pouches. -->
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_WarVeil"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Apparel_WarVeil"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Under</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_Broadwrap"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Apparel_Broadwrap"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Under</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_Headwrap"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Apparel_Headwrap"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Under</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_HatHood"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Apparel_HatHood"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Under</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_CeremonialCultistMask"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Apparel_CeremonialCultistMask"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Under</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_Bandolier"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Apparel_Bandolier"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Under</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_BodyStrap"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Apparel_BodyStrap"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Under</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_AirwireHeadset"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Apparel_AirwireHeadset"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Under</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_ArrayHeadset"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Apparel_ArrayHeadset"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Under</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_IntegratorHeadset"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Apparel_IntegratorHeadset"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Under</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_Gunlink"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Apparel_Gunlink"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Under</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_Collar"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Apparel_Collar"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Under</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_Sash"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Apparel_Sash"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Under</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_PsychicInsanityLance"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Apparel_PsychicInsanityLance"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Belt</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_PsychicShockLance"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Apparel_PsychicShockLance"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Belt</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_ShardPsychicInsanityLance"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Apparel_ShardPsychicInsanityLance"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Belt</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_ShardPsychicShockLance"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Apparel_ShardPsychicShockLance"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Belt</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Apparel_BiomutationLance"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="Apparel_BiomutationLance"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Belt</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="OrbitalTargeterBombardment"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="OrbitalTargeterBombardment"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Belt</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="OrbitalTargeterPowerBeam"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="OrbitalTargeterPowerBeam"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Belt</kind></li></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="OrbitalTargeterMechCluster"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="OrbitalTargeterMechCluster"]</xpath>
+      <value><li Class="RimMandrake.StarWars.JawaRules.RSW_JawaGearRule"><kind>Belt</kind></li></value>
+    </match>
+  </Operation>
+</Patch>

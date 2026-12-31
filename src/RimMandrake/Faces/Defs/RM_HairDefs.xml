@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- written by tools/hair_make.py -->
+  <HairDef>
+    <defName>RM_Hair_Crop</defName>
+    <label>cropped</label>
+    <styleGender>Any</styleGender>
+    <texPath>RM_Faces/Hair/Crop</texPath>
+  </HairDef>
+  <HairDef>
+    <defName>RM_Hair_Tousled</defName>
+    <label>tousled</label>
+    <styleGender>Any</styleGender>
+    <texPath>RM_Faces/Hair/Tousled</texPath>
+  </HairDef>
+  <HairDef>
+    <defName>RM_Hair_Curls</defName>
+    <label>round curls</label>
+    <styleGender>Any</styleGender>
+    <texPath>RM_Faces/Hair/Curls</texPath>
+  </HairDef>
+  <HairDef>
+    <defName>RM_Hair_Shag</defName>
+    <label>layered shag</label>
+    <styleGender>Any</styleGender>
+    <texPath>RM_Faces/Hair/Shag</texPath>
+  </HairDef>
+  <HairDef>
+    <defName>RM_Hair_Cloud</defName>
+    <label>cloud</label>
+    <styleGender>Any</styleGender>
+    <texPath>RM_Faces/Hair/Cloud</texPath>
+  </HairDef>
+  <HairDef>
+    <defName>RM_Hair_Long</defName>
+    <label>long, parted</label>
+    <styleGender>Any</styleGender>
+    <texPath>RM_Faces/Hair/Long</texPath>
+  </HairDef>
+  <HairDef>
+    <defName>RM_Hair_Tail</defName>
+    <label>tied tail</label>
+    <styleGender>Any</styleGender>
+    <texPath>RM_Faces/Hair/Tail</texPath>
+  </HairDef>
+  <HairDef>
+    <defName>RM_Hair_Bun</defName>
+    <label>loose bun</label>
+    <styleGender>Female</styleGender>
+    <texPath>RM_Faces/Hair/Bun</texPath>
+  </HairDef>
+  <HairDef>
+    <defName>RM_Hair_Braid</defName>
+    <label>heavy braid</label>
+    <styleGender>Female</styleGender>
+    <texPath>RM_Faces/Hair/Braid</texPath>
+  </HairDef>
+  <HairDef>
+    <defName>RM_Hair_Rows</defName>
+    <label>cornrows</label>
+    <styleGender>Any</styleGender>
+    <texPath>RM_Faces/Hair/Rows</texPath>
+  </HairDef>
+  <HairDef>
+    <defName>RM_Hair_Mohawk</defName>
+    <label>natural mohawk</label>
+    <styleGender>Any</styleGender>
+    <texPath>RM_Faces/Hair/Mohawk</texPath>
+  </HairDef>
+  <HairDef>
+    <defName>RM_Hair_Topknot</defName>
+    <label>topknot</label>
+    <styleGender>Any</styleGender>
+    <texPath>RM_Faces/Hair/Topknot</texPath>
+  </HairDef>
+  <HairDef>
+    <defName>RM_Hair_Twists</defName>
+    <label>twists</label>
+    <styleGender>Any</styleGender>
+    <texPath>RM_Faces/Hair/Twists</texPath>
+  </HairDef>
+</Defs>

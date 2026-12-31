@@ -7,7 +7,7 @@
     <defName>RSW_Tusken_Masked</defName>
     <label>sand-wrapped</label>
     <labelShortAdj>sand-wrapped</labelShortAdj>
-    <description>Carriers are wrapped and masked from birth to death, and never take the wraps or the mask off before an outsider.</description>
+    <description>Carriers are wrapped in rough desert cloth and masked from birth to death. A man's mask has round metal eyepieces and a metal mouthpiece. A woman looks out through the slit of a riveted metal visor, under a pale hood. A child wears a plain stitched hood with one dark slit for the eyes. They never take the wraps or the mask off before an outsider. A shirt, trousers or an ordinary hat goes on beneath and does not show. A coat or a pack worn over everything does.</description>
     <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Tusken</iconPath>
     <displayCategory>RSW_SWparts_Category</displayCategory>
     <displayOrderInCategory>802</displayOrderInCategory>

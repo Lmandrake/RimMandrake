@@ -50,9 +50,12 @@ namespace RimMandrake.StarWars.JawaRules
         // false — raids, quests, faction rosters and KCSG dungeon layouts alike.
         public static bool pawnKindRedressFixEnabled = true;
 
-        // JAWA_SWIM_HOOD_KEEP_1: keep the worn Jawa hood drawn while swimming
-        // (Patch_ApparelHead_CanDrawNow_SwimHood). Read every frame; no restart.
-        public static bool swimHoodEnabled = true;
+        // How Jawas look (Source/Kit). Each one off still leaves a Jawa in robe and hood.
+        public static bool kitGearShown = true;
+        public static bool kitBigLights = true;
+        public static bool kitClanApart = true;
+        public static bool kitBornDressed = true;
+        public static bool tooBigEnabled = true;
 
         public static bool worldLabelAlphaBoostEnabled = true;
         public static float worldLabelAlpha = 0.6f;
@@ -66,7 +69,11 @@ namespace RimMandrake.StarWars.JawaRules
             Scribe_Values.Look(ref droidRelationsEnabled, "droidRelationsEnabled", true);
             Scribe_Values.Look(ref petNamesEnabled, "petNamesEnabled", true);
             Scribe_Values.Look(ref pawnKindRedressFixEnabled, "pawnKindRedressFixEnabled", true);
-            Scribe_Values.Look(ref swimHoodEnabled, "swimHoodEnabled", true);
+            Scribe_Values.Look(ref kitGearShown, "kitGearShown", true);
+            Scribe_Values.Look(ref kitBigLights, "kitBigLights", true);
+            Scribe_Values.Look(ref kitClanApart, "kitClanApart", true);
+            Scribe_Values.Look(ref kitBornDressed, "kitBornDressed", true);
+            Scribe_Values.Look(ref tooBigEnabled, "tooBigEnabled", true);
             Scribe_Values.Look(ref worldLabelAlphaBoostEnabled, "worldLabelAlphaBoostEnabled", true);
             Scribe_Values.Look(ref worldLabelAlpha, "worldLabelAlpha", 0.6f);
             Scribe_Values.Look(ref worldLabelLiftEnabled, "worldLabelLiftEnabled", true);
@@ -132,8 +139,8 @@ namespace RimMandrake.StarWars.JawaRules
             list.Label((tagOverride ?? RimMandrake.Shared.SettingsKitCore.ScopeTag(scope)) + (tagOverride != null
                 ? " changes take effect the next time the game starts or a save loads"
                 : scope == RimMandrake.Shared.SettingScope.NewMapsOnly ? " changes only affect maps or worlds generated afterwards"
-                : scope == RimMandrake.Shared.SettingScope.NextPulse ? " changes apply the next time it is rolled or offered"
-                : " changes apply to what is on the map now"));
+                : scope == RimMandrake.Shared.SettingScope.NextPulse ? " changes apply to people, droids and animals that are created, tamed, born or brought back into play afterwards"
+                : " changes count in the game you are playing, with no restart. A rule about new arrivals counts only for those who arrive afterwards"));
             RimMandrake.Shared.SettingsKitDrawer.ResetButton(list, () => ResetFields(names));
             return true;
         }
@@ -141,58 +148,79 @@ namespace RimMandrake.StarWars.JawaRules
         private static Vector2 scrollPos;
         private static float viewHeight = 400f;
 
+        private static int drawnWith = -1;
+
+        /// <summary>The game keeps pictures of its people. When a switch that changes how a Jawa is drawn differs from the last look here, by a click, by a
+        /// reset or by the test floor, they are all drawn anew.</summary>
+        public static void RedrawIfChanged()
+        {
+            int now = (kitGearShown ? 1 : 0) + (kitBigLights ? 2 : 0);
+            if (drawnWith >= 0 && drawnWith != now && Current.ProgramState == ProgramState.Playing) JawaKit.RedrawAll();
+            drawnWith = now;
+        }
+
         public void DoWindowContents(Rect inRect)
         {
+            RedrawIfChanged();
             Rect view = new Rect(0f, 0f, inRect.width - 16f, Mathf.Max(viewHeight, inRect.height));
             Widgets.BeginScrollView(inRect, ref scrollPos, view);
             Listing_Standard list = new Listing_Standard { ColumnWidth = view.width, maxOneColumn = true };
             list.Begin(view);
             searchQuery = RimMandrake.Shared.SettingsKitDrawer.SearchBox(list, searchQuery);
 
-            if (Group(list, "Colony rules", RimMandrake.Shared.SettingScope.Now, new[] { "sowBanEnabled", "swimHoodEnabled" }))
+            if (Group(list, "Colony rules", RimMandrake.Shared.SettingScope.Now, new[] { "sowBanEnabled" }))
             {
                 list.CheckboxLabeled("Jawa may not sow", ref sowBanEnabled,
                     "Jawa colonists skip planting in grow zones and hydroponics basins (they still "
                   + "harvest, cut plants and chop trees). Off: they sow like anyone else.");
-                list.CheckboxLabeled("Jawa keep their hood while swimming", ref swimHoodEnabled,
-                    "Vanilla hides all clothing and headgear on a swimming pawn. On: a worn Jawa "
-                  + "hood stays drawn on the swimmer's head. Off: vanilla, and the smaller "
-                  + "built-in fallback hood shows instead.");
                 list.GapLine();
             }
 
-            if (Group(list, "Pawn and animal generation fixes", RimMandrake.Shared.SettingScope.NextPulse, new[] { "droidRelationsEnabled", "petNamesEnabled", "pawnKindRedressFixEnabled" }))
+            if (Group(list, "Small bodies", RimMandrake.Shared.SettingScope.Now, new[] { "tooBigEnabled" }))
             {
-                list.CheckboxLabeled("Humanlike droids get a relations tracker", ref droidRelationsEnabled,
-                    "Fixes a vanilla gap where humanlike droid races generate with no relations "
-                  + "tracker and anything reaching for it throws. Off: droids generate exactly as "
-                  + "they did before this mod.");
-                list.CheckboxLabeled("Tamed/newborn animals draw names from their race", ref petNamesEnabled,
-                    "Off: animals fall back to vanilla's numeric names (\"Dromedary 1\") instead of "
-                  + "their race's name generator.");
-                list.CheckboxLabeled("Fix recycled-pawn kind mismatches", ref pawnKindRedressFixEnabled,
-                    "KCSG_PAWNKIND_COLONIST_FALLBACK_1: RimWorld can silently hand back a recycled "
-                  + "world pawn (usually a vanilla Colonist/Baseliner) instead of the pawn kind a "
-                  + "raid, quest, faction or dungeon layout asked for, when a Humanoid Alien Races "
-                  + "compatibility patch blocks the engine's own kind correction. Off: vanilla "
-                  + "behaviour, including the mismatch.");
+                list.CheckboxLabeled("Guns and armour can be too big", ref tooBigEnabled,
+                    "On: a small person alone with a gun that is too big aims slowly, and a long gun also throws the shooter back a step. A second pair of hands beside the shooter cures both. Heavy armour slows a small wearer. A load too heavy for one small person waits until a second can help carry it. Off: size costs nothing.");
+                list.GapLine();
+            }
+
+            if (Group(list, "How Jawas look", RimMandrake.Shared.SettingScope.Now, new[] { "kitGearShown", "kitBigLights", "kitClanApart", "kitBornDressed" }))
+            {
+                list.CheckboxLabeled("Show what a Jawa wears", ref kitGearShown,
+                    "On: hats and helmets sit on the hood, armour is strapped on outside, and packs and belts show. Off: a Jawa shows only his robe, his hood and his own things.");
+                list.CheckboxLabeled("Larger lights from afar", ref kitBigLights,
+                    "On: the two lights under the hood grow to twice their size as you zoom out, so you can still see them. Off: they always keep their true size.");
+                list.CheckboxLabeled("No two clan mates look the same", ref kitClanApart,
+                    "On: no two Jawas of your colony have the same cloth and hood while a free pair is left. Off: newcomers keep what they came with.");
+                list.CheckboxLabeled("Jawas arrive in robe and hood", ref kitBornDressed,
+                    "On: every new Jawa arrives with a real robe and hood. Off: some arrive without, and are drawn in rags until they get them.");
+                list.GapLine();
+            }
+
+            if (Group(list, "Fixes for droids, animals and arrivals", RimMandrake.Shared.SettingScope.NextPulse, new[] { "droidRelationsEnabled", "petNamesEnabled", "pawnKindRedressFixEnabled" }))
+            {
+                list.CheckboxLabeled("Humanlike droids can have social relations", ref droidRelationsEnabled,
+                    "The base game keeps a record of social relations only for creatures of flesh, so humanlike droids are created without one, and anything that looks for it can cause an error. On: each new humanlike droid gets that record. Off: new droids are created without it, and the errors can return.");
+                list.CheckboxLabeled("Tamed and newborn animals get real names", ref petNamesEnabled,
+                    "On: an animal that is tamed or born in your colony gets a proper name, if its kind has a list of names. A name that you gave is never changed. Off: it gets its kind and a number, such as \"Dromedary 1\".");
+                list.CheckboxLabeled("Correct people who arrive as the wrong kind", ref pawnKindRedressFixEnabled,
+                    "To fill a raid, a quest, a faction or a dungeon, the game sometimes reuses a person who already exists in the world. That person can arrive as the wrong kind, usually an ordinary colonist in place of the fighter that was asked for. On: they are changed to the right kind and, with Biotech, to the xenotype their faction calls for. Off: the wrong person can still turn up.");
                 list.GapLine();
             }
 
             if (Group(list, "World map labels", RimMandrake.Shared.SettingScope.Now, new[] { "worldLabelAlphaBoostEnabled", "worldLabelAlpha", "worldLabelLiftEnabled", "worldLabelLift" }))
             {
-                list.CheckboxLabeled("Boost world feature label opacity", ref worldLabelAlphaBoostEnabled,
-                    "The italic region/sea/range names printed on the planet map. Off: vanilla's "
-                  + "faint 0.30 opacity.");
+                list.CheckboxLabeled("Make place names on the world map bolder", ref worldLabelAlphaBoostEnabled,
+                    "The names of regions, seas and mountain ranges printed across the planet map are faint in the unmodded game. On: they are drawn as strongly as the slider below says, where 1.00 is solid. Off: they keep the game's normal opacity of 0.30.");
                 list.Label("  Label opacity: " + worldLabelAlpha.ToString("0.00"));
                 worldLabelAlpha = list.Slider(worldLabelAlpha, 0.3f, 1f);
                 list.CheckboxLabeled("Lift world feature labels off the surface", ref worldLabelLiftEnabled,
-                    "Off: labels sit at vanilla's 0.4 height above the terrain, which can clip into it.");
+                    "On: the names on the planet map float higher above the ground, at the height set by the slider below, so that the terrain is less likely to cut into the letters. Off: they sit at the game's normal height of 0.40, close to the ground, where parts of a name can sink into it.");
                 list.Label("  Label height: " + worldLabelLift.ToString("0.00"));
                 worldLabelLift = list.Slider(worldLabelLift, 0.4f, 3f);
                 list.GapLine();
             }
 
+            RedrawIfChanged();
             viewHeight = list.CurHeight + 20f;
             list.End();
             Widgets.EndScrollView();

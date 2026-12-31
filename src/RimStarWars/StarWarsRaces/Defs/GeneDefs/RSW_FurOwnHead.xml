@@ -14,8 +14,7 @@
     <label>species furskin</label>
     <labelShortAdj>furskinned</labelShortAdj>
     <description>Carriers of this gene grow thick fur all over their body, which protects them from cold temperatures. The head keeps the shape of its own species.</description>
-    <iconPath>UI/Icons/Genes/Gene_Furskin</iconPath>
-    <iconColor>(0.75, 0.75, 0.75)</iconColor>
+    <iconPath>UI/Icons/Genes/RSW_FurOwnHead</iconPath>
     <displayCategory>Miscellaneous</displayCategory>
     <displayOrderInCategory>401</displayOrderInCategory>
     <biostatCpx>1</biostatCpx>
@@ -50,8 +49,7 @@
     <label>species scaleskin</label>
     <labelShortAdj>scaleskinned</labelShortAdj>
     <description>Carriers of this gene grow hard scales all over their body, which lower the damage they take. The head keeps the shape of its own species.</description>
-    <iconPath>Outland/GeneIcons/Gene_ScaleSkin</iconPath>
-    <iconColor>(0.75, 0.75, 0.75)</iconColor>
+    <iconPath>UI/Icons/Genes/RSW_ScaleSkinOwnHead</iconPath>
     <displayCategory>Miscellaneous</displayCategory>
     <displayOrderInCategory>402</displayOrderInCategory>
     <biostatCpx>1</biostatCpx>

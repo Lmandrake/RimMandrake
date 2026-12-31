@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RM_Faces_Title>Living faces</RM_Faces_Title>
+  <RM_Faces_Enabled>Living faces on</RM_Faces_Enabled>
+  <RM_Faces_Enabled_Tip>Off: every head and machine looks exactly as painted. Works at once, in play.</RM_Faces_Enabled_Tip>
+  <RM_Faces_Style>Style</RM_Faces_Style>
+  <RM_Faces_Style0>Realism</RM_Faces_Style0>
+  <RM_Faces_Style0_Tip>Eyes, mouth and head keep their true size and make small moves. Zoom in close to see them. Most aliens, such as Duros, Hutts and Twi'leks, always act this way, whichever style you pick.</RM_Faces_Style0_Tip>
+  <RM_Faces_Style1>Big features</RM_Faces_Style1>
+  <RM_Faces_Style1_Tip>Eyes and mouths are drawn larger, so they read at normal zoom. This works on ordinary human heads and on Rakata. Other aliens keep the eyes and mouths they have.</RM_Faces_Style1_Tip>
+  <RM_Faces_Style2>Whole face</RM_Faces_Style2>
+  <RM_Faces_Style2_Tip>The whole head acts: it turns, nods, droops and flinches. Reads from far away.</RM_Faces_Style2_Tip>
+  <RM_Faces_ShowStyles>Show the three styles side by side</RM_Faces_ShowStyles>
+  <RM_Faces_ShowStyles_Tip>For picking: the map is cut in bands six cells wide; from the west edge the bands show Realism, Big features, Whole face, and again.</RM_Faces_ShowStyles_Tip>
+  <RM_Faces_HeadActing>Heads act</RM_Faces_HeadActing>
+  <RM_Faces_HeadActing_Tip>Heads turn to what they look at, nod when they listen, and droop when tired or in pain. Those without eyelids, such as Jawas and Bith, also droop in sleep. An idle pawn turns its whole body too. Off: heads stay still and nobody turns; eyes, mouths and lamps still act.</RM_Faces_HeadActing_Tip>
+  <RM_Faces_TrueGaze>Gaze follows real things</RM_Faces_TrueGaze>
+  <RM_Faces_TrueGaze_Tip>Eyes go to the food, foe, friend or work the pawn is truly busy with. An idle pawn turns round to what it looks at or talks to. Off: eyes rest, and nobody turns.</RM_Faces_TrueGaze_Tip>
+  <RM_Faces_Marks>Marks on the face</RM_Faces_Marks>
+  <RM_Faces_MarkBruise>Bruises (they heal)</RM_Faces_MarkBruise>
+  <RM_Faces_MarkScar>Scars (they stay)</RM_Faces_MarkScar>
+  <RM_Faces_MarkTired>Tired eyes</RM_Faces_MarkTired>
+  <RM_Faces_MarkBrokenLamp>Stuttering lamp (a droid with a cracked photoreceptor)</RM_Faces_MarkBrokenLamp>
+  <RM_Faces_MachineLamps>Machine lamps speak</RM_Faces_MachineLamps>
+  <RM_Faces_MachineLamps_Tip>Lamps show whether a machine is off, resting, calm, working, searching, aiming, hurt or, for a droid, low on power. Works on labour droids, battle droids, scythers, lancers, pikemen, centipedes and militors. Off: lamps stay as painted.</RM_Faces_MachineLamps_Tip>
+  <RM_Faces_ShowLanguages>Show the lamp languages side by side</RM_Faces_ShowLanguages>
+  <RM_Faces_ShowLanguages_Tip>For comparing: the map is cut in bands six cells wide, and each machine's lamp follows the band it stands in. From the west edge the bands show Rhythm, Level, Sweep, Colour, Loud moments, and again. While this is on, the choices below are ignored.</RM_Faces_ShowLanguages_Tip>
+  <RM_Faces_LampShow>Lamp show</RM_Faces_LampShow>
+  <RM_Faces_LampShow_Tip>For comparing: every machine with a living lamp steps through idle, busy, searching, aiming (at the mouse pointer) and off, four seconds each. Needs "Machine lamps speak" to be on.</RM_Faces_LampShow_Tip>
+  <RM_Faces_Language0>Rhythm</RM_Faces_Language0>
+  <RM_Faces_Language1>Level</RM_Faces_Language1>
+  <RM_Faces_Language2>Sweep</RM_Faces_Language2>
+  <RM_Faces_Language3>Colour</RM_Faces_Language3>
+  <RM_Faces_Language4>Loud moments</RM_Faces_Language4>
+  <RM_Faces_Family0>Labour droids</RM_Faces_Family0>
+  <RM_Faces_Family1>Protocol droids</RM_Faces_Family1>
+  <RM_Faces_Family2>Astromechs</RM_Faces_Family2>
+  <RM_Faces_Family3>Battle droids</RM_Faces_Family3>
+  <RM_Faces_Family4>Heavy droids</RM_Faces_Family4>
+  <RM_Faces_Family5>Probe droids</RM_Faces_Family5>
+  <RM_Faces_Family6>Power droids</RM_Faces_Family6>
+  <RM_Faces_Family7>Primitive droids</RM_Faces_Family7>
+  <RM_Faces_Family8>Mechanoids</RM_Faces_Family8>
+  <RM_Faces_RaceParts>Alien heads made of parts</RM_Faces_RaceParts>
+  <RM_Faces_RaceParts_Tip>Aliens of most painted races differ from one another in the colour of their eyes. A few races differ in more: Twi'leks, Devaronians and Rodians in skin tone and skin marks, Rodians also in antennae and ears, Rakata in eye stalks and skin marks, and Gamorreans in skin tone, skin marks, tusks, horns and snout rings. Lost eyes, ears, noses and jaws, broken horns and old claw scars show on heads painted for them. Off: these differences and wounds are not drawn, though on most heads a lost eye still shows as a shut one, and the Face parts button is gone. Children and teenagers keep their young faces either way.</RM_Faces_RaceParts_Tip>
+  <RM_Faces_PaintedBodies>Painted bodies and hair</RM_Faces_PaintedBodies>
+  <RM_Faces_PaintedBodies_Tip>Pawns with a painted head also get a painted body, and hair drawn to match. Children and teenagers get a painted tunic. Off: they all have the game's own bodies and hair. A deep fringe then sits a little higher on a painted head, so that an eye shows.</RM_Faces_PaintedBodies_Tip>
+  <RM_Faces_PartsButton>Face parts</RM_Faces_PartsButton>
+  <RM_Faces_PartsTitle>Face of {0}</RM_Faces_PartsTitle>
+  <RM_Faces_PartsTurn>Turn</RM_Faces_PartsTurn>
+  <RM_Faces_PartsClothes>Clothes</RM_Faces_PartsClothes>
+  <RM_Faces_PartsRandom>Random face</RM_Faces_PartsRandom>
+  <RM_Faces_PartsBorn>Back to the face it was born with</RM_Faces_PartsBorn>
+  <RM_Faces_OldWounds>Old wounds</RM_Faces_OldWounds>
+  <RM_Faces_Lost_EyeR>Lost right eye</RM_Faces_Lost_EyeR>
+  <RM_Faces_Lost_EyeL>Lost left eye</RM_Faces_Lost_EyeL>
+  <RM_Faces_Lost_EarR>Lost right ear</RM_Faces_Lost_EarR>
+  <RM_Faces_Lost_EarL>Lost left ear</RM_Faces_Lost_EarL>
+  <RM_Faces_Lost_Nose>Lost nose</RM_Faces_Lost_Nose>
+  <RM_Faces_Lost_Jaw>Lost jaw</RM_Faces_Lost_Jaw>
+  <RM_Faces_Lost_Claws>Claw scars</RM_Faces_Lost_Claws>
+  <RM_Faces_Lost_Horn>Broken horns, tusks or tails</RM_Faces_Lost_Horn>
+  <RM_Faces_LostReal>Tick this and the part is really gone: the health tab lists it as missing, and this person starts the game without it. A lost eye weakens sight, a lost ear weakens hearing, a lost jaw makes talking and eating harder, and a lost nose disfigures. Untick it to give the part back.</RM_Faces_LostReal>
+  <RM_Faces_Hair>Body hair</RM_Faces_Hair>
+  <RM_Faces_Hair_None>None</RM_Faces_Hair_None>
+  <RM_Faces_Hair_Light>Light</RM_Faces_Hair_Light>
+  <RM_Faces_Hair_Medium>Medium</RM_Faces_Hair_Medium>
+  <RM_Faces_Hair_Heavy>Heavy</RM_Faces_Hair_Heavy>
+  <RM_Faces_Hair_Tip>The hair on chest, belly, shoulders and back. It has the colour of this person's hair and turns grey with it. It changes only the look.</RM_Faces_Hair_Tip>
+  <RM_Faces_BodyHair>Body hair of grown people: {0}</RM_Faces_BodyHair>
+  <RM_Faces_BodyHair_0>nobody has any</RM_Faces_BodyHair_0>
+  <RM_Faces_BodyHair_1>little</RM_Faces_BodyHair_1>
+  <RM_Faces_BodyHair_2>as in life</RM_Faces_BodyHair_2>
+  <RM_Faces_BodyHair_3>much</RM_Faces_BodyHair_3>
+  <RM_Faces_BodyHair_4>very much</RM_Faces_BodyHair_4>
+  <RM_Faces_BodyHair_Tip>How hairy adults with a painted human or humanlike body are by chance. Whoever you set by hand in the window Face parts stays as you set them.</RM_Faces_BodyHair_Tip>
+  <RM_Faces_Build>Build</RM_Faces_Build>
+  <RM_Faces_Build_Soft>Soft and round</RM_Faces_Build_Soft>
+  <RM_Faces_Build_Flat>Flat and undeveloped</RM_Faces_Build_Flat>
+  <RM_Faces_Build_Muscular>Muscular and thick</RM_Faces_Build_Muscular>
+  <RM_Faces_Build_Lean>Lean and chiselled</RM_Faces_Build_Lean>
+  <RM_Faces_Build_Tip>How much muscle and fat this body shows. It changes only the look: the body type, the clothes that fit and all stats stay as they are. Each body type offers the builds that suit it.</RM_Faces_Build_Tip>
+  <RM_Faces_PartsNone>None</RM_Faces_PartsNone>
+  <RM_Faces_PartsSize>Size {0}</RM_Faces_PartsSize>
+  <RM_Faces_PartsHeight>Height</RM_Faces_PartsHeight>
+</LanguageData>

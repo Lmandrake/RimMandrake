@@ -51,7 +51,7 @@
   <GeneDef>
     <defName>RSW_TableResistance</defName>
     <label>table resistance</label>
-    <description>Carriers of this gene have developed a GIGANTIC mental fortitude and are capable of withstanding the greatest torture of all time: eating without a table.</description>
+    <description>Carriers of this gene do not mind eating without a table. A meal off the floor, a crate or their own knees never sours their mood, so a camp of them can go a long time without building a dining room.</description>
     <iconPath>UI/Icons/Genes/AG_TableResistance</iconPath>
     <displayCategory>Miscellaneous</displayCategory>
     <displayOrderInCategory>2000</displayOrderInCategory>
@@ -69,7 +69,7 @@
   <GeneDef>
     <defName>RSW_Stinky</defName>
     <label>stinky</label>
-    <description>Carriers of this gene generate a very unpleasant aroma that will bother other people.</description>
+    <description>Carriers of this gene give off a very unpleasant smell. Everyone who knows them likes them less for it, even others who smell the same. Only someone who has lost their nose does not mind.</description>
     <iconPath>UI/Icons/Genes/AG_Stinky</iconPath>
     <displayCategory>Healing</displayCategory>
     <displayOrderInCategory>399.5</displayOrderInCategory>

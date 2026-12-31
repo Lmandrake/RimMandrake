@@ -33,7 +33,7 @@
     <label>hive-minded</label>
     <labelShortAdj>hive-minded</labelShortAdj>
     <description>Carriers of this gene think as a hive. Among their own kind their work and study move as one, quicker and surer than any of them alone; cut off from every other member of the hive, they falter and their thinking slows.</description>
-    <iconPath>UI/Icons/Genes/Gene_KindInstinct</iconPath>
+    <iconPath>UI/Icons/Genes/RSW_HiveMinded</iconPath>
     <displayCategory>Miscellaneous</displayCategory>
     <displayOrderInCategory>63</displayOrderInCategory>
     <customEffectDescriptions>
@@ -71,7 +71,7 @@
     <label>mood-showing fur</label>
     <labelShortAdj>wrendui-furred</labelShortAdj>
     <description>The fur of carriers of this gene ripples with what they feel. A content carrier's ease shows plainly, and others trust it; an unhappy or anxious one is given away by every twitch of fur, which makes lying, bargaining and persuading hard.</description>
-    <iconPath>UI/Icons/Genes/Skills/Social/Strong</iconPath>
+    <iconPath>UI/Icons/Genes/RSW_WrenduiFur</iconPath>
     <displayCategory>Miscellaneous</displayCategory>
     <displayOrderInCategory>64</displayOrderInCategory>
     <customEffectDescriptions>
@@ -109,7 +109,7 @@
     <label>tunnel-born</label>
     <labelShortAdj>tunnel-born</labelShortAdj>
     <description>Carriers of this gene descend from a people who built beneath the ground long before they took their world's surface and then the stars. Under rock the old instincts wake: they dig and build there faster than anywhere else.</description>
-    <iconPath>UI/Icons/Genes/Gene_CaveDweller</iconPath>
+    <iconPath>UI/Icons/Genes/RSW_TunnelBorn</iconPath>
     <displayCategory>Miscellaneous</displayCategory>
     <displayOrderInCategory>65</displayOrderInCategory>
     <customEffectDescriptions>

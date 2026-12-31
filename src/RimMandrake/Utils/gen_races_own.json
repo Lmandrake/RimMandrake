@@ -1,0 +1,446 @@
+{
+ "RSW_AbednedoHead": {
+  "description": "Carriers of this gene have the head of an Abednedo: broad and round, with heavy folds of skin about the eyes and a long snout that narrows to a blunt tip. Two long nostrils run down the snout, and two fleshy tendrils hang beside the mouth. It changes only how they look."
+ },
+ "RSW_AbilityGene_JumpLegs": {
+  "description": "Carriers have long, heavy-muscled legs and can leap to a spot about fourteen paces off in one bound. They use it to close in on an enemy or to get clear of one. The jumper must see where it lands, and it cannot land on a person or a building. The legs are ready to jump again within seconds.",
+  "iconPath": "UI/Icons/Genes/RSW_AbilityGene_JumpLegs"
+ },
+ "RSW_AbilityGene_inkspray": {
+  "description": "Carriers grow glands in the neck that make and store a sticky black ink. They can spit it over a small patch of ground close by, and anyone it hits, friend or enemy, is left nearly blind for a few moments. It does no injury, but it leaves a stain on the floor. The glands need half a day to fill again."
+ },
+ "RSW_AqualishHead": {
+  "description": "Carriers of this gene have the head of an Aqualish: a bald, wrinkled dome, glassy black eyes, and two heavy tusks hanging side by side over the mouth. About half of them have two eyes, and the other half have four. It changes only their looks."
+ },
+ "RSW_Beard_Chops": {
+  "description": "A man who carries this gene will wear only one style of beard: thick whiskers down both cheeks and a bare chin. If no beard of that style is to be had, he goes clean-shaven. Women who carry it grow no beard. It changes only their looks."
+ },
+ "RSW_Beard_chinspines": {
+  "description": "Carriers of this gene grow a row of short, flexible spines along the bottom of the chin, as the Weequay do. The spines take the place of a beard, so no beard grows with them. They change only the face."
+ },
+ "RSW_Beard_chintendril": {
+  "description": "Carriers of this gene have two long, boneless feeding cords, one in each cheek beside the nose. The Anzati are born with them. The cords change only the face: the power to feed on blood comes from other genes."
+ },
+ "RSW_Beard_fishmouth": {
+  "description": "Carriers of this gene grow large, fleshy jowls that hang down at each side of the mouth, as the Selkath have. It works only with the gene for a fishy head, and does nothing without it. It changes only the face."
+ },
+ "RSW_Beard_fourtusks": {
+  "description": "Carriers of this gene grow four pointed tusks, a long one and a short one at each side of the mouth. They change only the face and add no attack in a fight."
+ },
+ "RSW_Beard_hugetusks": {
+  "description": "Carriers of this gene grow two huge, blunt tusks that hang side by side over the mouth. They change only the face and add no attack in a fight."
+ },
+ "RSW_Beard_squidmouth": {
+  "description": "Four thick tentacles hang from the face below the eyes, where a mouth would be, with a pair of pale tusks among them. They are the same colour as the skin. It changes the carrier's looks and nothing else."
+ },
+ "RSW_BithHead": {
+  "description": "Carriers of this gene have the head of a Bith: a huge, bald dome swelling into two lobes, large glassy black eyes, deep folds down the cheeks and a very small mouth. It changes only their looks."
+ },
+ "RSW_BodyAttachment_falleen": {
+  "description": "A chain of rounded, ridged plates runs down the carrier's back from the neck, the same colour as the skin. It changes their looks and nothing else."
+ },
+ "RSW_BodySizeGene_big": {
+  "description": "Carriers of this gene are a fifth bigger than an ordinary human: body size 1.20 against 1.00. They carry more, hit harder in melee and survive worse wounds. They also eat more."
+ },
+ "RSW_BodySizeGene_bigger": {
+  "description": "Carriers of this gene are half as big again as an ordinary human: body size 1.50 against 1.00. They carry much more, hit much harder in melee and survive much worse wounds. They also eat much more."
+ },
+ "RSW_BodySizeGene_biggest": {
+  "description": "A huge body, 1.70 times the size of a baseliner's. Someone this big carries far more, hits much harder and takes a lot more hurting before they fall. They also eat far more, so keep the larder full."
+ },
+ "RSW_BodySizeGene_small": {
+  "description": "A small body, 0.80 times the size of a baseliner's. Someone this size eats less, but carries less, hits lighter and is easier to bring down in a fight."
+ },
+ "RSW_BodySizeGene_smaller": {
+  "description": "A body half the size of a baseliner's, and the size of every Jawa. It needs much less food. It also carries much less, hits much lighter and can take far less hurt, so keep someone this small out of a fist fight."
+ },
+ "RSW_BodySizeGene_smallest": {
+  "description": "A tiny body, 0.30 times the size of a baseliner's. It lives on very little food. It can carry hardly anything, its blows barely hurt, and a wound that a bigger body would shrug off can bring it down."
+ },
+ "RSW_Body_gaunt": {
+  "description": "A narrow body with the ribs and breastbone showing through the skin. It looks starved, and it is not: this is simply how the carrier is built. It changes their looks and nothing else."
+ },
+ "RSW_BothanHead": {
+  "description": "The head of a Bothan: fur all over the face, tall pointed ears, a small dark nose and a tuft of beard on the chin, on the women as well as the men. It changes the carrier's looks and nothing else."
+ },
+ "RSW_Brow_Ridged": {
+  "description": "Two bony ridges slant down over the eyes and meet above the nose, each with a row of short spines along it. The carrier seems to be scowling even when they are not. It changes their looks and nothing else."
+ },
+ "RSW_Brow_facespines": {
+  "description": "Short, pointed spines fan out around the eyes and cheeks, and a few more hang at the chin. They look fierce, but they are no weapon and no armour. They change the carrier's looks and nothing else."
+ },
+ "RSW_Brow_pointy": {
+  "description": "A heavy ridge of bone runs across the brow, and from its middle a narrow spur rises up the forehead. It changes the carrier's looks and nothing else."
+ },
+ "RSW_CatharHead": {
+  "description": "The head of a Cathar: a great cat's face, with a cat's nose and ears and two small fangs showing at the lip. The men have a thick mane like a lion's, and the women have none. It changes the carrier's looks and nothing else."
+ },
+ "RSW_CereanHead": {
+  "description": "The head of a Cerean: a face like any human's, and above it a skull that rises in a tall, ridged cone. Ordinary hairstyles do not fit over it. It changes the carrier's looks and nothing else."
+ },
+ "RSW_ChagrianHorns": {
+  "description": "Carriers of this gene grow two thick head-tails, one on each side of the head, the same colour as their skin. They hang down to the chest and end in curved horn tips. Men also grow a pair of tall horns straight up from the skull, and women do not. It can only be carried with the gene for baldness. It changes the carrier's looks and nothing else."
+ },
+ "RSW_DathomirianHead": {
+  "description": "The head of a Dathomirian: a human face with dark markings across the skin. The pattern differs from one to the next, from a few lines on the chin to bold stripes over the whole face. Hair can still grow over it, and it hides the markings on the scalp. The gene changes the carrier's looks and nothing else."
+ },
+ "RSW_DurosHead": {
+  "description": "Carriers of this gene have the head of a Duros: a high, smooth, domed skull that narrows to a small chin, with no nose and a thin mouth without lips. Duros and Neimoidians are both born with it. It changes only the look of the head."
+ },
+ "RSW_Ears_BigCat": {
+  "description": "Carriers of this gene have large, pointed cat ears that stand up from the top of the head, in the same colour as their skin. The ears change only how a person looks. They do not sharpen the hearing."
+ },
+ "RSW_Ears_big": {
+  "description": "Carriers of this gene grow big, rounded ears with heavy lobes, one on each side of the head, in the same colour as their skin. The ears change only how a person looks. They do not sharpen the hearing."
+ },
+ "RSW_Ears_fin": {
+  "description": "Carriers of this gene grow large, pointed ears shaped like fins, swept back along the sides of the head, in the same colour as their skin. The ears change only how a person looks. They do not sharpen the hearing."
+ },
+ "RSW_Ears_round": {
+  "description": "Carriers of this gene grow small, round ears like a bear's, set high on the head, in the same colour as their skin. The ears change only how a person looks. They do not sharpen the hearing."
+ },
+ "RSW_Ears_smallwebbed": {
+  "description": "Carriers of this gene grow small, soft ears of thin, webbed skin that fold and hang a little at the sides of the head, in the same colour as their skin. The ears change only how a person looks. They do not sharpen the hearing."
+ },
+ "RSW_Ears_webbed": {
+  "description": "Carriers of this gene grow huge ears of webbed skin, ridged where they leave the head and hanging down past the jaw in long, soft flaps, in the same colour as their skin. The ears change only how a person looks. They do not sharpen the hearing."
+ },
+ "RSW_Ears_weirdflap": {
+  "description": "Carriers of this gene grow large, lumpy flaps of creased skin at the sides of the head, each with a small lobe hanging under it, in the same colour as their skin. The flaps change only how a person looks. They do not sharpen the hearing."
+ },
+ "RSW_Eyes_Big": {
+  "description": "Carriers of this gene have large, oval eyes, black from edge to edge, with no white in them. The eyes change only how a person looks. They do not sharpen the sight."
+ },
+ "RSW_Eyes_BigGreen": {
+  "description": "Carriers of this gene have large, oval eyes of bright green, rimmed in black. The eyes change only how a person looks. They do not sharpen the sight."
+ },
+ "RSW_Eyes_BigOrange": {
+  "description": "Carriers of this gene have large, oval eyes of deep orange, rimmed in black. The eyes change only how a person looks. They do not sharpen the sight."
+ },
+ "RSW_Eyes_BigRed": {
+  "description": "Carriers of this gene have large, oval eyes of bright red, rimmed in black. The eyes change only how a person looks. They do not sharpen the sight."
+ },
+ "RSW_Eyes_BigYellow": {
+  "description": "Carriers of this gene have large, oval eyes of golden yellow, rimmed in black. The eyes change only how a person looks. They do not sharpen the sight."
+ },
+ "RSW_Eyes_Blue": {
+  "description": "Carriers of this gene have eyes with a bright blue iris. It changes only how they look: they see no better and no worse for it."
+ },
+ "RSW_Eyes_FourBig": {
+  "description": "Carriers of this gene have four large, black eyes, a big pair and a smaller pair beside it. The extra eyes change only how a person looks. They do not sharpen the sight."
+ },
+ "RSW_Eyes_Green": {
+  "description": "Carriers of this gene have eyes with a bright green iris. It changes only how they look: they see no better and no worse for it."
+ },
+ "RSW_Eyes_HugeYellow": {
+  "description": "Carriers of this gene have the huge yellow eyes of a Jawa, which glow in the dark like two small lamps. The glow is only for show. It lights nothing around them, and this gene does not help them see at night."
+ },
+ "RSW_Eyes_InvertedYellow": {
+  "description": "Carriers of this gene have big eyes that are yellow where other eyes are white, with a dark centre. Unlike the huge yellow eyes of a Jawa, they do not glow. They change only how a person looks."
+ },
+ "RSW_Face_jowls": {
+  "description": "Carriers of this gene have heavy, drooping jowls that hang from the jaw like a hound's. The jowls cover the lower face, so no beard shows. The gene needs the heavy jaw gene to take hold, and it changes only how a person looks."
+ },
+ "RSW_Face_jowlsBigHead": {
+  "description": "Carriers of this gene have heavy, drooping jowls like a hound's, and a single deep crease running down the middle of the forehead. The gene needs the big head gene to take hold, and it changes only how a person looks."
+ },
+ "RSW_Face_pointyteeth": {
+  "description": "Carriers of this gene grow sharp teeth that show at both sides of the mouth, some pointing up and some down. They look fierce, but they are only for show: the gene adds nothing to a bite or to any other attack."
+ },
+ "RSW_Face_tusks": {
+  "description": "Carriers of this gene grow two large tusks, one at each side of the mouth, with the points turned up. They look fierce, but they are only for show: the gene gives no tusk attack and adds nothing in a fight."
+ },
+ "RSW_FacialRidges_broad": {
+  "description": "Carriers of this gene grow broad, raised ridges of skin across the face and up over the scalp, the same colour as the rest of their skin. The ridges take the place of hair, so no hair shows on a carrier's head. It changes only their looks.",
+  "iconColor": null,
+  "iconPath": "UI/Icons/Genes/RSW_FacialRidges_broad"
+ },
+ "RSW_FacialRidges_bumpy": {
+  "description": "Carriers of this gene grow rows of raised, bumpy ridges of skin on the face, the same colour as the rest of their skin. The ridges come in two patterns, so not every carrier looks alike. No hair shows on a carrier's head. It changes only their looks.",
+  "iconColor": null,
+  "iconPath": "UI/Icons/Genes/RSW_FacialRidges_bumpy"
+ },
+ "RSW_FacialRidges_iridonian": {
+  "description": "Carriers of this gene have deep creases set into the skin of the face in a matching pattern on each side: lines that sweep over the brow, around the eyes and down to the chin. Their eyes are small and dark. It changes only their looks."
+ },
+ "RSW_Furskin_shortfur": {
+  "description": "Carriers of this gene grow a coat of short fur all over their body, in the color of their skin. It keeps them comfortable in air about 10 degrees Celsius colder than they could otherwise bear. The fur hides any tattoos.",
+  "iconColor": null,
+  "iconPath": "UI/Icons/Genes/RSW_Furskin_shortfur"
+ },
+ "RSW_GS_Primitive": {
+  "description": "Carriers of this gene are always ascetic. They are content with a plain bedroom and unhappy in a grand one. Raw food does not trouble them, and fine cooking does not cheer them."
+ },
+ "RSW_GandMask": {
+  "description": "A round metal grille with a ribbed hose on each side, made for the Gand, who find our air hard to live in. It works as well on anyone else. Poisoned air does the wearer no harm, and it keeps them breathing in vacuum. It is no hat to put on and take off: it is fitted to the jaw in a short operation, and another operation takes it off whole. The fitted mask may have plain hoses or a leather harness."
+ },
+ "RSW_GeneAbility_ink": {
+  "description": "Spit a spray of sticky ink from the glands in the neck over a small patch of ground close by. Anyone it hits, friend or enemy, is left nearly blind until the ink clears a few moments later. It does no injury, and it leaves a dirty stain on the floor. The glands need half a day to fill again."
+ },
+ "RSW_GeneAbility_jump": {
+  "description": "Leap to a spot nearby in one bound, to close in on an enemy or to get away from one. The jumper must be able to see the landing place, and it cannot be a person or a building. The legs are ready to jump again within seconds."
+ },
+ "RSW_GeneHediff_claws": {
+  "description": "Sharp claws, grown on the hands of those born with a predator's instincts. In a close fight they scratch and slash, so their owner is never quite unarmed. They are no use at a distance."
+ },
+ "RSW_GeneHediff_gandmask": {
+  "description": "A Gand breath mask, fitted over the jaw. Poisoned air does the wearer no harm, and the mask keeps them breathing in vacuum. An operation takes it off again, and the mask can be used on somebody else."
+ },
+ "RSW_GeneHediff_kaleeshmask": {
+  "description": "A Kaleesh skull mask, pale and heavy-browed, fixed over the face. Some are streaked with red and some are left bare. The wearer bears more pain before going down, and slaves are quicker to fear a face like this one. An operation takes it off again, and the mask can be used on somebody else."
+ },
+ "RSW_GeneHediff_keldormask": {
+  "description": "A Kel Dor breath mask, fitted over the jaw. Poisoned air does the wearer no harm, and the mask keeps them breathing in vacuum. An operation takes it off again, and the mask can be used on somebody else."
+ },
+ "RSW_GunganHead": {
+  "description": "Carriers of this gene have the head of a Gungan: eyes raised high on top, a broad flat bill, spotted skin and long ears that hang down at the sides. It changes only their looks."
+ },
+ "RSW_Hair_rodian": {
+  "description": "Carriers of this gene grow a crest of flexible spines along the top of the head, the same colour as their skin. The crest grows in place of hair, so no hair shows. It changes only their looks."
+ },
+ "RSW_HeadAttachment_gandmask": {
+  "description": "Carriers of this gene have a breath mask fitted over the jaw: a round metal grille with a ribbed hose on each side, and on some of them leather straps as well. It protects them from toxic gas and polluted air, and from vacuum where there is any. Surgery can remove the mask, and the protection goes with it. The mask can then be fitted to somebody else."
+ },
+ "RSW_HeadAttachment_kaleeshmask": {
+  "description": "Carriers of this gene wear a carved mask like a skull, on most of them painted with red markings. Behind it they stay on their feet through more pain, and they are better at keeping slaves in line. Surgery can remove the mask, and both benefits go with it. The mask can then be fitted to somebody else."
+ },
+ "RSW_HeadAttachment_keldormask": {
+  "description": "Carriers of this gene have a Kel Dor breath mask fitted over the jaw: dark goggles above a ribbed, tusked mouthpiece, held on by leather straps. It protects them from toxic gas and polluted air, and from vacuum where there is any. Surgery can remove the mask, and the protection goes with it. The mask can then be fitted to somebody else. It protects them just as well, though it does not show on their face."
+ },
+ "RSW_Head_Devolved": {
+  "description": "Carriers of this gene have a head wound from crown to chin in rough, frayed strips of cloth, with two dark slits for the eyes. It changes only their looks."
+ },
+ "RSW_Head_duros": {
+  "description": "Carriers of this gene have a tall, swollen forehead that rises high above the brows. It is rounded on some, pointed on others, and wide on others again. It changes only their looks. The gene for jowls and a forehead crease needs this head to grow on."
+ },
+ "RSW_Head_gand": {
+  "description": "Carriers of this gene have the wide head of an insect, covered in overlapping plates of chitin, with huge faceted eyes at the sides and a small pair of hooked mandibles for a mouth. It changes only their looks: the plates stop no blow and the mandibles are no weapon. It cannot be combined with a gene for eye color."
+ },
+ "RSW_Head_geonosian": {
+  "description": "A long, hard insect's head, swept back behind the face, with eyes that bulge out at the sides and a mouth that always looks displeased. It looks like armour and stops nothing. The gene changes the face and no more."
+ },
+ "RSW_Head_gungan": {
+  "description": "A frog's face with a broad, flat bill, and two round eyes standing up on top of the skull. People stare at it, and it stares back from higher up. It is all looks: the carrier sees, eats and works like anyone else."
+ },
+ "RSW_Head_hutt": {
+  "description": "The head of a Hutt: huge, wrinkled and wider than it is tall, with heavy-lidded eyes and a mouth that runs from one side to the other. Most people see it and start counting what they owe. The gene gives only the face. The money and the manners come from elsewhere."
+ },
+ "RSW_Head_ithorian": {
+  "description": "The neck curves forward and up like a slug raising itself, and ends in a tall, flat head with an eye on each side. Seen from the front it is nearly all neck. It is a strange face to meet on the road, and a harmless one: the gene changes the carrier's looks and nothing else."
+ },
+ "RSW_Head_kubaz": {
+  "description": "A long snout that narrows to a small round mouth, with rows of little holes down its length. Above it sit dark goggles and a crest of stiff bristles. It is the face of the Kubaz, and nobody forgets it. The gene shapes the head only. It does not change what the carrier can eat or smell."
+ },
+ "RSW_Head_quarren": {
+  "description": "A tall, spotted skull, smooth as an egg, rising high above a narrow and tired face. The Muun carry it, and they look down it at everyone. It seems made to hold a great many sums, but the gene adds no wits. It changes the shape of the head and nothing else."
+ },
+ "RSW_Head_rodian": {
+  "description": "A round head that draws in to a short snout, with a small mouth at the very end like the neck of a bottle. It is the Rodian face without the antennae, which come from a gene of their own. It changes how the carrier looks, and nothing about how they eat or talk."
+ },
+ "RSW_Head_selkath": {
+  "description": "A broad, low fish's head, wider than it is tall, with skin patterned like cracked mud and a fleshy lobe hanging at each corner of the mouth. The Selkath are born with it. It does not let anyone breathe water. The gene for a jowled mouth needs this head to grow on."
+ },
+ "RSW_Head_taung": {
+  "description": "A face like a carved helmet: heavy ridges over the brow, hard spikes swept back from the sides of the head, and a chin that comes down to a point like a beak. It is the face of the Taung, and it looks angry even at supper. The spikes neither turn a blade nor make a weapon. The gene changes looks alone."
+ },
+ "RSW_Head_trandoshan": {
+  "description": "A lizard's blunt muzzle, with a wide mouth that runs far back along the cheeks and seems to be smiling. Few people find the smile a comfort. For all its size the jaw gives no stronger bite. The gene changes the face and nothing more."
+ },
+ "RSW_Head_wookiee": {
+  "description": "Long, shaggy fur that hangs over the brow and down past the chin, until there is little left of the face but the eyes. It grows only on a carrier who also has furskin, and it does nothing without it. The furskin covers the body and keeps out the cold. This gene gives the great shaggy head."
+ },
+ "RSW_Headbone_BigHorns": {
+  "description": "Two big, sharp horns that stand straight up from the forehead. Strangers think of devils, and some carriers are named for it. The horns are for show: they add nothing to a fight, and the gene changes nothing else."
+ },
+ "RSW_Headbone_nautolan": {
+  "description": "A thick fringe of soft head-tails, the same colour as the skin, that sweeps back over the skull and hangs down at the sides and behind. From far off it passes for heavy braids. Up close it is plainly part of the head. It gives the carrier no extra sense and no extra grip, only the look."
+ },
+ "RSW_Headbone_rodian": {
+  "description": "Two short stalks on the forehead, the colour of the skin, each with a round, cupped end like a little horn trumpet. Rodians are known for them. They look as if they must hear everything, but they sharpen no sense at all. The gene changes looks alone."
+ },
+ "RSW_Headbone_taung": {
+  "description": "Three thin head-tails, the colour of the skin, hanging down the back of the head with a gap between each. From the front only the roots show, curling over the top of the skull. Whoever grows them can put the comb away, because no hair shows with them. They are soft, they do no work, and they change nothing but the look."
+ },
+ "RSW_Headbone_togruta": {
+  "description": "Two tall, rigid horns rise from the top of the head and sweep back, and three soft head-tails hang down beneath them. Togruta are known for them. They take the colour of the carrier's hair, not of the skin. They look like weapons, but they add nothing to a fight, and the gene changes looks alone."
+ },
+ "RSW_Headbone_trandoshan": {
+  "description": "A row of short, hard ridges runs back over the middle of the skull, with a bigger, pointed one standing out on each side. It looks like a crown that nobody can steal. No hair shows with it. It looks tough enough to stop a club, but it protects the head no better than plain skin does. The gene changes looks alone."
+ },
+ "RSW_Headbone_twilek": {
+  "description": "Two long, thick head-tails grow from the back of the skull and hang down behind, the same colour as the skin. Twi'leks are known for them. They are soft and do no work, and the gene changes looks alone."
+ },
+ "RSW_Headbone_zabrak": {
+  "description": "A crown of small, blunt horns pushing up through the scalp, the same colour as the skin. Zabrak are known for them, and the pattern differs from one carrier to the next. They are too short to gore anyone and add nothing to a fight. The gene changes looks alone."
+ },
+ "RSW_Hediff_PsyHarmonize": {
+  "description": "A psychic field around this person that carries their mood to everyone of their faction within 15 cells. When they are content, the people near them feel a little better. When they are miserable, everyone near them feels worse. Those more sensitive to psychic powers feel it more strongly. Keep this person happy, or keep them away from the others when they are not."
+ },
+ "RSW_IktotchiHead": {
+  "description": "A bald head, close to a human one, with deep creases across the forehead and two thick horns that curve down past the cheeks to the jaw. It is the Iktotchi head, and men and women both wear the horns. They look fit to knock down a door, but they point at the ground and add nothing to a fight. The gene changes looks alone."
+ },
+ "RSW_InstallHediff_gandmask": {
+  "description": "Fit a Gand breath mask over the jaw. It is a short operation, and the patient need not be a Gand. Afterwards poisoned air does them no harm, and they can breathe in vacuum. The fitted mask may have plain hoses or a leather harness. It can be removed later."
+ },
+ "RSW_InstallHediff_kaleeshmask": {
+  "description": "Fix a Kaleesh skull mask over the face. It is a short operation, and the patient need not be a Kaleesh. Afterwards they bear more pain before going down, and they keep slaves in fear more easily. The mask may turn out bare or marked with red. It can be removed later."
+ },
+ "RSW_InstallHediff_keldormask": {
+  "description": "Fit a Kel Dor breath mask over the jaw. It is a short operation, and the patient need not be a Kel Dor. Afterwards poisoned air does them no harm, and they can breathe in vacuum. It can be removed later."
+ },
+ "RSW_IthorianHead": {
+  "description": "A broad, wrinkled, hairless head that spreads out to both sides like a hammer, with a large dark eye at each end. It is the Ithorian head, and with the eyes set so far apart its owner seems to look two ways at once. It looks made for butting, but the gene changes looks alone."
+ },
+ "RSW_KaleeshMask": {
+  "description": "A heavy mask in the shape of a beast's skull, streaked with red down both eyes. The Kaleesh wear them, and anyone else can. It is fixed to the head by a short, safe operation, so it cannot be put on like a hat. The wearer stands far more pain before going down, and slaves are quicker to obey a face like that. Once it is on, the mask may be streaked like this one, ringed with red around one eye, or left bare, and you find out which when it goes on. Take it off and you have the mask back, whole."
+ },
+ "RSW_KaminoanHead": {
+  "description": "A long, smooth, hairless skull with huge dark eyes and a nose and mouth so small they are easy to miss. Men carry a low fin along the top of the head, and women have none. It is the Kaminoan head, and its calm, wide-eyed stare is hard to read. The gene changes looks alone."
+ },
+ "RSW_KelDorMask": {
+  "description": "Dark goggles over a ribbed, tusked mouthpiece, with leather straps to hold it all on. The Kel Dor are born wearing one, and it works just as well on anyone else. Fixed to the jaw by a short, safe operation, it keeps out poisoned air, and vacuum too. It cannot be put on like a hat, and it does not show on the wearer's face. A Kel Dor who loses it comes to no harm in plain air, only the protection goes. Take it off and you have the mask back, whole."
+ },
+ "RSW_MirialanHead": {
+  "description": "Carriers of this gene have the head of a Mirialan: a human face marked with small dark diamonds on the cheeks and chin, and often on the forehead. The pattern differs from one person to another, and Mirialans wear such marks for what they have achieved. The gene changes only how they look."
+ },
+ "RSW_MonCalamariHead": {
+  "description": "Carriers of this gene have the head of a Mon Calamari: a high, mottled dome, round eyes that bulge out at the sides, and a wide fish's mouth with a fringe of short feelers under it. The gene changes only how they look."
+ },
+ "RSW_Mouth_sus": {
+  "description": "The mouth is a dark upright slit in the middle of the face, with two small mandible teeth on each side of it. People who do not have such a mouth themselves are much less likely to fall for someone who does."
+ },
+ "RSW_Nose_Cat": {
+  "description": "A small, flat nose like a cat's, broad at the top and narrowing to a point above the lip. It smells no better than any other nose. People who do not have one themselves are far less likely to fall for someone who does."
+ },
+ "RSW_Nose_Dog": {
+  "description": "A small, dark nose like a dog's, with a wide curl at each nostril. It looks made for tracking, but it gives no better sense of smell. People who do not have one themselves are far less likely to fall for someone who does."
+ },
+ "RSW_Nose_SmallPig": {
+  "description": "A small, blunt pig's nose with two round nostrils that face straight ahead. It does no harm and no good, except in love: people who do not have one themselves are far less likely to fall for someone who does."
+ },
+ "RSW_Nose_Snout": {
+  "description": "A long snout like a dog's, reaching forward from the middle of the face with the nose at its tip, as Bothans have. A carrier never shows a beard. Unlike most such noses, it does not put anyone off in love: it changes how a person looks and nothing else."
+ },
+ "RSW_PantoranHead": {
+  "description": "The head of a Pantoran. It could pass for a human's, but for the pale lines and dots that mark the face. One has them on the forehead, another on the cheeks, another running down from the eyes like tears. There are several faces for men and several for women. The blue skin that Pantorans are known for is a separate gene. This one changes the face and nothing else."
+ },
+ "RSW_PykeHead": {
+  "description": "The head of a Pyke: a great round skull with a face too small for it. The skin lies in folds around narrow black eyes, the nose droops, and a thin feeler hangs at each side of the mouth. It changes how a person looks and nothing else."
+ },
+ "RSW_QuarrenHead": {
+  "description": "The head of a Quarren, and most people think of a squid. It is tall and domed, with a wide pointed flap at each side, and four tentacles hang down where the mouth should be. It changes how a person looks and nothing else. The ink that Quarren spray is a separate gene."
+ },
+ "RSW_RakatanHead": {
+  "description": "A long, smooth skull sweeps back from the brow and climbs to a single high point. A short stalk stands straight out from each side, and the heavy-lidded eye at its tip looks forward. Below them are two slits for a nose and a small mouth turned down at the corners. This is the face of the Forsaken, the old race that built this place and its machines, and a living person wears it again. Only the head has changed. The body beneath it is the same body it always was."
+ },
+ "RSW_RemoveHediff_gandmask": {
+  "description": "Take off a Gand breath mask by a short, safe operation. You get the mask back. The wearer loses its protection against poisoned air and vacuum. Doing this to a member of another faction is a hostile act, and their people will resent it."
+ },
+ "RSW_RemoveHediff_kaleeshmask": {
+  "description": "Take off a Kaleesh skull mask by a short, safe operation. You get the mask back. The wearer goes down to pain sooner without it, and has less hold over slaves. Doing this to a member of another faction is a hostile act, and their people will resent it."
+ },
+ "RSW_RemoveHediff_keldormask": {
+  "description": "Take off a Kel Dor breath mask by a short, safe operation. You get the mask back. The wearer loses its protection against poisoned air and vacuum. Doing this to a member of another faction is a hostile act, and their people will resent it."
+ },
+ "RSW_SandVoiceGene": {
+  "description": "A rough voice, all barks, grunts and honks. You hear it when the carrier calls out, is hurt or dies. It changes only the sound: they talk, trade and make friends as well as anyone else."
+ },
+ "RSW_SelkathHead": {
+  "description": "The head of a Selkath, broad and smooth like a ray's. The dark eyes sit far out at the sides, the nose is two slits, and a long, thick lobe hangs from each cheek to well below the chin. It changes how a person looks and nothing else. It does not let anyone breathe water."
+ },
+ "RSW_Skin_BrightGreen": {
+  "description": "Skin of a bright, yellowish green, like a young leaf. It is only a colour. It hides nobody in the grass and does no harm."
+ },
+ "RSW_Skin_DarkGreen": {
+  "description": "Skin of a dull, dark olive green. Plenty of people on the roads wear it: some Gamorreans, Hutts, Rodians and Nikto among them. It is only a colour, and it does nothing else."
+ },
+ "RSW_Skin_Lavender": {
+  "description": "Soft greyish purple skin, seen on some Hutts and some Lasats. It changes the colour of the skin and nothing else."
+ },
+ "RSW_Skin_MidGray": {
+  "description": "Plain, even grey skin, neither warm nor cold. Many peoples have it, among them Weequays, Trandoshans, Selkaths and Chadra-Fans. It changes the colour of the skin and nothing else."
+ },
+ "RSW_Skin_PaleOrange": {
+  "description": "Dull orange skin, close to the brown of baked clay. It is seen on some Hutts, Kel Dors, Quarren and Twi'leks. It changes the colour of the skin and nothing else.",
+  "labelShortAdj": "pale orange"
+ },
+ "RSW_Skin_SelkathBlue": {
+  "description": "Muted blue skin, the colour of deep water under a grey sky. It is seen on some Nautolans. It changes the colour of the skin and nothing else."
+ },
+ "RSW_Skin_SlateBlue": {
+  "description": "Pale skin between blue and grey, like a clean slate. It is seen on some Lasats, Nelvaanians and Niktos. It changes the colour of the skin and nothing else.",
+  "labelShortAdj": "slate-blue"
+ },
+ "RSW_Skin_SlateRed": {
+  "description": "Dark grey skin with a dusky red showing through it. It is seen on some Gands, Niktos and Sith Massassi. It changes the colour of the skin and nothing else."
+ },
+ "RSW_Skin_Turquoise": {
+  "description": "Bright turquoise skin, nearer to green than to blue, seen on some Feeorin. It changes the colour of the skin and nothing else."
+ },
+ "RSW_Tail_hutt": {
+  "description": "A huge, heavy slug's tail in place of legs, thick with folds and tapering to a blunt tip. Hutts haul themselves along on one. It is terribly slow: whoever has it loses more than half of a person's normal walking speed, and will seldom outrun trouble. It works only on a fat body."
+ },
+ "RSW_TogrutaHead": {
+  "description": "The head of a Togruta: a face much like a human's, with bold light and dark markings across the brow and cheeks. The pattern differs from one Togruta to the next. The tall horns and hanging head-tails come from a separate gene, the montrals. This one changes the look of the head and gives no other advantage or drawback."
+ },
+ "RSW_TwilekHead": {
+  "description": "Carriers of this gene have the head of a Twi'lek: smooth and hairless, with two thick, tapering head-tails that hang from the back of the skull. The skin is plain on some and patterned with darker markings on others. It changes only how they look."
+ },
+ "RSW_hediff_ink": {
+  "description": "Sticky ink sprayed into the eyes. Until it clears, the victim is nearly blind and shoots and fights badly. It wears off by itself within a few moments and needs no treatment."
+ },
+ "RSW_lifespan_double": {
+  "description": "Carriers of this gene live about twice as long as a human. Their years pass at the usual pace, but the illnesses of old age come to them at twice the usual age: a carrier of 160 is as frail as a human of 80."
+ },
+ "RSW_lifespan_half": {
+  "description": "Carriers of this gene have a short life, a little over half as long as a human's. The illnesses of old age come to them early: a carrier of 48 is as frail as a human of 80."
+ },
+ "RSW_lifespan_nine": {
+  "description": "Carriers of this gene live about nine times as long as a human. The illnesses of old age hold off for centuries: a carrier of 720 is as frail as a human of 80. Few colonies will last long enough to see one grow old."
+ },
+ "RSW_lifespan_quad": {
+  "description": "Carriers of this gene live about four times as long as a human. The illnesses of old age come to them very late: a carrier of 320 is as frail as a human of 80."
+ },
+ "RSW_lifespan_six": {
+  "description": "Carriers of this gene live about six times as long as a human. The illnesses of old age hold off for centuries: a carrier of 480 is as frail as a human of 80."
+ },
+ "RSW_statgene_PsyHarmonize": {
+  "description": "Carriers of this gene spread their own mood to everyone of their faction within 15 cells. A happy carrier lifts the people nearby, and a miserable one drags them all down. People who are more sensitive to psychic powers feel it more strongly. Keep a carrier content, or keep them away from the others."
+ },
+ "RSW_statgene_amphibious": {
+  "description": "Carriers of this gene are as much at home in water as on land. They wade straight through deep water that stops everyone else, and rivers and marsh hardly slow them down. A carrier can cross a river to fetch, haul, hunt or flee while the rest of the colony walks the long way around."
+ },
+ "RSW_statgene_compliant": {
+  "description": "Carriers of this gene are slow to anger. They start far fewer social fights, and when they break down they seldom turn violent. As slaves they lose suppression at half the usual speed, so they are easier to keep from rebelling. A carrier held as a prisoner also tries to escape only about a quarter as often as others do.",
+  "iconPath": "UI/Icons/Genes/RSW_statgene_compliant",
+  "prisonBreakMTBFactor": "4"
+ },
+ "RSW_statgene_force": {
+  "description": "Carriers of this gene are born with the Force. In play this is a psylink of the first level, already in the brain, and it comes with one first-level psycast chosen at random. They need no training or implant to begin using it."
+ },
+ "RSW_statgene_fourthroats": {
+  "description": "Four throats in one neck, and all of them speak at once. Carriers of this gene talk with four times the usual strength, so even a bad wound to the jaw leaves them easy to understand. That is the whole of the gift. While they are healthy they strike no better bargain and win over no prisoner faster than anyone else, but hurt, they can still do the talking for a colony."
+ },
+ "RSW_statgene_metabolismcheat": {
+  "description": "Nothing on the plate is wasted. Carriers of this gene draw more out of every meal, so they get hungry more slowly and eat less than others do. A colony feels the difference in a lean season. The gene can also make up for others that leave a body hungrier."
+ },
+ "RSW_statgene_predator": {
+  "description": "The blood of hunters shows in the way they walk. Carriers of this gene stalk quietly, so the animals they hunt are less likely to turn on them. Their hands grow sharp claws that scratch and slash in a close fight, even with no weapon. All of that has to be fed, and they eat a little more than others do."
+ },
+ "RSW_statgene_senses": {
+  "description": "Carriers of this gene see and hear a quarter better than other people, which helps their aim and their work. The same keen ears make sound a weapon against them: sonic blasts and thumping shockwaves, such as a thump cannon's, do them double damage.",
+  "iconPath": "UI/Icons/Genes/RSW_statgene_senses"
+ },
+ "RSW_tattooGene_mirialan": {
+  "description": "A mark of Mirialan descent. Mirialans are known for small, dark geometric tattoos on the face. This gene records the custom and does nothing else: it does not put a tattoo on its carrier. The marks come with the Mirialan head, which is a separate gene. The styling station has no Mirialan design, and a face tattoo chosen there normally does not show on a Mirialan head."
+ },
+ "RSW_tattooGene_pantoran": {
+  "description": "A mark of Pantoran descent. Pantorans are known for the yellow tattoos on their faces. This gene records the custom and does nothing else: it does not put a tattoo on its carrier. The lines and dots on a Pantoran's face, whether on the forehead, the cheeks, the chin or under the eyes, come with the Pantoran head, which is a separate gene. The styling station has no Pantoran design, and a face tattoo chosen there normally does not show on a Pantoran head."
+ },
+ "RSW_tattooGene_togruta": {
+  "description": "A mark of Togruta descent. Togruta are known for the white patterns on their brows and cheeks. This gene records the custom and does nothing else: it does not put a tattoo on its carrier. The patterns come with the Togruta head, which is a separate gene. The styling station has no Togruta design, and a face tattoo chosen there normally does not show on a Togruta head."
+ },
+ "RSW_tattooGene_zabrak": {
+  "description": "A mark of Zabrak descent. Zabrak are known for intricate black tattoos that cover the face and run on over the body. This gene records the custom and does nothing else: it does not put a tattoo on its carrier. The styling station has no Zabrak design to choose, and a face tattoo chosen there normally does not show on an alien head."
+ }
+}

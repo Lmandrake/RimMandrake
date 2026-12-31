@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Two layers that no other garment uses, so nothing pushes the robe or the hood off. -->
+  <ApparelLayerDef>
+    <defName>RSW_JawaRobeLayer</defName>
+    <label>Jawa robe</label>
+    <drawOrder>50</drawOrder>
+  </ApparelLayerDef>
+  <ApparelLayerDef>
+    <defName>RSW_JawaHoodLayer</defName>
+    <label>Jawa hood</label>
+    <drawOrder>350</drawOrder>
+  </ApparelLayerDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_JawaRobe</defName>
+    <label>Jawa robe</label>
+    <description>A floor-length robe of coarse cloth, with mitts and foot wraps sewn in. It is cut for a Jawa, grown or child, and nobody else can wear it. Shirts, coats and armour all go on with it, and none of them takes its place. It keeps off some of the heat and the cold. A Jawa who loses his robe goes about in rags until he gets another.</description>
+    <graphicData>
+      <texPath>RSW_JawaKit/Item/Robe</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.62, 0.62)</drawSize>
+    </graphicData>
+    <stuffCategories><li>Fabric</li></stuffCategories>
+    <costStuffCount>60</costStuffCount>
+    <thingCategories><li>Apparel</li></thingCategories>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>2400</WorkToMake>
+      <Mass>0.6</Mass>
+      <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.5</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.6</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3</EquipDelay>
+    </statBases>
+    <apparel>
+      <bodyPartGroups><li>Torso</li><li>Shoulders</li><li>Arms</li><li>Legs</li></bodyPartGroups>
+      <layers><li>RSW_JawaRobeLayer</li></layers>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+      <defaultOutfitTags><li>Worker</li><li>Soldier</li><li>Nudist</li><li>Slave</li><li>Spacefarer</li></defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_JawaHood</defName>
+    <label>Jawa hood</label>
+    <description>A deep hood of coarse cloth, cut for a Jawa, grown or child. Nobody else can wear it. Hats and helmets go on top of it, so a Jawa never has to choose between his hood and a good helmet. One who loses his hood pulls his robe up over his head and makes do until he gets another.</description>
+    <graphicData>
+      <texPath>RSW_JawaKit/Item/Hood</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.48, 0.48)</drawSize>
+    </graphicData>
+    <stuffCategories><li>Fabric</li></stuffCategories>
+    <costStuffCount>25</costStuffCount>
+    <thingCategories><li>Headgear</li></thingCategories>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToMake>1200</WorkToMake>
+      <Mass>0.2</Mass>
+      <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.3</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.4</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <apparel>
+      <bodyPartGroups><li>UpperHead</li><li>FullHead</li></bodyPartGroups>
+      <layers><li>RSW_JawaHoodLayer</li></layers>
+      <renderSkipFlags><li>None</li></renderSkipFlags>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+      <defaultOutfitTags><li>Worker</li><li>Soldier</li><li>Nudist</li><li>Slave</li><li>Spacefarer</li></defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+</Defs>

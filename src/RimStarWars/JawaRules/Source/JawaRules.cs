@@ -47,13 +47,133 @@ namespace RimMandrake.StarWars.JawaRules
                   "armed; KCSG_PAWNKIND_COLONIST_FALLBACK_1 — a redressed world pawn is forced "
                   + "onto the requested kind and xenotype even when ChangeKind was blocked");
 
-            Apply(h, AccessTools.Method(typeof(PawnRenderNodeWorker_Apparel_Head), "CanDrawNow"),
-                  typeof(Patch_ApparelHead_CanDrawNow_SwimHood), "swim-hood",
-                  "armed; a worn hood carrying RSW_KeepHoodWhileSwimming stays drawn while swimming");
+            Apply(h, AccessTools.Method(typeof(PawnRenderNode), "AppendRequests"),
+                  typeof(RimMandrake.StarWars.JawaRules.Patch_JawaSkipHumanParts), "jawa-kit-body",
+                  "armed; a Jawa is drawn from his kit and never shows skin");
 
-            Apply(h, AccessTools.Method(typeof(PawnRenderNodeWorker_Apparel_Head), "HeadgearVisible"),
-                  typeof(Patch_HeadgearVisible_KeptHoodReask), "swim-hood-reask",
-                  "armed; inside the kept-hood re-ask, vanilla's HeadgearVisible rule beats swim-hiding postfixes (ReGrowthCore)");
+            Apply(h, AccessTools.Method(typeof(PawnRenderer), "LayingFacing"),
+                  typeof(Patch_JawaLiesFaceUp), "jawa-lies-face-up",
+                  "armed; a downed or dead Jawa shows his hood's opening");
+
+            Apply(h, AccessTools.Method(typeof(PawnGenerator), "GeneratePawn", new[] { typeof(PawnGenerationRequest) }),
+                  typeof(RimMandrake.StarWars.JawaRules.Patch_JawaBornDressed), "jawa-born-dressed",
+                  "armed; every Jawa of the game arrives in robe and hood");
+
+            Apply(h, AccessTools.Method(typeof(LifeStageWorker_HumanlikeChild), "Notify_LifeStageStarted"),
+                  typeof(Patch_JawaGrownDressed), "jawa-grown-dressed",
+                  "armed; a Jawa child gets robe and hood when it starts to walk");
+
+            Apply(h, AccessTools.Method(typeof(EquipmentUtility), "CanEquip", new[] { typeof(Thing), typeof(Pawn), typeof(string).MakeByRefType(), typeof(bool) }),
+                  typeof(Patch_CutForSmall), "cut-for-small",
+                  "armed; the Jawa robe, hood and tool rack fit no tall person");
+
+            Apply(h, AccessTools.Method(typeof(ApparelGraphicRecordGetter), "TryGetGraphicApparel"),
+                  typeof(Patch_KitDrawsIt), "kit-draws-it",
+                  "armed; no picture is asked for that a robe or hood of the kit does not have");
+
+            Apply(h, AccessTools.Method(typeof(PawnRenderer), "SetStatue"),
+                  typeof(Patch_StatueWearer), "statue-wearer",
+                  "armed; the clothes of a Jawa's statue know that a Jawa wears them");
+
+            Apply(h, AccessTools.Method(typeof(PawnApparelGenerator), "CanUsePair"),
+                  typeof(Patch_BornInJawaCloth), "born-in-jawa-cloth",
+                  "armed; only a Jawa is made in the robe or hood of a Jawa");
+
+            Apply(h, AccessTools.Method(typeof(Verse.AI.Pawn_PathFollower), "GenerateNewPathRequest"),
+                  typeof(Patch_PairWay), "pair-way",
+                  "armed; two who carry one load go one way, inside the allowed area of both");
+
+            Apply(h, AccessTools.Method(typeof(PawnRenderUtility), "DrawEquipmentAndApparelExtras"),
+                  typeof(Patch_JawaHoldsLow), "holds-low",
+                  "armed; a Jawa aims from under his hood and slings a long gun over his back");
+
+            Apply(h, AccessTools.Method(typeof(Verb), "TryCastNextBurstShot"),
+                  typeof(Patch_ThrownBack), "too-big-gun",
+                  "armed; a gun that is too big throws a small person back when he is alone with it");
+
+            Apply(h, AccessTools.Method(typeof(Verse.AI.HaulAIUtility), "HaulToStorageJob"),
+                  typeof(Patch_LoadForTwo), "load-for-two",
+                  "armed; a load too heavy for one small person is carried by two");
+
+            Apply(h, AccessTools.Method(typeof(Verse.AI.Pawn_JobTracker), "TryOpportunisticJob"),
+                  typeof(Patch_LoadOnTheWay), "load-on-the-way",
+                  "armed; nobody picks up a load for two on his way to other work");
+
+            Apply(h, AccessTools.Method(typeof(MinifiedThing), "GetInspectString"),
+                  typeof(Patch_LoadLine), "load-line-crate",
+                  "armed; a crate that waits for a second says why");
+
+            Apply(h, AccessTools.Method(typeof(PawnRenderUtility), "DrawCarriedThing"),
+                  typeof(Patch_LoadBetween), "load-between",
+                  "armed; a load for two hangs between them");
+
+            Apply(h, AccessTools.Method(typeof(Thing), "GetInspectString"),
+                  typeof(Patch_LoadLine), "load-line",
+                  "armed; a load that waits for a second says why");
+
+            Apply(h, AccessTools.Method(typeof(Pawn), "GetInspectString"),
+                  typeof(Patch_SecondLine), "second-line",
+                  "armed; a pair is named under both names");
+
+            Apply(h, AccessTools.Method(typeof(Pawn), "GetGizmos"),
+                  typeof(Patch_SecondGizmo), "second-hands",
+                  "armed; a drafted small person can call a second pair of hands");
+
+            Apply(h, AccessTools.PropertySetter(typeof(Pawn_DraftController), "Drafted"),
+                  typeof(Patch_OrderedHimself), "helper-drafted",
+                  "armed; a helper whom the player drafts stays drafted");
+
+            Apply(h, AccessTools.Method(typeof(Verse.AI.Pawn_JobTracker), "TryTakeOrderedJob"),
+                  typeof(Patch_OrderedHimself), "helper-ordered",
+                  "armed; a helper with an order of the player stays drafted");
+
+            Apply(h, AccessTools.PropertyGetter(typeof(Pawn_DraftController), "ShowDraftGizmo"),
+                  typeof(Patch_HelperNoDraft), "helper-no-draft",
+                  "armed; a droid that helps cannot be drafted");
+
+            Apply(h, AccessTools.Method(typeof(FloatMenuMakerMap), "ShouldGenerateFloatMenuForPawn"),
+                  typeof(Patch_HelperNoOrders), "helper-no-orders",
+                  "armed; a droid that helps takes no orders");
+
+            Apply(h, AccessTools.Method(typeof(Verse.AI.Toils_Recipe), "FinishRecipeAndStartStoringProduct"),
+                  typeof(Patch_FinishedLoad), "load-from-bench",
+                  "armed; a finished piece too heavy for one is set down at the bench");
+
+            Apply(h, AccessTools.Method(typeof(OutfitForcedHandler), "AllowedToAutomaticallyDrop"),
+                  typeof(Patch_KeepsHisRobe), "robe-kept",
+                  "armed; no clothing policy strips a Jawa of robe or hood");
+
+            Apply(h, AccessTools.Method(typeof(JobGiver_OptimizeApparel), "ApparelScoreGain"),
+                  typeof(Patch_NotByHimself), "rack-by-order",
+                  "armed; nobody straps on a tool rack unasked, and no tall person picks a Jawa robe");
+
+            Apply(h, AccessTools.Method(typeof(JobGiver_OptimizeApparel), "TryGiveJob"),
+                  typeof(Patch_KeepsHisRobe.Look), "robe-look",
+                  "armed; the game is asked for a Jawa's clothes");
+
+            Apply(h, AccessTools.Method(typeof(JobGiver_OptimizeApparel), "ApparelScoreGain"),
+                  typeof(Patch_KeepsHisRobe.Score), "robe-better",
+                  "armed; a Jawa changes a worn robe for a better one");
+
+            Apply(h, AccessTools.Method(typeof(CompColorable), "Recolor"),
+                  typeof(Patch_DyedRobe), "robe-dyed",
+                  "armed; a dyed robe is seen on its Jawa");
+
+            Apply(h, AccessTools.Method(typeof(JobDriver_Hunt), "StartCollectCorpseToil"),
+                  typeof(Patch_HunterLoad), "load-of-the-hunter",
+                  "armed; a hunter calls a second for a kill too heavy for one");
+
+            Apply(h, AccessTools.Method(typeof(Toils_LayDown), "ApplyBedThoughts"),
+                  typeof(Patch_RackBedRoll), "rack-bed-roll",
+                  "armed; who wears the tool rack sleeps on its bed roll");
+
+            Apply(h, AccessTools.Method(typeof(CompStatue), "CreateSnapshotOfPawn_HookForMods"),
+                  typeof(Patch_StatueTakesLook), "statue-takes-look",
+                  "armed; a statue keeps the look of its Jawa");
+
+            Apply(h, AccessTools.Method(typeof(CompStatue), "InitFakePawn_HookForMods"),
+                  typeof(Patch_StatueShowsLook), "statue-shows-look",
+                  "armed; a statue shows the Jawa it was made after");
 
             ApplyTranspiler(h, AccessTools.Method(typeof(WorldFeatures), "UpdateAlpha"),
                   typeof(Patch_WorldFeatures_UpdateAlpha), "world-labels",
@@ -85,7 +205,12 @@ namespace RimMandrake.StarWars.JawaRules
             }
             try
             {
-                h.Patch(target, postfix: new HarmonyMethod(patchClass, "Postfix"));
+                if (AccessTools.Method(patchClass, "Prefix") != null)
+                    h.Patch(target, prefix: new HarmonyMethod(patchClass, "Prefix"));
+                else
+                    h.Patch(target, postfix: new HarmonyMethod(patchClass, "Postfix"));
+                if (AccessTools.Method(patchClass, "Finalizer") != null)
+                    h.Patch(target, finalizer: new HarmonyMethod(patchClass, "Finalizer"));
                 Log.Message("[RimMandrake.StarWars.JawaRules] " + rule + ": " + detail);
             }
             catch (Exception e)
@@ -121,11 +246,33 @@ namespace RimMandrake.StarWars.JawaRules
             }
         }
 
+        private static List<GeneDef> jawaGenes;
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<int, (int count, bool born)> bornJawa = new System.Collections.Concurrent.ConcurrentDictionary<int, (int, bool)>();
+
+        /// <summary>The game renames the xenotype when a xenogerm is implanted and keeps the inborn genes: he is still a Jawa. A child of a Jawa and
+        /// another people has only a part of them and is none (that is the owner's to rule: outbox/questions.md 4).</summary>
+        private static bool BornJawa(Pawn pawn)
+        {
+            List<Gene> own = pawn?.genes?.Endogenes;
+            if (own == null || own.Count == 0 || !pawn.RaceProps.Humanlike) return false;
+            if (bornJawa.TryGetValue(pawn.thingIDNumber, out var known) && known.count == own.Count) return known.born;
+            if (jawaGenes == null) jawaGenes = DefDatabase<XenotypeDef>.GetNamedSilentFail(JawaXenotype)?.genes ?? new List<GeneDef>();
+            int has = 0;
+            for (int i = 0; i < jawaGenes.Count; i++)
+                for (int k = 0; k < own.Count; k++) if (own[k].def == jawaGenes[i]) { has++; break; }
+            bool born = RSW_RulesKernel.BornJawa(has, jawaGenes.Count);
+            bornJawa[pawn.thingIDNumber] = (own.Count, born);
+            return born;
+        }
+
+        public static void ForgetBorn() { bornJawa.Clear(); }
+
         public static bool IsJawa(Pawn pawn)
         {
             return pawn != null
                 && RSW_RulesKernel.IsJawa(pawn.genes != null, pawn.genes != null && pawn.genes.Xenotype != null,
-                    pawn.genes != null && pawn.genes.Xenotype != null ? pawn.genes.Xenotype.defName : null, JawaXenotype);
+                    pawn.genes != null && pawn.genes.Xenotype != null ? pawn.genes.Xenotype.defName : null, JawaXenotype)
+                || BornJawa(pawn);
         }
 
         // FULL_LOAD_ALPHAGENES_NRE_1 — armed from RSW_JawaRulesMod's CONSTRUCTOR

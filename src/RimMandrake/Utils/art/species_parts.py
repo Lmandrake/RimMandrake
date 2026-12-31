@@ -581,7 +581,7 @@ def wire_text(text: str) -> str:
         text = re.sub(r"(Parts/Horns/Horns_[^<]*</li>\s*</texPaths>\s*)<color>\(255, 255, 255\)</color>", rf"\1<color>{BONE_RGB}</color>", text)
     if shown(CORD):
         text = re.sub(r"(<defName>RSW_Beard_chintendril</defName>\s*)<label>[^<]*</label>(\s*(?:<labelShortAdj>[^<]*</labelShortAdj>\s*)?)<description>[^<]*</description>",
-                      r"\1<label>feeding cords</label>\2<description>Carriers of this gene have two long, boneless feeding cords, coiled in a pocket of each cheek beside the nose.</description>", text)
+                      r"\1<label>feeding cords</label>\2<description>Carriers of this gene have two long, boneless feeding cords, one in each cheek beside the nose. The Anzati are born with them. The cords change only the face: the power to feed on blood comes from other genes.</description>", text)
     return wire_eyes(text)
 
 

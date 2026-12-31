@@ -244,7 +244,7 @@
       "parts": [
         {"folder": "RimStarWars/StarWarsRaces", "name": "Star Wars Races"},
         {"folder": "RimStarWars/Factions", "name": "Factions", "planned": "The Factions build starts from Aftermath and Raid Redesigner; no folder has landed here."},
-        {"folder": "RimStarWars/StarWarsFaces", "name": "The faces of Star Wars species and droids", "planned": "The Living Faces build makes them as a part of their own; no folder has landed here."},
+        {"folder": "RimStarWars/StarWarsFaces", "name": "The faces of Star Wars species and droids", "planned": "They still lie in RimMandrake/Faces, with the engine; no folder of their own has landed here."},
         {"folder": "RimStarWars/SithLine", "name": "Sith Line"},
         {"folder": "RimStarWars/JawaRules", "name": "Jawa Rules"},
         {"folder": "RimStarWars/JawaVoice", "name": "Jawa Voice"},
@@ -305,7 +305,7 @@
     {"folder": "RimMandrake/FlowWorks", "name": "FlowWorks"},
     {"folder": "RimMandrake/ExplosiveKnockback", "name": "Explosive Knockback", "walk": {"run": "ExplosiveKnockback", "verdict": "20261221T213937Z", "build": "0.4.4"}},
     {"folder": "RimMandrake/GimmeSomeSlack", "name": "Gimme Some Slack"},
-    {"folder": "RimMandrake/LivingFaces", "name": "Living Faces", "planned": "The Living Faces build starts from 2026-12-23; no folder has landed here."},
+    {"folder": "RimMandrake/Faces", "name": "Living Faces", "note": "It holds the painted heads and bodies of the Star Wars peoples too; they have not been taken out into RimStarWars/StarWarsFaces."},
     {"folder": "RimStarWars/Droidworks", "name": "Droidworks", "note": "Droid voices ship inside it; they have no folder of their own."}
   ],
   "never_shipped": [

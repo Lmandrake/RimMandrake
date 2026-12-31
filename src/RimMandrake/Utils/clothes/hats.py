@@ -204,12 +204,12 @@ def leak(ims, head=broad_head):
     return out
 
 
-PEOPLE = Path.home() / "hansolo/runs/Faces-20261223T230420Z/mod/Faces/Textures/RM_Faces/People"      # the painted heads of men and women of the mod Faces
+PEOPLE = Path(__file__).resolve().parents[2] / "Faces/Textures/RM_Faces/People"      # the painted heads of men and women of the mod Faces
 
 
 @lru_cache(maxsize=None)
 def any_man(v):
-    """What the painted heads of men and women cover, ears and all, as at least one in five of them does (one woman's ears stand out so far that a helmet for them is a barrel); None where the mod Faces has no copy on this machine."""
+    """What the painted heads of men and women cover, ears and all, as at least one in five of them does (one woman's ears stand out so far that a helmet for them is a barrel); None where this clone holds no pictures of the mod Faces."""
     all_of = [np.asarray(Image.open(f).convert("RGBA").resize((S, S), Image.LANCZOS))[..., 3] > 128 for f in sorted(PEOPLE.glob(f"*/head_{v}.png")) if f.parent.name[:-1] in ("Man", "Woman")]
     return np.mean(all_of, 0) >= .2 if all_of else None
 

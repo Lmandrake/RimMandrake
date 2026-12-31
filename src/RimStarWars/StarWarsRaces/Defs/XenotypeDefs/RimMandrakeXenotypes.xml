@@ -18,7 +18,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeAbednedo</defName>
     <label>Abednedo</label>
-    <description>Abednedos are a sentient species native to the planet Abednedo in the Colonies region of the Galaxy. Abednedo are humanoid and mammalian, and their face featured dangling mouth tendrils and two fleshy nostrils. They are a common sight in the galaxy, and were found in multiple, contrasting professions.</description>
+    <description>A long, drooping face with two fat nostrils and a pair of tendrils hanging at the mouth. Abednedos turn up in every port and every trade, and they are clever company. Their people built under the ground long before they built on top of it, and it shows. Put one to work beneath a mountain and the digging and the building both go faster. The dark does not trouble them and their skin is thick, but a wound on an Abednedo is slow to close.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Abednedo</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -49,8 +49,8 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeAnzati</defName>
     <label>Anzati</label>
-    <description>Anzati were a long-lived humanoid species that hailed from the Mid Rim Territories planet of Anzat. They were feared and hated as they fed on the life force of other sentient species.</description>
-    <iconPath>UI/Icons/Xenotypes/Sanguophage</iconPath>
+    <description>An Anzati passes for a grey-skinned human until you see the cheeks. Two long, boneless feeding cords hang there, one on each side of the nose. They need blood as well as their supper, and the need never stops. Let one feed on a prisoner, or keep packs of blood in the store, because an Anzati who goes without grows weak. Now and then they must also lie down in a deathrest that lasts for days, so do not plan a fight around one who is due. All the same, an Anzati is charming, clever and deadly up close, can leap a long way, and can seal a bleeding wound in moments. Keep one fed and you have a fine ally.</description>
+    <iconPath>UI/RSW_RimMandrakeAnzati</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -81,7 +81,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeAqualish</defName>
     <label>Aqualish</label>
-    <description>Aqualish are a species of sentient humanoids from the planet Ando, they are easily identified by their round black eyes and fur. Some members of the species can have four eyes, but it's more common for them to have two.</description>
+    <description>Round black eyes, a wrinkled hide and two great tusks where you look for a mouth. Some Aqualish have two eyes and some have four. They are fine shots, and they see well in the dark. They are also the worst-tempered people on the road. An insult becomes a fight, and a bad day becomes a worse one for whoever stands near. Their hands are blunt and clumsy at careful work. They lay eggs, and it is wise not to joke about it. Give an Aqualish a rifle, a post on the wall and plenty of room.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Aqualish</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -108,7 +108,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeArkanian</defName>
     <label>Arkanian</label>
-    <description>Arkanians are a near-human species native to the planet Arkania, characterized by the skin tone ranging from tan to pale, typically with white hair and eyes. They are experts in genetic engineering, but remain mostly human in appearance, with the only obvious differences being their clawed nails and 4 digits. They see into the infrared spectrum, which enhances their visual sensitivity significantly, but comes with the drawback that they prefer the dark and feel discomfort in the light.</description>
+    <description>Nearly human, and handsome, with snow-white hair, white eyes and claws where the fingernails should be. Arkanians are famous for tinkering with living bodies, their own included. They learn fast, and they make excellent doctors and researchers. They see perfectly well in the dark. Bright sun is another matter: it hurts them and slows them down. They stand the cold a little better than most people and the heat a little worse. Give an Arkanian indoor work and a dim room, and you will be glad of the bargain.</description>
     <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Arkanian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -141,7 +141,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeBith</defName>
     <label>Bith</label>
-    <description>The Bith are a peaceful and intelligent sentient species native to the planet Bith. They have large hairless, domed heads, glassy black eyes and lack eyelids. Bith are often found working as musicians, scientists and engineers. They have very sensitive hearing, being able to separate and isolate sounds around them.</description>
+    <description>A great bald dome of a head, glassy black eyes with no lids, and long, thin fingers. The Bith are a gentle people, and half the good music in any cantina is theirs. They are gifted artists and sharp researchers. Do not hand one a pick or a herd, for they are poor at both. They fall ill easily and fight sickness badly, so keep medicine in the store and a clean bed ready. A healthy Bith with a workbench is worth the trouble.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Bith</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -168,7 +168,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeBothan</defName>
     <label>Bothan</label>
-    <description>Bothans are a species of furry mammalian anthropoids from the planet Bothawui, they have a mixture of features resembling a mix of canine, feline and equine. They are infamous for their spy network.</description>
+    <description>A small, furry people with tall pointed ears and a face somewhere between a dog and a cat. Bothans are clever, and they are infamous for their spies. That is a fine joke, because their own fur gives them away. It ripples with everything they feel. A happy Bothan is trusted at once and trades very well. A miserable one cannot hide it, and every buyer sees it and pushes the price. So keep your Bothan cheerful before you send them to bargain. Their wounds heal slowly, but their children come quickly and grow up fast.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Bothan</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -199,7 +199,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeCathar</defName>
     <label>Cathar</label>
-    <description>The Cathar are a species of feline, bipedal humanoids native to Cathar, a planet of savannas and rough uplands. They are known for their loyalty, passion, and temper. Quick and powerful, they are considered great warriors and dedicated, efficient predators.</description>
+    <description>A big cat that walks upright, with fangs that show even when the mouth is shut, and real claws. The men wear a heavy mane, and the women have tufted ears and no mane. Cathar are quick on their feet and born to hunt. They stalk so quietly that the animals they hunt are less likely to turn on them. They are as good with a gun as they are up close, and few people are better to have beside you in a fight. They live on meat. A field of vegetables is no use to one, and neither is asking them to plant it. They are as poor at farming as they are at cooking, and animals do not take to them. Give them a gun and the hunting to do, and keep the larder full of meat.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Cathar</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -232,7 +232,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeCerean</defName>
     <label>Cerean</label>
-    <description>Cereans are a species of sentient mammals hailing from the planet Cerea. They are distinguished by their enlarged conical cranium that contains a binary brain.</description>
+    <description>You see the head first: a tall cone of a skull, as high again as the face below it. There are two brains in there, working side by side, and Cereans make very good researchers. They are tall and thin, and bigger than they look. A Cerean carries more than most people, takes more hurt and eats more at supper. They also need time to sit and meditate, and they are not at ease without it. Give one a quiet corner and a research bench.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Cerean</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -250,7 +250,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeChadraFan</defName>
     <label>Chadra-Fan</label>
-    <description>The Chadra-Fan was a sentient species of meter-tall, rodent-like humanoids from the Outer Rim world of Chad. They had large ears, and flat noses with four nostrils. Canon gives the Chadra-Fan a height of one meter but no lifespan; the small frame follows the Jawa and Ewok, both documented at one meter and 30 kilograms, and the shortened lifespan is a game choice with no canon figure.</description>
+    <description>No taller than a Jawa, brown and furry, with a flat nose and enormous ears. Chadra-Fan are cheerful little people, and they are hard to keep in a bad mood. They sleep less than others and spend the extra hours well, for they are splendid at crafting and at digging. They see in the dark, and bright sun slows them down. Keep them out of fights. They hit weakly, shoot badly and are easily hurt. They grow up fast and they grow old fast: at forty-eight a Chadra-Fan is as frail as a human of eighty. Canon gives the Chadra-Fan a height of one meter but no lifespan; the small frame follows the Jawa and Ewok, both documented at one meter and 30 kilograms, and the shortened lifespan is a game choice with no canon figure.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_ChadraFan</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -292,7 +292,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeChagrian</defName>
     <label>Chagrian</label>
-    <description>Chagrians are a sentian amphibious species of humanoids from the planet Champala. They are most notable for their blueish skin and thick sensory tentacles that grow either side of their head coming forward to rest on their chest and inner shoulders. Males differ from the females of the species in that they have large horns growing from their skull too.</description>
+    <description>Blue skin, green blood, and two thick tentacles that hang down beside the face like braids. The men have a pair of tall horns as well. Chagrians are good talkers and good doctors, and they learn quickly, so there is always work for one. They have no gift for crops or animals. Fire is what you must watch for: it burns a Chagrian worse than it burns other people. They lay eggs, though not often, and a clutch is a great event.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Chagrian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -323,7 +323,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeChiss</defName>
     <label>Chiss</label>
-    <description>A blue-skinned, red-eyed, near human sentient species native to the planet Csilla in the Unknown Regions. They left the galactic core millenia ago and changed during that time due to the environmental effects of the planet they settled now named Csilla. They have been largely disconnected from the rest of the galaxy aside from a handful of times where they made their way out of the maze like Unknown Regions.</description>
+    <description>Blue skin, dark blue hair and red eyes that miss very little. The Chiss come from Csilla, a frozen world so far off the charts that most traders have never met one. They are clever and well spoken, and they lead as if it were owed to them. Cold that would kill another traveller hardly bothers a Chiss. Heat does, sooner than it bothers most people, so keep one in the shade. They are deaf to everything psychic. No drone can sour their mood, and no psychic gift will ever work for them.</description>
     <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Chiss</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -350,7 +350,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeDathomirian</defName>
     <label>Dathomirian</label>
-    <description>Dathomirians are a subspecies of Zabrak from the planet Dathomir, they show a considerable sexual dimorphism with males having horns and colorful skin while females had no horns and pale gray skin tones. Female Dathomirians commonly live as witches known as Nightsisters.</description>
+    <description>The men are red, orange or yellow, with a crown of short horns. The women have no horns, and their skin is pale grey. Many of the women live as witches and call themselves Nightsisters. All Dathomirians are cousins of the Zabrak, and all of them are made for close fighting. They hit hard, they shrug off wounds, and pain barely slows them. There is a psychic gift asleep in them too, and they need time to meditate. They are proud and quick to violence, so an insult at supper can end in blood. Point that temper at your enemies.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Dathomirian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -383,7 +383,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeDefel</defName>
     <label>Defel</label>
-    <description>Defel, sometimes called Wraiths, are a sentient species whose dark fur absorbs light, letting them fade into near invisibility in dim conditions. Most known Defel work the underworld as mercenaries and fortune hunters, trading on a reputation nobody can quite see coming.</description>
+    <description>Black fur that drinks the light, pointed ears and a mouthful of fangs. People call them Wraiths, and many hire out as mercenaries. At night or under a roof, a Defel is little more than a shadow. Game notices them late, and a blade often misses them. Step into the sun and the trick is gone, and it never stopped a bullet. They are small, clawed and fierce up close, but too short-sighted to shoot well at a distance. They eat meat, even raw. Never let one near a patient or a research bench.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Defel</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -417,7 +417,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeDevaronian</defName>
     <label>Devaronian</label>
-    <description>Devaronians are a sentient species from the planet Devaron. They exhibit great sexual dimorphisim, with the males being bald and having long horns, while the females have smooth plates where the horns would be and instead have a full head of hair.</description>
+    <description>Red or orange skin, pointed ears and black blood. The men are bald, with two long horns. The women have a full head of hair, and small dark studs across the brow in place of horns. Devaronians are hard to kill by foul means. No poison touches them, fire is slow to take hold of them, and their skin is thick. They eat meat, they dislike the cold, and they expect the worst of every day. They also feel psychic things more strongly than most, the bad along with the good. For work in poisoned ground, nobody is better.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Devaronian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -451,7 +451,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeDuros</defName>
     <label>Duros</label>
-    <description>Duros are a humanoid species common in the galaxy native to the planet Duro. They have smooth blue skin, red eyes and lipless mouths, lacking a nose entirely. They are related to the similar-looking Neimoidian species, having diverged as physically distinct species millenia ago.</description>
+    <description>A smooth blue face, bald, with huge red eyes and a mouth like a thin cut. The long fingers are never far from a gun, and for good reason: a Duros is said to be a natural shot. Let an enemy get close enough to grapple, though, and the same Duros is in trouble. They bleed green, they lay eggs, and they feel the cold sooner than a human does. Those who have hired one say the same thing: a rifle, a good wall to stand behind, and a warm coat.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Duros</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -479,8 +479,8 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeEchani</defName>
     <label>Echani</label>
-    <description>The Echani had similar anatomy to that of humans, but were physically distinct due to their light skin, white hair and silver eyes. It was believed that the Echani were a result of Arkanian experimentation with the Human genome, a theory which could explain the resemblance among these members of the species.</description>
-    <iconPath>UI/Icons/Xenotypes/Baseliner</iconPath>
+    <description>Skin as pale as paper, snow-white hair and eyes with hardly any colour in them. An Echani is handsome, and expects others to be. They are said to learn the blade before anything else, and few people alive are better with one or hit as hard. The same hands do fine work at a crafting bench. A gun is wasted on them, and so is a herd of animals. They need time to meditate, and children come to them seldom. Who would guess all that from such a quiet face?</description>
+    <iconPath>UI/RSW_RimMandrakeEchani</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -510,7 +510,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeEwok</defName>
     <label>Ewok</label>
-    <description>Ewoks are a small primitive species of furry bipeds from the forest moon of Endor, rarely found elsewhere. Despite their diminutive size, they are highly aggressive and capable predators.</description>
+    <description>A round, furry face with small dark eyes, on a body half the size of a human's. It looks like something to pick up and hug. Travellers say not to. An Ewok has claws and a short temper, sees well in the dark, and creeps up on game better than most hunters. It is too small to carry much or to hit hard. The fur keeps out the cold, and an Ewok runs faster with no clothes over it. They are content with plain food and a bare room, but they pine for a Gauranlen tree. They grow up fast, and there are soon more of them.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Ewok</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -553,7 +553,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeFalleen</defName>
     <label>Falleen</label>
-    <description>The Falleen were a repto-mammalian sentient species who had a distinctive alien appearance. They were distinguished by their mottled greenskin, ridged skulls, and their long, black hair which they typically wore in ponytails. Falleen exuded powerful pheromones which they used to attract mates.</description>
+    <description>Green skin, a crest of scales running back over the skull, a ridged spine and long black hair. A Falleen stands as if the room belonged to them. It is said that quarrels die down when one walks in, and that is true: their scent calms the people around them. They talk and bargain well, and they know it, for they are proud and hard to please. Great heat hardly troubles them, but cold does. They lay eggs, bleed green and live about two hundred years. How many bargains can one make in that time?</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Falleen</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -592,7 +592,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeFeeorin</defName>
     <label>Feeorin</label>
-    <description>The average Feeorin had thick tendrils hanging from the backs of their heads and much smaller and thinner ones hanging from their face.They could live up to 400 years and due to a unique metabolism grew stronger with age rather than weaker.</description>
+    <description>A huge, heavy body in blue, purple or turquoise, with thick tendrils hanging from the back of the head and thin ones around the mouth. A Feeorin is half as big again as a human, and eats, carries and hits to match. The skin is thick enough to blunt a blow. They are said to live four hundred years and to spend most of it sure of their own greatness. Their tempers are short, so mind who sits beside them. Do not give them the garden or the wounded. They are poor hands at both.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Feeorin</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -621,7 +621,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeGamorrean</defName>
     <label>Gamorrean</label>
-    <description>A species of tall, strong bipeds, the Gamorreans had porcine traits,like an upturned, large-nostriled cartilaginous snout, jowls, and upturned tusks. Their hulking bodies were covered in green or rarely pink, thick and hairless skin.</description>
+    <description>A big green body, all fat and muscle, with a pig's snout, heavy jowls and tusks that point up. Nobody calls a Gamorrean pretty. In a fight, few are better to have in front: they are superb hand to hand, good with a gun, hard to hurt, and blows do not slow them down. They are said to eat anything and sleep anywhere, and be content. Afterwards comes the trouble. Their wounds close slowly, they learn slowly, and their tempers are bad. Keep them away from the workbench, the research and the trading table.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Gamorrean</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -658,7 +658,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeGand</defName>
     <label>Gand</label>
-    <description>Gand are an insectoid species from the planet Gand, split between a Breathing subspecies and a Non-breathing subspecies that relies on an ammonia-filled encounter suit to survive off-world. Their findsmen track prey and fugitives alike through ritualized, clan-sanctioned hunts. Canon gives the Gand no height or lifespan; the small frame is borrowed from the Defel, another stocky species documented as short, and the shortened lifespan is a game choice with no canon figure.</description>
+    <description>A small, stocky insect of a person, shelled in brown, dull red or dark green, with a breath mask over the jaw. Poisoned air does nothing to a Gand behind that mask, and neither does the airless dark where there is no air at all. A surgeon can take it off and fit it to somebody else, but then the Gand goes without. They are said to be born builders. Walls and workbenches are where they do best, and they see well enough to work in the dark. They lay eggs, feel the cold early, and need quiet time to meditate. A Gand lives only about sixty years, so the frailties of old age come to them before they are fifty. Canon gives the Gand no height or lifespan; the small frame is borrowed from the Defel, another stocky species documented as short, and the shortened lifespan is a game choice with no canon figure.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Gand</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -694,7 +694,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeGeonosianVariants</defName>
     <label>Geonosian</label>
-    <description>A winged semi-insectoid species native to Geonosis, they live in large spire like colonies. Known for their capability for large scale construction.</description>
+    <description>Thin brown insect folk with wings on their backs and long, bony faces. Nobody builds like a Geonosian, and nobody makes things better at a bench. They think as a hive. Put three of them to work close together and all three work and study faster. Keep one alone, with no other of the hive about, and it slows down and its thinking goes dull. They are small, they hit weakly, and every wound hurts them more than it would a human. They grow up fast and grow old fast. Keep them together, and keep them out of the fighting.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Geonosian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -730,7 +730,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeGungan</defName>
     <label>gungan</label>
-    <description>Gungans are an amphibious species native to the planet Naboo, they can live in both water and land, often making their home in underwater cities. Gungans are capable warriors, having strong leg muscles allowing them to jump around with ease, but have a lower intelligence than humans.</description>
+    <description>Tall and thin, with a broad bill of a mouth, long hanging ears and two eyes up on stalks. Gungans are water people. They breathe it like air, never drown, and do not mind being soaked. Where others wade slowly, a Gungan goes through the water as fast as over dry land. Deep water still stops them, as it stops everyone, so do not count on one to cross a lake. On dry ground they are said to go by leaps. Their speech is odd, and yet they have a gift for talk, so let one do the bargaining. Research is another matter, and they are poor at it. They lay eggs, and have plenty of young.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Gungan</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -755,7 +755,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeHerglic</defName>
     <label>Herglic</label>
-    <description>Herglics are a hulking species with black skin, a wide mouth and oily eyes. They are a rare sight in the galaxy and can hit like a wrecking ball. Their thick skin allows them to shake off most blunt attacks.</description>
+    <description>A great smooth head, black or slate grey, with small eyes and a mouth as wide as the face. The body under it fills a doorway. A Herglic is said to hit like a wrecking ball, and anyone who has stood in front of one agrees. Their thick skin takes much of the force out of the blows that come back. Put them at the front, with something heavy in their hands. They are poor doctors, poor talkers and poor scholars, so do not ask them to stitch up what they have knocked down.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Herglic</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -780,7 +780,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeHutt</defName>
     <label>Hutt</label>
-    <description>Hutts are a massive, slug-like species that can live for a thousand years, hauling their reptilian bulk along on a single muscular tail rather than legs. Patient and calculating, they have used that long lifespan to build some of the galaxy's most enduring criminal empires.</description>
+    <description>A Hutt is a huge slug of a person, with a wide mouth, a reptile's eyes and one fat tail where the legs should be. They are terribly slow. Anyone can outrun one, and a Hutt caught in the open is not getting away. They hardly need to run. Nobody talks a better bargain, and they have about nine hundred years to collect on it. They are hard to hurt, they stand the heat, they see in the dark, and their stomachs take almost anything. They are ugly, and they think themselves magnificent. Give one a seat near the trading table and let the customers come.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Hutt</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -827,7 +827,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeIktotchi</defName>
     <label>Iktotchi</label>
-    <description>Iktotchi are a species of near-humans distinguished by two large, curved horns protruding downwards from their heads, with reddish skin tones. Their skin is dense and hardened, making them tough in a fight.</description>
+    <description>A bald, heavy-browed head, red or pale brown, with two great horns that curve down past the jaw. The skin is thick and hard, and blows that do land do less harm. Many do not land. An Iktotchi is said to know a blow is coming before it is thrown, and they do dodge well. Their minds are strong in psychic matters, too. Sickness is the danger, for they fight it off badly, and they feel the cold. Their thick hands are clumsy at fine work. Keep them warm, and send for the doctor early.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Iktotchi</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -854,7 +854,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeIridonian</defName>
     <label>Iridonian</label>
-    <description>Iridonians are a subspecies of Zabrak from the planet Iridonia, besides having a crown of horns they are largely indistinguishable from humans.</description>
+    <description>It could be a human face, but for the crown of short horns over the bald skull and the fine lines that run down the cheeks and chin. The temper is the other difference. Iridonians are said to love a duel above anything, and they hit harder than a human does. Give one a blade and a place at the front. In a quiet camp the same temper can turn on the neighbours, so watch for quarrels. Children come to them seldom.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Iridonian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -876,7 +876,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeIthorian</defName>
     <label>Ithorian</label>
-    <description>Ithorians are a sentient species from the planet Ithor, having two mouths either side of their long necks giving them a deep, rumbling voice. Most Ithorians have a peaceful nature, being pacifistic to such a degree they often exile violent individuals from their homeworld entirely. They lack the ability to speak languages most of the galaxy do, relying on translator devices to communicate with those who do not know their language.</description>
+    <description>A long, curved head like a hammer, with an eye at each end, on a big and slow-moving body. The voice is deep and strange. Ithorians are said to be the gentlest of people, though one will take up a weapon if the camp needs it. Growing things is their gift. Give an Ithorian the fields, and those long, clever fingers will do the rest. They walk slowly, so do not send one on an errand in a hurry. They lay eggs, and they can eat rough food that would turn another stomach.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Ithorian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -907,7 +907,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeJawa</defName>
     <label>Jawa</label>
-    <description>Jawas are a species from the plant Tatooine, they are short furry humanoids with glowing orange eyes. Jawas are known for often migrating off-world to other similar climate worlds to scavenge everything that isn't nailed down.</description>
+    <description>Half the size of a human, ink-black, with big orange eyes that see well in the dark. Jawas came from Tatooine, and they go wherever there is heat, sand and scrap that nobody has nailed down. They build well, craft well and could sell a man his own boots. Heat that drops others hardly troubles them. A fight does: they hit weakly, feel every wound badly and heal slowly, though the bleeding soon stops. Keep them behind cover. They scare easily too, and a skull on a spike frightens a Jawa slave into obedience sooner than it would anyone else. Every one of them is male.</description>
     <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Jawa</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>false</canGenerateAsCombatant>
@@ -943,7 +943,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeKaleesh</defName>
     <label>Kaleesh</label>
-    <description>Kaleesh are a reptillian species from the planet Kelee, typically known to be formidable warriors, frequently found wearing masks crafted from the skulls of beasts from their homeworld.</description>
+    <description>A tall, lean hunter with deep red scales, claws on its hands and a skull mask marked in red. The Kaleesh are said to cut those masks from the beasts of their home world, and to be warriors before they are anything else. The tales agree on the rest. They stalk game quietly, they are hard to hit, and their thick skin turns part of a blow. They eat meat and no crops, so a camp that takes one in needs a good hunter, and has just found one. They bear heat well and cold badly. Their tempers are short, and a quarrel with one soon comes to blows.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Kaleesh</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -976,7 +976,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeKaminoan</defName>
     <label>kaminoan</label>
-    <description>Kaminoans are a tall, thin, amphibian species from the aquatic planet Kamino. They specilise in cloning and genetic engineering, to a level few other civilizations have shown to be capable of. Their slender physique and peaceful nature has the unfortunate effect of them being quite weak and easily harmed in a fight.</description>
+    <description>A very tall, thin figure, sheer white and hairless, with long fingers and great dark eyes that see colours nobody else can. The Kaminoans come from Kamino, a world of water, and it is said that they grew whole armies there in tanks. Few peoples make better doctors or scholars, and they talk well too. They walk slowly, and a blow that bruises another breaks something in them, so keep them away from the fighting. They crave time in a biosculpting pod, and the pod works faster on them than on others. They have few children of their own. Is that why they learned to grow them?</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Kaminoan</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1009,7 +1009,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeKelDor</defName>
     <label>Kel Dor</label>
-    <description>Kel Dor are a tall, orange-skinned species from the world of Dorin, whose atmosphere is toxic to nearly everyone else -- and whose own antiox breath mask and dark goggles are just as necessary once they leave it. Steady and disciplined by temperament, more than a few have found their way into the Jedi Order.</description>
+    <description>A tall figure with wrinkled orange skin, its eyes behind dark goggles and its mouth behind a breath mask. The oxygen that others live on is said to be poison to the Kel Dor, whose home is Dorin, so the mask goes wherever they go. It serves them well here: tox gas does nothing to them, and poisoned air and ground harm them less. Their hide even stands up to vacuum for a while. They are hard to hit, thick-skinned and good at talking to strangers. They need time to meditate, and their stomachs are delicate, so feed them with care.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_KelDor</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1036,7 +1036,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeKlatoonian</defName>
     <label>Klatoonian</label>
-    <description>Klatooinians possessed a strong build, which made them useful laborers. Klatooinians' skin color ranged from green to brown, and they had green blood. Their natural habitat was a desert or wasteland. They were distinguishable through their prominent brows and visible teeth.</description>
+    <description>Big, heavy-browed and jowled, with teeth that show when the mouth is shut. Klatoonians are slate blue-grey or a muddy olive green, and they bleed green. They come from desert country and bear the heat well. Give one a gun or a club and he is worth his food, for they shoot well and hit very hard. Never give one a sick patient, a research bench or a customer. They are slow to quarrel, and as slaves they are easier than most to keep from rebelling. Buyers know that, and it is a sad thing to be prized for. Locked in a cell, they try to escape far less often than others do. They lay eggs, and the eggs are slow in coming.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Klatoonian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1054,8 +1054,7 @@
       <li>Hair_BaldOnly</li>
       <li>Beard_NoBeardOnly</li>
       <li>Body_Hulk</li>
-      <li>Outland_Skin_PaleBrown</li>
-      <li>RSW_Skin_PaleOrange</li>
+      <li>RSW_Skin_GreyBlue</li>
       <li>RSW_Skin_DarkGreen</li>
       <li>Outland_Blood_Green</li>
       <li>AptitudeStrong_Shooting</li>
@@ -1068,7 +1067,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeKubaz</defName>
     <label>Kubaz</label>
-    <description>Kubaz are a dark-skinned, insectivorous species from Kubindi, known for a long sensitive snout and large protruding eyes built for tracking scent and movement other species miss entirely. That same acute sense makes them prized -- and distrusted -- as spies and informants across the underworld.</description>
+    <description>A dark green or grey face behind heavy goggles, and below them a long, tapering snout. The Kubaz come from Kubindi, where they are said to dine on insects, and to make good spies wherever they settle. What is certain is that they see in the dark as others see by day. Sunlight is hard on them and slows them down, so give them work under a roof or at night. They eat meat and no crops, and their stomachs forgive food that would lay others low. Foul, polluted ground, which sickens most people, makes them lively. They feel the cold early, and psychic trouble reaches them only faintly.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Kubaz</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1097,7 +1096,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeLasat</defName>
     <label>Lasat</label>
-    <description>Lasat are a tall, fur-covered warrior species native to Lira San who later settled the world of Lasan, prized for their strength, agility and prehensile feet. Nearly wiped out when their adopted homeworld was purged, the survivors carry their honor-bound fighting traditions with them into exile.</description>
+    <description>A great furred warrior, half again the size of a human, with tufted ears, dark stripes and two tusks in the lower jaw. The Lasat lost their world, Lasan, and it is said that the few who lived carry its code of honour with them. In a fight they are a terror. They can leap a long way, straight in among the enemy, and they hit very hard when they land. They see in the dark, and they run faster with no clothes on. Their wounds stop bleeding quickly but take long to heal, so give them rest afterwards. They eat only meat, and a body that size eats a lot of it.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Lasat</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1132,7 +1131,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeMimbanese</defName>
     <label>Mimbanese</label>
-    <description>Mimbanese, also called Mimbanites, are a tribal species native to the swampy, subterranean world of Mimban, expert guerrilla fighters who seem to vanish into its mud and mist at will. Generations of war have made ambush and camouflage second nature to them.</description>
+    <description>Thin and red-skinned, with round, pale blue eyes that never seem to blink and a crown of short horns across the brow. The Mimbanese come from Mimban, a world of mud, mist and tunnels, and it is said that war has never left it for long. They fight best hand to hand, and their skin is thick. They are born miners too, and they see in the dark, so a deep tunnel suits them better than a field. Sunlight slows them. They want no luxury: a bare room and plain food please them more than a fine hall. They are quick to anger, and a quarrel with one can turn violent.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Mimbanese</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1158,7 +1157,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeMirialan</defName>
     <label>mirialan</label>
-    <description>Mirialans are a near-human species from the planet Mirial. They typically have green or purple skin tones, with geometric markings symbolizing personal achievements. Mirialans do not really differ from humans beyond that.</description>
+    <description>They could pass for human but for the skin, most often green or yellow, sometimes blue, purple or pink, and the small dark diamonds marked on the face. Each mark is said to stand for something its wearer has achieved. The Mirialans come from Mirial. What the tales warn of is their moods, for those nearby feel them too. A happy Mirialan lifts a whole room, and a miserable one drags it down. Look after one well, and set the bed and the workbench where the others gather. In a fight they are hard to hit. They bear heat a little better than a human, and cold a little worse.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Mirialan</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1195,7 +1194,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeMonCalamari</defName>
     <label>Mon Calamari</label>
-    <description>Mon Calamari are a humanoid aquatic species from the planet Mon Cala, which they share with the Quarren species. They are easily recognised by their large high-domes heads with goggle-like eyes sticking out either side.</description>
+    <description>A high, domed head, mottled like wet stone, a wide, folded mouth, and a great round eye on either side. The Mon Calamari come from the seas of Mon Cala, which they share with the Quarren. They are willing workers. Put one at a bench to cut stone, sew, smith or smelt, and the work is done sooner than most people would do it. They are kind by nature too, and good to have in a crowded crew. They breathe water as easily as air. They cannot drown, a soaking does not trouble them, and they wade through shallow water as fast as others walk on dry land. Deep water still stops them, as it stops everyone. They lay eggs, and they have young more readily than most. Heat and cold both reach them sooner than they reach a human, so keep their rooms mild.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_MonCalamari</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1225,7 +1224,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeMuun</defName>
     <label>Muun</label>
-    <description>Tall thin humanoids known for running the InterGalactic Ganking Clan.</description>
+    <description>A very tall, gaunt figure with a long, egg-shaped skull, stone-coloured skin and a face that seems to have just refused a loan. The Muuns are known across the stars as bankers, and it is said that both sides of a war may owe them money. In a camp they are worth even more at a bench. They are superb scholars and makers of things, and good doctors besides. Keep them out of battle. They shoot badly, fight badly and are easily hurt. They also heal slowly and fight off sickness poorly, so give them a clean bed and an early visit from whoever does the nursing.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Muun</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1255,8 +1254,8 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeNagai</defName>
     <label>Nagai</label>
-    <description>Tall and agile, the Nagai originate from a dwarf galaxy in Wild Space. They are an aggressive, honor-bound people.</description>
-    <iconPath>UI/Icons/Xenotypes/Custom/CustomXenotypeIcon4</iconPath>
+    <description>Tall and very thin, white as salt, with black hair, grey eyes and pointed ears. The Nagai are said to come from a small galaxy beyond the edge of the charts, and to hold their honour dearer than their lives. They are quick on their feet and hard to hit, and they are at their best with a blade in the hand. They are also fine talkers, so the same one can bargain with a trader in the morning and hold a doorway at night. Mind their tempers. They are aggressive people with a will of their own, and when one breaks under strain, somebody is likely to get hurt.</description>
+    <iconPath>UI/RSW_RimMandrakeNagai</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1281,7 +1280,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeNautolan</defName>
     <label>Nautolan</label>
-    <description>Nautolans were amphibious, capable of breathing both air and water. They were known to be capable of surviving in extreme environments. Their skin could be green, blue, gray, purple, orange, or yellow, with red or green blood. One of their most notable features were their large, dark eyes, which were a product of evolution; through these eyes, they could spot details in lightless oceans.</description>
+    <description>Large black eyes, smooth skin in green, blue, purple or pale orange, and a thick fall of tendrils where hair would be. The Nautolans are a people of the deep sea, and their eyes are said to have grown so large to find things where no light reaches. They do see in the dark. Their reflexes are just as good. Up close a Nautolan lands more blows than most and slips more of the ones that come back, so give one a blade and a place in the doorway. They breathe water as easily as air, never drown, and wade through the shallows as fast as others walk on dry ground. Here, though, deep water stops them as it stops anyone. Heat and cold both trouble them sooner than a human, so give them a mild room. They are poor builders and poor miners, and that work is better given to someone else. They lay eggs, and the eggs are slow in coming.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Nautolan</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1315,7 +1314,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeNeimoidian</defName>
     <label>Neimoidian</label>
-    <description>Neimoidians are a humanoid species from the planet Neimoidia, known for their expansive wealth among their colonies. They have smooth noseless faces with mottled green skin tones and large orange eyes.</description>
+    <description>A smooth, noseless face in green or grey, large red eyes, and long fingers that look made for counting. The Neimoidians come from Neimoidia, and they are said to be rich, and to have become so by never standing near the danger themselves. The tales are fair to them. They are clever at research and very good at a bargain, and a trader's table or a study is the place for them. They frighten easily, and they are easily hurt, so do not count on one to hold a wall. They bear heat a little better than a human, and cold a little worse. They lay eggs, and do not take long about it.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Neimoidian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1350,7 +1349,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeNelvaanian</defName>
     <label>Nelvaanian</label>
-    <description>Nelvaanians are a blue furred race of lupine humanoids distinguishable by their long snouts, sharp, canine-like teeth, and pointed ears. Their fingers possess sharpened claws as well as their feet. Befitting their lupine similarity, they also possess a keen sense of smell and acute hearing</description>
+    <description>A tall hunter in blue fur, with a wolf's long snout, high pointed ears and a mane of black hair. The claws on its hands are weapons by themselves. Nelvaanians are said to come closer to wild game than other hunters can, and to run fastest with no clothes on. Those who have fought beside one tell the same story: up close a Nelvaanian lands more blows than most and slips more of the ones that come back, so a doorway is a good place for one. They stand the cold well, and a bare room and a plain meal content them. A grand bedroom only makes them unhappy. Big bodies eat more, though, and those who have shared a camp with them say never to leave one in charge of the crops.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Nelvaanian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1376,7 +1375,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeNikto</defName>
     <label>Nikto</label>
-    <description>Nikto are a humanoid species from the planet Kintan, they are distinguished by their scaly coarse skin, horns and spikes. Many Nikto them are employed as enforcers through the galaxy and many more make their way as pirate clans.</description>
+    <description>Scales like old leather, a scowl, and great curved horns along the jaw. A Nikto hits hard and angers fast, so plenty of them work as muscle for the Hutts, and others ride with the Junkers. Heat troubles them less than most, cold a little more. Their wounds stop bleeding quickly, then take a long time to close, and sickness goes hard with them. Hire one for the fighting, and keep a clean bed ready for afterwards.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Nikto</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1409,7 +1408,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeOrtolan</defName>
     <label>Ortolan</label>
-    <description>A sentient elephantine species of squad, blue-skinned bipeds with large, floppy ears.</description>
+    <description>Round, blue and heavy, with a long trunk and ears that hang past the chin. An Ortolan will eat nearly anything, raw or doubtful, and be none the worse for it. They shrug off sickness and sit happily in cold that would send the rest of us indoors. They learn slowly, though, and they see badly at a distance, so do not hand one a long rifle. Do not hand one the cooking pot either. They love food far better than they make it.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Ortolan</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1435,7 +1434,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakePantoran</defName>
     <label>Pantoran</label>
-    <description>Pantorans are a blue skinned near-human species from the moon Pantora, they commonly have golden facial markings distinguishing them from other races. Aside from their appearance they stand out being capable of surviving in lower temperatures than most races.</description>
+    <description>Blue skin, and hair that may be white, pink, lavender or bright red. Many wear pale lines and dots marked on the face. Pantorans are handsome people, and they expect their surroundings to be handsome too. Hard cold that would cripple another worker hardly slows them, so send them out when the frost comes. Sickness is their weak side. When a fever goes round the camp, put the Pantoran to bed first.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Pantoran</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1461,7 +1460,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakePyke</defName>
     <label>Pyke</label>
-    <description>Pykes are a species of humanoids from the planet Oba Diah, they're distinguished by their unsettlingly large heads and undersized faces. A criminal organisation in the galaxy known as the Pyke Syndicate is exclusively composed of Pykes, making it a common stereotype to assume that a Pyke can get you some spice.</description>
+    <description>Tall and thin, with a great heavy head, small dark eyes and two fleshy feelers hanging beside the mouth. Pykes turn up among the Hutts and the pirates, and they are good shots, so be polite. They are fine growers as well, and the common hard drugs do not hook them easily. The rest is less pleasant. They are quick to anger, slow to start work, clumsy with their hands and slow to heal. Keep them away from the animals and the research bench.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Pyke</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1494,7 +1493,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeQuarren</defName>
     <label>Quarren</label>
-    <description>Quarren are a humanoid aquatic species from the planet Mon Cala, which they share with the Mon Calamari species. They are easily distinguished by their squid-like appearance.</description>
+    <description>A face like a squid, with four thick tentacles where the mouth should be. Quarren are sea people, and many of them work for the Deepwater Compact. In a fight, a Quarren can spit a spray of sticky ink a short way from the glands in its neck. Whoever it hits, friend or enemy, is nearly blind for a few moments, and that is the time to rush them. It does no other harm, and the Quarren needs half a day before it can do it again. They bear heat a little better than most, their hands are clumsy at fine work, and they lay eggs.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Quarren</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1518,7 +1517,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeRakata</defName>
     <label>Rakata</label>
-    <description>Rakatans are an amphibious humanoid species from the planet Lehon. According to ancient legend, they were the first to develop hyperspace travel, and used the dark side of the force even in their technology. The long-term use of the dark side corrupted them and led to a collapse of the galaxy spanning empire they had created, while a plague struck the species and almost wiped them out. The remaining population of Rakatans were left incapable of using the force.</description>
+    <description>A tall, gaunt body, and a bare head that rises to a point like a drop of water turned to stone. The eyes stand out to either side on short stalks, and both of them have turned this way. The feet are webbed. This is one of the Forsaken, the people who built the old machines, alive and breathing. It eats meat and only meat. It strikes hard, and its temper breaks into violence at very little. Its hands are clumsy with small work, and heat wears on it badly. In a colony it could be a terrible fighter. The world it knew lies in ruins all around it, and those stalked eyes are taking it in.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Rakata</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1549,7 +1548,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeRodian</defName>
     <label>Rodian</label>
-    <description>Rodians are a reptillian species from the planet Rodia, their large eyes capable of seeing in the infrared spectrum combined with using their antennae to detect vibrations makes them particularly capable in the dark.</description>
+    <description>Green or blue scales, a short snout, two stubby antennae and huge black eyes. Those eyes are made for the dark, and a Rodian works and walks at night as if the lamps were lit. They shoot well and fight well up close, which is why the Hutts and the Junkers keep them on the payroll. Their green blood stops running quickly, but the wound is slow to heal. They feel the cold, they lay eggs, and they expect the worst of every day. Give one the night watch.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Rodian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1588,7 +1587,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeSelkath</defName>
     <label>Selkath</label>
-    <description>Selkath are a species of aquatic humanoids from the planet Manaan, they're most comfortable underwater and prefer to be immersed in liquid but those away from their homeworld don't often find themselves in a situation they can do so. Most consider the Selkath to be a peaceful and helpful people, due to their devotion to preserving their native oceans and taking care of the ill.</description>
+    <description>A wide, flat head like a ray's, patterned with scales, and two long feelers beside the mouth. Selkath breathe water as easily as air. They never drown, they walk through shallow water as if it were a road, and being soaked does not bother them. Deep water still stops them, so do not count on one to cross a lake. The Deepwater Compact has a good many. They are smaller than most people, so they eat less and carry less, and great heat wears on them. Mind the hands. Those talons carry venom.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Selkath</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1618,7 +1617,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeSithKissai</defName>
     <label>Sith Kissai (Red Sith)</label>
-    <description>Kissai are a subspecies of the Sith race most notably known for their aptitude in the dark side of the force and function as a caste of dark priests and sorcerers.</description>
+    <description>Red, ridged skin, a heavy brow, and folds of flesh that hang from the jaw like a beard. The Kissai are said to have been the priests of the Sith, and the tales call them sorcerers. The truth behind the tales is that their minds are wide open to psychic power, and they recover quickly from the strain of using it. They need time to meditate. They are hard to hit, thick in the hide and quick to anger. Now and then one is seen among the Ascendant Helix.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Sith</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1648,7 +1647,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeSithMassassi</defName>
     <label>Sith Massassi (Red Sith)</label>
-    <description>Massassi are a subspecies of the Sith race, a similar appearance of distinctive red ridged skin, with facial tendrils. However the similarities stop there, they are much larger, hulking forms, making them formidible warriors. They are known for having been responsible for many temples across the galaxy.</description>
+    <description>A hulking warrior in ridged red skin, about a fifth bigger than a man, with folds of flesh hanging from the jaw. The Massassi are said to have been bred for war, and everything about them agrees. They are superb hand to hand, they hit hard, they take less harm from a blow and feel less of the pain, and their wounds close fast. The same fury turns on their friends, for they start fights over nothing and break violently. Nobody tells of a Massassi doctor, farmer or scholar, and for good reason.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Sith</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1680,7 +1679,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeSithZ</defName>
     <label>Sith Zuguruk (Red Sith)</label>
-    <description>Zuguruk were the caste of engineers within the Sith species known for constructing burial mounds and starships.</description>
+    <description>Ridged skin in orange or brown, folds of flesh hanging from the jaw, and very long, nimble fingers. The Zuguruk are said to have been the builders of the Sith, who raised the burial mounds for their dead and put together their starships. The skill has stayed with them. They build well, they mine well, and to everyone's surprise they cook well. They have no eye for art and no gift for talk, and their tempers are short. Who would have looked for a good cook there?</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Sith</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1709,7 +1708,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeSnivvian</defName>
     <label>Snivvian</label>
-    <description>Snivvians were mammalian humanoids distinguishable by their large nostrils and their protruding lower jaws, with two small tusks. Their hair color varied between brown and black, but they possessed a larger variation of skin and eye colors.</description>
+    <description>Short, wrinkled and ugly, with two enormous nostrils and a wide, satisfied mouth. Then you see what a Snivvian can carve. They are among the finest artists anywhere, and one good statue pays for a great many meals. They do not eat much either, being small, and they stand the cold a little better than most. They are not fussy about how a place looks. Never let one do your bargaining, and never let one near a wound. Some of them travel with the Junkers.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Snivvian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1737,7 +1736,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeSullustan</defName>
     <label>Sullustan</label>
-    <description>Sullustans are a species of humanoids from the planet Sullust, experts in manufacturing, scientific and technological development. The majority of the species lives in subterranean cities, with their large eyes being well adapted to the dark.</description>
+    <description>Small people with big round ears, heavy jowls and large dark eyes. Sullustans come from cities dug under the ground, and the dark does not trouble them at all. They build well, mine well and are clever at research, so a colony under a mountain could hardly ask for better. They are cheerful and kind too, and they lift the whole room. Keep them out of a brawl, for they are hopeless at it, and give the fields and the animals to somebody else.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Sullustan</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1766,7 +1765,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeTaung</defName>
     <label>Taung</label>
-    <description>Taung are an ancient, clawed simian species native to Coruscant, renowned for their resilience and a stark warrior code settled through ritual combat. Driven from their homeworld, their descendants would forge the armor and war-mask traditions that became Mandalorian culture.</description>
+    <description>A big grey or dark green body with claws on its hands, and a face like a carved helmet, all ridges and spikes, with a chin that ends in a point. The Taung are said to be an old people who settled every argument by combat, and they have not lost the habit. They hit hard, they are hard to hurt or to land a blow on, and wounds do not slow them down. The danger is in the quiet months. A Taung needs to kill, and grows miserable when too long goes by without it. Only a person killed up close will do: a shot from far off does not count, and neither does an animal. So give them a blade and a place in the front line, and keep them away from the quarrelsome, for their tempers are terrible.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Taung</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1797,7 +1796,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeTogorian</defName>
     <label>Togorian</label>
-    <description>Togirian were a sentient species of large, feline beings with digitgrade feet.</description>
+    <description>A great cat that walks upright, bigger than a human, with tall ears, a thick ruff of orange, red, brown or black fur, and two fangs that show even when the mouth is shut. A Togorian eats meat, so keep some in the store. They are said to fight on through wounds that would drop anyone else, and it is true that they feel little pain, hit hard and seldom stay sick for long. The fur keeps out the cold, and they run faster with no clothes over it. Give them claws' work and not a gun. They are poor shots, poor talkers and poor scholars, and their tempers are short.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Togorian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1835,7 +1834,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeTogruta</defName>
     <label>Togruta</label>
-    <description>Togruta are a humanoid species from the planet Shili, they have colorful skin tones with white markings and large horns with fleshy tails coming down from them known as montrals. Their colorful pigments are a helpful camouflage from predators on their homeworld.</description>
+    <description>Two tall, hollow horns rise from the head, and soft, striped tails hang down beside the face. The horns are called montrals. The skin under them may be red, orange, green, blue or purple, and there are fangs behind the lips. Togruta are said to come from a world of hunters, where bright colours helped them to hide. Here the colours hide nobody. What does help is a strong stomach, which copes with food that would make others ill. Children come to them seldom, and a pregnancy lasts longer than a human's, so a Togruta family grows slowly.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Togruta</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1871,7 +1870,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeTrandoshan</defName>
     <label>Trandoshan</label>
-    <description>Trandoshans are a species of reptillian humanoids from the planet Trandosha, widely known as great hunters. They are famously capable of regenerating entire limbs and healing surprisingly fast. They have three fingered hands making it more difficult for them to finely operate equipment. Trandoshans are highly aggressive compared to other races, making them difficult to work with.</description>
+    <description>A big, scaly body with a ridged spine, a lizard's blunt head and a wide mouth that shows its teeth. Trandoshans are known as hunters. They have claws, they creep up on game well, and they are hard to hurt. The tale told most often is of the hunter who lost an arm and grew it back, and it is a true one: their wounds close fast, and lost limbs return. The trouble with a Trandoshan is the temper, which starts fights in a quiet camp. They feel the cold early, so keep them warm. They lay eggs.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Trandoshan</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1904,9 +1903,7 @@
   <XenotypeDef>
     <defName>RSW_RimMandrakeTusken</defName>
     <label>Tusken</label>
-    <description>Tusken Raiders are humanoids from the planet Tatooine, nomadic and isolationist in nature they travel in tribes. They are often found attacking local settlers, seeing anyone not native to their home as trespassing.
-
-Note: The appearance of Tuskens under their wrappings is not absolutely confirmed by either Canon or Legends, however Legends did show what they looked like in their distant past as Ghorfa and this xenotype is based on that.</description>
+    <description>Rough cloth from head to foot, round metal eyepieces and a metal mouthpiece. That is all anyone sees of a Tusken, and all anyone ever will, for they never unmask before an outsider. They live in tribes in the deep sand, and they count everybody else as a trespasser. Nobody is better with animals, and they shoot well enough to make a road dangerous. The heat is nothing to them. Cold is, and fire close by can throw them into a panic. They eat almost anything and want no comforts. Do not ask one to build, to farm or to study.</description>
     <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Tusken</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1939,7 +1936,7 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
   <XenotypeDef>
     <defName>RSW_RimMandrakeTwilek</defName>
     <label>Twi'lek</label>
-    <description>Twi'leks are a near-human species from the planet Ryloth, often found throughout the galaxy as slaves, they are considered one of the most common species in the galaxy. Twi'leks are distinguished easily by their colour variety and smooth, patterned lekku. They have a subtle sexual dimorphism in that the males have pointed human ears and females have cone shaped hearing organs instead.</description>
+    <description>Two long, smooth head-tails hang where other people have hair. They are called lekku. The skin comes in more colours than a cloth stall: yellow, orange, green, blue, purple or pink. Twi'leks are met all over the galaxy, and it is said that a camp with one in it quarrels less. That much is true, for their scent calms the people around them. They are quick on their feet and hard to hit. Their weak point is the stomach, so give them clean, well-cooked food. Children come to them seldom.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Twilek</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -1979,7 +1976,7 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
   <XenotypeDef>
     <defName>RSW_RimMandrakeUgnaught</defName>
     <label>Ugnaught</label>
-    <description>Ugnaughts are a short, porcine humanoid species from Gentes, considered among the hardest-working tradesmen in the galaxy and prized wherever machinery needs tending. Long-lived and tenacious, they have served -- and outlasted -- masters from gas-mine overseers to Imperial garrisons.</description>
+    <description>A pink, wrinkled face with a pig's snout, big pointed ears and thick white whiskers, on a stout body half the size of a human's. Ugnaughts are said to be the hardest workers in the galaxy. Give one a wall to build or a bench to work at and it is easy to believe, for few people are better at either. They live about four hundred years, and they are slow to quarrel. An Ugnaught held prisoner tries to escape far less often than others do. Choose their other work with care. They are hopeless with a gun, a blade or a miner's pick, and poor with food, crops and animals. At a sickbed or a research bench they do as well as anyone. When a fight comes, put them behind the wall they built.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Ugnaught</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -2012,7 +2009,7 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
   <XenotypeDef>
     <defName>RSW_RimMandrakeUmbaran</defName>
     <label>Umbaran</label>
-    <description>Umbarans are a near-human species from the planet Umbara, distinguished by their pale skin and colorless eyes. They have an innate ability to manipulate others with their social prowess, even leading to rumours that Umbarans have the ability to control minds.</description>
+    <description>A thin, bony figure with a bald head, grey-blue skin and eyes so white that they seem to have no colour at all. People say that an Umbaran can take hold of your mind. They cannot. They are simply so good with words that those who lost the bargain would rather blame a spell. Let one do the trading and the persuading. They see well in the dark, and they think very highly of themselves. Neither cold nor heat suits them, so give them a room that is kept mild.</description>
     <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Umbaran</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -2036,7 +2033,7 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
   <XenotypeDef>
     <defName>RSW_RimMandrakeWeequay</defName>
     <label>Weequay</label>
-    <description>Weequay possessed tough, leathery skin resistant to desert environments and blaster fire. Some Weequay grew horns on their lower jaw, while others had bumpy extensions of their skin.</description>
+    <description>A hard, scowling face, creased from brow to jaw like old leather, and a bald scalp with one dark tail of hair at the side. Nobody calls a Weequay handsome. The hide is as tough as it looks and takes some of the force out of a blow. They are said to be born for the hired guard's trade, and they are good with a gun and good with a blade. Foul, polluted ground livens them up: they move faster on it and think more clearly. It still poisons them as it does anyone else, so do not leave them standing in it. Keep them out of the kitchen, the fields and the animal pens, where they are hopeless. They feel the cold a little early.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Weequay</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -2072,7 +2069,7 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
   <XenotypeDef>
     <defName>RSW_RimMandrakeWookiee</defName>
     <label>Wookiee</label>
-    <description>Wookiees are a species of tall, hairy humanoids from the planet Kashyyyk, they're known for being strong capable warriors and proficient artists. While their homeworld has a temperate climate, covered in swamps and forests, Wookies are perfectly comfortable in much colder conditions without requiring protective clothing.</description>
+    <description>A tall, broad body under long, shaggy fur, brown, black, grey or slate blue, with little of the face to be seen but the eyes. Wookiees do not talk so much as roar. They are known as fighters: bigger than a human, hard-hitting, and slow to feel pain. The fur keeps them comfortable in cold that would send others indoors, and they run faster with no clothes over it. They are content with a bare room and rough food. Psychic powers have less hold on them than on most. They grow up quickly and then live about four hundred years. How many friends does a Wookiee outlive?</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Wookiee</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -2109,7 +2106,7 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
   <XenotypeDef>
     <defName>RSW_RimMandrakeYoderForceGremlin</defName>
     <label>Yoder</label>
-    <description>An extremely rare and unnamed sentient species, nicknamed 'force gremlins' by at least one group of humans. This species is capable of living for a very long time, but have an equally long period of growth, taking the entire lifetime of some other species just to mature into adulthood. All known examples of this species has been highly force sensitive, making them a dangerous enemy if you were to cross them.</description>
+    <description>A small green person, half the size of a human, bald and wrinkled, with long pointed ears that stick straight out to the sides. Hardly anyone has met one, and nobody has learned what they call themselves. They are said to live nine hundred years, and to be a very long time growing up. The Force is strong in them, and their psychic gifts are great. Their mood spreads to all of their own side who stand near, so a contented one lifts the whole camp and a miserable one drags it down. Give them quiet time to meditate, and keep them happy. They are kind by nature, quick, hard to hit and good with a blade. But the body is small: its blows are light, and it can take far less hurt than a human. Their thick hands are clumsy at fine work.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Yoda</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -2147,7 +2144,7 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
   <XenotypeDef>
     <defName>RSW_RimMandrakeZeltron</defName>
     <label>Zeltron</label>
-    <description>Zeltrons are a humanoid species easily distinguished by their red skin tones and black/purple hair, otherwise looking like humans. Zeltrons experience the feelings of those around them, especially those they care about.</description>
+    <description>They could be human, but for the red or pink skin and the hair, which may be black, white, purple or magenta. Zeltrons are lovely to look at and good company, and they talk and trade well. It is said that they feel what others feel. It works the other way as well. A Zeltron's mood spreads to everyone nearby, so a happy one lifts the whole camp and a miserable one drags it down. Keep them happy. When they take a lover the two minds are bound together, and parting them hurts both. They can enjoy a drink with less risk than most of coming to need it.</description>
     <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Zeltron</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
@@ -2177,7 +2174,7 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
   <XenotypeDef>
     <defName>RSW_RimMandrakeZygerrian</defName>
     <label>Zygerrian</label>
-    <description>The Zygerrians were a bipedal sentient humanoid species. Feline in appearance, the species possessed strong, angular features and large, pointed ears. Other distinctive features included long fangs that jutted from their jaws and claws that extended from their hands.</description>
+    <description>A lean body with clawed hands, a hard, angular face, two long fangs over the lip, and huge upright ears, ribbed inside like a bat's. Zygerrians are said to be proud, and quick to call for a duel. The temper is real, so expect quarrels in a crowded camp. They are good hunters, for they come up on game quietly. They are hard to please in matters of looks, and few faces are handsome enough for them. Their pregnancies are short and their children grow up fast, so one family can soon fill a house.</description>
     <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Zygerrian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>

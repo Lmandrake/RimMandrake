@@ -1,0 +1,511 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The Hutt: eyes and mouth are painted in the head. One pair of eyes: the reptile eye genes do not draw on it
+       (seen live Dec 23: gene eyes of size 0.30 on the cheeks, below the painted pair). The big head acts slowly. -->
+
+  <!-- The hooded kind: two lights in a dark hood. The hood acts; the lights are never touched. -->
+  <RM_Faces.RM_FaceDef>
+    <defName>RM_Face_HoodLights</defName>
+    <label>hood with two lights</label>
+    <genes>
+      <li>RSW_Jawa_Head_Plain</li>
+    </genes>
+    <basePath>RM_Faces/People/Jawa/head</basePath>
+    <bodySkin>Jawa</bodySkin>
+    <lids>false</lids>
+    <gaze>false</gaze>
+    <mouth>false</mouth>
+    <tilt>0.7</tilt>
+    <likes>
+      <li>ChunkSlag</li>
+      <li>ChunkMech</li>
+      <li>Component</li>
+      <li>Steel</li>
+      <li>RSW_DW_</li>
+      <li>Mech_</li>
+    </likes>
+  </RM_Faces.RM_FaceDef>
+
+  <!-- Labour droid: one red lamp in an upright slot. -->
+  <RM_Faces.RM_FaceDef>
+    <defName>RM_Face_LabourDroid</defName>
+    <label>labour droid</label>
+    <races>
+      <li>RSW_DW_Race_OuterRim_ImperialLaborDroid</li>
+    </races>
+    <bodyPaths>
+      <li>OuterRim/Droid/ImperialLabor/Body/Naked_Male</li>
+    </bodyPaths>
+    <onBody>true</onBody>
+    <machine>true</machine>
+    <family>Labour</family>
+    <lids>false</lids>
+    <mouth>false</mouth>
+    <tilt>0.3</tilt>
+    <neck>0.45</neck>
+    <parts>
+      <li>
+        <kind>LampDark</kind>
+        <tex>RM_Faces/Lamp/dark</tex>
+        <shader>Transparent</shader>
+        <southPos>(0.5, 0.15)</southPos>
+        <southSize>(0.03, 0.03)</southSize>
+        <eastPos>(0.615, 0.141)</eastPos>
+        <eastSize>(0.018, 0.03)</eastSize>
+        <color>(1, 0.16, 0.10, 1)</color>
+        <covers>true</covers> <!-- judge 2d: the painted dot showed beside our light, and the 36 px disc was a hole twice the slot (16 px wide in south, 8 in east) -->
+        <slides>false</slides> <!-- the dark disc stays on the painted lamp; only the light slides (sitting 2c: two red lights) -->
+        <room>0.04</room>
+        <slideAxis>(0, 1)</slideAxis>
+        <grows>false</grows>
+      </li>
+      <li>
+        <kind>LampGlow</kind>
+        <halo>true</halo>
+        <layer>58.2</layer>
+        <tex>RM_Faces/Lamp/glow</tex>
+        <shader>Transparent</shader>
+        <southPos>(0.5, 0.15)</southPos>
+        <southSize>(0.13, 0.13)</southSize>
+        <eastPos>(0.615, 0.141)</eastPos>
+        <eastSize>(0.13, 0.13)</eastSize>
+        <color>(1, 0.16, 0.10, 1)</color>
+        <slides>true</slides>
+        <room>0.03</room>
+        <slideAxis>(0, 1)</slideAxis>
+        <growMax>1.6</growMax>
+      </li>
+      <li>
+        <kind>LampGlow</kind>
+        <tex>RM_Faces/Lamp/glow</tex>
+        <shader>Glow</shader>
+        <southPos>(0.5, 0.15)</southPos>
+        <southSize>(0.04, 0.04)</southSize>
+        <eastPos>(0.615, 0.141)</eastPos>
+        <eastSize>(0.03, 0.03)</eastSize>
+        <color>(1, 0.16, 0.10, 1)</color>
+        <slides>true</slides>
+        <room>0.03</room>
+        <slideAxis>(0, 1)</slideAxis>
+        <growMax>1.4</growMax>
+      </li>
+    </parts>
+  </RM_Faces.RM_FaceDef>
+
+  <!-- B1 battle droid (the war droid of bar 6): two small photoreceptors on its own head picture (256 px: south eyes at
+       115 and 140, 112; east 144, 112). Placed from the picture, NOT YET SEEN in play: set with RM_FaceDebug.Nudge. -->
+  <RM_Faces.RM_FaceDef>
+    <defName>RM_Face_BattleDroid</defName>
+    <label>battle droid</label>
+    <races>
+      <li>RSW_DW_Race_OuterRim_BattleDroid</li>
+    </races>
+    <machine>true</machine>
+    <family>Battle</family>
+    <lids>false</lids>
+    <mouth>false</mouth>
+    <tilt>0.5</tilt>
+    <parts>
+      <li>
+        <kind>LampDark</kind>
+        <tex>RM_Faces/Lamp/dark</tex>
+        <shader>Transparent</shader>
+        <index>0</index>
+        <southPos>(0.451, 0.44)</southPos>
+        <southSize>(0.084, 0.084)</southSize>
+        <eastPos>(0.564, 0.44)</eastPos>
+        <eastSize>(0.084, 0.084)</eastSize>
+        <color>(1, 0.20, 0.03, 1)</color>
+        <covers>true</covers> <!-- a dark socket: lit eyes were cream on cream (review 001 FA1-7) -->
+        <slides>false</slides>
+        <room>0.012</room>
+        <grows>false</grows>
+      </li>
+      <li>
+        <kind>LampGlow</kind>
+        <whiteMost>0.3</whiteMost>
+        <halo>true</halo>
+        <layer>58.2</layer>
+        <tex>RM_Faces/Lamp/glow</tex>
+        <shader>Transparent</shader>
+        <index>0</index>
+        <southPos>(0.451, 0.44)</southPos>
+        <southSize>(0.16, 0.16)</southSize>
+        <eastPos>(0.564, 0.44)</eastPos>
+        <eastSize>(0.16, 0.16)</eastSize>
+        <color>(0.95, 0.10, 0.02, 1)</color>
+        <slides>true</slides>
+        <room>0.012</room>
+        <growMax>1.25</growMax>
+      </li>
+      <li>
+        <kind>LampGlow</kind>
+        <whiteMost>0.3</whiteMost>
+        <tex>RM_Faces/Lamp/glow</tex>
+        <shader>Glow</shader>
+        <index>0</index>
+        <southPos>(0.451, 0.44)</southPos>
+        <southSize>(0.098, 0.098)</southSize>
+        <eastPos>(0.564, 0.44)</eastPos>
+        <eastSize>(0.098, 0.098)</eastSize>
+        <color>(1, 0.20, 0.03, 1)</color>
+        <slides>true</slides>
+        <room>0.012</room>
+        <growMax>1.4</growMax>
+      </li>
+      <li>
+        <kind>LampDark</kind>
+        <tex>RM_Faces/Lamp/dark</tex>
+        <shader>Transparent</shader>
+        <index>1</index>
+        <southPos>(0.549, 0.44)</southPos>
+        <southSize>(0.084, 0.084)</southSize>
+        <color>(1, 0.20, 0.03, 1)</color>
+        <covers>true</covers> <!-- a dark socket: lit eyes were cream on cream (review 001 FA1-7) -->
+        <slides>false</slides>
+        <room>0.012</room>
+        <grows>false</grows>
+      </li>
+      <li>
+        <kind>LampGlow</kind>
+        <whiteMost>0.3</whiteMost>
+        <halo>true</halo>
+        <layer>58.2</layer>
+        <tex>RM_Faces/Lamp/glow</tex>
+        <shader>Transparent</shader>
+        <index>1</index>
+        <southPos>(0.549, 0.44)</southPos>
+        <southSize>(0.16, 0.16)</southSize>
+        <color>(0.95, 0.10, 0.02, 1)</color>
+        <slides>true</slides>
+        <room>0.012</room>
+        <growMax>1.25</growMax>
+      </li>
+      <li>
+        <kind>LampGlow</kind>
+        <whiteMost>0.3</whiteMost>
+        <tex>RM_Faces/Lamp/glow</tex>
+        <shader>Glow</shader>
+        <index>1</index>
+        <southPos>(0.549, 0.44)</southPos>
+        <southSize>(0.098, 0.098)</southSize>
+        <color>(1, 0.20, 0.03, 1)</color>
+        <slides>true</slides>
+        <room>0.012</room>
+        <growMax>1.4</growMax>
+      </li>
+    </parts>
+  </RM_Faces.RM_FaceDef>
+
+  <!-- Lamp places are first guesses on the body picture: set in play with RM_FaceDebug.Nudge. -->
+  <RM_Faces.RM_FaceDef>
+    <defName>RM_Face_MechScyther</defName>
+    <label>mechanoid (scyther)</label>
+    <races>
+      <li>Mech_Scyther</li>
+    </races>
+    <onBody>true</onBody>
+    <machine>true</machine>
+    <family>Mechanoid</family>
+    <lids>false</lids>
+    <mouth>false</mouth>
+    <tilt>0.25</tilt>
+    <neck>0.3</neck>
+    <parts>
+      <li>
+        <kind>LampDark</kind>
+        <tex>RM_Faces/Lamp/dark</tex>
+        <shader>Transparent</shader>
+        <southPos>(0.5, 0.27)</southPos>
+        <southSize>(0.05, 0.05)</southSize>
+        <eastPos>(0.6, 0.27)</eastPos>
+        <eastSize>(0.05, 0.05)</eastSize>
+        <color>(1, 0.22, 0.12, 1)</color>
+        <slides>true</slides>
+        <room>0.025</room>
+        <slideAxis>(1, 0)</slideAxis>
+        <grows>false</grows>
+      </li>
+      <li>
+        <kind>LampGlow</kind>
+        <halo>true</halo>
+        <layer>58.2</layer>
+        <tex>RM_Faces/Lamp/glow</tex>
+        <shader>Transparent</shader>
+        <southPos>(0.5, 0.27)</southPos>
+        <southSize>(0.19, 0.19)</southSize>
+        <eastPos>(0.6, 0.27)</eastPos>
+        <eastSize>(0.19, 0.19)</eastSize>
+        <color>(1, 0.22, 0.12, 1)</color>
+        <slides>true</slides>
+        <room>0.025</room>
+        <slideAxis>(1, 0)</slideAxis>
+        <growMax>1.6</growMax>
+      </li>
+      <li>
+        <kind>LampGlow</kind>
+        <tex>RM_Faces/Lamp/glow</tex>
+        <shader>Glow</shader>
+        <southPos>(0.5, 0.27)</southPos>
+        <southSize>(0.075, 0.075)</southSize>
+        <eastPos>(0.6, 0.27)</eastPos>
+        <eastSize>(0.075, 0.075)</eastSize>
+        <color>(1, 0.22, 0.12, 1)</color>
+        <slides>true</slides>
+        <room>0.025</room>
+        <slideAxis>(1, 0)</slideAxis>
+        <growMax>1.4</growMax>
+      </li>
+    </parts>
+  </RM_Faces.RM_FaceDef>
+
+  <!-- Lamp places are first guesses on the body picture: set in play with RM_FaceDebug.Nudge. -->
+  <RM_Faces.RM_FaceDef>
+    <defName>RM_Face_MechLancer</defName>
+    <label>mechanoid (lancer)</label>
+    <races>
+      <li>Mech_Lancer</li>
+    </races>
+    <onBody>true</onBody>
+    <machine>true</machine>
+    <family>Mechanoid</family>
+    <lids>false</lids>
+    <mouth>false</mouth>
+    <tilt>0.25</tilt>
+    <neck>0.3</neck>
+    <parts>
+      <li>
+        <kind>LampDark</kind>
+        <tex>RM_Faces/Lamp/dark</tex>
+        <shader>Transparent</shader>
+        <southPos>(0.5, 0.25)</southPos>
+        <southSize>(0.05, 0.05)</southSize>
+        <eastPos>(0.6, 0.25)</eastPos>
+        <eastSize>(0.05, 0.05)</eastSize>
+        <color>(1, 0.22, 0.12, 1)</color>
+        <slides>true</slides>
+        <room>0.025</room>
+        <slideAxis>(1, 0)</slideAxis>
+        <grows>false</grows>
+      </li>
+      <li>
+        <kind>LampGlow</kind>
+        <halo>true</halo>
+        <layer>58.2</layer>
+        <tex>RM_Faces/Lamp/glow</tex>
+        <shader>Transparent</shader>
+        <southPos>(0.5, 0.25)</southPos>
+        <southSize>(0.19, 0.19)</southSize>
+        <eastPos>(0.6, 0.25)</eastPos>
+        <eastSize>(0.19, 0.19)</eastSize>
+        <color>(1, 0.22, 0.12, 1)</color>
+        <slides>true</slides>
+        <room>0.025</room>
+        <slideAxis>(1, 0)</slideAxis>
+        <growMax>1.6</growMax>
+      </li>
+      <li>
+        <kind>LampGlow</kind>
+        <tex>RM_Faces/Lamp/glow</tex>
+        <shader>Glow</shader>
+        <southPos>(0.5, 0.25)</southPos>
+        <southSize>(0.05, 0.05)</southSize>
+        <eastPos>(0.6, 0.25)</eastPos>
+        <eastSize>(0.05, 0.05)</eastSize>
+        <color>(1, 0.22, 0.12, 1)</color>
+        <slides>true</slides>
+        <room>0.025</room>
+        <slideAxis>(1, 0)</slideAxis>
+        <growMax>1.4</growMax>
+      </li>
+    </parts>
+  </RM_Faces.RM_FaceDef>
+
+  <!-- Lamp places are first guesses on the body picture: set in play with RM_FaceDebug.Nudge. -->
+  <RM_Faces.RM_FaceDef>
+    <defName>RM_Face_MechPikeman</defName>
+    <label>mechanoid (pikeman)</label>
+    <races>
+      <li>Mech_Pikeman</li>
+    </races>
+    <onBody>true</onBody>
+    <machine>true</machine>
+    <family>Mechanoid</family>
+    <lids>false</lids>
+    <mouth>false</mouth>
+    <tilt>0.25</tilt>
+    <neck>0.3</neck>
+    <parts>
+      <li>
+        <kind>LampDark</kind>
+        <tex>RM_Faces/Lamp/dark</tex>
+        <shader>Transparent</shader>
+        <southPos>(0.5, 0.3)</southPos>
+        <southSize>(0.045, 0.045)</southSize>
+        <eastPos>(0.62, 0.3)</eastPos>
+        <eastSize>(0.045, 0.045)</eastSize>
+        <color>(1, 0.22, 0.12, 1)</color>
+        <slides>true</slides>
+        <room>0.025</room>
+        <slideAxis>(1, 0)</slideAxis>
+        <grows>false</grows>
+      </li>
+      <li>
+        <kind>LampGlow</kind>
+        <halo>true</halo>
+        <layer>58.2</layer>
+        <tex>RM_Faces/Lamp/glow</tex>
+        <shader>Transparent</shader>
+        <southPos>(0.5, 0.3)</southPos>
+        <southSize>(0.19, 0.19)</southSize>
+        <eastPos>(0.62, 0.3)</eastPos>
+        <eastSize>(0.19, 0.19)</eastSize>
+        <color>(1, 0.22, 0.12, 1)</color>
+        <slides>true</slides>
+        <room>0.025</room>
+        <slideAxis>(1, 0)</slideAxis>
+        <growMax>1.6</growMax>
+      </li>
+      <li>
+        <kind>LampGlow</kind>
+        <tex>RM_Faces/Lamp/glow</tex>
+        <shader>Glow</shader>
+        <southPos>(0.5, 0.3)</southPos>
+        <southSize>(0.045, 0.045)</southSize>
+        <eastPos>(0.62, 0.3)</eastPos>
+        <eastSize>(0.045, 0.045)</eastSize>
+        <color>(1, 0.22, 0.12, 1)</color>
+        <slides>true</slides>
+        <room>0.025</room>
+        <slideAxis>(1, 0)</slideAxis>
+        <growMax>1.4</growMax>
+      </li>
+    </parts>
+  </RM_Faces.RM_FaceDef>
+
+  <!-- Lamp places are first guesses on the body picture: set in play with RM_FaceDebug.Nudge. -->
+  <RM_Faces.RM_FaceDef>
+    <defName>RM_Face_MechCentipede</defName>
+    <label>mechanoid (centipede)</label>
+    <races>
+      <li>Mech_CentipedeBlaster</li>
+      <li>Mech_CentipedeGunner</li>
+      <li>Mech_CentipedeBurner</li>
+    </races>
+    <onBody>true</onBody>
+    <machine>true</machine>
+    <family>Mechanoid</family>
+    <lids>false</lids>
+    <mouth>false</mouth>
+    <tilt>0.25</tilt>
+    <neck>0.3</neck>
+    <parts>
+      <li>
+        <kind>LampDark</kind>
+        <tex>RM_Faces/Lamp/dark</tex>
+        <shader>Transparent</shader>
+        <southPos>(0.5, 0.36)</southPos>
+        <southSize>(0.05, 0.05)</southSize>
+        <eastPos>(0.66, 0.4)</eastPos>
+        <eastSize>(0.05, 0.05)</eastSize>
+        <color>(1, 0.22, 0.12, 1)</color>
+        <slides>true</slides>
+        <room>0.025</room>
+        <slideAxis>(1, 0)</slideAxis>
+        <grows>false</grows>
+      </li>
+      <li>
+        <kind>LampGlow</kind>
+        <halo>true</halo>
+        <layer>58.2</layer>
+        <tex>RM_Faces/Lamp/glow</tex>
+        <shader>Transparent</shader>
+        <southPos>(0.5, 0.36)</southPos>
+        <southSize>(0.19, 0.19)</southSize>
+        <eastPos>(0.66, 0.4)</eastPos>
+        <eastSize>(0.19, 0.19)</eastSize>
+        <color>(1, 0.22, 0.12, 1)</color>
+        <slides>true</slides>
+        <room>0.025</room>
+        <slideAxis>(1, 0)</slideAxis>
+        <growMax>1.6</growMax>
+      </li>
+      <li>
+        <kind>LampGlow</kind>
+        <tex>RM_Faces/Lamp/glow</tex>
+        <shader>Glow</shader>
+        <southPos>(0.5, 0.36)</southPos>
+        <southSize>(0.05, 0.05)</southSize>
+        <eastPos>(0.66, 0.4)</eastPos>
+        <eastSize>(0.05, 0.05)</eastSize>
+        <color>(1, 0.22, 0.12, 1)</color>
+        <slides>true</slides>
+        <room>0.025</room>
+        <slideAxis>(1, 0)</slideAxis>
+        <growMax>1.4</growMax>
+      </li>
+    </parts>
+  </RM_Faces.RM_FaceDef>
+
+  <!-- Lamp places are first guesses on the body picture: set in play with RM_FaceDebug.Nudge. -->
+  <RM_Faces.RM_FaceDef>
+    <defName>RM_Face_MechMilitor</defName>
+    <label>mechanoid (militor)</label>
+    <races>
+      <li>Mech_Militor</li>
+    </races>
+    <onBody>true</onBody>
+    <machine>true</machine>
+    <family>Mechanoid</family>
+    <lids>false</lids>
+    <mouth>false</mouth>
+    <tilt>0.25</tilt>
+    <neck>0.3</neck>
+    <parts>
+      <li>
+        <kind>LampDark</kind>
+        <tex>RM_Faces/Lamp/dark</tex>
+        <shader>Transparent</shader>
+        <southPos>(0.5, 0.33)</southPos>
+        <southSize>(0.06, 0.06)</southSize>
+        <eastPos>(0.6, 0.33)</eastPos>
+        <eastSize>(0.06, 0.06)</eastSize>
+        <color>(1, 0.22, 0.12, 1)</color>
+        <slides>true</slides>
+        <room>0.025</room>
+        <slideAxis>(1, 0)</slideAxis>
+        <grows>false</grows>
+      </li>
+      <li>
+        <kind>LampGlow</kind>
+        <halo>true</halo>
+        <layer>58.2</layer>
+        <tex>RM_Faces/Lamp/glow</tex>
+        <shader>Transparent</shader>
+        <southPos>(0.5, 0.33)</southPos>
+        <southSize>(0.19, 0.19)</southSize>
+        <eastPos>(0.6, 0.33)</eastPos>
+        <eastSize>(0.19, 0.19)</eastSize>
+        <color>(1, 0.22, 0.12, 1)</color>
+        <slides>true</slides>
+        <room>0.025</room>
+        <slideAxis>(1, 0)</slideAxis>
+        <growMax>1.6</growMax>
+      </li>
+      <li>
+        <kind>LampGlow</kind>
+        <tex>RM_Faces/Lamp/glow</tex>
+        <shader>Glow</shader>
+        <southPos>(0.5, 0.33)</southPos>
+        <southSize>(0.06, 0.06)</southSize>
+        <eastPos>(0.6, 0.33)</eastPos>
+        <eastSize>(0.06, 0.06)</eastSize>
+        <color>(1, 0.22, 0.12, 1)</color>
+        <slides>true</slides>
+        <room>0.025</room>
+        <slideAxis>(1, 0)</slideAxis>
+        <growMax>1.4</growMax>
+      </li>
+    </parts>
+  </RM_Faces.RM_FaceDef>
+</Defs>

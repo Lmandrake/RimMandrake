@@ -58,7 +58,7 @@
     <defName>RSW_Jawa_Skittish</defName>
     <label>skittish</label>
     <labelShortAdj>skittish</labelShortAdj>
-    <description>Carriers of this gene have an overactive fight-or-flight response. Loud noises, blood and violence rattle them badly, and they feel dread far more keenly than others do — but they stay on their feet. A skittish Jawa does not stand and trade fire; it finds cover, finds numbers, and finds a better angle.</description>
+    <description>Carriers of this gene scare easily. Terrifying sights, such as skulls on spikes, fill them with half again as much terror as they would anyone else. Terror is what keeps slaves obedient, so the gene matters when a carrier is kept as a slave: a few grim sights go a long way. It does not make a carrier faint or run in a fight.</description>
     <iconPath>UI/Icons/Genes/Gene_Terrified</iconPath>
     <displayCategory>Turn_GeneCategory_Slavery</displayCategory>
     <displayOrderInCategory>1780</displayOrderInCategory>

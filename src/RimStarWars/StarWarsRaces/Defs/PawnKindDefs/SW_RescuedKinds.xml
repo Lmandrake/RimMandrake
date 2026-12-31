@@ -135,8 +135,8 @@
       </xenotypeChances>
     </xenotypeSet>
       <apparelRequired>
-      <li>guy762_Robes_jawa</li>
-      <li>guy762_JawaHood</li>
+      <li MayRequire="mandrake.rsw.armoury">guy762_Robes_jawa</li>
+      <li MayRequire="mandrake.rsw.armoury">guy762_JawaHood</li>
     </apparelRequired>
     <apparelTags>
       <li>SaV_apparel_jawa</li>

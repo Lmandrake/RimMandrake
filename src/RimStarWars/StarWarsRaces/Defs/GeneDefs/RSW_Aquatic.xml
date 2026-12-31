@@ -27,7 +27,7 @@
     <defName>RSW_WaterBreathing</defName>
     <label>water-breathing</label>
     <description>Carriers of this gene breathe water as easily as air. They never drown, swim through open water as easily as walking on land, and do not mind being soaked.</description>
-    <iconPath>UI/Icons/Genes/Gene_WebbedPhalanges</iconPath>
+    <iconPath>UI/Icons/Genes/RSW_WaterBreathing</iconPath>
     <displayCategory>RSW_SWparts_Category</displayCategory>
     <displayOrderInCategory>710</displayOrderInCategory>
     <biostatCpx>1</biostatCpx>

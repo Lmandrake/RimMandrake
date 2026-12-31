@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/art/make_defs.py: change the table there. -->
+<Defs>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaHead_Round</defName>
+    <label>round</label>
+    <slot>Head</slot>
+    <stretch>(1, 1)</stretch>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaHead_Long</defName>
+    <label>long</label>
+    <slot>Head</slot>
+    <stretch>(0.9, 1.14)</stretch>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaHead_Broad</defName>
+    <label>broad</label>
+    <slot>Head</slot>
+    <stretch>(1.17, 0.95)</stretch>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaBody_Narrow</defName>
+    <label>narrow</label>
+    <slot>Body</slot>
+    <texPath>RSW_JawaKit/Robe/Narrow</texPath>
+    <stretch>(0.82, 1)</stretch>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaBody_Bell</defName>
+    <label>bell</label>
+    <slot>Body</slot>
+    <texPath>RSW_JawaKit/Robe/Bell</texPath>
+    <weight>2</weight>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaBody_Wide</defName>
+    <label>wide</label>
+    <slot>Body</slot>
+    <texPath>RSW_JawaKit/Robe/Wide</texPath>
+    <stretch>(1.24, 1)</stretch>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaStature_Short</defName>
+    <label>short</label>
+    <slot>Stature</slot>
+    <stretch>(0.94, 0.92)</stretch>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaStature_Middle</defName>
+    <label>middle</label>
+    <slot>Stature</slot>
+    <weight>2</weight>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaStature_Tall</defName>
+    <label>tall</label>
+    <slot>Stature</slot>
+    <stretch>(1.05, 1.08)</stretch>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaHood_Point</defName>
+    <label>point</label>
+    <slot>Hood</slot>
+    <texPath>RSW_JawaKit/Hood/Point</texPath>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaHood_Low</defName>
+    <label>low</label>
+    <slot>Hood</slot>
+    <texPath>RSW_JawaKit/Hood/Low</texPath>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaHood_Tall</defName>
+    <label>tall</label>
+    <slot>Hood</slot>
+    <texPath>RSW_JawaKit/Hood/Tall</texPath>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaHood_Folded</defName>
+    <label>folded back</label>
+    <slot>Hood</slot>
+    <texPath>RSW_JawaKit/Hood/Folded</texPath>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaHood_Rolled</defName>
+    <label>rolled</label>
+    <slot>Hood</slot>
+    <texPath>RSW_JawaKit/Hood/Rolled</texPath>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaCloth_PaleGold</defName>
+    <label>pale gold</label>
+    <slot>Cloth</slot>
+    <color>(204, 168, 108)</color>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaCloth_Brown</defName>
+    <label>warm brown</label>
+    <slot>Cloth</slot>
+    <color>(146, 100, 68)</color>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaCloth_Chocolate</defName>
+    <label>dark chocolate</label>
+    <slot>Cloth</slot>
+    <color>(98, 64, 48)</color>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaCloth_Russet</defName>
+    <label>russet</label>
+    <slot>Cloth</slot>
+    <color>(176, 86, 54)</color>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaCloth_SandYellow</defName>
+    <label>sand yellow</label>
+    <slot>Cloth</slot>
+    <color>(212, 172, 92)</color>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaCloth_PinkTan</defName>
+    <label>pink-tan</label>
+    <slot>Cloth</slot>
+    <color>(206, 156, 136)</color>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaCloth_GreyMauve</defName>
+    <label>grey-mauve</label>
+    <slot>Cloth</slot>
+    <color>(156, 138, 160)</color>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaCloth_Olive</defName>
+    <label>olive</label>
+    <slot>Cloth</slot>
+    <color>(132, 124, 84)</color>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaCloth_Ochre</defName>
+    <label>ochre</label>
+    <slot>Cloth</slot>
+    <color>(190, 130, 70)</color>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaCloth_DarkRed</defName>
+    <label>dark red</label>
+    <slot>Cloth</slot>
+    <color>(136, 66, 56)</color>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaCloth_Bone</defName>
+    <label>bone</label>
+    <slot>Cloth</slot>
+    <color>(204, 194, 170)</color>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaCloth_Soot</defName>
+    <label>soot</label>
+    <slot>Cloth</slot>
+    <color>(88, 80, 74)</color>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaMantle_None</defName>
+    <label>none</label>
+    <slot>Mantle</slot>
+    <weight>2</weight>
+    <none>true</none>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaMantle_OverRobe</defName>
+    <label>over-robe</label>
+    <slot>Mantle</slot>
+    <texPath>RSW_JawaKit/Mantle/OverRobe</texPath>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaMantle_Cape</defName>
+    <label>cape</label>
+    <slot>Mantle</slot>
+    <texPath>RSW_JawaKit/Mantle/Cape</texPath>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaMantle_NeckWrap</defName>
+    <label>neck wrap</label>
+    <slot>Mantle</slot>
+    <texPath>RSW_JawaKit/Mantle/NeckWrap</texPath>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaMantle_Apron</defName>
+    <label>hide apron</label>
+    <slot>Mantle</slot>
+    <texPath>RSW_JawaKit/Mantle/Apron</texPath>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaMantle_Patches</defName>
+    <label>patches</label>
+    <slot>Mantle</slot>
+    <texPath>RSW_JawaKit/Mantle/Patches</texPath>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaMantleCloth_Dark</defName>
+    <label>dark</label>
+    <slot>MantleCloth</slot>
+    <color>(84, 66, 58)</color>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaMantleCloth_Bark</defName>
+    <label>bark</label>
+    <slot>MantleCloth</slot>
+    <color>(112, 72, 50)</color>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaMantleCloth_Hide</defName>
+    <label>pale hide</label>
+    <slot>MantleCloth</slot>
+    <color>(240, 220, 176)</color>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaMantleCloth_Dust</defName>
+    <label>madder</label>
+    <slot>MantleCloth</slot>
+    <color>(150, 82, 70)</color>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaMantleCloth_Tan</defName>
+    <label>tan</label>
+    <slot>MantleCloth</slot>
+    <color>(166, 120, 82)</color>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaMantleCloth_Moss</defName>
+    <label>moss</label>
+    <slot>MantleCloth</slot>
+    <color>(100, 112, 96)</color>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaStrap_None</defName>
+    <label>none</label>
+    <slot>Strap</slot>
+    <none>true</none>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaStrap_One</defName>
+    <label>one</label>
+    <slot>Strap</slot>
+    <texPath>RSW_JawaKit/Strap/One</texPath>
+    <weight>2</weight>
+    <layerSouth>18</layerSouth>
+    <layerNorth>48</layerNorth>
+    <layerSide>18</layerSide>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaStrap_Crossed</defName>
+    <label>crossed</label>
+    <slot>Strap</slot>
+    <texPath>RSW_JawaKit/Strap/Crossed</texPath>
+    <layerSouth>18</layerSouth>
+    <layerNorth>48</layerNorth>
+    <layerSide>18</layerSide>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaThing_Sceptre</defName>
+    <label>old blaster, held as a sceptre</label>
+    <slot>Thing</slot>
+    <texPath>RSW_JawaKit/Thing/Sceptre</texPath>
+    <weight>0</weight>
+    <layerSouth>26</layerSouth>
+    <layerNorth>26</layerNorth>
+    <layerSide>26</layerSide>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaThing_Case</defName>
+    <label>case on a cord</label>
+    <slot>Thing</slot>
+    <texPath>RSW_JawaKit/Thing/Case</texPath>
+    <weight>0</weight>
+    <layerSouth>26</layerSouth>
+    <layerNorth>48</layerNorth>
+    <layerSide>26</layerSide>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaThing_Coil</defName>
+    <label>cable coil</label>
+    <slot>Thing</slot>
+    <texPath>RSW_JawaKit/Thing/Coil</texPath>
+    <layerSouth>26</layerSouth>
+    <layerNorth>55</layerNorth>
+    <layerSide>26</layerSide>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaThing_LongRifle</defName>
+    <label>long rifle</label>
+    <slot>Thing</slot>
+    <texPath>RSW_JawaKit/Thing/LongRifle</texPath>
+    <layerSouth>4</layerSouth>
+    <layerNorth>55</layerNorth>
+    <layerSide>26</layerSide>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaThing_Pot</defName>
+    <label>pot and pan</label>
+    <slot>Thing</slot>
+    <texPath>RSW_JawaKit/Thing/Pot</texPath>
+    <layerSouth>26</layerSouth>
+    <layerNorth>48</layerNorth>
+    <layerSide>26</layerSide>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaThing_Satchel</defName>
+    <label>satchel</label>
+    <slot>Thing</slot>
+    <texPath>RSW_JawaKit/Thing/Satchel</texPath>
+    <layerSouth>26</layerSouth>
+    <layerNorth>48</layerNorth>
+    <layerSide>26</layerSide>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaThing_LampPole</defName>
+    <label>lamp pole</label>
+    <slot>Thing</slot>
+    <texPath>RSW_JawaKit/Thing/LampPole</texPath>
+    <layerSouth>26</layerSouth>
+    <layerNorth>26</layerNorth>
+    <layerSide>26</layerSide>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaThing_Crate</defName>
+    <label>crate</label>
+    <slot>Thing</slot>
+    <texPath>RSW_JawaKit/Thing/Crate</texPath>
+    <layerSouth>26</layerSouth>
+    <layerNorth>55</layerNorth>
+    <layerSide>26</layerSide>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaThing_Dish</defName>
+    <label>dish on a mast</label>
+    <slot>Thing</slot>
+    <texPath>RSW_JawaKit/Thing/Dish</texPath>
+    <layerSouth>4</layerSouth>
+    <layerNorth>55</layerNorth>
+    <layerSide>26</layerSide>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaThing_BedRoll</defName>
+    <label>bed roll</label>
+    <slot>Thing</slot>
+    <texPath>RSW_JawaKit/Thing/BedRoll</texPath>
+    <layerSouth>26</layerSouth>
+    <layerNorth>48</layerNorth>
+    <layerSide>26</layerSide>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaGemCut_Small</defName>
+    <label>small</label>
+    <slot>GemCut</slot>
+    <stretch>(0.88, 0.88)</stretch>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaGemCut_Middle</defName>
+    <label>middle</label>
+    <slot>GemCut</slot>
+    <weight>2</weight>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+    <defName>RSW_JawaGemCut_Large</defName>
+    <label>large</label>
+    <slot>GemCut</slot>
+    <stretch>(1.16, 1.16)</stretch>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaPartDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaLookDef>
+    <defName>RSW_JawaLook_Nekko</defName>
+    <label>the Captain</label>
+    <pawnName>Nekko</pawnName>
+    <parts>
+      <li>RSW_JawaHead_Round</li>
+      <li>RSW_JawaBody_Bell</li>
+      <li>RSW_JawaStature_Middle</li>
+      <li>RSW_JawaHood_Folded</li>
+      <li>RSW_JawaCloth_PaleGold</li>
+      <li>RSW_JawaMantle_OverRobe</li>
+      <li>RSW_JawaMantleCloth_Dark</li>
+      <li>RSW_JawaStrap_Crossed</li>
+      <li>RSW_JawaThing_Sceptre</li>
+    </parts>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaLookDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaLookDef>
+    <defName>RSW_JawaLook_Tobb</defName>
+    <label>the Keeper</label>
+    <pawnName>Tobb</pawnName>
+    <parts>
+      <li>RSW_JawaHead_Round</li>
+      <li>RSW_JawaBody_Bell</li>
+      <li>RSW_JawaStature_Middle</li>
+      <li>RSW_JawaHood_Low</li>
+      <li>RSW_JawaCloth_Chocolate</li>
+      <li>RSW_JawaMantle_Cape</li>
+      <li>RSW_JawaMantleCloth_Bark</li>
+      <li>RSW_JawaStrap_None</li>
+      <li>RSW_JawaThing_Case</li>
+    </parts>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaLookDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaLookDef>
+    <defName>RSW_JawaLook_Griz</defName>
+    <label>the Hands</label>
+    <pawnName>Griz</pawnName>
+    <parts>
+      <li>RSW_JawaHead_Broad</li>
+      <li>RSW_JawaBody_Bell</li>
+      <li>RSW_JawaStature_Tall</li>
+      <li>RSW_JawaHood_Rolled</li>
+      <li>RSW_JawaCloth_Russet</li>
+      <li>RSW_JawaMantle_Apron</li>
+      <li>RSW_JawaMantleCloth_Hide</li>
+      <li>RSW_JawaStrap_None</li>
+      <li>RSW_JawaThing_Coil</li>
+    </parts>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaLookDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaLookDef>
+    <defName>RSW_JawaLook_Yeku</defName>
+    <label>First-Hatched</label>
+    <pawnName>Yeku</pawnName>
+    <parts>
+      <li>RSW_JawaHead_Long</li>
+      <li>RSW_JawaBody_Narrow</li>
+      <li>RSW_JawaStature_Short</li>
+      <li>RSW_JawaHood_Tall</li>
+      <li>RSW_JawaCloth_SandYellow</li>
+      <li>RSW_JawaMantle_None</li>
+      <li>RSW_JawaStrap_One</li>
+      <li>RSW_JawaThing_LongRifle</li>
+    </parts>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaLookDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaLookDef>
+    <defName>RSW_JawaLook_Sekki</defName>
+    <label>the Long Pot</label>
+    <pawnName>Sekki</pawnName>
+    <parts>
+      <li>RSW_JawaHead_Broad</li>
+      <li>RSW_JawaBody_Wide</li>
+      <li>RSW_JawaStature_Middle</li>
+      <li>RSW_JawaHood_Low</li>
+      <li>RSW_JawaCloth_PinkTan</li>
+      <li>RSW_JawaMantle_NeckWrap</li>
+      <li>RSW_JawaMantleCloth_Bark</li>
+      <li>RSW_JawaStrap_None</li>
+      <li>RSW_JawaThing_Pot</li>
+    </parts>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaLookDef>
+  <RimMandrake.StarWars.JawaRules.RSW_JawaLookDef>
+    <defName>RSW_JawaLook_Wim</defName>
+    <label>the Twice-Kin</label>
+    <pawnName>Wim</pawnName>
+    <parts>
+      <li>RSW_JawaHead_Round</li>
+      <li>RSW_JawaBody_Bell</li>
+      <li>RSW_JawaStature_Middle</li>
+      <li>RSW_JawaHood_Point</li>
+      <li>RSW_JawaCloth_GreyMauve</li>
+      <li>RSW_JawaMantle_Patches</li>
+      <li>RSW_JawaMantleCloth_Tan</li>
+      <li>RSW_JawaStrap_None</li>
+      <li>RSW_JawaThing_Satchel</li>
+    </parts>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaLookDef>
+</Defs>

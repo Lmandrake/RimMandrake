@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A machine state told by a condition or a need of another mod, named here only. A name that is not loaded is skipped. -->
+  <RM_Faces.RM_LampRuleDef>
+    <defName>RM_LampRule_PoweredDown</defName>
+    <hediff>RSW_DW_PoweredDown</hediff>
+    <state>Off</state>
+    <priority>100</priority>
+  </RM_Faces.RM_LampRuleDef>
+  <RM_Faces.RM_LampRuleDef>
+    <defName>RM_LampRule_IonOverload</defName>
+    <hediff>RSW_DW_IonOverload</hediff>
+    <state>Hurt</state>
+    <priority>80</priority>
+  </RM_Faces.RM_LampRuleDef>
+  <RM_Faces.RM_LampRuleDef>
+    <defName>RM_LampRule_RestrainingBolt</defName>
+    <hediff>RSW_DW_RestrainingBolt</hediff>
+    <state>Bolted</state>
+    <priority>60</priority>
+  </RM_Faces.RM_LampRuleDef>
+  <RM_Faces.RM_LampRuleDef>
+    <defName>RM_LampRule_LowPower</defName>
+    <need>RSW_DW_Power</need>
+    <state>LowPower</state>
+    <priority>40</priority>
+  </RM_Faces.RM_LampRuleDef>
+  <!-- Droidworks, from Dec 24: a badly repaired droid keeps a fault. The cracked photoreceptor is the one a lamp shows (bar 9). -->
+  <RM_Faces.RM_LampRuleDef>
+    <defName>RM_LampRule_CrackedLamp</defName>
+    <hediff>RSW_DW_Fault_CrackedLamp</hediff>
+    <state>BrokenLamp</state>
+    <priority>20</priority>
+  </RM_Faces.RM_LampRuleDef>
+</Defs>

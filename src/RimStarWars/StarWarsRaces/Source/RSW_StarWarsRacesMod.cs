@@ -59,9 +59,7 @@ namespace RimMandrake.StarWars.Races
                   + "unhappy one (below 30%) is given away by its fur and does all three worse. Off: the gene does nothing "
                   + "(it replaced their old strong-social aptitude, which does not come back).");
                 list.CheckboxLabeled("Abednedo: tunnel-born", ref abednedoTunnelBornEnabled,
-                    "Shipped default: ON. Abednedo mine and build faster under an overhead-mountain roof, a nod to their "
-                  + "underground ancestry. Off: the gene does nothing (it replaced their old strong-construction "
-                  + "aptitude, which does not come back).");
+                    "Shipped default: ON. Abednedo mine and build 15% faster while they stand under an overhead-mountain roof. Their people built underground long before they settled the surface of their world. Off: the gene does nothing, and Abednedo get no construction bonus in its place.");
                 list.GapLine();
             }
 

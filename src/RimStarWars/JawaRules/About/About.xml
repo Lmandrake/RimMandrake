@@ -5,16 +5,30 @@
   <author>mandrake</author>
   <supportedVersions>
     <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
-  <description>Two colony rules that a def cannot express, in one assembly so a batched load can still attribute a failure to one of them.
+  <modVersion>1.3.6</modVersion>
+  <description>Rules for a Jawa colony, with a few repairs to the game around it.
 
-1. THE JAWA MAY NOT SOW. DECIDE's ruling: the Jawa keep harvesting, plant cutting and tree chopping, but they do not plant. A -8 aptitude says "bad at this"; the design needs "does not do this". A PlantWork work-tag ban was rejected because Growing and PlantCutting share that tag, so it would have removed harvest and cut as well.
+Jawas do not sow. They will not plant in a growing zone or a hydroponics basin. They still harvest, cut plants and chop trees. The rule holds for each Jawa and not for the colony, so a recruit of another people can farm for everyone. A colony that wants crops needs one.
 
-The hook is a postfix on WorkGiver_GrowerSow.ExtraRequirements(IPlantToGrowSettable, Pawn), which is declared on that class and takes the pawn. It covers the growing zone and the hydroponics basin together, because both arrive as the same IPlantToGrowSettable. It is keyed on the PAWN, never the colony, so a recruited outsider can still farm - which is the point, and makes an outsider worth recruiting.
+A Jawa is a robe, a hood and two lights. No garment takes the robe or the hood off, and no skin ever shows. Each Jawa has his own cloth, hood and one large thing that he carries. Hats and helmets sit on top of the hood, and armour is strapped on outside. The lights follow the health of his eyes.
 
-2. HUMANLIKE DROIDS GET A RELATIONS TRACKER. PawnComponentsUtility.CreateInitialComponents creates pawn.relations only when RaceProps.IsFlesh, and IsFlesh is FleshType.isOrganic. Our droid races use fleshType Asimov_Automaton, whose isOrganic is false, so every humanlike droid was generated with relations == null and anything reaching for it threw. Measured, not assumed: all four OuterRim droid races report Humanlike intelligence and that flesh type.
+Small people have trouble with big things. Alone with a gun that is too big, a Jawa or anyone else as small aims slowly, and a long gun throws him back a step when he fires. Draft him and pick a second person to steady the gun, and both troubles end. Heavy armour slows him. A single thing too heavy for him to lift is carried by two.
 
-The postfix gives a relations tracker to any HUMANLIKE pawn that lacks one. Humanlike is the guard that keeps it off vanilla mechanoids, which are Animal-intelligence tool users and are supposed to have no relations.</description>
+Jawas can wear a walking tool rack. The wearer carries more, builds faster and can take a find apart where it lies, but he walks slowly.
+
+Some people stink. Anyone with a nose thinks less of an acquaintance who has the stinky gene: 15 points of opinion.
+
+Pets get real names. An animal that is tamed by the colony or born to it takes a name from its own kind's list, when it has one, instead of a number.
+
+Droids can have relations. Humanlike droids were made without the part of the game that keeps track of relations, and that caused errors. Now they have it. Mechanoids are not changed.
+
+The right people arrive. The game sometimes reuses an old person of the world for a raid or a quest and leaves them as the wrong kind. This mod corrects them.
+
+The world map is easier to read. The names of regions, seas and mountain ranges are bolder and stand higher above the ground.
+
+The mod settings can switch off the sowing rule, the trouble with big things, the pet names, the droid relations, the correction of arrivals and the map names, each on its own. They also hold a few choices about how Jawas look.</description>
   <modDependencies>
     <li>
       <packageId>Ludeon.RimWorld</packageId>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Living faces</name>
+  <author>Mandrake</author>
+  <packageId>mandrake.rm.faces</packageId>
+  <modVersion>0.1.29</modVersion>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Living faces for people, aliens, droids and mechanoids.
+
+People blink, look at what they are truly busy with (food, foe, friend, work, or just the fire and the neighbour), talk with a moving mouth and sleep with shut eyes. Anger, fear, pain and tiredness show.
+
+Who lives today: ordinary humans and most of the alien peoples, among them Hutts, Gamorreans, Devaronians, Rodians, Rakata, Gungans, Twi'leks, Wookiees, Duros and Bith. A few have no eyelids, such as Bith and Rodians: they never blink, and their heads droop in sleep. Hooded Jawas act with the head alone, and the two lights in the hood stay as they are.
+
+Ordinary humans keep the game's own heads: nothing on them is repainted, and their eyes, mouth and brows come alive. Most aliens get newly painted heads and bodies.
+
+Labour droids, battle droids, scythers, lancers, pikemen, centipedes and militors tell their state by their lamps, in a language you pick for each family. Other machines look as before for now.
+
+Three styles, changed in play in Mod Settings:
+- Realism: features of true size, small moves.
+- Big features: larger eyes and mouths, easy to read from afar.
+- Whole face: the head moves most, and brows, jaw and eye stalks act with it.
+The style changes the faces of ordinary humans and Rakata, and how far Jawas and machines move. The other aliens always act as in Realism.
+
+Most aliens have face parts that you can change on the starting page, at the styling station and in Character Editor. For most of them that means the eyes and old wounds. Rodians also have antennae, ears and skin marks to choose from, and Rakata have eye stalks and skin marks.
+
+A head this mod does not know looks exactly as it does without the mod. The save holds only the face parts and old wounds that you chose yourself and, in a statue, the face of its model. Needs Harmony.</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld</li>
+    <li>erdelf.HumanoidAlienRaces</li>
+    <li>RedMattis.BigSmall.Core</li>
+    <li>mandrake.rsw.starwarsraces</li>
+    <li>mandrake.rsw.droidworks</li>
+    <li>mandrake.rsw.jawarules</li>
+    <li>mandrake.rsw.armoury</li>
+  </loadAfter>
+</ModMetaData>

@@ -71,8 +71,8 @@
     <defName>RSW_Jawa_MiningDisabled</defName>
     <label>cannot dig</label>
     <labelShortAdj>non-digging</labelShortAdj>
-    <description>Carriers of this gene cannot mine. The hands are wrong for it — narrow, soft-knuckled, built for stripping a wreck rather than breaking a seam — and the flinch response that keeps a Jawa alive in a collapsing hull makes standing under unsupported rock unbearable. They will not swing a pick and they will not stand at a deep drill.\n\nThis is not squeamishness about ore. A Jawa will happily run a machine that does the digging for it, and considers that the correct arrangement.</description>
-    <iconPath>UI/Icons/Genes/Skills/Mining/Terrible</iconPath>
+    <description>Carriers of this gene cannot mine. Jawa hands are narrow and soft-knuckled, good for stripping a wreck and useless for breaking rock. A carrier will not swing a pick and will not work a deep drill. Ore, stone and new rooms cut into a hillside all need a digger of another people, or a droid. A Jawa sees nothing wrong in that. Somebody else does the hard part, and the Jawa does the selling.</description>
+    <iconPath>UI/Icons/Genes/RSW_Jawa_MiningDisabled</iconPath>
     <displayCategory>Miscellaneous</displayCategory>
     <displayOrderInCategory>1790</displayOrderInCategory>
     <biostatMet>3</biostatMet>

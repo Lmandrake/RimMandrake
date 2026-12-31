@@ -11,7 +11,7 @@
   <GeneDef ParentName="GeneJawBase">
     <defName>Head_Bone</defName>
     <label>bone head</label>
-    <description>Carriers of this gene have intimidating  facial bone protrusions.</description>
+    <description>Carriers of this gene have heavy bone pushing out through the face, so that it looks like a bare skull. It is an intimidating sight. Where slaves are kept, a carrier is half again as good at suppressing them.</description>
     <iconPath>Things/UI/Sith</iconPath>
     <forcedHeadTypes>
       <li>Male_HeavyBoneNormal</li>
@@ -30,7 +30,7 @@
     <defName>GS_Eyes_Yellow</defName>
     <label>yellow eyes</label>
     <labelShortAdj>yellow-eyed</labelShortAdj>
-    <description>Carriers of this gene have deeply yellow-pigmented eyes.</description>
+    <description>Carriers of this gene have bright golden-yellow eyes with round black pupils. The colour shows from across a room. It changes only their looks, and they see no better or worse for it.</description>
     <iconPath>Things/UI/Yellow</iconPath>
     <displayCategory>Cosmetic</displayCategory>
     <displayOrderInCategory>3</displayOrderInCategory>
@@ -79,7 +79,7 @@
     <defName>GS_Eyes_Orange</defName>
     <label>orange eyes</label>
     <labelShortAdj>orange-eyed</labelShortAdj>
-    <description>Carriers of this gene have deeply orange-pigmented eyes.</description>
+    <description>Carriers of this gene have eyes of a deep, burning orange, like coals, with round black pupils. It changes only their looks, and they see no better or worse for it.</description>
     <iconPath>Things/UI/Orange</iconPath>
     <displayCategory>Cosmetic</displayCategory>
     <displayOrderInCategory>3</displayOrderInCategory>

@@ -104,7 +104,7 @@
     <label>hooded face</label>
     <labelShortAdj>hooded</labelShortAdj>
     <description>Carriers of this gene have an unremarkable head, which is just as well: nobody has ever seen one. Beneath the hood there is only the glow of two enormous eyes.</description>
-    <iconPath>UI/Icons/Genes/Gene_Hair</iconPath>
+    <iconPath>UI/Icons/Genes/RSW_Jawa_Head_Plain</iconPath>
     <displayOrderInCategory>1780</displayOrderInCategory>
     <biostatCpx>0</biostatCpx>
     <forcedHeadTypes>

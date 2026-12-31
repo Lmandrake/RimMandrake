@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A tribe that is not the player's clan is known by its cloth: dark greys and olive, low and pointed hoods. -->
+  <RimMandrake.StarWars.JawaRules.RSW_JawaTribeDef>
+    <defName>RSW_JawaTribe_Dark</defName>
+    <label>dark-cloth tribe</label>
+    <pawnKinds>
+      <li>RSW_JawaTribal</li>
+    </pawnKinds>
+    <parts>
+      <li>RSW_JawaCloth_Soot</li>
+      <li>RSW_JawaCloth_GreyMauve</li>
+      <li>RSW_JawaCloth_Olive</li>
+      <li>RSW_JawaHood_Low</li>
+      <li>RSW_JawaHood_Point</li>
+      <li>RSW_JawaHood_Rolled</li>
+    </parts>
+  </RimMandrake.StarWars.JawaRules.RSW_JawaTribeDef>
+</Defs>

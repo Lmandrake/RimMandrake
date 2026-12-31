@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Offline test of the face arithmetic, no game. Not part of the mod's DLL. Built and run by src/RimMandrake/Faces/selftest_faces_logic.py. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Logic\*.cs" />
+    <Compile Include="Tests.cs" />
+  </ItemGroup>
+</Project>

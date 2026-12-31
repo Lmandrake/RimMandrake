@@ -4,7 +4,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_RodianHead</defName>
     <label>rodian head</label>
-    <description>Carriers of this gene have the Rodian racial head type.</description>
+    <description>Carriers of this gene have the head of a Rodian: pebbled skin, huge black eyes, a short wrinkled snout, pointed ears and two stalks on top that end in little cups. It changes only how they look.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_RodianHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
@@ -23,7 +23,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_GamorreanHead</defName>
     <label>gamorrean head</label>
-    <description>Carriers of this gene have the Gamorrean racial head type.</description>
+    <description>Carriers of this gene have the head of a Gamorrean: broad and heavy-jowled, with a pig's snout and ears, two tusks jutting up from the lower jaw and two stubby horns on the brow. It changes only how they look.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_GamorreanHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
@@ -42,7 +42,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_NautolanHead</defName>
     <label>nautolan head</label>
-    <description>Carriers of this gene have the Nautolan racial head type.</description>
+    <description>Carriers of this gene have the head of a Nautolan: large, dark eyes, and a thick fall of spotted tentacles where other people have hair. It changes only how they look. Breathing water is a separate gene.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_NautolanHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
@@ -62,7 +62,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_KelDorHead</defName>
     <label>kel dor head</label>
-    <description>Carriers of this gene have the Kel Dor racial head type.</description>
+    <description>Carriers of this gene have the head of a Kel Dor: a high, furrowed skull with knobbly folds at the sides, dark round goggles over the eyes and a slotted mask over the nose and mouth. It changes only how they look.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_KelDorHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
@@ -81,7 +81,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_WeequayHead</defName>
     <label>weequay head</label>
-    <description>Carriers of this gene have the Weequay racial head type.</description>
+    <description>Carriers of this gene have the head of a Weequay: a hard, scowling face, leathery skin creased in deep ridges from brow to jaw, and a bald scalp with one dark tail of hair tied at the back. It changes only how they look.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_WeequayHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
@@ -100,7 +100,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_KlatoonianHead</defName>
     <label>klatoonian head</label>
-    <description>Carriers of this gene have the Klatoonian racial head type.</description>
+    <description>Carriers of this gene have the head of a Klatoonian: bald and heavy-browed, with a flat, dog-like nose, hanging jowls and two short tusks jutting up from the lower jaw. It changes only how they look.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_KlatoonianHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
@@ -119,7 +119,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_DevaronianHead</defName>
     <label>devaronian head</label>
-    <description>Carriers of this gene have the Devaronian racial head type.</description>
+    <description>Carriers of this gene have the bald, sharp-eared head of a Devaronian. The men grow two long, pointed horns and show small fangs. The women have no horns, only two short rows of dark bumps on the forehead. It changes only how they look.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_DevaronianHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
@@ -139,7 +139,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_ChagrianHead</defName>
     <label>chagrian head</label>
-    <description>Carriers of this gene have the Chagrian racial head type.</description>
+    <description>Carriers of this gene have the head of a Chagrian: a high, smooth skull with a fleshy tail hanging down each side of the face. The men's tails end in points, and two dark horns stand up from their heads. The women's tails are short and round, and they have no horns. It changes only how they look.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_ChagrianHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
@@ -159,7 +159,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_UgnaughtHead</defName>
     <label>ugnaught head</label>
-    <description>Carriers of this gene have the Ugnaught racial head type.</description>
+    <description>Carriers of this gene have the head of an Ugnaught: round and deeply wrinkled, with an upturned pig's snout, big pointed ears that stick out sideways and two small tusks at the corners of a wide mouth. It changes only how they look.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_UgnaughtHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
@@ -178,7 +178,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_EwokHead</defName>
     <label>ewok head</label>
-    <description>Carriers of this gene have the Ewok racial head type.</description>
+    <description>Carriers of this gene have the head of an Ewok: a round ball of shaggy fur with a bear's ears, small dark eyes and a button nose. It changes only how they look. The body fur that keeps out the cold is a separate gene.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_EwokHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
@@ -197,7 +197,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_ChadraFanHead</defName>
     <label>chadra-fan head</label>
-    <description>Carriers of this gene have the Chadra-Fan racial head type.</description>
+    <description>Carriers of this gene have the head of a Chadra-Fan: furry and bat-like, with huge upright ears, a flat, piggish snout and two little fangs. It changes only how they look, and the big ears hear no better than small ones. The body fur that keeps out the cold is a separate gene.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_ChadraFanHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
@@ -216,7 +216,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_DefelHead</defName>
     <label>defel head</label>
-    <description>Carriers of this gene have the Defel racial head type.</description>
+    <description>Carriers of this gene have the head of a Defel: a wolfish mass of shaggy fur with tall, pointed ears, pale eyes without pupils, a short snout and two fangs jutting up from the lower jaw. It changes only how they look. The body fur that keeps out the cold is a separate gene.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_DefelHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
@@ -235,7 +235,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_SnivvianHead</defName>
     <label>snivvian head</label>
-    <description>Carriers of this gene have the Snivvian racial head type.</description>
+    <description>Carriers of this gene have the head of a Snivvian: bald and wrinkled, with small round ears, a blunt snout with two enormous nostrils and a wide mouth that seems to smile even under a frown. It changes only how they look.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_SnivvianHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
@@ -254,7 +254,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_KaleeshHead</defName>
     <label>kaleesh head</label>
-    <description>Carriers of this gene have the Kaleesh racial head type.</description>
+    <description>Carriers of this gene have the head of a Kaleesh: a scaly scalp, slit-pupilled eyes, long ears that spread like wings, two slits down a broad snout and a curved tusk on each side of the jaw. It changes only how they look. The skull mask that Kaleesh wear is a separate gene.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_KaleeshHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
@@ -273,7 +273,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_IridonianHead</defName>
     <label>iridonian head</label>
-    <description>Carriers of this gene have the Iridonian racial head type.</description>
+    <description>Carriers of this gene have the head of an Iridonian: a bald scalp crowned with short, blunt horns, and dark lines marked across the cheeks and chin. The men's lines are angular and the women's are curved. It changes only how they look, and the horns are no use in a fight.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_IridonianHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
@@ -293,7 +293,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_FeeorinHead</defName>
     <label>feeorin head</label>
-    <description>Carriers of this gene have the Feeorin racial head type.</description>
+    <description>Carriers of this gene have the head of a Feeorin: a broad, craggy face with a heavy brow and pale eyes, a mane of thick, fleshy tendrils swept back from it and a few short ones hanging from the chin. It changes only how they look. The long life of the Feeorin is a separate gene.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_FeeorinHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
@@ -312,7 +312,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_YodaHead</defName>
     <label>yoder head</label>
-    <description>Carriers of this gene have the Yoder racial head type.</description>
+    <description>Carriers of this gene have the head of a Yoder: round, bald and wrinkled from crown to chin, with a small flat nose, heavy-lidded eyes and long, pointed ears that stick straight out to the sides. It changes only how they look.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_YodaHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
@@ -332,7 +332,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_FalleenHead</defName>
     <label>falleen head</label>
-    <description>Carriers of this gene have the Falleen racial head type.</description>
+    <description>Carriers of this gene have the head of a Falleen: a lean, almost human face with high cheekbones, and a crest of overlapping scales that runs from the forehead over the bare scalp to the back of the head. It changes only how they look.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_FalleenHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
@@ -352,7 +352,7 @@
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_TogorianHead</defName>
     <label>togorian head</label>
-    <description>Carriers of this gene have the Togorian racial head type.</description>
+    <description>Carriers of this gene have the head of a Togorian: a great cat's face with tall, pointed ears, slit-pupilled eyes, a thick ruff of fur around the cheeks and two fangs that show even when the mouth is shut. It changes only how they look. The body fur that keeps out the cold is a separate gene.</description>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_TogorianHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>

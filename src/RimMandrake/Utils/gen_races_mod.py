@@ -394,6 +394,23 @@ def _canon(e):
     return (e.tag, tuple(sorted(e.attrib.items())), (e.text or "").strip(), kids)
 
 
+def own_fields(elements):
+    """Lay our own texts, signs and values (gen_races_own.json: defName -> {tag: text, or null for "take it out"}) over the
+    donors'. A field that a person or a run rewrites in the mod is recorded there, or the next regeneration undoes it."""
+    with io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen_races_own.json"), encoding="utf-8") as f:
+        own = json.load(f)
+    for e in elements:
+        for tag, text in own.get(_key(e), {}).items():
+            c = e.find(tag)
+            if text is None:
+                if c is not None:
+                    e.remove(c)
+                continue
+            if c is None:
+                c = ET.SubElement(e, tag)
+            c.text = text
+
+
 def write_xml(path, header_lines, elements, keep_existing=True):
     """Stage a Defs file. 🔑 NEVER SUBTRACT, unless the caller says otherwise.
 
@@ -417,6 +434,7 @@ def write_xml(path, header_lines, elements, keep_existing=True):
     committed file and every regeneration was an unreadable diff.
     """
     elements = list(elements)
+    own_fields(elements)
     root = ET.Element("Defs")
     if keep_existing and os.path.exists(path):
         try:
@@ -1164,8 +1182,9 @@ ABOUT = """<?xml version="1.0" encoding="utf-8"?>
   <author>mandrake</author>
   <supportedVersions>
     <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
-  <description>{DESC}</description>
+{VERSION}  <description>{DESC}</description>
   <modDependencies>
 {DEPS}  </modDependencies>
   <loadAfter>
@@ -1173,27 +1192,32 @@ ABOUT = """<?xml version="1.0" encoding="utf-8"?>
 </ModMetaData>
 """
 
-DESC = """{N} Star Wars species, owned outright, so the three colliding xenotype mods can be switched off.
+DESC = """{N} Star Wars species in one mod, from Abednedo to Zygerrian, each with its own genes, looks and icon. The clan's own Jawa come as well.
 
-Star Wars Xenotypes, Outer Rim - Galactic Diversity and [BTD] Xenotype REMIX each ship an overlapping set of the same species. They collide, and BTD carries a Harmony assembly whose only job is to delete the duplicates and keep its own. This mod ends that by owning the composition: the species, their genes, their head types and their art live here, and none of the three donors needs to be installed.
+This mod replaces Star Wars Xenotypes, Outer Rim - Galactic Diversity and [BTD] Xenotype REMIX. Those three overlap and add many of the same species. Everything needed from them is included here, so all three can be switched off.
 
-CREDIT. The art and the gene design are not ours.
-- Star Wars Xenotypes, by guy762 - Workshop 2915192253. {SWX} genes and their textures are copied from it.
-- Outer Rim - Galactic Diversity, by Neronix17 - Workshop 2980427615. {OR} genes, the head types and the species icons are copied from it. Its 1.6 release routes loading at a folder that no longer holds its loose art; the sprites here are recovered from the folder it left behind, which is why they render again.
-- [BTD] Xenotype REMIX, by beeteedubs - Workshop 3458153185. The species reconciliation is its work. Its hand-curated equivalence table is what decides which donor supplies each species, and the gene lists are inherited from it.
+WHAT YOU GET
+- The species, with their genes, heads and icons.
+- Names that fit. A Twi'lek is still named like a Twi'lek.
+- Sixteen kinds of people from Outer Rim, so that factions which use them can still send raids and caravans.
+- Three species with a trait of their own. Geonosians work faster near other Geonosians and slower when alone. A Bothan's fur shows its mood, which helps or harms its trading and persuading. Abednedo mine and build faster under a mountain roof. Each trait has a switch in Mod Settings.
+- Tuskens who stay masked.
+- A setting for face tattoos on alien heads. It is off by default, because those tattoos are drawn for a human face.
 
-Species NAMES come with them. 48 name-generating rule packs and the word lists they read are copied too - a rule pack without its Languages/English/Strings word lists resolves and produces nothing - so a Twi'lek is still named like a Twi'lek with every donor off. Four namers that Star Wars Xenotypes had commented out are wired back up here; they were disabled to avoid overriding forced names on another mod's hero pawnkinds, which reference that mod's xenotypes and not ours.
+CREDIT. Most of the art and the gene design is the work of others.
+- Star Wars Xenotypes, by guy762 - Workshop 2915192253. Genes, textures and name lists.
+- Outer Rim - Galactic Diversity, by Neronix17 - Workshop 2980427615. Genes, head types, species icons and the sixteen kinds of people.
+- [BTD] Xenotype REMIX, by beeteedubs - Workshop 3458153185. The choice of which source supplies each species, and the gene lists.
+- Sov.Sith - Workshop 3485069256. The bone head gene and one pair each of yellow and orange eyes.
+- Alpha Genes, by sarg. Five of the Jawa's genes: weak teeth, survival instinct, table resistance, stinky and frail skin.
+- Vanilla Races Expanded - Archon - Workshop 3067715093. The short pregnancy gene.
 
-Outer Rim's sixteen species pawn kinds are copied as well, with both of their abstract parents, because a faction that fields them directly loses those raids and caravans outright when that mod leaves.
+Made for this mod: the Jawa's skittishness, hooded face, inability to dig, and glowing orange and amber eyes.
 
-The RSW_MandrakeJawa xenotype and its four genes - skittish, hooded face, and the orange and amber big-eye colours with their glow sprite - are authored here rather than copied, and live in this mod because the Jawa are a species like any other.
-
-Nothing generic was copied. Genes that belong to Biotech, Core, Outland Genetics, Integrated Genes, LFS Genes Expanded - Eyes and Big and Small remain theirs; those mods are dependencies and must stay installed.
-
-One small assembly: it runs three species traits (the Geonosian hive mind, the Bothan fur that shows its mood, the tunnel-born Abednedo; each has a switch in Mod Settings) and the masked look of the Tuskens."""
+REQUIRED. Biotech, Harmony, Vanilla Expanded Framework, Outland - Genetics, Integrated Genes, Big and Small - Framework, Big and Small - Genes & More, and [LFS] Genes Expanded - Eyes. Many species use genes from these mods, so keep them installed."""
 
 
-def write_about(n_species, n_swx, n_or):
+def write_about(n_species):
     deps = ""
     for pid, name, url in DEPENDENCIES + [HARMONY_DEP]:
         deps += "    <li>\n      <packageId>%s</packageId>\n" % pid
@@ -1214,10 +1238,13 @@ def write_about(n_species, n_swx, n_or):
     # donor and are carried verbatim (ORPHAN_XENOTYPES), so `n_species` is 63 and the
     # catalogue is 69 - and an About.xml advertising 63 is simply a false claim on the
     # mod page. Same rule as everywhere else here: the shipped artifact is the answer.
-    desc = DESC.format(N=(_shipped_species_count() or n_species), SWX=n_swx, OR=n_or)
+    desc = DESC.format(N=(_shipped_species_count() or n_species))
     desc = _xesc(desc)
     p = os.path.join(OUT, "About/About.xml")
-    stage(p, ABOUT.format(DESC=desc, DEPS=deps, AFTER=after))
+    shipped = _parse_shipped(p)          # the version is raised by whoever releases the mod, never by a regeneration
+    version = shipped.findtext("modVersion") if shipped is not None else None
+    stage(p, ABOUT.format(DESC=desc, DEPS=deps, AFTER=after,
+                          VERSION="  <modVersion>%s</modVersion>\n" % version if version else ""))
 
 
 RULE = "=" * 76
@@ -2135,12 +2162,7 @@ def main():
                   els)
         counts[rel] = len(els)
 
-    inv = {v: k for k, v in defmap.items()}
-    genes_out = [e.findtext("defName") for e in bytype.get("GeneDef", [])]
-    origins = [defs[inv[d]][0] for d in genes_out if d in inv]
-    n_swx = origins.count("SWX")
-    n_or = origins.count("OR")
-    write_about(len(built), n_swx, n_or)
+    write_about(len(built))
     unnamed = write_xenotypes(built, defmap, x, tbl)
     write_pawnkinds(built)
     rescued = write_rescued_kinds(kinds, tbl, built, texidx)

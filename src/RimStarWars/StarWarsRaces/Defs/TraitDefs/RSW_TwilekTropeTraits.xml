@@ -83,7 +83,7 @@
     <degreeDatas>
       <li>
         <label>amorous</label>
-        <description>{PAWN_nameDef} pursues romance eagerly and openly, and a rebuff barely slows {PAWN_objective} down.</description>
+        <description>{PAWN_nameDef} is easy about romance, and holds no grudge against anyone who turns {PAWN_objective} down. An unwanted advance from somebody else does not bother {PAWN_objective} either.</description>
         <degree>0</degree>
         <disallowedThoughts>
           <li>RebuffedMyRomanceAttempt</li>

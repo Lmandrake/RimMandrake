@@ -131,7 +131,8 @@ suite = Suite("JawaRules")
 suite.toggles = [
     "sowBanEnabled", "droidRelationsEnabled", "petNamesEnabled",
     "worldLabelAlphaBoostEnabled", "worldLabelAlpha",
-    "worldLabelLiftEnabled", "worldLabelLift", "swimHoodEnabled",
+    "worldLabelLiftEnabled", "worldLabelLift",
+    "kitGearShown", "kitBigLights", "kitClanApart", "kitBornDressed", "tooBigEnabled",
 ]
 
 JAWA_XENOTYPE = "RSW_MandrakeJawa"
@@ -152,15 +153,18 @@ ARM_LINES = [
     ("world-label-lift",
      "[RimMandrake.StarWars.JawaRules] world-label-lift: armed; world "
      "feature names sit 1.50 above the surface instead of 0.40"),
-    ("swim-hood",
-     "[RimMandrake.StarWars.JawaRules] swim-hood: armed; a worn hood carrying "
-     "RSW_KeepHoodWhileSwimming stays drawn while swimming"),
+    ("jawa-kit-body",
+     "[RimMandrake.StarWars.JawaRules] jawa-kit-body: armed; a Jawa is drawn "
+     "from his kit and never shows skin"),
+    ("jawa-born-dressed",
+     "[RimMandrake.StarWars.JawaRules] jawa-born-dressed: armed; every Jawa "
+     "of the game arrives in robe and hood"),
 ]
 
 
 @suite.chain("rules_armed_at_load")
 def rules_armed_at_load(t):
-    """Each of the five rules logs its own named arm line (or, per
+    """Each rule logs its own named arm line (or, per
     `Apply()`/`ApplyTranspiler()`'s design, a named `TARGET METHOD NOT
     FOUND` error) -- never neither, and never a shared failure across
     rules. `jawa/drain_log`'s own `contains` filter does the substring
@@ -284,7 +288,7 @@ def droid_relations_smoke(t):
 
 @suite.chain("toggle_flips")
 def toggle_flips(t):
-    """All seven `RSW_JawaRulesSettings` fields are `public static` and
+    """All `RSW_JawaRulesSettings` fields are `public static` and
     resolve through `jawa/mod_settings_field`'s static-first path
     (BRIDGE_STATIC_SETTINGS_FIELDS_1) -- unlike Antiquities' partial
     coverage, nothing here blocks a full flip+read-back of every declared
@@ -292,7 +296,7 @@ def toggle_flips(t):
     with t.component("boolean_settings_flip", toggle=None, beyond_toggle=True):
         for field in ("sowBanEnabled", "droidRelationsEnabled", "petNamesEnabled",
                       "worldLabelAlphaBoostEnabled", "worldLabelLiftEnabled",
-                      "swimHoodEnabled"):
+                      "kitGearShown", "kitBigLights", "kitClanApart", "kitBornDressed", "tooBigEnabled"):
             t.set_setting(SETTINGS_TYPE, {field: False})
             t.set_setting(SETTINGS_TYPE, {field: True})
 
@@ -303,56 +307,21 @@ def toggle_flips(t):
         t.set_setting(SETTINGS_TYPE, {"worldLabelLift": 1.5})
 
 
-@suite.chain("swim_hood_kept")
-def swim_hood_kept(t):
-    """JAWA_SWIM_HOOD_KEEP_1. Engine (decompiled 1.6): PawnRenderer.
-    ParallelGetPreRenderResults clears Clothes|Headgear while pawn.Swimming, and
-    PawnRenderNodeWorker_Apparel_Head.CanDrawNow needs both, so the worn hood
-    vanished. The postfix re-asks that worker with the two flags restored, only
-    for apparel carrying RSW_KeepHoodWhileSwimming. Offline: the wiring is
-    checked from source. Live: the drawn result is UNMEASURED here."""
+@suite.chain("kit_pictures")
+def kit_pictures(t):
+    """Offline: every picture that the kit's records name exists from the south, the east and the north."""
     import os
     import xml.etree.ElementTree as ET
     here = os.path.dirname(os.path.abspath(__file__))
     t.clear_area(size=6)
-    with t.component("swim_hood_wiring_offline", toggle="swimHoodEnabled"):
-        src = open(os.path.join(here, "Source", "Patch_JawaHoodSwimming.cs"), encoding="utf-8").read()
-        rules = open(os.path.join(here, "Source", "JawaRules.cs"), encoding="utf-8").read()
-        proj = open(os.path.join(here, "Source", "JawaRules.csproj"), encoding="utf-8").read()
-        fallback = open(os.path.join(here, "Source", "PawnRenderNodeWorker_JawaHoodFallback.cs"),
-                        encoding="utf-8").read()
-        needs = [
-            (proj, '<Compile Include="Patch_JawaHoodSwimming.cs" />', "csproj compiles the patch file"),
-            (rules, "typeof(PawnRenderNodeWorker_Apparel_Head), \"CanDrawNow\"", "Harmony target is the apparel-head worker"),
-            (src, "RSW_JawaRulesSettings.swimHoodEnabled", "postfix is gated by the toggle"),
-            (src, "HasModExtension<RSW_KeepHoodWhileSwimming>", "postfix is scoped to flagged hoods"),
-            (src, "[ThreadStatic]", "re-entry guard is per render thread"),
-            (fallback, "JawaHoodRender.EffectiveParms", "fallback yields to the kept hood while swimming"),
-        ]
-        for text, needle, what in needs:
-            ok = needle in text
-            t._record("%s: %r present -> %s" % (what, needle, ok), ok)
-            if not ok:
-                raise ExpectationFailed("swim-hood wiring missing: %s (%r)" % (what, needle))
-        root = ET.parse(os.path.join(here, "Patches", "RSW_JawaHood.xml")).getroot()
-        exts = [li.get("Class") for li in root.iter("li")
-                if li.get("Class") == "RimMandrake.StarWars.JawaRules.RSW_KeepHoodWhileSwimming"]
-        hood_ops = [op for op in root.findall("Operation")
-                    if 'guy762_JawaHood' in (op.findtext("xpath") or "")]
-        ok = len(exts) == 1 and len(hood_ops) == 1
-        t._record("patch flags guy762_JawaHood with RSW_KeepHoodWhileSwimming -> %s" % ok, ok)
-        if not ok:
-            raise ExpectationFailed("RSW_JawaHood.xml does not add exactly one RSW_KeepHoodWhileSwimming "
-                                    "to guy762_JawaHood (ext=%d, ops=%d)" % (len(exts), len(hood_ops)))
-        t.screenshot()
-    with t.component("swim_hood_drawn_live", beyond_toggle=True):
-        # UNMEASURED offline: the live check is a STATE read, not a screenshot hunt. Order a hooded
-        # Jawa into JobDefOf.GoSwimming, confirm pawn.Swimming, find its render-tree node whose
-        # apparel.def is guy762_JawaHood, and read node.Worker.CanDrawNow(node, parms) on the parms
-        # PawnRenderer built this frame (flags lack Clothes|Headgear): true = kept. Flip
-        # swimHoodEnabled off and it must read false while the gene fallback node reads true.
-        # No bridge tool exposes render-node CanDrawNow yet.
-        # Nothing is asserted, so the row must not read PASS: upstream_failed makes it UNMEASURED (last row of the chain).
-        t.upstream_reason = "UNMEASURED: no bridge tool exposes render-node CanDrawNow, so the drawn hood while swimming is not read"
-        t.upstream_failed = True
+    with t.component("kit_pictures_offline", beyond_toggle=True):
+        root = ET.parse(os.path.join(here, "Defs", "Kit", "RSW_JawaKit_Parts.xml")).getroot()
+        paths = [e.text for e in root.iter("texPath")]
+        paths += ["RSW_JawaKit/" + p for p in ("Robe/Heap", "Hood/Lost", "Light/Whole", "Light/Cracked", "Gear/Board", "Gear/Shell",
+                                               "Gear/Heavy", "Gear/Pouches", "Gear/Pack", "Gear/Rack", "Gear/Snout")]
+        lost = [p + "_" + r for p in paths for r in ("south", "east", "north")
+                if not os.path.exists(os.path.join(here, "Textures", p + "_" + r + ".png"))]
+        t._record("%d kit pictures named, missing: %s" % (3 * len(paths), lost), not lost)
+        if lost:
+            raise ExpectationFailed("the kit names pictures that do not exist: %s" % lost)
         t.screenshot()

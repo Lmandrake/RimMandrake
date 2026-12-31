@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The head and body nodes of people are subclasses of the game's own: they draw as before unless the head is one of ours. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Head"]/nodeClass[text()="PawnRenderNode_Head"]</xpath>
+    <success>Always</success>
+    <value><nodeClass>RM_Faces.RM_PawnRenderNode_Head</nodeClass></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Body"]/nodeClass[text()="PawnRenderNode_Body"]</xpath>
+    <success>Always</success>
+    <value><nodeClass>RM_Faces.RM_PawnRenderNode_Body</nodeClass></value>
+  </Operation>
+  <!-- Where the player's own choice of face parts is kept. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Human"]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Human"]/comps</xpath>
+      <value><li><compClass>RM_Faces.RM_FacePicks</compClass></li></value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="Human"]</xpath>
+      <value><comps><li><compClass>RM_Faces.RM_FacePicks</compClass></li></comps></value>
+    </nomatch>
+  </Operation>
+</Patch>

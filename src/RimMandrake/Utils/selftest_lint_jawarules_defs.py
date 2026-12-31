@@ -25,7 +25,7 @@ def check(name, cond, detail=""):
         FAILS.append(name)
 
 
-def make_fixture_src(td, with_hood_tex=True):
+def make_fixture_src(td, broken=False):
     src = os.path.join(td, "src")
     dst = os.path.join(src, "RimStarWars")
     os.makedirs(dst)
@@ -42,9 +42,10 @@ def make_fixture_src(td, with_hood_tex=True):
         )
     tex_dir = os.path.join(dst, "Armoury", "Textures", "SWApparel", "Robes", "jawa")
     os.makedirs(tex_dir, exist_ok=True)
-    if with_hood_tex:
-        with open(os.path.join(tex_dir, "hood.png"), "wb") as fh:
-            fh.write(b"\x89PNG\r\n\x1a\n")
+    with open(os.path.join(tex_dir, "hood.png"), "wb") as fh:
+        fh.write(b"\x89PNG\r\n\x1a\n")
+    if broken:
+        shutil.rmtree(os.path.join(dst, "Armoury", "Defs")); os.makedirs(os.path.join(dst, "Armoury", "Defs"))
     return src
 
 
@@ -55,7 +56,7 @@ def run_lint(args, cwd):
 def main():
     # 1. Non-canonical --src-root ./src skips JawaRules itself in jr-guard, while still flagging unguarded external XML
     with tempfile.TemporaryDirectory() as td:
-        src = make_fixture_src(td, with_hood_tex=True)
+        src = make_fixture_src(td)
         r = run_lint(["--quiet", "--src-root", "./src"], cwd=td)
         out = r.stdout + r.stderr
         check("1a --src-root ./src exits 0 on clean fixture", r.returncode == 0, f"rc={r.returncode} {out.strip()}")
@@ -66,7 +67,7 @@ def main():
         with open(ext_xml, "w", encoding="utf-8") as fh:
             fh.write(
                 "<Defs><ThingDef><defName>TestUnguarded</defName>"
-                "<modExtensions><li Class=\"RimMandrake.StarWars.JawaRules.RSW_KeepHoodWhileSwimming\"/>"
+                "<modExtensions><li Class=\"RimMandrake.StarWars.JawaRules.RSW_JawaGearRule\"/>"
                 "</modExtensions></ThingDef></Defs>\n"
             )
         r_bad = run_lint(["--quiet", "--src-root", "./src"], cwd=td)
@@ -91,9 +92,9 @@ def main():
         check("2e _plant_hits rejects non-1 returncode",
               L._plant_hits(2, "ERROR jr-hood: bad\n", "") == [])
 
-    # 2f. Broken baseline (missing texture -> every run fails before any mutation) must fail plant_check, not pass 13/13
+    # 2f. Broken baseline (no Armoury garments -> every run fails before any mutation) must fail plant_check, not pass 13/13
     with tempfile.TemporaryDirectory() as td:
-        broken_src = make_fixture_src(td, with_hood_tex=False)
+        broken_src = make_fixture_src(td, broken=True)
         old_src = L.SRC
         buf = io.StringIO()
         try:
@@ -107,7 +108,7 @@ def main():
 
     # 2g. Crashing subprocess (Traceback) must not be counted as CAUGHT by plant_check
     with tempfile.TemporaryDirectory() as td:
-        clean_src = make_fixture_src(td, with_hood_tex=True)
+        clean_src = make_fixture_src(td)
         old_src = L.SRC
         real_run = subprocess.run
 
@@ -129,7 +130,7 @@ def main():
 
     # 3. Clean fixture passes plant_check and catches all PLANTS with real ERROR lines
     with tempfile.TemporaryDirectory() as td:
-        clean_src = make_fixture_src(td, with_hood_tex=True)
+        clean_src = make_fixture_src(td)
         old_src = L.SRC
         buf = io.StringIO()
         try:

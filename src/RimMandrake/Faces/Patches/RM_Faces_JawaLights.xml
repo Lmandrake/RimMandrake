@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Jawa's two lights (the glowing gene eyes): clear of the black inside the hood (one layer apart they tied, and one light was lost),
+     and, since the hood of 0.1.13, smaller, higher and closer to the middle of its opening. Places are measured for the hood of ours. -->
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/GeneDef/renderNodeProperties/li[contains(texPath,"jawaeyes")]/drawSize</xpath>
+    <value><drawSize>0.11</drawSize></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/GeneDef/renderNodeProperties/li[contains(texPath,"jawaeyes")][side="Right"]/drawData</xpath>
+    <value><drawData>
+      <defaultData><layer>59</layer><offset>(0, 0, -0.142)</offset></defaultData>
+      <dataSouth><offset>(0.058, 0, -0.142)</offset></dataSouth>
+      <dataEast><offset>(-0.024, 0, -0.156)</offset></dataEast>
+    </drawData></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/GeneDef/renderNodeProperties/li[contains(texPath,"jawaeyes")][side="Left"]/drawData</xpath>
+    <value><drawData>
+      <defaultData><layer>59</layer><offset>(0, 0, -0.142)</offset><flip>true</flip></defaultData>
+      <dataSouth><offset>(-0.058, 0, -0.142)</offset></dataSouth>
+      <dataWest><offset>(0.024, 0, -0.156)</offset><flip>false</flip></dataWest>
+    </drawData></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/GeneDef/renderNodeProperties/li[shaderTypeDef="MoteGlow"]/drawData/defaultData/layer[text()="55"]</xpath>
+    <value><layer>59</layer></value>
+  </Operation>
+</Patch>

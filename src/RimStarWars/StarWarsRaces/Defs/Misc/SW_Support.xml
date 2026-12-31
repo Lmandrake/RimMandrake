@@ -44,7 +44,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>RSW_GandMask</defName>
     <label>Gand breath mask</label>
-    <description>A specialized breath mask for Gand.\n\nNOTE: This is not an apparel item! This can only be applied to a pawn with a simple surgery!\n\nNOTE: The mask variant is randomized upon installation.</description>
+    <description>A round metal grille with a ribbed hose on each side, made for the Gand, who find our air hard to live in. It works as well on anyone else. Poisoned air does the wearer no harm, and it keeps them breathing in vacuum. It is no hat to put on and take off: it is fitted to the jaw in a short operation, and another operation takes it off whole. The fitted mask may have plain hoses or a leather harness.</description>
     <descriptionHyperlinks>
       <RecipeDef>RSW_InstallHediff_gandmask</RecipeDef>
     </descriptionHyperlinks>
@@ -111,7 +111,7 @@
   <AbilityDef>
     <defName>RSW_GeneAbility_ink</defName>
     <label>ink spray</label>
-    <description>Spray a sticky ink substance from glands in the neck up through the mouth and all over the target area. The ink will stick to targets and blind them.</description>
+    <description>Spit a spray of sticky ink from the glands in the neck over a small patch of ground close by. Anyone it hits, friend or enemy, is left nearly blind until the ink clears a few moments later. It does no injury, and it leaves a dirty stain on the floor. The glands need half a day to fill again.</description>
     <descriptionHyperlinks>
       <HediffDef>RSW_hediff_ink</HediffDef>
     </descriptionHyperlinks>
@@ -142,7 +142,7 @@
   <AbilityDef Name="RSW_GeneAbility_jump">
     <defName>RSW_GeneAbility_jump</defName>
     <label>jump legs</label>
-    <description>Jump to a nearby location using strong jumping legs.</description>
+    <description>Leap to a spot nearby in one bound, to close in on an enemy or to get away from one. The jumper must be able to see the landing place, and it cannot be a person or a building. The legs are ready to jump again within seconds.</description>
     <iconPath>UI/Abilities/Longjump</iconPath>
     <cooldownTicksRange>600</cooldownTicksRange>
     <hostile>false</hostile>
@@ -169,7 +169,7 @@
   <HediffDef>
     <defName>RSW_GeneHediff_claws</defName>
     <label>claws</label>
-    <description>Sharp claws for scratching and slashing.</description>
+    <description>Sharp claws, grown on the hands of those born with a predator's instincts. In a close fight they scratch and slash, so their owner is never quite unarmed. They are no use at a distance.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <scenarioCanAdd>false</scenarioCanAdd>
     <maxSeverity>1.0</maxSeverity>
@@ -195,7 +195,7 @@
   <HediffDef>
     <defName>RSW_GeneHediff_gandmask</defName>
     <label>Gand breath mask</label>
-    <description>A specialized breath mask for Gand.</description>
+    <description>A Gand breath mask, fitted over the jaw. Poisoned air does the wearer no harm, and the mask keeps them breathing in vacuum. An operation takes it off again, and the mask can be used on somebody else.</description>
     <descriptionHyperlinks>
       <ThingDef>RSW_GandMask</ThingDef>
       <RecipeDef>RSW_RemoveHediff_gandmask</RecipeDef>
@@ -243,7 +243,7 @@
   <HediffDef>
     <defName>RSW_GeneHediff_kaleeshmask</defName>
     <label>skull mask</label>
-    <description>An intimidating skull mask adorned with red markings.</description>
+    <description>A Kaleesh skull mask, pale and heavy-browed, fixed over the face. Some are streaked with red and some are left bare. The wearer bears more pain before going down, and slaves are quicker to fear a face like this one. An operation takes it off again, and the mask can be used on somebody else.</description>
     <descriptionHyperlinks>
       <ThingDef>RSW_KaleeshMask</ThingDef>
       <RecipeDef>RSW_RemoveHediff_kaleeshmask</RecipeDef>
@@ -282,7 +282,7 @@
   <HediffDef>
     <defName>RSW_GeneHediff_keldormask</defName>
     <label>Kel Dor breath mask</label>
-    <description>A specialized breath mask for Kel Dor.</description>
+    <description>A Kel Dor breath mask, fitted over the jaw. Poisoned air does the wearer no harm, and the mask keeps them breathing in vacuum. An operation takes it off again, and the mask can be used on somebody else.</description>
     <descriptionHyperlinks>
       <ThingDef>RSW_KelDorMask</ThingDef>
       <RecipeDef>RSW_RemoveHediff_keldormask</RecipeDef>
@@ -330,7 +330,7 @@
     <defName>RSW_Hediff_PsyHarmonize</defName>
     <label>psychic harmonization</label>
     <labelNoun>psychic harmonization</labelNoun>
-    <description>Psychic harmonization. Projects the user's mood in a spherical psychic field, forcing others nearby to feel a blurred, simplified version of their emotions. It can be a powerful tool to keep morale high, but if the user becomes unhappy, it can lead to collective disaster.</description>
+    <description>A psychic field around this person that carries their mood to everyone of their faction within 15 cells. When they are content, the people near them feel a little better. When they are miserable, everyone near them feels worse. Those more sensitive to psychic powers feel it more strongly. Keep this person happy, or keep them away from the others when they are not.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <scenarioCanAdd>false</scenarioCanAdd>
     <maxSeverity>1.0</maxSeverity>
@@ -359,7 +359,7 @@
   <RecipeDef ParentName="RimMandrake_InstallHediffMaskBase">
     <defName>RSW_InstallHediff_gandmask</defName>
     <label>install Gand breath mask</label>
-    <description>Install a Gand breath mask.\n\nNOTE: The mask variant is randomized upon installation.</description>
+    <description>Fit a Gand breath mask over the jaw. It is a short operation, and the patient need not be a Gand. Afterwards poisoned air does them no harm, and they can breathe in vacuum. The fitted mask may have plain hoses or a leather harness. It can be removed later.</description>
     <descriptionHyperlinks>
       <ThingDef>RSW_GandMask</ThingDef>
       <HediffDef>RSW_GeneHediff_gandmask</HediffDef>
@@ -388,7 +388,7 @@
   <RecipeDef ParentName="RimMandrake_InstallHediffMaskBase">
     <defName>RSW_InstallHediff_kaleeshmask</defName>
     <label>install Kaleesh skull mask</label>
-    <description>Install a Kaleesh skull mask.\n\nNOTE: The mask variant is randomized upon installation.</description>
+    <description>Fix a Kaleesh skull mask over the face. It is a short operation, and the patient need not be a Kaleesh. Afterwards they bear more pain before going down, and they keep slaves in fear more easily. The mask may turn out bare or marked with red. It can be removed later.</description>
     <descriptionHyperlinks>
       <ThingDef>RSW_KaleeshMask</ThingDef>
       <HediffDef>RSW_GeneHediff_kaleeshmask</HediffDef>
@@ -417,7 +417,7 @@
   <RecipeDef ParentName="RimMandrake_InstallHediffMaskBase">
     <defName>RSW_InstallHediff_keldormask</defName>
     <label>install Kel Dor breath mask</label>
-    <description>Install a Kel Dor breath mask.\n\nNOTE: The mask variant is randomized upon installation.</description>
+    <description>Fit a Kel Dor breath mask over the jaw. It is a short operation, and the patient need not be a Kel Dor. Afterwards poisoned air does them no harm, and they can breathe in vacuum. It can be removed later.</description>
     <descriptionHyperlinks>
       <ThingDef>RSW_KelDorMask</ThingDef>
       <HediffDef>RSW_GeneHediff_keldormask</HediffDef>
@@ -446,7 +446,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>RSW_KaleeshMask</defName>
     <label>Kaleesh skull mask</label>
-    <description>The traditional skull mask of a Kaleesh.\n\nNOTE: This is not an apparel item! This can only be applied to a pawn with a simple surgery!\n\nNOTE: The mask variant is randomized upon installation.</description>
+    <description>A heavy mask in the shape of a beast's skull, streaked with red down both eyes. The Kaleesh wear them, and anyone else can. It is fixed to the head by a short, safe operation, so it cannot be put on like a hat. The wearer stands far more pain before going down, and slaves are quicker to obey a face like that. Once it is on, the mask may be streaked like this one, ringed with red around one eye, or left bare, and you find out which when it goes on. Take it off and you have the mask back, whole.</description>
     <descriptionHyperlinks>
       <RecipeDef>RSW_InstallHediff_kaleeshmask</RecipeDef>
     </descriptionHyperlinks>
@@ -473,7 +473,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>RSW_KelDorMask</defName>
     <label>Kel Dor breath mask</label>
-    <description>A specialized breath mask for Kel Dor.\n\nNOTE: This is not an apparel item! This can only be applied to a pawn with a simple surgery!\n\nNOTE: The mask variant is randomized upon installation.</description>
+    <description>Dark goggles over a ribbed, tusked mouthpiece, with leather straps to hold it all on. The Kel Dor are born wearing one, and it works just as well on anyone else. Fixed to the jaw by a short, safe operation, it keeps out poisoned air, and vacuum too. It cannot be put on like a hat, and it does not show on the wearer's face. A Kel Dor who loses it comes to no harm in plain air, only the protection goes. Take it off and you have the mask back, whole.</description>
     <descriptionHyperlinks>
       <RecipeDef>RSW_InstallHediff_keldormask</RecipeDef>
     </descriptionHyperlinks>
@@ -581,7 +581,7 @@
   <RecipeDef ParentName="RimMandrake_RemoveHediffMaskBase">
     <defName>RSW_RemoveHediff_gandmask</defName>
     <label>remove Gand breath mask</label>
-    <description>Remove Gand breath mask.</description>
+    <description>Take off a Gand breath mask by a short, safe operation. You get the mask back. The wearer loses its protection against poisoned air and vacuum. Doing this to a member of another faction is a hostile act, and their people will resent it.</description>
     <descriptionHyperlinks>
       <ThingDef>RSW_GandMask</ThingDef>
       <HediffDef>RSW_GeneHediff_gandmask</HediffDef>
@@ -592,7 +592,7 @@
   <RecipeDef ParentName="RimMandrake_RemoveHediffMaskBase">
     <defName>RSW_RemoveHediff_kaleeshmask</defName>
     <label>remove Kaleesh skull mask</label>
-    <description>Remove Kaleesh skull mask.</description>
+    <description>Take off a Kaleesh skull mask by a short, safe operation. You get the mask back. The wearer goes down to pain sooner without it, and has less hold over slaves. Doing this to a member of another faction is a hostile act, and their people will resent it.</description>
     <descriptionHyperlinks>
       <ThingDef>RSW_KaleeshMask</ThingDef>
       <HediffDef>RSW_GeneHediff_kaleeshmask</HediffDef>
@@ -603,7 +603,7 @@
   <RecipeDef ParentName="RimMandrake_RemoveHediffMaskBase">
     <defName>RSW_RemoveHediff_keldormask</defName>
     <label>remove Kel Dor breath mask</label>
-    <description>Remove Kel Dor breath mask.</description>
+    <description>Take off a Kel Dor breath mask by a short, safe operation. You get the mask back. The wearer loses its protection against poisoned air and vacuum. Doing this to a member of another faction is a hostile act, and their people will resent it.</description>
     <descriptionHyperlinks>
       <ThingDef>RSW_KelDorMask</ThingDef>
       <HediffDef>RSW_GeneHediff_keldormask</HediffDef>
@@ -652,7 +652,7 @@
     <defName>RSW_hediff_ink</defName>
     <label>ink</label>
     <labelNoun>ink</labelNoun>
-    <description>Ink in the eyes. It impairs vision, but can be cleared in a few moments.</description>
+    <description>Sticky ink sprayed into the eyes. Until it clears, the victim is nearly blind and shoots and fights badly. It wears off by itself within a few moments and needs no treatment.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <battleStateLabel>blind</battleStateLabel>
     <maxSeverity>1</maxSeverity>
