@@ -601,6 +601,11 @@ def t_each_age_of_a_pawn_has_its_own_look():
     check("one kind of pawn stands once for each of its ages", aged == [.01] * 3 + [.03] * 3 + [.5] * 3, str(aged))
 
 
+def no_test_is_forgotten():
+    forgotten = sorted(n for n in globals() if n.startswith("t_") and n not in main.__code__.co_names)
+    check("main() runs every test of this file", not forgotten, ", ".join(forgotten))
+
+
 def main() -> int:
     import shutil
     try:
@@ -629,8 +634,7 @@ def main() -> int:
         t_the_review_save_stands_at_noon()
         t_both_looks_have_one_ground_and_one_light()
         t_each_age_of_a_pawn_has_its_own_look()
-        forgotten = sorted(n for n in globals() if n.startswith("t_") and n not in main.__code__.co_names)
-        check("main() runs every test of this file", not forgotten, ", ".join(forgotten))
+        no_test_is_forgotten()
     finally:
         shutil.rmtree(ROOM, ignore_errors=True)
     print("%d check(s) failed" % len(FAILS) if FAILS else "all green")
