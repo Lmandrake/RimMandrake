@@ -106,6 +106,8 @@ def filler(now, ok=None):
         said, at = ok.get("nomad"), ok.get("at")
         if at is None or now - at > 3600:       # its timer ticks every 11 minutes; an older answer says nothing about now
             return {"limits": [], "could_not_look": ["the idle filler has not looked at Nomad in the last hour"]}
+        if "nomad" not in ok:       # silence about Nomad is no answer, so it never reads as "no limit"
+            return {"limits": [], "could_not_look": ["the idle filler's last tick says nothing of Nomad"]}
         if not said:
             return {"limits": [], "could_not_look": []}
         if said.startswith("COULD NOT LOOK"):

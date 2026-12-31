@@ -23,7 +23,7 @@ it `~/dev/Ops`. Tests: `src/RimMandrake/rimflow/selftest_machine_limits.py`, eac
   answer and a hang are could not look.
 - **nomad_says_the_idle_fillers_last_answer.** Nomad starts no runs of ours, so no launch gate reads its load. The idle filler's
   line does (its load over 5 minutes and its free disk), and the filler's tick keeps what it answered. An answer older than an
-  hour is could not look.
+  hour is could not look, and so is a tick that says nothing of Nomad.
 - **each_hold_but_all_is_listed.** Each live switch of the control store on a mod, an item, a family, a role or a game is a row
   with its words, who set it and its end. The switches on `all` limit the accounts, and `account_limits.py` shows them.
 - **every_machine_of_the_plan_is_asked.** The machines are this one, each of the account plan's `machines`, and Nomad.

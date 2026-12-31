@@ -92,7 +92,7 @@ def t_nomad_says_the_idle_fillers_last_answer():
     check("Nomad over the filler's line: no idle play, in the filler's words", signs(got) == ["NO IDLE PLAY"] and "22.7" in got["limits"][0]["what"], got)
     got = M.filler(1100, dict(ok, nomad="he uses Nomad now, and one lane plays there", nomad_lanes=1))
     check("one lane plays and no further one may: the sign says one", signs(got) == ["1 IDLE LANE ONLY"], got)
-    for name, now, rec in (("an old tick", 1000 + 3601, ok), ("no tick", 1100, {}), ("a tick that could not look", 1100, dict(ok, nomad="COULD NOT LOOK at Nomad: ssh"))):
+    for name, now, rec in (("an old tick", 1000 + 3601, ok), ("no tick", 1100, {}), ("a tick of older code that says nothing of Nomad", 1100, {"at": 1000.0}), ("a tick that could not look", 1100, dict(ok, nomad="COULD NOT LOOK at Nomad: ssh"))):
         got = M.filler(now, rec)
         check("Nomad, %s: could not look" % name, not got["limits"] and got["could_not_look"], got)
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), "Utils", "idle_play"))
