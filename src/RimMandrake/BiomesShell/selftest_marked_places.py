@@ -494,6 +494,15 @@ def t_signs_ship(f):
     return bad
 
 
+STAMP_TEST = os.path.join(os.path.dirname(winbuild.__file__), "maptable", "selftest_stamp.py")
+
+
+def t_only_the_plan_stands(_):
+    """The stamp has its own test, with its planted cases, beside its code; this door runs it with the promise of the page."""
+    r = subprocess.run([sys.executable, STAMP_TEST], capture_output=True, text=True, encoding="utf-8")
+    return [] if r.returncode == 0 and "RESULT: PASS" in r.stdout else [(r.stdout + r.stderr).strip()[-600:]]
+
+
 def t_dll_built_from_source():
     rows = [l.split() for l in read(DLL + ".srchash").splitlines() if l.strip()]
     with open(DLL, "rb") as fh:
@@ -586,7 +595,7 @@ def main():
     bad = []
     on_kernel = (t_near_the_path, t_known_by_rule, t_spent_by_its_gift, t_spent_only_where_it_was_stripped, t_a_way_down_gives_until_entered,
                  t_few_from_afar, t_each_has_its_own_close_by)
-    on_text = (t_signs_ask_the_rules, t_each_kind_has_a_rule, t_one_reader, t_hidden_from_every_text, t_all_shown, t_counts_what_it_gives, t_signs_ship,
+    on_text = (t_signs_ask_the_rules, t_each_kind_has_a_rule, t_one_reader, t_hidden_from_every_text, t_all_shown, t_counts_what_it_gives, t_signs_ship, t_only_the_plan_stands,
                t_proof_sees_a_store_that_came_back, t_proof_is_unmeasured_with_no_target, t_proof_sees_a_find_that_show_all_dropped)
     try:
         o = run(f, dotnet, where)
