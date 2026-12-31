@@ -33,8 +33,8 @@ DH_PATH = os.path.join(HERE, "detached_helper.py")
 QUEUED_RC = 3           # the launch is queued (or, run from the queue, still waits for room); 0 started, 2 refused
 ENTRY_ENV = "RM_HAND_QUEUE_ENTRY"       # set on a launch the drain runs: it never queues itself again
 # the environment the principal and the run record read from the launcher's own process (principal.who,
-# detached_helper.parent_of, RM_PICKED_ACCOUNT): the drain replays them, so a queued launch starts as the one who gave it
-REPLAY_KEYS = ("RM_ROLE_UNIT", "RIMFLOW_SEAT", "AGENT_SEAT", "RM_PICKED_ACCOUNT")
+# detached_helper.parent_of): the drain replays them, so a queued launch starts as the one who gave it
+REPLAY_KEYS = ("RM_ROLE_UNIT", "RIMFLOW_SEAT", "AGENT_SEAT")
 DRAINER_TIMER = "rm-metronome.timer"
 # Hang guard for one replayed launch: a launch reads its brief and may wait on a model.
 LAUNCH_TIMEOUT_S = 10800  # budget: class=launch

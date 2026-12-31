@@ -9,8 +9,8 @@ Code: `src/RimMandrake/rimflow/run_host.py`
 - LOCAL: this machine. REMOTE: the host's own `detached_helper.py launch` in `~/rm/bench`, through the WSL door
   (`mandrake@stevedesktop-wsl`) with `~/.local/bin` on PATH. The host's launcher makes the clone
   (`~/rm/runs/clones/<ITEM>.det`), the footer, the host's run record, the finish note and the publish.
-- `read_facts()` gets the remote login from `account_live.read`. Its banner and status fixtures are in
-  `src/RimMandrake/Utils/selftest_account_live.py`.
+- `read_facts()` gets the host's account from `account_plan_machines.machine_account`: the host's route, else its login.
+  The login's banner and status fixtures are in `src/RimMandrake/Utils/selftest_account_live.py`.
 
 ## DOES NOT SURVIVE
 
@@ -20,15 +20,16 @@ Code: `src/RimMandrake/rimflow/run_host.py`
 
 ## PROMISES
 
-- **refused-by-name.** REFUSED, by name: an unknown host; no spend cap; a login that is not the pick; no push route; no
+- **refused-by-name.** REFUSED, by name: an unknown host; no spend cap; no push route; no
   launcher in `~/rm/bench`; a test-lane clone (`~/rm/runner`, `~/rm/runner_b`).
 - **could-not-look-named.** COULD NOT LOOK, naming the fact: any fact that is None; a host that is down.
 - **no-spend-stated.** The plan never states a spend to the run.
 - **wsl-door.** Every command goes through the WSL door, never the bare alias, which lands in Windows PowerShell.
 - **login-path.** Every fact command runs with `~/.local/bin` on PATH.
 - **every-fact-reads.** On a host that answers, every fact reads and the plan is REMOTE.
-- **account-from-the-machine.** The account is `live` of the host's `claude-account --json status`; the pick defaults to it.
-  The code names no account.
+- **account-from-the-machine.** The account is the one that a new process starts on at the host: its route when that
+  account can carry a process, else its login, a blank login included. The code names no account. Red on the base: the
+  login alone was read. Test: `t_account_from_the_machine`.
 - **launch-argv.** The brief goes over stdin to `~/rm/list_briefs/<ITEM>.md`; the launch carries the call's model and cap.
 - **a-remote-launch-carries-its-caller.** A launched run's remote launch sets its `RM_ROLE_UNIT` on the host's launcher
   (`plan(role_unit=)`, given by `detached_helper._launch_on_host`); the Conductor window's sets none. An ssh login
@@ -111,14 +112,23 @@ Code: `src/RimMandrake/rimflow/run_host.py`
   records against a log that lacked them). It ends no work: an older end still gets its log line, and the beat runs
   every 5 min, 72 beats inside the window.
 
-Tests: `src/RimMandrake/rimflow/selftest_run_host.py` (one test per promise, by name);
-`src/RimMandrake/rimflow/selftest_list_dispatch.py` `t_a_ready_ticket_goes_to_a_host_with_room_first`;
-`src/RimMandrake/rimflow/acceptance/list_run_on_steve_accept.py` (12 checks).
+Tests: `src/RimMandrake/rimflow/selftest_run_host.py` (one test per promise, by name).
 
 ## Router launch receipts
 
-- **launchers bind the picked account and stamp the run.** A local worker is refused if its actual login differs from the router's pick. Both sides record the account and attempt key for later attribution.
-- **a lost ssh reply is reconciled by attempt.** After a lost reply, read the host's persisted attempt. The same key recovers the started unit. A blind lookup keeps the claim pending.
+- **a launch starts on the account that is live there.** No launch names an account that its machine must be on. Whether a
+  new run may start on the machine's live account is the plan's answer alone (`detached_helper.drain_refusal`, the gate
+  of `./acct can-use`, asked by the launcher of the machine that runs it). A model with a weekly meter of its own goes to
+  an account whose meter has room. Both sides record the account and the attempt key. Seen 9:12 to 9:20 AM PST
+  2026-12-31: Guardian's login was lukas and its route was system. This machine sent the login as a pick, and Guardian
+  refused twice: "live account system is not the picked account lukas". Only the work router, a program that
+  left main, had ever chosen an account for a launch. Test: `t_a_launch_starts_on_the_account_that_is_live_there`.
+- **a refused account makes no clone and leaves no lock.** The plan's gate and a model whose own weekly meter is empty
+  refuse before a clone is made. The refusal leaves no lock file and no run record. The account is read again after the
+  clone, for a switch that came meanwhile. A clone that cannot be made leaves no lock file. Red on the base: the account
+  was read after the clone, 3 minutes later on Guardian, and each refusal left a clone and its lock. Test:
+  `t_a_refused_account_makes_no_clone_and_leaves_no_lock`.
+- **a lost ssh reply is reconciled by attempt.** After a lost reply, read the host's persisted attempt. The same key recovers the started unit. A lookup that cannot be read keeps the attempt pending.
 - **a refused remote launch leaves the item free.** A refusal from the host or its recovered receipt removes the pending
   record and returns the host's reason. A local launch on the same item can proceed. Test:
   `t_a_refused_remote_launch_leaves_the_item_free`.

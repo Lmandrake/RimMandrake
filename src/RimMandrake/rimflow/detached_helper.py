@@ -2223,31 +2223,31 @@ def account_warning(now, path=None):
     return w if isinstance(w, str) and w.strip() else None
 
 
-def bind_run_account(model, picked, real=True, levels=None, usable=None):
+def bind_run_account(model, real=True, levels=None, usable=None):
     """The account this launch binds to. -> (account, alone, why): `alone` is the account when the run starts on another one
-    than the live account (its unit then carries account_route.RUN_ACCOUNT), `why` the refusal. run_host.bind_account's
-    rule stands for every model but one with a weekly meter of its own (Fable): that run goes to an account whose meter
-    has room (account_route.for_model), with a router's pick or without one (SteveDesktop, a continuation, a resume).
-    A meter that cannot be read refuses nothing. real: False for a test's fake runner, which reads no live meter."""
-    import run_host
-    account, why = run_host.bind_account(picked) if real or picked else (None, None)
+    than the live account (its unit then carries account_route.RUN_ACCOUNT), `why` the refusal. The account is the one
+    that is live on this machine, whichever it is: whether a new run may start on it is the plan's answer alone
+    (drain_refusal). A model with a weekly meter of its own (Fable) goes to an account whose meter has room
+    (account_route.for_model). A meter that cannot be read refuses nothing. real: False for a test's fake runner, which
+    reads no live account."""
     if not real:
-        return account, None, why
+        return None, None, None
+    import run_host
+    account = run_host.live_account()
     try:
         _account_plan()         # puts Utils on the path
         import account_route as AR
         levels = AR.levels_for(model) if levels is None else levels
-        live = account or (run_host.bind_account(None)[0] if levels else None)
-        got = AR.for_model(model, live, levels, prefer=picked, usable=usable or AR.usable) if live else None
+        got = AR.for_model(model, account, levels, usable=usable or AR.usable) if account else None
     except Exception as e:  # noqa: BLE001
         print("the model's own weekly meter: COULD NOT LOOK (%s: %s); it refuses nothing" % (type(e).__name__, e),
               file=sys.stderr)
         got = None
     if got is None:
-        return account, None, why
+        return account, None, None
     if got["refused"]:
         return None, None, got["refused"]
-    return got["account"], got["account"] if got["account"] != live else None, None
+    return got["account"], got["account"] if got["account"] != account else None, None
 
 
 def run_account_env(env, alone):
@@ -2256,17 +2256,6 @@ def run_account_env(env, alone):
     from account_route import RUN_ACCOUNT
     env = {k: v for k, v in env.items() if k != RUN_ACCOUNT}
     return dict(env, **{RUN_ACCOUNT: alone}) if alone else env
-
-
-def own_meter(model):
-    """True when a Claude account has a weekly meter of `model`'s own, so the launch may bind an account that is not the
-    host's login. An unread meter is False: the login rule stands."""
-    try:
-        _account_plan()
-        import account_route as AR
-        return AR.levels_for(model) is not None
-    except Exception:  # noqa: BLE001
-        return False
 
 
 def card_repair(item, brief, events_dir=None):
@@ -2562,6 +2551,9 @@ def _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, 
         draining = drain_refusal(now, extra, resume[0])
         if draining:
             return 2, draining
+        no_account = bind_run_account(model)[2]     # before a clone: minutes on Guardian, and it would stand unowned
+        if no_account:
+            return 2, "REFUSED: " + no_account
     unpublished = origin_gate(item, runner=runner, seat=seat)    # before a clone or a unit
     if unpublished:
         return 2, unpublished
@@ -2583,9 +2575,13 @@ def _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, 
         sid, projects, make = resume
         make = make or (lambda why, clone: LOC.fresh_text(sid, item, given, why, clone, env=env))
         resume = (sid, projects, lambda why, clone: card_repair(item, make(why, clone), events_dir)[0])
-    with clone_lock(dest):
-        code, text = _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, dest, skip_launch_checks,
-                                    env, resume=resume, extra=extra)
+    try:
+        with clone_lock(dest):
+            code, text = _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, dest,
+                                        skip_launch_checks, env, resume=resume, extra=extra)
+    finally:
+        if not os.path.isdir(dest):     # no clone stands here (it could not be made): its lock file goes too
+            drop_clone_lock(dest)
     return code, "\n".join([text] + notes) if notes else text
 
 
@@ -2678,8 +2674,7 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
         if refused:
             return 2, refused + "\n(the Conductor's bypass: --skip-launch-checks \"<why>\")"
     env = env or {}
-    picked = env.get("RM_PICKED_ACCOUNT") or os.environ.get("RM_PICKED_ACCOUNT")
-    account, alone, why = bind_run_account(model, picked, real=runner is subprocess.run)
+    account, alone, why = bind_run_account(model, real=runner is subprocess.run)    # again: a switch may have come since
     env = run_account_env(env, alone)
     if why:
         return 2, "REFUSED: " + why
@@ -4304,16 +4299,12 @@ def _launch_on_host(args, brief, env, runner, reader, extra=None):
     from pathlib import Path
 
     env = dict(env or {})
-    picked = env.get("RM_PICKED_ACCOUNT") or os.environ.get("RM_PICKED_ACCOUNT")
-    facts = (reader or run_host.read_facts)(args.host, args.item, picked)
+    facts = (reader or run_host.read_facts)(args.host, args.item)
     attempt = env.setdefault("RM_ATTEMPT_ID", uuid.uuid4().hex)
     if not re.fullmatch(r"[A-Za-z0-9_-]+", attempt):
         print("REFUSED: invalid launch attempt ID")
         return 2
-    if picked and facts.get("account") and facts["account"] != picked and own_meter(args.model):
-        facts = dict(facts, account=picked)     # the host's launcher binds the run to that account's vault there
-    if account := facts.get("account"):
-        env.setdefault("RM_PICKED_ACCOUNT", account)
+    account = facts.get("account")      # for this machine's record; the host's launcher binds the run itself
     why_chosen = _clean_why(getattr(args, "why_chosen", None))
     with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as fh:
         fh.write(brief)

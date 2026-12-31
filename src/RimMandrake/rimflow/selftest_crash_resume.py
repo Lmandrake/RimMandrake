@@ -43,7 +43,7 @@ REPO = SR.REPO = os.path.join(TMP, "repo")
 os.environ["RM_CONTROL_DB"] = os.path.join(TMP, "control.db")       # the real launch asks control for its start
 os.environ["RM_CONTROL_TICK_UNIT"], os.environ["RM_CONTROL_MODS"] = "", "Graffiti"
 os.environ["RM_CONTROL_CONCEPTS"] = os.path.join(TMP, "concepts")
-for _k in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_PICKED_ACCOUNT", "RM_ATTEMPT_ID"):
+for _k in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_ATTEMPT_ID"):
     os.environ.pop(_k, None)
 FAILS = []
 N = [0]
@@ -107,7 +107,7 @@ def crashed(name, at=BOOT - 20000, last=END - 800, git=True, session=True, **kw)
     r = {"unit": unit, "seat": "BENCH", "item": item, "clone": clone, "clone_how": "made " + clone, "model": "opus",
          "max_s": None, "budget_usd": 37.0, "effort": "high", "at": at, "state": STATE, "status": "finished",
          "ended": BOOT + 240, "result": "killed: unknown (- -)", "out": out, "err": out + ".err", "brief_src": src,
-         "shared_start": True, "session": None, "env": {"RM_KEPT": "yes", "RM_PICKED_ACCOUNT": "old"}}
+         "shared_start": True, "session": None, "env": {"RM_KEPT": "yes"}}
     r.update(kw)
     DH.write_record(r, STATE)
     sid = "%08d-aaaa-bbbb-cccc-000000000001" % N[0]
@@ -182,7 +182,7 @@ def t_a_crashed_run_is_resumed_in_its_own_session_and_clone():
     e = c.get("extra") or {}
     check(name + ": it stays a direct line with its effort and mods", e.get("direct") == "the one line"
           and e.get("effort") == "high" and e.get("game_mods") == ["Kept"] and "despite_off" not in e and "despite_load" not in e, e)
-    check(name + ": its environment, less the account that was picked", c["env"] == {"RM_KEPT": "yes"}, c["env"])
+    check(name + ": its environment", c["env"] == {"RM_KEPT": "yes"}, c["env"])
     check(name + ": the launch finds the clone held by no run", all(r.get("returned") for r in c["old"]), c["old"])
     b = c["brief"].lower()
     check(name + ": the note says a crash, the same session, and the clone", "crash" in b and "same session" in b

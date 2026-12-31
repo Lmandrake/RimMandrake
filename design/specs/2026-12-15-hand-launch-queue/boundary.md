@@ -19,8 +19,7 @@ Claude slot count or a load line, when this machine's own hand load hold (`machi
 the launcher of its `--host` machine holds it at that machine's load line (that launcher reads the load itself, after the
 router placed the launch). Such a
 launch is kept in the hand queue (`<dispatcher state>/hand_queue/`, one JSON entry and one brief file each) with its
-argv, its brief as given and the principal's environment (`RM_ROLE_UNIT`, `RIMFLOW_SEAT`, `AGENT_SEAT`,
-`RM_PICKED_ACCOUNT`), and the launch exits 3 with a `QUEUED:` line that names the entry. Nothing is written to the
+argv, its brief as given and the principal's environment (`RM_ROLE_UNIT`, `RIMFLOW_SEAT`, `AGENT_SEAT`), and the launch exits 3 with a `QUEUED:` line that names the entry. Nothing is written to the
 ledger: a direct line opens only when its launch starts. The one exception is a launch that its host then holds: its line
 is open by then, so the entry keeps the line (`line`), and each later try starts on that line and opens none.
 

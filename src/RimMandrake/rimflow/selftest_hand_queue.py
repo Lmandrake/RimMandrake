@@ -188,7 +188,7 @@ def t_a_queued_launch_starts_when_the_load_drops():
     reset()
     W.route_why = REAL_WAIT
     cli(launch_argv("SOME_ITEM_TO_BUILD", "build the thing", ["--model", "opus"]),
-        {"RIMFLOW_SEAT": "BENCH", "AGENT_SEAT": "BENCH", "RM_PICKED_ACCOUNT": "acct-a"})
+        {"RIMFLOW_SEAT": "BENCH", "AGENT_SEAT": "BENCH"})
     check(len(HQ.entries()) == 1, "drain: one launch queued (%d)" % len(HQ.entries()))
     out = HQ.drain(runner=runner)
     check(len(HQ.entries()) == 1 and not W.starts and "STARTED" not in log_text(),
@@ -201,7 +201,7 @@ def t_a_queued_launch_starts_when_the_load_drops():
         envs.append(dict(env or {}))
         return runner(argv, env=env, **k)
     tick_env = {"RM_ROLE_UNIT": "rm-list-dispatch.service", "RIMFLOW_SEAT": "RUNNER",
-                "AGENT_SEAT": "RUNNER", "RM_PICKED_ACCOUNT": "acct-b"}
+                "AGENT_SEAT": "RUNNER"}
     saved_env = {k: os.environ.get(k) for k in tick_env}
     os.environ.update(tick_env)     # the tick's own environment (its service file sets RM_ROLE_UNIT)
     try:
@@ -214,8 +214,7 @@ def t_a_queued_launch_starts_when_the_load_drops():
                 os.environ[k] = v
     got_env = envs[0] if envs else {}
     check(envs and "RM_ROLE_UNIT" not in got_env and got_env.get(HQ.ENTRY_ENV)
-          and got_env.get("RIMFLOW_SEAT") == "BENCH" and got_env.get("AGENT_SEAT") == "BENCH"
-          and got_env.get("RM_PICKED_ACCOUNT") == "acct-a",
+          and got_env.get("RIMFLOW_SEAT") == "BENCH" and got_env.get("AGENT_SEAT") == "BENCH",
           "drain: the replay carries the launcher's principal env, not the tick's unit (the Conductor's launch stays his) "
           "(%r)" % ({k: v for k, v in got_env.items() if k in HQ.REPLAY_KEYS + (HQ.ENTRY_ENV,)},))
     log = log_text()

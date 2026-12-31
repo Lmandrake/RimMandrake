@@ -37,7 +37,7 @@ SYNC_RC = 75                                       # the exit code of a remote c
 SYNC_FAILED = "COULD NOT LAUNCH: the host's seat clone could not sync"
 LAUNCHER = "src/RimMandrake/rimflow/detached_helper.py"
 LANE_CLONES = tuple(game_names.lane_clone(l) for l in game_names.letters_on("stevedesktop"))   # the test lane's own clones: a session writing there pauses the lane
-FACTS = ("reachable", "claude", "account", "picked_account", "push", "launcher", "clone", "free_gb")
+FACTS = ("reachable", "claude", "account", "push", "launcher", "clone", "free_gb")
 LIVE_UNIT = ("active", "activating", "reloading", "deactivating")
 FAILED_LAUNCH = {"refused": 2, "launch_failed": 1}
 
@@ -94,9 +94,6 @@ def plan(host, item, brief_path, facts, model="sonnet", budget=None, seat="BENCH
         return {"verdict": "COULD NOT LOOK", "why": "could not read: " + ", ".join(unread), "argv": []}
     if facts["reachable"] is False:
         return {"verdict": "COULD NOT LOOK", "why": "%s is not reachable" % show(host), "argv": []}
-    if facts["account"] != facts["picked_account"]:
-        return {"verdict": "REFUSED", "why": "login %s is not the pick %s" % (facts["account"], facts["picked_account"]),
-                "argv": []}
     if not facts["push"]:
         return {"verdict": "REFUSED", "why": "no push route (%s) on %s" % (PUSH_ALIAS, show(host)), "argv": []}
     if not facts["launcher"]:
@@ -170,16 +167,10 @@ def record(host, item, unit, model, budget, now=None, seat="BENCH", next_act_own
     return rec
 
 
-def bind_account(picked, reader=None):
-    """The host's login at pickup. Unknown is never a match to a requested account."""
-    if reader is None:
-        import account_live
-
-        reader = lambda: account_live.name_of(account_live.read())
-    account = reader() or None
-    if picked and picked != account:
-        return None, "live account %s is not the picked account %s" % (account or "UNMEASURED", picked)
-    return account, None
+def live_account():
+    """-> the account that a new Claude process starts on at this machine, or None when it cannot be read."""
+    import account_live as AL
+    return AL.name_of(AL.read()) or None
 
 
 def lookup_attempt(host, attempt, runner=subprocess.run):
@@ -591,22 +582,22 @@ def push_route(said):
 
 
 def read_account(host, runner=subprocess.run):
-    """-> the host's own live login (account_live: `claude-account --json status` over its door), or None when the host
-    has no door or its login cannot be read. One ssh call: a caller that needs only the account (the ticket lane's host
-    row) does not pay for the other facts of read_facts. Raises what the reader raises (ssh missing or a bad run)."""
+    """-> the account that a new process starts on at the host, or None when the host has no door or it cannot be read:
+    account_plan_machines.machine_account, the reader that the account plan switches that machine by. The host's login
+    alone is not it: the plan moves the route and leaves the login (2026-12-31)."""
     h = door(host)
     if not h:
         return None
-    import account_live as AL       # the one reader of `live` in `claude-account --json status`
+    import account_plan_machines as MS
 
     def run_status(argv, timeout):  # its ssh argv, through this door with the login PATH
         r = runner(_ssh(h, argv[-1]), capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
         return r.returncode, r.stdout
-    return AL.name_of(AL.read(target=h, run=run_status)) or None
+    return MS.machine_account(h, step=lambda *a: MS.remote_step(*a, runner=runner), run=run_status)[0]
 
 
-def read_facts(host, item, picked_account=None, runner=subprocess.run):
-    """Facts over ssh; a fact that could not be read stays None. picked_account None: the host's own live login."""
+def read_facts(host, item, runner=subprocess.run):
+    """Facts over ssh; a fact that could not be read stays None."""
     h = door(host)
     f = {k: None for k in FACTS}
     f["clone"] = clone_of(item)
@@ -626,7 +617,6 @@ def read_facts(host, item, picked_account=None, runner=subprocess.run):
         return f
     f["claude"] = sh("$HOME/.local/bin/claude --version") or None     # its full path: a systemd PATH lacks ~/.local/bin
     f["account"] = read_account(host, runner)
-    f["picked_account"] = picked_account or f["account"]
     f["push"] = push_route(sh("ssh -T -o BatchMode=yes git@%s 2>&1; true" % PUSH_ALIAS))
     f["launcher"] = {"yes": True, "no": False}.get(sh("test -f %s/%s && echo yes || echo no" % (BENCH, LAUNCHER)))
     free = sh("df -BG --output=avail / | tail -1 | tr -dc 0-9")

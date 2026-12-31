@@ -2370,7 +2370,7 @@ def t_a_conductor_hand_launch_passes_all_off_and_a_helper_is_refused():
         t = C.admit(tick, p=db)
         check(not t["ok"] and "OFF (all" in (t["why"] or ""), "a tick's launch beside it starts nothing (%r)" % t)
         check([r["scope"] for r in C.switches(p=db)] == ["all"], "no switch moved")
-        facts = {"reachable": True, "claude": True, "account": "x", "picked_account": "x", "push": True,
+        facts = {"reachable": True, "claude": True, "account": "x", "push": True,
                  "launcher": True, "clone": "/home/x/rm/bench", "free_gb": 50}
         pl = RH.plan("stevedesktop", "SOME_ITEM_TO_BUILD", "/tmp/b.md", facts, budget=1, despite_off=why)
         cmd = " ".join(pl.get("argv") or [])
@@ -2445,7 +2445,7 @@ def t_an_ordered_fix_launch_passes_its_mod_off():
         t = C.admit(plain, p=db)
         check(not t["ok"] and "mod:Pyrelands" in (t["why"] or ""), "planted: the same launch with no order is "
               "refused by the off (%r)" % t)
-        facts = {"reachable": True, "claude": True, "account": "x", "picked_account": "x", "push": True,
+        facts = {"reachable": True, "claude": True, "account": "x", "push": True,
                  "launcher": True, "clone": "/home/x/rm/bench", "free_gb": 50}
         pl = RH.plan("stevedesktop", "SOME_ITEM_TO_FIX", "/tmp/b.md", facts, budget=1, ordered_fix=why)
         cmd = " ".join(pl.get("argv") or [])
@@ -2708,7 +2708,7 @@ def t_a_launch_on_another_host_carries_the_order_of_its_caller():
     def ssh(argv, **kw):        # the host refuses (rc 2): nothing is recorded here; the command is what is read
         sent.append(argv)
         return types_ns(returncode=2, stdout="REFUSED: stand-in host", stderr="")
-    facts = {"reachable": True, "claude": True, "account": "acct", "picked_account": "acct", "push": True,
+    facts = {"reachable": True, "claude": True, "account": "acct", "push": True,
              "launcher": True, "clone": "~/rm/runs/clones/SOME_ITEM_TO_FIX.det", "free_gb": 50}
     real, real_reader, env_before = DH.launch, DH.PARK_READER, dict(os.environ)
     DH.launch, DH.PARK_READER = stand_in, (lambda: {})
@@ -2864,7 +2864,7 @@ def t_an_ordered_fix_covers_the_mod_its_brief_names_and_rides_the_remote_record(
                               seat="CONDUCTOR", budget_usd=40, next_act_owner=None, effort="high",
                               ordered_fix="his walk fault of 7:25 AM PST", why_chosen=None, direct=None)
     order = {"why": "his walk fault of 7:25 AM PST", "by": "conductor", "mods": ["GimmeSomeSlack"]}
-    facts = {"reachable": True, "claude": "2", "account": "a", "picked_account": "a", "push": True, "launcher": True,
+    facts = {"reachable": True, "claude": "2", "account": "a", "push": True, "launcher": True,
              "clone": "~/rm/runs/clones/X.det", "free_gb": 9}
     sent = []
 

@@ -503,9 +503,9 @@ def levels_for(model, now=None) -> dict | None:
                 "closed_until": AP.closed_short_window(rows.get(a), now)} for a in AP.claude_accounts(plan)}
 
 
-def for_model(model, live, levels, prefer=None, usable=lambda a: True) -> dict | None:
+def for_model(model, live, levels, usable=lambda a: True) -> dict | None:
     """The account a run of `model` starts on, by that model's own weekly meter. -> None when no account has such a meter
-    (Opus today), else {"account", "why", "refused"}: `prefer` (a launch's earlier pick) or the live account while its
+    (Opus today), else {"account", "why", "refused"}: the live account while its
     meter has room, else the other account with the most of that meter left. An unread meter is room, after every read
     one. An account that is not live also needs its whole week over its line and a login that can carry a process
     (usable). None has room: account None, and `refused` names each account's percent.
@@ -544,7 +544,7 @@ def for_model(model, live, levels, prefer=None, usable=lambda a: True) -> dict |
             return "%s (%s)" % (text(a), AP.short_window_reason(a, r["closed_until"]))
         return None if usable(a) else "%s (no usable login on this machine)" % text(a)
 
-    first = [a for a in dict.fromkeys((prefer, live)) if a and (a == live or a in own)]
+    first = [live] if live else []
     rest = sorted((a for a in own if a not in first), key=lambda a: -1 if left(a) is None else left(a), reverse=True)
     causes = []
     for a in first + rest:

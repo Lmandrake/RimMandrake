@@ -3248,7 +3248,7 @@ CHECK_TMPDIR_ENV = "RM_CHECK_TMPDIR"
 
 def door_env(scratch_dir=None):
     """The environment of each check the door runs: inherited RM_* (outside selftest_env.KEEP_RM_VARS) and live state
-    variables dropped (including ledger identity, game choice, control store, picked account), optional per-test scratch
+    variables dropped (including ledger identity, game choice, control store, the run's own account), optional per-test scratch
     store redirection when scratch_dir is given, plus the door's flag (rimflow/test_process.DOOR_MARK): a check that
     reads the live load, account or game is red at its first run, never only when the machine is busy
     (RIMMANDRAKE_GUARD_LIVE_READS_IN_TESTS_FAIL_AT_AUTHOR)."""

@@ -611,10 +611,9 @@ def _direct_deps(f: Path, root: Path, missing=(), *, strict=False) -> set:
     return deps
 
 
-# A launched run's own account pick: detached_helper reads it from os.environ, so a suite started inside a detached run
-# handed it to every test, and a test's local launch was refused "live account UNMEASURED is not the picked account
-# steven" (RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_NINE). The suite's children start without it.
-LAUNCH_PICK_VARS = ("RM_PICKED_ACCOUNT", "RM_RUN_ACCOUNT")
+# A launched run's own account (account_route.RUN_ACCOUNT): a suite started inside that run would hand it to every test.
+# The suite's children start without it.
+LAUNCH_PICK_VARS = ("RM_RUN_ACCOUNT",)
 
 
 @contextlib.contextmanager

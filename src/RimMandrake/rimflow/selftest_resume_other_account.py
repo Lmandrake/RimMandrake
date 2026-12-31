@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(1, os.path.join(os.path.dirname(HERE), "Utils"))
 for _k in ("RM_CLAUDE_ACCOUNT", "CLAUDE_CONFIG_DIR", "RM_ACCOUNT_ROUTE", "RM_ACCOUNT_ROUTE_FILE", "RM_RUN_ACCOUNT",
-           "RM_PICKED_ACCOUNT", "RM_DETACHED_UNIT", "RM_ROLE_UNIT"):
+           "RM_DETACHED_UNIT", "RM_ROLE_UNIT"):
     os.environ.pop(_k, None)
 import selftest_left_open_continue as B  # noqa: E402  its fixtures: temp state dir, make_run, transcripts, gates
 from selftest_left_open_continue import DH, LOC, PROJECTS, T0, TMP, check  # noqa: E402

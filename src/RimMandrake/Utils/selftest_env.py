@@ -15,7 +15,7 @@ import os
 STORE_SUBDIR = "_rm_stores"
 
 # The named keep list of RM_* variables preserved from the parent environment.
-# Every other inherited RM_* variable (RM_ACCOUNT_ROUTE, RM_HOST_SWITCH_FILE, RM_PICKED_ACCOUNT,
+# Every other inherited RM_* variable (RM_ACCOUNT_ROUTE, RM_HOST_SWITCH_FILE, RM_RUN_ACCOUNT,
 # RM_CONTROL_DB, RM_CONTROL_SNAPSHOT, RM_ROLE_UNIT, RM_GAME_INSTANCE, etc.) is dropped.
 KEEP_RM_VARS = frozenset((
     # Test-process and publish-door live-read guard markers

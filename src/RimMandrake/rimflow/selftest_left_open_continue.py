@@ -486,16 +486,10 @@ def test_launch_records_opt_in():
     import subprocess
     orig = role_launch.unit_state
     role_launch.unit_state = lambda unit, runner=subprocess.run: "not-found"
-    import run_host
-    bind = run_host.bind_account
     try:
-        # the login at launch is the test's own reading: ./publish refuses a check that reads the live account. It
-        # follows the picked account, which comes from the machine (SteveDesktop picks "steven": a fixed "system" was
-        # refused there, red on origin/main 2026-12-10)
-        with patch.object(run_host, "bind_account", side_effect=lambda picked: bind(picked, lambda: picked or "system")):
-            rc, text = DH.launch("BENCH", ITEM, "Build it.", "opus", None, 5, now=T0 + 5000, runner=runner,
-                                 known={ITEM}, clone=clone, events_dir=os.path.join(TMP, "events"),
-                                 skip_launch_checks="selftest", extra={"continue_on_cap": 2})
+        rc, text = DH.launch("BENCH", ITEM, "Build it.", "opus", None, 5, now=T0 + 5000, runner=runner,
+                             known={ITEM}, clone=clone, events_dir=os.path.join(TMP, "events"),
+                             skip_launch_checks="selftest", extra={"continue_on_cap": 2})
     finally:
         role_launch.unit_state = orig
     m = re.match(r"DETACHED (\S+)", text or "")
@@ -885,9 +879,8 @@ def _plan_dir(name, notice):
 
 
 def switched_checkpoint(context, *, fresh_role=None, next_account="new-account", owner_uuid=None):
-    """Exercise the continuation and launch doors. Only systemd and the host login are simulated."""
+    """Exercise the continuation and launch doors. Only systemd and the live account are simulated."""
     import control as C
-    import run_host
 
     sid = "cccccccc-2222-3333-4444-%012d" % N[0]
     if context is not None:
@@ -896,7 +889,7 @@ def switched_checkpoint(context, *, fresh_role=None, next_account="new-account",
             with open(DH.find_transcript(sid, PROJECTS), "a", encoding="utf-8") as transcript:
                 transcript.write(json.dumps({"type": "session-owner", "accountUuid": owner_uuid},
                                             separators=(",", ":")) + "\n")
-    env = {"RM_PICKED_ACCOUNT": "old-account", "RM_ATTEMPT_ID": "old-remote-attempt"}
+    env = {"RM_ATTEMPT_ID": "old-remote-attempt"}
     if fresh_role:
         env["RM_FRESH_ROLE"] = fresh_role
     rec = resumable(env=env, brief="Read the assigned files.", account="old-account",
@@ -915,7 +908,6 @@ def switched_checkpoint(context, *, fresh_role=None, next_account="new-account",
     bound.touch()
     admissions = []
     login = "old-account"
-    bind = run_host.bind_account
 
     def runner(argv, **kwargs):
         if argv[:2] == ["git", "grep"]:
@@ -936,9 +928,8 @@ def switched_checkpoint(context, *, fresh_role=None, next_account="new-account",
                        plan_dir=plan_dir, launch_fn=launch)
 
     with (patch.object(C, "launch_unit", admit), patch.object(DH._RL(), "unit_state", return_value="not-found"),
-          patch.object(run_host, "bind_account", side_effect=lambda picked: bind(picked, lambda: login))):
-        with patch.dict(os.environ, {"RM_PICKED_ACCOUNT": login}):
-            held = step(now + 10, drain)
+          patch.object(DH, "bind_run_account", side_effect=lambda model, real=True: (login, None, None))):
+        held = step(now + 10, drain)
         waited = DH.read_record(rec["unit"]).get("continue_waits")
         check("checkpoint parks without launching while the old account drains",
               waited and "waits for the account switch" in held.get("why", "") and not admissions, str(held))
@@ -950,9 +941,8 @@ def switched_checkpoint(context, *, fresh_role=None, next_account="new-account",
         unit = rec["unit"] + "-continue"
         kicks = [spec["unit"] for _, spec in admissions if spec["family"] == "left_open_continue"]
         check("the timed pass releases the checkpoint after the switch", kicks == [unit], str(kicks))
-        with patch.dict(os.environ, {"RM_PICKED_ACCOUNT": login}):
-            result = step(now + 61, switched)
-            step(now + 62, switched)
+        result = step(now + 61, switched)
+        step(now + 62, switched)
     launches = [argv for argv, spec in admissions if spec["family"] == "detached"]
     child = DH.read_record(result["new"]) if result.get("act") == "continued" else {}
     check("one successor binds the new account with a new launch attempt",

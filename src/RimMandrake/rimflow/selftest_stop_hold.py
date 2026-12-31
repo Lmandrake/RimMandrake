@@ -465,7 +465,7 @@ def t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start():
                 for name in ("drain_refusal", "origin_gate", "hold_until_returned", "clone_holders",
                              "item_held", "account_warning"):
                     stack.enter_context(patch.object(DH, name, return_value=None))
-                stack.enter_context(patch.object(run_host, "bind_account", return_value=(None, None)))
+                stack.enter_context(patch.object(run_host, "live_account", return_value=None))
                 stack.enter_context(patch.object(machine_route, "launch_text", return_value={
                     "text": "", "printed": "", "answer": machine_route.OPEN,
                 }))

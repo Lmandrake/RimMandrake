@@ -680,9 +680,7 @@ def resume(rec, x, now, root, repo, projects, launch_fn, log_path):
     kw = {"extra": {"game_mods": list(rec["game_mods"])}} if rec.get("game_mods") else {}
     if crash:
         kw = {"extra": dict({k: rec[k] for k in CRASH_KEEPS if rec.get(k)}, crash_resume_of=unit)}
-    # the pick named the account of the launch, which the stop ended: the resume runs on the account that is live now
-    # (2026-12-12, SteveDesktop: each resume was refused "live account steven is not the picked account system")
-    env = {k: v for k, v in (rec.get("env") or {}).items() if k != "RM_PICKED_ACCOUNT"}
+    env = dict(rec.get("env") or {})
     try:
         code, text = launch_fn(rec.get("seat"), rec["item"], brief, rec.get("model"), max_s,
                                rec.get("budget_usd") or 0.0, now=now, env=env or None,

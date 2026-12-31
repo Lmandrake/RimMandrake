@@ -29,12 +29,12 @@ SSH_DEADLINE_S = 120
 # budget: on stevedesktop-wsl over ssh took 4.0, 4.4, 6.7 and 16.8 s, measured 2026-11-24 with 8 Claude processes there)
 ACCOUNT_DEADLINE_S = 180
 
-def machine_account(alias, step=None):
+def machine_account(alias, step=None, run=None):
     """-> (the account NEW processes start on at the machine behind `alias`, None) or (None, why): its login, or the
     route there when one names another usable account (design/specs/2026-12-20-per-process-accounts/boundary.md). A
-    machine whose code has no route step reads as its login, as before."""
+    machine whose code has no route step reads as its login, as before. run: account_live.read's own (its ssh call)."""
     import account_live as AL
-    ans = AL.read(target=alias, timeout=ACCOUNT_DEADLINE_S)
+    ans = AL.read(target=alias, timeout=ACCOUNT_DEADLINE_S, **({"run": run} if run else {}))
     login = AL.name_of(ans)
     if not login and ans.kind != "empty":       # empty: it answered and ~/.claude there holds no login; a route may
         return login, AL.why_of(ans)
@@ -150,11 +150,11 @@ print("REMOTE_STEP " + json.dumps(out))
 """
 
 
-def remote_step(alias, args, timeout):
+def remote_step(alias, args, timeout, runner=None):
     """One act of REMOTE_STEP on the machine behind `alias`. -> (ok, its answer dict or the cause as text). Its answer
     is the one line that starts REMOTE_STEP: a run that printed none did not answer (could not look)."""
     try:
-        r = subprocess.run(SSH + [alias, REMOTE_PY % shlex.quote(json.dumps(args))], input=REMOTE_STEP,
+        r = (runner or subprocess.run)(SSH + [alias, REMOTE_PY % shlex.quote(json.dumps(args))], input=REMOTE_STEP,
                            capture_output=True, text=True, timeout=timeout)
     except (OSError, subprocess.SubprocessError) as e:
         return False, "%s: %s" % (type(e).__name__, e)

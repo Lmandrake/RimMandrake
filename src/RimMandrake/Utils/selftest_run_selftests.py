@@ -331,20 +331,18 @@ finally:
     rs._run_one_in, rs.INTEROP_WAIT_S = _saved_in, _saved_wait
     rs._INTEROP_RERUN.clear()
 
-# A test run from inside a launched run must not inherit that run's account pick: detached_helper reads
-# RM_PICKED_ACCOUNT from os.environ, and selftest_route_journal's local launches were refused "live account UNMEASURED
-# is not the picked account steven" in every runner started by a detached run (RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_NINE).
-_was = os.environ.get("RM_PICKED_ACCOUNT")
-os.environ["RM_PICKED_ACCOUNT"] = "steven"
+# A test run from inside a launched run must not inherit that run's own account (RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_NINE).
+_was = os.environ.get("RM_RUN_ACCOUNT")
+os.environ["RM_RUN_ACCOUNT"] = "steven"
 try:
     with rs.launch_pick_cleared():
-        eq(os.environ.get("RM_PICKED_ACCOUNT"), None, "the suite's children see no launching run's account pick")
-    eq(os.environ.get("RM_PICKED_ACCOUNT"), "steven", "the pick comes back after the suite")
+        eq(os.environ.get("RM_RUN_ACCOUNT"), None, "the suite's children see no launching run's account pick")
+    eq(os.environ.get("RM_RUN_ACCOUNT"), "steven", "the pick comes back after the suite")
 finally:
     if _was is None:
-        os.environ.pop("RM_PICKED_ACCOUNT", None)
+        os.environ.pop("RM_RUN_ACCOUNT", None)
     else:
-        os.environ["RM_PICKED_ACCOUNT"] = _was
+        os.environ["RM_RUN_ACCOUNT"] = _was
 
 if FAILS:
     print("FAIL selftest_run_selftests.py")

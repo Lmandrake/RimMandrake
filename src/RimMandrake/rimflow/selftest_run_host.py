@@ -16,9 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import run_host as R
 
-os.environ.pop("RM_PICKED_ACCOUNT", None)      # a detached run that runs this test hands on its own account; the fixtures name theirs
-
-GOOD = {"reachable": True, "claude": "2", "account": "a", "picked_account": "a", "push": True, "launcher": True,
+GOOD = {"reachable": True, "claude": "2", "account": "a", "push": True, "launcher": True,
         "clone": "~/rm/runs/clones/X.det", "free_gb": 9}
 
 
@@ -29,7 +27,6 @@ def P(facts=GOOD, **kw):
 
 def t_refused_by_name():
     assert R.plan("steve9", "X", "/b", GOOD, budget=5)["verdict"] == "REFUSED"
-    assert P(dict(GOOD, account="b"))["verdict"] == "REFUSED"
     assert P(dict(GOOD, push=False))["verdict"] == "REFUSED"
     assert P(dict(GOOD, launcher=False))["verdict"] == "REFUSED"
     for clone in ("~/rm/runner", "~/rm/runner_b"):
@@ -42,7 +39,7 @@ def t_refused_by_name():
                        ("ssh: Could not resolve hostname github-rimmandrake-write: Name or service not known", False),
                        ("ssh: Could not resolve hostname github.com: Temporary failure in name resolution", None)):
         host = [(p, o) for p, o in HOST if "github-rimmandrake-write" not in p] + [(r"github-rimmandrake-write", said)]
-        facts = R.read_facts("SteveDesktop", "X", None, runner=Fake(host))
+        facts = R.read_facts("SteveDesktop", "X", runner=Fake(host))
         assert facts["push"] is want, (said, facts["push"])
         v = R.plan("SteveDesktop", "X", "/b", facts, budget=5)["verdict"]
         assert v == ("REFUSED" if want is False else "COULD NOT LOOK"), (said, v)
@@ -83,6 +80,7 @@ class Fake:
 
 HOST = [(r"echo up", "up"), (r"claude --version", "2.1.0 (Claude Code)"),
         (r"claude-account --json status", json.dumps({"ok": True, "live": "acct1"})),
+        (r'"do": "route"', "REMOTE_STEP " + json.dumps({"ok": True, "route": None, "usable": False, "login": "acct1"})),
         (r"github-rimmandrake-write", "Hi! You've successfully authenticated"), (r"test -f", "yes"),
         (r"df ", "120")]
 
@@ -90,27 +88,36 @@ HOST = [(r"echo up", "up"), (r"claude --version", "2.1.0 (Claude Code)"),
 def t_login_path():
     """Every fact command runs with ~/.local/bin on PATH (claude is there only in a login shell)."""
     f = Fake(HOST)
-    R.read_facts("SteveDesktop", "X", None, runner=f)
+    R.read_facts("SteveDesktop", "X", runner=f)
     for argv in f.calls:
         assert ".local/bin" in argv[-1], argv
         assert R.HOSTS["stevedesktop"] in argv, argv
 
 
 def t_every_fact_reads():
-    facts = R.read_facts("SteveDesktop", "X", None, runner=Fake(HOST))
+    facts = R.read_facts("SteveDesktop", "X", runner=Fake(HOST))
     unread = [k for k in R.FACTS if facts.get(k) is None]
     assert not unread, unread
-    assert facts["account"] == "acct1" and facts["picked_account"] == "acct1", facts
+    assert facts["account"] == "acct1", facts
     assert facts["clone"] == "~/rm/runs/clones/X.det" and facts["launcher"] is True and facts["free_gb"] == 120
     assert R.plan("SteveDesktop", "X", "/b", facts, budget=5)["verdict"] == "REMOTE"
 
 
 def t_account_from_the_machine():
-    """The account is the machine's own JSON reading; the code names no account."""
-    facts = R.read_facts("SteveDesktop", "X", "other", runner=Fake(HOST))
-    assert facts["account"] == "acct1" and R.plan("SteveDesktop", "X", "/b", facts, budget=5)["verdict"] == "REFUSED"
+    """The account is the one that a new process starts on at the host: its route, else its login. The code names none.
+    Red on the parent: login acct1 with the route on acct2 read acct1, and the host's launcher, which reads the route,
+    refused the launch (9:12 to 9:20 AM PST 2026-12-31, login lukas, route system, twice)."""
+    routed = json.dumps({"ok": True, "route": {"account": "acct2"}, "usable": True, "login": "acct1"})
+    moved = Fake([(r'"do": "route"', "REMOTE_STEP " + routed)] + HOST)
+    facts = R.read_facts("SteveDesktop", "X", runner=moved)
+    assert facts["account"] == "acct2", facts
+    assert R.plan("SteveDesktop", "X", "/b", facts, budget=5)["verdict"] == "REMOTE"
+    # a login that is blank there (~/.claude holds none) with a route that carries a process is an account too
+    blank = Fake([(r"claude-account --json status", json.dumps({"ok": True, "live": None})),
+                  (r'"do": "route"', "REMOTE_STEP " + routed)] + HOST)
+    assert R.read_facts("SteveDesktop", "X", runner=blank)["account"] == "acct2"
     bad = Fake([(p, o) for p, o in HOST if "claude-account" not in p] + [(r"claude-account", "not json")])
-    assert R.read_facts("SteveDesktop", "X", None, runner=bad)["account"] is None
+    assert R.read_facts("SteveDesktop", "X", runner=bad)["account"] is None
     src = open(R.__file__, encoding="utf-8").read().lower()
     for name in ("lukas", "steven", "'system'"):
         assert name not in src, name
@@ -785,12 +792,77 @@ def t_a_kill_by_unit_name_asks_the_hosts_when_nothing_here_held_it():
             os.environ.pop("RM_CONTROL_DB", None)
 
 
-def t_launchers_bind_the_picked_account_and_stamp_the_run():
-    assert R.bind_account("system", lambda: "steven")[0] is None
-    assert "steven" in R.bind_account("system", lambda: "steven")[1]
-    assert R.bind_account("steven", lambda: "steven") == ("steven", None)
-    remote = R.record("SteveDesktop", "TEST", "unit", "sonnet", 0, account="steven", attempt="k01")
-    assert (remote["account"], remote["attempt"]) == ("steven", "k01")
+def _fixture_clone(root):
+    """A folder that a unit can start in."""
+    utils = os.path.join(root, "clone", "src", "RimMandrake", "Utils")
+    os.makedirs(utils)
+    open(os.path.join(utils, "claude_bounded.sh"), "w").close()
+    return os.path.join(root, "clone")
+
+
+def t_a_launch_starts_on_the_account_that_is_live_there():
+    """No launch names an account that its machine must be on: a name left in the environment (RM_PICKED_ACCOUNT, by a run
+    that an earlier launch started) refuses nothing here or on the host, and is not sent to the host. Red on the parent:
+    this side sent its own reading of the host's login as a pick, and the host refused "live account system is not the
+    picked account lukas"."""
+    import argparse
+    import contextlib
+    import io
+    import tempfile
+    import detached_helper as DH
+
+    item = "TEST_HOST_ON_ANOTHER_ACCOUNT"
+    args = argparse.Namespace(host="SteveDesktop", item=item, model="opus", seat="BENCH",
+                              budget_usd=0, next_act_owner=None, effort=None)
+    host = Fake([(r"detached_helper.py launch", "DETACHED rm-detached-on-host-1")])
+    with tempfile.TemporaryDirectory() as root, patch.dict(os.environ, {
+            "RM_DISPATCHER_STATE": os.path.join(root, "state"), "RM_DETACHED_POOL": os.path.join(root, "pool"),
+            "RM_PICKED_ACCOUNT": "lukas"}):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = DH.launch_on_host(args, "fixture brief", {}, host, lambda *a: dict(GOOD, account="system"))
+        assert rc == 0, (rc, out.getvalue())
+        assert "PICKED_ACCOUNT" not in host.calls[-1][-1], host.calls[-1][-1]
+        rec = DH.read_record("rm-detached-on-host-1")
+        assert rec["account"] == "system" and rec["attempt"], rec
+
+        # the host's own launcher: its live account is the run's account, whatever name the environment holds
+        with patch.object(R, "live_account", return_value="system"), \
+                patch("account_route.levels_for", return_value=None):
+            assert DH.bind_run_account("opus") == ("system", None, None)
+
+
+def t_a_refused_account_makes_no_clone_and_leaves_no_lock():
+    """The account's refusals (the plan's gate, a model whose own weekly meter is empty) come before a clone is made; no
+    lock file and no run record stay. A clone that cannot be made leaves no lock either. Red on the parent: the account
+    was read after the clone (3 minutes on Guardian, 2026-12-31), and both refused launches left a clone and its lock."""
+    import tempfile
+    import detached_helper as DH
+
+    item = "TEST_ACCOUNT_REFUSED"
+    made = []
+
+    def clone_made(*a, **k):
+        made.append(a)
+        raise RuntimeError("no room for the clone")
+
+    def left(root):
+        return [f for _, _, files in os.walk(root) for f in files if item in f]
+
+    for gate, account, want_rc, want, clones in (
+            ("refused: ACCOUNT GATE: the live account is at its line", ("system", None, None), 2, "at its line", 0),
+            (None, (None, None, "no Claude account has Fable room"), 2, "no Claude account has Fable room", 0),
+            (None, ("system", None, None), 1, "no room for the clone", 1)):     # planted: an open account goes on
+        del made[:]
+        with tempfile.TemporaryDirectory() as root, patch.dict(os.environ, {
+                "RM_DISPATCHER_STATE": os.path.join(root, "state"), "RM_DETACHED_POOL": os.path.join(root, "pool")}), \
+                patch.object(DH, "drain_refusal", return_value=gate), patch.object(DH, "origin_gate", return_value=None), \
+                patch.object(DH, "clone_holders", return_value=[]), patch.object(DH, "item_held", return_value=None), \
+                patch.object(DH, "bind_run_account", return_value=account), patch.object(DH, "take_clone", clone_made):
+            rc, text = DH.launch("BENCH", item, "fixture brief", "opus", None, 0, known={item})
+            assert rc == want_rc and want in text, (rc, text)
+            assert len(made) == clones, (want, "clones made", made)
+            assert not left(root), (want, left(root))
 
 
 def t_a_lost_ssh_reply_is_reconciled_by_attempt():
@@ -829,7 +901,7 @@ def t_a_lost_ssh_reply_is_reconciled_by_attempt():
         return runner(argv, **kwargs)
 
     with tempfile.TemporaryDirectory() as state, patch.dict(os.environ, {"RM_DISPATCHER_STATE": state}):
-        facts = dict(GOOD, account="steven", picked_account="steven")
+        facts = dict(GOOD, account="steven")
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             assert DH._launch_on_host(args, "fixture brief", {"RM_ATTEMPT_ID": "k01"},
@@ -871,10 +943,7 @@ def t_a_refused_remote_launch_leaves_the_item_free():
         assert rc == 2 and refusal in out.getvalue(), (rc, out.getvalue())
         assert not DH.item_holders(item, runner=lost), "a recovered refusal still holds the item"
 
-        clone = os.path.join(root, "clone")
-        utils = os.path.join(clone, "src", "RimMandrake", "Utils")
-        os.makedirs(utils)
-        open(os.path.join(utils, "claude_bounded.sh"), "w").close()
+        clone = _fixture_clone(root)
         filing = json.dumps({"seat": "BENCH", "event": "file", "id": item, "title": "fixture", "for": "BENCH"})
 
         def local_retry(argv, **kwargs):
@@ -969,7 +1038,8 @@ def t_a_failed_host_clone_ends_launch_failed():
 
 def main():
     tests = (t_refused_by_name, t_could_not_look_named, t_no_spend_stated, t_wsl_door, t_login_path, t_every_fact_reads,
-             t_launchers_bind_the_picked_account_and_stamp_the_run, t_a_lost_ssh_reply_is_reconciled_by_attempt, t_account_from_the_machine, t_launch_argv, t_a_remote_launch_carries_its_caller, t_record_names_host_unit_item, t_live_until_the_host_says_ended,
+             t_a_launch_starts_on_the_account_that_is_live_there,
+             t_a_refused_account_makes_no_clone_and_leaves_no_lock, t_a_lost_ssh_reply_is_reconciled_by_attempt, t_account_from_the_machine, t_launch_argv, t_a_remote_launch_carries_its_caller, t_record_names_host_unit_item, t_live_until_the_host_says_ended,
              t_stop_runs_the_hosts_pipe, t_pipe_stop_routes_a_remote_unit, t_status_reads_a_remote_run_from_its_host, t_remote_launch_runs_origin_main, t_a_failed_sync_is_could_not_launch,
              t_host_ends_reach_the_conductor_log,
              t_host_end_wakes_the_conductor_here_once, t_one_host_run_end_makes_one_wake,

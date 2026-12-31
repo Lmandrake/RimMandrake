@@ -199,7 +199,7 @@ def run(unit, now=None, launch_fn=None, projects=None, log_path=None, root=None)
         why = "no transcript of its session was found (session %s)" % (sid or "unknown")
         return _refused(unit, rec, p, why, now, log_path, root)
     env = dict(rec.get("env") or {})
-    for k in ("RM_PICKED_ACCOUNT", "RM_ATTEMPT_ID", "RM_GAME_INSTANCE"):    # this launch's own; no game for a form
+    for k in ("RM_ATTEMPT_ID", "RM_GAME_INSTANCE"):    # this launch's own; no game for a form
         env.pop(k, None)
     extra = {"form_repair_of": unit}
     if rec.get("direct"):

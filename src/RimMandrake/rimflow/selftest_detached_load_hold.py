@@ -151,7 +151,7 @@ def t_a_load_that_cannot_be_read_is_said_and_the_launch_goes_on():
 
 def t_a_host_launch_carries_the_reason_to_the_host():
     facts = {k: "x" for k in run_host.FACTS}
-    facts.update(reachable=True, account="a", picked_account="a", push=True, launcher=True,
+    facts.update(reachable=True, account="a", push=True, launcher=True,
                  clone=run_host.clone_of("SOME_ITEM_TO_BUILD"))
     pl = run_host.plan("SteveDesktop", "SOME_ITEM_TO_BUILD", "/dev/null", facts, budget=0,
                        despite_load="the host must start it now")

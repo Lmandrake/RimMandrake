@@ -144,7 +144,7 @@ def t_remote_list_preflight_reads_the_live_field():
             out = "lukas"
         return subprocess.CompletedProcess(argv, 0, out, "")
 
-    facts = run_host.read_facts("stevedesktop", "~/rm/list/test", "system", runner=run)
+    facts = run_host.read_facts("stevedesktop", "~/rm/list/test", runner=run)
     check(facts["account"] == "system", "remote list preflight reads the live field despite a banner", facts["account"])
 
 

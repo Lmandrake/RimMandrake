@@ -1076,9 +1076,8 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
         extra["ladder_step"] = lad["step"]
         extra["ladder_why"] = lad["why"]
     launch_fn = launch_fn or DH.launch
-    # The remote pickup's pin and receipt identify the previous launch, not its successor.
+    # The remote pickup's receipt identifies the previous launch, not its successor.
     env = dict(rec.get("env") or {})
-    env.pop("RM_PICKED_ACCOUNT", None)
     env.pop("RM_ATTEMPT_ID", None)
     if role:
         import item_packet

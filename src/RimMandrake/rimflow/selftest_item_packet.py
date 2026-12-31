@@ -389,8 +389,7 @@ def t_every_detached_launch_carries_the_packet():
             "every-detached-launch-carries-the-packet: between the brief and the footer")
         state = os.path.join(d, "state")
         journal = os.path.join(d, "route_journal.jsonl")
-        with patch.dict(os.environ, {"RM_DISPATCHER_STATE": state, "RM_ROUTE_JOURNAL": journal,
-                                     "RM_PICKED_ACCOUNT": ""}), \
+        with patch.dict(os.environ, {"RM_DISPATCHER_STATE": state, "RM_ROUTE_JOURNAL": journal}), \
                 patch.object(DH, "clone_holders", return_value=[]), patch.object(DH, "launch_argv", return_value=[]), \
                 patch.object(control, "launch_unit", return_value=subprocess.CompletedProcess([], 0)):
             rc1, _ = DH._launch_locked("BENCH", IT, "Do the work.", "sonnet", 60, 0, 10.0, None, c, c,
