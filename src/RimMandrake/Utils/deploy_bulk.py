@@ -67,7 +67,7 @@ def _said(proc, err):
     err.seek(0)
     text = err.read().decode("utf-8", "replace").strip().splitlines()
     why = "stopped at its limit of %d s" % LIMIT_S if proc.returncode in (124, 137) else "exit %d" % proc.returncode
-    return "tar.exe %s%s" % (why, ": " + text[0][:300] if text else "")
+    return "tar.exe %s%s" % (why, ": " + text[0][:300] if text else "")      # cut-ok: one line of the deploy output names the fault
 
 
 def _send(src, dst, rels):
