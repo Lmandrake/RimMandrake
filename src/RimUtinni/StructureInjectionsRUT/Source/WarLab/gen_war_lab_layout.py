@@ -217,6 +217,7 @@ PROVISIONS_SYM = "RUT_Symbol_StasisHeldProvisions"
 
 # One of the first Forsaken lies asleep north of the reactor core, in a casket that wakes him as an enemy. He, his kind and the casket are the mod StarWarsRaces'
 # (RSW_ForsakenLord, RSW_ForsakenSleeperCasket); without that mod KCSG finds no symbol and leaves the cell empty. A casket is 1x2, its second cell is r+1.
+# Neither takes the map's faction: the game calls the contents of a player's casket known, and the class only gives a faction to a sleeper with none.
 LORD_SYM, LORD_SPOT = "RUT_Symbol_ForsakenLordCasket", (MID + 3, MID)
 SYMBOLDEF_LORD = """  <KCSG.SymbolDef MayRequire="mandrake.rsw.starwarsraces">
     <defName>%s</defName>
@@ -225,6 +226,7 @@ SYMBOLDEF_LORD = """  <KCSG.SymbolDef MayRequire="mandrake.rsw.starwarsraces">
       <li>RSW_ForsakenLord</li>
     </containPawnKindAnyOf>
     <chanceToContainPawn>1</chanceToContainPawn>
+    <spawnPartOfFaction>false</spawnPartOfFaction>
   </KCSG.SymbolDef>
 """ % LORD_SYM
 

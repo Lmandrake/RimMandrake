@@ -114,7 +114,8 @@ lab = SRC / "RimUtinni/StructureInjectionsRUT/Defs/WarLab"
 symbol = next((d for d in ET.parse(lab / "SymbolDefs_WarLab.xml").getroot() if "RSW_ForsakenLord" in [li.text for li in d.findall("containPawnKindAnyOf/li")]), None)
 cells = [c for row in ET.parse(lab / "StructureLayoutDefs_WarLab.xml").getroot().findall(".//layouts/li/li") for c in row.text.split(",")]
 casket = next((d for f in (RACES / "Defs").rglob("*.xml") for d in ET.parse(f).getroot() if d.findtext("defName") == (symbol.findtext("thing") if symbol is not None else "-")), None)
-check("one lies asleep in the War Lab, in a casket that wakes him as an enemy", symbol is not None and cells.count(symbol.findtext("defName")) == 1 and casket is not None and casket.findtext("thingClass") == "RimMandrake.StarWars.Races.Building_ForsakenSleeperCasket" and b"Building_ForsakenSleeperCasket" in built[RACES])   # the whole name: the DLL also names the game's casket, its base
+# A casket that takes the map's faction has contents the game calls known, and a sleeper with the site's faction stands about: neither may have one.
+check("one lies asleep in the War Lab, in a casket that wakes him as an enemy", symbol is not None and symbol.findtext("spawnPartOfFaction") == "false" and cells.count(symbol.findtext("defName")) == 1 and casket is not None and casket.findtext("thingClass") == "RimMandrake.StarWars.Races.Building_ForsakenSleeperCasket" and b"Building_ForsakenSleeperCasket" in built[RACES])   # the whole name: the DLL also names the game's casket, its base
 
 xeno = next(d for d in ET.parse(RACES / "Defs/XenotypeDefs/RimMandrakeXenotypes.xml").getroot() if d.findtext("defName") == "RSW_RimMandrakeRakata"); genes = [li.text for li in xeno.findall("genes/li")]
 gene = next(d for f in (RACES / "Defs/GeneDefs").glob("*.xml") for d in ET.parse(f).getroot() if d.findtext("defName") == "RSW_RakatanHair"); tag = gene.findtext("modExtensions/li/styleTag")

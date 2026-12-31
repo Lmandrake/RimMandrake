@@ -23,5 +23,6 @@
       <li>RSW_ForsakenLord</li>
     </containPawnKindAnyOf>
     <chanceToContainPawn>1</chanceToContainPawn>
+    <spawnPartOfFaction>false</spawnPartOfFaction>
   </KCSG.SymbolDef>
 </Defs>
