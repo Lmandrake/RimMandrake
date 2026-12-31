@@ -9,19 +9,23 @@ Exit 0 PASS, 1 FAIL, 2 UNMEASURED (no dotnet.exe or no RimWorld on this machine)
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 from xml.sax.saxutils import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "Utils"))
+import dll_source_stamp  # noqa: E402
 import game_paths  # noqa: E402
 import winbuild  # noqa: E402
 from rmpaths import rm_str  # noqa: E402
 
 SRC = os.path.join(HERE, "Source")
 DLL = os.path.join(HERE, "Assemblies", "RimMandrake.Biomes.dll")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 PATCH, MOD, PROJ = "RM_LandOnPeaks.cs", "RM_BiomesMod.cs", "RM_Biomes.csproj"
+PROOF = "../prove_land_on_peaks_live.py"
 
 HARNESS = r'''
 using System; using System.Collections.Generic; using System.Linq; using System.Reflection; using System.Reflection.Emit; using System.Runtime.Serialization;
@@ -68,7 +72,7 @@ def read(p):
 
 
 def load():
-    return {n: read(os.path.join(SRC, n)) for n in (PATCH, MOD, PROJ)}
+    return {n: read(os.path.join(SRC, n)) for n in (PATCH, MOD, PROJ, PROOF)}
 
 
 def inputs():
@@ -159,12 +163,38 @@ def t_switch_is_kept(f, o):
         return "the settings page has no switch or no reset"
 
 
+class Checkout:
+    """The files that dll_source_stamp reads, from this checkout. A text that a planted fault changed stands in for its file."""
+    def __init__(self, f):
+        paths = {n: os.path.normpath(os.path.join(SRC, n)) for n in f}
+        self.changed = {p: f[n].encode() for n, p in paths.items() if f[n] != read(p)}
+
+    def get(self, spec):
+        path = os.path.normpath(os.path.join(ROOT, spec.split(":", 1)[1]))
+        if path in self.changed or not os.path.isfile(path):
+            return self.changed.get(path)
+        with open(path, "rb") as h:
+            return h.read()
+
+
 def t_shipped(f, o):
     if '<Compile Include="RM_LandOnPeaks.cs" />' not in f[PROJ]:
         return "the project does not compile the patch"
     with open(DLL, "rb") as h:
         if b"RM_LandOnPeaks" not in h.read():
             return "the committed DLL does not hold the patch"
+    stamp = dll_source_stamp.recompute_stamp(Checkout(f), "", os.path.relpath(DLL + ".srchash", ROOT), ROOT)
+    if stamp.status != "MATCH":
+        return "the DLL was not built from these sources (%s): %s" % (stamp.status, "; ".join(stamp.detail))
+
+
+def t_proof_refuses_an_unknown_place(f, o):
+    """A misspelt --only flies nowhere: the proof must stop on its arguments, before it asks for a game."""
+    child = "import sys; __file__ = sys.argv.pop(1); exec(compile(sys.stdin.read(), __file__, 'exec'))"
+    r = subprocess.run([sys.executable, "-c", child, os.path.join(HERE, "prove_land_on_peaks_live.py"), "--game", "no-such-game",
+                        "--only", "forge_mountain"], input=f[PROOF], capture_output=True, text=True, timeout=600)
+    if r.returncode != 2 or "invalid choice" not in r.stderr:
+        return "--only forge_mountain is taken: %s" % (r.stderr.strip().splitlines() or ["exit %d" % r.returncode])[-1]
 
 
 # (the check that must go red, the file, what stands there, the fault)
@@ -178,11 +208,14 @@ FAULTS = [
     (t_switch_is_kept, MOD, "static bool landOnPeaks = true", "static bool landOnPeaks = false"),
     (t_switch_is_kept, MOD, '"landOnPeaks", true', '"landOnPeaks", false'),
     (t_shipped, PROJ, '<Compile Include="RM_LandOnPeaks.cs" />', ""),
+    (t_shipped, PATCH, "? Hilliness.Mountainous :", "?  Hilliness.Mountainous :"),     # a source changed with no rebuild
+    (t_proof_refuses_an_unknown_place, PROOF, "choices=[n for n, _ in PLACES], ", ""),
 ]
 
 
 def main():
-    checks = [t_one_read_is_swapped, t_a_ship_may_land, t_nobody_else_may, t_other_hills_stay, t_switch_is_kept, t_shipped]
+    checks = [t_one_read_is_swapped, t_a_ship_may_land, t_nobody_else_may, t_other_hills_stay, t_switch_is_kept, t_shipped,
+              t_proof_refuses_an_unknown_place]
     got = inputs()
     if isinstance(got, str):
         print("UNMEASURED: " + got)

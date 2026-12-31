@@ -87,7 +87,7 @@ def main():
     a.add_argument("--game", required=True)
     a.add_argument("--make-from", help="a save of our planet with a ship; its copy is written as %s.rws and loaded" % SAVE)
     a.add_argument("--start", type=int, default=START, help="the free land tile beside the peaks where the copy starts")
-    a.add_argument("--only", help="one of: %s" % ", ".join(n for n, _ in PLACES))
+    a.add_argument("--only", choices=[n for n, _ in PLACES], help="one of: %s" % ", ".join(n for n, _ in PLACES))
     a.add_argument("--tile", type=int, help="with --only: another tile of the same kind")
     a.add_argument("--rules-only", action="store_true", help="read the console's rule and fly nowhere")
     a.add_argument("--no-switch", action="store_true", help="the game has the build before the switch: read its rule only")
@@ -241,7 +241,7 @@ def fly(g, G, a, row, name, tile):
     here = after["engines"][0] if after["engines"] else {}
     row("a-ship-lands", "%s: tile %d, hilliness %s, at %s; the player's tool: %s; the engine stands on tile %s" % (
         name, tile, info["tileInfo"]["hilliness"], land["landedAt"], "takes it" if land["playerWouldAccept"] else land["playerVerdict"], here.get("tile")),
-        bool(land["playerWouldAccept"]) and str(here.get("tile")).split(",")[0] == str(tile) and not after["landingConfirmationPending"])
+        bool(land["playerWouldAccept"]) and here.get("tile") == tile and not after["landingConfirmationPending"])
     g.call("rimworld/step_game_ticks", ticks=2500)      # an hour of play: the map, its weather and its creatures do nothing that ends the visit
     alive = [c["name"] for c in g.call("jawa/colonists_every_map")["colonists"] if not c["dead"]]
     later = g.call("jawa/gravship_status")["engines"]
