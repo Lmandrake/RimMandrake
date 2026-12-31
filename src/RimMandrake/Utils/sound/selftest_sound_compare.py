@@ -139,20 +139,25 @@ def t_page_keeps_playing_while_he_answers():
         for name in ("a_old.wav", "a_new.wav"):
             score.write_wav(t / name, tone(8, 300))
         (t / "spec.json").write_text(json.dumps({"title": "T", "intro": "i", "rows": [
-            {"id": "a", "name": "A", "says": "a secret meaning", "old": {"file": "a_old.wav"}, "new": {"file": "a_new.wav"}}]}))
+            {"id": "a", "name": "A", "says": "a secret meaning",
+             "old": {"file": "a_old.wav", "label": "old recording"},
+             "new": {"file": "a_new.wav", "label": "new score"}}]}))
         assert compare_page.build(t / "spec.json", t / "page", port=0) == 0
 
         def go(pg):
             # nothing on the page says which sound is the new one or what to hear, until the row is answered
             text = pg.inner_text("body").lower()
-            assert "old" not in text and "new" not in text and "secret meaning" not in text, text
+            assert ("old" not in text and "new" not in text and "old recording" not in text
+                    and "new score" not in text and "secret meaning" not in text), text
             pg.evaluate("document.querySelectorAll('audio')[0].play()")
             pg.wait_for_timeout(700)
             pg.get_by_role("button", name="better", exact=True).click()
             pg.wait_for_timeout(300)
             at, paused = pg.evaluate("[document.querySelectorAll('audio')[0].currentTime, document.querySelectorAll('audio')[0].paused]")
             assert not paused and at > 0.5, f"the answer stopped the sound: {at} s, paused {paused}"
-            assert "secret meaning" in pg.inner_text("body"), "the answered row does not say what was meant"
+            after = pg.inner_text("body")
+            assert ("Sound 1: old recording" in after and "Sound 2: new score" in after
+                    and "secret meaning" in after), f"the answered row did not reveal labels and meaning: {after}"
             pg.evaluate("document.querySelectorAll('audio')[1].play()")     # the second sound stops the first
             pg.wait_for_timeout(500)
             assert pg.evaluate("[...document.querySelectorAll('audio')].map(a => a.paused)") == [True, False]
@@ -166,12 +171,20 @@ def t_page_levels_each_pair():
         loud[2 * R:2 * R + 50] = 1.0        # a spike at full scale: the pair may not be made so loud that it clips
         score.write_wav(t / "a_old.wav", quiet)
         score.write_wav(t / "a_new.wav", loud)
+        score.write_wav(t / "short_old.wav", tone(0.1, 500))
+        score.write_wav(t / "short_new.wav", tone(0.1, 500))
         (t / "spec.json").write_text(json.dumps({"title": "T", "rows": [
-            {"id": "a", "name": "A", "says": "s", "old": {"file": "a_old.wav"}, "new": {"file": "a_new.wav"}}]}))
-        assert compare_page.build(t / "spec.json", t / "page", port=0) == 0
+            {"id": "a", "name": "A", "says": "s", "old": {"file": "a_old.wav"}, "new": {"file": "a_new.wav"}},
+            {"id": "b", "name": "B", "says": "s", "old": {"file": "short_old.wav"}, "new": {"file": "short_new.wav"}}]}))
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            assert compare_page.build(t / "spec.json", t / "page", port=0) == 0
+        out = buf.getvalue()
         got = [compare_page.loudness(t / "page" / f"a.{side}.wav") for side in ("old", "new")]
         assert abs(got[0][0] - got[1][0]) < 0.6, f"one sound of the pair is louder: {got}"
+        assert all(lufs <= -19.5 for lufs, _ in got), f"a sound of the page is louder than -20 LUFS: {got}"
         assert all(peak <= -0.9 for _, peak in got), f"a sound of the page comes too near full scale: {got}"
+        assert "NOT LEVELLED" in out and "b.old.wav" in out, f"unmeasurable pair was not named NOT LEVELLED: {out}"
 
 
 def check_page_script(html_text, page_json):
@@ -306,11 +319,26 @@ def small_score(tmp):
 
 def t_score_names_its_faults():
     with tempfile.TemporaryDirectory() as t:
-        sc = small_score(Path(t))
+        t = Path(t)
+        sc = small_score(t)
         assert score.faults(sc) == [], score.faults(sc)
+        good_path = t / "good.json"
+        good_path.write_text(json.dumps(sc))
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            assert score.main(["check", str(good_path)]) == 0
         bad = json.loads(json.dumps(sc))
         del bad["sources"]["s"]["rights"]
         assert any("rights" in f for f in score.faults(bad))
+        bad = json.loads(json.dumps(sc))
+        del bad["sources"]["s"]["url"]
+        assert any("url" in f for f in score.faults(bad))
+        bad_path = t / "bad.json"
+        bad_path.write_text(json.dumps(bad))
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            assert score.main(["check", str(bad_path)]) == 1
+        assert "FAULT" in buf.getvalue() and "url" in buf.getvalue(), buf.getvalue()
         bad = json.loads(json.dumps(sc))
         bad["parts"] = bad["parts"][:2]
         assert any("fewer than 3 single parts" in f for f in score.faults(bad)), "a ground with one call passed as a score"
@@ -353,9 +381,13 @@ def t_score_hushes_slowly_and_shares_one_space():
                         "living": True, "fade": 0.05}] + sc["parts"][3:]
         rms = lambda x, t0, t1: float(np.sqrt((x[int(t0 * R):int(t1 * R)] ** 2).mean()))  # noqa: E731
         sharp, _ = score.render(sc, t)
-        sc["hush_slow"] = [3.0, 1.0]        # the hush of 4.0 to 7.0 s now falls over 3 s
+        sc["hush_slow"] = [3.0, 1.0]        # the hush of 4.0 to 7.0 s falls over 3 s and comes back over 1 s
         slow, _ = score.render(sc, t)
         assert rms(slow, 5.05, 5.4) > 3 * rms(sharp, 5.05, 5.4), "the hush still cuts in at once"
+        assert rms(slow, 6.7, 7.0) < 0.2 * rms(slow, 1.5, 3.5), "the slow hush never fell silent"
+        assert rms(slow, 7.05, 7.35) < 0.25 * rms(slow, 8.1, 8.9), "the slow hush snapped back at once"
+        assert rms(slow, 8.1, 8.9) > 0.7 * rms(slow, 1.5, 3.5), "the slow hush never came back"
+        assert rms(slow, 8.1, 8.9) > 2 * rms(sharp, 8.1, 8.9), "the stated come-back duration was not used"
         # one shared space: a call that stands in it rings on after its end, on both sides; a call with no share does not
         sc = small_score(t)
         sc["parts"][0]["gain_db"] = -60
