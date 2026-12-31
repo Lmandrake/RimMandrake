@@ -843,6 +843,17 @@
    }
   },
   {
+   "statement": "A droid part keeps one size on every body it is fitted to; a head is never shrunk for a larger body: \"we're just welding things together, not making smaller versions of them\" (his words of 2026-12-31). [SAID:3435]",
+   "sources": {
+    "SAID:3435": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-31T15:33:19Z\", \"eid\": \"S20261231T153319Z-955d\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261231T153319Z-955d\", \"session\": \"d7bf38f5-2374-40c5-a92c-81cee42c0161\", \"source\": \"typed\", \"words\": \"I really like what you did with the bizarre parts. We really should work hard to keep the sizes of the different parts identical no matter where they're installed. Right now heads are being shrunk when they're added onto bigger, larger bodies (as an example). It's important to show we're just welding things together, not making smaller versions of them.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "\"Combat droids should be virtually impossible to takeover. They tend to blow up. So their parts are rare and the heads are essentially impossible.\" A rare frame or limb is the prize, and a goofy repair droid's head on a combat frame is \"gold\" (his card of 2026-12-27). [DROIDWORKSANSWERS:120-121]",
    "sources": {
     "DROIDWORKSANSWERS:120-121": {
@@ -1013,6 +1024,17 @@
      "file": "old-designs:design/Jawa/reconciled_lore/08_droids.md",
      "text": [
       "Immune: poison, frostbite, heat below ~300 °C. Extremely vulnerable: ion/stun."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A droid that the clan wakes always wakes free. Fitting a restraining bolt and wiping the memory are separate deeds that the player orders afterwards: \"Wake free, then you must do the deed yourself\" (his words of 2026-12-31). [SAID:3452]",
+   "sources": {
+    "SAID:3452": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-31T15:49:02Z\", \"eid\": \"S20261231T154902Z-8a90\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261231T154902Z-8a90\", \"session\": \"d7bf38f5-2374-40c5-a92c-81cee42c0161\", \"source\": \"typed\", \"words\": \"1: yes, 2: Wake free, then you must do the deed yourself, 3: Yes, open the rooms picture 4: You try first, I bet you can do it.\"}"
      ]
     }
    }

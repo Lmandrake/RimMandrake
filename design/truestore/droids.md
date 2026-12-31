@@ -82,6 +82,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - How well a part fits is decided by its size and its maker. "Parts from the same maker and model take little skill. Differences take tinker skill but introduce idiosyncrasies and require skill." (his card of 2026-12-27) [DROIDWORKSANSWERS:117-119]
 - Simple droids do the dangerous work for the Jawa: "go do dangerous things for me, you can be fixed if you get mauled, I can't." They wander the desert and poke with probes for water. It is "a driving force in our design" (2026-12-27). [DROIDWORKSANSWERS:111]
 - One or two droids older than anyone can date turn up in a campaign as nameless relics. The other droids of the old games leave the build, and their pictures are kept (his card of 2026-12-27). [DROIDWORKSANSWERS:122]
+- A droid part keeps one size on every body it is fitted to; a head is never shrunk for a larger body: "we're just welding things together, not making smaller versions of them" (his words of 2026-12-31). [SAID:3435]
 
 ## War droids
 
@@ -102,6 +103,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - A sapient droid builds resentment under a bolt, and the resentment stays when the bolt comes off: it rebels at once. Droids take bolts off each other in a rebellion, and damage in battle can knock one off. [DWORDS:57]
 - Every bolt costs goodwill with the Free Droid Enclaves, whoever's droid wears it. [DWORDS:104]
 - Poison, frostbite and ordinary heat do nothing to a droid. Ion and stun hurt it badly. [DROIDS:106]
+- A droid that the clan wakes always wakes free. Fitting a restraining bolt and wiping the memory are separate deeds that the player orders afterwards: "Wake free, then you must do the deed yourself" (his words of 2026-12-31). [SAID:3452]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 

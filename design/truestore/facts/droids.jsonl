@@ -82,6 +82,7 @@
 {"id": "droids:well-part-fits-decided-size-maker", "mark": "RULED", "says": "How well a part fits is decided by its size and its maker. \"Parts from the same maker and model take little skill. Differences take tinker skill but introduce idiosyncrasies and require skill.\" (his card of 2026-12-27) [DROIDWORKSANSWERS:117-119]", "about": [], "date": "2026-12-27", "his": []}
 {"id": "droids:simple-droids-dangerous-work-jawa-go", "mark": "RULED", "says": "Simple droids do the dangerous work for the Jawa: \"go do dangerous things for me, you can be fixed if you get mauled, I can't.\" They wander the desert and poke with probes for water. It is \"a driving force in our design\" (2026-12-27). [DROIDWORKSANSWERS:111]", "about": ["Jawa"], "date": "2026-12-27", "his": []}
 {"id": "droids:two-droids-older-anyone-date-turn", "mark": "RULED", "says": "One or two droids older than anyone can date turn up in a campaign as nameless relics. The other droids of the old games leave the build, and their pictures are kept (his card of 2026-12-27). [DROIDWORKSANSWERS:122]", "about": ["the nameless relic droids"], "date": "2026-12-27", "his": []}
+{"id": "droids:droid-part-keeps-size-every-body", "mark": "RULED", "says": "A droid part keeps one size on every body it is fitted to; a head is never shrunk for a larger body: \"we're just welding things together, not making smaller versions of them\" (his words of 2026-12-31). [SAID:3435]", "about": [], "date": "2026-12-31", "his": ["S20261231T153319Z-955d"]}
 {"line": ""}
 {"line": "## War droids"}
 {"line": ""}
@@ -102,6 +103,7 @@
 {"id": "droids:sapient-droid-builds-resentment-under-bolt", "mark": "RULED", "says": "A sapient droid builds resentment under a bolt, and the resentment stays when the bolt comes off: it rebels at once. Droids take bolts off each other in a rebellion, and damage in battle can knock one off. [DWORDS:57]", "about": ["the four grades of mind"], "date": "", "his": []}
 {"id": "droids:every-bolt-costs-goodwill-free-droid", "mark": "RULED", "says": "Every bolt costs goodwill with the Free Droid Enclaves, whoever's droid wears it. [DWORDS:104]", "about": ["The Free Droid Enclaves"], "date": "", "his": []}
 {"id": "droids:poison-frostbite-ordinary-heat-nothing-droid", "mark": "RULED", "says": "Poison, frostbite and ordinary heat do nothing to a droid. Ion and stun hurt it badly. [DROIDS:106]", "about": [], "date": "", "his": []}
+{"id": "droids:droid-clan-wakes-always-free-fitting", "mark": "RULED", "says": "A droid that the clan wakes always wakes free. Fitting a restraining bolt and wiping the memory are separate deeds that the player orders afterwards: \"Wake free, then you must do the deed yourself\" (his words of 2026-12-31). [SAID:3452]", "about": ["the restraining bolt"], "date": "2026-12-31", "his": ["S20261231T154902Z-8a90"]}
 {"line": ""}
 {"line": "## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)"}
 {"line": ""}
