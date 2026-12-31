@@ -11,6 +11,7 @@
   8. The Rakata can wear them: the head gene that the code asks for is a gene of their xenotype, and their genes force the thin body and no other.
   9. Nothing of another people goes over their coats; hair goes into a collar and a cowl; from behind the head comes up out of the cowl.
  10. The hair switch says that it acts on new hair only, not on what is on the map now.
+ 13. The ruler comes armed: every weapon that wears a tag he asks for is within the least money he has for it (else he wakes with empty hands).
 """
 import re
 import sys
@@ -116,6 +117,12 @@ cells = [c for row in ET.parse(lab / "StructureLayoutDefs_WarLab.xml").getroot()
 casket = next((d for f in (RACES / "Defs").rglob("*.xml") for d in ET.parse(f).getroot() if d.findtext("defName") == (symbol.findtext("thing") if symbol is not None else "-")), None)
 # A casket that takes the map's faction has contents the game calls known, and a sleeper with the site's faction stands about: neither may have one.
 check("one lies asleep in the War Lab, in a casket that wakes him as an enemy", symbol is not None and symbol.findtext("spawnPartOfFaction") == "false" and cells.count(symbol.findtext("defName")) == 1 and casket is not None and casket.findtext("thingClass") == "RimMandrake.StarWars.Races.Building_ForsakenSleeperCasket" and b"Building_ForsakenSleeperCasket" in built[RACES])   # the whole name: the DLL also names the game's casket, its base
+
+# The game gives no weapon whose value is over the money rolled: the Rakatan Battle Wand is worth more than a soldier's whole purse.
+asked = {li.text for li in lords["RSW_ForsakenLord"].findall("weaponTags/li")} if "RSW_ForsakenLord" in lords else set()
+arms = [d for f in (SRC / "RimStarWars/Armoury/Defs").rglob("*.xml") for d in ET.parse(f).getroot() if asked & {li.text for li in d.findall("weaponTags/li")}]
+purse = float(lords["RSW_ForsakenLord"].findtext("weaponMoney", "0").split("~")[0]) if asked else 0
+check("he comes armed", bool(arms) and all(float(d.findtext("statBases/MarketValue", "inf")) <= purse for d in arms), {d.findtext("defName"): d.findtext("statBases/MarketValue") for d in arms})
 
 xeno = next(d for d in ET.parse(RACES / "Defs/XenotypeDefs/RimMandrakeXenotypes.xml").getroot() if d.findtext("defName") == "RSW_RimMandrakeRakata"); genes = [li.text for li in xeno.findall("genes/li")]
 gene = next(d for f in (RACES / "Defs/GeneDefs").glob("*.xml") for d in ET.parse(f).getroot() if d.findtext("defName") == "RSW_RakatanHair"); tag = gene.findtext("modExtensions/li/styleTag")
