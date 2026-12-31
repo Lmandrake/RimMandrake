@@ -58,7 +58,20 @@ a load for two, and nothing else is missing. The two mods can land in any order.
 
 ## What was tested
 
-@@TESTED@@
+- **Build:** the three DLLs build with no warning and no error, and their source stamps fit.
+- **Tests:** the 41 self-tests that name one of these mods pass with the pictures present. Six of them need a python with `scipy`
+  (`/home/mandrake/.venvs/rw3d/bin/python <test>`); the system python has none. `selftest_faces_logic.py`: 16.9 million checks, 0 failures.
+  Jawa Rules: the fuzz passes, and its 24 planted faults are all caught.
+  Red on main too, and not from this merge: `selftest_paint_list.py`, `selftest_night_horrors.py`, `selftest_utinnipatches_dump.py`.
+- **One load, one play:** NomadH6 (headless), 30 mods: the three with Painted Clothes, Garments, the Armoury, main's Droidworks and their
+  dependencies. It loads. In a quick test colony 72 calls spawned three people each: every one of the 69 species kinds of Star Wars Races,
+  and the game's colonist. 3,000 ticks ran: no error and no exception. The only red lines are seven of Droidworks, whose research names a
+  tab of the campaign mod, which was not in the list. One yellow line is ours: "JawaKitMemory probably needs a StaticConstructorOnStartup
+  attribute". Two mods on main get the same line.
+- After that load the branch changed three things without a new load: the settings list of Faces keeps to one column, two descriptions
+  (Gand, Chadra-Fan), and the three Ortolan heads went back to main's.
+- **The landing** was rehearsed in a scratch clone up to the publish: the squash has no conflict, the art guard finds 0 pictures without an
+  event, the DLL stamps fit.
 
 ## Not proved
 
@@ -93,27 +106,37 @@ land 1.3.6; 1.3.7 lands alone later. To take a newer version onto the branch, fo
 
 ```
 # Jawa Rules: only what the run changed after 1.3.6, laid over the branch
-B=$(git rev-parse HEAD)
-git -C ~/hansolo diff --binary f3be515289 HEAD -- runs/JawaPeople-20261228T101009Z/mod/JawaRules > /tmp/jawa.patch
-git apply --3way -p5 --directory=src/RimStarWars/JawaRules /tmp/jawa.patch
-# Faces and Star Wars Races: the same, base @@FACESBASE@@, runs/Faces-20261223T230420Z/mod/<mod>
+B=$(git rev-parse HEAD); R=runs/JawaPeople-20261228T101009Z/mod/JawaRules; M=src/RimStarWars/JawaRules
+git -C ~/hansolo diff --binary --full-index f3be515289 HEAD -- $R ":!$R/Assemblies" ":!$R/Source/Kernel" ":!$R/Source/SelfTest" \
+  ":!$R/Textures/SWApparel/Robes/jawa/hood*" ':!*/obj/*' ':!*/bin/*' > /tmp/new.patch
+git apply -p5 --directory=$M /tmp/new.patch
+cp ~/hansolo/$R/Source/Kernel/*.cs $M/Source/Kernel/; cp ~/hansolo/$R/Source/SelfTest/*.cs* $M/Source/SelfTest/
 python3 src/RimMandrake/Utils/winbuild.py JawaRules
 RIMFLOW_SEAT=HANSOLO python3 src/RimMandrake/Utils/art/land_run_art.py --base $B --apply src/RimStarWars/JawaRules
 ```
 
 `--base` is the branch as it was before the copy, never `origin/main`: the art ledger of the branch already holds the first version's pictures.
-@@PATCHNOTE@@
+
+For Faces and Star Wars Races the same, with `R=runs/Faces-20261223T230420Z/mod/<mod>` and the base `6f240c008e` (the released 0.1.29) in place
+of `f3be515289`. Leave out `Assemblies`, and of Faces also `Source/Tests` (the two files there run in this repo now). **That folder is in the
+middle of 0.1.30 since December 31, 11 AM: take nothing from it before its `DONE`.** After Star Wars Races, run
+`selftest_gen_races_mod.py`: a new text in a generated file must also go into `gen_races_own.json`.
+
+Checked on December 31 at 2 PM with `git apply --check`: what the Jawa people run had changed so far goes on without a conflict, and so do
+the texts and code of Faces. The Jawa people run had already made the removals that it was asked for, so its own Kernel and SelfTest files
+can be taken whole.
 
 ## The commands that land it
 
 About 38,900 pictures, 425 MB. In a scratch clone; each block is one call.
 
 ```
-python3 src/RimMandrake/Utils/scratch_clone.py clone "land the painted faces"     # then cd into the folder it prints
-python3 src/RimMandrake/Utils/scratch_clone.py shape . --media src/RimMandrake/Faces src/RimStarWars/StarWarsRaces src/RimStarWars/JawaRules
-git fetch origin main faces-ready-to-land
-git checkout -B faces-landing origin/faces-ready-to-land
-git merge origin/main                      # main's later work; see the conflict rules above
+python3 src/RimMandrake/Utils/scratch_clone.py clone "land the painted faces" --slim --fetch     # then cd into the folder it prints
+git fetch origin main faces-ready-to-land:refs/remotes/origin/faces-ready-to-land
+git checkout -B faces-landing origin/faces-ready-to-land       # first the branch, or the next line finds no folder of Faces to fill
+python3 src/RimMandrake/Utils/scratch_clone.py shape . --media src/RimMandrake/Faces src/RimStarWars/StarWarsRaces src/RimStarWars/JawaRules src/RimStarWars/Armoury
+git checkout -B faces-landing origin/main
+git merge --squash origin/faces-ready-to-land                  # a conflict: decide it by the rules above
 ```
 
 ```
@@ -121,13 +144,19 @@ python3 src/RimMandrake/Utils/winbuild.py Faces; python3 src/RimMandrake/Utils/w
 python3 src/RimMandrake/Faces/selftest_faces_logic.py
 python3 src/RimMandrake/Utils/selftest_gen_races_mod.py
 python3 src/RimMandrake/Utils/selftest_lint_jawarules_defs.py; python3 src/RimMandrake/Utils/selftest_jawarules_fuzz.py
-python3 src/RimMandrake/Utils/art/art.py guard range origin/main..HEAD
 ```
 
 ```
-python3 src/RimMandrake/Utils/big_mods.py walk --help      # how his pass is written; do it for the three mods, with his words
-@@LAND@@
+# first, in src/big_mods.json, give each of the three parts its walk, as Pyrelands has it:
+#   "walk": {"run": "Faces", "verdict": "<stamp of the verdict>", "build": "0.1.29"}
+python3 src/RimMandrake/Utils/big_mods.py check
+./publish -m "Living Faces, Star Wars Races and Jawa Rules land: he passed the walk" -m "<his words, whole>" \
+  src/RimMandrake/Faces src/RimStarWars/StarWarsRaces src/RimStarWars/JawaRules src/big_mods.json \
+  src/RimMandrake/Utils infrastructure/state/art/events/HANSOLO.jsonl infrastructure/state/lessons design/RimMandrake/faces_landing.md
+git merge-base --is-ancestor <the sha that it prints> origin/main && echo LANDED
 ```
+
+The push of the pictures took two minutes. `./publish` runs on when its terminal closes; the same command again finds it.
 
 Then deploy each of the three to the game he plays: `python3 src/RimMandrake/Utils/deploy_custom_mods.py --mod Faces` (plan), then with
 `--apply`; the same for `StarWarsRaces` and `JawaRules`. The first copy of Faces to a game took over half an hour (measured on NomadH6).
