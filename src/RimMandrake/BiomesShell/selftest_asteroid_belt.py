@@ -170,7 +170,7 @@ def t_in_its_place(f):
 def t_faint_over_the_ground(f):
     s = body(f, "static void Draw()")
     v = {k: float(re.search(r"%s = ([\d.]+)f" % k, f[GAME])[1]) for k in ("groundFar", "groundGlobe")}
-    if "Mathf.Lerp(groundFar * Mathf.InverseLerp(275f, 400f, eye.magnitude), 1f, orbital)" not in s or "Mathf.Lerp(groundGlobe, 1f, orbital)" not in s or max(v.values()) > 0.6 or "new Vector4(share, globe" not in f[GAME]:
+    if "Mathf.Lerp(groundFar * Mathf.InverseLerp(275f, 400f, eye.magnitude), 1f, orbital)" not in s or "Mathf.Lerp(groundGlobe, 1f, orbital)" not in s or v["groundFar"] > 0.5 or v["groundGlobe"] > 0.34 or "new Vector4(share, globe" not in f[GAME]:
         return ["the rubble hides the towns at the edge of day while the player looks at the ground"]
     if "orbital = PlanetLayer.Selected == orbit ? 1f : RM_WorldZoom.Orbit(RM_WorldZoom.Height)" not in s:
         return ["the rubble comes at once when the wheel changes from the ground to the orbit"]
@@ -250,10 +250,15 @@ def t_hidden_and_veiled(v):
     return bad
 
 
-def t_dll_built_from_source():
+def t_dll_built_from_source(dll=None):
+    """dll: the bytes of the DLL, by default those of the committed one."""
     import hashlib
-    have = {os.path.basename(r.split()[1]): r.split()[0] for r in read(rocks_test.DLL + ".srchash").splitlines() if r.strip() and r[0] != "#"}
-    out = []
+    rows = [r.split() for r in read(rocks_test.DLL + ".srchash").splitlines() if r.strip()]
+    if dll is None:
+        with open(rocks_test.DLL, "rb") as fh:
+            dll = fh.read()
+    have = {os.path.basename(r[1]): r[0] for r in rows if r[0] != "#"}
+    out = [] if [r[2] for r in rows if r[:2] == ["#", "dll:"]] == [hashlib.sha256(dll).hexdigest()] else ["the committed DLL is not the one its .srchash stamped"]
     for n in (KERNEL, GAME, MOD, LOOK, ROCKS, LINE, SEA):
         with open(os.path.join(SRC, n), "rb") as fh:
             if have.get(n) != hashlib.sha256(fh.read()).hexdigest():
@@ -265,7 +270,12 @@ def t_each_kind_is_drawn(f):
     """RimWorld 1.7 draws only the first submesh. The rocks stood in the other ones once: 8,000 in the count, none in the picture. The live proof looks at the picture."""
     g, show = f[GAME], body(f, "static void Show(")
     ok = "subMeshCount" not in g and "SetTriangles(p.corners[order], 0, false)" in show and "null, 0, (MaterialPropertyBlock)null)" in show and "p.way = order;" in show and "part.way = -1;" in g
-    return [] if ok else ["a kind of piece is not in the first submesh, or keeps the order of an older camera or mesh"]
+    bad = [] if ok else ["a kind of piece is not in the first submesh, or keeps the order of an older camera or mesh"]
+    draw = body(f, "static void Draw()")
+    if "Vector3 from = Quaternion.Inverse(lie) * eye.normalized;" not in draw or "if (Vector3.Dot(ways[i], from) > Vector3.Dot(ways[way], from)) way = i;" not in draw \
+            or "Show(rocks, at, way);" not in draw:
+        bad.append("the rocks are not put in the order of the side that the camera looks from: far rocks are drawn over near ones")
+    return bad
 
 
 def t_a_flyable_one_stands_out(f):
@@ -327,6 +337,8 @@ TEXT_MUTANTS = (
     (t_a_flyable_one_stands_out, ROCKS, "Mathf.Lerp(markNight, markDay,", "Mathf.Lerp(markDay, markNight,"),
     (t_each_kind_is_drawn, GAME, "0, false); p.way = order;", "order, false); p.way = order;"),
     (t_each_kind_is_drawn, GAME, "part.way = -1;", ""),
+    (t_each_kind_is_drawn, GAME, "> Vector3.Dot(ways[way], from)) way = i;", "< Vector3.Dot(ways[way], from)) way = i;"),
+    (t_each_kind_is_drawn, GAME, "Quaternion.Inverse(lie) * eye.normalized", "lie * eye.normalized"),
     (t_ships_on_and_switches, MOD, "public static bool asteroidBelt = true;", "public static bool asteroidBelt;"),
     (t_ships_on_and_switches, MOD, 'Scribe_Values.Look(ref asteroidBeltDensity, "asteroidBeltDensity", 1f);', ""),
     (t_ships_on_and_switches, MOD, "            asteroidBeltDensity = 1f;\n", ""),
@@ -340,6 +352,8 @@ TEXT_MUTANTS = (
     (t_in_its_place, "shaders", "<fragmentShaderFileName>RM_WorldAsteroid.frag.glsl", "<fragmentShaderFileName>RM_WorldAsteroidDust.frag.glsl"),
     (t_in_its_place, DUST, "vec4 _Veil;", "vec4 _Fade;"),
     (t_faint_over_the_ground, GAME, "groundGlobe = 0.3f", "groundGlobe = 1f"),
+    (t_faint_over_the_ground, GAME, "groundGlobe = 0.3f", "groundGlobe = 0.6f"),
+    (t_faint_over_the_ground, GAME, "groundFar = 0.5f", "groundFar = 0.6f"),
     (t_faint_over_the_ground, GAME, "orbit ? 1f : RM_WorldZoom.Orbit(RM_WorldZoom.Height)", "orbit ? 1f : 0f"),
     (t_drift_without_a_jump, "def", "<turnsInTwoHours>1<", "<turnsInTwoHours>1.5<"),
     (t_drift_without_a_jump, GAME, "Quaternion.AngleAxis(turn, Vector3.forward)", "Quaternion.AngleAxis(turn, Vector3.up)"),
@@ -380,10 +394,12 @@ def main():
             g = dict(f, **{name: f[name].replace(old, new)})
             if not check(dict(run(g), f=g) if check in on_pieces else drawn(python, g) if check in on_picture else g):
                 bad.append(("mutants", "%s stays green with a fault in %s (%r)" % (check.__name__, name, old)))
+        if not t_dll_built_from_source(b"an older DLL"):
+            bad.append(("mutants", "t_dll_built_from_source stays green with another DLL beside the stamp"))
     for n, w in bad:
         print("FAIL %s: %s" % (n, w))
     print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(on_pieces) + len(on_text) + len(on_picture) + 2,
-          len(KERNEL_MUTANTS) + len(TEXT_MUTANTS) + (len(DRAWN_MUTANTS) if on_picture else 0)))
+          len(KERNEL_MUTANTS) + len(TEXT_MUTANTS) + 1 + (len(DRAWN_MUTANTS) if on_picture else 0)))
     return 1 if bad else 0
 
 

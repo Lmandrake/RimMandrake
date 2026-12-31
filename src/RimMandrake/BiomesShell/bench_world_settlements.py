@@ -2,7 +2,7 @@
 """The settlements of the world map without a game: the real shaders and pictures of RM_WorldSettle*, drawn over a real picture of the map with no
 settlements on it. Page: design/specs/2026-12-30-world-map-settlements/boundary.md.
 
-  <venv>/bin/python bench_world_settlements.py --grounds DIR --world world.pkl --out DIR [view..] [--hover view:Name ..] [--crop N]
+  <venv>/bin/python bench_world_settlements.py --grounds DIR --world world.pkl --out DIR [view..] [--hover view:Name ..]
   <venv>/bin/python bench_world_settlements.py --compile          only compile the shaders (no picture is needed)
 
 It needs moderngl, numpy and Pillow, and any OpenGL 4.5 (llvmpipe does). DIR/<view>_clean.png are the grounds; the views (tile, height of the

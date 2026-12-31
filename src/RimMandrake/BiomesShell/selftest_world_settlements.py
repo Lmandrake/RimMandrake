@@ -59,6 +59,7 @@ def load():
                               for d in ("src/RimUtinni/UtinniPatches/Textures/World", "src/RimMandrake/TerminalBiomes/Textures/World"))
     f["factions"] = "\n".join(sorted(GAME_FACTIONS | our_factions()))
     f["prove_zoom"] = read(os.path.join(HERE, "prove_world_zoom_live.py"))
+    f["bench"] = read(os.path.join(HERE, "bench_world_settlements.py"))
     return f
 
 
@@ -175,7 +176,8 @@ def k_one_stands_for_its_neighbours(k):
 
 
 def k_seals_apart(k):
-    """seals-apart-and-inside: no seal is ever pushed, so those that stand must be far enough from each other where they are."""
+    """seals-apart-and-inside: no seal is ever pushed, so those that stand must be far enough from each other where they are, and from the player's own,
+    which is 1.12 as large and is never left out."""
     bad, focal = [], SCREEN / 2 / math.tan(math.radians(10))
     for e, seen in zip(EYES, k["seen"]):
         flat = math.hypot(e[0], e[2])
@@ -184,11 +186,18 @@ def k_seals_apart(k):
         for h in HEIGHTS:
             if h < 186 or h >= 1000:                                    # closer the seals are only a hint over the towns; farther there are none
                 continue
-            size, spots = 0.037 * SCREEN * k["shrink"][h], []
-            for v in (TOWNS[i][1] for i in seen[h]):
-                deep = h - 100 * dot(v, e)
-                spots.append((100 * dot(v, east) / deep * focal, 100 * dot(v, north) / deep * focal))
-            spots = [p for p in spots if abs(p[0]) < 1.2 * SCREEN and abs(p[1]) < 0.55 * SCREEN]      # what a very wide window holds
+            size = 0.037 * SCREEN * k["shrink"][h]
+
+            def on_screen(places):
+                spots = []
+                for v in places:
+                    deep = h - 100 * dot(v, e)
+                    spots.append((100 * dot(v, east) / deep * focal, 100 * dot(v, north) / deep * focal))
+                return [p for p in spots if abs(p[0]) < 1.2 * SCREEN and abs(p[1]) < 0.55 * SCREEN]      # what a very wide window holds
+            spots = on_screen(TOWNS[i][1] for i in seen[h])
+            own = min([math.dist(a, b) for a in spots for b in on_screen(v for v in OWN if facing(v, e, h) > 0)] or [1e9])
+            if own < size * (1 + 1.12) / 2:                             # the two half widths
+                bad.append("at the height %d a seal of %.0f points stands %.0f from the player's own" % (h, size, own))
             near = min([math.dist(a, b) for n, a in enumerate(spots) for b in spots[:n]] or [1e9])
             if near < size * 1.08:
                 bad.append("at the height %d two seals of %.0f points stand %.0f apart" % (h, size, near))
@@ -525,15 +534,32 @@ def t_live_zoom_row(f):
     exec(compile(f["prove_zoom"], proof["__file__"], "exec"), proof)
 
     def walk(*steps):
-        return [{"way": "out", "height": h, "seals": len(o) + 1, "others": o} for h, o in steps]
+        return [{"way": "out", "height": h, "seals": len(o) + 1, "others": o, "width": 24.0 if o else 0, "planet": 1000.0} for h, o in steps]
+    over = 0                                                                  # the tile under the camera; the others stand straight below it, but for these two
+
+    def off(degrees):
+        return (math.sin(math.radians(degrees)), math.cos(math.radians(degrees)), 0.0)
+    vec = {t: off(0) for t in range(13)}
+    vec.update({98: off(60), 99: off(69)})                                    # well inside the rim at 600; over it at 600, wholly on the planet at 794
     said = (("seals that only go", walk((600, [1, 2, 3]), (700, [1, 2]), (1050, [])), True),
             ("the same count of another seal", walk((600, [1, 2, 3]), (700, [1, 4]), (1050, [])), False),
             ("10, 6 and 12 seals", walk((600, list(range(10))), (700, list(range(6))), (800, list(range(12))), (1050, [])), False),
-            ("a seal that comes below the whole globe", walk((300, [1]), (500, [1, 2]), (600, [1, 2]), (1050, [])), True))
-    bad = ["%s: the row says %s" % (what, "PASS" if not ok else "FAIL") for what, w, ok in said if proof["shrink_and_thin"](w, (0, 0))[1] is not ok]
-    if '"others": sorted(t for t, s in stand.items() if not s[0] and s[1] > 0.05),' not in f["prove_zoom"] or 'row("seals-shrink-and-thin", *shrink_and_thin(walk, ' not in f["prove_zoom"]:
+            ("a seal that comes below the whole globe", walk((300, [1]), (500, [1, 2]), (600, [1, 2]), (1050, [])), True),
+            ("a seal that the planet shows as it grows smaller", walk((600, [1, 2]), (794, [1, 99]), (1050, [])), True),
+            ("a seal that comes where the rim was far off", walk((600, [1, 2]), (794, [1, 98]), (1050, [])), False),
+            ("a seal that comes where no other stood", walk((600, []), (794, [1]), (1050, [])), False))
+    bad = ["%s: the row says %s" % (what, "PASS" if not ok else "FAIL") for what, w, ok in said if proof["shrink_and_thin"](w, (0, 0), vec, over)[1] is not ok]
+    if '"others": sorted(t for t, s in stand.items() if not s[0] and s[1] > 0.05),' not in f["prove_zoom"] or 'row("seals-shrink-and-thin", *shrink_and_thin(walk, ' not in f["prove_zoom"] \
+            or '"planet": float(re.search(r"planet=([\\d.]+)", said)[1])' not in f["prove_zoom"] or "worldgeom.Geometry(21872).vec, a.over))" not in f["prove_zoom"]:
         bad.append("the walk does not keep the seals of others, or the row is not read from them")
     return bad
+
+
+def t_bench_usage(f):
+    """Each option that the usage lines of the bench offer is one that it takes."""
+    usage = f["bench"].split('"""')[1].split("It needs")[0]
+    takes = set(re.findall(r'add_argument\("(--[\w-]+)"', f["bench"]))
+    return ["the bench offers %s and refuses it" % o for o in sorted(set(re.findall(r"--[\w-]+", usage)) - takes)]
 
 
 def t_dll_built_from_source():
@@ -552,6 +578,9 @@ def t_dll_built_from_source():
 
 MUTANTS = (  # (the check that must go red, file, old, new)
     (t_live_zoom_row, "prove_zoom", " and not back)", ")"),
+    (t_live_zoom_row, "prove_zoom", "1 - spot >= 1.2 * size", "1 - spot >= -9 * size"),
+    (t_live_zoom_row, "prove_zoom", "1 - spot >= 1.2 * size", "1 - spot >= 12 * size"),
+    (t_bench_usage, "bench", "[--hover view:Name ..]", "[--hover view:Name ..] [--crop N]"),
     (t_live_zoom_row, "prove_zoom", "if q[\"height\"] >= least and", "if False and"),
     (t_live_zoom_row, "prove_zoom", "\"others\": sorted(t for t, s", "\"others\": sorted(0 for t, s"),
     (t_every_settlement_is_seen, CODE, "if (!__result && Ours(worldObject)) __result = true;", ""),
@@ -648,6 +677,7 @@ KERNEL_MUTANTS = (  # (the check that must go red, file, old, new)
     (k_one_stands_for_its_neighbours, KERNEL, "ThinFrom = 180.0", "ThinFrom = 100.0"),
     (k_one_stands_for_its_neighbours, PLACES, "part[next] = near[next];", "part[next] = near[next] * (k % 9 == 3 ? 0.2 : 1.0);"),
     (k_seals_apart, KERNEL, "Widest = 0.7", "Widest = 0.05"),
+    (k_seals_apart, PLACES, "foreach (double[] t in towns) near[i]", "foreach (double[] t in new double[0][]) near[i]"),
     (k_seals_shrink_and_thin, KERNEL, "Wide(height) / Wide(FullSize)", "1.0"),
     (k_seals_shrink_and_thin, KERNEL, "Widest = 0.7", "Widest = 0.35"),
     (k_seals_shrink_and_thin, KERNEL, "FadeFrom = 820.0", "FadeFrom = 999.0"),
@@ -677,7 +707,7 @@ def main():
     on_kernel = (k_one_stands_for_its_neighbours, k_seals_apart, k_seals_shrink_and_thin, k_seals_only_go, k_one_join)
     checks = (t_every_settlement_is_seen, t_seals_apart_and_inside, t_seals_shrink_and_thin, t_one_height_one_view, t_one_join, t_others_stay, t_signs_beside_the_seals, t_lit_once, t_the_click_finds_the_picture, t_town_or_seal, t_dark_behind_the_hologram, t_own_is_marked,
               t_a_row_is_whole, t_the_shaders_are_whole, t_over_and_under, t_ships_on_and_switches,
-              t_the_hide_button_places_again, t_live_zoom_row)
+              t_the_hide_button_places_again, t_live_zoom_row, t_bench_usage)
     k = run(f, dotnet, where)
     bad = [(c.__name__, w) for c in on_kernel for w in c(k)] + [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
     if not bad:
