@@ -17,7 +17,7 @@ The user, 2026-12-31: "There need to be WAY more asteroids as well in their own 
 - Each rock is lit by the sun as an asteroid is: one side bright, one side dark. From the day side the ring is bright, from the night side it is dark stone in shining dust,
   and from the edge of day each rock is half and half.
 - The 40 asteroids of the line stand among the rubble. They are larger than every piece of it, they have the colours of their ores, they stand still while the rubble
-  drifts by, and each has a thin light round it in the colour of its ore: hardly seen from the day side, plain from the night side, where every rock is dark. Under
+  drifts by, and the light of the night on the stone of each has the colour of its ore: hardly seen from the day side, plain from the night side, where every rock is dark. Under
   the mouse the light is white and strong. The rubble gets none, and no click finds it.
 - The broken rings of the war are another thing: they are wide, flat and tilted, and begin farther out. The belt is narrow and stands upright over the terminator.
 - While the ground is viewed the belt is faint until the last stretch before the view from orbit, and it is gone when the camera is near the ground, so that it does not hide the towns at the edge of day.
@@ -69,7 +69,7 @@ wanted a belt, and a belt is scenery.
 - **far-gravel-thins-out.** From afar gravel does not shine as large as a rock.
 - **hidden-and-veiled.** Nothing of it is seen through the planet, and what stands before the globe can be made faint alone.
 - **each-kind-is-drawn.** Dust, gravel and rocks each stand in the one submesh that the game draws.
-- **a-flyable-one-stands-out.** While there is a belt, each asteroid that one can fly to has a thin light in the colour of its ore, strongest on its night side.
+- **a-flyable-one-stands-out.** While there is a belt, each asteroid that one can fly to takes more of the light of the night on its stone than the rubble does, in the colour of its ore.
 - **dll-built-from-source.** The committed DLL is built from these sources.
 - Live: **the-belt-is-there**, **each-kind-is-drawn**, **it-drifts**, **the-slider-acts**, **the-asteroids-stay-found**, **faint-over-the-ground** (close by) and the cost below.
 
@@ -99,6 +99,4 @@ The time of a whole frame in the game is UNMEASURED: the machine carried other g
 
 ## NOT SEEN IN THE GAME
 
-- The light of the asteroids on their night side at its last strength (`markNight` 0.95). It was seen at 0.60, where a fresh judge still called them hard to find on the
-  whole globe; the light under the mouse was seen at 1.00.
 - The two rows on the page of Mod Settings. The switch and the slider themselves were read by the bridge.

@@ -279,12 +279,12 @@ def t_each_kind_is_drawn(f):
 
 
 def t_a_flyable_one_stands_out(f):
-    """In the dark a dark asteroid lay unseen between dark rubble: each has a thin light in the colour of its ore, strongest on its night side, and only while there is rubble."""
+    """In the dark a dark asteroid lay unseen between dark rubble: the light of the night on each has the colour of its ore, and only while there is rubble."""
     g = f[ROCKS]
     day, night = (float(re.search(r"\b%s = ([\d.]+)f" % k, g)[1]) for k in ("markDay", "markNight"))
     mark = body(f, "static Color Mark(", ROCKS)
     ok = 0 < day <= 0.2 and 0.6 <= night <= 1.0 and "Mathf.Lerp(markNight, markDay, 0.5f + 0.5f * day)" in mark and "r.ore" in mark and \
-        "if (halo.a <= 0f && RM_BiomesSettings.asteroidBelt) halo = Mark(r, Vector3.Dot((eye - r.at).normalized, sun));" in g
+        "bool marked = halo.a <= 0f && RM_BiomesSettings.asteroidBelt;" in g and "if (marked) halo = Mark(r, Vector3.Dot((eye - r.at).normalized, sun));" in g and "(marked ? 4f : 0f)" in g
     return [] if ok else ["an asteroid that one can fly to is as dark as the rubble round it, or shines where there is none"]
 
 

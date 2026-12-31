@@ -27,8 +27,8 @@ namespace RimMandrake.Biomes
     {
         public static int queue = 3548;               // over the paper of a look (3546), under the marks of the game (3550) and the seals (3611)
         public static float lift = 0.055f;            // over the ground of a town (0.05), under the living effects (0.06)
-        public static float strength = 0.86f;
-        public static float lightGlow = 0.32f, darkGlow = 0.42f;       // the glow round dark ink, and round light ink
+        public static float strength = 0.94f;
+        public static float lightGlow = 0.55f, darkGlow = 0.72f;       // the glow round dark ink, and round light ink
         public static float plainHeight = 1.1f, plainGap = 0.38f;      // a region with no row: tile widths, letter heights
         public static string state = "not asked yet";
         public static float frameMs;

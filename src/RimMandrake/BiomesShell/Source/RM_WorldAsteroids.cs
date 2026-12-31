@@ -44,7 +44,7 @@ namespace RimMandrake.Biomes
         public static float leastPixels = 11.5f;                       // it is never drawn smaller than this, half its width, in points of the interface
         public static float mostPixels = 20f;                         // from the ground, where an asteroid is only a faint mark: half its width
         public static float leastClick = 15f;                         // half the width of the place that the mouse finds: that of a small icon of the game
-        public static float markDay = 0.10f, markNight = 0.95f;       // among the rubble of the belt each has a thin light in the colour of its ore: seen from its day side, from its night side
+        public static float markDay = 0.10f, markNight = 0.95f;       // among the rubble of the belt the light of the night on each has the colour of its ore: seen from its day side, from its night side
         public static float turnSeconds = 420f;                       // one that has left the line turns once in this time
         public static int queue = 3705;                               // over the rings (3545) and the clouds of the game (3700): they lie far under an asteroid
 
@@ -270,15 +270,16 @@ namespace RimMandrake.Biomes
                 if (near < 1f) size = Mathf.Lerp(Mathf.Min(size, mostPixels * Prefs.UIScale * r.depth / focal), size, near);
                 r.half = size * focal / r.depth;
                 Color halo = Halo(r.o, targeter, search);
-                if (halo.a <= 0f && RM_BiomesSettings.asteroidBelt) halo = Mark(r, Vector3.Dot((eye - r.at).normalized, sun));
+                bool marked = halo.a <= 0f && RM_BiomesSettings.asteroidBelt;
+                if (marked) halo = Mark(r, Vector3.Dot((eye - r.at).normalized, sun));
                 Quaternion q = r.loose ? Quaternion.AngleAxis(clock / turnSeconds * 360f % 360f, r.axis) * r.turn : r.turn;
                 if (q.w < 0f) q = new Quaternion(-q.x, -q.y, -q.z, -q.w);
-                float reach = size * (halo.a > 0f ? 1.76f : 1.10f);
+                float reach = size * (halo.a > 0f && !marked ? 1.76f : 1.10f);
                 int at = V.Count;
                 var ball = new Vector4(r.at.x, r.at.y, r.at.z, size);
                 var turn = new Vector4(q.x, q.y, q.z, show);
                 var stone = new Vector4(r.stone.r, r.stone.g, r.stone.b, r.shape + r.shine * 0.8f);          // the fraction carries the shine: under 1
-                var ore = new Vector4(r.ore.r, r.ore.g, r.ore.b, r.much * 0.98f + (r.lamp ? 2f : 0f));
+                var ore = new Vector4(r.ore.r, r.ore.g, r.ore.b, r.much * 0.98f + (r.lamp ? 2f : 0f) + (marked ? 4f : 0f));
                 for (int k = 0; k < 4; k++)
                 {
                     V.Add(r.at + (right * (k == 0 || k == 3 ? -1f : 1f) + up * (k < 2 ? -1f : 1f)) * reach);
@@ -305,7 +306,7 @@ namespace RimMandrake.Biomes
             return o == under ? new Color(0.80f, 0.90f, 1f, 1f) : Color.clear;
         }
 
-        // Dark rubble lies round a dark rock: this light says which one can be flown to.
+        // Dark rubble lies round a dark rock: this light on its stone says which one can be flown to. Round it, as a halo, it looked like an empty ring.
         static Color Mark(Rock r, float day)
         {
             Color c = Color.Lerp(r.ore, Color.white, 0.35f);

@@ -754,6 +754,7 @@ KERNEL_MUTANTS = (
     (t_steps_beside_a_sign, "i < lines.Length && most < 1.0", "i < 1 && most < 1.0"),
     (t_steps_beside_a_sign, "if (s > most) { most = s; which = i; best = at; }", "{ most = s; which = i; best = at; }"),
     (t_steps_beside_a_sign, "marks[m].Length > 3 ? reach + marks[m][3] : reach", "reach"),
+    (t_fades_at_the_edge_and_on_marks, '                bow.At(at + w / 2.0, aPlace, aAlong, aUp);\n                for (int m = 0; m < count; m++)', '                bow.At(at + w / 2.0, aPlace, aAlong, aUp);\n                for (int m = 0; i % 2 == 0 && m < count; m++)'),
     (t_steps_beside_a_sign, "place[i] * Math.Cos(way) + up[i] * Math.Sin(way)", "place[i]"),
     (t_fades_at_the_edge_and_on_marks, "SealShare = 0.020", "SealShare = 0.0"),
     (t_fades_at_the_edge_and_on_marks, "=> Smooth(TooSmall, Readable, points);", "=> 1.0;"),

@@ -124,9 +124,9 @@ namespace RimMandrake.Biomes
         static double Free(Bow bow, double[] widths, double height, double gap, double start, double[][] marks, int count, double reach, double enough)
         {
             double least = 1.0, at = start;
-            for (int i = 0; i < widths.Length; i++)
+            for (int i = 0; i < 2 * widths.Length - 1; i++)                          // each letter, and the middle of each gap: a sign between two letters reads as a letter
             {
-                double w = widths[i] * height;
+                double w = i % 2 == 0 ? widths[i / 2] * height : gap;
                 bow.At(at + w / 2.0, aPlace, aAlong, aUp);
                 for (int m = 0; m < count; m++)
                 {
@@ -134,7 +134,7 @@ namespace RimMandrake.Biomes
                     least = Math.Min(least, ByMark(Math.Sqrt(dx * dx + dy * dy + dz * dz), marks[m].Length > 3 ? reach + marks[m][3] : reach));
                 }
                 if (least <= enough) return least;
-                at += w + gap;
+                at += w;
             }
             return least;
         }

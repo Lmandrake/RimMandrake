@@ -278,6 +278,9 @@ BARS = (  # (reading, what must hold, what is wrong when it does not)
     ("seen_through_the_planet", lambda v: v < 0.005, "a rock is seen through the planet"),
     ("past_the_edge", lambda v: v < 0.01, "there is a line or a glow round a rock that nobody chose"),
     ("halo", lambda v: v > 0.015, "a chosen rock has no light round it"),
+    ("night_one_side", lambda v: v > 1.5, "from the night side a rock has no lit side: it looks like a hole, or like an empty ring"),
+    ("marked_lighter", lambda v: v > 1.12, "a rock that can be flown to is as dark as the rubble round it"),
+    ("marked_past_the_edge", lambda v: v < 0.01, "a rock that can be flown to has a ring of light round it: it looks like an empty ring"),
     ("least_unlike", lambda v: v > 0.04, "two of the shapes look alike"),
 )
 
@@ -320,6 +323,10 @@ def t_no_outline(v):
     return held(v, "past_the_edge", "halo")
 
 
+def t_solid_at_night(v):
+    return held(v, "night_one_side", "marked_lighter", "marked_past_the_edge")
+
+
 def t_no_two_alike(v):
     return held(v, "least_unlike")
 
@@ -328,13 +335,16 @@ LIGHT_MUTANTS = (  # (reading that must go red, old, new)
     ("lean_free", "sun = -normalize(", "sun = normalize("),
     ("lean_turned_camera", "s = turnBack(sun, turn);", "s = turnBack(vec3(0.0, 0.0, 1.0) * r, turn);"),
     ("dark", "* below + vec3(0.0100, 0.0128, 0.0175)", "* below + vec3(0.25)"),
-    ("dark", "* below + vec3(0.0100, 0.0128, 0.0175)", "* below * 0.0"),
+    ("dark", "light *= 0.80;", "light *= 0.02;"),
     ("full", "vec3(3.10, 2.92, 2.66)", "vec3(0.6)"),
     ("specks_past_the_shadow_edge", "if (open > 0.0)", "if (false)"),
     ("behind_the_planet", "max(smoothstep(0.975, 1.035, off), step(0.0, day))", "1.0"),
     ("seen_through_the_planet", "if (along > toMid)", "if (false)"),
     ("past_the_edge", "    light *= whole;", "    light *= whole; light += (1.0 - whole) * exp(-away / 0.1) * 0.2;"),
-    ("halo", "if (vHalo.a > 0.003)", "if (false)"),
+    ("halo", "vHalo.a > 0.003 &&", "false &&"),
+    ("night_one_side", "side = smoothstep(-0.15, 0.95, dot(n, glowWay));", "side = 0.7;"),
+    ("marked_lighter", "float mark = step(4.0, vOre.w) * vHalo.a;", "float mark = 0.0;"),
+    ("marked_past_the_edge", " && vOre.w < 4.0)", ")"),
     ("least_unlike", "which = floor(vStone.w)", "which = 0.0"),
 )
 
@@ -388,7 +398,7 @@ def main():
         print("UNMEASURED t_octahedral_seams: no Python with numpy, scipy and Pillow")
     else:
         bad += [("t_octahedral_seams", w) for w in t_octahedral_seams(bake_python)]
-    of_light = (t_lit_side_to_the_sun, t_dark_side_is_dark, t_shadow_of_the_planet, t_behind_the_planet_is_hidden, t_no_outline, t_no_two_alike)
+    of_light = (t_lit_side_to_the_sun, t_dark_side_is_dark, t_shadow_of_the_planet, t_behind_the_planet_is_hidden, t_no_outline, t_solid_at_night, t_no_two_alike)
     readings = None
     if not python or not os.path.exists(os.path.join(SHEETS, "Shape.png")):
         print("UNMEASURED %s: %s; every other check counts" % (", ".join(c.__name__ for c in of_light),
