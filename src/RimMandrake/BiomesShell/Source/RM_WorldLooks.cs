@@ -443,7 +443,7 @@ namespace RimMandrake.Biomes
             foreach (Sheet sh in sheets.Values) sh.Close();
 
             string sea = BuildSea(g, look, charts, tris, mine);
-            string forms = BuildForms(g, look, grounds, mine) + BuildSummits(g, look, mine);
+            string forms = BuildForms(g, look, grounds, high, hills, mountains, mine) + BuildSummits(g, look, mine);
             string paths = RM_WorldLookPaths.Build(g, mine);
             string paper = BuildPaper(g, look, charts, tris, mine), names = RM_WorldLookNames.Read(g);
             drawnSignature = Signature(layer.planetLayer);
@@ -632,11 +632,35 @@ namespace RimMandrake.Biomes
         }
 
         // ---------------------------------------------------------------- landforms: one picture for one landmark
-        static string BuildForms(Globe g, RM_WorldLookTable.Look look, Dictionary<BiomeDef, Ground> grounds, List<LayerSubMesh> mine)
+        /// <summary>The mean colour of the land of a tile as RM_WorldLookGround.frag.glsl shows it, before its grade: the ground of its biome, the rock of its hills
+        /// over that, thin snow over both. A form takes this colour, or it lies on cold rock as a patch of sand.</summary>
+        static Color LandAt(Ground b, Vector4 high, RM_WorldLookTable.Look look, Picture hills, Picture mountains)
+        {
+            RM_WorldLookTable.Node r = look["relief"], w = look["snow"];
+            Color c = b.shown;
+            float slab = 0f;
+            for (int k = 0; k < 2; k++)
+            {
+                float amount = k == 0 ? high.x : high.y, bare = look[k == 0 ? "hills" : "mountains"].Num("bareInWoods");
+                float[] mean = (k == 0 ? hills : mountains).stats.mean;
+                Vector4 tone = k == 0 ? b.hillTone : b.mountainTone;
+                float al = Step(r.Num("start"), r.Num("full"), amount) * r.Num("strength") * Step(0.40f, 0.72f, amount) * (1f - b.kind.y * (1f - bare * Step(0.75f, 1.15f, amount * 0.85f)));
+                c = Color.Lerp(c, new Color(mean[0] * tone.x, mean[1] * tone.y, mean[2] * tone.z), al);
+                slab = Mathf.Lerp(slab, 1f, al);
+            }
+            if (high.w <= 0f || RM_BiomesSettings.worldThinSnow <= 0f) return c;
+            float where = Step(w.Num("bare") - 0.3f, w.Num("bare") + 0.3f, 0.5f + 0.45f * (Mathf.Sqrt(high.w) - 1f) + 0.16f * (RM_BiomesSettings.worldThinSnow - 1f));
+            float[] snow = w.Colour("colour");
+            return Color.Lerp(c, new Color(snow[0], snow[1], snow[2]), Mathf.Lerp(0.5f * w.Num("flat"), 0.25f, slab) * where * w.Num("cover") * RM_BiomesSettings.worldThinSnow);
+        }
+
+        static float Step(float from, float to, float x) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(from, to, x));
+
+        static string BuildForms(Globe g, RM_WorldLookTable.Look look, Dictionary<BiomeDef, Ground> grounds, Vector4[] high, Picture hills, Picture mountains, List<LayerSubMesh> mine)
         {
             if (Find.World?.landmarks?.landmarks == null) return "no landmarks";
             RM_WorldLookTable.Node f = look["landforms"];
-            float size = f.Num("size"), strength = f.Num("strength"), blend = f.Num("blend"), tint = f.Num("tint");
+            float size = f.Num("size"), strength = f.Num("strength"), blend = f.Num("blend"), land = f.Num("land"), tint = f.Num("tint");
             int grid = Table.grid, n = 0, without = 0;
             var sheets = new Dictionary<string, Sheet>();
             foreach (KeyValuePair<PlanetTile, Landmark> kv in RM_KnownPlaces.ShownAll(Find.World.landmarks))
@@ -681,7 +705,7 @@ namespace RimMandrake.Biomes
                 }
                 float half = g.tile * size * big * 0.5f, inset = 0.01f;
                 int cx = form.cell % grid, cy = form.cell / grid;
-                Color ground = !g.sea[t] ? grounds[g.biome[t]].shown : new Color(0.5f, 0.5f, 0.45f);
+                Color ground = !g.sea[t] ? LandAt(grounds[g.biome[t]], high[t], look, hills, mountains) : new Color(0.5f, 0.5f, 0.45f);
                 int at = sh.v.Count;
                 for (int k = 0; k < 4; k++)
                 {
@@ -690,7 +714,7 @@ namespace RimMandrake.Biomes
                     sh.v.Add((mid + (e1 * sx + e2 * sy) * half) * (g.radius + formLift));
                     sh.c.Add(ground);
                     sh.a.Add(new Vector4((cx + Mathf.Lerp(inset, 1f - inset, u)) / grid, (cy + Mathf.Lerp(inset, 1f - inset, v)) / grid, p.stats.cellLight[form.cell], strength));
-                    sh.b.Add(new Vector4(form.ownColour ? 0f : blend, form.ownColour ? 0f : tint, 0f, 0f));
+                    sh.b.Add(new Vector4(form.ownColour ? 0f : form.land ? land : blend, form.ownColour ? 0f : tint, 0f, 0f));
                 }
                 sh.t.Add(at); sh.t.Add(at + 1); sh.t.Add(at + 2); sh.t.Add(at); sh.t.Add(at + 2); sh.t.Add(at + 3);
                 n++;
@@ -702,36 +726,11 @@ namespace RimMandrake.Biomes
         // ---------------------------------------------------------------- the one tallest mountain
         // A tile at least <summit from> metres high is no range among ranges: it carries one great mountain, with a shadow that shows its height.
         // Unlike a landform it does not fade out from orbit. atX, atY: the place of the tile on the picture, from its left and its top edge.
-        // From the camera height growFrom upward it grows with the distance, to growMost times its size, so that it stays a point on the whole globe.
-        // It grows from its west foot, away from the mark of the town in its lee, and it bends with the planet.
-        const int SummitCells = 24;                  // a net, and a fine one: a wide flat cell sinks under the round ground, and at 8 cells the ground showed through it from orbit
-        static Mesh summitMesh;
-        static readonly List<Vector3> summitFeet = new List<Vector3>(), summitArms = new List<Vector3>(), summitCorners = new List<Vector3>();
-        static float summitGrown, summitGrowFrom, summitGrowMost, summitRadius;
-
-        /// <summary>How many times its own size the mountain is drawn. The height of the camera counts from the middle of the planet.</summary>
-        public static float SummitGrowth(float height, float ground, float from, float most) => Mathf.Clamp((height - ground) / Mathf.Max(from - ground, 1f), 1f, most);
-
-        static void SummitPrefix()
-        {
-            if (summitMesh == null || summitFeet.Count == 0) return;
-            float grown = SummitGrowth(Find.WorldCameraDriver.altitude, summitRadius, summitGrowFrom, summitGrowMost);
-            if (Mathf.Abs(grown - summitGrown) < 0.002f) return;
-            summitGrown = grown;
-            SummitPlaces(grown);
-            summitMesh.SetVertices(summitCorners);
-            summitMesh.RecalculateBounds();
-        }
-
-        static void SummitPlaces(float grown)
-        {
-            summitCorners.Clear();
-            for (int i = 0; i < summitFeet.Count; i++) summitCorners.Add((summitFeet[i] + summitArms[i] * grown).normalized * summitRadius);
-        }
+        // It keeps its place and its size on the planet at every height of the camera. It bends with the planet.
+        const int SummitCells = 8;                   // a net: one flat square would sink under the round ground
 
         static string BuildSummits(Globe g, RM_WorldLookTable.Look look, List<LayerSubMesh> mine)
         {
-            summitMesh = null; summitFeet.Clear(); summitArms.Clear(); summitGrown = 1f;
             if (!look.Has("summit")) return "";
             RM_WorldLookTable.Node f = look["summit"];
             float from = f.Num("from"), size = f.Num("size") * g.tile, strength = f.Num("strength"), atX = f.Num("atX"), atY = f.Num("atY");
@@ -748,12 +747,11 @@ namespace RimMandrake.Biomes
             foreach (int t in tops)
             {
                 g.Frame(g.at[t], out Vector3 east, out Vector3 north);
-                int at = summitFeet.Count;
+                int at = sh.v.Count;
                 for (int y = 0; y <= SummitCells; y++) for (int x = 0; x <= SummitCells; x++)
                 {
                     float u = Mathf.Lerp(0.003f, 0.997f, x / (float)SummitCells), v = Mathf.Lerp(0.003f, 0.997f, y / (float)SummitCells);   // the top row of a picture stands at v = 0
-                    summitFeet.Add(g.at[t] - east * atX * size);
-                    summitArms.Add((east * u + north * (atY - v)) * size);
+                    sh.v.Add((g.at[t] + (east * (u - atX) + north * (atY - v)) * size).normalized * (g.radius + summitLift));
                     sh.c.Add(Color.white);
                     sh.a.Add(new Vector4(u, v, 0.5f, strength));
                     sh.b.Add(Vector4.zero);          // it keeps its own colours
@@ -762,11 +760,7 @@ namespace RimMandrake.Biomes
                     sh.t.Add(c); sh.t.Add(c + 1); sh.t.Add(d + 1); sh.t.Add(c); sh.t.Add(d + 1); sh.t.Add(d);
                 }
             }
-            summitRadius = g.radius + summitLift;
-            SummitPlaces(1f);
-            sh.v.AddRange(summitCorners);
             sh.Close();
-            summitMesh = mine[mine.Count - 1].mesh; summitGrowFrom = f.Num("growFrom"); summitGrowMost = f.Num("growMost");
             return ", " + tops.Count + (tops.Count == 1 ? " summit" : " summits");
         }
 
@@ -780,7 +774,15 @@ namespace RimMandrake.Biomes
         {
             foreach (Type t in new[] { typeof(WorldDrawLayer_Hills), typeof(WorldDrawLayer_Roads), typeof(WorldDrawLayer_Rivers), typeof(WorldDrawLayer_Landmarks) })
                 h.Patch(AccessTools.Method(t, "Regenerate"), postfix: new HarmonyMethod(typeof(RM_WorldLooks), nameof(StandDownPostfix)) { priority = Priority.Last });
-            h.Patch(AccessTools.Method(typeof(WorldRenderer), nameof(WorldRenderer.DrawWorldLayers)), prefix: new HarmonyMethod(typeof(RM_WorldLooks), nameof(SummitPrefix)));
+            h.Patch(AccessTools.Method(typeof(WorldDrawLayer_Landmarks), "DrawStandard"), prefix: new HarmonyMethod(typeof(RM_WorldLooks), nameof(DrawStandardPrefix)));
+        }
+
+        // Landmarks share icons: the game draws all that have the same icon in one mesh. So the icon is left out for each landmark that has a form of its own,
+        // and not for a mesh: with one landmark without a form among them, the old icon lay under every painted chasm (the user, 2026-12-31: "cartoonish black/white blocks").
+        static bool DrawStandardPrefix(Landmark landmark, WorldDrawLayer_Landmarks __instance)
+        {
+            PlanetLayer on = __instance.planetLayer;
+            return on == null || !on.IsRootSurface || landmark?.def == null || Chosen() == null || !Draws(landmark.def);
         }
 
         static void StandDownPostfix(ref IEnumerable __result, WorldDrawLayer __instance)
@@ -793,18 +795,38 @@ namespace RimMandrake.Biomes
         {
             foreach (object o in inner) yield return o;
             if (layer.planetLayer == null || !layer.planetLayer.IsRootSurface || Chosen() == null) yield break;
-            HashSet<Material> kept = null;
-            if (layer is WorldDrawLayer_Landmarks)
-            {
-                kept = new HashSet<Material>();
-                foreach (LandmarkDef d in DefDatabase<LandmarkDef>.AllDefsListForReading)
-                    if (d.drawType == LandmarkDef.LandmarkDrawType.Standard && !Draws(d)) kept.Add(d.Material);
-            }
-            foreach (LayerSubMesh sm in (List<LayerSubMesh>)SubMeshesField.GetValue(layer))
-                if (kept == null || !kept.Contains(sm.material)) sm.finalized = false;
+            if (!(layer is WorldDrawLayer_Landmarks))                 // DrawStandardPrefix chooses among the landmarks one by one
+                foreach (LayerSubMesh sm in (List<LayerSubMesh>)SubMeshesField.GetValue(layer)) sm.finalized = false;
             // a road, a river or a landmark that came or went while the game runs: our own meshes are old
             if (picturesOf != null && !(layer is WorldDrawLayer_Hills) && Signature(layer.planetLayer) != drawnSignature)
                 Find.World.renderer.SetDirty<WorldDrawLayer_Terrain>(layer.planetLayer);
+        }
+
+        /// <summary>For the bridge: how many landmarks of the planet lie under an icon of the game, those that have a form of the chosen look too, and the kinds of
+        /// landmark that have no form. Read from the meshes that are drawn, so it says what shows and not what was meant.</summary>
+        public static string IconsLeft()
+        {
+            var layer = Find.World.renderer.AllDrawLayers.OfType<WorldDrawLayer_Landmarks>().FirstOrDefault(l => l.planetLayer != null && l.planetLayer.IsRootSurface);
+            if (layer == null) return "no landmark layer";
+            var at = new HashSet<Vector3Int>();
+            Vector3Int Cell(Vector3 p) { p = p.normalized * 4000f; return new Vector3Int(Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.y), Mathf.RoundToInt(p.z)); }
+            foreach (LayerSubMesh sm in (List<LayerSubMesh>)SubMeshesField.GetValue(layer))
+                for (int q = 0; sm.finalized && q + 3 < sm.verts.Count; q += 4) at.Add(Cell(sm.verts[q] + sm.verts[q + 1] + sm.verts[q + 2] + sm.verts[q + 3]));
+            int left = 0, twice = 0;
+            var kinds = new HashSet<string>();
+            WorldLandmarks all = Find.World.landmarks;
+            foreach (KeyValuePair<PlanetTile, Landmark> kv in RM_KnownPlaces.ShownAll(all))
+            {
+                if (kv.Key.Layer != layer.planetLayer || kv.Value?.def == null) continue;
+                Vector3Int c = Cell(layer.planetLayer.GetTileCenter(kv.Key));
+                bool here = false;
+                for (int x = -1; x < 2; x++) for (int y = -1; y < 2; y++) for (int z = -1; z < 2; z++) here |= at.Contains(c + new Vector3Int(x, y, z));
+                if (!here) continue;
+                left++;
+                if (Draws(kv.Value.def)) twice++; else kinds.Add(kv.Value.def.defName);
+            }
+            return "icons=" + left + " under_a_form=" + twice + " of kinds without a form: " + string.Join(",", kinds.OrderBy(k => k)) + " | loaded kinds without a form: "
+                + string.Join(",", DefDatabase<LandmarkDef>.AllDefsListForReading.Where(d => !Draws(d)).Select(d => d.defName + (d.drawType == LandmarkDef.LandmarkDrawType.Standard ? "" : "(mask)")));
         }
 
         /// <summary>One number for every road, river and landmark of the planet.</summary>

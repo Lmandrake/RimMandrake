@@ -56,7 +56,7 @@ namespace RimMandrake.Biomes
         {
             public string sheet;
             public int cell;
-            public bool ownColour, coast;
+            public bool ownColour, coast, land;    // land = it is made of the ground it lies on
         }
 
         public readonly List<Look> looks = new List<Look>();
@@ -104,7 +104,8 @@ namespace RimMandrake.Biomes
                 string def = n.Attributes["landmark"].Value;
                 if (!t.forms.TryGetValue(def, out List<Form> list)) t.forms[def] = list = new List<Form>();
                 list.Add(new Form { sheet = n.Attributes["sheet"].Value, cell = int.Parse(n.Attributes["cell"].Value, CultureInfo.InvariantCulture),
-                    ownColour = n.Attributes["own"].Value == "true", coast = n.Attributes["coast"].Value == "true" });
+                    ownColour = n.Attributes["own"].Value == "true", coast = n.Attributes["coast"].Value == "true",
+                    land = n.Attributes["land"].Value == "true" });
             }
             return t;
         }

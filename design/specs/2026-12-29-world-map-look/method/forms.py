@@ -12,6 +12,9 @@ SHEETS = {k: v.split() for k, v in SHEETS.items()}
 WHERE = {f: (s, i) for s, fs in SHEETS.items() for i, f in enumerate(fs)}
 # forms of open water keep their own colour; every other form takes a share of the colour of the ground under it
 WATER = set('lake reed_ponds sinkhole_lakes crescent_lake three_ponds pool_crooked pool_round pool_forked pool_ledge pool_chain pool_islands pool_hidden bay harbor islet archipelago toxic_lake sulfur_lake tar_lakes relict_delta hot_springs contaminated_reservoir crater_lake magma_quagmire lava_crater lava_lake'.split())
+# forms whose own colours say what they are (a vent, red sand, white salt, ice): they take a small share of the colour of the land. Every other form is
+# made of the land it lies on, or half buried in it: it takes nearly all of its colour, or it lies there as a patch of sand on grey ice
+COLOURED = set('heat_vent smoke_vent tox_vent red_desert salt_plain dry_lake_salt flesh_pits ice_dunes frozen_ruins sarlacc dead_sarlacc gaping_doom infested_settlement cactus_fields'.split())
 # forms that lie on the coast: the drawing code turns the bottom edge of the cell to the sea
 COAST = set('bay harbor gravel_beach'.split())
 LANDMARKS = {   # most frequent first; the numbers are the tiles of the user's planet on Dec 29 2026
@@ -31,14 +34,25 @@ LANDMARKS = {   # most frequent first; the numbers are the tiles of the user's p
  'RM_Landmark_Uplink': 'complex', 'RM_Landmark_JunkField': 'abandoned_colony', 'RM_Landmark_RichLode': 'jagged_a jagged_b', 'RM_Landmark_GiantBones': 'dunes', 'RM_Landmark_IslandHarbor': 'harbor',
  'VEE_RedDesert': 'red_desert', 'AbandonedColonyOutlander': 'abandoned_colony', 'Basin': 'basin', 'LavaCrater': 'lava_crater', 'LavaLake': 'lava_lake',
  'RUT_GapingDoom': 'gaping_doom', 'VEE_CraterLake': 'crater_lake', 'VEE_ResurgentCaldera': 'lava_crater', 'VEE_ToxicCrater': 'toxic_lake',
+ # kinds of the game that had no form and showed the flat icon of the game
+ 'Lake': 'lake crescent_lake', 'LakeWithIsland': 'pool_islands', 'LakeWithIslands': 'pool_islands', 'Pond': 'pool_round three_ponds', 'Wetland': 'reed_ponds', 'LavaFlow': 'lava_lake',
+ 'Cove': 'bay', 'Fjord': 'harbor',
+ # our own places that had none (the Conductor, 2026-12-31: no flat old icon on any look but Today)
+ 'RUT_Lightfall': 'chasm', 'RUT_ShadowedOverhang': 'chasm gorge', 'RUT_LightlessSink': 'hollow', 'RUT_ColdLavaTube': 'cave_a cave_b', 'RUT_AshfallSpire': 'jagged_a',
+ 'RUT_Slough_GelatinousBreach': 'flesh_pits', 'RM_Geo_BlackStair': 'cliffs_a cliffs_b', 'RM_Geo_SaltKnolls': 'jagged_b', 'RM_Geo_StarfallRim': 'crater', 'RM_Geo_Hullbed': 'complex',
+ 'RM_Geo_ChalkStep': 'cliffs_a', 'RM_Geo_ColdstoneShield': 'crevasse',
 }
+# the features of our own TileFeatures mod look as those of the mod they stand for
+for _ours in ('Cenotes DryRiver JaggedRocks GravelBeach SerpentineCanyons MeteorCrater SaltPlains PebbleDunes DustBowl StagnantRivulet QuicksandDunes RockRidge SulfuricLake FleshPits '
+              'AlluvialFan CactusFields StoneForest RelictDelta ContaminatedReservoir RedDesert CraterLake ResurgentCaldera ToxicCrater').split():
+    LANDMARKS['RM_' + _ours] = LANDMARKS['VEE_' + _ours]
 LANDMARKS = {k: v.split() for k, v in LANDMARKS.items()}
 
 def table():
     return {'_doc': 'The landform sheets of every look: Textures/World/Looks/<Look>/Landforms/<sheet>. One layout for all looks. grid = cells on a side; '
             'cell counts from 0, left to right, then top to bottom, as the picture is seen. Written by method/forms.py; do not edit by hand.',
             'grid': 4, 'cell_px': 512, 'sheets': list(SHEETS),
-            'landmarks': {k: [{'sheet': WHERE[f][0], 'cell': WHERE[f][1], 'form': f, 'keeps_own_colour': f in WATER, 'coast': f in COAST} for f in v] for k, v in LANDMARKS.items()}}
+            'landmarks': {k: [{'sheet': WHERE[f][0], 'cell': WHERE[f][1], 'form': f, 'keeps_own_colour': f in WATER, 'coast': f in COAST, 'made_of_land': f not in WATER and f not in COLOURED} for f in v] for k, v in LANDMARKS.items()}}
 if __name__ == '__main__':
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'landform_sheets.json')
     json.dump(table(), open(p, 'w'), indent=1); print(len(LANDMARKS), 'landmarks', len(WHERE), 'cells ->', os.path.normpath(p))

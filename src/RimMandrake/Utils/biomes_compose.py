@@ -660,7 +660,7 @@ def landforms_xml(path):
             if c["sheet"] not in d["sheets"] or not 0 <= c["cell"] < d["grid"] ** 2:
                 raise ComposeError("%s: %s has a cell that no sheet holds: %s" % (os.path.basename(path), name, c))
             ET.SubElement(root, "form", {"landmark": name, "sheet": c["sheet"], "cell": str(c["cell"]),
-                                         "own": str(bool(c["keeps_own_colour"])).lower(), "coast": str(bool(c["coast"])).lower()})
+                                         "own": str(bool(c["keeps_own_colour"])).lower(), "coast": str(bool(c["coast"])).lower(), "land": str(bool(c["made_of_land"])).lower()})
     return root
 
 

@@ -14,7 +14,7 @@ The files stand under `src/RimMandrake/BiomesShell/Textures/World/Looks/<Look>/`
 - The size of one repeat, in tile widths, is in `src/RimMandrake/BiomesShell/WorldLooks/looks.xml`; `method/looks.py` holds the numbers of the offline pictures only.
 - A form fills 320 of the 512 px of its cell, centred.
 - The ranges of Low sun are those of the first trial: the live judge took them over two new versions. They are mirrored mosaics, so a pattern shows when many repeats are in view.
-- In `landform_sheets.json`, `keeps_own_colour` marks open water and lava: draw the form with no tint. `coast` marks a form whose bottom edge looks to the sea.
+- In `landform_sheets.json`, `keeps_own_colour` marks open water and lava: draw the form with no tint. `made_of_land` marks a form of bare stone or sand: it takes the colour of its tile. `coast` marks a form whose bottom edge looks to the sea.
 - The layout of the sheets never changes, and no cell stands empty for long: a form that is not drawn yet borrows the nearest drawn form or is clear. `python3 method/atlas.py` prints which.
 
 ## Why DDS

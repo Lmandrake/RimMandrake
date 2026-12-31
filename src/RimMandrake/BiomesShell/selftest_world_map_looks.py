@@ -249,15 +249,32 @@ def t_one_mountain_stands_over_all(f):
     roads = [int(x) for x in re.findall(r"roadQueue = (\d+)", bare(f[PATHS]))]
     if not roads or not max(q.get("formQueue", 9999), roads[0] + 1) < q.get("summitQueue", 0) < q.get("paperQueue", 0):
         bad.append("another picture of the ground, or a road, lies over the mountain")
-    if not (125 < float(s.get("growFrom", 0)) < 600 and 2 <= float(s.get("growMost", 0)) <= 5):
-        bad.append("from orbit the mountain is no visible point, or it covers the lands beside it")
     # half the diagonal of a cell, squared, over twice the radius: how deep the middle of a flat cell sinks under a planet of radius 100
     cells, lift = re.search(r"const int SummitCells = (\d+)", cs), re.search(r"summitLift = ([0-9.]+)f", cs)
-    cell = float(s.get("size")) * float(s.get("growMost", 0)) * 2.41 / int(cells.group(1)) if cells else 99.0
+    cell = float(s.get("size")) * 2.41 / int(cells.group(1)) if cells else 99.0
     if not lift or cell * cell / 400 > float(lift.group(1)) / 3:
         bad.append("from orbit the ground shows through the mountain: its cells are too wide")
-    if "nameof(SummitPrefix)" not in cs or "Mathf.Clamp((height - ground) / Mathf.Max(from - ground, 1f), 1f, most)" not in cs:
-        bad.append("the mountain does not grow with the distance of the camera")
+    return bad
+
+
+def t_the_mountain_keeps_its_size(f):
+    """Its size on the planet is one number of the look, and no frame touches its mesh again: at every height of the camera it is as large on the planet."""
+    bad, cs = [], bare(f[LOOKS])
+    for k in looks(f):
+        s = k.find("summit")
+        if s is None:
+            continue
+        more = set(s.attrib) - {"from", "size", "atX", "atY", "strength", "gain"}
+        if more:
+            bad.append("<summit> of %s has a number that the build does not use: %s" % (k.get("key"), ", ".join(sorted(more))))
+        if float(s.get("size")) > 4.4:            # 4.4 tiles are a twentieth of the globe from side to side, and the picture is a third empty
+            bad.append("the mountain of %s is a large part of the whole globe" % k.get("key"))
+    body = cs.split("static string BuildSummits(")[-1].split("\n        }\n")[0]
+    if re.search(r"altitude|WorldCamera", body):
+        bad.append("the camera decides the size of the mountain")
+    outside = cs.replace(body, "")
+    if re.search(r"summitMesh|SummitGrowth|SummitPrefix|SummitPlaces", outside):
+        bad.append("the mesh of the mountain is changed after it is built")
     return bad
 
 
@@ -461,8 +478,8 @@ def t_landforms_are_the_sheets(f):
             return ["the mod ships %s" % have]
         root = ET.parse(os.path.join(out, "landforms.xml")).getroot()
     d = json.loads(f["sheets"])
-    want = sorted((k, c["sheet"], c["cell"], c["keeps_own_colour"], c["coast"]) for k, v in d["landmarks"].items() for c in v)
-    got = sorted((e.get("landmark"), e.get("sheet"), int(e.get("cell")), e.get("own") == "true", e.get("coast") == "true") for e in root.findall("form"))
+    want = sorted((k, c["sheet"], c["cell"], c["keeps_own_colour"], c["coast"], c["made_of_land"]) for k, v in d["landmarks"].items() for c in v)
+    got = sorted((e.get("landmark"), e.get("sheet"), int(e.get("cell")), e.get("own") == "true", e.get("coast") == "true", e.get("land") == "true") for e in root.findall("form"))
     bad = [] if want == got and want and int(root.get("grid")) == d["grid"] else ["landforms.xml is not landform_sheets.json"]
     for look in os.listdir(PICS) if os.path.isdir(PICS) else ():
         for s in {w[1] for w in want}:
@@ -606,6 +623,116 @@ def run_pure(f, program, name, extra=None):
         return r.stdout.strip() if r.returncode == 0 else "failed: " + (r.stdout + r.stderr).strip()[:400]
     finally:
         shutil.rmtree(tmp, True)
+
+
+def landmark_defs():
+    """{defName: (icon, how the game draws it, parent)} of every LandmarkDef under src/."""
+    out = {}
+    ls = subprocess.run(["git", "-C", ROOT, "grep", "-l", "<LandmarkDef", "--", "src/*/Defs/*.xml", "src/*/Defs/**/*.xml"], capture_output=True, text=True)
+    for rel in ls.stdout.split("\n"):
+        if rel:
+            for d in ET.fromstring(read(os.path.join(ROOT, rel)).encode()).iter("LandmarkDef"):
+                if d.findtext("defName") and (d.get("Abstract") or "").lower() != "true":
+                    out[d.findtext("defName")] = (d.findtext("iconTexturePath"), d.findtext("drawType") or "Standard")
+    return out
+
+
+def t_no_flat_icon_on_a_look(f):
+    """Each landmark of ours has a painted form, so no look but Today shows the flat icon of the game."""
+    ours, forms = landmark_defs(), json.loads(f["sheets"])["landmarks"]
+    if len(ours) < 20 or "RUT_Lightfall" not in ours:
+        return ["only %d landmarks are found under src/: this check has gone blind" % len(ours)]
+    return ["%s has no form: the old icon %s shows on every look" % (k, icon) for k, (icon, how) in sorted(ours.items()) if how == "Standard" and k not in forms]
+
+
+OF_LANDMARKS = """using System; using System.Collections; using System.Collections.Generic; using RimMandrake.Biomes;
+class LandmarkDef { public string defName, icon; } class Landmark { public LandmarkDef def; }
+class PlanetLayer { public bool IsRootSurface = true; } class WorldDrawLayer_Landmarks { public PlanetLayer planetLayer = new PlanetLayer(); }
+struct Vector4 { public float x, y, z, w; public Vector4(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } }
+struct Color { public float r, g, b; public Color(float x, float y, float z) { r = x; g = y; b = z; }
+    public static Color Lerp(Color a, Color b, float t) { t = Mathf.Clamp01(t); return new Color(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t); } }
+static class Mathf { public static float Clamp01(float t) => Math.Max(0f, Math.Min(1f, t)); public static float Sqrt(float x) => (float)Math.Sqrt(x);
+    public static float Lerp(float a, float b, float t) => a + (b - a) * Clamp01(t); public static float InverseLerp(float a, float b, float x) => Clamp01((x - a) / (b - a));
+    public static float SmoothStep(float a, float b, float t) { t = Clamp01(t); return a + (b - a) * t * t * (3f - 2f * t); } }
+class Stats { public float[] mean; } class Picture { public Stats stats; } class Ground { public Color shown; public Vector4 hillTone, mountainTone, kind; }
+static class RM_BiomesSettings { public static float worldThinSnow = 1f; }
+class P {
+    static RM_WorldLookTable Table = RM_WorldLookTable.Read("."); static string chosen = "Orbit";
+    static RM_WorldLookTable.Look Chosen() => Table.Find(chosen);
+    THE CODE
+    static string N(Color c) => c.r.ToString("0.00") + "," + c.g.ToString("0.00") + "," + c.b.ToString("0.00");
+    static void Main() {
+        var layer = new WorldDrawLayer_Landmarks();
+        bool Icon(string name) => DrawStandardPrefix(new Landmark { def = new LandmarkDef { defName = name, icon = "Chasm" } }, layer);
+        Table.forms.Remove("NoForm");
+        string icons = Icon("Chasm") + " " + Icon("NoForm") + " " + Icon("Chasm");
+        chosen = "Today"; icons += " " + Icon("Chasm"); chosen = "Orbit";
+        layer.planetLayer.IsRootSurface = false; icons += " " + Icon("Chasm");
+        // sand on flat ground, grey stone on its hills, both grey pictures of 0.5
+        var grey = new Picture { stats = new Stats { mean = new[] { 0.5f, 0.5f, 0.5f } } };
+        var land = new Ground { shown = new Color(0.8f, 0.6f, 0.4f), hillTone = new Vector4(0.6f, 0.8f, 1f, 1f), mountainTone = new Vector4(0.6f, 0.8f, 1f, 1f) };
+        Look(land, grey); land.kind.y = 1f;
+        Console.WriteLine(icons + " | " + flat + " | " + hill + " | " + snowy + " | " + N(LandAt(land, new Vector4(0.85f, 0f, 0f, 0f), Chosen(), grey, grey)));
+    }
+    static string flat, hill, snowy;
+    static void Look(Ground land, Picture grey) {
+        flat = N(LandAt(land, new Vector4(0.34f, 0f, 0f, 0f), Chosen(), grey, grey)); hill = N(LandAt(land, new Vector4(1f, 1f, 0f, 0f), Chosen(), grey, grey));
+        snowy = N(LandAt(land, new Vector4(1f, 1f, 0f, 1f), Chosen(), grey, grey));
+    }
+}"""
+
+
+def t_no_icon_under_a_form(f):
+    """The real code of RM_WorldLooks.cs, run: of two landmarks with one icon, only the one without a form keeps it; and a form takes the colour of its land."""
+    cs, bad = f[LOOKS], []
+    if 'AccessTools.Method(typeof(WorldDrawLayer_Landmarks), "DrawStandard"), prefix: new HarmonyMethod(typeof(RM_WorldLooks), nameof(DrawStandardPrefix))' not in cs:
+        return ["the icon of a landmark is not chosen landmark by landmark: landmarks share icons, so an old icon lies under a form"]
+    if "if (!(layer is WorldDrawLayer_Landmarks))" not in cs or re.search(r"\bkept\b", cs):
+        bad.append("a whole mesh of icons is kept or hidden, and landmarks share it")
+    code = ""
+    for head in ("static bool DrawStandardPrefix(", "static bool Draws(", "static Color LandAt(", "static float Step("):
+        at = cs.find("        " + head)
+        if at < 0:
+            return bad + ["%s is gone" % head]
+        end = cs.index("\n", at) if "=>" in cs[at:cs.index("\n", at)] else cs.index("\n        }\n", at) + 10
+        code += cs[at:end] + "\n"
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            out = ship(f, tmp, ())
+        except (ValueError, biomes_compose.ComposeError) as e:
+            return bad + [str(e)]
+        extra = {n: read(os.path.join(out, n)) for n in ("looks.xml", "landforms.xml")}
+    said = run_pure(f, OF_LANDMARKS.replace("THE CODE", code), "world_map_landmarks_", extra)
+    if said is None:
+        return bad
+    got = [x.strip() for x in said.split("|")]
+    if got[0] != "False True False True True":
+        bad.append("Chasm, a kind with the same icon and no form, Chasm; Chasm in Today; Chasm on another layer: icons drawn %s" % got[0])
+    if len(got) == 5:
+        flat, hill, snowy, woods = ([float(x) for x in g.split(",")] for g in got[1:])
+        if flat != [0.8, 0.6, 0.4]:
+            bad.append("on flat land a form does not take the colour of the ground, but %s" % flat)
+        if not (abs(hill[0] - 0.3) < 0.03 and abs(hill[2] - 0.5) < 0.03):
+            bad.append("on high land a form does not take the colour of the rock, but %s" % hill)
+        if not all(b > a + 0.03 for a, b in zip(hill, snowy)):
+            bad.append("on snowy land a form is not paler: %s" % snowy)
+        if woods != flat:
+            bad.append("in woods on low hills the land is no bare rock, but the form takes %s" % woods)
+    return bad
+
+
+def t_a_form_takes_the_colour_of_its_land(f):
+    bad, d = [], json.loads(f["sheets"])["landmarks"]
+    made = {c["form"]: c["made_of_land"] for v in d.values() for c in v}
+    bad += ["the form %s does not take the colour of the land" % k for k in "chasm gorge cliffs_a cliffs_b crevasse rock_ridge jagged_a jagged_b valley cave_a plateau".split() if not made.get(k)]
+    bad += ["the form %s loses the colours that say what it is" % k for k in "pool_round lava_lake red_desert flesh_pits tox_vent".split() if made.get(k)]
+    bad += ["%s: a form made of the land takes a small share of its colour" % k.get("key") for k in looks(f) if float(k.find("landforms").get("land") or 0) < 0.75]
+    cs = f[LOOKS]
+    if "LandAt(grounds[g.biome[t]], high[t], look, hills, mountains)" not in cs or "form.ownColour ? 0f : form.land ? land : blend" not in cs:
+        bad.append("a form does not take the colour of its own tile")
+    if "c = mix(c, lookLum(c) / max(vPlace.z, 0.05) * ground, vMore.x)" not in f["RM_WorldLookLandform.frag.glsl"]:
+        bad.append("the shader does not take that colour")
+    return bad
 
 
 def t_table_reads_the_shipped_files(f):
@@ -816,6 +943,13 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_only_the_chosen_look_is_loaded, "composer", 'if shell.get("world_looks"):\n',
      'shutil.copytree(os.path.join(src_root, TIER_DIR, shell["source"], "Textures"), os.path.join(out, "Textures"))\n            if shell.get("world_looks"):\n'),
     (t_only_the_chosen_look_is_loaded, "manifest", '"entries": [', '"entries": [{"key": "Shell", "source": "BiomesShell", "wave": 0, "label": "Shell"},'),
+    (t_no_flat_icon_on_a_look, "sheets", '"RUT_Lightfall"', '"RUT_NotLightfall"'),
+    (t_no_icon_under_a_form, LOOKS, "|| !Draws(landmark.def);", "|| true;"),
+    (t_no_icon_under_a_form, LOOKS, "Chosen() == null || !Draws(landmark.def)", "!Draws(landmark.def)"),
+    (t_no_icon_under_a_form, LOOKS, "if (!(layer is WorldDrawLayer_Landmarks))  ", "if (layer != null)  "),
+    (t_no_icon_under_a_form, LOOKS, "c = Color.Lerp(c, new Color(mean[0] * tone.x, mean[1] * tone.y, mean[2] * tone.z), al);", ""),
+    (t_a_form_takes_the_colour_of_its_land, "looks", 'land="0.85"', 'land="0.35"'),
+    (t_a_form_takes_the_colour_of_its_land, LOOKS, "LandAt(grounds[g.biome[t]], high[t], look, hills, mountains)", "grounds[g.biome[t]].shown"),
     (t_landforms_are_the_sheets, "sheets", '"cell": 3', '"cell": 16'),
     (t_landforms_are_the_sheets, "manifest", '"world_looks"', '"world_look"'),
     (t_one_mountain_stands_over_all, "looks", re.compile(r" *<summit [^/]*/>\n"), ""),
@@ -823,9 +957,11 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_one_mountain_stands_over_all, LOOKS, 'f.Num("gain"), 0f));       // w = 0', 'f.Num("gain"), g.tile * g.radius));       // w = 0'),
     (t_one_mountain_stands_over_all, LOOKS, " + BuildSummits(g, look, mine);", ";"),
     (t_one_mountain_stands_over_all, LOOKS, "summitQueue = 3543", "summitQueue = 3530"),
-    (t_one_mountain_stands_over_all, LOOKS, "SummitCells = 24", "SummitCells = 8"),
-    (t_one_mountain_stands_over_all, LOOKS, "prefix: new HarmonyMethod(typeof(RM_WorldLooks), nameof(SummitPrefix))", "prefix: null"),
-    (t_one_mountain_stands_over_all, LOOKS, "1f, most);", "1f, 1f);"),
+    (t_one_mountain_stands_over_all, LOOKS, "SummitCells = 8", "SummitCells = 2"),
+    (t_the_mountain_keeps_its_size, "looks", 'size="4.4" atX', 'size="9" atX'),
+    (t_the_mountain_keeps_its_size, "looks", 'gain="1"/>', 'gain="1" growMost="3.5"/>'),
+    (t_the_mountain_keeps_its_size, LOOKS, 'size = f.Num("size") * g.tile, strength', 'size = f.Num("size") * g.tile * Find.WorldCameraDriver.altitude / 300f, strength'),
+    (t_the_mountain_keeps_its_size, LOOKS, "        static string BuildSummits(", "        static void SummitPrefix() { }\n        static string BuildSummits("),
     (t_one_mountain_stands_over_all, LOOKS, "g.layer[i].elevation >= from", "g.high[i] >= 4"),
     (t_coastal_landform_tangent_frame, LOOKS,
      "toSea -= Vector3.Dot(toSea, up) * up;\n                if (toSea.sqrMagnitude > 1e-9f)                  // its bottom edge looks to the sea\n                {\n                    e2 = toSea.normalized;",
@@ -1034,7 +1170,7 @@ def t_live_proof_exits_unmeasured():
 def main():
     f = load()
     checks = (t_one_choice_of_five, t_a_look_is_data, t_every_number_is_there, t_table_reads_the_shipped_files, t_every_shader_gets_its_numbers, t_every_ground_has_a_colour,
-              t_the_colours_follow_the_game, t_only_the_chosen_look_is_loaded, t_landforms_are_the_sheets, t_one_mountain_stands_over_all, t_coastal_landform_tangent_frame, t_pictures_stand_upright, t_no_look_no_hole)
+              t_the_colours_follow_the_game, t_only_the_chosen_look_is_loaded, t_landforms_are_the_sheets, t_no_flat_icon_on_a_look, t_no_icon_under_a_form, t_a_form_takes_the_colour_of_its_land, t_one_mountain_stands_over_all, t_the_mountain_keeps_its_size, t_coastal_landform_tangent_frame, t_pictures_stand_upright, t_no_look_no_hole)
     bad = ([(c.__name__, w) for c in checks for w in c(f)]
            + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
            + [("t_weave_is_seen", w) for w in t_weave_is_seen()]

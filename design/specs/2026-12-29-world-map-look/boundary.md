@@ -29,8 +29,7 @@ decide now? They're absolutely breathtaking and I would love to see you try."
 - `touching_biomes.json` in this folder lists the 98 pairs of land biomes that touch on the painted planet, with the borders of each on flat land, small
   hills, large hills and mountains. After a repaint of the planet, write it again: `world_look_colours.py --touch <dump of the planet>`.
 - The tallest mountain (`BuildSummits`, `<summit>`) is found by its height and not by a landmark: a landform is 0.78 tiles wide and fades out from orbit,
-  and this mountain must be a visible point on the whole globe. It lies over the rivers and the roads, so both go behind it. Above the
-  camera height `growFrom` it grows with the distance, to `growMost` times its size, as the marks of settlements keep their size on the screen. `atX`, `atY`
+  and this mountain must be a visible point on the whole globe. It lies over the rivers and the roads, so both go behind it. `atX`, `atY`
   say where its tile stands on the picture. A look with no `<summit>` draws none.
 - Roads and rivers have a least width in pixels, so they stay readable, and thin, when the whole globe is seen.
 - From orbit (from about 290 of camera distance on a screen 1840 pixels high, whole at 480) a picture of the ground is so small that a hundred repeats
@@ -69,7 +68,8 @@ decide now? They're absolutely breathtaking and I would love to see you try."
 
 - Mod Settings of Baroque Biomes, "World map look": `worldMapLook` = `Today` or the key of a look. It ships as `Orbit`: a judge that did not
   make its live pictures called them close to the painting.
-- `RM_WorldLooks.Choose(key)`, `Reload("true|false")` and `Info()` by the bridge (`jawa/static_call`).
+- `RM_WorldLooks.Choose(key)`, `Reload("true|false")`, `Info()` and `IconsLeft()` by the bridge (`jawa/static_call`). `IconsLeft` counts the flat icons that
+  the game still draws, those of them that lie under a painted form, and the loaded kinds of landmark that have no form.
 - A biome of another mod: it takes the ground of `RM_Rockland` in the mean colour of its own world picture.
 - A landmark of another mod: it keeps its own icon.
 
@@ -96,8 +96,21 @@ decide now? They're absolutely breathtaking and I would love to see you try."
 - **only-the-chosen-look-is-loaded.** No picture of a look ships under `Textures/`. Leaving a look destroys its pictures and materials.
 - **landforms-are-the-sheets.** `landforms.xml` holds each cell of `landform_sheets.json`, and no cell outside a sheet.
 - **one-mountain-stands-over-all.** The shipped look draws one great mountain (`Orbit/Summit.dds`) on each tile at least `<summit from>` metres high. The
-  numbers part the 5000 m mountain over Warthorn from every range. It is more than 4 times as wide as a landform and does not fade out from orbit;
-  there it grows with the distance of the camera, within a limit. No road and no river lies over it.
+  numbers part the 5000 m mountain over Warthorn from every range. It is more than 4 times as wide as a landform and does not fade out from orbit.
+  No road and no river lies over it.
+- **the-mountain-keeps-its-size.** The great mountain has one place and one size on the planet at every height of the camera, so from afar it is as small as
+  the land round it. The user, 2026-12-31: "At maximum zoomout, the huge mountain you created Cloudthief becomes a significant fraction of the planet. That's
+  not a good look. It should remain at regular scale with the planet and shrink like the settlements do."
+- **no-flat-icon-on-a-look.** Each kind of landmark that one of our mods or the game can put on the planet has a painted form in every look, so the flat icons of
+  the game show in Today only. Peninsula, CoastalAtoll and Iceberg have none: they shape the coast and the game draws no icon for them.
+- **no-icon-under-a-form.** A landmark that has a form does not also show its icon, whatever other landmark shares that icon. The icon is left out by landmark
+  (`DrawStandardPrefix` on `WorldDrawLayer_Landmarks.DrawStandard`). Until 2026-12-31 it was left out by picture: Lightfall and Shadowed Overhang had no form
+  and share `World/Landmarks/Ashkarr/Chasm` with the chasm, so the black icon of each chasm stayed under its painted form. The user, 2026-12-31: "the chasms (or
+  whatever they're called) have cartoonish black/white blocks that look like oil or something as part of their icon." Live, on the save of our planet
+  (Steve4, 2026-12-31): `IconsLeft` read 161 icons under a form with the code before, and 0 icons of any kind with this code.
+- **a-form-takes-the-colour-of-its-land.** A form that is made of the land (`made_of_land` of `landform_sheets.json`) takes 85% of its colour from its own tile:
+  the ground of the biome, the rock on hills and mountains, and the thin snow of the cold side (`LandAt`, `Step`). Water, lava, ice, salt and growth keep more
+  of their own.
 - **pictures-can-be-read.** Each picture that ships is DXT1 or DXT5 with its small copies, and the mean colour that the C# reads is the
   mean colour that another reader finds.
 - **pictures-stand-upright.** Up to latitude 53 the up of each picture runs north on every chart, its left lies west, and its size stays

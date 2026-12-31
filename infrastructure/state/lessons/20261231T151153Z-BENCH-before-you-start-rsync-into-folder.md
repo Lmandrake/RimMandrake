@@ -1,0 +1,1 @@
+Before you start an rsync into a folder, wait until each earlier copy into the same folder has ended: a copy that still runs can put older files over the new ones, and the game then runs the old build.
