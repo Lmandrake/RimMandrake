@@ -3,7 +3,7 @@
 # It claims nothing and makes no model call. Reading: account_resets/ok.json, written only by a pass that could see.
 # Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-account-resets --apply --enable
 [Unit]
-Description=Account reset tracker poll (feeds, codex app-server, claude /usage; account_resets.py)
+Description=Account reset tracker poll (feeds, codex app-server, claude /usage, the account pages once a day; account_resets.py)
 
 [Service]
 Type=oneshot

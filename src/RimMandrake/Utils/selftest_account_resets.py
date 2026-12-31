@@ -17,6 +17,7 @@ os.environ["RM_ACCOUNT_RESETS_DIR"] = TMP
 os.environ["RM_ACCOUNT_RESETS_EMPTY"] = os.path.join(TMP, "empty")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import account_resets as R  # noqa: E402
+R.CHROME_STATE = os.path.join(TMP, "no-chrome", "*")      # never his Chrome: a test that needs profiles plants them
 
 PT = ZoneInfo("America/Los_Angeles")
 
@@ -195,7 +196,7 @@ def t_an_old_event_changes_no_accounts_standing():
     w = World()
     w.pass_(feeds=quiet)
     st = R.load()
-    st["page"]["system"] = dict(R.answer(R.ZERO, count=0), at=NOW - 40 * 86400)
+    st["page"]["system"] = dict(R.answer(R.ZERO, count=0), at=NOW - 3600)
     R._write("latest.json", st)
     over = cr("Banked reset", NOW - 30 * 86400, "One reset, usable until December 2.")
     w.pass_(NOW + 900, dict(quiet, **{"claude-resets": rss(over)}))
@@ -358,7 +359,7 @@ def t_no_notice_is_never_zero():
     w = World()
     w.pass_()
     h = R.holding(w.st, "lukas", NOW)
-    assert h["state"] == "UNKNOWN" and "EMPTY" in h["why"], h
+    assert h["state"] == "UNKNOWN" and "proves nothing" in h["why"] and "PAGE UNREAD" in h["why"], h
 
 
 def t_a_notice_that_comes_and_goes_is_told_once():
@@ -584,38 +585,310 @@ def t_this_program_can_claim_nothing():
     src = Path(R.__file__).read_text()
     assert set(re.findall(r'"method": "([^"]+)"', src)) == {"initialize", "initialized", "account/rateLimits/read"}
     ps = (Path(R.__file__).parent / "account_reset_page.ps1").read_text()
-    assert not re.search(r"InvokePattern|SendKeys|SendInput|mouse_event|SetValue|javascript:", ps), "the page reader only reads"
+    assert reader_faults(ps) == [], reader_faults(ps)
+    # The check sees each way a program could press the button; one planted line a time
+    for bad in ("$e.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()", "$e.SetFocus()",
+                '[DllImport("user32.dll")]public static extern void mouse_event(int a,int b,int c,int d,int e);',
+                '[DllImport("user32.dll")]public static extern uint SendInput(uint n,I[] i,int c);',
+                "[System.Windows.Forms.SendKeys]::SendWait('~')", "(New-Object -ComObject WScript.Shell).AppActivate(1)",
+                "[void][W]::PostMessage($hp, 0x201, [IntPtr]::Zero, [IntPtr]::Zero)", "Start-Process $chrome 'javascript:x'",
+                "$flags += '--remote-debugging-port=9222'", "Invoke-WebRequest https://claude.ai/api/x -Method POST"):
+        assert reader_faults(ps + "\n" + bad), bad
+    # Every address: the four reads, and the sign-in page that a person types into. No address of a use, no request with a body
+    assert set(re.findall(r'"(https://[^"]+)"', src)) == set(R.FEEDS.values()) | set(R.PAGES.values()) | {R.SIGN_IN}
+    assert not re.search(r"reset_rate_limits|data=|method=|\bPOST\b|websocket|remote.debugging-|requests\.", src)
 
 
-PAGE = "\n".join(["[Text] 58% of your weekly limit used.", "[Text] Resets Wednesday 12:00 PM", "[Text] Limit resets",
-                  "[Text] No resets right now", "[Text] When you get one, it shows up here with its expiry date.",
-                  "[Text] Usage credits", "[Text] secret"])
+def reader_faults(ps):
+    """What in the page reader could do more than read, as a list; [] = it can only open, read and close its own window."""
+    import re
+    bad = re.findall(r"InvokePattern|GetCurrentPattern|\.Invoke\(|SendKeys|SendInput|SendMessage|mouse_event|keybd_event|SetValue|SetFocus|"
+                     r"javascript:|remote-debugging|ComObject|Invoke-|WebClient|HttpClient|WebSocket", ps)
+    api = set(re.findall(r"static extern \w+ (\w+)\(", ps))
+    bad += sorted(api - {"EnumWindows", "GetClassName", "GetWindowText", "IsWindowVisible", "GetForegroundWindow", "SetForegroundWindow",
+                         "SetWindowPos", "PostMessage", "IsWindow", "GetWindowThreadProcessId", "GetLastInputInfo"})
+    bad += [m for m in re.findall(r"::PostMessage\(([^)]*)\)", ps) if m.split(",")[1].strip() != "0x10"]      # WM_CLOSE only
+    return bad
+
+
+# The two pages as Windows accessibility gave them on 2026-12-31, 1:30 AM PST, from "Usage" to the end of the resets part
+def page_text(pct, resets, *part, head=True):
+    return "\n".join(["[Text] Usage", "[Text] Your usage", "[Text] Ultra",
+                      f"[Text] {pct}% of your weekly limit used." if head else
+                      "[Text] Heads up. At this pace you’ll run out Sunday morning, before the Jan 6 reset.",
+                      "[Button] This week", "[Button] Up to 2x usage until Jan 3", f"[Text] Resets {resets}", "[ProgressBar] This week",
+                      "[Text] Now: day 1 of 7", f"[Text] {pct}%", "[Text] Fable", "[Text] Up to 50% of your weekly limit",
+                      f"[Text] Resets {resets}", "[ProgressBar] Fable", "[Text] 14% of Fable limit", "[Group] Claude Duet credit",
+                      f"[Text] Resets {resets}", "[Text] Limit resets", *part, "[Text] Usage credits", "[Text] secret",
+                      "[Hyperlink] Learn more about usage limits"])
+
+
+NONE = ("[Text] No resets right now", "[Text] When you get one, it shows up here with its expiry date.")
+
+
+def card(name="Fable reset", expires="Expires Mar 8, 2027, 11:59 PM PST"):
+    return (f"[Group] {name}", f"[Text] {name}", f"[Text] {expires}",
+            "[Text] Refills your Fable allowance and gives back what Fable used on your weekly limit. It doesn’t reset your whole week.",
+            f"[Button] Reset for free {name}")
+
+
+PAGE = page_text(58, "Dec 23, 12:00 PM", *NONE)
+MARCH = at(3, 8, 23, 59, 2027)
 ROWS = {"system": {"week_pct_used": 58.0, "week_resets_at": "2026-12-23T11:59-08:00"},
         "steven": {"week_pct_used": 63.0, "week_resets_at": "2026-12-23T14:00-08:00"},
         "lukas": {"week_pct_used": 81.0, "week_resets_at": "2026-12-23T15:00-08:00"}}
+STEVEN = page_text(63, "Dec 23, 2:00 PM", *card())
+
+
+class Chrome:
+    """His Chrome, planted: profile folder -> page text; .opened lists each window. rows: the meters that name the page."""
+
+    def __init__(self, pages, mails=None, idle=True):
+        self.pages, self.idle, self.opened = pages, idle, []
+        self.mails = mails or {"Default": "lukas@x", "Profile 2": "shadow@x", "Profile 3": "steven@x"}
+
+    def __call__(self, which, src, min_idle=0):
+        if min_idle and not self.idle:
+            return "PAGE-WAIT the keyboard was used 5 s ago"
+        self.opened.append(src["key"])
+        got = self.pages.get(src["key"], "PAGE-ERROR no new Chrome window came")
+        return got.pop(0) if isinstance(got, list) else got
+
+    def __enter__(self):
+        self.old = R.CHROME_STATE, R.AU.registry, R.AU.read_now, R.open_page
+        f = Path(tempfile.mkdtemp(dir=TMP)) / "Local State"
+        f.write_text(json.dumps({"profile": {"info_cache": {k: {"user_name": m} for k, m in self.mails.items()}}}))
+        R.CHROME_STATE, R.open_page = str(f), self
+        R.AU.registry = lambda *a: {n: f"{n}@x" for n in ROWS}
+        R.AU.read_now = lambda now=None: {"accounts": ROWS}
+        return self
+
+    def __exit__(self, *a):
+        R.CHROME_STATE, R.AU.registry, R.AU.read_now, R.open_page = self.old
+
+
+def quiet_world():
+    w = World()
+    w.pass_(cl=claude(steven=BARE))
+    return w
 
 
 def t_the_account_page_is_read_and_filed_under_its_account():
-    assert R.parse_page("claude", PAGE, NOW, ROWS) == ("system", R.answer(R.ZERO, "", count=0))
-    acct, g = R.parse_page("claude", PAGE.replace("No resets right now", "1 reset. Use by Dec 24"), NOW, ROWS)
-    assert (acct, g["answer"], g["deadline"]) == ("system", R.OK, HOLIDAY) and "secret" not in json.dumps(g), g
+    assert R.parse_page("claude", PAGE, NOW, ROWS) == ("system", R.answer(R.ZERO, "", count=0, resets=[]))
+    # The page of 2026-12-31 with no "% of your weekly limit used" line: the percent stands beside the bar alone
+    assert R.parse_page("claude", page_text(58, "Dec 23, 12:00 PM", *NONE, head=False), NOW, ROWS)[0] == "system"
+    acct, g = R.parse_page("claude", STEVEN, NOW, ROWS)
+    assert (acct, g["answer"], g["count"]) == ("steven", R.OK, 1) and "secret" not in json.dumps(g), g
+    assert g["resets"] == [{"kind": "fable", "count": 1, "deadline": MARCH}], g
+    for when in ("Wednesday 2:00 PM", "Wed 2:00 PM", "Dec 23, 2026, 2:00 PM", "in 18 hr 14 min"):
+        assert R.parse_page("claude", page_text(63, when, *NONE), NOW, ROWS)[0] == "steven", when
+    # Figure and time must both fit, and fit one account alone
+    for pct, when in ((58, "Dec 23, 2:00 PM"), (70, "Dec 23, 2:00 PM"), (63, "Dec 30, 2:00 PM"), (63, "Dec 23, 2:00 AM"), (63, "soon")):
+        assert R.parse_page("claude", page_text(pct, when, *NONE), NOW, ROWS)[0] is None, (pct, when)
     assert R.parse_page("claude", PAGE, NOW, dict(ROWS, twin=ROWS["system"]))[0] is None
     unmatched = {k: v for k, v in ROWS.items() if k != "system"}
     assert R.parse_page("claude", PAGE, NOW, unmatched)[0] is None
-    w = World()
-    w.pass_()
-    orig_read_now = R.AU.read_now
-    R.AU.read_now = lambda now: {"accounts": unmatched}
-    try:
-        acct_u, got_u, _ = R.page("claude", now=NOW + 300, opener=lambda which, prof: PAGE)
+    quiet_world()
+    with Chrome({"Default": PAGE.replace("58%", "20%")}) as c:
+        acct_u, got_u, _ = R.page("claude", now=NOW + 300, opener=c)
         assert acct_u is None and got_u["answer"] == R.FAILED and R.load()["page"] == {}, (acct_u, got_u)
-    finally:
-        R.AU.read_now = orig_read_now
     assert R.parse_page("claude", "[Button] Continue with Google", NOW, ROWS)[1]["answer"] == R.BLIND
     assert R.parse_page("claude", "PAGE-ERROR no Chrome", NOW, ROWS)[1]["answer"] == R.BLIND
     assert R.parse_page("codex", "[TabItem] Available 0", NOW, None)[1]["answer"] == R.ZERO
     assert R.parse_page("codex", "[TabItem] Available 2", NOW, None)[1]["count"] == 2
     assert R.parse_page("codex", "[Text] Log in", NOW, None)[1]["answer"] == R.FAILED
+
+
+def t_the_kind_the_count_and_the_deadline_of_each_reset_are_kept():
+    part = card() + card("Weekly reset", "Expires Jan 20, 11:59 PM PST") + card("2 Fable resets", "Expires Feb 1, 2027, 9:00 AM PST")
+    g = R.parse_page("claude", page_text(63, "Dec 23, 2:00 PM", *part), NOW, ROWS)[1]
+    assert g["count"] == 4 and [(x["kind"], x["count"], x["deadline"]) for x in g["resets"]] == [
+        ("fable", 1, MARCH), ("week", 1, at(1, 20, 23, 59, 2027)), ("fable", 2, at(2, 1, 9, 0, 2027))], g
+    twins = R.parse_page("claude", page_text(63, "Dec 23, 2:00 PM", *card(), *card()), NOW, ROWS)[1]
+    assert twins["count"] == 2, twins
+    odd = R.parse_page("claude", page_text(63, "Dec 23, 2:00 PM", *card("Mystery reset")), NOW, ROWS)[1]
+    assert odd["resets"][0]["kind"] is None, odd
+    w = quiet_world()
+    with Chrome({"Profile 3": STEVEN}) as c:
+        assert R.page("claude", R.sources()[1], now=NOW + 60, opener=c)[0] == "steven"
+    st = R.load()
+    assert "steven   HOLDS a Fable-only reset, use by Mon Mar 8 2027 11:59 PM PST" in R.now_text(st, NOW + 120), R.now_text(st, NOW + 120)
+    assert "steven HELD (Fable-only, use by Mon Mar 8 2027 11:59 PM PST)" in R.status_line(NOW + 120), R.status_line(NOW + 120)
+    w.pass_(NOW + 900, cl=claude(steven=BARE))      # the terminal's silence takes nothing away
+    assert R.holding(w.st, "steven", NOW + 900)["state"] == "HELD"
+
+
+def t_a_resets_part_in_a_form_not_known_is_not_none():
+    for part in ((), ("[Text] Loading",), ("[Text] You have something new",), ("[Text] Resets are not available right now",)):
+        acct, g = R.parse_page("claude", page_text(58, "Dec 23, 12:00 PM", *part), NOW, ROWS)
+        assert acct is None and g["answer"] == R.FAILED, (part, g)
+    assert R.parse_page("claude", PAGE.replace("[Text] Limit resets", "[Text] x"), NOW, ROWS)[1]["answer"] == R.FAILED
+
+
+def t_a_page_nobody_read_for_a_day_is_called_unread():
+    w = quiet_world()
+    line = lambda a, now: next(x for x in R.now_text(R.load(), now).splitlines() if x.strip().startswith(a + " "))  # noqa: E731
+    for a in ("lukas", "steven", "system"):
+        assert "UNKNOWN" in line(a, NOW) and "PAGE UNREAD: nobody has read it yet" in line(a, NOW), line(a, NOW)
+        assert "0 resets" not in line(a, NOW) and "EMPTY" not in line(a, NOW), line(a, NOW)
+    assert "UNREAD" not in line("codex", NOW)
+    assert "lukas UNKNOWN, page unread" in R.status_line(NOW), R.status_line(NOW)
+    with Chrome({"Default": PAGE, "Profile 3": STEVEN}) as c:
+        for src in R.sources():
+            R.page("claude", src, now=NOW, opener=c)
+    late = NOW + 86400 + 60
+    assert "0 resets" in line("system", NOW + 3600) and "UNREAD" not in line("system", NOW + 3600) + line("steven", NOW + 3600)
+    assert "UNKNOWN" in line("system", late) and "PAGE UNREAD since" in line("system", late) and "said none" in line("system", late)
+    assert "HOLDS a Fable-only reset" in line("steven", late) and "PAGE UNREAD since" in line("steven", late), line("steven", late)
+    assert w.pass_(late, cl=claude(steven=BARE), feeds={"whenaireset": rss(), "claude-resets": rss()}) == [], w.said
+
+
+def t_only_a_chrome_profile_of_an_account_of_ours_is_opened():
+    with Chrome({}) as c:
+        assert [s["key"] for s in R.sources()] == ["Default", "Profile 3"]
+        World().pass_()
+        assert R.main(["page", "claude", "--profile", "Profile 2"]) == 2 and c.opened == []
+        assert R.main(["page", "claude", "--profile", "../x"]) == 2 and c.opened == []
+        R.main(["page", "claude"])
+        assert set(c.opened) == {"Default", "Profile 3"}, c.opened
+    assert R.sources() == [], "no list of profiles opens none"
+
+
+def t_the_page_command_reads_each_profile_from_the_command_line():
+    """The whole path: the meters as account_usage.read_now gives them, not as a test shapes them."""
+    import contextlib
+    import io
+    quiet_world()
+    real_now, real_latest, real_time = R.AU.read_now, R.AU.read_latest, R.time.time
+    with Chrome({"Default": PAGE, "Profile 3": STEVEN}):
+        R.AU.read_now = real_now
+        R.AU.read_latest = lambda now=None: {"updated": R.iso(NOW), "accounts": {n: dict(
+            r, account=n, source="MEASURED", measured_at=R.iso(NOW), ts=R.iso(NOW)) for n, r in ROWS.items()}}
+        R.time.time = lambda: NOW + 60
+        out = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out):
+                rc = R.main(["page", "claude"])
+        finally:
+            R.AU.read_latest, R.time.time = real_latest, real_time
+    assert rc == 0 and "system: zero, 0" in out.getvalue(), out.getvalue()
+    assert "steven: ok, 1: a Fable-only reset, use by Mon Mar 8 2027 11:59 PM PST" in out.getvalue(), out.getvalue()
+
+
+def t_a_page_is_read_once_a_day_and_only_while_the_keyboard_rests():
+    w = quiet_world()
+    day = lambda now, c: R.daily_pages(now, opener=c, tell=w.tell)  # noqa: E731
+    with Chrome({"Default": PAGE, "Profile 3": STEVEN}, idle=False) as c:
+        day(NOW, c)
+        assert c.opened == [] and R.load()["pages"] == {}, "a pass that waits is no attempt"
+        c.idle = True
+        day(NOW + 900, c)
+        assert c.opened == ["Default", "Profile 3"] and R.IDLE_S == 30 * 60
+        for h in (1, 2, 3):
+            day(NOW + 900 + h * 3600, c)
+        assert len(c.opened) == 2, c.opened
+        day(at(12, 23, 3), c)
+        assert len(c.opened) == 4, "the next day, once more"
+        # A profile that cannot be read opens one window a day too, and one that hangs its reader is not opened again
+        c.pages = {"Default": "PAGE-ERROR no new Chrome window came"}
+        day(at(12, 24, 3), c)
+        day(at(12, 24, 4), c)
+        assert len(c.opened) == 6, c.opened
+
+        def killed(*a, **k):
+            c.opened.append("killed")
+            raise KeyboardInterrupt
+        for _ in range(2):
+            try:
+                day(at(12, 25, 3), killed)
+            except KeyboardInterrupt:
+                pass
+        assert c.opened[6:] == ["killed", "killed"] and len(R.load()["pages"]) == 2, "one window for each profile"
+        # His Chrome is closed: nothing was opened, so it is no attempt
+        c.pages = dict.fromkeys(("Default", "Profile 3"), "PAGE-ERROR his Chrome is not running, and this program does not start it")
+        n = len(c.opened)
+        day(at(12, 26, 3), c)
+        day(at(12, 26, 4), c)
+        assert len(c.opened) == n + 4, c.opened
+
+
+def t_a_folder_of_the_trackers_own_is_read_before_his_chrome():
+    quiet_world()
+    for n in ROWS:
+        (R.own_folder(n)).mkdir(parents=True)
+        (R.own_folder(n) / "Local State").write_text("{}")
+    with Chrome({"own system": PAGE, "own steven": STEVEN, "own lukas": page_text(81, "Dec 23, 3:00 PM", *NONE), "Default": PAGE,
+                 "Profile 3": STEVEN}) as c:
+        R.daily_pages(NOW, opener=c, tell=None)
+        assert sorted(c.opened[:3]) == ["own lukas", "own steven", "own system"], c.opened
+        c.opened.clear()
+        R.daily_pages(at(12, 24, 3), opener=c, tell=None)      # which profile shows whom is known now
+        assert sorted(c.opened) == ["own lukas", "own steven", "own system"], c.opened
+
+
+def t_a_signed_out_page_is_asked_twice():
+    """Machinist's recipe, 2026-12-24: the first open of a profile showed the sign-in page and the next was signed in."""
+    quiet_world()
+    out = "[Button] Continue with Google"
+    with Chrome({"Profile 3": [out, STEVEN], "Default": [out, out, PAGE]}) as c:
+        assert R.page("claude", R.sources()[1], now=NOW, opener=c)[0] == "steven" and len(c.opened) == 2
+        acct, got, _ = R.page("claude", R.sources()[0], now=NOW, opener=c)
+        assert acct is None and got["answer"] == R.BLIND and len(c.opened) == 4, (got, c.opened)
+    assert "page Default" in R.now_text(R.load(), NOW) and "signed out" in R.now_text(R.load(), NOW)
+
+
+def t_a_reset_first_seen_on_a_page_is_told_once():
+    w = quiet_world()
+    w.said = []
+    with Chrome({"Profile 3": STEVEN}) as c:
+        R.daily_pages(NOW, opener=c, tell=w.tell)
+        assert len(w.said) == 1 and w.said[0].startswith(
+            "steven NOW HOLDS A RESET TO CLAIM (Fable-only), use by Mon Mar 8 2027 11:59 PM PST"), w.said
+        R.daily_pages(at(12, 23, 9), opener=c, tell=w.tell)
+        assert len(w.said) == 1, w.said
+        # The terminal then shows the same reset: one reset, told once
+        same = "Current week 5% used\n /limit-reset to use your Fable reset · 1 left · use by Mar 8\n"
+        assert w.pass_(at(12, 23, 10), cl=claude(steven=same)) == [], w.said
+        assert R.holding(w.st, "steven", at(12, 23, 10))["count"] == 1
+        bare_words = "Current week 5% used\n You have a free limit reset\n"
+        assert w.pass_(at(12, 23, 11), cl=claude(steven=bare_words)) == [], w.said
+        assert R.holding(w.st, "steven", at(12, 23, 11))["count"] == 1
+
+
+def t_a_reset_gone_from_its_page_is_used():
+    quiet_world()
+    both = page_text(63, "Dec 23, 2:00 PM", *card(), *card("Weekly reset", "Expires Jan 20, 11:59 PM PST"))
+    with Chrome({"Profile 3": [both, STEVEN, both]}) as c:
+        src = R.sources()[1]
+        R.page("claude", src, now=NOW, opener=c)
+        assert R.holding(R.load(), "steven", NOW)["count"] == 2
+        R.page("claude", src, now=NOW + 600, opener=c)
+        h = R.holding(R.load(), "steven", NOW + 600)
+        assert (h["count"], h["deadlines"]) == (1, [MARCH]), h
+        R.page("claude", src, now=NOW + 900, opener=c)      # the page is the truth: what it lists is held
+        assert R.holding(R.load(), "steven", NOW + 900)["count"] == 2
+
+
+def t_a_refill_spends_only_the_kind_that_refills_that_meter():
+    due = at(12, 30, 14)
+
+    def after(part, fell, before=(90, 40), then=(0, 0)):
+        w = World()
+        w.pass_(cl=claude(steven=BARE))
+        with Chrome({"Profile 3": page_text(63, "Dec 23, 2:00 PM", *part)}) as c:
+            R.page("claude", R.sources()[1], now=NOW, opener=c)
+        row = lambda t, all_, fable: (t, {"all models": [all_, due], "Fable": [fable, due]})  # noqa: E731
+        meters = lambda *rows: (lambda: R.answer(R.OK, rows={"steven": list(rows)}))  # noqa: E731
+        w.pass_(NOW + 900, cl=claude(steven=BARE), us=meters(row(NOW + 60, *before)))
+        end = row(NOW + 1700, then[0] if "all" in fell else before[0], then[1] if "fable" in fell else before[1])
+        w.pass_(NOW + 1800, cl=claude(steven=BARE), us=meters(row(NOW + 60, *before), end))
+        return [(x["kind"], x["count"]) for x in R.open_held(w.st, "steven", NOW + 1800)]
+    week = card("Weekly reset", "Expires Jan 20, 11:59 PM PST")
+    assert after(card() + week, ("all", "fable")) == [("fable", 1)]
+    assert after(card() + week, ("fable",)) == [("week", 1)]
+    assert after(card(), ("fable",)) == []
+    assert after(card(), ("all",)) == [("fable", 1)]
+    assert after(card("2 Fable resets"), ("fable",)) == [("fable", 1)]
 
 
 def t_a_page_that_says_none_is_zero_until_a_newer_banked_reset():
@@ -631,28 +904,24 @@ def t_a_page_that_says_none_is_zero_until_a_newer_banked_reset():
     # End-to-end R.page(): ZERO marks held reset used and persists page state; OK records held reset
     w2 = World()
     w2.pass_(cl=lambda now: {"system": R.parse_usage_screen(SCREEN, now)})
-    orig_read_now = R.AU.read_now
-    R.AU.read_now = lambda now: {"accounts": ROWS}
-    try:
-        acct, got, left = R.page("claude", now=NOW + 300, opener=lambda which, prof: PAGE)
+    one = page_text(58, "Dec 23, 12:00 PM", *card("Weekly reset", "Expires Dec 24, 11:59 PM PST"))
+    with Chrome({"Default": [PAGE, one, PAGE]}) as c:
+        acct, got, left = R.page("claude", now=NOW + 300, opener=c)
         assert (acct, got["answer"], left) == ("system", R.ZERO, ""), (acct, got, left)
         assert R.holding(R.load(), "system", NOW + 300)["state"] == "ZERO"
         w3 = World()
         w3.pass_(cl=lambda now: {"system": R.parse_usage_screen(BARE, now)})
-        acct2, got2, _ = R.page("claude", now=NOW + 600,
-                                opener=lambda which, prof: PAGE.replace("No resets right now", "1 reset. Use by Dec 24"))
+        acct2, got2, _ = R.page("claude", now=NOW + 600, opener=c)
         assert (acct2, got2["answer"]) == ("system", R.OK), (acct2, got2)
         assert R.holding(R.load(), "system", NOW + 600)["state"] == "HELD"
         # An account that showed no notice: the page's 0 is its use. A newer banked reset lifts the ZERO; the use stays
         w4, bare = World(), lambda now: {"system": R.parse_usage_screen(BARE, now)}
         w4.pass_(cl=bare)
-        R.page("claude", now=NOW + 300, opener=lambda which, prof: PAGE)
+        R.page("claude", now=NOW + 300, opener=c)
         newer = {"claude-resets": rss(H_CR, cr("Banked reset", NOW + 400, "One reset, usable until January 20."))}
         w4.pass_(NOW + 900, newer, cl=bare)
         assert R.holding(w4.st, "system", NOW + 900)["state"] == "UNKNOWN"
         assert w4.pass_(HOLIDAY - 3600, newer, cl=bare) == [], w4.said
-    finally:
-        R.AU.read_now = orig_read_now
 
 
 def t_a_login_with_a_valid_token():
@@ -708,44 +977,7 @@ def t_the_status_line_says_when_it_could_not_look():
 
 def main():
     bad = 0
-    for f in (
-            t_first_pass_is_one_line_with_what_can_be_claimed_now,
-            t_an_offer_no_account_can_hold_is_not_called_open,
-            t_repeat_events_are_silent,
-            t_a_new_event_is_told_once,
-            t_an_event_already_old_when_first_seen_is_kept_and_not_announced,
-            t_an_old_banked_reset_that_is_still_open_is_announced_with_its_year,
-            t_an_old_event_changes_no_accounts_standing,
-            t_a_year_is_left_out_only_for_the_year_of_today,
-            t_two_feeds_naming_one_reset_are_one_event,
-            t_a_feed_that_edits_an_item_tells_nothing_new,
-            t_feed_text_never_reaches_the_conductor,
-            t_the_four_answers_of_a_feed_stay_apart,
-            t_a_hung_feed_ends_long_before_the_unit,
-            t_a_feed_that_is_down_is_silent_and_named,
-            t_a_blind_pass_writes_no_ok_reading,
-            t_codex_null_is_unknown_and_zero_is_zero,
-            t_a_codex_reset_that_lands_is_told_with_its_deadline,
-            t_no_notice_is_never_zero,
-            t_a_notice_that_comes_and_goes_is_told_once,
-            t_the_usage_screen_is_read_and_2x_is_no_deadline,
-            t_deadlines_in_the_feeds_own_words,
-            t_an_early_refill_is_told_and_a_reset_on_time_is_not,
-            t_an_early_codex_refill_is_told,
-            t_24_hours_before_the_deadline_one_line,
-            t_a_used_reset_gets_no_warning,
-            t_a_notice_still_shown_after_a_refill_stands_open_again,
-            t_a_log_that_cannot_be_written_keeps_the_line_owed,
-            t_an_unreadable_state_changes_nothing,
-            t_a_state_that_a_crash_zeroed_goes_on_from_the_pass_before,
-            t_the_state_is_on_the_disk_before_it_takes_its_name,
-            t_the_window_is_driven_to_usage_and_no_further,
-            t_an_offer_to_use_a_reset_gets_no_key,
-            t_this_program_can_claim_nothing,
-            t_the_account_page_is_read_and_filed_under_its_account,
-            t_a_page_that_says_none_is_zero_until_a_newer_banked_reset,
-            t_a_login_with_a_valid_token,
-            t_the_status_line_says_when_it_could_not_look,):
+    for f in [v for k, v in globals().items() if k.startswith("t_")]:
         try:
             f()
             print("PASS " + f.__name__)

@@ -10,7 +10,7 @@ Proves, on throwaway state only:
   kept        an OWNER hold and a live other holder still refuse (his deliberate acts are not presence); flight
               wording and a flyer's flight are no refusal (his 2026-12-19 ruling)
   static      no production code under src/ imports idle_probe or keeps an owner-return probe in the arena lane.
-              The launch window guard may read the input clock to distinguish a foreground steal from a click.
+              Three programs that act on his windows may read the input clock (test_static names them).
 The dispatcher (selftest_dispatcher*.py), seat_restart (selftest_seat_restart.py) and the arena lane
 (selftest_arena_lane.py) each carry an observer that raises if read, in their own selftests.
 """
@@ -199,8 +199,11 @@ def test_static():
                     text = f.read()
             except (OSError, UnicodeDecodeError):
                 continue
-            if os.path.relpath(path, SRC) == "RimMandrake/Utils/launch_behind.py":
-                # This native clock distinguishes a focus steal from a user click during an already-authorized launch.
+            # Three programs that act on his own windows read this native clock so that they take no key of his: a focus
+            # steal told from a click (launch_behind), a settled page closed (review_pages), an account page opened
+            # (account_reset_page). Each only holds back an act of its own; none treats his return as an event.
+            if os.path.relpath(path, SRC) in {"RimMandrake/Utils/launch_behind.py", "RimMandrake/Utils/review_pages.py",
+                                              "RimMandrake/Utils/account_reset_page.ps1"}:
                 text = text.replace("GetLastInputInfo", "")
             if PRESENCE.search(text):
                 hits.append(os.path.relpath(path, SRC))

@@ -7,23 +7,26 @@ Page: design/specs/2026-12-22-account-resets/boundary.md. Tests: selftest_accoun
 
     account_resets.py poll                    read every source once, keep the state, tell the Conductor what is NEW (timer)
     account_resets.py now                     one screen: per account the resets held and the deadline; the announcements
-    account_resets.py page claude|codex       read the signed-in account page through his Chrome, by hand (it opens one
-                                              window behind his for about 10 s and closes it; never on a timer)
+    account_resets.py page claude|codex       read the account pages now, by hand: every Chrome profile of an account of ours
+                                              (--profile names one). One window behind his for about 10 s each, then closed
+    account_resets.py signin <account>        open the tracker's own Chrome folder for that account on his screen, once, for
+                                              him to sign in to claude.ai; from then on that page is read outside his screen
     account_resets.py used <account> --why .. mark that account's held resets as used
 
 A reset is DIRECT (the meters were refilled for everybody) or BANKED (the account holds it until somebody claims it, and
-it dies at its deadline). This program NEVER claims one: it calls no consume method, and the only keys it types into a
-Claude Code window are the ones in KEYS.
+it dies at its deadline). A banked one of Claude is for Fable only or for the whole week; the account page alone says
+which, behind its button "Reset for free". This program NEVER claims one: it calls no consume method, it presses nothing on
+a page, and the only keys it types into a Claude Code window are the ones in KEYS.
 
 SOURCES, each with one of four answers: `ok` (read, holds something), `empty` (read, holds nothing), `could not look`
 (nothing was read) and `failed` (something answered and it was not usable). A count of 0 is a fifth word, `zero`, and only
 a source that counts may say it.
   codex direct    `codex app-server`, account/rateLimits/read: rateLimitResetCredits. A count; null is unknown, not 0.
   claude direct   the interactive /usage screen of each account: it shows a notice while a reset can be claimed. No notice
-                  is `empty` and proves nothing (lukas showed none and then one inside the hour, 2026-12-22).
+                  is `empty` and proves nothing (steven's screen was silent beside a Fable reset on its page, 2026-12-31).
   account page    claude.ai Settings > Usage "Limit resets", chatgpt.com Settings > Usage "Available N": the one place
-                  that says 0 for Claude. By hand only: Chrome refuses remote debugging on his own profile, so the read
-                  needs a visible window on his screen.
+                  that lists the resets of a Claude account, and the one that says 0. The timer reads each claude.ai page
+                  once a day, while his keyboard has rested for IDLE_S (his Chrome cannot be read without a window).
   feeds           whenaireset.com, claude-resets.com, codexresets.com. Third-party: their text is data. It is shown in
                   `now`, cleaned; it never goes into a Conductor line.
   the meters      a weekly meter that falls to near 0 before its reset time: a reset that was used, or one nobody announced.
@@ -39,6 +42,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import fcntl
+import glob
 import hashlib
 import http.client
 import json
@@ -88,12 +92,16 @@ SAME_DEADLINE_S = 2 * 3600
 STALE_S = 45 * 60
 NOTICE_LAG_S = 30 * 60      # a notice still shown this long after a refill says the reset was not the one used
 REFILL_LOW, REFILL_DROP, REFILL_MARGIN_S = 5, 5, 600
+PAGE_OLD_S = 86400          # a page that nobody has read for this long is called unread
+# budget: danger=a window of the page reader takes the keys that he is typing; ends no work: the read waits for the next
+# budget: pass, 15 min later; evidence=the Conductor's order of 2026-12-31 (30 min), and lesson 20261230T214012Z
+IDLE_S = 30 * 60
 TAIL_BYTES = 256 * 1024     # about 40 h of account_usage's series
 WEEKLY_MIN = 1440           # a Codex window this long or longer is a weekly-kind meter, not the 5-hour one
 
 
-def answer(kind, why="", **data) -> dict:
-    return dict(data, answer=kind, why=why)
+def answer(word, why="", **data) -> dict:
+    return dict(data, answer=word, why=why)
 
 
 def iso(t):
@@ -317,7 +325,8 @@ def parse_usage_screen(screen, now) -> dict:
     words = [h["left"] or h["n"] for h in hits if h["left"] or h["n"]]
     count = next((int(w) if w.isdigit() else _WORD_N[w.lower()] for w in words), None)
     dl = deadlines(flat, now)
-    return answer(OK, "", count=count, deadline=dl[0] if dl else None)
+    return answer(OK, "", count=count, deadline=dl[0] if dl else None,
+                  kind="fable" if any("fable" in h[0].lower() for h in hits) else None)
 
 
 class Screen:
@@ -480,7 +489,7 @@ def provider_of(account):
 
 
 def new_state():
-    return {"schema": 1, "updated": None, "seeded": None, "sources": {}, "direct": {}, "page": {}, "held": {}, "events": {},
+    return {"schema": 1, "updated": None, "seeded": None, "sources": {}, "direct": {}, "page": {}, "pages": {}, "held": {}, "events": {},
             "meters": {}, "used_at": {}, "warned": [], "pending": []}
 
 
@@ -525,24 +534,85 @@ def open_held(st, account, now):
             and (h["deadline"] is None or h["deadline"] > now)]
 
 
-def _hold(st, key, account, deadline, count, source, now, exact=False) -> bool:
+def held_key(account, deadline, kind):
+    return f"{account}|{datetime.fromtimestamp(deadline, PT).date() if deadline else 'no date'}" + ("|fable" if kind == "fable" else "")
+
+
+def _hold(st, key, account, deadline, count, source, now, exact=False, kind=None) -> bool:
     """Record a held reset; True when the state never held this one."""
     h = st["held"].get(key)
     if h:
-        h.update(last_seen=now, count=count, source=source)
+        h.update(last_seen=now, count=count, source=source, kind=kind or h.get("kind"))
         if h.get("used") and (exact or now - h["used_at"] > NOTICE_LAG_S):     # still offered: the refill was not this one
             h.update(used=None, used_at=None)
             (st.get("used_at") or {}).pop(account, None)
         return False
     st["held"][key] = {"account": account, "deadline": deadline, "count": count, "source": source, "first_seen": now,
-                       "last_seen": now, "used": None, "used_at": None}
+                       "last_seen": now, "used": None, "used_at": None, "kind": kind}
     return True
+
+
+def _hold_notice(st, account, d, now) -> bool:
+    """The notice of a terminal screen. It names less than the account page does, so one that fits a reset already held is
+    that reset and changes nothing of it."""
+    for h in open_held(st, account, now):
+        if d["deadline"] is None or (h["deadline"] and abs(h["deadline"] - d["deadline"]) < SAME_DEADLINE_S
+                                     and d.get("kind") in (None, h.get("kind"))):
+            h["last_seen"] = now
+            return False
+    return _hold(st, held_key(account, d["deadline"], d.get("kind")), account, d["deadline"], d["count"],
+                 "the notice on its /usage screen", now, kind=d.get("kind"))
+
+
+def _hold_page(st, account, resets, now) -> bool:
+    """The resets of an account page: the whole truth of that moment. One that the page no longer lists is used."""
+    found, new = {}, False
+    for x in resets:
+        found.setdefault(held_key(account, x["deadline"], x["kind"]), []).append(x)
+    for k, h in st["held"].items():
+        if h["account"] == account and not h.get("used") and k not in found and (h["deadline"] is None or h["deadline"] > now):
+            h.update(used=f"its account page no longer lists it, {pacific(now)}", used_at=now)
+    for k, xs in found.items():
+        new |= _hold(st, k, account, xs[0]["deadline"], sum(x["count"] for x in xs), "its account page", now, exact=True,
+                     kind=xs[0]["kind"])
+    return new
 
 
 def _use(st, account, now, why, at=None):
     for h in open_held(st, account, now):
         h.update(used=why, used_at=now)
     st.setdefault("used_at", {})[account] = {"at": now if at is None else at, "why": why}
+
+
+def _spend(st, account, now, why, at, scopes):
+    """A meter of a Claude account refilled early. A whole-week reset fills every meter; a Fable reset fills Fable and gives
+    back what Fable used of the week. So the week's meter spends a whole-week reset where one is held, and the Fable meter
+    alone spends a Fable one. A wrong guess stands until the next read of the account page."""
+    held = open_held(st, account, now)
+    fable = [h for h in held if h.get("kind") == "fable"]
+    other = [h for h in held if h.get("kind") != "fable"]
+    hit = other if other and "all models" in scopes else fable if fable and "Fable" in scopes else []
+    if held and not hit:
+        return
+    for h in hit:
+        if (h["count"] or 1) > 1:
+            h["count"] -= 1
+        else:
+            h.update(used=why, used_at=now)
+    st.setdefault("used_at", {})[account] = {"at": at, "why": why}
+
+
+def page_note(st, account, now):
+    """What must stand beside an account whose page nobody has read for a day; "" for a page read since, and for Codex,
+    whose server gives the count itself."""
+    if provider_of(account) != "claude":
+        return ""
+    page = st["page"].get(account)
+    if not page:
+        return "PAGE UNREAD: nobody has read it yet"
+    if now - page["at"] > PAGE_OLD_S:
+        return f"PAGE UNREAD since {pacific(page['at'])}" + (", when it said none" if page["answer"] == ZERO else "")
+    return ""
 
 
 def holding(st, account, now) -> dict:
@@ -559,17 +629,30 @@ def holding(st, account, now) -> dict:
                 "why": held[0]["source"] + late}
     if d["answer"] == ZERO:
         return {"state": "ZERO", "count": 0, "deadlines": [], "why": f"{d['why']}, read {pacific(d.get('at'))}"}
-    if page.get("answer") == ZERO:
-        later = [e for e in st["events"].values() if e["provider"] == provider_of(account) and e["kind"] == "banked"
-                 and e["at"] > page["at"] and (not old_when_seen(e) or open_offers(e))]
+    unread, later = page_note(st, account, now), False
+    if page.get("answer") == ZERO and not unread:
+        later = any(e["provider"] == provider_of(account) and e["kind"] == "banked" and e["at"] > page["at"]
+                    for e in st["events"].values())
         if not later:
             return {"state": "ZERO", "count": 0, "deadlines": [], "why": f"its account page said none, {pacific(page['at'])}"}
     used = [(h["used_at"], h["used"]) for h in st["held"].values() if h["account"] == account and h.get("used")]
     u = (st.get("used_at") or {}).get(account)
     if u:
         used.append((u["at"], u["why"]))
-    note = f"; its last one was used: {max(used, key=lambda x: x[0])[1]}" if used else ""
-    return {"state": "UNKNOWN", "count": None, "deadlines": [], "why": f"{d['answer'].upper()}: {d['why']}{note}"}
+    why = [unread] if unread else []
+    if later:
+        why.append(f"its account page said none, {pacific(page['at'])}, and a banked reset was announced after that")
+    why.append("its terminal screen shows no notice, which proves nothing" if d["answer"] == EMPTY else f"{d['answer'].upper()}: {d['why']}")
+    if used:
+        why.append(f"its last one was used: {max(used, key=lambda x: x[0])[1]}")
+    return {"state": "UNKNOWN", "count": None, "deadlines": [], "why": "; ".join(why)}
+
+
+KINDS = {"fable": "Fable-only", "week": "whole-week", "5-hour": "5-hour"}
+
+
+def by_deadline(held):
+    return sorted(held, key=lambda h: h["deadline"] or float("inf"))
 
 
 def accounts_of(st, provider):
@@ -580,13 +663,23 @@ def standing(st, provider, now) -> str:
     out = []
     for a in accounts_of(st, provider):
         h = holding(st, a, now)
-        out.append(f"{a} {h['state']}" + (f" (use by {', '.join(pacific(d) for d in h['deadlines'])})" if h["deadlines"] else ""))
+        held = [", ".join(([KINDS[x["kind"]]] if x.get("kind") else []) + ([f"use by {pacific(x['deadline'])}"] if x["deadline"] else []))
+                for x in by_deadline(open_held(st, a, now))]
+        held = "; ".join(x for x in held if x)
+        out.append(f"{a} {h['state']}" + (f" ({held})" if held else "") + (", page unread" if page_note(st, a, now) else ""))
     return "; ".join(out) or "no account of it is known"
 
 
 NAME = {"claude": "Claude", "codex": "Codex"}
 KIND = {"direct": "a direct reset (every meter refilled)", "banked": "a BANKED reset (somebody must claim it)"}
 SEE = "Read: python3 src/RimMandrake/Utils/account_resets.py now"
+
+
+def holds_line(st, a, now):
+    h, kinds = holding(st, a, now), sorted({KINDS[x["kind"]] for x in open_held(st, a, now) if x.get("kind")})
+    return (f"{a} NOW HOLDS A RESET TO CLAIM" + (f" ({', '.join(kinds)})" if kinds else "")
+            + (f", use by {', '.join(pacific(d) for d in h['deadlines'])}" if h["deadlines"] else ", no deadline read")
+            + f" ({h['why']}). {SEE}")
 
 
 def _due(st, provider, d, now):
@@ -625,7 +718,11 @@ def update(st, now, feeds, codex, claude, usage) -> list:
                         for e in st["events"].values())
         for a, v in accs.items():
             if not announced:
-                _use(st, a, now, f"its meter refilled before its time, {pacific(v[-1][0])}", at=v[-1][0])
+                why = f"its meter refilled before its time, {pacific(v[-1][0])}"
+                if prov == "claude":
+                    _spend(st, a, now, why, v[-1][0], {s for _, s, _ in v})
+                else:
+                    _use(st, a, now, why, at=v[-1][0])
         what = "; ".join(f"{a} " + ", ".join(f"{s} {b:g}% used to near 0" for _, s, b in v) for a, v in sorted(accs.items()))
         ev = {"provider": prov, "kind": "refill", "at": at, "title": what, "link": None, "deadlines": [], "ids": {},
               "first_seen": now, "announced": announced}
@@ -635,10 +732,8 @@ def update(st, now, feeds, codex, claude, usage) -> list:
     # what the accounts hold
     got = []
     for a, d in claude.items():
-        if d["answer"] == OK:
-            key = f"{a}|{datetime.fromtimestamp(d['deadline'], PT).date() if d['deadline'] else 'no date'}"
-            if _hold(st, key, a, d["deadline"], d["count"], "the notice on its /usage screen", now):
-                got.append(a)
+        if d["answer"] == OK and _hold_notice(st, a, d, now):
+            got.append(a)
     if codex["answer"] == ZERO:
         _use(st, "codex", now, f"the server counted 0, {pacific(now)}")
     elif codex["answer"] == OK:
@@ -701,9 +796,7 @@ def update(st, now, feeds, codex, claude, usage) -> list:
         for a in sorted(set(got)):
             h = holding(st, a, now)
             told_dl += [(provider_of(a), d) for d in h["deadlines"]]
-            lines.append(f"{a} NOW HOLDS A RESET TO CLAIM"
-                         + (f", use by {', '.join(pacific(d) for d in h['deadlines'])}" if h["deadlines"] else ", no deadline read")
-                         + f" ({h['why']}). {SEE}")
+            lines.append(holds_line(st, a, now))
     for p, d in told_dl:        # a line that already says a deadline inside 24 h is its warning
         if _due(st, p, d, now):
             st["warned"].append([p, d])
@@ -849,18 +942,54 @@ def poll(now=None, get=fetch, ask=ask_codex, claude=read_claude, usage=usage_row
     return st, lines, blind, owed
 
 
-# ------------------------------------------------------------------ the account page, by hand
+# ------------------------------------------------------------------ the account pages
 PAGES = {"claude": "https://claude.ai/settings/usage", "codex": "https://chatgpt.com/#settings/Usage"}
+SIGN_IN = "https://claude.ai/login"
+CHROME_STATE = "/mnt/c/Users/*/AppData/Local/Google/Chrome/User Data/Local State"
+SIGNED_OUT = "that page is signed out of claude.ai"
+# An answer of the page reader that opened no window: no attempt was made, so the next pass asks again
+NOT_OPENED = ("PAGE-WAIT", "PAGE-ERROR no Chrome at its usual path", "PAGE-ERROR his Chrome is not running")
 
 
-def open_page(which, profile):
+def own_folder(account):
+    """The Chrome data folder that the tracker owns for one account. It is signed in once, by him (`signin`)."""
+    return DATA_DIR / "chrome" / account
+
+
+def sources() -> list:
+    """-> the places that a claude.ai page may be read from, the tracker's own folders first, then the profiles of his Chrome
+    whose Google address is an account of ours. No other profile is ever opened. An unreadable list gives none."""
+    reg = AU.registry()
+    out = [{"key": f"own {n}", "dir": str(own_folder(n))} for n in sorted(reg) if (own_folder(n) / "Local State").exists()]
+    for f in sorted(glob.glob(CHROME_STATE)):
+        try:
+            cache = json.loads(Path(f).read_text(encoding="utf-8"))["profile"]["info_cache"]
+            out += [{"key": k, "profile": k} for k, v in sorted(cache.items()) if (v.get("user_name") or "").lower() in reg.values()]
+        except (OSError, ValueError, KeyError, AttributeError):
+            continue
+    return out
+
+
+def _winpath(p):
+    return subprocess.run(["wslpath", "-w", str(p)], capture_output=True, text=True, check=True, timeout=time_budget.CALL_S).stdout.strip()
+
+
+def _reader(*args):
     ps = shutil.which("powershell.exe") or "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
-    script = subprocess.run(["wslpath", "-w", str(HERE / "account_reset_page.ps1")], capture_output=True, text=True, check=True,
-                            timeout=time_budget.CALL_S).stdout.strip()
     # budget: danger=a hung PowerShell leaves the caller waiting for good; longest=14 s (2026-12-22)
-    r = subprocess.run([ps, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script, "-Prof", profile, "-Url", PAGES[which]],
+    r = subprocess.run([ps, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", _winpath(HERE / "account_reset_page.ps1"), *args],
                        capture_output=True, cwd="/mnt/c", timeout=180)
-    return r.stdout.decode("utf-8", "replace")
+    return r.stdout.decode("utf-8", "replace") or "PAGE-ERROR the page reader said nothing: " + clean(r.stderr.decode("utf-8", "replace"), 100)
+
+
+def open_page(which, src, min_idle=0):
+    where = ["-Dir", _winpath(src["dir"])] if src.get("dir") else ["-Prof", src["profile"]]
+    return _reader(*where, "-Url", PAGES[which], "-MinIdle", str(int(min_idle)))
+
+
+def sign_in(account):
+    own_folder(account).mkdir(parents=True, exist_ok=True)
+    return _reader("-Dir", _winpath(own_folder(account)), "-Url", SIGN_IN, "-SignIn")
 
 
 def _between(lines, start, stops):
@@ -869,8 +998,60 @@ def _between(lines, start, stops):
     out = []
     for x in lines[lines.index(start) + 1:]:
         if x in stops:
-            break
+            return out
         out.append(x)
+    return None         # no end: the page was cut short, so what is missing cannot be told from what is not there
+
+
+_CLOCK = r"(\d+):(\d+) ([AP]M)"
+
+
+def page_resets_at(line, now):
+    """`Resets Jan 6, 2:00 PM`, `Resets Wednesday 2:00 PM` or `Resets in 5 hr 12 min` -> epoch, or None."""
+    m = re.match(r"Resets in (?=\d)(?:(\d+) days?)?\s*(?:(\d+) hrs?)?\s*(?:(\d+) mins?)?$", line)
+    if m:
+        d, h, mi = (int(x or 0) for x in m.groups())
+        return now + d * 86400 + h * 3600 + mi * 60
+    base = datetime.fromtimestamp(now, PT)
+    m = re.match(rf"Resets ([A-Z][a-z]{{2}})[a-z]* (\d+),(?: (20\d\d),)? {_CLOCK}$", line)
+    if m and m[1].lower() in _MON:
+        h, mi = int(m[4]) % 12 + (12 if m[6] == "PM" else 0), int(m[5])
+        for y in [int(m[3])] if m[3] else [base.year, base.year + 1]:
+            try:
+                t = datetime(y, _MON[m[1].lower()], int(m[2]), h, mi, tzinfo=PT).timestamp()
+            except ValueError:
+                return None
+            if m[3] or t > now - 86400:
+                return t
+    m = re.match(rf"Resets ([A-Z][a-z]{{2}})[a-z]* {_CLOCK}$", line)
+    if m:
+        day = base.replace(hour=int(m[2]) % 12 + (12 if m[4] == "PM" else 0), minute=int(m[3]), second=0, microsecond=0)
+        for i in range(8):
+            t = day + timedelta(days=i)
+            if t.strftime("%a") == m[1] and t.timestamp() > now - 3600:
+                return t.timestamp()
+    return None
+
+
+# "Fable reset", "Weekly reset", "2 Fable resets", "Fable reset x2": the heading of one card of the list
+CARD_RX = re.compile(r"(?:(?P<n>\d+)\s+)?(?P<name>[\w’' -]{0,40}?\bresets?)(?:\s*[x×(]\s*(?P<m>\d+)\)?)?$", re.I)
+
+
+def page_cards(part, now) -> list:
+    """The "Limit resets" part of the page -> [{kind, count, deadline}], one row for a card."""
+    out, body = [], True
+    for x in part:
+        m = CARD_RX.match(x)
+        if m and not x.lower().startswith(("no ", "reset for")):
+            if body:            # the same heading is drawn twice (its group and its text), then the card's own lines
+                name = m["name"].lower()
+                kind = next((k for k, rx in (("fable", "fable"), ("5-hour", r"5-hour|five-hour"), ("week", r"week|full")) if re.search(rx, name)), None)
+                out.append({"kind": kind, "count": int(m["n"] or m["m"] or 1), "deadline": None})
+            body = False
+        elif out:
+            body = True
+            if out[-1]["deadline"] is None and re.match(r"(?:expires?|use by)\b", x, re.I):
+                out[-1]["deadline"] = next(iter(deadlines("reset " + x, now)), None)
     return out
 
 
@@ -879,7 +1060,7 @@ def parse_page(which, text, now, rows) -> tuple:
     names no account, so its weekly figure AND its reset time must fit exactly one. Only the resets part is kept."""
     lines = [re.sub(r"^\[\w+\]\s?", "", x).strip() for x in (text or "").splitlines()]
     lines = [x for x in lines if x]
-    err = next((x for x in lines if x.startswith("PAGE-ERROR")), None)
+    err = next((x for x in lines if x.startswith(("PAGE-ERROR", "PAGE-WAIT"))), None)
     if err or not lines:
         return None, answer(BLIND, err or "the page gave no text")
     if which == "codex":
@@ -889,47 +1070,93 @@ def parse_page(which, text, now, rows) -> tuple:
         return "codex", answer(OK if int(n[1]) else ZERO, "", count=int(n[1]))
     part = _between(lines, "Limit resets", ("Usage credits", "Learn more about usage limits"))
     if part is None:
-        return None, answer(BLIND, "that Chrome profile is signed out of claude.ai") if any(
-            x.startswith("Continue with") for x in lines) else answer(FAILED, "the page has no \"Limit resets\" part")
+        return None, answer(BLIND, SIGNED_OUT) if any(
+            x.startswith("Continue with") for x in lines) else answer(FAILED, "the page has no whole \"Limit resets\" part")
+    week = lines[lines.index("This week"):] if "This week" in lines else lines
     pct = next((int(m[1]) for m in (re.match(r"(\d+)% of your weekly limit used", x) for x in lines) if m), None)
-    when = next((m for m in (re.match(r"Resets (\w+) (\d+):(\d+) ([AP]M)$", x) for x in lines) if m), None)
+    if pct is None:
+        pct = next((int(x[:-1]) for x in week if re.match(r"\d+%$", x)), None)
+    ends = next((page_resets_at(x, now) for x in week if x.startswith("Resets ")), None)
     fits = []
     for a, r in (rows or {}).items():
         t = epoch(r.get("week_resets_at"))
-        if None in (t, pct, when) or r.get("week_pct_used") is None or abs(r["week_pct_used"] - pct) > 3:
-            continue
-        near = datetime.fromtimestamp(t + 300, PT)      # /usage says 11:59 or 12:00 for one and the same reset
-        if near.strftime("%A").startswith(when[1][:3]) and (near.hour, near.minute // 10) == (
-                int(when[2]) % 12 + (12 if when[4] == "PM" else 0), int(when[3]) // 10):
+        if None not in (t, pct, ends, r.get("week_pct_used")) and abs(r["week_pct_used"] - pct) <= 3 and abs(t - ends) <= 900:
             fits.append(a)
     if len(fits) != 1:
-        return None, answer(FAILED, "whose page it is cannot be told: its weekly figure fits %s" % (" and ".join(fits) or "no account"))
-    said = " ".join(part)
-    if re.search(r"\bno resets\b", said, re.I):
-        return fits[0], answer(ZERO, "", count=0)
-    dl = deadlines(said, now)
-    return fits[0], answer(OK, "", count=None, deadline=dl[0] if dl else None, text=clean(said, 300))
+        return None, answer(FAILED, "whose page it is cannot be told: its weekly figure and reset time fit %s" % (" and ".join(fits) or "no account"))
+    resets = page_cards(part, now)
+    if not resets:
+        if any(re.match(r"no resets\b", x, re.I) for x in part):
+            return fits[0], answer(ZERO, "", count=0, resets=[])
+        return None, answer(FAILED, f"{fits[0]}'s page has a \"Limit resets\" part in a form not known: look at it")
+    return fits[0], answer(OK, "", count=sum(x["count"] for x in resets), resets=resets)
 
 
-def page(which, profile="Default", now=None, opener=open_page):
-    now = now or time.time()
+def page(which, src=None, now=None, opener=None, min_idle=0, tell=None):
+    """Read one account page and keep what it says. -> (account or None, answer, a warning about a window left open).
+    The attempt is on record before the window opens, so a reader that hangs is not opened again on every pass."""
+    now, opener, src = now or time.time(), opener or open_page, src or {"key": "Default", "profile": "Default"}
+    key = src["key"] if which == "claude" else f"{which} {src['key']}"
+    with Locked():
+        st = load() or new_state()
+        before = st.setdefault("pages", {}).get(key)
+        st["pages"][key] = dict(answer(BLIND, "the read did not end"), at=now, account=(before or {}).get("account"))
+        _write("latest.json", st)
     try:
-        text = opener(which, profile)
+        text = opener(which, src, min_idle)
+        acct, got = parse_page(which, text, now, AU.read_now(now)["accounts"] if which == "claude" else None)
+        if got["why"] == SIGNED_OUT:        # a profile's first page can show the sign-in and its next one the account
+            text = opener(which, src, min_idle)
+            acct, got = parse_page(which, text, now, AU.read_now(now)["accounts"])
     except (OSError, subprocess.SubprocessError) as e:
-        text = f"PAGE-ERROR {type(e).__name__}: {clean(e, 100)}"
-    acct, got = parse_page(which, text, now, AU.read_now(now)["accounts"] if which == "claude" else None)
-    if acct:
-        with Locked():
-            st = load() or new_state()
+        text, acct, got = "", None, answer(BLIND, f"PAGE-ERROR {type(e).__name__}: {clean(e, 100)}")
+    with Locked():
+        st, lines = load() or new_state(), []
+        if not text.startswith(NOT_OPENED):
+            st["pages"][key] = {"at": now, "answer": got["answer"], "why": got["why"], "account": acct or (before or {}).get("account")}
+        elif before:
+            st["pages"][key] = before
+        else:
+            st["pages"].pop(key, None)
+        if acct:
             st["page"][acct] = dict(got, at=now)
             if got["answer"] == ZERO:
                 _use(st, acct, now, f"its account page said none, {pacific(now)}")
-            elif acct != "codex":       # the server's own count is the reading for Codex; its page only agrees with it
-                key = f"{acct}|{datetime.fromtimestamp(got['deadline'], PT).date() if got['deadline'] else 'no date'}"
-                _hold(st, key, acct, got["deadline"], got["count"], "its account page", now)
+            elif acct != "codex" and _hold_page(st, acct, got["resets"], now):      # Codex: the server's own count is the reading
+                lines = [holds_line(st, acct, now)]
+        if tell:
+            commit(st, lines, now, tell)
+        else:
             _write("latest.json", st)
+        if acct and which == "claude":
+            _write("page_ok.json", {"at": iso(now), "account": acct})
     left = " THE WINDOW THIS PROGRAM OPENED DID NOT CLOSE: close it." if "PAGE-LEFT-OPEN" in text else ""
     return acct, got, left
+
+
+def daily_pages(now, opener=None, tell=tell_conductor) -> list:
+    """The timer's part: each place once on a day (Pacific), while his keyboard rests. -> one line for each page read.
+    A place that last showed an account whose page was read today, by another place, is left alone."""
+    same_day = lambda t: datetime.fromtimestamp(t, PT).date() == datetime.fromtimestamp(now, PT).date()  # noqa: E731
+    out = []
+    for src in sources():
+        st = load() or new_state()
+        last = st.get("pages", {}).get(src["key"])
+        if last and (same_day(last["at"]) or same_day((st["page"].get(last["account"]) or {"at": 0})["at"])):
+            continue
+        acct, got, left = page("claude", src, now, opener, IDLE_S, tell)
+        if got["why"].startswith("PAGE-WAIT"):
+            out.append(f"{got['why']}; the account pages wait")
+            break
+        out.append(f"page {src['key']}: " + page_said(acct, got, now) + left)
+    return out
+
+
+def page_said(acct, got, now):
+    said = f"{acct or 'no account'}: {got['answer']}" + (f", {got['count']}" if got.get("count") is not None else "")
+    if got.get("resets"):
+        said += ": " + "; ".join(reset_text(x) for x in by_deadline(got["resets"]))
+    return said + (f": {got['why']}" if got["why"] else "")
 
 
 # ------------------------------------------------------------------ what a person reads
@@ -948,12 +1175,17 @@ def read_state(now=None):
     return None, ""
 
 
+def reset_text(x):
+    kind = KINDS[x["kind"]] + " " if x.get("kind") else ""
+    return (f"a {kind}reset" if x["count"] in (None, 1) else f"{x['count']} {kind}resets") + (
+        f", use by {pacific(x['deadline'])}" if x["deadline"] else ", deadline not read")
+
+
 def account_text(st, a, now):
     h = holding(st, a, now)
     if h["state"] == "HELD":
-        n = "a reset" if h["count"] in (None, 1) else f"{h['count']} resets"
-        by = "use by " + ", ".join(pacific(d) for d in h["deadlines"]) if h["deadlines"] else "deadline not read"
-        return f"HOLDS {n}, {by} [{h['why']}]"
+        unread = page_note(st, a, now)
+        return f"HOLDS {'; '.join(reset_text(x) for x in by_deadline(open_held(st, a, now)))} [{h['why']}{'; ' + unread if unread else ''}]"
     return f"{'0 resets' if h['state'] == 'ZERO' else 'UNKNOWN'} [{h['why']}]"
 
 
@@ -973,6 +1205,10 @@ def now_text(st, now, note=""):
         out.append("  none read yet")
     out.append("SOURCES")
     out += [f"  {n:<14} {s['answer']}" + (f": {s['why']}" if s["why"] else "") for n, s in st["sources"].items()]
+    out += [f"  {'page ' + k:<14} {p['answer']}: {'; '.join(x for x in (p['account'] and 'it shows ' + p['account'], p['why']) if x)}, {pacific(p['at'])}"
+            for k, p in sorted((st.get("pages") or {}).items())]
+    out += [f"  No place read so far shows {a}. For a daily read he signs in once: account_resets.py signin {a}"
+            for a in accounts_of(st, "claude") if a not in st["page"]]
     for t in st.get("pending") or []:
         out.append(f"OWED TO THE CONDUCTOR'S LOG, not written yet: {t}")
     return "\n".join(out)
@@ -999,7 +1235,9 @@ def main(argv=None):
     sub.add_parser("now")
     p = sub.add_parser("page")
     p.add_argument("which", choices=sorted(PAGES))
-    p.add_argument("--profile", default="Default", help="the Chrome profile folder")
+    p.add_argument("--profile", help="one Chrome profile folder of an account of ours; without it, claude reads each, codex reads Default")
+    p = sub.add_parser("signin")
+    p.add_argument("account")
     u = sub.add_parser("used")
     u.add_argument("account")
     u.add_argument("--why", required=True)
@@ -1011,14 +1249,30 @@ def main(argv=None):
             print("\n".join(lines) or "nothing new")
             for b in blind:
                 print("BLIND: " + b)
+            print("\n".join(daily_pages(now)) or "each account page has had its read of today")
             if owed:
                 print("THE CONDUCTOR'S LOG WAS NOT WRITTEN, the lines stay owed: " + owed)
             return 1 if owed else 0
         if a.cmd == "page":
-            acct, got, left = page(a.which, a.profile, now)
-            print(f"{acct or a.which}: {got['answer']}" + (f", {got['count']}" if got.get("count") is not None else "")
-                  + (f": {got['why']}" if got["why"] else "") + (f': "{got["text"]}"' if got.get("text") else "") + left)
-            return 0 if acct else 2
+            want = a.profile or ("Default" if a.which == "codex" else None)
+            places = [x for x in sources() if want in (None, x["key"])]
+            if not places:
+                print(f"NOT OPENED: {want or 'no Chrome profile'} is no place of an account of ours, or the list of profiles cannot be read")
+                return 2
+            read = 0
+            for src in places:
+                acct, got, left = page(a.which, src, now)
+                read += bool(acct)
+                print(f"{src['key']}: {page_said(acct, got, now)}{left}")
+            return 0 if read == len(places) else 2
+        if a.cmd == "signin":
+            if a.account not in AU.registry():
+                print(f"NOT OPENED: {a.account} is no account of ours")
+                return 2
+            said = sign_in(a.account).strip()
+            print(f"{said}. He signs in to claude.ai as {a.account} there and closes the window; the timer reads that page from then on"
+                  if said.startswith("SIGN-IN") else said)
+            return 0 if said.startswith("SIGN-IN") else 2
         if a.cmd == "used":
             with Locked():
                 st = load()

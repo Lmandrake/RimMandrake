@@ -10,8 +10,10 @@ account plan, `./acct`, a switch, a recovery, a fleet stop and start).
   `python3 src/RimMandrake/Utils/account_usage.py now`. Give each figure with its word. Say how much is left, never how
   much is used. State a spend in weighted tokens.
 - For the resets that Anthropic and OpenAI give, run `python3 src/RimMandrake/Utils/account_resets.py now`: who holds one,
-  its deadline, and what was announced. `UNKNOWN` is not zero; `account_resets.py page claude` reads the signed-in account
-  page and settles it for that account (one Chrome window behind the user's for about 10 s). `account_resets.py` claims nothing.
+  its deadline, its kind (Fable only, or the whole week), and what was announced. `UNKNOWN` is not zero. The timer reads the
+  account pages once a day; `account_resets.py page claude` reads them now (a Chrome window behind the user's, about 10 s
+  each). An account that no page shows needs one sign-in by the user: `account_resets.py signin <account>` opens the window.
+  `account_resets.py` claims nothing.
   To claim one on the user's order, follow `~/dev/Machinist/recipes/claim-claude-usage-reset.md` (the user's Chrome; no hand of the user is needed).
   After you use a reset, run `account_resets.py used <account> --why "<what>"`.
 - A question that needs the standing analysis (rates, bleeds, a forecast) goes to Operations: a note headed
