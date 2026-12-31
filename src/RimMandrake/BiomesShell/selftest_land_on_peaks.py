@@ -167,7 +167,6 @@ def t_shipped(f, o):
             return "the committed DLL does not hold the patch"
 
 
-CHECKS = [t_one_read_is_swapped, t_a_ship_may_land, t_nobody_else_may, t_other_hills_stay, t_switch_is_kept, t_shipped]
 # (the check that must go red, the file, what stands there, the fault)
 FAULTS = [
     (t_one_read_is_swapped, PATCH, "OpCodes.Ldarg_2", "OpCodes.Ldc_I4_1"),
@@ -183,6 +182,7 @@ FAULTS = [
 
 
 def main():
+    checks = [t_one_read_is_swapped, t_a_ship_may_land, t_nobody_else_may, t_other_hills_stay, t_switch_is_kept, t_shipped]
     got = inputs()
     if isinstance(got, str):
         print("UNMEASURED: " + got)
@@ -211,7 +211,7 @@ def main():
         answers = dict(zip(sources, run(sources, dotnet, *got, where)))
     finally:
         shutil.rmtree(where, ignore_errors=True)
-    for c in CHECKS:
+    for c in checks:
         why = c(f, answers[f[PATCH]])
         bad += bool(why)
         print("%s %s%s" % ("FAIL" if why else "PASS", c.__name__[2:], ": " + why if why else ""))
@@ -219,7 +219,7 @@ def main():
         if not c(g, answers[g[PATCH]]):
             print("FAIL %s does not see '%s' -> '%s'" % (c.__name__[2:], old, new))
             bad += 1
-    print("%s: %d checks, %d planted faults" % ("FAIL" if bad else "PASS", len(CHECKS), len(FAULTS)))
+    print("%s: %d checks, %d planted faults" % ("FAIL" if bad else "PASS", len(checks), len(FAULTS)))
     return 1 if bad else 0
 
 
