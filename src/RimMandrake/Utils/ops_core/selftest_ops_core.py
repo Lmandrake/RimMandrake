@@ -74,6 +74,8 @@ TR = [fi("BUILT_1", 900), le("needs", "BUILT_1", 800, to="owner", reason="decide
       le("needs", "ASKED_TWICE_1", 2000, to="owner", reason="again")]
 check("a clone holding the same event twice (merge=union) still folds to one item",
       pc.owner_rulings(pc._model().canonical_order(TR + TR)).keys() == pc.owner_rulings(TR).keys())
+check("to rule lists exactly the open items that still need the owner: not a dropped one, not one moved to the bridge",
+      set(pc.owner_rulings(TR)) == {"BORN_1", "ASKED_TWICE_1"}, sorted(pc.owner_rulings(TR)))
 
 # a look or a fact never masquerades as a ruling
 AQ = [fi("CARD_ANSWERED", 900), le("needs", "CARD_ANSWERED", 800, to="owner", reason="which look, A or B?"),
@@ -96,6 +98,8 @@ AQ = [fi("CARD_ANSWERED", 900), le("needs", "CARD_ANSWERED", 800, to="owner", re
       le("block", "PARKED", 700, reason="later, in the normalization pass", ownerSaid="(1) later"),
       fi("UNPARKED", 900), le("needs", "UNPARKED", 850, to="owner", reason="review it"),
       le("block", "UNPARKED", 800, reason="later"), le("unblock", "UNPARKED", 500)]
+check("a parked (blocked) ask leaves the owner's list; unblocking puts it back",
+      "PARKED" not in pc.owner_rulings(AQ) and "UNPARKED" in pc.owner_rulings(AQ), sorted(pc.owner_rulings(AQ)))
 check("'LOOK, not a ruling' is a look by class (owner 2026-10-23)", pc.owner_rulings(AQ)["A_LOOK"]["class"] == "look",
       pc.owner_rulings(AQ).get("A_LOOK"))
 check("an item owing only an L4 criterion is a look by class", pc.owner_rulings(AQ)["L4_ONLY"]["class"] == "look",
@@ -171,6 +175,18 @@ with tempfile.TemporaryDirectory() as d:
     stamp = deploy / ".git" / pl.UPDATE_STAMP
     good = pl.update_code(deploy)
     check("a good pass reports the sha and stamps the checkout", good.get("changed") is False and stamp.exists(), good)
+    real_run, pulls = _sp.run, []
+    def _spy(cmd, *a, **kw):
+        if "pull" in cmd:
+            pulls.append(kw.get("timeout"))
+        return real_run(cmd, *a, **kw)
+    _sp.run = _spy
+    try:
+        pl.update_code(deploy)
+    finally:
+        _sp.run = real_run
+    check("a pass with no timeout named hands its pull what is left of UPDATE_BUDGET_S",
+          len(pulls) == 1 and pl.UPDATE_BUDGET_S - 60 < (pulls[0] or 0) <= pl.UPDATE_BUDGET_S, (pulls, pl.UPDATE_BUDGET_S))
     path = os.environ["PATH"]
     os.environ["PATH"] = f"{bindir}:{path}"
     try:
