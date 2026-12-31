@@ -130,6 +130,26 @@ stands; the user's "shared workspace") is built and passed its walk (build 0.3.9
 8. **Indoor smoke needs a way out:** a fire in a closed room fills it with smoke, and an open door or a vent clears
    it (his words of 2026-11-30).
 
+## Beds take paint properly, in every look
+
+The new beds must have proper paintable parts, which the beds of today lack: a promise of the repaint and of each of the four looks.
+
+How the game colours a bed (read in the 1.7 source, `Building_Bed.DrawColor` and `DrawColorTwo`, and in the tint masks of the repaint):
+
+- Colour one, the red part of the mask, is the frame: the material, or the paint that the player puts on it.
+- Colour two, the green part, is the blanket. The game sets it by the use of the bed (colonist, prisoner, slave, medical). The player cannot paint it.
+- The black part takes no colour. In the beds of today it is the pillow and the turned-down sheet, so soot and paint leave both white.
+
+What our beds do:
+
+1. The mask follows the painted edges of the frame and the blanket. The masks of today are the game's own rough blocks, grown to fit.
+2. The whole frame takes colour one: posts, rails, headboard and footboard, from all four sides.
+3. The blanket is a second colour that the player can paint. The use of the bed still shows, by a mark or a trim in the colour of the game.
+4. The pillow and the sheet take soot, and paint where the player asks for it.
+5. A test paints each bed in each look and reads that every part changes, and that nothing else does.
+
+Enforcement: none yet, the beds are not built; the test of point 5 comes with them.
+
 ## What this plan changes in older plans
 
 - Machine Looks (`design/concepts/MachineLooks/plan.md`, 36 machines) is on hold "until the interactive design pass
