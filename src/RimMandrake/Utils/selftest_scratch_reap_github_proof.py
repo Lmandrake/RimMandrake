@@ -4,6 +4,7 @@
 Boundary: design/specs/2026-12-31-reaper-asks-github/boundary.md. "GitHub" here is a bare repo on disk that a global
 `url.<dir>.insteadOf` names, so no case reaches the network. Three clones stood refused on 2026-12-30 with 28.4 GB:
 a full clone of HanSolo, a shallow one, and a blob:none clone of RimMandrake."""
+import hashlib
 import os
 import subprocess
 import sys
@@ -19,8 +20,20 @@ WHEN = "2026-12-28T10:00:00Z"
 SHAPES = {"full": (), "shallow": ("--depth", "1"), "blobless": ("--filter=blob:none",)}
 
 
-def files(c: Path) -> list[str]:
-    return sorted(str(p) for p in (c / ".git").rglob("*")) if c.exists() else []
+def files(c: Path) -> dict[str, bytes | None]:
+    if not c.exists():
+        return {}
+    dot = c / ".git"
+    out: dict[str, bytes | None] = {}
+    for p in sorted(dot.rglob("*")):
+        rel = str(p.relative_to(dot))
+        if p.is_symlink():
+            out[rel] = os.readlink(p).encode("utf-8", "surrogateescape")
+        elif p.is_file():
+            out[rel] = hashlib.sha256(p.read_bytes()).digest()
+        else:
+            out[rel] = None
+    return out
 
 
 def judged(root: Path, rows: dict, n: str, goes: bool, promise: str):
@@ -29,10 +42,12 @@ def judged(root: Path, rows: dict, n: str, goes: bool, promise: str):
     check(not r.get("archive"), f"{promise}: {n}: nothing was archived")
 
 
-def t_github_unread_proves_nothing(td: Path, root: Path, gone: dict):
+def t_github_unread_proves_nothing(td: Path, root: Path, names: list[str]):
+    run_reaper()                                          # populate github_proof first: cached refs must prove nothing
+    check(bool(list((td / "state" / "github_proof").glob("*.git"))), "github-unread-proves-nothing: proof repo was populated first")
     (td / "gh").rename(td / "gh_away")
     run_reaper("--apply")
-    check(all((root / n).exists() for n in gone), "github-unread-proves-nothing: GitHub cannot be reached, so every clone stays")
+    check(all((root / n).exists() for n in names), "github-unread-proves-nothing: GitHub cannot be reached, so every clone stays")
     (td / "gh_away").rename(td / "gh")
 
 
@@ -56,8 +71,10 @@ def t_unlanded_work_stays(root: Path, gone: dict, rows: dict):
     check(rows["dirty"]["verdict"] == "DELETED" and kept.is_file(), "unlanded-work-stays: a landed clone's uncommitted file is archived first")
 
 
-def t_asking_writes_nothing_in_the_clone(root: Path, before: dict):
-    check(before == {n: files(root / n) for n in before}, "asking-writes-nothing-in-the-clone: a clone that stays has the files it had")
+def t_asking_writes_nothing_in_the_clone(root: Path, before: dict, gone: dict):
+    stay = [n for n in gone if not gone[n]]
+    check({n: before[n] for n in stay} == {n: files(root / n) for n in stay},
+          "asking-writes-nothing-in-the-clone: a clone that stays has the exact files and bytes it had")
 
 
 def t_the_proof_repo_holds_no_copy_of_the_clone(state: Path):
@@ -66,6 +83,9 @@ def t_the_proof_repo_holds_no_copy_of_the_clone(state: Path):
     proof = sorted((state / "github_proof").glob("*.git"))
     check(len(proof) == 1 and git(proof[0], "config", "maintenance.auto") == "false" and git(proof[0], "config", "gc.auto") == "0",
           "the-proof-repo-holds-no-copy-of-the-clone: one repo, and no maintenance that packs borrowed objects")
+    types = git(proof[0], "cat-file", "--batch-all-objects", "--batch-check=%(objecttype)").splitlines()
+    check(not (proof[0] / "objects/info/alternates").exists() and "blob" not in types,
+          "the-proof-repo-holds-no-copy-of-the-clone: no alternates and no blobs stored in the proof repo")
 
 
 def main() -> int:
@@ -84,8 +104,14 @@ def main() -> int:
             git(hub, "config", k, "true")
         seed = clone(ours, td / "seed")
         commit(seed, "a.txt", "ours")
+        (seed / "mirror_big.bin").write_bytes(os.urandom(3_500_000))
+        git(seed, "add", "--", "mirror_big.bin")
+        git(seed, "commit", "-q", "-m", "big mirror blob")
         git(seed, "push", "-q", "origin", "HEAD:main")
         work = clone(URL, td / "work")
+        commit(work, "hist.txt", "only in history")
+        git(work, "rm", "-q", "hist.txt")
+        git(work, "commit", "-q", "-m", "drop historical file")
         for i in range(4):
             commit(work, f"f{i}.txt", f"theirs {i}")
         git(work, "push", "-q", "origin", "HEAD:main")
@@ -138,6 +164,12 @@ def main() -> int:
         git(work, "push", "-q", "origin", "side")
         c = made("dropped_branch")
         git(c, "checkout", "-q", "side")
+        # a large incompressible blob on GitHub pushed after cloning so dropping --filter=tree:0 breaks the size cap
+        git(work, "checkout", "-q", "-b", "heavy", "main")
+        (work / "heavy.bin").write_bytes(os.urandom(3_500_000))
+        git(work, "add", "--", "heavy.bin")
+        git(work, "commit", "-q", "-m", "heavy blob on GitHub")
+        git(work, "push", "-q", "origin", "heavy")
         # an origin that is a path on this disk proves nothing, also when the clone's own config calls it GitHub
         local = clone(ours, td / "local_other")
         commit(local, "l.txt", "pushed to a local path alone")
@@ -150,14 +182,18 @@ def main() -> int:
         for d in root.iterdir():
             age(d)
 
-        t_github_unread_proves_nothing(td, root, gone)
+        missing = subprocess.run(["git", "-C", str(root / "blobless_landed"), "rev-list", "--all", "--objects", "--missing=print"],
+                                 capture_output=True, text=True, check=True, env={**os.environ, "GIT_NO_LAZY_FETCH": "1"}).stdout
+        check(any(ln.startswith("?") for ln in missing.splitlines()),
+              "landed-clone-of-any-shape-goes: blobless clone genuinely lacks historical blobs")
+        before = {d.name: files(d) for d in root.iterdir()}
+        t_github_unread_proves_nothing(td, root, sorted(before))
         t_a_pushed_branch_is_landed(work, gone)
-        before = {n: files(root / n) for n in gone if not gone[n]}
         rc, rows = run_reaper("--apply")
         check(rc == 0, "the pass ends clean")
         t_landed_clone_of_any_shape_goes(root, gone, rows)
         t_unlanded_work_stays(root, gone, rows)
-        t_asking_writes_nothing_in_the_clone(root, before)
+        t_asking_writes_nothing_in_the_clone(root, before, gone)
         t_the_proof_repo_holds_no_copy_of_the_clone(td / "state")
     print("FAILED: " + "; ".join(T.FAILS) if T.FAILS else "ALL PASS")
     return 1 if T.FAILS else 0
