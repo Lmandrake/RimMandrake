@@ -29,6 +29,17 @@ the same in all four rooms. That difference is the work of this plan.
 - Each look has furniture of its own. The furniture of the repaint reads as moisture farmers; it stays the picture of a thing with no look chosen (the Conductor's reading).
 - Walls and floors get no looks. Question 1 below is answered: no.
 
+## Furniture of the factions, beyond the four looks: a later part
+
+The user, 2026-12-31, 7:58 AM PST: "We will almost certainly need custom furniture for the various factions too, beyond the four art styles."
+
+PROPOSED by the Conductor, told to him, not answered yet:
+
+- Each people gets a few signature pieces (a bed, a seat, a table, a light, one showpiece) and takes the rest from the look of the four that suits it, or from the plain repaint (moisture farmers).
+- About five pieces for each of the thirteen factions: some 65 things, drawn after the four looks.
+- The pieces ship in the mod of the faction, by the naming tiers: Baroque Basics names no faction. It owns the way in: a faction's row says which look its bases use and which pieces are its own; the makers of settlements read that row.
+- Whoever trades with a people or takes its base can own the pieces; whether a colony can build them is open.
+
 ## The rule that sorts every thing
 
 - **Four looks:** a thing that a colonist places in a room and that a player sees in every base.
