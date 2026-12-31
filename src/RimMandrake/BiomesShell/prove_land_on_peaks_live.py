@@ -109,6 +109,7 @@ def main():
     with G.Game() as g:
         def switch(on):
             if not a.no_switch:
+                # restore-check: ok the try below ends in switch(before) on every path
                 g.call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=FIELD, value=str(on))
 
         def load():
