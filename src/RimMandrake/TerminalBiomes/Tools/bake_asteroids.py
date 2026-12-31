@@ -192,6 +192,7 @@ def bake(k):
     metal, seams = np.zeros_like(r), np.zeros_like(r)
     ground0 = d * r[..., None]
     bed = gaussian_filter(r, 22 * SUPER, mode="nearest") if rock.get("hull") else r           # the wide shape of the stone, without its bumps
+    soft = gaussian_filter(r, 9 * SUPER, mode="nearest") if rock.get("hull") else r            # single stones and small rims do not break through a plate
     for i in range(rock.get("hull", 0)):
         m = unit(np.array([[1, .3, .4], [-1, -.2, .5], [.2, 1, -.3], [-.3, -1, -.4], [.3, .2, -1], [-.2, .3, 1]][i % 6]) + .35 * rng.normal(size=3)).astype(np.float32)
         near_ = d @ m; at = np.unravel_index(near_.argmax(), near_.shape); here = ground0[at]
@@ -208,10 +209,10 @@ def bake(k):
             on = flat & (u_ > -long) & (u_ < torn_) & (np.abs(v_) < wide_); top = top - .003 * line; edge = np.minimum(np.minimum(u_ + long, torn_ - u_), wide_ - np.abs(v_))
         reach = np.where(on, top / np.clip(d @ up, .3, None), 0)
         reach = np.where(on, np.minimum(reach, bed * 1.045 + .012), 0)
-        on &= reach > r - .012                                                              # stone lies over the rest of it
+        on &= reach > soft - .016                                                             # stone lies over the rest of it
         # A high wall cannot stand on a sheet of heights: it frays into a comb. So a sheet that would stand free leans on the wide shape of the stone, and its edges slope.
-        slope = np.clip(edge / .022, 0, 1); reach = r + (reach - r) * slope * slope * (3 - 2 * slope)
-        r = np.where(on, np.maximum(reach, r * (r > reach)), r); metal = np.where(on, 1.0, metal); seams = np.where(on, line, seams); dust = np.where(on, 0, dust)
+        slope = np.clip(edge / .016, 0, 1); reach = r + (reach - r) * slope * slope * (3 - 2 * slope)
+        r = np.where(on, reach, r); metal = np.where(on, 1.0, metal); seams = np.where(on, line, seams); dust = np.where(on, 0, dust)
     r = -smin(-r / r.max(), np.float32(-LOW - .05), .06)                                   # no place thinner than the sheet can hold
     assert r.min() > LOW + .01, "%s: the thinnest place is %.3f, under LOW" % (rock["name"], r.min())
     p = d * r[..., None]
