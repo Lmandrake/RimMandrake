@@ -393,7 +393,7 @@ def looks_at(self, script, n=4, gap=1.5):
     return c
 
 
-def t_a_silent_worker_that_writes_files_is_no_hang(self):
+def t_a_silent_worker_is_alive(self):
     """2026-12-31 11:52 AM PST: a deploy copied some 30 files a second, its output in a file that it wrote at its end, and was
     told as a hang. The files here are under mktemp names, which the reader of files passes over, so only the work speaks."""
     worker = ("import tempfile, os\nwhile True:\n    fd, p = tempfile.mkstemp(dir=%r)\n"
@@ -404,32 +404,35 @@ def t_a_silent_worker_that_writes_files_is_no_hang(self):
     self.assertEqual((c["kind"], c["act"]), ("WAIT", "NOTED"), c["text"])
 
 
-def t_a_silent_poller_that_does_nothing_is_a_hang(self):
-    c = looks_at(self, "touch %s/q; until grep -q DONE %s/q; do sleep 0.2; done" % (self.d, self.d))
-    self.assertEqual((c["kind"], c["act"]), ("WAIT HANGS", "TOLD"), c["text"])
+def t_a_poller_that_does_nothing_is_still_told(self):
+    """A light check, and a check that takes much processor time in a new process each time: measured 2026-12-31, a loop of
+    `./game` took more of the processor than a deploy did."""
+    for i, script in enumerate(("touch q; until grep -q DONE q; do sleep 0.2; done",
+                                "until python3 -c 'import sys; sys.exit(sum(range(3000000)) > 0)'; do sleep 0.1; done")):
+        one = Case()
+        one.setUp()
+        self.addCleanup(one.doCleanups)
+        c = looks_at(one, "cd %s; %s" % (one.d, script))
+        self.assertEqual((c["kind"], c["act"]), ("WAIT HANGS", "TOLD"), c["text"])
 
 
-def t_a_poller_with_a_costly_check_is_a_hang(self):
-    """Each check takes much processor time, in a new process each time: measured 2026-12-31, a loop of `./game` took more of
-    the processor than a deploy did."""
-    c = looks_at(self, "until python3 -c 'import sys; sys.exit(sum(range(3000000)) > 0)'; do sleep 0.1; done")
-    self.assertEqual((c["kind"], c["act"]), ("WAIT HANGS", "TOLD"), c["text"])
+def after_looks(self, *readings):
+    """The case at the last of the looks, one each 5 minutes; no file and no log changes. A reading is the reader's `work`:
+    {process: seconds of processor time it used itself}, or None for one that could not be read."""
+    LW.said = {"seconds": 3000, "on": "x", "lock": False, "tag": "t_s001"}
+    s = self.run_of([(NOW - 3000, None, "python3 long.py", 9000)])
+    mem = {}
+    for i, work in enumerate(readings):
+        t = NOW - 300 * (len(readings) - 1 - i)
+        f = {"tally": {}, "files": {"log": [1, NOW - 3000]}, "output": True, "work": work, "unread": None if work else "no /proc here"}
+        seen = W.follow(s, t, mem, lambda s: f)
+    c, = W.wait_cases(s, NOW, {}, seen)
+    return c
 
 
 def t_only_a_process_that_stood_at_the_last_look_shows_work(self):
-    """The floor, and the processes that count, on readings of the reader's shape: {process: seconds of processor time}."""
-    LW.said = {"seconds": 3000, "on": "x", "lock": False, "tag": "t_s001"}
-    s = self.run_of([(NOW - 3000, None, "python3 long.py", 9000)])
-
-    def after(*readings):
-        """The case at the last of the looks, one each 5 minutes; no file and no log changes."""
-        mem = {}
-        for i, work in enumerate(readings):
-            t = NOW - 300 * (len(readings) - 1 - i)
-            f = {"tally": {}, "files": {"log": [1, NOW - 3000]}, "output": True, "work": work, "unread": None if work else "no /proc here"}
-            seen = W.follow(s, t, mem, lambda s: f)
-        c, = W.wait_cases(s, NOW, {}, seen)
-        return c
+    """The floor, and the processes that count."""
+    after = lambda *r: after_looks(self, *r)  # noqa: E731
     floor = W.WORK_CORE * 300
     idle = [{"9:1": 5.0}] * 5
     self.assertEqual(after(*idle)["kind"], "WAIT HANGS")
@@ -438,7 +441,10 @@ def t_only_a_process_that_stood_at_the_last_look_shows_work(self):
     self.assertEqual(after(*idle[:4], {"9:1": 5.0, "10:2": 200.0})["kind"], "WAIT HANGS", "a new process is compared with nothing")
     self.assertEqual(after(*idle[:4], {"9:2": 200.0})["kind"], "WAIT HANGS", "the same number, another process")
     self.assertEqual(after({"9:1": 5.0})["kind"], "WAIT", "one reading compares with nothing: the silence is counted from it")
-    c = after(*idle[:4], None)
+
+
+def t_unread_processor_time_is_not_no_work(self):
+    c = after_looks(self, *[{"9:1": 5.0}] * 4, None)
     self.assertEqual((c["kind"], c["act"]), ("WAIT", "NOTED"), "could not read is not no work")
     self.assertIn("processor time of its command could not be read (no /proc here)", c["text"])
 
@@ -1150,10 +1156,10 @@ def main():
               t_only_the_days_of_this_command_count,
               t_a_quiet_wait_wakes_nobody,
               t_the_signs_of_a_live_command_are_read,
-              t_a_silent_worker_that_writes_files_is_no_hang,
-              t_a_silent_poller_that_does_nothing_is_a_hang,
-              t_a_poller_with_a_costly_check_is_a_hang,
+              t_a_silent_worker_is_alive,
+              t_a_poller_that_does_nothing_is_still_told,
               t_only_a_process_that_stood_at_the_last_look_shows_work,
+              t_unread_processor_time_is_not_no_work,
               t_a_long_sleep_ends_and_the_run_lives,
               t_each_long_sleep_of_one_command_ends,
               t_an_unsure_sleep_is_never_ended,
