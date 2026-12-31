@@ -124,6 +124,34 @@ def t_a_run_whose_start_cannot_be_read_is_never_started_twice():
     _passed("t_a_run_whose_start_cannot_be_read_is_never_started_twice")
 
 
+def t_the_run_works_on_while_its_folder_is_copied():
+    _passed("t_the_run_works_on_while_its_folder_is_copied")
+
+
+def t_a_control_file_of_the_first_copy_never_reaches_the_target():
+    _passed("t_a_control_file_of_the_first_copy_never_reaches_the_target")
+
+
+def t_a_slow_copy_is_never_cut_by_the_clock():
+    _passed("t_a_slow_copy_is_never_cut_by_the_clock")
+
+
+def t_a_copy_whose_link_went_silent_ends_and_the_run_works_on():
+    _passed("t_a_copy_whose_link_went_silent_ends_and_the_run_works_on")
+
+
+def t_the_copy_goes_through_the_fast_door_in_both_directions():
+    _passed("t_the_copy_goes_through_the_fast_door_in_both_directions")
+
+
+def t_a_fast_door_that_fails_leaves_the_slow_one():
+    _passed("t_a_fast_door_that_fails_leaves_the_slow_one")
+
+
+def t_a_run_that_got_its_game_during_the_copy_is_not_stopped():
+    _passed("t_a_run_that_got_its_game_during_the_copy_is_not_stopped")
+
+
 def main():
     if not os.path.isfile(TESTS) or not os.path.isdir("/proc/self"):
         print("COULD NOT LOOK: %s needs a HanSolo clone with %s and Linux /proc (run it on Archmagi or Guardian)"
@@ -151,7 +179,14 @@ def main():
               t_a_move_ends_with_the_run_alive_on_the_target,
               t_a_start_that_fails_on_the_target_brings_the_run_back,
               t_a_run_that_runs_nowhere_rings_the_conductor_once,
-              t_a_run_whose_start_cannot_be_read_is_never_started_twice):
+              t_a_run_whose_start_cannot_be_read_is_never_started_twice,
+              t_the_run_works_on_while_its_folder_is_copied,
+              t_a_control_file_of_the_first_copy_never_reaches_the_target,
+              t_a_slow_copy_is_never_cut_by_the_clock,
+              t_a_copy_whose_link_went_silent_ends_and_the_run_works_on,
+              t_the_copy_goes_through_the_fast_door_in_both_directions,
+              t_a_fast_door_that_fails_leaves_the_slow_one,
+              t_a_run_that_got_its_game_during_the_copy_is_not_stopped):
         try:
             t()
             print("PASS", t.__name__)
