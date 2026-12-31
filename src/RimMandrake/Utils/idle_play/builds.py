@@ -35,7 +35,7 @@ SHARED = ("CreatureBehaviors", "EnvironmentalHazards", "ExplosiveGrowth", "Wreck
 FOLDER = {"Warscar": "Scarlands"}           # a run whose mod folder has another name (HanSolo next_step.FOLDER)
 NOT_A_MOD = ("WholeGame", "GraffitiBlind", "GraffitiBlindOpus", "GraffitiBlindSonnet")     # trials: no build of a mod to ship
 TEST_MOD = re.compile(r"^mandrake\.test\.|TestLand$|DoorTest$", re.I)
-SHIP = ("About", "Assemblies", "Defs", "Languages", "Patches", "Textures", "Sounds", "LoadFolders.xml", "1.6", "1.7", "Common", "Biomes")
+SHIP = ("About", "Assemblies", "Defs", "Languages", "Patches", "Textures", "Sounds", "Shaders", "WorldLooks", "LoadFolders.xml", "1.6", "1.7", "Common", "Biomes")
 BASE = ["brrainz.harmony", "ludeon.rimworld", "ludeon.rimworld.royalty", "ludeon.rimworld.ideology", "ludeon.rimworld.biotech",
         "ludeon.rimworld.anomaly", "ludeon.rimworld.odyssey", "brrainz.rimbridgeserver", "ray1203.simplecamerasetting",
         "void.charactereditor"]
