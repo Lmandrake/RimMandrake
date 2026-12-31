@@ -1,22 +1,26 @@
 """The words for the picture model: one sheet of the sixteen kinds of marked place, and the same sheet spent. draw.sh gives them to Codex."""
 # in the order of the cells: left to right, then top to bottom. The name is the end of the defName of the kind.
 KINDS = dict(
-LaunchSite="a broken launch gantry: one tall leaning lattice tower of rusty orange-red steel with two broken arms, on a cracked round pad of pale concrete, one slim white pod still standing beside it",
-OldVault="a sealed vault: a low heavy bunker of pale weathered concrete, half buried, with one huge round dark steel door like a bank safe in its front",
-OldGarrison="an old fort: a square ring of thick broken dark-grey walls with four squat corner towers, one long gun barrel standing up out of one tower",
-FuelWorks="an old refinery: three fat round storage tanks, white with long streaks of rust, two tall thin distilling columns, one thick pipe between them",
-OldHarbor="a dead port: the big rust-red hull of a stranded ship leaning on its side against a broken stone pier with one bent crane",
-OldQuarry="an old open quarry: a deep square pit cut in pale stone with four big steps down into black shade, a dead yellow digging machine at its edge",
-Uplink="an uplink mast: one huge pale round dish antenna tilted up at the sky on a tall dark steel mast",
-JunkField="a field of junk: a high heap of wrecked machines, bent ship ribs, crushed hulls in faded orange, blue-grey and rust",
-Ruins="a dead town: tall broken walls of sand-coloured stone with empty arched windows, one cracked dome with a hole, fallen columns",
-OldVent="an old vent: a squat round chimney of cracked black iron and stone, split open, with one thick white plume of steam that leans to the right",
-Oasis="an oasis: one bright turquoise pool that mirrors the sky, ringed by a dense dark-green crown of palms and reeds",
-GiantBones="the skeleton of a giant beast: a long row of huge curved bone-white ribs that stand up like arches, a great horned skull in front",
+LaunchSite="a dead starship landing pad: a round pad of pale plated alloy with a ring of six inward-curved docking claws like the legs of a beetle, rusty orange, two of them snapped; one small flat wedge-shaped starship with two fat round engine nacelles rests on the pad",
+OldVault="a sealed vault: a low heavy faceted bunker of pale alloy and concrete, half buried, with one huge round iris door of overlapping dark blades in its front and one thin ring of cold cyan light round the iris",
+OldGarrison="an old blaster fort: a six-sided ring of low thick sloped slab walls of dark grey armour plate, broken in one place, no towers and no battlements, in its middle one squat dome turret with two long parallel cannon barrels, beside it one shield emitter: a tall fork that holds a pale blue glowing ball",
+FuelWorks="an old gas works of another world: three big spheres of white metal streaked with rust, each held in a cradle of curved ribs, joined by one thick coil of ring-shaped magnets that winds round one tall spindle that swells in the middle; one small amber glow",
+OldHarbor="a dead port where the water was: the huge broken carcass of a hover barge, a flat broad beetle-shaped rust-red hull of overlapping plates with no deck house, no masts and no keel, split open along its side so that its ribs show, three huge round engine bells at its stern and a row of dead round hover discs under its edge, tilted against a broken landing dock of thick alloy slabs",
+OldQuarry="an old open quarry: a deep pit cut in pale stone with four perfectly smooth beam-cut steps down into black shade; at its edge a dead mining walker: a rusty yellow ball-shaped body on four bent insect legs with one thick cutting-beam lens",
+Uplink="an uplink spire: one tall tapering dark metal needle that carries four pale separate ring segments floating round it one above the other, wide below and narrow above, with one cyan light at its tip; no dish and no lattice",
+JunkField="a field of junk: a high heap of wrecked starship and droid parts: a cracked round engine bell, a bent fin, a big droid's half-buried round head with one dark eye, crushed hull plates in faded orange, blue-grey and rust",
+Ruins="a dead desert town of another world: a tight cluster of six low rounded mud-white domes of different size, half of them broken open like eggshells, with round doors, three snapped slim water-condenser masts with stacked fins between them, and one buried metal ring that still glows faintly blue; no columns, no arches, no straight stone walls",
+OldVent="an old vent: a squat round machine chimney of cracked black alloy, ringed by six heavy curved clamps with dull orange glowing slots between them, split open, with one thick white plume of steam that leans to the right",
+Oasis="an oasis of another world: one large bright turquoise pool that mirrors the sky, ringed by a dense crown of alien plants: feathery fans the colour of embers, orange and red, on twisted black stems, fat blue-green bladder pods, and tall curled teal tendrils; no palm, no reed, no fern, no tree of Earth",
+GiantBones="the skeleton of a giant alien beast: a double row of huge flat blade-shaped bone-white ribs that cross over each other at their tips, and in front a broad skull like a shield with six eye holes in two rows and four jaws that open like a flower; no horns, nothing like a cow, a horse, a whale or a dinosaur",
 GreatCavern="a great cavern: one broad hump of dark brown rock with one enormous black cave mouth that opens toward the viewer",
 RichLode="a rich lode: a steep split crag of near-black rock with thick shining veins of gold and copper-green ore in its cracks",
 Sarlacc="a living sarlacc: a round pit in the ground, a wet dark-red throat ringed by three rows of long pale teeth that point inward, a few thick tentacles that curl over the rim",
 DeadSarlacc="a dead sarlacc: a dry round pit, a wide ring of huge broken bone-grey teeth like a crown of old ribs round an empty black hole, no flesh and no tentacles")
+# The user, 2026-12-31: "please don't use terrestrial plants, animals, or vessels in these images ... add something sci-fi to all such shapes, not just this one."
+STRANGE = ("NOTHING FROM EARTH: this is a far world of starships, droids and lost machines. No plant, animal, vessel, building or machine that is known from Earth: no boat, mast, crane, lattice tower, "
+"palm, castle, column, arched window, church, oil tank, excavator, radio dish, space rocket, cow, horse or dinosaur. Each made thing carries one clear science-fiction part. "
+"Invent your own shapes; copy no film.\n")
 LOOK = ("Seen from high in the air at a steep downward angle, about 60 degrees down, so that its height shows: its top stands toward the top of the picture. "
 "Strong low sun from the LEFT and a little from above: left faces bright and warm, right faces in deep shade.")
 STYLE = ("STYLE: a real high-resolution aerial photograph with the richness of a fine painting, natural weathered colour, real materials with dust and wear, soft natural edges. "
@@ -26,21 +30,21 @@ SHEET = ("Square sheet with sixteen separate small pictures in an even grid of 4
 "Image 1 is a piece of the planet map on which they will lie, with one great mountain: match its light, its natural colour and its rich painted surface, but take none of its ground.\n"
 "Each is one lonely place on a wild desert planet, as a pilot sees it from a high ship. {look} "
 "Each has one big bold shape and few parts, so that it is still known when the picture is shrunk to 30 pixels, strong light against strong shade, and fills 80 percent of its cell. "
-"All sixteen have the same light and the same angle of view.\n{cells}\n{style}")
+"All sixteen have the same light and the same angle of view.\n{strange}{cells}\n{style}")
 SPENT = ("Image 1 is a sheet of sixteen painted places. Paint the same sheet again after each place was stripped bare and left for a hundred years: the same places at the same positions, the same size, "
-"the same angle, the same light from the left, and still known as the same thing, but dead. What could be carried off is gone: panels, doors, pods, machines, ore. Only the bare broken bones of each are left, "
-"collapsed lower, half buried in grey dust. All colour is gone out of them: cold ash grey and dark umber, no gold, no red, no white, no green, no steam. "
-"Fully transparent background with real alpha, no ground, no shadow on the ground.\n{style}")
+"the same angle, the same light from the left, and still known as the same thing, but dead. What could be carried off is gone: panels, doors, ships, pods, machines, lights, ore. Only the bare broken bones of each are left, "
+"collapsed lower, half buried in grey dust. All colour is gone out of them: cold ash grey and dark umber, no gold, no red, no white, no green, no light, no steam. "
+"Fully transparent background with real alpha, no ground, no shadow on the ground.\n{strange}{style}")
 WHERE = ("first", "second", "third", "fourth")
 
 
 def sheet():
     cells = "\n".join("Row %d, %s picture: %s." % (i // 4 + 1, WHERE[i % 4], t) for i, t in enumerate(KINDS.values()))
-    return SHEET.format(look=LOOK, cells=cells, style=STYLE)
+    return SHEET.format(look=LOOK, cells=cells, style=STYLE, strange=STRANGE)
 
 
 def spent():
-    return SPENT.format(style=STYLE)
+    return SPENT.format(style=STYLE, strange=STRANGE)
 
 
 def sarlacc():

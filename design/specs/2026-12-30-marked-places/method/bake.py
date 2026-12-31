@@ -24,7 +24,7 @@ from prompts import KINDS  # noqa: E402
 N, MIDX, MIDY, BOX = 384, 0.40, 0.50, 0.70      # the picture; where the middle of the thing stands on it; its cell in shares of the picture: the same numbers as in RM_PlaceSigns.cs
 DARK = (20, 15, 16)                             # the colour of a shadow
 # how high a thing stands over its ground: a long shadow or a short one
-TALL = dict(LaunchSite=1.0, OldVault=0.5, OldGarrison=0.5, FuelWorks=0.8, OldHarbor=0.6, OldQuarry=0.12, Uplink=0.9, JunkField=0.55, Ruins=0.55, OldVent=0.6, Oasis=0.16, GiantBones=0.55,
+TALL = dict(LaunchSite=0.35, OldVault=0.5, OldGarrison=0.5, FuelWorks=0.8, OldHarbor=0.45, OldQuarry=0.12, Uplink=0.9, JunkField=0.55, Ruins=0.55, OldVent=0.6, Oasis=0.16, GiantBones=0.55,
             GreatCavern=0.75, RichLode=0.7, Sarlacc=0.3, DeadSarlacc=0.06)
 STEAM = {"OldVent": 0.36}                       # the upper share of the cell that throws no shadow
 NEVER = ("Oasis", "GreatCavern", "DeadSarlacc", "OldVent")      # never spent
