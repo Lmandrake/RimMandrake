@@ -1,0 +1,2 @@
+selftest_flowworks_pit_draw_census.py reads red on main at 875ce689..a8e6c4a7: BiomesShell/Source/RM_PlaceSigns.cs draws per frame and has no SITES row (world-map signs; the fix is a LISTED row beside the other BiomesShell world-map files). The census is not selected at publish when only the drawer changes. Its second red, missing RM_VentBubble.png, is a sparse clone without PNGs, not a fault.
+home: NONE
