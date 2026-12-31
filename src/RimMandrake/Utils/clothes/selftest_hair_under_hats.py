@@ -4,8 +4,8 @@
     python3 src/RimMandrake/Utils/clothes/selftest_hair_under_hats.py     exit 0 = clean
 
 The owner, Dec 30 2026: "Large hairstyles need a way to get "pressed under" hats and helmets, it's the only way they can really be worn as shown in the engineer's cap."
-Runs the program of the game itself (PaintedClothes/Source/RM_HairPress.cs, by hair_under_hats.py) on every painted hat and helmet with three hairstyles painted here
-(a round cloud, long hair, a crop) and, where they are on this machine, with those of the mod Faces and of the game. It measures the pictures with its own eyes, not with
+Runs the program of the game itself (PaintedClothes/Source/RM_HairPress.cs, by hair_under_hats.py) on every painted hat and helmet with four hairstyles painted here
+(a round cloud, long hair, a crop, curls) and, where they are on this machine, with those of the mod Faces and of the game. It measures the pictures with its own eyes, not with
 the numbers of the program: where hair stands beside or above a shell, how close it hangs below it, what is left of it."""
 import os
 import sys
@@ -24,16 +24,17 @@ X = np.abs(np.arange(512) - M + .5)
 
 
 def painted(folder):
-    """Three hairstyles as big as they come, on the canvas of a head."""
+    """Four hairstyles as big as they come, on the canvas of a head."""
     out = {}
-    for name in ("cloud", "long", "crop"):
+    for name in ("cloud", "long", "crop", "curled"):
         for v in VIEWS:
             im = Image.new("RGBA", (512, 512)); d = ImageDraw.Draw(im); hair, face = (200, 200, 200, 255), (0, 0, 0, 0); at = 12 if v == "east" else 0
             if name == "cloud": d.ellipse((96 - at, 80, 416 - at, 340), fill=hair)
             if name == "long": d.ellipse((126 - at, 120, 386 - at, 330), fill=hair); d.polygon([(130 - at, 230), (110 - at, 440), ((230 if v == "east" else 402), 440), ((250 if v == "east" else 382), 230)], fill=hair)
             if name == "crop": d.ellipse((158, 146, 354, 320), fill=hair)
+            if name == "curled": d.ellipse((126 - at, 110, 386 - at, 440), fill=hair)
             if v == "south": d.rounded_rectangle((180, 205, 332, 512), 40, fill=face)
-            if v == "east": d.rounded_rectangle((262, 215, 512, 512), 40, fill=face)
+            if v == "east": d.ellipse((290, 190, 560, 420), fill=face) if name == "curled" else d.rounded_rectangle((262, 215, 512, 512), 40, fill=face)
             if name == "crop": d.rectangle((0, 250, 512, 512), fill=face)
             im.save(Path(folder) / f"{name}_{v}.png")
         out[name] = str(Path(folder) / name)
@@ -106,6 +107,37 @@ class HairUnderHats(unittest.TestCase):
             p = next(p for p in self.hats if part in p)
             for v in VIEWS: hair = self.made[p, "long", v]; self.assertGreater(np.flatnonzero(hair.any(1))[-1], 425, (p, v))
             bald = alpha(H.HERE / "people/man_bald_north.png") & ~self.shell[p, "north"] & ~self.made[p, "long", "north"]; self.assertLess(bald[:330].sum(), 500, p)
+
+    def test_the_front_edge_from_the_side_is_no_ruler_line(self):
+        """The film of Dec 30 2026: round hair ended below the cowboy hat in a square cut. The curls before the ear were cut off at the middle of the head, and the hair out of a closed helmet at the neck."""
+        def upright(hair, hat):
+            show = hair & ~hat; edge = np.where(show.any(1), 511 - np.argmax(show[:, ::-1], 1), -1); best = run = 0
+            for a, b in zip(edge[:-1], edge[1:]): run = run + 1 if a >= 0 and a == b else 0; best = max(best, run)
+            return best
+        self.assertGreater(upright(np.arange(512)[None] < np.full((512, 1), 256), np.zeros((512, 512), bool)), 400)
+        for part in "CowboyHat", "RebelEngineer", "PowerArmorHelmet", "MechcommanderHelmet":
+            p = next(p for p in self.hats if part in p)
+            for n in ("curled", "Loose", "Cloud"):
+                if n in self.hairs: self.assertLess(upright(self.made[p, n, "east"], self.shell[p, "east"]), 40, (p, n))
+
+    def test_no_ground_cuts_the_hair_through_below_a_hat(self):
+        """The engineer's cap cut the braid and the long hair through with a line of ground right below its cloth, seen from the side."""
+        y = np.arange(512)[:, None]; p = next(p for p in self.hats if "RebelEngineer" in p); hat = self.shell[p, "east"]; under = np.maximum.accumulate(hat, 0); last = y - np.maximum.accumulate(np.where(hat, y, -999), 0)
+        for n in ("long", "curled", "Braid", "Loose"):
+            if n not in self.hairs: continue
+            hair = self.made[p, n, "east"]; first = np.minimum.accumulate(np.where(hair & ~hat, y, 999)[::-1], 0)[::-1] - y
+            gap = ~hair & ~hat & under & (first < 30) & (last < 30) & alpha(f"{self.hairs[n]}_east.png"); self.assertLess(gap.sum(), 100, n)
+
+    def test_the_hair_has_no_flat_corner_beside_a_brim(self):
+        """Beside the cowboy hat, whose brim curves up, the round hair stood in two square corners with ground between them and the brim."""
+        def flat(hair, hat):
+            top = np.where((hair & ~hat).any(0), np.argmax(hair & ~hat, 0), -1); best = run = 0
+            for x in range(1, 512): run = run + 1 if 0 < top[x] < 300 and top[x] == top[x - 1] and not hat[top[x] - 3:top[x], x].any() else 0; best = max(best, run)
+            return best
+        p = next(p for p in self.hats if "CowboyHat" in p)
+        for n in ("cloud", "curled", "Cloud"):
+            for v in ("south", "north"):
+                if n in self.hairs: self.assertLess(flat(self.made[p, n, v], self.shell[p, v]), 6, (n, v))
 
     def test_a_closed_helmet_lets_only_long_hair_out_at_the_nape(self):
         closed = [p for p, (_, c) in self.hats.items() if c]; self.assertGreater(len(closed), 15); nape = 0
