@@ -68,6 +68,8 @@ def pictures():
     want |= {h for h in hats if h.rsplit("_", 1)[0] in whole}                      # a hat that sits higher on a painted head: all its sides
     from hats import GLASS, SNOUTS                                                 # a closed helmet with glass in its opening, for a head with a snout
     want |= {f"{SNOUTS}{p}_{side}" for p in GLASS if p in looks for side in ("south", "east", "north")}
+    cut = "Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic"                        # the plain shirt cut for a snout (refit.py collar_front)
+    want |= {f"{SNOUTS}{cut}_Fat_{side}" for side in ("south", "east", "north") if cut in looks}
     have = {str(f.relative_to(root))[:-4] for f in root.rglob("*.png")}
     pics = {h for h in have if not h.endswith("m") or h in want}; masks = have - pics
     check("every worn look is painted (%d pictures, %d looks)" % (len(want), len(looks)), want <= pics, sorted(want - pics)[:8])

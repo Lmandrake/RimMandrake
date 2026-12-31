@@ -92,6 +92,12 @@ static class Test
         Is(HeadRules.BodyWidth(1.38f, 1.35f, true,  false), 1.38f, "two reasons never add up");
         Is(HeadRules.BodyWidth(1f,    1.35f, false, false), 1f,    "a child, and a body that is broad already");
         Is(HeadRules.BodyWidth(1f,    1.35f, true,  true),  1f,    "a youth in the clothes that the mod Faces painted");
+
+        //              plain    painted  snouted snout  paintedTorso
+        Is(HeadRules.Body("plain", "slim", "snouted", true,  true),  "snouted", "a Gamorrean in a shirt cut for him");
+        Is(HeadRules.Body("plain", "slim", "snouted", false, true),  "slim",    "a painted man");
+        Is(HeadRules.Body("plain", "slim", null,      true,  true),  "slim",    "a snout where nobody cut a garment for it");
+        Is(HeadRules.Body("plain", null,   "snouted", false, true),  "plain",   "a fat man beside the Gamorrean");
     }
 }
 """, "RM_HeadRules.cs")
@@ -812,6 +818,19 @@ static class Test
             front = int(np.flatnonzero(on.any(0))[-1]); top = np.argmax(on, 0)[front - 75:front - 3]
             self.assertLessEqual(int((np.maximum.accumulate(top) - top).max()), 4, body)
 
+    def test_the_gamorrean_has_his_own_cut_of_the_plain_shirt(self):
+        """He and a fat man wear one body, and one neckline cannot serve both: level, it ends before his neck in a square corner; falling, it bares the man's chest (two judges, Dec 31 2026)."""
+        import numpy as np
+        textures = Path(__file__).parent / "Textures/RM_PaintedClothes"
+        for side in ("south", "east", "north"):
+            self.assertTrue((textures / f"OnSnouts/Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic_Fat_{side}.png").exists(), side)
+        load = lambda f: np.argmax(np.asarray(Image.open(textures / f).convert("RGBA").resize((512, 512), Image.LANCZOS))[..., 3] > 128, 0)
+        path = "Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic_Fat_east.png"
+        level, falling = load(path), load("OnSnouts/" + path)
+        on = np.asarray(Image.open(textures / path).convert("RGBA").resize((512, 512), Image.LANCZOS))[..., 3] > 128
+        front = int(np.flatnonzero(on.any(0))[-1])
+        self.assertGreaterEqual(int(falling[front - 15] - level[front - 15]), 10)
+
     def test_the_front_of_the_plain_shirt_does_not_drop_off_a_fat_chest(self):
         """The first cure of the stiff tip let the neckline fall away to the front: before a fat man the chest then stood out below his chin as a pale lump (judge, Dec 31 2026)."""
         import numpy as np
@@ -968,6 +987,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Threading;
+using RimMandrake.PaintedClothes;
 using Picture = System.String;
 using Texture2D = System.String;
 using Shader = System.String;
@@ -996,6 +1016,7 @@ static class PaintedPeople
 static class Heads
 {
     public static bool AnySet(string path) => path == "robe";
+    public static string SnoutCut(Pawn p, string path) => null;
     public static string Picture(Pawn p, string path) => PaintedPeople.painted && path == "robe" ? "RM_PaintedClothes/OnPaintedBodies/robe" : path;
 }
 static class ShaderDatabase
@@ -1064,7 +1085,7 @@ static class Wardrobe
         }
     }
 """ + wardrobe + "}"
-        run = run_csharp(harness)
+        run = run_csharp(harness, "RM_HeadRules.cs")
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
     def test_picture_check_rejects_gray_outline(self):

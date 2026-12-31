@@ -28,7 +28,7 @@ What people wear, painted. Only pictures change: no def, no stat, nothing in a s
   chin of a man. RimStarWars: Races marks all its heads in one patch (`RSW_HeadShapes.xml`).
 - A hat comes in up to six pictures, one for each kind of head; `../Utils/clothes/hats.py` makes them. Only a head with the chin of a man gets a strap or a chin bar (`OnManChins/`).
   `OnHighBrows/` and `OnPaintedBodies/` stand clear of high eyes. The plain path has no chin piece.
-  `OnSnouts/` holds the closed helmets of the game with dark glass in their opening (`GLASS` in `hats.py`): a head with `noMasks` wears that picture and is not drawn under it.
+  `OnSnouts/` holds the closed helmets of the game with dark glass in their opening (`GLASS` in `hats.py`): a head with `noMasks` wears that picture and is not drawn under it. It also holds a garment of the body where such a head needs its own cut (the plain shirt on the fat body): that picture wins over the one for the painted people.
 - A hat that was painted for the head is moved by nobody: `Heads` also stops the mod Faces, whose own shift of hats came on top of ours and let them float over a Gamorrean.
 - A head on which no hat can sit well refuses it (switch `A hat needs a head that it can sit on`): `noHats` takes only helmets that shut the whole head in, collars, and what keeps
   a person alive in a vacuum; `noMasks` refuses a garment with the extension `OverTheMouth`. The menu of a right click gives the reason.

@@ -18,6 +18,11 @@ namespace RimMandrake.PaintedClothes
                 if ((manlikeChin || !set.StartsWith(Chins)) && (highBrows || !set.EndsWith(High)) && (highEyes || !set.EndsWith(Low))) yield return set;
         }
 
+        // Which of its pictures a garment of the body takes. A head with a snout may have its own cut: it wins over the cut for the painted people, because the two
+        // wear one body and his neck is not theirs.
+        public static string Body(string plain, string painted, string snouted, bool snout, bool paintedTorso) =>
+            snout && snouted != null ? snouted : paintedTorso && painted != null ? painted : plain;
+
         // What a person has on the head, garment by garment.
         public struct Worn
         {

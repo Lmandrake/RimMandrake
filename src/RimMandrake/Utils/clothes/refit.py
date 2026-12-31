@@ -270,19 +270,31 @@ def collar_tip():
             a[beyond] = 0; yield GAME, path, Image.fromarray(a, "RGBA")
 
 
+def neckline(im, slope, grow=1):
+    """The side view of a shirt with nothing rising again before the slit: its front runs level (slope 0) or falls, and the cloth below is drawn down with it."""
+    on = np.asarray(im)[..., 3] > 128; front = int(np.flatnonzero(on.any(0))[-1]); x0 = front - 70; top = np.where(on.any(0), np.argmax(on, 0), S - 1).astype(float)
+    x = np.arange(S); first = top[x0:x0 + 12].max(); down = np.where(x > x0, np.clip(first + slope * (x - x0) - top, 0, None), 0.)
+    down = N.gaussian_filter1d(N.maximum_filter1d(down, grow), 3); down[front + 1:] = down[front]
+    y = np.arange(S, dtype=float); Y, X = np.mgrid[0:S, 0:S].astype(float); out = np.empty((S, S))
+    for c in range(S):                                                       # the cloth at the top edge goes down so far, and less the farther below it
+        t = np.clip((y - top[c]) / 80, 0, 1); out[:, c] = np.interp(y, np.maximum.accumulate(y + down[c] * (1 - t * t * (3 - 2 * t))), y)
+    return edge(remap(im, out, X))
+
+
 def collar_front():
     """From the side the neckline of the plain shirt rose again before a thick neck, to a tip that stood off the throat of a Gamorrean (the film of Dec 30 2026). On the hulk its front falls
-    away from the slit to the chest; on the fat body it runs level, for his chest stands out below the chin wherever the neckline drops. The cloth below it is drawn down with it."""
+    away from the slit to the chest. The fat body is worn by men and by Gamorreans: a man's chest stands out below his chin wherever the neckline drops, so for him it runs level; before a
+    snout the level front ends in a square corner, so a head with a snout has its own picture (OnSnouts), where it falls."""
     for b, slope, grow in (("Fat", 0., 5), ("Hulk", .5, 1)):
         path = f"RM_PaintedClothes/Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic_{b}_east"
         if not there(GAME, path): continue
-        im = get(GAME, path); on = np.asarray(im)[..., 3] > 128; front = int(np.flatnonzero(on.any(0))[-1]); x0 = front - 70; top = np.where(on.any(0), np.argmax(on, 0), S - 1).astype(float)
-        if (np.maximum.accumulate(top[x0 - 5:front - 3]) - top[x0 - 5:front - 3]).max() <= 4: continue                                              # done before
-        x = np.arange(S); first = top[x0:x0 + 12].max(); down = np.where(x > x0, np.clip(first + slope * (x - x0) - top, 0, None), 0.); down = N.gaussian_filter1d(N.maximum_filter1d(down, grow), 3); down[front + 1:] = down[front]
-        y = np.arange(S, dtype=float); Y, X = np.mgrid[0:S, 0:S].astype(float); out = np.empty((S, S))
-        for c in range(S):                                                       # the cloth at the top edge goes down so far, and less the farther below it
-            t = np.clip((y - top[c]) / 80, 0, 1); out[:, c] = np.interp(y, np.maximum.accumulate(y + down[c] * (1 - t * t * (3 - 2 * t))), y)
-        yield GAME, path, edge(remap(im, out, X))
+        im = get(GAME, path); on = np.asarray(im)[..., 3] > 128; front = int(np.flatnonzero(on.any(0))[-1]); top = np.argmax(on, 0)[front - 75:front - 3]
+        if (np.maximum.accumulate(top) - top).max() > 4:                                                                                  # else done before
+            im = neckline(im, slope, grow); yield GAME, path, im
+        own = path.replace("RM_PaintedClothes/", "RM_PaintedClothes/OnSnouts/")
+        if b == "Fat" and not there(GAME, own):                                        # cut from the level picture; the other two sides are the same cloth
+            yield GAME, own, neckline(im, .5)
+            for v in ("south", "north"): yield GAME, own[:-4] + v, get(GAME, path[:-4] + v)
 
 
 def tip(on):

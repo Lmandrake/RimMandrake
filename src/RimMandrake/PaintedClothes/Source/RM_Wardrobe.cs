@@ -129,7 +129,8 @@ namespace RimMandrake.PaintedClothes
                 if (g.State == State.Painted && !forStatue) shader = g.Mask ? ShaderDatabase.CutoutComplex : ShaderDatabase.Cutout;
                 Pawn p = forStatue ? null : apparel?.Wearer;
                 bool fitted = p?.story?.bodyType != null && path.EndsWith("_" + p.story.bodyType.defName);      // a garment of the body; else a hat
-                string own = p == null ? g.Path : fitted ? (g.Slim != null && PaintedPeople.Torso(p) ? g.Slim : g.Path) : Heads.Picture(p, path) ?? g.Path;
+                string cut = fitted ? Heads.SnoutCut(p, path) : null;
+                string own = p == null ? g.Path : fitted ? HeadRules.Body(g.Path, g.Slim, cut, cut != null, g.Slim != null && PaintedPeople.Torso(p)) : Heads.Picture(p, path) ?? g.Path;
                 rec = new ApparelGraphicRecord(GraphicDatabase.Get<Graphic_Multi>(own, shader, rec.graphic.drawSize, rec.graphic.color, rec.graphic.colorTwo), rec.sourceApparel);
             }
             catch (Exception e)

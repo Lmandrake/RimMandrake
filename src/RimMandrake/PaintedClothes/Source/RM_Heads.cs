@@ -100,6 +100,10 @@ namespace RimMandrake.PaintedClothes
         private static bool ShutsInSnout(HeadShape shape, string path) => shape != null && shape.noMasks && PaintedClothesSettings.painted && PaintedClothesSettings.closedHelmets &&
             !path.NullOrEmpty() && snouts.GetOrAdd(path, p => Wardrobe.Drawn(Wardrobe.Ours + HeadRules.Snouts + p));
 
+        // The picture of a garment of the body that was cut for a head with a snout, or null.
+        public static string SnoutCut(Pawn p, string path) => Shape(p)?.noMasks == true && PaintedClothesSettings.painted && !path.NullOrEmpty() &&
+            snouts.GetOrAdd(path, x => Wardrobe.Drawn(Wardrobe.Ours + HeadRules.Snouts + x)) ? Wardrobe.Ours + HeadRules.Snouts + path : null;
+
         public static bool ShutsInSnout(Pawn p, Apparel worn) => hats.Contains(worn.def) && ShutsInSnout(Shape(p), worn.WornGraphicPath);
 
         public static bool AnySet(string path) => HeadRules.AllSets.Any(set => Has(set, path));
