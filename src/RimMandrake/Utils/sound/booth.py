@@ -43,6 +43,8 @@ ONLY_HERE = "default-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe
 ALIVE_S = 300           # how often the server asks itself for the page and writes alive.json
 # budget: danger=a hung pip, git or ./sound holds a command for good; longest=34 s (the whole build)
 CALL_S = 1800
+# budget: danger=a server that hangs is taken for alive; evidence=urlopen without an end waits for good; longest=0.02 s (one measured run)
+ASK_S = 60
 NAME = r"[A-Za-z][A-Za-z0-9_]{0,60}"
 STAMP = r"\d{8}-\d{6}-\d{3}"
 EVENT = {"call": "Call", "angry": "Angry", "hurt": "Wounded", "death": "Death"}     # the names that the sound roster uses
@@ -316,10 +318,9 @@ def beat(folder, port):
     import urllib.request
     while True:
         try:
-            # budget: danger=a server that hangs is taken for alive; longest=0.02 s
-            with urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=60) as r:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=ASK_S) as r:
                 page = r.read()
-            with urllib.request.urlopen(f"http://127.0.0.1:{port}/animals.json", timeout=60) as r:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/animals.json", timeout=ASK_S) as r:
                 n = len(json.load(r)["animals"])
             if n and b"</html>" in page:
                 write_json(folder / "alive.json", {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "animals": n, "port": port})
