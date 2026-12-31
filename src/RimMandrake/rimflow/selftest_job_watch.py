@@ -240,6 +240,10 @@ def t_the_ordered_days_of_play_wake_nobody(self):
         c, = W.wait_cases(s, NOW, {}, {"c0": {"ticks": ticks, "silent": 0, "why": None}})
         self.assertEqual(c["kind"], kind, ticks)
     self.assertIn("3.6 game days", c["text"])
+    self.assertEqual(c["act"], "TOLD")
+    s = self.run_of([(NOW - 3600, NOW - 3400, "ls"), (NOW - 3000, None, "python3 -u tools/meals4.py", 9000)])      # c1, the same session
+    later, = W.wait_cases(s, NOW + 300, {}, {"c1": {"ticks": 5 * LW.DAY, "silent": 0, "why": None}})
+    self.assertEqual((later["kind"], later["key"]), ("GAME DAYS", c["key"]), "one line per session of the run")
 
 
 def t_a_game_that_plays_by_its_speed_is_alive(self):
@@ -372,6 +376,10 @@ def t_the_signs_of_a_live_command_are_read(self):
     with unittest.mock.patch.object(W, "table", lambda: above):
         self.assertIn(os.path.join(self.d, "child.log"), W.facts(dict(s, games=["j"]), counts=count, log_of=lambda letter: log)["files"],
                       "a shell above the run's process is not its command")
+    with unittest.mock.patch.object(W, "cpu_of", side_effect=PermissionError("denied")):
+        f = W.facts(dict(s, games=["j"]), counts=count, log_of=lambda letter: log, calls=count)
+    self.assertIsNone(f["work"], "a process that could not be read leaves the work unread")
+    self.assertIn("denied", f["unread"])
 
 
 def looks_at(self, script, n=4, gap=1.5):
