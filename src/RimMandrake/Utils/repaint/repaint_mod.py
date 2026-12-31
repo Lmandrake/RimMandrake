@@ -51,11 +51,15 @@ ALSO = {                            # {a picture's path in lower case: [(the end
     **{"things/building/buildingstyles/%s/walltorch/walltorch%s_north" % (s, s): [("_south", (.391, 0, .609, .156), .45)] for s in ("spikecore", "totemic")},    # the end of the log above the wall
 }
 TINTED = {"things/building/childcare/blackboard/blackboard_north"}      # the running game has a tint mask for it that the census lacks; the game drops a mask of another size than the picture, so ours comes with it
-TINTED_BY_GAME = re.compile(r"ideogram/icon|uniqueweapons/|pawn/insect/(larva|locust)/")       # the game gives these a colour, and the census of the pictures does not say so
+TINTED_BY_GAME = re.compile(r"ideogram/icon|building/statuebase|uniqueweapons/|pawn/insect/(larva|locust)/")       # the game gives these a colour, and the census of the pictures does not say so
 COLOUR = {                          # {a family's path in lower case: why}: it keeps its own colour in the game, the painter lost it, and a player knows the thing by it
     **{"things/item/fish/" + n: "the fish of one shape are told apart by their colour" for n in ("flounder", "tilapia", "tuna", "bluefish", "bass")},
     "things/item/resource/medicine/medicineindustrial": "medicine is the blue box, herbal medicine the green one",
     "things/item/resource/plasteel": "plasteel is the blue-green metal; it read as stone",
+    "things/item/resource/synthread": "synthread is the light blue cloth; it read as grey cloth",
+    "things/building/graybox/graybox": "a gray box was brown",
+    "things/filth/flooretchings": "scratches in the floor read as dried blood",
+    "things/building/ancient/house/bustedtv": "a dark dead television read as a block of olive stone",
     "things/item/resource/jade": "jade is green; it read as stone",
     "things/item/resource/shell/shell_emp": "the shells are told apart by their colour; the EMP shell is the blue one",
     "things/building/voidmetalmass/medium": "the same black metal as its large and small ones; it was brown",
