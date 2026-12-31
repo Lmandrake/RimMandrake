@@ -1,0 +1,233 @@
+type,kind,stays,biomes,hills,sea,river,heat,shape,group,rank,over,not_with,carries,why
+landmark,AbandonedColonyOutlander,yes,,,,,,,,,,,AbandonedColonyOutlander,
+landmark,AbandonedColonyTribal,yes,,,,,,,,,,,AbandonedColonyTribal,
+landmark,AncientChemfuelRefinery,yes,,,,,,,,,,,AncientChemfuelRefinery,
+landmark,AncientGarrison,yes,,,,,,,,,,,AncientGarrison,
+landmark,AncientHeatVent,yes,,,,,,,,,,,AncientHeatVent;RM_AncientFreezingVent,
+landmark,AncientInfestedSettlement,yes,,,,,,,,,,,AncientInfestedSettlement,
+landmark,AncientLaunchSite,yes,,,,,,,,,,,AncientLaunchSite,
+landmark,AncientQuarry,yes,,,,,,,,,,,AncientQuarry,
+landmark,AncientSmokeVent,yes,,,,,,,,,,,AncientSmokeVent;RM_AncientGrayPallVent,
+landmark,AncientToxVent,yes,,,,,,,,,,,AncientToxVent;RM_AncientBloodRainVent,
+landmark,AncientWarehouse,yes,,,,,,,,,,,AncientWarehouse;Stockpile,
+landmark,Archipelago,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (PHYSICS)
+landmark,Basin,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (PHYSICS)
+landmark,Bay,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (PHYSICS)
+landmark,Cavern,yes,,,,,,,,,,,Cavern,
+landmark,Chasm,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,Cliffs,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (PHYSICS)
+landmark,CoastalIsland,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (PHYSICS)
+landmark,Crevasse,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (DROP)
+landmark,DryLake,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,Dunes,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,FrozenRuins,yes,,,,,,,,,,,AncientRuins_Frozen,
+landmark,Harbor,yes,,,,,,,,,,,Harbor,
+landmark,Hollow,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (PHYSICS)
+landmark,HotSprings,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,IceDunes,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (DROP)
+landmark,LavaCrater,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,LavaLake,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,Oasis,yes,,,,,,,,,,,Oasis,
+landmark,Plateau,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (PHYSICS)
+landmark,RM_Landmark_GiantBones,yes,,,,,,,,,,,RM_GiantFossils,
+landmark,RM_Landmark_IslandHarbor,yes,,,,,,,,,,,Harbor,
+landmark,RM_Landmark_JunkField,yes,,,,,,,,,,,Junkyard,
+landmark,RM_Landmark_RichLode,yes,,,,,,,,,,,MineralRich,
+landmark,RM_Landmark_Uplink,yes,,,,,,,,,,,AncientUplink,
+landmark,RM_MagmaticQuagmire,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,RM_QuicksandPits,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,RM_TarLakes,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,RSW_DeadSarlacc,yes,,,,,,,,,,,RSW_DeadSarlaccCave,
+landmark,RSW_Sarlacc,yes,,,,,,,,,,,RSW_SarlaccLair,
+landmark,RUT_ColdLavaTube,yes,,,,,,,,,,,Cavern,
+landmark,RUT_ComplexStructures,no,,,,,,,,,,,,the plan: a picture with nothing behind it
+landmark,RUT_GapingDoom,yes,,,,,,,,,,,RSW_DeadSarlaccCave,
+landmark,RUT_Lightfall,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,RUT_LightlessSink,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (PHYSICS)
+landmark,RUT_ShadowedOverhang,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,Ruins,yes,,,,,,,,,,,AncientRuins,
+landmark,TerraformingScar,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,ToxicLake,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_AlluvialFan,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_CactusFields,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (DROP)
+landmark,VEE_Cenotes,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_ContaminatedReservoir,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_CraterLake,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_DryRiver,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_DustBowl,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_FleshPits,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_GravelBeach,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_JaggedRocks,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_MeteorCrater,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_PebbleDunes,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_QuicksandDunes,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_QuicksandPits,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_RedDesert,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_RelictDelta,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_ResurgentCaldera,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_RockRidge,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_SaltPlains,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_SerpentineCanyons,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_StagnantRivulet,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_StoneForest,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_SulfuricLake,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,VEE_ToxicCrater,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (FOLD)
+landmark,Valley,no,,,,,,,,,,,,the plan: this kind has no mark on the world map (PHYSICS)
+mutator,AbandonedColonyOutlander,yes,land,1-3,,,-10..99,,,,,,,
+mutator,AbandonedColonyTribal,yes,land,1-3,,,-10..99,,,,,,,
+mutator,AncientChemfuelRefinery,yes,land,1-2,,,,,AncientStructure,,,,,
+mutator,AncientGarrison,yes,land,1-3,,,,,AncientStructure,,,,,
+mutator,AncientHeatVent,yes,land,1-2,,,-99..0,,AncientVent,,,,,a machine that warmed a cold place
+mutator,AncientInfestedSettlement,yes,land,1-3,,,-10..99,,,,,,,
+mutator,AncientLaunchSite,yes,land,1-2,,none,,,AncientStructure,,,,,
+mutator,AncientQuarry,yes,RM_Stillsand;RM_LongShade;RM_LeaningScrub;RM_Wastes;RM_FloodedCanyon;RM_Pyrelands;RM_Contagion,4,none,,,,,,,,,
+mutator,AncientRuins,yes,land,1-3,,,-10..99,,,,,,,
+mutator,AncientRuins_Frozen,yes,land,1-3,,,-99..0,,,,,,,
+mutator,AncientSmokeVent,yes,land,1-2,,,,,AncientVent,,,,,
+mutator,AncientToxVent,yes,land,1-2,,,,,AncientVent,,,,,
+mutator,AncientUplink,yes,land,1-3,,,,,,,,,,
+mutator,AncientWarehouse,yes,land,1-2,,,,,AncientStructure,,,,,
+mutator,AnimalHabitat,yes,any,,,,,,,,,,,172 tiles of the Grey Sea carry it: it may hold the Brine Elder
+mutator,AnimalLife_Decreased,yes,any,,,,,,AnimalLife,,,,,
+mutator,AnimalLife_Increased,yes,any,,,,,,AnimalLife,,,,,
+mutator,ArcheanTrees,no,,,,,,,,,,,,"the plan: Plants of another world: wild cotton and cocoa, oak groves, archean trees, Earth cacti leaves the planet"
+mutator,Archipelago,yes,land,,,,,coast:broken coast,Coast,,Mountain,,,
+mutator,Basin,yes,land,,,,,relief:basin,Mountain,5,,,,
+mutator,Bay,yes,land,,,,,coast:bay,Coast,,Mountain,,,
+mutator,CaveLakes,yes,land,3-5,,,,,Caves;Groundwater,2,,,,caves need rock: high hills or mountains
+mutator,Cavern,yes,RM_Stillsand;RM_LongShade;RM_LeaningScrub;RM_Wastes;RM_FloodedCanyon;RM_Pyrelands;RM_WeepingStones;RM_Greentide;RM_Webwork;RM_FeverWood;RM_Miasma;RM_Contagion;RM_TheForge;RM_Cauldron;RM_TheRot;RM_GelatinousSlime;RM_TheSump;RM_Abyss;RM_SleepingIce;RM_BlueDesert;RUT_Umbra,4,none,,,,Caves;Mountain,10,,,,
+mutator,Caves,yes,land,3-5,,,,,Caves,,,,,caves need rock: high hills or mountains
+mutator,Chasm,yes,land,4-5,,,,,Mountain,5,,,,cut into a mountain
+mutator,Cliffs,yes,land,,,,,relief:cliffs,Mountain,5,,,,
+mutator,CoastalAtoll,no,,,,,,,Coast,,,,,the plan: Atoll leaves the planet
+mutator,CoastalIsland,no,,,,,,,Coast,,,,,the plan: ours is RM_LoneIsland; this one lays mainland on one side
+mutator,DryGround,yes,RM_Wastes;RM_LongShade;RM_Stillsand;RM_LeaningScrub;RM_FloodedCanyon,,,,,,Groundwater,,,,,
+mutator,DryLake,yes,RM_Wastes;RM_LongShade;RM_Stillsand;RM_LeaningScrub;RM_FloodedCanyon,,none,none,,,Lake,2,,,,
+mutator,Dunes,yes,RM_Stillsand;RM_LongShade;RM_Wastes,1,,,,,,,,AncientRuins;AncientRuins_Frozen;AncientWarehouse;AncientGarrison;AncientChemfuelRefinery;Junkyard;Oasis;AncientSmokeVent;AncientToxVent;AncientHeatVent;RM_AncientFreezingVent;RM_AncientBloodRainVent;RM_AncientGrayPallVent,,"its map has no junk, no old building and no plant"
+mutator,Fertile,yes,RM_Stillsand;RM_LongShade;RM_LeaningScrub;RM_Wastes;RM_FloodedCanyon;RM_Pyrelands;RM_WeepingStones;RM_Greentide;RM_Webwork;RM_FeverWood;RM_Miasma;RM_Contagion;RM_TheForge;RM_RustCathedral;RM_Warscar;RM_Cauldron;RM_TheRot;RM_GelatinousSlime;RM_TheSump;RM_Abyss,,,,,,,,,,,ice has no soil
+mutator,Fish_Decreased,yes,any,,,,,fish:Fish_Decreased,,,,,,
+mutator,Fish_Increased,yes,any,,,,,fish:Fish_Increased,,,,,,
+mutator,FoggyMutator,no,,,,,,,,,,,,"the plan: Wind, fog, rain and storms: no mark, a rule of the planet carries it"
+mutator,Harbor,yes,land,1-3,beside,,,,,,,,,a dead port on a bay
+mutator,Headwater,yes,land,,,yes,,,River,,,,,which of the four a tile gets is the rule of the river edits (edits.py)
+mutator,Hollow,yes,land,,,,,relief:hollow,Mountain,5,,,,
+mutator,HotSprings,yes,RM_TheForge;RM_TheScald;RM_WeepingStones;RM_Greentide;RM_Webwork,4-5,none,none,,,Lake,,,,,
+mutator,IceDunes,no,,,,,,,Mountain,,,,,"the plan: Ice and snow on a sea: iceberg, ice dunes, deep snow, crevasse leaves the planet"
+mutator,Iceberg,no,,,,,,,Coast,,,,,"the plan: Ice and snow on a sea: iceberg, ice dunes, deep snow, crevasse leaves the planet"
+mutator,InsectMegahive,yes,RM_FeverWood;RM_Miasma;RM_Greentide,4-5,,,,,,,,,,a hive inside a mountain
+mutator,Junkyard,yes,RM_Stillsand;RM_LongShade;RM_LeaningScrub;RM_Wastes;RM_FloodedCanyon;RM_Pyrelands;RM_WeepingStones;RM_Greentide;RM_Webwork;RM_FeverWood;RM_Miasma;RM_Contagion;RM_TheForge;RM_Cauldron;RM_TheRot;RM_GelatinousSlime;RM_TheSump;RM_Abyss;RM_SleepingIce;RM_BlueDesert;RUT_Umbra,1-2,,,,,,,,,,
+mutator,Lake,yes,RM_Greentide;RM_Webwork;RM_FeverWood;RM_Miasma;RM_TheRot;RM_Contagion,,,,,,Lake,,,,,
+mutator,LakeWithIsland,yes,RM_Greentide;RM_Webwork;RM_FeverWood;RM_Miasma;RM_TheRot;RM_Contagion,,,none,,,Lake,,,,,
+mutator,LakeWithIslands,yes,RM_Greentide;RM_Webwork;RM_FeverWood;RM_Miasma;RM_TheRot;RM_Contagion,,,,,,Lake,,,,,
+mutator,LavaCaves,yes,RM_TheForge;RM_TheScald;RM_WeepingStones;RM_Greentide;RM_Webwork,3-5,,,,,Caves,2,,,,caves need rock: high hills or mountains
+mutator,LavaCrater,yes,RM_TheForge;RM_TheScald;RM_WeepingStones;RM_Greentide;RM_Webwork,,,,,,Lake,,,,,
+mutator,LavaFlow,yes,RM_TheForge;RM_TheScald;RM_WeepingStones;RM_Greentide;RM_Webwork,,,,,,Lake;Mountain,3,,,,
+mutator,LavaLake,yes,RM_TheForge;RM_TheScald;RM_WeepingStones;RM_Greentide;RM_Webwork,,,,,,Lake,,,,,
+mutator,Marshy,yes,RM_Greentide;RM_Webwork;RM_FeverWood;RM_Miasma;RM_TheRot;RM_Contagion,,,,0..99,,Groundwater,,,,,ground that thaws
+mutator,MineralRich,yes,land,3-4,,,,,,,,,,
+mutator,MixedBiome,no,,,,,,,,,,,,the plan: Mixed biome leaves the planet
+mutator,Mountain,yes,land,4-5,,,,,Mountain,,,,,it raises a mountain on one side of the map
+mutator,Muddy,yes,RM_Greentide;RM_Webwork;RM_FeverWood;RM_Miasma;RM_TheRot;RM_Contagion,,,,0..99,,Groundwater,,,,,ground that thaws
+mutator,Oasis,yes,RM_Stillsand;RM_LongShade;RM_LeaningScrub;RM_Wastes;RM_FloodedCanyon;RM_Pyrelands,1-3,,none,20..60,,Lake;Groundwater,1,,,,
+mutator,Peninsula,yes,land,,,,,coast:peninsula,Coast,,Mountain,,,
+mutator,PlantGrove,no,,,,,,,,,,,,"the plan: Plants of another world: wild cotton and cocoa, oak groves, archean trees, Earth cacti leaves the planet"
+mutator,PlantLife_Increased,yes,RM_Stillsand;RM_LongShade;RM_LeaningScrub;RM_Wastes;RM_FloodedCanyon;RM_Pyrelands;RM_WeepingStones;RM_Greentide;RM_Webwork;RM_FeverWood;RM_Miasma;RM_Contagion;RM_TheForge;RM_RustCathedral;RM_Warscar;RM_Cauldron;RM_TheRot;RM_GelatinousSlime;RM_TheSump;RM_Abyss,,,,,,PlantLife,,,,,ice has no soil
+mutator,Plateau,yes,land,,,,,relief:plateau,Mountain,5,,,,
+mutator,Pollution_Increased,no,,,,,,,,,,,,"the plan: Pollution: no mark, a rule of the planet carries it"
+mutator,Pond,yes,RM_Greentide;RM_Webwork;RM_FeverWood;RM_Miasma;RM_TheRot;RM_Contagion,,,,,,Groundwater,,,,,
+mutator,RM_AmbientRadiation,yes,RM_Wastes;RUT_Umbra,,,,,,,,,,,
+mutator,RM_AncientBloodRainVent,yes,land,1-2,,,,,AncientVent,,,,,
+mutator,RM_AncientFreezingVent,yes,land,1-2,,,30..99,,AncientVent,,,,,a machine that cooled a hot place
+mutator,RM_AncientGrayPallVent,yes,land,1-2,,,,,AncientVent,,,,,
+mutator,RM_DerelictClusters,yes,RM_RustCathedral;RM_Warscar;RM_TheScald,,,,,,,,,,,
+mutator,RM_EdibleAirborneMicrofungi,yes,RM_TheRot,,,,,,,,,,,
+mutator,RM_GeothermalHotspots,yes,RM_TheForge;RM_TheScald;RM_WeepingStones;RM_Greentide;RM_Webwork,,,,,,,,,,,
+mutator,RM_GiantFossils,yes,land,1-3,,,,,,,,,,
+mutator,RM_LocustPlagues,yes,RM_FeverWood;RM_Miasma;RM_Greentide,,,,,,,,,,,
+mutator,RM_LoneIsland,yes,land,,,,,coast:island,Coast,,Mountain,,,
+mutator,RM_MagmaVents,yes,RM_TheForge;RM_TheScald;RM_WeepingStones;RM_Greentide;RM_Webwork,,,,,,,,,,,
+mutator,RM_MagmaticQuagmire,yes,RM_TheForge;RM_TheScald;RM_WeepingStones;RM_Greentide;RM_Webwork,,,,,,,,,,,
+mutator,RM_MoldyEnvironment,yes,RM_TheRot,,,,,,,,,,,
+mutator,RM_QuicksandPits,yes,RM_Stillsand;RM_LongShade;RM_Wastes,,none,none,,,Lake,2,,,,
+mutator,RM_SeaCoast,yes,land,,beside,,,,Coast,-1,,,,the plain shore: each true shape of the coast lays its own water
+mutator,RM_SwarmHiveNests,yes,RM_FeverWood;RM_Miasma;RM_Greentide,,,,,,,,,,,
+mutator,RM_TarLakes,yes,RM_TheSump,,none,,,,Lake,,,,,
+mutator,RSW_DeadSarlaccCave,yes,land,1-3,,,,,,,,,,
+mutator,RSW_SarlaccLair,yes,RM_Stillsand;RM_LongShade;RM_LeaningScrub;RM_Wastes;RM_FloodedCanyon;RM_Pyrelands,1-3,,,,,,,,,,a pit in dry ground
+mutator,RSW_WildGalacticPlants,yes,RM_Stillsand;RM_LeaningScrub;RM_Wastes,,,,,,,,,,,
+mutator,RSW_WildTattooinePlants,yes,RM_Stillsand;RM_LeaningScrub;RM_Wastes,,,,,,,,,,,
+mutator,River,yes,land,,,yes,,,River,,,,,which of the four a tile gets is the rule of the river edits (edits.py)
+mutator,RiverConfluence,yes,land,,,yes,,,River,,,,,which of the four a tile gets is the rule of the river edits (edits.py)
+mutator,RiverDelta,yes,land,,beside,yes,,,River,,,,,which of the four a tile gets is the rule of the river edits (edits.py)
+mutator,RiverIsland,yes,RM_Greentide;RM_Webwork;RM_FeverWood;RM_Miasma;RM_TheRot;RM_Contagion,,,yes,,,,,,,,
+mutator,Sandy,yes,RM_Stillsand;RM_LongShade;RM_Wastes,,,,,,,,,,,
+mutator,SteamGeysers_Increased,yes,RM_TheForge;RM_TheScald;RM_WeepingStones;RM_Greentide;RM_Webwork,,,,,,,,,,,
+mutator,Stockpile,yes,land,3,,,,,,,,,,
+mutator,SunnyMutator,no,,,,,,,,,,,,the plan: Sunny leaves the planet
+mutator,TerraformingScar,yes,land,,,,,,Mountain,,,,,
+mutator,ToxicLake,yes,RM_RustCathedral;RM_Warscar;RM_TheScald,,,none,,,Lake,2,,,,
+mutator,UndergroundCave,yes,land,3-5,,,,,Caves,5,,,,caves need rock: high hills or mountains
+mutator,VEE_AlluvialFan,yes,RM_Wastes;RM_LongShade;RM_Stillsand;RM_LeaningScrub;RM_FloodedCanyon,1,beside,,,,,,,,,
+mutator,VEE_Cactus_Barrel,no,,,,,,,,,,,,"the plan: Plants of another world: wild cotton and cocoa, oak groves, archean trees, Earth cacti leaves the planet"
+mutator,VEE_Cactus_Beavertail,no,,,,,,,,,,,,"the plan: Plants of another world: wild cotton and cocoa, oak groves, archean trees, Earth cacti leaves the planet"
+mutator,VEE_Cactus_Hedgehog,no,,,,,,,,,,,,"the plan: Plants of another world: wild cotton and cocoa, oak groves, archean trees, Earth cacti leaves the planet"
+mutator,VEE_Cactus_OrganPipe,no,,,,,,,,,,,,"the plan: Plants of another world: wild cotton and cocoa, oak groves, archean trees, Earth cacti leaves the planet"
+mutator,VEE_Cenotes,yes,RM_TheRot,,,,,,,,,,,
+mutator,VEE_ContaminatedReservoir,yes,RM_RustCathedral;RM_Warscar;RM_TheScald,,,none,,,Lake,2,,,,
+mutator,VEE_ContaminatedRiver,yes,land,,,,,bad_river:,River,2,,,,a river below the Rust Cathedral or the Warscar
+mutator,VEE_DeadlifeVents,no,,,,,,,,,,,,the plan: Deadlife geysers leaves the planet
+mutator,VEE_DeepOreDevoid,yes,RM_Stillsand;RM_LongShade;RM_Wastes;RM_LeaningScrub,,,,,,VEE_DeepOres,-1,,,,
+mutator,VEE_DeepOreRich,yes,land,3-4,,,,,VEE_DeepOres,,,,,
+mutator,VEE_DeepSnow,no,,,,,,,,,,,,"the plan: Ice and snow on a sea: iceberg, ice dunes, deep snow, crevasse leaves the planet"
+mutator,VEE_DryRiver,yes,RM_Wastes;RM_LongShade;RM_Stillsand;RM_LeaningScrub;RM_FloodedCanyon,,none,none,,,,,,,,
+mutator,VEE_DustBowl,yes,RM_Wastes;RM_LongShade;RM_Stillsand;RM_LeaningScrub;RM_FloodedCanyon,,none,none,,,Lake,2,,,,
+mutator,VEE_DustStorms,no,,,,,,,,,,,,"the plan: Wind, fog, rain and storms: no mark, a rule of the planet carries it"
+mutator,VEE_Fertility_Reduced,yes,RM_Wastes;RM_LongShade;RM_Stillsand;RM_LeaningScrub;RM_FloodedCanyon,,,,,,,,,Fertile,,
+mutator,VEE_FleshPits,yes,RM_Abyss;RM_BlueDesert;RUT_Umbra;RM_SleepingIce,,,,,,,,,,,
+mutator,VEE_FloodPlains,yes,RM_Greentide;RM_Webwork;RM_FeverWood;RM_Miasma;RM_TheRot;RM_Contagion,1,,yes,,,,,,,,
+mutator,VEE_GravelBeach,yes,RM_LeaningScrub;RM_TheRot;RM_Wastes,,beside,,,,Coast,,Mountain,,,
+mutator,VEE_IncreasedDiseases,yes,RM_FeverWood;RM_Miasma;RM_Greentide,,,,,,,,,,,
+mutator,VEE_IncreasedInfestations,yes,RM_FeverWood;RM_Miasma;RM_Greentide,,,,,,,,,,,
+mutator,VEE_JaggedRocks,yes,land,1,none,,,,Mountain,5,,,,the def raises its own rock out of a plain
+mutator,VEE_LessSolarPower,yes,any,,,,,sun:less,VEE_Solar,,,,,
+mutator,VEE_LoneIsland,no,,,,,,,Coast,,,,,the plan: ours is RM_LoneIsland; this one lays mainland on one side
+mutator,VEE_MarineSanctuary,yes,any,,water,,,,,,,,,
+mutator,VEE_MechanoidShipChunks,yes,RM_RustCathedral;RM_Warscar;RM_TheScald,,,,,,,,,,,
+mutator,VEE_MeteorCrater,yes,land,1,none,,,,Mountain,5,,,,the def raises its own rock out of a plain
+mutator,VEE_MineableComponentSpacer,yes,RM_RustCathedral;RM_Warscar;RM_TheScald,,,,,,,,,,,
+mutator,VEE_MineralDevoid,yes,RM_Stillsand;RM_LongShade;RM_Wastes;RM_LeaningScrub,,,,,,,,,MineralRich,,
+mutator,VEE_MoreSolarPower,yes,any,,,,,sun:more,VEE_Solar,,,,,
+mutator,VEE_Mycelium,yes,RM_TheRot,,,,,,,,,,,
+mutator,VEE_NoTrees,yes,RM_Stillsand;RM_LongShade;RM_LeaningScrub;RM_Wastes;RM_FloodedCanyon;RM_Pyrelands;RM_WeepingStones;RM_Greentide;RM_Webwork;RM_FeverWood;RM_Miasma;RM_Contagion;RM_TheForge;RM_RustCathedral;RM_Warscar;RM_Cauldron;RM_TheRot;RM_GelatinousSlime;RM_TheSump;RM_Abyss,,,,,,,,,,,ice has no soil
+mutator,VEE_PebbleDunes,yes,RM_Stillsand;RM_LongShade;RM_Wastes,1,,,,,,,,,,
+mutator,VEE_PlantLife_Decimated,yes,RM_Wastes;RM_LongShade;RM_Stillsand;RM_LeaningScrub;RM_FloodedCanyon,,,,,,PlantLife,,,,,
+mutator,VEE_PlantLife_Overgrown,yes,RM_Stillsand;RM_LongShade;RM_LeaningScrub;RM_Wastes;RM_FloodedCanyon;RM_Pyrelands;RM_WeepingStones;RM_Greentide;RM_Webwork;RM_FeverWood;RM_Miasma;RM_Contagion;RM_TheForge;RM_RustCathedral;RM_Warscar;RM_Cauldron;RM_TheRot;RM_GelatinousSlime;RM_TheSump;RM_Abyss,,,,,,PlantLife,,,,,ice has no soil
+mutator,VEE_PoisonousFlora,yes,RM_Stillsand;RM_LongShade;RM_LeaningScrub;RM_Wastes;RM_FloodedCanyon;RM_Pyrelands;RM_WeepingStones;RM_Greentide;RM_Webwork;RM_FeverWood;RM_Miasma;RM_Contagion;RM_TheForge;RM_RustCathedral;RM_Warscar;RM_Cauldron;RM_TheRot;RM_GelatinousSlime;RM_TheSump;RM_Abyss,,,,,,,,,,,ice has no soil
+mutator,VEE_QuicksandDunes,yes,RM_Stillsand;RM_LongShade;RM_Wastes,1,,,,,,,,AncientRuins;AncientRuins_Frozen;AncientWarehouse;AncientGarrison;AncientChemfuelRefinery;Junkyard;Oasis;AncientSmokeVent;AncientToxVent;AncientHeatVent;RM_AncientFreezingVent;RM_AncientBloodRainVent;RM_AncientGrayPallVent,,"its map has no junk, no old building and no plant"
+mutator,VEE_QuicksandPits,yes,RM_Stillsand;RM_LongShade;RM_Wastes,,none,none,,,Lake,2,,,,
+mutator,VEE_RedDesert,yes,RM_Stillsand;RM_LongShade;RM_Wastes,,,,,,,,,,,
+mutator,VEE_RedDesertPlants,no,,,,,,,,,,,,"the plan: Plants of another world: wild cotton and cocoa, oak groves, archean trees, Earth cacti leaves the planet"
+mutator,VEE_RelictDelta,yes,RM_Wastes;RM_LongShade;RM_Stillsand;RM_LeaningScrub;RM_FloodedCanyon,1,beside,,,,,,,,,
+mutator,VEE_ResurgentCaldera,yes,RM_TheForge;RM_TheScald;RM_WeepingStones;RM_Greentide;RM_Webwork,1,none,,,,Mountain,5,,,,the def raises its own rock out of a plain
+mutator,VEE_RisingWaters,no,,,,,,,Coast,,,,,the plan: Tides: rising waters leaves the planet
+mutator,VEE_RockRidge,yes,land,1,none,,,,Mountain,5,,,,the def raises its own rock out of a plain
+mutator,VEE_RotstinkVents,yes,RM_FeverWood;RM_Miasma;RM_Greentide,,,,,,,,,,,
+mutator,VEE_RottenStench,yes,RM_FeverWood;RM_Miasma;RM_Greentide,,,,,,,,,,,
+mutator,VEE_SaltPlains,yes,RM_Wastes;RM_LongShade;RM_Stillsand;RM_LeaningScrub;RM_FloodedCanyon,,,none,,,Lake,2,,,,the shore of a sea that dries is salt too
+mutator,VEE_Sandstorms,no,,,,,,,,,,,,"the plan: Wind, fog, rain and storms: no mark, a rule of the planet carries it"
+mutator,VEE_SerpentineCanyons,yes,land,4-5,,,,,Mountain,5,,,,cut into a mountain
+mutator,VEE_Sinkholes,yes,RM_TheRot,,,,,,,,,,,
+mutator,VEE_SmokeVents,yes,RM_TheForge;RM_TheScald;RM_WeepingStones;RM_Greentide;RM_Webwork,,,,,,,,,,,
+mutator,VEE_StagnantRivulet,yes,RM_Greentide;RM_Webwork;RM_FeverWood;RM_Miasma;RM_TheRot;RM_Contagion,1,,yes,,,,,,,,
+mutator,VEE_StoneForest,yes,land,1,none,,,,Mountain,5,,,,the def raises its own rock out of a plain
+mutator,VEE_SulfuricLake,yes,RM_RustCathedral;RM_Warscar;RM_TheScald,,,none,,,Lake,2,,,,
+mutator,VEE_SulfuricRiver,yes,RM_RustCathedral;RM_Warscar;RM_TheScald,,,yes,,,River,2,,,,
+mutator,VEE_ToxicCrater,yes,land,1,none,,,,Mountain,5,,,,the def raises its own rock out of a plain
+mutator,VEE_ToxicVents,yes,RM_RustCathedral;RM_Warscar;RM_Cauldron,,,,,,,,,,,
+mutator,VEE_Volcano,yes,RM_TheForge;RM_TheScald;RM_WeepingStones;RM_Greentide;RM_Webwork,1,none,,,,Mountain,5,,,,the def raises its own rock out of a plain
+mutator,Valley,yes,land,,,,,relief:valley,Mountain,5,,,,
+mutator,WetClimate,no,,,,,,,,,,,,"the plan: Wind, fog, rain and storms: no mark, a rule of the planet carries it"
+mutator,Wetland,yes,RM_Greentide;RM_Webwork;RM_FeverWood;RM_Miasma;RM_TheRot;RM_Contagion,,none,,0..99,,,,,,,ground that thaws
+mutator,WildPlants,no,,,,,,,,,,,,"the plan: Plants of another world: wild cotton and cocoa, oak groves, archean trees, Earth cacti leaves the planet"
+mutator,WildTropicalPlants,no,,,,,,,,,,,,"the plan: Plants of another world: wild cotton and cocoa, oak groves, archean trees, Earth cacti leaves the planet"
+mutator,WindyMutator,no,,,,,,,,,,,,"the plan: Wind, fog, rain and storms: no mark, a rule of the planet carries it"

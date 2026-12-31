@@ -35,6 +35,9 @@ def t_the_list_keeps_every_rule():
     before, after = Q.check(NOW), Q.check(AFTER)
     radiation = "radiation-is-of-the-wastes"
     old, new = before.pop(radiation, []), after.pop(radiation, [])
+    # A new biome leaves old marks behind. stamp.py runs after the repaint and takes them away (selftest_stamp.py holds that).
+    for q in (before, after):
+        q.pop("every-mark-is-true-of-its-tile")
     made, _ = Q.difference(before, after)
     assert not made, "rulings that the repaint breaks: %s" % made[:3]
 

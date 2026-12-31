@@ -11,6 +11,7 @@ import math
 import os
 import sys
 
+import needs
 import planet as P
 
 sys.path.insert(0, os.path.join(P.UTILS, "remake"))
@@ -261,12 +262,13 @@ def names_are_not_repeated(p):
             yield t, "the %s name '%s' is also on tile %d" % (kind, name, first[(kind, name.lower())])
 
 
-@ruling("No harbour, beach, port or ruin stands in the open sea.", "his words of 2026-09-12 on the Twilight Sea")
-def no_port_in_the_open_sea(p):
-    for t, s in p.tiles.items():
-        if s.biome in P.SEAS and s.landmark and all(p.tiles[n].biome in P.SEAS for n in p.near(t)):
-            if any(w in s.landmark[0].lower() for w in ("harbor", "beach", "bay", "ruin", "garrison", "warehouse", "refinery", "smokevent", "cove")):
-                yield t, "%s '%s' with no shore beside it" % (s.landmark[0], s.landmark[1])
+@ruling("Every mark is true of its tile: its ground, hills, heat, water and shape allow it, and a landmark shows what the tile holds.",
+        "his words of 2026-12-31 on the crescent in the sea, the island in the land and the ice dunes at 72 F; mark_needs.csv")
+def every_mark_is_true_of_its_tile(p):
+    ground = needs.Ground(p)
+    for t in p.tiles:
+        for _, kind, why in needs.untrue(ground, t):
+            yield t, "%s: %s" % (kind, why)
 
 
 @ruling("The steam geysers die away from the mountains and are gone at the terminator.", "his words of 2026-09-06 and 2026-09-07")

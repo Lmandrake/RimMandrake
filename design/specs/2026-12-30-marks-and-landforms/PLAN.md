@@ -367,18 +367,19 @@ each called-out mark gets one.
    Stillsand (old water; more or less life). Its broken rock and caves cannot fold: its own generator clears every rock but the one
    island. Read in a game by `src/RimMandrake/EnvironmentalHazards/prove_folded_finds_live.py`.
 3. **The stamp.** DONE for the called-out marks: `src/RimMandrake/Utils/maptable/stamp.py` runs `build.py` on the painted planet and writes the marks as a list
-   for `maptable replay`; the list for `ASHKARR_RULES_2_2026-12-30` is `world/map_table/marks_on_rules_2.jsonl`. The islands and the landforms wait for the last paint. At the last paint, the Map Table applies `called_out_tiles.csv` and `landform_tiles.csv` of the painted
-   planet as one edit list, with each mark's name, after it has applied `islands.csv`, and takes off every landmark and mutator that the plan does not place.
-4. **A check that stays.** A landmark stands only on a tile that holds every mutator that its def requires. The Map Table's
-   promises (`src/RimMandrake/Utils/maptable/promises.py`) are the place for it.
+   for `maptable replay`. It takes off every landmark that the plan does not place and every mutator that is not true of its tile, and lays the radiation on
+   the Wastes. The list for the planet of the campaign is `world/map_table/marks_on_real_planet.jsonl`. With `--islands` it puts the lone islands of `islands.csv` on
+   the planet first (`marks_with_islands.jsonl`); they wait for the user's look. The landforms of `landform_tiles.csv` wait for the last paint: 749 of the 1,470 mountain
+   tiles carry no mark of a mountain shape [measured 2026-12-31], so their maps have the plain mountain of the game.
+4. **A check that stays: DONE.** `every-mark-is-true-of-its-tile` in `src/RimMandrake/Utils/maptable/promises.py`: a landmark stands only with its own mutator, and each
+   mark only on ground that has the biome, the heat, the hills and the water that it needs. The table of needs is `mark_needs.csv` beside it.
 5. **The signs, the finding and the spent form: DONE.** What the mod does, and when each kind is spent:
    `design/specs/2026-12-30-marked-places/boundary.md`. The stamp (item 3) puts a landmark on each mark that has a def for it, because the
    name stands on the landmark; a mark with no landmark shows the name of its kind.
 6. **The lone island's map: DONE.** Water on every side, room for the ship beside the marked place, and a harbor that finds the brine of
    the Grey Sea: `src/RimMandrake/TileFeatures/Source/RM_LoneIsland.cs` and `RM_Patch_HarborFindsTheSea` in Sea Shores.
-7. **Two rich lodes on Stillsand.** A map made at the lode on tile 11556 had no ore rock at all, so the place gives nothing
-   [one map, 2026-12-30]; the other kinds of ground gave 575 to 1,025 ore rocks. Either `build.py` keeps the lode off Stillsand, or
-   Stillsand's generator lets the ore through. 2 of the 24 lodes stand there.
+7. **Two rich lodes on Stillsand: DONE.** Stillsand's generator clears every rock but its one island, and the ore went with it. Now that island carries the ore
+   (`RM_RockIsland.LayLode`): 723 ore rocks on tile 11556 and 767 on tile 12870 [one map each, 2026-12-31].
 
 ## What this plan does not cover
 

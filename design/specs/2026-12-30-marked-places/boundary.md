@@ -145,8 +145,9 @@ themselves. Both are sliders.
 - **each-has-its-own-close-by.** From the height 170 down each known place has its sign, its name and its click.
 - **whole-or-gone** (also live, in few-from-afar). While the camera rests a sign is whole or it is not there; it fades in or out in a fifth of a second.
 - **signs-ask-the-rules.** The drawing asks the kernel; the slider multiplies the gap; a sign that cannot be seen takes no click.
-- **only-the-plan-stands** (`selftest_stamp.py`). After the stamp each mark of the 16 kinds is one that `build.py` placed on that planet, with its name; no
-  other field of a tile changes.
+- **only-the-plan-stands** (`selftest_stamp.py`). After the stamp each mark of the 16 kinds is one that `build.py` placed on that planet, with its name, and no
+  other landmark stands. Each other mutator is true of its tile (`mark_needs.csv`, page `design/specs/2026-12-28-map-table/boundary.md`), and a mark of the plan that is not true stops the
+  stamp. No other field of a tile changes.
 - **dll-built-from-source.**
 - Live: **unknown-tells-nothing**, **flight-finds**, **caravan-finds**, **stripped-is-spent**, **left-full-stays-known**, **survives-a-save**, **show-all**; **parts-on-the-way**, **click-finds-it**.
 

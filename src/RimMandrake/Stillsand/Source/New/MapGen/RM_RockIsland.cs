@@ -36,6 +36,7 @@ namespace RimMandrake.Stillsand
             public int chunks;
             public int terrainCells;
             public ThingDef dominantRock;
+            public Dictionary<ThingDef, int> ores;
         }
 
         public static bool IsNaturalRock(Building b)
@@ -81,7 +82,7 @@ namespace RimMandrake.Stillsand
         /// stony ground with the nearest open sand. Runs with the region updater off (the caller's job).</summary>
         public static ClearReport ClearAllRock(Map map)
         {
-            ClearReport rep = new ClearReport();
+            ClearReport rep = new ClearReport { ores = new Dictionary<ThingDef, int>() };
             Dictionary<ThingDef, int> counts = new Dictionary<ThingDef, int>();
             List<Thing> doomed = new List<Thing>();
             foreach (IntVec3 c in map.AllCells)
@@ -98,6 +99,7 @@ namespace RimMandrake.Stillsand
                     else
                     {
                         rep.oreCells++;
+                        rep.ores[ed.def] = rep.ores.TryGetValue(ed.def, out int m) ? m + 1 : 1;
                     }
                 }
                 List<Thing> list = c.GetThingList(map);
@@ -333,6 +335,45 @@ namespace RimMandrake.Stillsand
                 return cells;
             }
             return new List<IntVec3>();
+        }
+
+        // A rich lode promises ore, and the game lays that ore (TileMutatorWorker_MineralRich, order 220) into rock that ClearAllRock takes away
+        // again. So the one island of such a tile carries it. Every other island stays bare stone.
+        public const float LodeShareMin = 0.25f, LodeShareMax = 0.35f;
+        static readonly System.Reflection.MethodInfo mineralOf = typeof(TileMutatorWorker_MineralRich).GetMethod("GetMineableThingDefForTile",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+
+        /// <summary>Puts lumps of ore into the island of a tile whose mutator makes it rich in a mineral: of the kinds that were cleared, as many
+        /// cells as were cleared, but at least LodeShareMin and at most LodeShareMax of the island. Returns the cells of ore.</summary>
+        public static int LayLode(Map map, List<IntVec3> island, ClearReport cleared)
+        {
+            TileMutatorWorker_MineralRich rich = map.TileInfo.Mutators.Select(m => m.Worker).OfType<TileMutatorWorker_MineralRich>().FirstOrDefault();
+            if (rich == null || island.Count == 0)
+            {
+                return 0;
+            }
+            Dictionary<ThingDef, int> kinds = cleared.ores;
+            if (kinds.Count == 0)
+            {
+                if (!(mineralOf?.Invoke(rich, new object[] { map.Tile }) is ThingDef own))
+                {
+                    Log.Warning("[Stillsand] the rich lode of this tile names no mineral: the island has no ore.");
+                    return 0;
+                }
+                kinds = new Dictionary<ThingDef, int> { [own] = 1 };
+            }
+            int w = map.Size.x, n = 0;
+            int target = Mathf.Clamp(cleared.oreCells, Mathf.RoundToInt(island.Count * LodeShareMin), Mathf.RoundToInt(island.Count * LodeShareMax));
+            foreach (List<int> lump in RM_PreciousCaveGeometry.OreLumps(island.Select(c => c.z * w + c.x).ToList(), w, target, 12, 30, k => Rand.Range(0, k)))
+            {
+                ThingDef ore = kinds.RandomElementByWeight(kv => kv.Value).Key;
+                foreach (int i in lump)
+                {
+                    GenSpawn.Spawn(ore, new IntVec3(i % w, 0, i / w), map);      // it takes the place of the stone (GenSpawn wipes it)
+                    n++;
+                }
+            }
+            return n;
         }
 
         /// <summary>The biggest edge-joined piece: at the thin tail of the shape a cell could stand off by itself (reviews 001 and 003: "one

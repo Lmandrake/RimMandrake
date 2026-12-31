@@ -8,6 +8,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import needs             # noqa: E402
 import planet as P       # noqa: E402
 import record as R       # noqa: E402
 import repaint as X      # noqa: E402
@@ -73,6 +74,53 @@ def t_a_stamp_twice_changes_nothing():
             plan[int(r["tile"])].append(r)
     again = {t: s for t, s in S.stamp(q.tiles, MARKS, plan).items() if set(s.mutators) != set(q.tiles[t].mutators) or s.landmark != q.tiles[t].landmark}
     assert not again, "a second stamp changes %d tiles" % len(again)
+
+
+def real():
+    """The repainted planet and the marks that build.py placed on it."""
+    plan = collections.defaultdict(list)
+    with open(os.path.join(LISTS, "marks_on_rules_2_places.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            plan[int(r["tile"])].append(r)
+    return P.read_dump(os.path.join(LISTS, "planet_rules_2")), dict(plan)
+
+
+def t_each_mark_of_the_whole_stamp_is_true_of_its_tile():
+    p, plan = real()
+    q = p.with_tiles(S.whole(p, MARKS, plan))
+    g = needs.Ground(q)
+    bad = [(t, needs.untrue(g, t)) for t in q.tiles if needs.untrue(g, t)]
+    assert not bad, bad[:5]
+    assert {t for t, s in q.tiles.items() if s.landmark} == set(plan), "a landmark stands where the plan has none"
+    assert all(m in q.tiles[t].mutators for t, rows in plan.items() for r in rows for m in r["mutators"].split(";") if m), "the mend took a mark of the plan"
+    assert not S.whole(q, MARKS, plan), "a second stamp changes the planet again"
+    hot = {t for t, s in q.tiles.items() if S.RADIATION in s.mutators}
+    wastes = [t for t, s in q.tiles.items() if s.biome == "RM_Wastes"]
+    assert len(hot) == round(len(wastes) / 20) and hot <= set(wastes) and not hot & set(plan), hot
+
+
+def t_a_false_mark_of_the_plan_stops_the_stamp():
+    p, plan = real()
+    sea = next(t for t, s in p.tiles.items() if s.biome in P.SEAS and all(p.tiles[n].biome in P.SEAS for n in p.near(t)))
+    plan[sea] = [dict(idea="Cavern", mutators="Cavern", landmark="Cavern", name="Planted")]
+    try:
+        S.whole(p, MARKS, plan)
+    except SystemExit as e:
+        assert str(sea) in str(e), e
+    else:
+        raise AssertionError("a cavern in the open sea was stamped")
+
+
+def t_the_lone_islands_are_land_in_the_open_sea():
+    p, _ = real()
+    new = S.islands(p)
+    assert len(new) == 8 and all(p.tiles[t].biome in P.SEAS and s.biome not in P.SEAS and s.elev > 0 for t, s in new.items()), new
+    try:
+        S.islands(p.with_tiles(new))
+    except SystemExit as e:
+        assert "not open sea" in str(e), e
+    else:
+        raise AssertionError("an island was put on an island")
 
 
 def main():

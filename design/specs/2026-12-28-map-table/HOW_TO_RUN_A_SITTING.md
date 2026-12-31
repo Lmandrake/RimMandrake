@@ -9,7 +9,7 @@ Run everything from your seat clone (`/home/mandrake/rm/bench`, level with origi
 ## Open the table (about 2 minutes; the user can keep working until step 4)
 
 1. Take the game: `python3 src/RimMandrake/rimflow/game_lock.py claim ArchBig --for "map table sitting" --with-owner "<the user's words>"`
-2. Load the 33 mods of the planet: `RM_GAME_INSTANCE=a python3 src/RimMandrake/Utils/modset_builder.py --tier worldmap --apply --by maptable`
+2. Load the mods of the planet: `RM_GAME_INSTANCE=a python3 src/RimMandrake/Utils/modset_builder.py --tier worldmap --apply --by maptable`
    If the claim says that the companion is old, also run, with the game down: `python3 src/RimMandrake/bridgetools/build.py --gm --apply --instance ArchBig`
 3. Start it: `timeout 700 python3 src/RimMandrake/Utils/game_instance.py launch ArchBig --wait --front "map table sitting"`
    Never start it before step 2: on a list without Harmony, ArchBig hung at the start on December 28.
@@ -59,12 +59,23 @@ the user's own edit. `./maptable go <stop> 2` shows the second place of a stop. 
 3. `RM_GAME_INSTANCE=a python3 src/RimMandrake/Utils/modset_builder.py --restore-own maptable`
 4. `python3 src/RimMandrake/rimflow/game_lock.py release ArchBig`
 
-The game's copy is not the finished planet: 33 mods are not the shipping list. The list is applied at the final paint
+The game's copy is not the finished planet: the mods of the planet are not the shipping list. The list is applied at the final paint
 (`BIOME_PAINT_ONCE_AT_THE_END_1`), on a fresh copy: `./maptable start <new name>`, then
 `./maptable replay world/map_table/<sitting>.jsonl --save-as <save name>`. A replay refuses whole when a tile is not as the list found it.
 
-The lists run in this order: `dec29b.jsonl`, then `rules_repaint_2.jsonl` (the repaint by the user's rules). After an edit on the ground of the
+The lists run in this order: `dec29b.jsonl`, `rules_repaint_2.jsonl` (the repaint by the user's rules), `start_name.jsonl`, then one of `marks_on_real_planet.jsonl`
+and `marks_with_islands.jsonl` (the marked places; the second one also makes the eight lone islands). After an edit on the ground of the
 second list, make the second list again from a new dump: `repaint_boundary.md` beside this page has the command.
+
+## The save of the campaign
+
+A save made here lacks the people, the faiths and the goods of every mod that is not loaded. So the planet goes back into the full save as the game wrote it:
+
+1. Save the finished planet here: `./maptable replay <the last list> --save-as <small>`.
+2. `python3 src/RimMandrake/Utils/maptable/carry.py <the full save.rws> <small.rws> <a new name.rws>`. It takes the tiles, the landmarks, the regions and the names
+   of the settlements, and leaves every other byte.
+3. Prove it: `./maptable start <a new name> --from <the new save>` and the same with the old save, each in a game that has just started. The planet reads as the
+   list says, and the new save's log has no error that the old one's lacks. Then `canon.yml` may name the new save.
 
 ## When something goes wrong
 

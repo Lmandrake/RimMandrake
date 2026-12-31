@@ -152,7 +152,7 @@ PLANTS = {
     "no-donor-landmark-or-mutator": lambda p: touched(p, SAND, mutators=["VEE_Cenotes"]),
     "settlement-can-live": lambda p: with_places(p, dict(tile=p.places[0]["tile"], name="Second")),
     "names-are-not-repeated": lambda p: with_places(p, dict(tile=SAND, name="tolla")),
-    "no-port-in-the-open-sea": open_sea_port,
+    "every-mark-is-true-of-its-tile": open_sea_port,
     "no-geysers-at-the-terminator": lambda p: touched(p, near_arc(p, 88), mutators=["SteamGeysers_Increased"]),
     "no-dunes-at-the-start": lambda p: touched(p, p.near(Q.START_TILES[0])[0], mutators=["Dunes"]),
 }
@@ -182,7 +182,7 @@ FAULT_TILE = {
     "no-donor-landmark-or-mutator": SAND,
     "settlement-can-live": CLEAN.places[0]["tile"],
     "names-are-not-repeated": SAND,
-    "no-port-in-the-open-sea": near_arc(CLEAN, 70),
+    "every-mark-is-true-of-its-tile": near_arc(CLEAN, 70),
     "no-geysers-at-the-terminator": near_arc(CLEAN, 88),
     "no-dunes-at-the-start": CLEAN.near(Q.START_TILES[0])[0],
 }
@@ -192,7 +192,7 @@ RIGHT = {
     "a river from the shore of the Scald outward": lambda p: raw_river(p, AWAY, (3, 2, 1, 0)),
     "a side river that joins a longer one": lambda p: side_river(p),
     "rain on a mountain by day": lambda p: touched(p, SAND, rain=60.0, hills=4),
-    "a harbour on the shore": lambda p: touched(p, SHORE, landmark=("Harbor", "Pier", False)),
+    "a harbour on the shore": lambda p: touched(p, SHORE, mutators=["RM_SeaCoast", "Harbor"], landmark=("Harbor", "Pier", False)),
     "radiation on Wastes by day": lambda p: touched(p, SAND, biome="RM_Wastes", mutators=[Q.RADIATION]),
     "the dead highway in the cold": lambda p: p.with_tiles(E.road_add(p, [COLD, p.near(COLD)[0]], "AncientAsphaltHighway")),
     "the start under its own name": lambda p: with_places(p, dict(tile=Q.START_TILES[0], name=Q.START_NAME)),

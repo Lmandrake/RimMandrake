@@ -31,10 +31,42 @@ namespace RimMandrake.Stillsand.SelfTest
             ShadeMouthTenRocks();
             ShadeMouthFansOut();
             Weighted();
+            OreLumps();
             Console.WriteLine(failures == 0
                 ? "PASS precious caves selftest: " + checks + "/" + checks + " checks"
                 : "FAILED precious caves selftest: " + failures + " of " + checks + " checks failed");
             return failures == 0 ? 0 : 1;
+        }
+
+        private static void OreLumps()
+        {
+            const int w = 90;
+            var island = new List<int>();
+            for (int z = 20; z < 45; z++) for (int x = 5; x < 80; x++) if ((x + z) % 7 != 0) island.Add(z * w + x);
+            for (int seed = 1; seed <= 10; seed++)
+            {
+                var rand = new Random(seed);
+                int target = island.Count * 3 / 10;
+                List<List<int>> lumps = RM_PreciousCaveGeometry.OreLumps(island, w, target, 12, 30, rand.Next);
+                var all = new HashSet<int>();
+                int n = 0, big = 0;
+                var ground = new HashSet<int>(island);
+                foreach (List<int> lump in lumps)
+                {
+                    n += lump.Count;
+                    if (lump.Count >= 12) big++;
+                    var cells = new HashSet<int>(lump);
+                    foreach (int c in lump)
+                    {
+                        Check(ground.Contains(c), "ore stands in the island only");
+                        all.Add(c);
+                        Check(lump.Count == 1 || cells.Contains(c - 1) || cells.Contains(c + 1) || cells.Contains(c - w) || cells.Contains(c + w), "a lump hangs together");
+                    }
+                }
+                Check(n == target && all.Count == n, "the lode has the cells that it owes, each once (" + n + " of " + target + ")");
+                Check(big * 2 >= lumps.Count, "most lumps are lumps and not crumbs (" + big + " of " + lumps.Count + ")");
+            }
+            Check(RM_PreciousCaveGeometry.OreLumps(new List<int> { 4, 5 }, w, 50, 12, 30, new Random(1).Next).Count == 1, "an island smaller than the lode is all ore");
         }
 
         private static void Compass()

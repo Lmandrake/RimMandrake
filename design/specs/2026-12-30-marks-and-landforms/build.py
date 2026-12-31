@@ -48,8 +48,9 @@ def h(t):
 
 
 class World(object):
-    def __init__(self, folder):
-        self.p = p = P.read_dump(folder)
+    def __init__(self, planet):
+        """planet: a dump folder, or the planet itself."""
+        self.p = p = planet if isinstance(planet, P.Planet) else P.read_dump(planet)
         self.T = T = p.tiles
         self.ids = sorted(T)
         self.sea = {t for t in T if T[t].biome in P.SEAS}
@@ -161,6 +162,34 @@ def river_mark(w, t):
     if len(s.rivers) == 1 and not up:
         return "Headwater"
     return "River"
+
+
+def shapes_of(w):
+    """What the neighbours of each tile make of it: {"coast", "relief", "river", "fish": {tile: shape}, "bad_river": the tiles of a fouled river}."""
+    T = w.T
+    shapes = {"coast": {t: coast_shape(w, t) for t in w.coastal},
+              "relief": {t: r for t in w.land for r in [relief_shape(w, t)] if r},
+              "river": {t: r for t in w.ids for r in [river_mark(w, t)] if r}}
+    fish = {}
+    for t in w.sea:
+        d = w.shore_dist[t]
+        if d <= 2:
+            fish[t] = "Fish_Increased"
+        elif d >= 5:
+            fish[t] = "Fish_Decreased"
+    for t in w.ids:
+        if w.p.shows_river(t) and T[t].biome in I.GREEN:
+            fish[t] = "Fish_Increased"
+    shapes["fish"] = fish
+    bad, todo = set(), [t for t in w.ids if w.p.shows_river(t) and T[t].biome in (I.RC, I.WAR)]
+    while todo:
+        t = todo.pop()
+        if t in bad or t in w.sea:
+            continue
+        bad.add(t)
+        todo.extend(w.p.downstream(t)[1])
+    shapes["bad_river"] = bad
+    return shapes
 
 
 # ---------------------------------------------------------------------------------------------- CALLED OUT: gates and counts
@@ -457,28 +486,7 @@ def main():
     if faults:
         raise SystemExit("ideas.py must name each kind of the planet once; wrong: %s" % sorted(set(faults)))
 
-    shapes = {"coast": {t: coast_shape(w, t) for t in w.coastal},
-              "relief": {t: r for t in w.land for r in [relief_shape(w, t)] if r},
-              "river": {t: r for t in w.ids for r in [river_mark(w, t)] if r}}
-    fish = {}
-    for t in w.sea:
-        d = w.shore_dist[t]
-        if d <= 2:
-            fish[t] = "Fish_Increased"
-        elif d >= 5:
-            fish[t] = "Fish_Decreased"
-    for t in w.ids:
-        if w.p.shows_river(t) and T[t].biome in I.GREEN:
-            fish[t] = "Fish_Increased"
-    shapes["fish"] = fish
-    bad, todo = set(), [t for t in w.ids if w.p.shows_river(t) and T[t].biome in (I.RC, I.WAR)]
-    while todo:
-        t = todo.pop()
-        if t in bad or t in w.sea:
-            continue
-        bad.add(t)
-        todo.extend(w.p.downstream(t)[1])
-    shapes["bad_river"] = bad
+    shapes = shapes_of(w)
 
     islands = read_rows("islands.csv") or []
     called = place_called(w, islands)
@@ -508,8 +516,8 @@ def main():
     after_m["Mountain"] = sum(1 for t in w.land if T[t].hills >= MOUNTAIN)
     for t, s in shapes["river"].items():
         after_m[s] += 1
-    after_m.update(fish.values())
-    after_m["VEE_ContaminatedRiver"] = len(bad)
+    after_m.update(shapes["fish"].values())
+    after_m["VEE_ContaminatedRiver"] = len(shapes["bad_river"])
     after_m["VEE_MoreSolarPower"] = sum(1 for t in w.ids if w.p.arc(t) < 60)
     after_m["VEE_LessSolarPower"] = sum(1 for t in w.ids if w.p.arc(t) > 90)
     # a quarry's cavern and ore are counted on the quarry, not as marks of their own ideas: keep each kind's count to its own idea

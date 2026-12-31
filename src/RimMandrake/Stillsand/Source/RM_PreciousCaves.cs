@@ -691,6 +691,8 @@ namespace RimMandrake.Stillsand
                 return;
             }
             int roofed = RM_RockIsland.RoofInterior(map, island, roofInteriorDepth);
+            int ore = RM_RockIsland.LayLode(map, island, cleared);
+            if (ore > 0) Log.Message("[Stillsand] rich lode: " + ore + " cells of ore in the island.");
 
             List<int> outcrop = island.Select(c => c.z * w + c.x).ToList();
             IntVec3 centroid = Centroid(outcrop, w);

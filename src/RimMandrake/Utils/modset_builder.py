@@ -884,11 +884,12 @@ TIERS["flowworks_list"] = {
 TIERS["worldmap"] = {
     "why": "RIMMANDRAKE_FINALIZE_THE_ASH_KARR_WORLDMAP_WITH_HIM_MAP_TABLE: the mods that own the world's defs (Baroque Biomes, "
            "Utinni patches, SWBestiary, Vanilla Landmarks Expanded's mutators and landmarks, still 14,413 entries), the mods that draw or "
-           "light the globe (the fixed sun, the landmark icons, the river colours, the planet type) and the ports that take over the donor's mutators.",
+           "light the globe (the fixed sun, the landmark icons, the river colours, the planet type), the ports that take over the donor's mutators, "
+           "and Tile Features, whose mutator makes the map of a lone island.",
     "want": [BRIDGE, CHARACTER_EDITOR, "mandrake.rm.gimmesomeslack", "mandrake.rm.flowworks", "mandrake.rm.patches", "mandrake.rm.biomes",
              "mandrake.rsw.swbestiary", "mandrake.rut.patches", "mandrake.rut.ashkarrlandmarkart", "mandrake.rm.solarmirrors",
              "mandrake.rm.deepdrill", "vanillaexpanded.vexploratione", "7f.alienworlds", "7f.alienworlds.tidallylocked",
-             "mandrake.rm.planetpresetprime", "mandrake.rm.weathersuite", "mandrake.rut.weathersuite"],
+             "mandrake.rm.planetpresetprime", "mandrake.rm.weathersuite", "mandrake.rut.weathersuite", "mandrake.rm.tilefeatures"],
     "forbid": ["mandrake.rm.pits", "sarg.alphabiomes"],
     "forbid_substr": ["manywaters"],
     "dlc": True,

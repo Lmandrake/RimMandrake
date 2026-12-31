@@ -343,5 +343,37 @@ namespace RimMandrake.Stillsand
             }
             return lastPositive;
         }
+
+        /// <summary>Lumps of ore in an island: edge-joined groups of lumpMin to lumpMax cells, until `target` cells are taken or the island is full.
+        /// `next(n)` answers 0 to n-1. No cell is taken twice, and every cell is one of `cells`.</summary>
+        public static List<List<int>> OreLumps(IList<int> cells, int w, int target, int lumpMin, int lumpMax, Func<int, int> next)
+        {
+            var left = new HashSet<int>(cells);
+            var order = new List<int>(cells);
+            for (int i = order.Count - 1; i > 0; i--)
+            {
+                int j = next(i + 1);
+                int t = order[i]; order[i] = order[j]; order[j] = t;
+            }
+            var lumps = new List<List<int>>();
+            int taken = 0;
+            foreach (int seed in order)
+            {
+                if (taken >= target) break;
+                if (!left.Contains(seed)) continue;
+                int size = Math.Min(lumpMin + next(lumpMax - lumpMin + 1), target - taken);
+                var lump = new List<int> { seed };
+                left.Remove(seed);
+                for (int k = 0; k < lump.Count && lump.Count < size; k++)
+                {
+                    int c = lump[k], x = c % w;
+                    foreach (int n in new[] { x > 0 ? c - 1 : -1, x < w - 1 ? c + 1 : -1, c - w, c + w })
+                        if (lump.Count < size && left.Remove(n)) lump.Add(n);
+                }
+                lumps.Add(lump);
+                taken += lump.Count;
+            }
+            return lumps;
+        }
     }
 }
