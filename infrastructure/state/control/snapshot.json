@@ -11,7 +11,7 @@
    "why": "Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art"
   }
  ],
- "last_act_at": 1798706691.4554803,
+ "last_act_at": 1798724876.3531435,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -39,10 +39,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1453,
+ "rev": 1457,
  "schema": 1,
- "sent_at": 1798706837.6052186,
- "sent_at_utc": "2026-12-31T08:47:17Z",
+ "sent_at": 1798725118.3628564,
+ "sent_at_utc": "2026-12-31T13:51:58Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -883,6 +883,28 @@
    "scope": "all",
    "until": 1799199900.0,
    "why": "Codex fell from 51% to 44% in 26 minutes and resets Tue Jan 5 5:42 PM; what is left is kept for art"
+  },
+  {
+   "act": "ct_001457",
+   "at_pacific": "2026-12-31 05:47:56 AM PST",
+   "date": "2026-12-31",
+   "extra": "{\"temporary_stop\": {\"what\": \"new starts on game:a\", \"why\": \"the user's look at the new world map\", \"expected_end\": \"not stated\", \"expected_end_at\": null, \"ages_out_at\": 1798811276.3531435, \"started_at\": 1798724876.3531435, \"stated_by\": \"conductor\", \"owner_words\": null, \"targets\": [\"game:a\"], \"missing\": [\"what\", \"expected_end\", \"ages_out\"]}}",
+   "layer": "control",
+   "said": null,
+   "scope": "game:a",
+   "until": 1798811276.3531435,
+   "why": "the user's look at the new world map"
+  },
+  {
+   "act": "ct_001455",
+   "at_pacific": "2026-12-31 05:43:44 AM PST",
+   "date": "2026-12-31",
+   "extra": "{\"temporary_stop\": {\"what\": \"new starts on game:b\", \"why\": \"the user's walks this morning\", \"expected_end\": \"not stated\", \"expected_end_at\": null, \"ages_out_at\": 1798811024.4588196, \"started_at\": 1798724624.4588196, \"stated_by\": \"conductor\", \"owner_words\": null, \"targets\": [\"game:b\"], \"missing\": [\"what\", \"expected_end\", \"ages_out\"]}}",
+   "layer": "control",
+   "said": null,
+   "scope": "game:b",
+   "until": 1798811024.4588196,
+   "why": "the user's walks this morning"
   },
   {
    "act": "ct_001172",
