@@ -40,8 +40,9 @@ namespace RimMandrake.PaintedClothes
         // it. youngPicture: the mod Faces painted this body for somebody under 18, clothes and all. The greater one counts, never both.
         public static float BodyWidth(float painted, float asked, bool lean, bool youngPicture) => lean && !youngPicture && asked > painted ? asked : painted;
 
-        // covers: the garment lies over the crown, the eyes or the whole head. airtight: it keeps a person alive in a vacuum, so it goes on every head.
-        public static bool Fits(bool noHats, bool noMasks, bool closed, bool overMouth, bool covers, bool airtight) =>
-            closed || !(noMasks && overMouth) && !(noHats && covers && !airtight);
+        // covers: the garment lies over the crown, the eyes or the whole head. airtight: it keeps a person alive in a vacuum, so it goes on every head that has no closed
+        // helmet of its own shape. madeForIt: made for this very head. ownHelmet: such a helmet is in the game.
+        public static bool Fits(bool noHats, bool noMasks, bool closed, bool overMouth, bool covers, bool airtight, bool madeForIt = false, bool ownHelmet = false) =>
+            madeForIt || !(ownHelmet && covers && (closed || airtight)) && (closed || !(noMasks && overMouth) && !(noHats && covers && !airtight));
     }
 }

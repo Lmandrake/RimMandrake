@@ -79,6 +79,11 @@ static class Test
         Is(HeadRules.Fits(false, true,   false, true,     true,  false), false, "a mask on a snout");
         Is(HeadRules.Fits(false, true,   false, false,    true,  false), true,  "a cap over a snout");
         Is(HeadRules.Fits(false, false,  false, true,     true,  false), true,  "a mask on a man");
+        Is(HeadRules.Fits(true,  true,   false, true,     true,  false, madeForIt: true, ownHelmet: true), true, "a hood that was cut for the cone");
+        Is(HeadRules.Fits(true,  true,   true,  false,    true,  true,  madeForIt: true, ownHelmet: true), true, "the war helm of the cone");
+        Is(HeadRules.Fits(true,  true,   true,  false,    true,  true,  ownHelmet: true), false, "a man's closed helmet on a cone that has its own");
+        Is(HeadRules.Fits(true,  true,   false, false,    true,  true,  ownHelmet: true), false, "a man's vacuum helmet on a cone that has its own");
+        Is(HeadRules.Fits(true,  true,   false, false,    false, false, ownHelmet: true), true,  "a collar on a cone that has its own helmet");
 
         //                       painted asked lean  youngPicture
         Is(HeadRules.BodyWidth(1f,    1.35f, true,  false), 1.35f, "a lean body under a great head");
@@ -96,6 +101,7 @@ static class Test
         run = run_csharp("""
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using RimMandrake.PaintedClothes;
@@ -140,6 +146,7 @@ namespace Verse
     public class DefModExtension { }
     public class HeadTypeDef
     {
+        public string defName;
         public List<DefModExtension> modExtensions;
         public ModContentPack modContentPack;
     }
@@ -161,7 +168,9 @@ namespace Verse
         public ApparelProperties apparel;
         public bool IsApparel => apparel != null;
         public object equippedStatOffsets;
-        public bool HasModExtension<T>() => false;
+        public bool HasModExtension<T>() where T : DefModExtension => GetModExtension<T>() != null;
+        public List<DefModExtension> modExtensions;
+        public T GetModExtension<T>() where T : DefModExtension => modExtensions?.OfType<T>().FirstOrDefault();
     }
     public static class Log { public static void Warning(string message) => throw new Exception(message); }
     public static class FixtureExtensions
@@ -237,6 +246,20 @@ static class Test
         {
             apparel = new ApparelProperties { LastLayer = ApparelLayerDefOf.Overhead, wornGraphicPath = "unknown" }
         };
+        var warHelm = new ThingDef
+        {
+            apparel = new ApparelProperties { LastLayer = ApparelLayerDefOf.EyeCover, wornGraphicPath = "unknown", bodyPartGroups = new List<object> { BodyPartGroupDefOf.FullHead } },
+            modExtensions = new List<DefModExtension> { new ClosedHelmet(), new MadeForHeads { heads = new List<string> { "Cone", "NotInTheGame" } } }
+        };
+        var mansHelm = new ThingDef
+        {
+            apparel = new ApparelProperties { LastLayer = ApparelLayerDefOf.Overhead, wornGraphicPath = "unknown", bodyPartGroups = new List<object> { BodyPartGroupDefOf.FullHead } },
+            modExtensions = new List<DefModExtension> { new ClosedHelmet() }
+        };
+        DefDatabase<ThingDef>.AllDefsListForReading.Add(warHelm); DefDatabase<ThingDef>.AllDefsListForReading.Add(mansHelm);
+        var cone = new HeadTypeDef { defName = "Cone", modExtensions = new List<DefModExtension> { new HeadShape { noHats = true, noMasks = true } } };
+        var horned = new HeadTypeDef { defName = "Horned", modExtensions = new List<DefModExtension> { new HeadShape { noHats = true, noMasks = true } } };
+        DefDatabase<HeadTypeDef>.AllDefsListForReading.Add(cone); DefDatabase<HeadTypeDef>.AllDefsListForReading.Add(horned);
         var head = new HeadTypeDef
         {
             modExtensions = new List<DefModExtension>
@@ -265,6 +288,10 @@ static class Test
             throw new Exception("Painted Clothes lifted a hat made for this head");
         if (RM_Faces.RM_HatSubWorker.RunFit(draw) || RM_Faces.RM_HatSubWorker.Calls != 1)
             throw new Exception("Faces ran its hat worker on a hat made for this head");
+
+        // The war helm of a cone goes on a cone, and from then on no closed helmet of a man does. Another odd head keeps the closed helmets.
+        Pawn Of(HeadTypeDef h) => new Pawn { story = new Story { headType = h } };
+        if (!Heads.Fits(warHelm.apparel, Of(cone)) || Heads.Fits(mansHelm.apparel, Of(cone)) || !Heads.Fits(mansHelm.apparel, Of(horned))) throw new Exception("the war helm of the cone");
 
         // A garment with several pictures of its own (the slice cap) was taken for one that nobody painted, and hovered.
         pawn.apparel.WornApparel[0] = new Apparel { def = several };

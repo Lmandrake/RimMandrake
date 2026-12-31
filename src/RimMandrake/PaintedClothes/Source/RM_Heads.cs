@@ -21,6 +21,14 @@ namespace RimMandrake.PaintedClothes
         public float up;                                            // cells: a hat that nobody painted for high eyes goes up by so much
         public float bodyFront = 1f, bodySide = 1f;                 // the lean body under this head is drawn so much wider, with all that hangs on it: a great head on a thin neck
         public List<ThingDef> madeForIt = new List<ThingDef>();     // painted for this very head: stays where it is
+        internal bool ownHelmet;                                    // one of them shuts the whole head in
+    }
+
+    // On a garment for the head: made for these head types (defNames; a name that is not in the game does nothing). It lies on them as it was painted, and they can wear
+    // it. A head type with a closed helmet of its own puts on no closed helmet that was made for another shape.
+    public class MadeForHeads : DefModExtension
+    {
+        public List<string> heads = new List<string>();
     }
 
     // The first name of HeadShape. Copies of our Star Wars races that are still in work name it.
@@ -47,6 +55,8 @@ namespace RimMandrake.PaintedClothes
                 if (d.apparel == null || !(d.apparel.LastLayer == ApparelLayerDefOf.Overhead || d.apparel.LastLayer == ApparelLayerDefOf.EyeCover)) continue;
                 hats.Add(d); worn[d.apparel] = d;
                 if (d.HasModExtension<ClosedHelmet>()) closed.Add(d);
+                if (d.GetModExtension<MadeForHeads>() is MadeForHeads made)
+                    foreach (KeyValuePair<HeadTypeDef, HeadShape> e in shapes) if (made.heads.Contains(e.Key.defName)) { e.Value.madeForIt.Add(d); e.Value.ownHelmet |= closed.Contains(d); }
                 if (d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.FullHead) || d.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.Eyes)) overFace.Add(d);
                 switch (Wardrobe.PaintedBy(d.apparel.wornGraphicPath ?? d.apparel.wornGraphicPaths?.FirstOrDefault())) { case Wardrobe.Painter.Us: gamesOwn.Add(d); break; case Wardrobe.Painter.ItsMod: ours.Add(d); break; }
             }
@@ -125,7 +135,7 @@ namespace RimMandrake.PaintedClothes
             if (!PaintedClothesSettings.hatsMustFit || !worn.TryGetValue(garment, out ThingDef d)) return true;
             HeadShape shape = Shape(p);
             return shape == null || HeadRules.Fits(shape.noHats, shape.noMasks, closed.Contains(d), d.HasModExtension<OverTheMouth>(), Covers(d),
-                d.equippedStatOffsets.GetStatOffsetFromList(StatDefOf.VacuumResistance) > 0f);
+                d.equippedStatOffsets.GetStatOffsetFromList(StatDefOf.VacuumResistance) > 0f, shape.madeForIt.Contains(d), shape.ownHelmet);
         }
 
         // A collar round the neck asks nothing of the head above it.
