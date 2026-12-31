@@ -5,7 +5,7 @@ namespace RimMandrake.PaintedClothes
     // The rules of RM_Heads.cs in plain values, without the game, so that a test can run them (selftest_clothes_regressions.py).
     public static class HeadRules
     {
-        public const string Chins = "OnManChins/", Low = "OnPaintedBodies/", High = "OnHighBrows/", Snouts = "OnSnouts/";
+        public const string Chins = "OnManChins/", Low = "OnPaintedBodies/", High = "OnHighBrows/", Snouts = "OnSnouts/", Collars = "UnderCollars/";
         public static readonly string[] AllSets = { Chins + High, Chins + Low, Chins, High, Low };
 
         // marked: what the head says of itself; null when it says nothing. The heads of the painted men and women come from the mod Faces, not from the game.
@@ -18,10 +18,8 @@ namespace RimMandrake.PaintedClothes
                 if ((manlikeChin || !set.StartsWith(Chins)) && (highBrows || !set.EndsWith(High)) && (highEyes || !set.EndsWith(Low))) yield return set;
         }
 
-        // Which of its pictures a garment of the body takes. A head with a snout may have its own cut: it wins over the cut for the painted people, because the two
-        // wear one body and his neck is not theirs.
-        public static string Body(string plain, string painted, string snouted, bool snout, bool paintedTorso) =>
-            snout && snouted != null ? snouted : paintedTorso && painted != null ? painted : plain;
+        // Which of its pictures a garment of the body takes. collared: its cut for under a collar, null when it has none or no collar is worn.
+        public static string Body(string plain, string painted, string collared, bool paintedTorso) => collared ?? (paintedTorso && painted != null ? painted : plain);
 
         // What a person has on the head, garment by garment.
         public struct Worn

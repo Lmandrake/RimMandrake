@@ -522,6 +522,18 @@ def fitted(piece, v, get):
     out = unpre(off_body(pre(im), v)); return without_far_rim(out) if piece == "cowl" and v == "north" else out
 
 
+COLLARS, UNDER = ("tall_collar", "cowl"), ("harness",)      # what is worn round the neck, and which dress has a second cut for under it (Heads.CollarCut of the mod Painted Clothes)
+
+
+def under_collar(im, v):
+    """The harness as it is worn under a tall collar or a cowl, in the measure of the game: its spikes stood out past the collar like two loose blades, and from behind its own stiff neck piece looked out
+    of the cowl. The shoulders slope down to the cape, and the neck piece is gone from behind."""
+    if v == "east": return im                                                     # there both lie under the collar
+    y, x = np.mgrid[0:H, 0:W].astype(float); half = np.interp(y[:, 0], (300, 306, 314, 326, 344, 372), (30, 52, 66, 78, 84, 88)); half[:300] = 0; half[373:] = W
+    if v == "south": half[:320] = np.maximum(half[:320], 62)                       # its open collar stands inside the other one
+    inside = half[:, None] - np.abs(x - 256); p = pre(im); p *= np.clip(inside + .5, 0, 1)[..., None]; p[..., :3] *= np.where(y < 373, .62 + .38 * np.clip(inside / 9, 0, 1), 1)[..., None]; return unpre(p)
+
+
 def without_far_rim(im):
     """The cowl from behind is drawn over the head: its painter showed the dark hole of its neck and the rim before the throat, and it lay before the head like an empty garment. Only the near rim stays, and the head comes up out of it."""
     a = np.asarray(im).astype(np.float32).copy(); on = a[..., 3] > 128; tone = N.gaussian_filter(a[..., :3].mean(2), 1.5); first = np.argmax(on, 0); first[~on.any(0)] = 511; y, x = np.mgrid[0:512, 0:512]; top = int(first.min())
@@ -537,31 +549,34 @@ def ground(piece, get):
     out = Image.new("RGBA", (256, 256)); out.alpha_composite(im, ((256 - im.width) // 2, (256 - im.height) // 2)); return out
 
 
-def paths(piece, v):
+def paths(piece, v, under=False):
     k = ALL[piece]; n = k["name"]
+    if under: return paths(piece, v).replace("Textures/", "Textures/RM_PaintedClothes/UnderCollars/")
     return f"StarWarsRaces/Textures/RimMandrakeSW/Hair/{n}_{v}.png" if k.get("hair") else f"Garments/Textures/Things/Pawn/Humanlike/Apparel/{n}/{n}{'' if k.get('head') else '_Thin'}_{v}.png"
 
 
 def fit(pieces, out, get):
     for s in pieces:
         for v in VIEWS: f = Path(out) / paths(s, v); f.parent.mkdir(parents=True, exist_ok=True); fitted(s, v, get).save(f, optimize=True)
-        if not ALL[s].get("hair"): ground(s, get).save(f.parent / f"{ALL[s]['name']}.png", optimize=True)
+        for v in VIEWS if s in UNDER else ():
+            f = Path(out) / paths(s, v, True); f.parent.mkdir(parents=True, exist_ok=True); fitted(s, v, lambda s, v: under_collar(get(s, v), v)).save(f, optimize=True)
+        if not ALL[s].get("hair"): ground(s, get).save((Path(out) / paths(s, VIEWS[0])).parent / f"{ALL[s]['name']}.png", optimize=True)
 
 
 def worn(root):
-    def get(piece, v):
-        im = Image.open(Path(root) / paths(piece, v)).convert("RGBA")
+    def get(piece, v, under=False):
+        im = Image.open(Path(root) / paths(piece, v, under)).convert("RGBA")
         if ALL[piece].get("hair"): a = np.asarray(im).astype(float); a[..., :3] *= .22; im = Image.fromarray(a.astype(np.uint8), "RGBA")      # black, as the game dyes it
         if not ALL[piece].get("head"): return on_body(im, v)
         o = Image.new("RGBA", (W, H)); o.paste(im, (0, 0)); return o
-    return get
+    get.cuts = True; return get
 
 
 def install(pieces, src):
     sys.path.insert(0, str(HERE.parent / "art")); from artwrite import TextureWriter
     tw = TextureWriter(__file__)
     for s in pieces:
-        files = [paths(s, v) for v in VIEWS]
+        files = [paths(s, v, u) for u in ((False, True) if s in UNDER else (False,)) for v in VIEWS]
         if not ALL[s].get("hair"): files.append(str(Path(files[0]).parent / f"{ALL[s]['name']}.png"))
         for f in files: tw.put((Path(src) / f).read_bytes(), SRC / "RimStarWars" / f)
     tw.report()
@@ -579,14 +594,14 @@ def sheet(pieces, out, get, zoom=.5, start=0):
     w, h = round(W * zoom), round(H * zoom); im = Image.new("RGB", (6 * w, -(-len(pieces) // 2) * h), (112, 100, 82)); d = ImageDraw.Draw(im)
     for i, s in enumerate(pieces):
         for k, v in enumerate(VIEWS):
-            c = Image.new("RGBA", (W, H)); m = masks(v)
+            c = Image.new("RGBA", (W, H)); m = masks(v); under = getattr(get, "cuts", False) and set(COLLARS) & set(s.split("+")); one = lambda q, v: get(q, v, True) if under and q in UNDER else get(q, v)
             on = sorted(s.split("+"), key=lambda q: order(q, v)); body = np.asarray(wearer(v)).copy(); skin = body.copy(); body[m["head"] & ~m["bare"]] = 0; skin[~grown(m["head"], 1)] = 0
             c.alpha_composite(Image.fromarray(body, "RGBA"))
             for q in on:
-                if order(q, v) < 2: c.alpha_composite(get(q, v))
+                if order(q, v) < 2: c.alpha_composite(one(q, v))
             if "war_helm" not in on: c.alpha_composite(Image.fromarray(skin, "RGBA"))
             for q in on:
-                if order(q, v) >= 2: c.alpha_composite(get(q, v))
+                if order(q, v) >= 2: c.alpha_composite(one(q, v))
             c = c.resize((w, h), Image.LANCZOS); im.paste(c, ((i % 2) * 3 * w + k * w, (i // 2) * h), c)
         d.text(((i % 2) * 3 * w + 6, (i // 2) * h + 4), s, fill=(255, 240, 120))
     im.save(out)

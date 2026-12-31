@@ -93,11 +93,11 @@ static class Test
         Is(HeadRules.BodyWidth(1f,    1.35f, false, false), 1f,    "a child, and a body that is broad already");
         Is(HeadRules.BodyWidth(1f,    1.35f, true,  true),  1f,    "a youth in the clothes that the mod Faces painted");
 
-        //              plain    painted  snouted snout  paintedTorso
-        Is(HeadRules.Body("plain", "slim", "snouted", true,  true),  "snouted", "a Gamorrean in a shirt cut for him");
-        Is(HeadRules.Body("plain", "slim", "snouted", false, true),  "slim",    "a painted man");
-        Is(HeadRules.Body("plain", "slim", null,      true,  true),  "slim",    "a snout where nobody cut a garment for it");
-        Is(HeadRules.Body("plain", null,   "snouted", false, true),  "plain",   "a fat man beside the Gamorrean");
+        //              plain    painted  under a collar  paintedTorso
+        Is(HeadRules.Body("plain", "slim", "collared", true),  "collared", "a coat under a stiff collar");
+        Is(HeadRules.Body("plain", "slim", null,       true),  "slim",     "a painted man");
+        Is(HeadRules.Body("plain", "slim", null,       false), "plain",    "another man");
+        Is(HeadRules.Body("plain", null,   null,       true),  "plain",    "a painted man where nobody cut a garment for him");
     }
 }
 """, "RM_HeadRules.cs")
@@ -211,6 +211,7 @@ namespace RimWorld
 namespace RimMandrake.PaintedClothes
 {
     public class ClosedHelmet : DefModExtension { }
+    public class TucksHair : DefModExtension { }
     public static class PaintedPeople { public static bool Head(Pawn p) => false; }
     public static class PaintedClothesSettings { public static bool painted = true, hatsMustFit = true, closedHelmets = true; }
     public static class Wardrobe
@@ -218,7 +219,7 @@ namespace RimMandrake.PaintedClothes
         public enum Painter { Unknown, Us, ItsMod }
         public const string HarmonyId = "fixture", LogTag = "[hat fixture]", Ours = "RM_PaintedClothes/";
         public static Painter PaintedBy(string path) => path == "painted" ? Painter.ItsMod : Painter.Unknown;
-        public static bool Drawn(string path) => path == Ours + "OnSnouts/shell" || path == Ours + "OnHighBrows/shell";
+        public static bool Drawn(string path) => path == Ours + "OnSnouts/shell" || path == Ours + "OnHighBrows/shell" || path == Ours + "UnderCollars/harness";
     }
 }
 
@@ -318,6 +319,15 @@ static class Test
         if (Heads.ShutsInSnout(pawn, new Apparel { def = hat })) throw new Exception("an open hat hides the head");
         PaintedClothesSettings.closedHelmets = false;
         if (Heads.ShutsInSnout(pawn, shell) || Heads.Picture(pawn, "shell") != "RM_PaintedClothes/OnHighBrows/shell") throw new Exception("the setting is off");
+
+        // The spikes on the shoulders of a harness stood out past a tall collar: under a collar it shows its cut without them, and only there.
+        var harness = new ThingDef { apparel = new ApparelProperties() };
+        var collar = new ThingDef { apparel = new ApparelProperties(), modExtensions = new List<DefModExtension> { new TucksHair() } };
+        Pawn lord = Of(cone); lord.apparel.WornApparel.Add(new Apparel { def = harness });
+        if (Heads.CollarCut(lord, "harness") != null) throw new Exception("no collar is worn");
+        lord.apparel.WornApparel.Add(new Apparel { def = collar });
+        if (Heads.CollarCut(lord, "harness") != "RM_PaintedClothes/UnderCollars/harness" || Heads.CollarCut(lord, "gown") != null) throw new Exception("the cut under a collar");
+        if (Heads.CollarCut(null, "harness") != null) throw new Exception("nobody wears it");
     }
 }
 """, "RM_Heads.cs", "RM_HeadRules.cs")
@@ -809,35 +819,33 @@ static class Test
         self.assertGreater(seen, 30)
         self.assertEqual(wrong, [])
 
-    def test_the_front_of_the_plain_shirt_does_not_stand_off_a_thick_neck(self):
-        """Film of Dec 30 2026: from the side the plain shirt's neckline rose again before the throat of a Gamorrean, to a tip that stood off his neck."""
+    def test_the_plain_shirt_closes_under_every_chin(self):
+        """From the side the plain shirt ended before a fat man in a square corner with bare skin on it, let a wedge of a Gamorrean's neck out, and showed a scrap of a
+        woman's neck under the chin bar of a helmet (three judges, Dec 31 2026). Between head or helmet and shirt no skin shows, and no cloth stands off the body."""
         import numpy as np
-        for body in ("Fat", "Hulk"):
-            path = Path(__file__).parent / f"Textures/RM_PaintedClothes/Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic_{body}_east.png"
-            on = np.asarray(Image.open(path).convert("RGBA").resize((512, 512), Image.LANCZOS))[..., 3] > 128
-            front = int(np.flatnonzero(on.any(0))[-1]); top = np.argmax(on, 0)[front - 75:front - 3]
-            self.assertLessEqual(int((np.maximum.accumulate(top) - top).max()), 4, body)
+        from own_cuts import body_mask
+        from refit import AHEAD
+        src = Path(__file__).resolve().parents[2]; people = src / "RimMandrake/Utils/clothes/people"
+        on = lambda f: np.asarray(Image.open(f).convert("RGBA").resize((512, 512), Image.LANCZOS))[..., 3] > 128
+        man, woman, pig = on(people / "man_bald_east.png"), on(people / "woman_bald_east.png"), on(src / "RimStarWars/StarWarsRaces/Textures/RimMandrakeSW/Heads/Gamorrean/Gamorrean_Head_east.png")
+        bar = on(src / "RimStarWars/Armoury/Textures/RM_PaintedClothes/OnManChins/SWApparel/Republic/trooper/Helmet_east.png")
+        y, x = np.mgrid[0:512, 0:512]; bad = {}
+        for body, faces, heads in (("Male", False, (man, man | bar)), ("Female", False, (woman, woman | bar)), ("Thin", False, (man, woman, woman | bar)), ("Fat", False, (man, man | bar, pig)), ("Hulk", False, (man, man | bar)),
+                                   ("Female", True, (woman, woman | bar)), ("Thin", True, (woman, woman | bar))):
+            shirt = on(Path(__file__).parent / f"Textures/RM_PaintedClothes/{'OnPaintedBodies/' if faces else ''}Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic_{body}_east.png")
+            skin = body_mask(body, "east", faces); far = lambda m: np.where(m.any(1), 511 - np.argmax(m[:, ::-1], 1), 0)
+            for n, head in enumerate(heads):                                                  # the head stands 123 rows higher than the body and AHEAD of its middle
+                over = np.zeros((512, 512), bool); over[:389] = head[123:]; over = np.roll(over, round(AHEAD[body] / 1.5 * 512), 1)
+                low = int(np.flatnonzero(over.any(1))[-1]); bare = int((skin & ~shirt & ~over & (x > 256) & (y > 170) & (y < low + 60)).sum())
+                if bare > (60 if head is not man and head is not woman and head is not pig else 300): bad[body, faces, n] = bare        # under a bare jaw a little of the neck is right
+            off = int((far(shirt) - far(skin))[212:235].max())
+            if off > 8: bad[body, faces, "stands off"] = off
+        self.assertEqual(bad, {})
 
-    def test_the_gamorrean_has_his_own_cut_of_the_plain_shirt(self):
-        """He and a fat man wear one body, and one neckline cannot serve both: level, it ends before his neck in a square corner; falling, it bares the man's chest (two judges, Dec 31 2026)."""
-        import numpy as np
-        textures = Path(__file__).parent / "Textures/RM_PaintedClothes"
-        for side in ("south", "east", "north"):
-            self.assertTrue((textures / f"OnSnouts/Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic_Fat_{side}.png").exists(), side)
-        load = lambda f: np.argmax(np.asarray(Image.open(textures / f).convert("RGBA").resize((512, 512), Image.LANCZOS))[..., 3] > 128, 0)
-        path = "Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic_Fat_east.png"
-        level, falling = load(path), load("OnSnouts/" + path)
-        on = np.asarray(Image.open(textures / path).convert("RGBA").resize((512, 512), Image.LANCZOS))[..., 3] > 128
-        front = int(np.flatnonzero(on.any(0))[-1])
-        self.assertGreaterEqual(int(falling[front - 15] - level[front - 15]), 10)
-
-    def test_the_front_of_the_plain_shirt_does_not_drop_off_a_fat_chest(self):
-        """The first cure of the stiff tip let the neckline fall away to the front: before a fat man the chest then stood out below his chin as a pale lump (judge, Dec 31 2026)."""
-        import numpy as np
-        path = Path(__file__).parent / "Textures/RM_PaintedClothes/Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic_Fat_east.png"
-        on = np.asarray(Image.open(path).convert("RGBA").resize((512, 512), Image.LANCZOS))[..., 3] > 128
-        front = int(np.flatnonzero(on.any(0))[-1]); top = np.argmax(on, 0)
-        self.assertLessEqual(int(top[front - 15] - top[front - 70]), 14)
+    def test_the_repair_of_the_shirt_finds_nothing_left_to_do(self):
+        """A second run of refit.py collar_front must not lift the neckline again."""
+        import refit
+        self.assertEqual([path for _, path, _ in refit.collar_front()], [])
 
     def test_the_neck_of_the_painted_hulk_stands_in_his_collars(self):
         """The far rim of a deep collar lies behind his neck, the near rim before it; a low neckline goes up to his neck from the side and nothing hangs over the edge that it had."""
@@ -1005,7 +1013,7 @@ static class Unline
 class ModContentPack { public string PackageId; }
 class BodyType { public string defName; }
 class Story { public BodyType bodyType; }
-class Pawn { public Story story; }
+class Pawn { public Story story; public bool collared; }
 class Apparel { public Pawn Wearer; }
 static class PaintedPeople
 {
@@ -1016,7 +1024,8 @@ static class PaintedPeople
 static class Heads
 {
     public static bool AnySet(string path) => path == "robe";
-    public static string SnoutCut(Pawn p, string path) => null;
+    public static bool AnyCollarCut(string path) => path == "harness_Thin";
+    public static string CollarCut(Pawn p, string path) => p.collared && AnyCollarCut(path) ? "RM_PaintedClothes/UnderCollars/" + path : null;
     public static string Picture(Pawn p, string path) => PaintedPeople.painted && path == "robe" ? "RM_PaintedClothes/OnPaintedBodies/robe" : path;
 }
 static class ShaderDatabase
@@ -1082,6 +1091,13 @@ static class Wardrobe
             PaintedPeople.painted = person;
             string want = person ? "RM_PaintedClothes/OnPaintedBodies/robe" : "robe", got = Get(ShaderDatabase.Cutout, "robe", new Apparel { Wearer = new Pawn() }).graphic.path;
             if (got != want) throw new Exception("The robe on " + (person ? "a painted" : "another") + " person has the pictures " + got + ", not " + want);
+        }
+        // A garment of the body with a cut for under a collar: that cut under a collar, else its own picture, also on a painted person for whom nobody cut it.
+        foreach (bool collar in new[] { false, true, false })
+        {
+            PaintedPeople.painted = true; var worn = new Apparel { Wearer = new Pawn { collared = collar, story = new Story { bodyType = new BodyType { defName = "Thin" } } } };
+            string want = collar ? "RM_PaintedClothes/UnderCollars/harness_Thin" : "harness_Thin", got = Get(ShaderDatabase.Cutout, "harness_Thin", worn).graphic.path;
+            if (got != want) throw new Exception("The harness " + (collar ? "under a collar" : "alone") + " has the pictures " + got + ", not " + want);
         }
     }
 """ + wardrobe + "}"

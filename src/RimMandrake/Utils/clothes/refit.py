@@ -270,31 +270,39 @@ def collar_tip():
             a[beyond] = 0; yield GAME, path, Image.fromarray(a, "RGBA")
 
 
-def neckline(im, slope, grow=1):
-    """The side view of a shirt with nothing rising again before the slit: its front runs level (slope 0) or falls, and the cloth below is drawn down with it."""
-    on = np.asarray(im)[..., 3] > 128; front = int(np.flatnonzero(on.any(0))[-1]); x0 = front - 70; top = np.where(on.any(0), np.argmax(on, 0), S - 1).astype(float)
-    x = np.arange(S); first = top[x0:x0 + 12].max(); down = np.where(x > x0, np.clip(first + slope * (x - x0) - top, 0, None), 0.)
-    down = N.gaussian_filter1d(N.maximum_filter1d(down, grow), 3); down[front + 1:] = down[front]
-    y = np.arange(S, dtype=float); Y, X = np.mgrid[0:S, 0:S].astype(float); out = np.empty((S, S))
-    for c in range(S):                                                       # the cloth at the top edge goes down so far, and less the farther below it
-        t = np.clip((y - top[c]) / 80, 0, 1); out[:, c] = np.interp(y, np.maximum.accumulate(y + down[c] * (1 - t * t * (3 - 2 * t))), y)
-    return edge(remap(im, out, X))
+NECK = dict(Male=222, Female=220, Thin=220, Fat=208, Hulk=212)                 # the height of the neckline from the side: just behind the chin of a man (235) and of a Gamorrean
+
+
+def soft(t): t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
+
+
+def closed_neck(im, b, faces=False):
+    """The plain shirt from the side with its neckline under the chin. From behind the opening forward the cloth goes up, all of it less the farther below; the front edge goes
+    over the chest in the line of the body. -> None when it closes there already."""
+    a = np.asarray(im)[..., 3] > 128; m = body_mask(b, "east", faces); Y, X = np.mgrid[0:S, 0:S].astype(float); k = np.arange(S); to = 212 if faces and b == "Thin" else NECK[b]      # her neck is longer
+    if (m & ~a)[236:330, 256:].sum() < 100: return None                        # so much of the chest is bare below the chin
+    top = np.where(a.any(0), np.argmax(a, 0), S - 1).astype(float); front = int(np.flatnonzero(a.any(0))[-1]); nape = int(top.min())
+    open_ = np.flatnonzero((np.diff(top, prepend=top[0]) > 25) & (k > 250) & (top < 300))        # here the edge falls from the nape into the opening
+    if not len(open_): return None
+    x0 = int(open_[0]); neck = top.copy(); neck[:x0] = neck[x0]; neck[front - 4:] = np.median(neck[front - 10:front - 3]); neck = N.gaussian_filter1d(N.maximum_filter1d(neck, 9), 3); low = int(neck[front - 8])
+    by = np.clip(neck - to, 0, None) * soft((k - x0 + 48) / 36); rows = np.maximum.accumulate(Y + by * soft((Y - nape - 8) / 45) * np.clip(1 - (Y - to) / 130, 0, 1), 0); out = remap(im, rows, X)
+    last = lambda q: np.where(q.any(1), S - 1 - np.argmax(q[:, ::-1], 1), 0).astype(float); cloth = last(a); cloth[:low + 3] = cloth[low + 3]; have = np.interp(rows[:, front - 6], k, cloth); need = last(m) + 2
+    t = soft((k - low) / 130); more = np.maximum(need * (1 - t) + last(a) * t, need) - have; more[low + 130:] = 0; more[:to + 4] = more[to + 4]      # what came up from the waist is too narrow for the chest
+    more = (N.gaussian_filter1d(np.where(more > 0, N.maximum_filter1d(more, 5), more), 7) * soft((k - to + 26) / 26))[:, None]; have = have[:, None]; hold = x0 - 36.; wide = np.maximum(have - hold, 10)
+    p = np.asarray(remap(out, Y, np.where(X < hold, X, np.where(X < have + more, hold + (X - hold) * wide / (wide + more), X - more)))).astype(float).copy()
+    near = N.gaussian_filter((N.distance_transform_edt(~m) <= 3 + 30 * np.clip((Y - neck) / 70, 0, 1)).astype(float), 1.2); new = np.clip((neck + 70 - Y) / 10, 0, 1) * np.clip((k - x0 + 20) / 20, 0, 1) * (Y > to - 22)
+    p[..., 3] *= 1 - new * (1 - np.clip(near * 2 - .5, 0, 1)); on = p[..., 3] > 100                                              # a corner that stands off the body, and threads
+    p[~N.binary_dilation(N.binary_opening(on, np.ones((5, 5))), iterations=2) & (Y < neck + 50) & (X > x0 - 20) & (Y > to - 40)] = 0; return edge(Image.fromarray(p.clip(0, 255).astype(np.uint8), "RGBA"))
 
 
 def collar_front():
-    """From the side the neckline of the plain shirt rose again before a thick neck, to a tip that stood off the throat of a Gamorrean (the film of Dec 30 2026). On the hulk its front falls
-    away from the slit to the chest. The fat body is worn by men and by Gamorreans: a man's chest stands out below his chin wherever the neckline drops, so for him it runs level; before a
-    snout the level front ends in a square corner, so a head with a snout has its own picture (OnSnouts), where it falls."""
-    for b, slope, grow in (("Fat", 0., 5), ("Hulk", .5, 1)):
-        path = f"RM_PaintedClothes/Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic_{b}_east"
-        if not there(GAME, path): continue
-        im = get(GAME, path); on = np.asarray(im)[..., 3] > 128; front = int(np.flatnonzero(on.any(0))[-1]); top = np.argmax(on, 0)[front - 75:front - 3]
-        if (np.maximum.accumulate(top) - top).max() > 4:                                                                                  # else done before
-            im = neckline(im, slope, grow); yield GAME, path, im
-        own = path.replace("RM_PaintedClothes/", "RM_PaintedClothes/OnSnouts/")
-        if b == "Fat" and not there(GAME, own):                                        # cut from the level picture; the other two sides are the same cloth
-            yield GAME, own, neckline(im, .5)
-            for v in ("south", "north"): yield GAME, own[:-4] + v, get(GAME, path[:-4] + v)
+    """From the side the plain shirt was open in front down to the chest: a scrap of a woman's neck showed under the chin bar of a helmet, before a fat man it ended in a square corner with
+    bare skin on it, and before a Gamorrean it stood off the throat or let out a wedge of neck (the films of Dec 30 and 31 2026). It closes under the chin, for every head alike. The painted
+    Hulk has a neck, and his shirt lies round it."""
+    for root, bodies in (("RM_PaintedClothes/", NECK), ("RM_PaintedClothes/OnPaintedBodies/", ("Female", "Thin"))):
+        for b in bodies:
+            path = f"{root}Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic_{b}_east"
+            if there(GAME, path) and (im := closed_neck(get(GAME, path), b, "OnPainted" in root)): yield GAME, path, im
 
 
 def tip(on):

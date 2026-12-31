@@ -11,7 +11,7 @@ using Verse;
 
 namespace RimMandrake.PaintedClothes
 {
-    // On a stiff collar or a cowl: hair goes into it and does not come out below it.
+    // On a stiff collar or a cowl: hair goes into it and does not come out below it, and a garment under it shows its cut for that, where it has one (Heads.CollarCut).
     public class TucksHair : DefModExtension { }
 
     // Hair under a hat, for every person, every hairstyle and every hat or helmet of any mod. The game leaves the hair out when the headgear covers the skull; this

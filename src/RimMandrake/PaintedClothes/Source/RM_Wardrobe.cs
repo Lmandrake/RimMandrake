@@ -52,7 +52,7 @@ namespace RimMandrake.PaintedClothes
     //   * they are another mod's, and the player said yes to that mod -> the program takes the black outline off (RM_Unline.cs). A worker thread
     //     does it; until it is ready the garment shows as drawn. The new pictures live in memory only, under the content of this mod;
     //   * they are another mod's, and that mod brings the second set for the painted people itself (Textures/RM_PaintedClothes/OnPaintedBodies/<path>)
-    //     -> they get it, and everybody else gets the mod's first set;
+    //     -> they get it, and everybody else gets the mod's first set; so with the set for under a collar (Textures/RM_PaintedClothes/UnderCollars/<path>);
     //   * else the garment stays as drawn.
     // A hat of the first or the third kind has more sets than two: RM_Heads.cs picks the one for the head that wears it.
     // Main thread only, apart from the worker's queue.
@@ -129,8 +129,7 @@ namespace RimMandrake.PaintedClothes
                 if (g.State == State.Painted && !forStatue) shader = g.Mask ? ShaderDatabase.CutoutComplex : ShaderDatabase.Cutout;
                 Pawn p = forStatue ? null : apparel?.Wearer;
                 bool fitted = p?.story?.bodyType != null && path.EndsWith("_" + p.story.bodyType.defName);      // a garment of the body; else a hat
-                string cut = fitted ? Heads.SnoutCut(p, path) : null;
-                string own = p == null ? g.Path : fitted ? HeadRules.Body(g.Path, g.Slim, cut, cut != null, g.Slim != null && PaintedPeople.Torso(p)) : Heads.Picture(p, path) ?? g.Path;
+                string own = p == null ? g.Path : fitted ? HeadRules.Body(g.Path, g.Slim, Heads.CollarCut(p, path), g.Slim != null && PaintedPeople.Torso(p)) : Heads.Picture(p, path) ?? g.Path;
                 rec = new ApparelGraphicRecord(GraphicDatabase.Get<Graphic_Multi>(own, shader, rec.graphic.drawSize, rec.graphic.color, rec.graphic.colorTwo), rec.sourceApparel);
             }
             catch (Exception e)
@@ -151,8 +150,8 @@ namespace RimMandrake.PaintedClothes
             if (PaintedClothesSettings.painted && owner == null && Sides.Any(s => Tex(Ours + path + s) != null))
                 g = new Garment { State = State.Painted, Path = Ours + path, Mask = Sides.Any(s => Tex(Ours + path + s + "m") != null),
                     Slim = Sides.Any(s => Tex(Slim + path + s) != null) ? Slim + path : null };
-            else if (owner != null && Heads.AnySet(path))                                      // a mod of painted clothes with its own set for the painted people
-                g = new Garment { State = State.Painted, Path = path, Mask = Sides.Any(s => Tex(path + s + "m") != null), Slim = Slim + path };
+            else if (owner != null && (Heads.AnySet(path) || Heads.AnyCollarCut(path)))        // a mod of painted clothes with its own set for the painted people or for under a collar
+                g = new Garment { State = State.Painted, Path = path, Mask = Sides.Any(s => Tex(path + s + "m") != null), Slim = Sides.Any(s => Tex(Slim + path + s) != null) ? Slim + path : null };
             else if (owner != null && OutlineAnswers.On(owner.PackageId))
                 g = Start(path, wearer);
             else g = new Garment { State = State.AsDrawn };

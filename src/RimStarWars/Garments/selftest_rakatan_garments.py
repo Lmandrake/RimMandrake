@@ -11,6 +11,7 @@
   8. The Rakata can wear them: the head gene that the code asks for is a gene of their xenotype, and their genes force the thin body and no other.
   9. Nothing of another people goes over their coats; hair goes into a collar and a cowl; from behind the head comes up out of the cowl.
  10. The hair switch says that it acts on new hair only, not on what is on the map now.
+ 11. Nothing of a coat stands out past a tall collar or a cowl above the shoulders.
  13. The ruler comes armed: every weapon that wears a tag he asks for is within the least money he has for it (else he wakes with empty hands).
 """
 import re
@@ -99,6 +100,16 @@ half = lambda q, y: (256 - np.flatnonzero(q[y])[0], np.flatnonzero(q[y])[-1] - 2
 TURN = 14                                                                                      # columns: in the film of Dec 30 2026 the faces mod turned the head so that one eye came out
 spare = min(min(half(worn, y)) - max(half(eyes, y)) for y in range(248, 297, 4))              # the rows of the eye stalks
 check("from behind the tall collar hides both eyes, the head turned a little", spare >= TURN, int(spare))
+
+art = HERE / "Textures"; cut = lambda n, v: next(f for f in (art / f"{sub}Things/Pawn/Humanlike/Apparel/{n}/{n}_Thin_{v}.png" for sub in ("RM_PaintedClothes/UnderCollars/", "")) if f.exists())
+seen = lambda f, v: np.asarray(rakatan.on_body(Image.open(f).convert("RGBA"), v))[..., 3] > 128; row = np.arange(rakatan.H)[:, None]; past = {}
+for c in sorted(coats):
+    for n in sorted(neck):
+        for v in ("south", "north"):                                                           # above the shoulders (row 296) nothing of a coat stands beside or above what is worn round the neck
+            out = int((seen(cut(c, v), v) & ~seen(art / f"Things/Pawn/Humanlike/Apparel/{n}/{n}_Thin_{v}.png", v) & ~rakatan.masks(v)["head"] & (row < 296)).sum())
+            if out > 40: past[c, n, v] = out
+check("no spike and no neck piece of a coat stands out past the collar or the cowl", not past, past)
+check("a cut for under a collar has all three sides", all(len(list(d.glob("*_Thin_*.png"))) == 3 for d in (art / "RM_PaintedClothes/UnderCollars/Things/Pawn/Humanlike/Apparel").glob("*")) and (art / "RM_PaintedClothes/UnderCollars").exists())
 
 tags = set().union(*(of(d, "tags") for d in defs.values())); asked = {}
 for f in (HERE / "Patches/RSW_ForsakenDress.xml", SRC / "RimUtinni/UtinniPatches/Patches/AncientsWearForsakenDress.xml"):
