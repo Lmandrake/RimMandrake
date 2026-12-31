@@ -126,11 +126,13 @@ namespace RimMandrake.Biomes
             Vector3 at = layer.Position;
             // as WorldDrawLayer_Clouds does: they show from orbit and behind other views, and thin away when the camera comes down to the ground
             bool down = PlanetLayer.Selected == layer.planetLayer && !WorldRendererUtility.WorldBackgroundNow;
-            cloudShare = Mathf.SmoothDamp(cloudShare, down ? 0f : 1f, ref cloudSpeed, 0.15f);
+            // and they gather on the last stretch below the height where the orbit begins, so that the change of layer shows nothing new (RM_WorldZoom)
+            float orbit = down ? RM_WorldZoom.Orbit(RM_WorldZoom.Height) : 1f, lights = !down || !RM_WorldSettlements.Drawing || RM_WorldSettlements.LightsOurs ? 1f : orbit;
+            cloudShare = Mathf.SmoothDamp(cloudShare, orbit, ref cloudSpeed, 0.15f);
             foreach (KeyValuePair<RM_WorldEffectDef, Drawn> e in drawn)
             {
                 if (!Shown(e.Key)) continue;
-                float share = e.Key.clouds ? cloudShare : 1f;
+                float share = e.Key.clouds ? cloudShare : e.Key.shape == RM_WorldEffectDef.Shape.Towns ? lights : 1f;
                 if (share < 0.004f) continue;
                 if (e.Key.shape == RM_WorldEffectDef.Shape.Towns) FollowTowns(layer.planetLayer, e.Value);
                 e.Value.mat.SetFloat(ClockId, now);
@@ -453,7 +455,7 @@ namespace RimMandrake.Biomes
         // ---------------------------------------------------------------- towns: they come, go and change hands while the planet stands
         static void FollowTowns(PlanetLayer pl, Drawn d)
         {
-            bool ours = RM_WorldSettlements.Drawing;
+            bool ours = RM_WorldSettlements.LightsOurs;
             if (Time.realtimeSinceStartup < townsNext && ours == townsOurs) return;
             townsOurs = ours;
             townsNext = Time.realtimeSinceStartup + 1f;

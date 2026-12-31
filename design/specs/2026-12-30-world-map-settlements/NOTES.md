@@ -29,14 +29,14 @@ The picture was 2914 x 1980 points. The camera has a field of view of 20 degrees
 |---|---|---|---|---|---|
 | Close | 128 | 0.8 of a tile width | 1.3 of a tile width | none | 7.5 % of the picture height |
 | Middle | 215 to 235 | 0.95 of a tile width, at least 5.5 % of the picture height | 1.5 times the town | 4 % of the picture height, under the town | 6 % |
-| Whole globe | 620 | none | none | 3.7 % of the picture height | 5 % |
+| Whole globe | 620 | none | none | 3.7 % of the picture height (the game shrinks it with the planet from the height 380 on) | 5 % |
 
 ## What the build must do to keep the look
 
 - Draw the ground patch under the town, take 22 % of its colour from the land round it (72 % for the Tusken on sand, 34 % for the Empire), and leave rivers uncovered.
 - Shade the town with the slopes under it, and cool and darken it where the sun is low. The sun stands over latitude 0, longitude 0.
 - On the dark side, light the windows. From the whole globe, lay a glow in the colour of the town's windows behind its seal, or the seal is lost.
-- From the whole globe, push seals apart until they do not touch, and keep each seal wholly on the planet at the rim.
+- From the whole globe, let one seal stand for its neighbours of the same people, and keep each seal on its true place and wholly on the planet. (The mockup pushed the seals apart. In the game they crowded round the planet, and the user found it strange.)
 - The living effects of the world map already lay lights round each settlement (`src/RimMandrake/BiomesShell/Source/RM_WorldEffects.cs`, shape `Towns`). The lights of a new town must replace that ring or join it, or the town is lit twice.
 - The Junkers' hologram uses the present faction icon, and its small skull is hard to read. The sign on the Junkers' seal is bigger. Use the sign of the seal.
 

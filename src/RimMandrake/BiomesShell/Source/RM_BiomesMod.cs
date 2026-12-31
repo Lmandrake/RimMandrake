@@ -103,6 +103,10 @@ namespace RimMandrake.Biomes
         // by, a worn metal seal from afar, a hologram with sign and name under the mouse. Off: the icons of the game. Looks only. At once.
         public static bool worldSettlements = true;
 
+        // ZOOM (RM_WorldZoom.cs, his words of 2026-12-31: "There's histerisys in the zoom on the planet."): the wheel comes back from the view from orbit at the
+        // height where it went there. Off: the game's own way, back only close to the ground. At once.
+        public static bool worldZoomJoined = true;
+
         // ASTEROIDS (RM_WorldAsteroids.cs, his words of 2026-12-30: "Yes the asteroids should be made to look gorgeous and realistic, and they should have a
         // day and night side for sure."): solid rocks in the light of the sun. Off: the icons of the game. Looks only. At once.
         public static bool worldAsteroids = true;
@@ -178,6 +182,7 @@ namespace RimMandrake.Biomes
             worldEffects.Clear();
             worldEffectStrength = 1f;
             worldSettlements = true;
+            worldZoomJoined = true;
             worldAsteroids = true;
             asteroidBelt = true;
             asteroidBeltDensity = 1f;
@@ -237,6 +242,7 @@ namespace RimMandrake.Biomes
             if (worldEffects == null) worldEffects = new Dictionary<string, bool>();
             Scribe_Values.Look(ref worldEffectStrength, "worldEffectStrength", 1f);
             Scribe_Values.Look(ref worldSettlements, "worldSettlements", true);
+            Scribe_Values.Look(ref worldZoomJoined, "worldZoomJoined", true);
             Scribe_Values.Look(ref worldAsteroids, "worldAsteroids", true);
             Scribe_Values.Look(ref asteroidBelt, "asteroidBelt", true);
             Scribe_Values.Look(ref asteroidBeltDensity, "asteroidBeltDensity", 1f);
@@ -577,9 +583,15 @@ namespace RimMandrake.Biomes
                         "How strongly the salt covers the plain water of the sea. Takes effect at once.");
                 list.CheckboxLabeled("Planet: settlements as towns, seals and holograms [now]", ref RM_BiomesSettings.worldSettlements,
                     "On the world map, a settlement is the town of its people when you are close, with lit windows in the dark and thin smoke. Farther out "
-                    + "a worn metal seal with the sign of its faction takes the place of the town. Under the mouse a hologram shows the sign and the name. Your own "
-                    + "settlement has a ring of green light.\n\nLooks only: you choose, visit and trade as before. Off: the icons of the game. Default: on. Takes "
+                    + "a worn metal seal with the sign of its faction takes the place of the town. From afar the seals shrink with the planet and one stands for its "
+                    + "neighbours of the same people; before the view from orbit they are gone. Under the mouse a hologram shows the sign and the name. Your own "
+                    + "settlement has a ring of green light and is seen at every height.\n\nLooks only: you choose, visit and trade as before. Off: the icons of the game. Default: on. Takes "
                     + "effect at once. Needs RimWorld 1.7.");
+                list.CheckboxLabeled("Planet: zoom in and out of orbit at one height [now]", ref RM_BiomesSettings.worldZoomJoined,
+                    "When you zoom far out from the planet, the game changes to the view from orbit. With this on, zooming in brings the ground back at the same "
+                    + "height, so a step out and a step in cancel. While an asteroid or another thing in orbit is chosen, or you pick a target, the view from "
+                    + "orbit stays, so you can look at it closely. The buttons that choose the ground or the orbit work as before.\n\nOff: the game's own way, "
+                    + "where the ground comes back only when the planet fills the screen. Default: on. Takes effect at once.");
                 list.CheckboxLabeled("Planet: asteroids as real rocks in the sunlight [now]", ref RM_BiomesSettings.worldAsteroids,
                     "On the world map, each asteroid is a solid rock with craters, broken faces and dust. The sun lights one side and leaves the other dark, from "
                     + "wherever you look, and the shadow of the planet falls on those behind it. The stone and the ore in it show what can be mined there. One that "

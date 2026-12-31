@@ -179,7 +179,8 @@ def t_one_sky(f):
         bad.append("the clouds of the game are not held back")
     if not re.search(r"if \(e\.Key\.clouds && e\.Value\.meshes\.Count > 0 && Shown\(e\.Key\)\)\s*\{\s*gameCloudShare\(__instance\) = cloudShare;\s*return false;", code):
         bad.append("the clouds of the game are held back while ours are not drawn, or drawn over ours")
-    if "float share = e.Key.clouds ? cloudShare : 1f;" not in code or "worldEffectStrength * share)" not in code or "down ? 0f : 1f" not in code:
+    if "float share = e.Key.clouds ? cloudShare : " not in code or "worldEffectStrength * share)" not in code \
+            or "orbit = down ? RM_WorldZoom.Orbit(RM_WorldZoom.Height) : 1f," not in code or "Mathf.SmoothDamp(cloudShare, orbit," not in code:
         bad.append("our clouds do not thin away when the camera comes down")
     for r in rows(f):
         if r.findtext("picture") and not any("Textures/%s%s" % (r.findtext("picture"), x) in f["pictures"].split("\n") for x in (".jpg", ".png")):
@@ -293,7 +294,8 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_no_window_over_water, CODE, "pl[i].WaterCovered ? 0f : 1f", "1f"),
     (t_one_sky, CODE, "e.Key.clouds && e.Value.meshes.Count > 0 && Shown(e.Key)", "e.Key.clouds"),
     (t_one_sky, CODE, "gameCloudShare(__instance) = cloudShare;", ""),
-    (t_one_sky, CODE, "e.Key.clouds ? cloudShare : 1f", "1f"),
+    (t_one_sky, CODE, "e.Key.clouds ? cloudShare : ", ""),
+    (t_one_sky, CODE, "down ? RM_WorldZoom.Orbit(RM_WorldZoom.Height) : 1f", "1f"),
     (t_one_sky, "rows", "<clouds>true</clouds>", ""),
     (t_one_sky, "rows", "World/RM_Clouds/Clouds", "World/RM_Clouds/Cloud"),
     (t_the_rings_are_one_thing, CODE, "ringOuter = 2.36f", "ringOuter = 2.1f"),

@@ -3,7 +3,7 @@
 
   every-settlement-is-drawn    the mod says that it draws, and counts as many settlements as the bridge does.
   the-game-finds-the-picture   for each settlement in view the game's own search under a mouse on our picture finds that settlement.
-  seals-apart                  no two seals touch and none hangs over the rim.
+  seals-apart                  no two seals touch and none hangs over the rim. From afar one seal stands for its neighbours: only what is seen is asked.
   signs-beside-the-seals       no sign of a marked place lies on a seal.
   switch-gives-the-icons-back  off: another picture; on again: the first picture, with the clock held.
   hide-button                  the game's own button that hides the settlements takes the seals away with the camera still, and brings them back.
@@ -128,7 +128,7 @@ def main():
                         lost, seen = [], 0
                         for name, t in tile_of.items():
                             at = dict(re.findall(r"(\w+)=([-\d.]+)", ours("where", str(t))))
-                            if float(at.get("near", 0)) < 0.99 or not (20 < float(at["x"]) < wide - 20 and 20 < float(at["y"]) < high - 20):   # not on the picture
+                            if float(at.get("near", 0)) < 0.99 or max(float(at["seal"]), float(at["town"])) < 0.5 or not (20 < float(at["x"]) < wide - 20 and 20 < float(at["y"]) < high - 20):   # not on the picture
                                 continue
                             said = ours("find", str(t)).split(" | ")
                             seen += 1
@@ -167,7 +167,12 @@ def main():
                     row("hide-button", "seals shown: %d, hidden %d, back %d" % (before, hidden, back), hidden < before == back if was == "true" else None)
                 if a.mouse and a.only in (None, "checks") or a.only == "mouse":
                     pid = subprocess.run([sys.executable, os.path.join(UTILS, "game_instance.py"), "pid", a.game], capture_output=True, text=True).stdout.strip()
-                    for name, tile, height in (("Hollow Hive", 11909, 620), ("The Claim Jump", 16899, 128), ("Colony", 17011, 260)):
+                    for name, tile, height in ((None, 11909, 620), ("The Claim Jump", 16899, 128), ("Colony", 17011, 260)):
+                        if name is None:   # from afar one seal stands for several: the one nearest to the middle of the picture
+                            look(tile, height)
+                            stand = {int(t) for t in re.findall(r" (\d+)(?:own)?:", ask(OURS, "Standing"))}
+                            spot = {n: dict(re.findall(r"(\w+)=([-\d.]+)", ours("where", str(t)))) for n, t in tile_of.items() if t in stand}
+                            name = min(spot, key=lambda n: abs(float(spot[n]["x"]) - wide / 2) + abs(float(spot[n]["y"]) - high / 2), default="no seal in view")
                         if name not in tile_of:
                             row("click-selects", "%s: no such settlement" % name, None)
                             continue
@@ -209,7 +214,8 @@ def main():
                         d = statistics.median(got["true"]) - statistics.median(got["false"])
                         cpu = re.search(r"processor=([\d.]+)", ask(OURS, "Info"))[1]
                         row("cost", "whole planet in view: %.2f ms for a frame without, %.2f ms with (%+.2f ms) in a window of %dx%d; our drawing takes %s ms on the processor"
-                            % (statistics.median(got["false"]), statistics.median(got["true"]), d, wide, high, cpu), d < 0.5)
+                            % (statistics.median(got["false"]), statistics.median(got["true"]), d, wide, high, cpu),
+                            True if d < 0.5 else None if max(got["false"]) - min(got["false"]) > d else False)   # frames without ours that differ by more than that: other games on this machine
                     finally:
                         ask("Waylith.EngineWindow", "SetVSyncMode", "Off" if was[0] == "0" else "VSync")
                         ask("UnityEngine.Application", "set_targetFrameRate", was[1])

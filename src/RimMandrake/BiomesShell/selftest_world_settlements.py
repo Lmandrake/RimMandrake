@@ -2,16 +2,24 @@
 """Offline check of the settlements of the world map. Page: design/specs/2026-12-30-world-map-settlements/boundary.md.
 
 Every check runs on the files as they are and then on planted faults (MUTANTS); a fault that no check reports fails the run.
-What it cannot see: how it looks (bench_world_settlements.py draws the real shaders), clicks and cost (prove_world_settlements_live.py).
+RM_WorldZoomKernel.cs and RM_KnownPlacesKernel.cs themselves are compiled (dotnet.exe) and asked which seals stand on the settlements of the planet in
+world/map_table/planet_rules_2; this file measures the answers with its own arithmetic.
+What it cannot see: how it looks (bench_world_settlements.py draws the real shaders), clicks and cost (prove_world_settlements_live.py), the wheel in the
+game (prove_world_zoom_live.py).
+Exit 0 PASS, 1 FAIL, 2 UNMEASURED (no dotnet.exe on this machine).
 
     python3 src/RimMandrake/BiomesShell/selftest_world_settlements.py
 """
+import atexit
 import hashlib
+import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -21,6 +29,13 @@ V17 = os.path.join(os.path.dirname(HERE), "TerminalBiomes", "1.7")
 PATCHES = os.path.join(ROOT, "src", "RimUtinni", "UtinniPatches")
 DLL = os.path.join(HERE, "Assemblies", "RimMandrake.Biomes.dll")
 CODE, MOD, LOOK, FX, SIGN = "RM_WorldSettlements.cs", "RM_BiomesMod.cs", "RM_WorldLook.cs", "RM_WorldEffects.cs", "RM_PlaceSigns.cs"
+LEAVES = "* (t.own ? 1f : down ? (float)RM_WorldZoomKernel.Leave(far, t.turn) : 0f);"
+ZOOM, KERNEL, PLACES = "RM_WorldZoom.cs", "RM_WorldZoomKernel.cs", "RM_KnownPlacesKernel.cs"
+SOURCES = (CODE, MOD, LOOK, FX, SIGN, ZOOM, KERNEL, PLACES)
+sys.path[:0] = [os.path.join(os.path.dirname(HERE), "Utils"), os.path.join(os.path.dirname(HERE), "Utils", "maptable")]
+import winbuild  # noqa: E402
+import worldgeom  # noqa: E402
+from rmpaths import rm_str  # noqa: E402
 GAME_FACTIONS = {"Empire", "OutlanderCivil", "Pirate", "TribeCivil"}      # the factions of the rows that the game ships, not this repository
 HOLO, SEAL, TOWN, GROUND = ("RM_WorldSettle%s.frag.glsl" % n for n in ("Holo", "Seal", "Town", "Ground"))
 
@@ -35,7 +50,7 @@ def bare(s):
 
 
 def load():
-    f = {n: read(os.path.join(SRC, n)) for n in (CODE, MOD, LOOK, FX, SIGN)}
+    f = {n: read(os.path.join(SRC, n)) for n in SOURCES}
     shaders = os.path.join(V17, "Shaders")
     f.update({n: read(os.path.join(shaders, n)) for n in os.listdir(shaders)})
     f["rows"] = read(os.path.join(PATCHES, "Defs", "WorldMap", "RUT_SettlementLooks.xml"))
@@ -50,6 +65,149 @@ def our_factions():
     """The FactionDefs that the repository's own Defs ship."""
     files = subprocess.run(["git", "-C", ROOT, "grep", "-l", "--untracked", "<FactionDef", "--", "src/*.xml"], capture_output=True, text=True, check=True).stdout
     return {d.findtext("defName") for p in files.splitlines() for d in ET.parse(os.path.join(ROOT, p)).getroot().findall("FactionDef") if d.findtext("defName")}
+
+
+# ---------------------------------------------------------------- the kernel, on the settlements of our planet
+HARNESS = r"""
+using System; using System.Collections.Generic; using System.IO; using System.Globalization; using System.Linq; using RimMandrake.Biomes;
+static class P {
+  static double D(string s) => double.Parse(s, CultureInfo.InvariantCulture);
+  static string S(double d) => d.ToString("R", CultureInfo.InvariantCulture);
+  static void Main(string[] a) {
+    var at = new List<double[]>(); var family = new List<string>(); var always = new List<double[]>(); double[] part = null;
+    foreach (string line in File.ReadAllLines(a[0])) {
+      string[] c = line.Split(' ');
+      if (c[0] == "town") { at.Add(new[] { D(c[2]), D(c[3]), D(c[4]) }); family.Add(c[1]); }
+      else if (c[0] == "always") always.Add(new[] { D(c[1]), D(c[2]), D(c[3]) });
+      else if (c[0] == "height") Console.WriteLine(string.Join(" ", new[] { RM_WorldZoomKernel.Ground(D(c[1])), RM_WorldZoomKernel.Orbit(D(c[1])), RM_WorldZoomKernel.Shrink(D(c[1])), RM_WorldZoomKernel.Reach(D(c[1])), RM_WorldZoomKernel.Leave(D(c[1]), 0), RM_WorldZoomKernel.Leave(D(c[1]), 0.5), RM_WorldZoomKernel.Leave(D(c[1]), 1) }.Select(S)));
+      else if (c[0] == "back") Console.WriteLine(RM_WorldZoomKernel.BackToGround(D(c[1]), D(c[2]), c[3] == "1"));
+      else if (c[0] == "stands") {
+        part = part ?? RM_KnownPlacesKernel.Part(at, family, always);
+        string[] facing = c[2].Split(',');
+        Console.WriteLine("=" + string.Join(",", Enumerable.Range(0, at.Count).Where(i => RM_KnownPlacesKernel.Shows(part[i], RM_WorldZoomKernel.Reach(D(c[1])), D(facing[facing.Length == 1 ? 0 : i])) >= 0.5)));
+      }
+    }
+  }
+}
+"""
+CSPROJ = """<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><LangVersion>latest</LangVersion>
+<Nullable>disable</Nullable><ImplicitUsings>disable</ImplicitUsings></PropertyGroup></Project>"""
+HEIGHTS = [125, 160, 180, 190, 200, 215, 230, 260, 300, 340, 380, 425, 500, 576, 620, 700, 794, 819, 850, 900, 950, 1000, 1050, 1099, 1100, 1250, 1400]
+OVER = [16882, 17011, 8735, 20791, 11909, 3638]                    # the tiles that the camera stands over: day, sand, dark, edge
+BACK = [(1130, 1099, 0, True), (1100, 1080, 0, True), (1130, 1100, 0, False), (1130, 1099, 1, False), (900, 880, 0, False), (460, 430, 0, False), (1050, 1130, 0, False)]
+SCREEN = 1368.0
+
+
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def planet():
+    with open(os.path.join(ROOT, "world", "map_table", "planet_rules_2", "places.json"), encoding="utf-8") as fh:
+        all_ = [p for p in json.load(fh) if p["isSettlement"]]
+    vec = worldgeom.Geometry(21872).vec
+    at = {t: tuple(float(x) for x in vec[t]) for t in [p["tile"] for p in all_] + OVER}
+    return [(p["faction"], at[p["tile"]]) for p in all_ if p["faction"] != "PlayerColony"], [at[p["tile"]] for p in all_ if p["faction"] == "PlayerColony"], [at[t] for t in OVER]
+
+
+TOWNS, OWN, EYES = planet()
+
+
+def facing(at, over, height):
+    """How the ground of a place faces the camera: 1 from straight above, 0 at the rim, below 0 behind the planet."""
+    way = tuple(o * height - a * 100 for o, a in zip(over, at))
+    return dot(at, way) / math.sqrt(dot(way, way))
+
+
+def run(f, dotnet, where):
+    q = ["town %s %r %r %r" % ((n,) + v) for n, v in TOWNS] + ["always %r %r %r" % v for v in OWN] + ["height %d" % h for h in HEIGHTS] + ["back %d %d %d" % b[:3] for b in BACK]
+    q += ["stands %d 1" % h for h in HEIGHTS] + ["stands %d %s" % (h, ",".join("%.6f" % facing(v, e, h) for _, v in TOWNS)) for e in EYES for h in HEIGHTS]
+    for name, text in (("Zoom.cs", f[KERNEL]), ("Places.cs", f[PLACES]), ("Harness.cs", HARNESS), ("Zoom.csproj", CSPROJ), ("in.txt", "\n".join(q))):
+        with open(os.path.join(where, name), "w", encoding="utf-8") as h:
+            h.write(text)
+    for cmd in (["build", winbuild.win(os.path.join(where, "Zoom.csproj")), "-c", "Release", "--nologo", "-v", "quiet"],
+                [winbuild.win(os.path.join(where, "bin", "Release", "net8.0", "Zoom.dll")), winbuild.win(os.path.join(where, "in.txt"))]):
+        r = winbuild.run_interop_captured([dotnet] + cmd, cwd=where, capture_output=True, text=True, timeout=600)
+        if r.returncode:
+            raise RuntimeError("dotnet %s exited %d: %s" % (cmd[0][:5], r.returncode, (r.stdout + r.stderr)[-1500:]))
+    out = [l.strip() for l in r.stdout.replace("\r", "").split("\n") if l.strip()]
+    n, b = len(HEIGHTS), len(BACK)
+    if len(out) != n + b + n + n * len(EYES):
+        raise RuntimeError("the kernel gave %d answers to %d questions" % (len(out), n + b + n + n * len(EYES)))
+    say = [[float(x) for x in l.split()] for l in out[:n]]
+    stands = [dict(zip(HEIGHTS, ([int(x) for x in l[1:].split(",") if x] for l in out[at:at + n]))) for at in range(n + b, len(out), n)]
+    return dict({k: dict(zip(HEIGHTS, (v[i] for v in say))) for i, k in enumerate(("ground", "orbit", "shrink", "reach", "first", "middle", "last"))},
+                back=[l == "True" for l in out[n:n + b]], flat=stands[0], seen=stands[1:])
+
+
+def wide(h):
+    """The planet on the screen, as a tangent; the screen is 2 * tan(10 degrees) high."""
+    return 1 / math.sqrt((h / 100.0) ** 2 - 1)
+
+
+def k_one_stands_for_its_neighbours(k):
+    """every-settlement-is-seen: up to the height 180 each has its own; farther out each that is left out has one that stands within the reach."""
+    bad = ["at the height %d %d of %d have no seal" % (h, len(TOWNS) - len(k["flat"][h]), len(TOWNS)) for h in HEIGHTS if h <= 180 and len(k["flat"][h]) != len(TOWNS)]
+    for h in HEIGHTS:
+        reach, there = k["reach"][h] * 1.12, k["flat"][h]
+        for i, (people, v) in enumerate(TOWNS):
+            if i in there or any(math.dist(v, TOWNS[j][1]) <= reach / (1 if TOWNS[j][0] == people else 2.6) for j in there) or any(math.dist(v, o) <= reach / 2.6 for o in OWN):
+                continue
+            bad.append("at the height %d the settlement %d has no seal and no neighbour that stands for it" % (h, i))
+            break
+    return bad
+
+
+def k_seals_apart(k):
+    """seals-apart-and-inside: no seal is ever pushed, so those that stand must be far enough from each other where they are."""
+    bad, focal = [], SCREEN / 2 / math.tan(math.radians(10))
+    for e, seen in zip(EYES, k["seen"]):
+        flat = math.hypot(e[0], e[2])
+        east = (e[2] / flat, 0.0, -e[0] / flat)
+        north = (e[1] * east[2] - e[2] * east[1], e[2] * east[0] - e[0] * east[2], e[0] * east[1] - e[1] * east[0])
+        for h in HEIGHTS:
+            if h < 186 or h >= 1000:                                    # closer the seals are only a hint over the towns; farther there are none
+                continue
+            size, spots = 0.037 * SCREEN * k["shrink"][h], []
+            for v in (TOWNS[i][1] for i in seen[h]):
+                deep = h - 100 * dot(v, e)
+                spots.append((100 * dot(v, east) / deep * focal, 100 * dot(v, north) / deep * focal))
+            spots = [p for p in spots if abs(p[0]) < 1.2 * SCREEN and abs(p[1]) < 0.55 * SCREEN]      # what a very wide window holds
+            near = min([math.dist(a, b) for n, a in enumerate(spots) for b in spots[:n]] or [1e9])
+            if near < size * 1.08:
+                bad.append("at the height %d two seals of %.0f points stand %.0f apart" % (h, size, near))
+    return bad
+
+
+def k_seals_shrink_and_thin(k):
+    bad = []
+    for h in HEIGHTS:
+        want = 1.0 if h <= 380 else wide(h) / wide(380)
+        if abs(k["shrink"][h] - want) > 1e-6:
+            bad.append("at the height %d a seal is %.2f of its full size, with the planet it is %.2f" % (h, k["shrink"][h], want))
+    for a, b in zip(HEIGHTS, HEIGHTS[1:]):
+        if not set(k["flat"][b]) <= set(k["flat"][a]):
+            bad.append("from the height %d to %d a seal comes that was not there: they only thin out" % (a, b))
+    for h in (576, 620, 700, 794):
+        n = [len(s[h]) for s in k["seen"]]
+        if max(n) > 18 or max(n) < 4:
+            bad.append("on the whole globe, height %d, %s seals stand; few is 4 to 18" % (h, n))
+    g = k["ground"]
+    if any(g[h] != 1 for h in HEIGHTS if h <= 819) or any(g[h] != 0 for h in HEIGHTS if h >= 1000) or not 1 > g[850] > g[900] > g[950] > 0:
+        bad.append("the marks of the ground do not go by a gradual fade between 820 and 1000")
+    a, b, c = k["first"], k["middle"], k["last"]
+    if any(x[h] != 1 for x in (a, b, c) for h in HEIGHTS if h <= 700) or any(x[h] != 0 for x in (a, b, c) for h in HEIGHTS if h >= 1000) or not (a[850] == 0 < b[850] < 1 == c[850] and b[950] == 0 < c[950] < 1):
+        bad.append("the seals do not go one after another between 740 and 1000")
+    return bad
+
+
+def k_one_join(k):
+    """one-join: the wheel comes back where it went; what the button chose below that height stays."""
+    bad = ["a step from %d to %d%s: %s" % (b[0], b[1], ", busy in orbit" if b[2] else "", said) for b, said in zip(BACK, k["back"]) if said != b[3]]
+    o = k["orbit"]
+    if o[1100] != 1 or o[1000] != 0 or not 0 < o[1050] < 1:
+        bad.append("what belongs to the orbit does not come before the change of layer")
+    return bad
 
 
 def number(f, name):
@@ -87,7 +245,7 @@ def t_every_settlement_is_seen(f):
         bad.append("the icons of the game are left out while the shaders are not there")
     if "ready = false;" not in body(f, "static void Fail"):
         bad.append("a fault does not give the icons of the game back")
-    if not re.search(r"float share = t\.built \? sealShare : 1f;", body(f, "static void Place")):
+    if not re.search(r"float share = t\.built \? sealShare : 1f;", body(f, "static void Place(")):
         bad.append("a settlement without a town has no seal close by")
     if "Must(Blank)" not in body(f, "static People NewPeople") or "FactionIcon" not in body(f, "static People NewPeople"):
         bad.append("a faction with no row gets no seal of its own")
@@ -95,17 +253,64 @@ def t_every_settlement_is_seen(f):
 
 
 def t_seals_apart_and_inside(f):
-    s, bad = body(f, "static void Spread"), []
-    gap = re.search(r"Radius\(a\) \+ Radius\(b\) \+ \(a\.ring \|\| b\.ring \? ([\d.]+)f : ([\d.]+)f\) \* sealPx", s)
-    if not gap or float(gap[1]) < 0.45 or float(gap[2]) < 0.2:                 # the ring stands at 1.17 of the seal, its dark ends at 1.62
-        bad.append("two seals may touch")
-    if not re.search(r"float push = \(want - l\) / 2f;", s) or "b.seen += d * (2f * push);" not in s or "a.seen -= d * push; b.seen += d * push;" not in s:
-        bad.append("two seals that are too close are not pushed as far apart as they must stand")
-    room = re.search(r"disc - Radius\(t\) \* ([\d.]+)f\), l = t\.seen\.magnitude;\s*if \(l > room\) t\.seen \*= room / l;", s)
-    if not room or float(room[1]) < 1.0:
+    """The kernel half is k_seals_apart. Here: a seal stands on its tile and nowhere else, and goes before it hangs over the rim."""
+    place, bad = body(f, "static void Place("), []
+    if "static void Spread" in f[CODE] or re.search(r"\.spot\s*[-+*/]=", bare(f[CODE])) or len(re.findall(r"\.spot = ", bare(f[CODE]))) != 1:
+        bad.append("a seal is moved off its tile")
+    if "Quad(from, right, up, t, t.spot, Shape(t)," not in place:
+        bad.append("a seal is not drawn on its tile")
+    rim = re.search(r"t\.near = Smooth\((-?[\d.]+)f, ([\d.]+)f, \(disc - t\.spot\.magnitude\) / Radius\(t\)\);", place)
+    if not rim or float(rim[1]) < 0 or float(rim[2]) < 1 or not re.search(r"t\.seal = share \* t\.near \*", place):
         bad.append("a seal may hang over the rim")
+    if "RM_KnownPlacesKernel.Shows(t.parts, reach, Vector3.Dot(t.at, -d.normalized))" not in place or "reach = RM_WorldZoomKernel.Reach(far)" not in place:
+        bad.append("the seals do not thin out toward the rim, where they would crowd")
     if not re.search(r"on = 1\.0 - smoothstep\(vWind\.w - [\d.]+, vWind\.w \+ 0\.0\d, length\(q - vWind\.yz\)\);\s*light \+= on \*", bare(f[SEAL])):
         bad.append("the glow of a seal goes on past the planet")
+    return bad
+
+
+def t_seals_shrink_and_thin(f):
+    """The kernel half is k_seals_shrink_and_thin."""
+    place, part, bad = body(f, "static void Place("), body(f, "static void Part()"), []
+    if "* (float)RM_WorldZoomKernel.Shrink(far);" not in place or "sealPx = full * Mathf.Lerp(0.4f, 1f, marks);" not in place:
+        bad.append("the seals do not shrink with the planet")
+    if LEAVES not in place or "marks = down ? RM_WorldZoom.Ground(far) : 0f" not in place or "t.turn = t.s.Tile.tileId * 0.618" not in part:
+        bad.append("the seals do not fade before the view from orbit")
+    if "t.s.Faction.GetUniqueLoadID()" not in part or "order.Where(t => !t.ring)" not in part or "order.Where(t => t.ring).Select(At)" not in part or "Part();" not in body(f, "static void Follow"):
+        bad.append("a seal does not stand for its neighbours of the same people")
+    return bad
+
+
+def t_one_height_one_view(f):
+    """What is drawn hangs on the height, the way that the camera looks and the chosen layer, never on what was drawn before; only a fade of a fifth of a second remembers."""
+    place, draw, bad = body(f, "static void Place("), body(f, "static void Draw()"), []
+    if "t.faded = RM_KnownPlacesKernel.Fade(t.faded, stands, step);" not in place or "fading |= t.faded > 0.0 && t.faded < 1.0;" not in place or "bool changed = fading;" not in draw:
+        bad.append("a seal rests half faded, or jumps")
+    if not re.search(r"public const double FadeSeconds = 0\.[12]\d*,", f[PLACES]):
+        bad.append("the fade that remembers is longer than a moment")
+    if re.search(r"altitude|CurrentZoom|TransitionPct", place):
+        bad.append("the marks hang on a height of the game that is another one in the view from orbit")
+    if "down != placedDown" not in draw:
+        bad.append("a press of the button that chooses the layer does not place the seals again")
+    return bad
+
+
+def t_one_join(f):
+    """The kernel half is k_one_join."""
+    z, bad = bare(f[ZOOM]), []
+    if "RM_WorldZoomKernel.BackToGround(__state.wanted, after, busy)" not in z or "PlanetLayer.Selected = ground;" not in z or "RM_WorldZoom.Patch(harmony);" not in f[LOOK]:
+        bad.append("the wheel does not come back at the height where it went")
+    if "!Prefs.ZoomSwitchWorldLayer" not in z or "after >= __state.wanted" not in z:
+        bad.append("it acts against the player's own switch of the game, or with no turn of the wheel")
+    if not re.search(r"d\.altitude = camera - layer\.ExtraCameraAltitude;.*decay\(d\) = layer\.ExtraCameraAltitude - offset\(d\);\s*lastLayer\(d\) = layer;", z, re.S) \
+            or "camera = __instance.altitude + offset(__instance) + decay(__instance)" not in z:
+        bad.append("the camera jumps at the change of layer")
+    if "float orbit = down ? RM_WorldZoom.Orbit(RM_WorldZoom.Height) : 1f" not in f[FX] or "Mathf.SmoothDamp(cloudShare, orbit," not in f[FX]:
+        bad.append("the clouds come at once with the change of layer")
+    m, reset = f[MOD], f[MOD].split("public static void ResetWorldLook()")[1].split("}")[0]
+    if "public static bool worldZoomJoined = true;" not in m or '"worldZoomJoined", true);' not in m or "worldZoomJoined = true;" not in reset \
+            or not re.search(r"CheckboxLabeled\([^;]*ref RM_BiomesSettings\.worldZoomJoined", m) or "!RM_BiomesSettings.worldZoomJoined) return;" not in z:
+        bad.append("it has no switch that ships on, is saved and is reset")
     return bad
 
 
@@ -115,7 +320,7 @@ def t_others_stay(f):
     bad = ["%s changes a thing that is not ours" % m for m, words in asked if words not in body(f, "static void " + m)]
     if not re.search(r"if \(![^)]*Drawing \|\| !Seen\(obj[^;]*return true;", body(f, "static bool BracketPrefix")):
         bad.append("BracketPrefix changes a thing that is not ours")
-    if "|| !Ours(o) ||" not in body(f, "static bool Seen"):
+    if "|| !Ours(o) ||" not in body(f, "static bool Seen("):
         bad.append("Seen() moves a thing that is not ours")
     return bad
 
@@ -138,14 +343,17 @@ def t_signs_beside_the_seals(f):
 
 def t_lit_once(f):
     s = bare(f[FX]).split("static void FollowTowns")[1]
-    return [] if re.search(r"ours && RM_WorldSettlements\.LitByUs\(s\)\) continue;", s) and "ours == townsOurs" in s else ["a town of ours also stands in the lights of RM_FxTowns"]
+    return [] if re.search(r"ours && RM_WorldSettlements\.LitByUs\(s\)\) continue;", s) and "ours == townsOurs" in s and "bool ours = RM_WorldSettlements.LightsOurs;" in s \
+        and "public static bool LightsOurs => Drawing && PlanetLayer.Selected.IsRootSurface &&" in f[CODE] else ["a town of ours also stands in the lights of RM_FxTowns"]
 
 
 def t_the_click_finds_the_picture(f):
-    rect, seen = body(f, "static void IconRectPostfix"), body(f, "static bool Seen")
-    bad = [] if "Seen(o" in rect and "__result = new Rect(" in rect else ["the rectangle of the game does not move to the picture"]
-    if "t.seen.x - t.spot.x" not in seen or "t.spot.y - t.seen.y" not in seen or "Prefs.UIScale" not in seen:
-        bad.append("the rectangle does not stand on the seal")
+    rect, seen = body(f, "static void IconRectPostfix"), body(f, "static bool Seen(")
+    bad = [] if "Seen(o" in rect and "__result = new Rect(__result.center.x - size * factor / 2f, __result.center.y - size * factor / 2f," in rect else ["the rectangle of the game does not lie on the picture"]
+    if not re.search(r"size = \(t\.seal > 0\.4f \? 2f \* Radius\(t\) : t\.built && townShare > 0\.1f \? townPx \* 0\.85f : t\.under \? 0f : tilePx \* 0\.8f\) / Prefs\.UIScale;", seen):
+        bad.append("the rectangle is not as wide as what is seen, or one without a seal is found through the seal of its neighbour")
+    if "t.under = t.near > 0f && t.seal <= 0.4f && shown.Any(o => o.seal > 0.4f" not in body(f, "static void Place(") or "!t.under) return t;" not in body(f, "static Town Under("):
+        bad.append("the mouse names a settlement that lies under the seal of another")
     return bad
 
 
@@ -186,12 +394,14 @@ def t_dark_behind_the_hologram(f):
 
 
 def t_own_is_marked(f):
-    people, place, spread = body(f, "static People NewPeople"), body(f, "static void Place"), body(f, "static void Spread")
+    people, place = body(f, "static People NewPeople"), body(f, "static void Place(")
     bad = [] if "own ? sealQueue + 1 : sealQueue" in people and "|| own) return p;" in people else ["the player's own is not over the others, or loses its seal to a town"]
     if "ring = own ||" not in body(f, "static void Follow") or "t.ring ? 1f : 0f" not in place or "vWind.x > 0.5" not in bare(f[SEAL]):
         bad.append("the player's own has no ring")
-    if not re.search(r"if \(a\.own\) b\.seen \+=", spread) or "a.own ? -1 : 1" not in body(f, "static void Follow"):
-        bad.append("the player's own is pushed aside")
+    if "ownPx = Mathf.Max(full * 1.12f, ownLeast * Prefs.UIScale);" not in place or number(f, "ownLeast") < 10 or "stands = t.ring ? 1.0 :" not in place or LEAVES not in place:
+        bad.append("the player's own is lost from afar")
+    if not re.search(r"public static bool Drawing => [^;]*\|\| PlanetLayer\.Selected\.Def\.isSpace &&[^;]*;", f[CODE]):
+        bad.append("the player's own is not seen from orbit")
     return bad
 
 
@@ -265,7 +475,7 @@ def t_the_hide_button_places_again(f):
     """Place() reads the game's button that hides the icons; a press moves nothing else, so Draw() has to see it."""
     draw = body(f, "static void Draw()")
     seen = re.search(r"Follow\(layer\.planetLayer\);.*foreach \(Town (\w+) in order\) (\w+) = [^;]*ExpandableWorldObjectsUtility\.HiddenByRules\(\1\.s\)[^;]*;\s*"
-                     r"if \(\2 != (\w+)\) \{ \3 = \2; changed = true; \}.*if \(changed \|\| now != placedFor[^;]*\) Place\(", draw, re.S)
+                     r"if \(\2 != (\w+)\) \{ \3 = \2; changed = true; \}.*if \(changed \|\| down != placedDown \|\| now != placedFor[^;]*\) Place\(", draw, re.S)
     return [] if seen else ["a press of the button that hides the icons does not place the seals again"]
 
 
@@ -276,7 +486,7 @@ def t_dll_built_from_source():
             return ["the committed DLL is not the one its .srchash stamped"]
     have = {os.path.basename(r[1]): r[0] for r in rows_ if r[0] != "#"}
     bad = []
-    for n in (CODE, MOD, LOOK, FX, SIGN):
+    for n in SOURCES:
         with open(os.path.join(SRC, n), "rb") as fh:
             if have.get(n) != hashlib.sha256(fh.read()).hexdigest():
                 bad.append("the DLL was not built from this %s: run winbuild.py" % n)
@@ -289,11 +499,27 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_every_settlement_is_seen, CODE, "ready = false; tellGame = true;", "tellGame = true;"),
     (t_every_settlement_is_seen, CODE, "t.built ? sealShare : 1f;", "sealShare;"),
     (t_every_settlement_is_seen, CODE, ": f.def.FactionIcon }", ": null }"),
-    (t_seals_apart_and_inside, CODE, "0.56f : 0.34f", "0.10f : 0.34f"),
-    (t_seals_apart_and_inside, CODE, "0.56f : 0.34f", "0.56f : 0.00f"),
-    (t_seals_apart_and_inside, CODE, "a.seen -= d * push; b.seen += d * push;", "b.seen += d * push;"),
-    (t_seals_apart_and_inside, CODE, "if (l > room) t.seen *= room / l;", ""),
-    (t_seals_apart_and_inside, CODE, "disc - Radius(t) * 1.20f", "disc - Radius(t) * 0.50f"),
+    (t_seals_apart_and_inside, CODE, "Quad(from, right, up, t, t.spot, Shape(t),", "Quad(from, right, up, t, t.spot * 0.9f, Shape(t),"),
+    (t_seals_apart_and_inside, CODE, "t.near = t.seal = 0f;", "t.near = t.seal = 0f; t.spot += Vector2.one;"),
+    (t_seals_apart_and_inside, CODE, "t.near = Smooth(0.2f, 1.2f,", "t.near = Smooth(-1f, 0.2f,"),
+    (t_seals_apart_and_inside, CODE, "RM_KnownPlacesKernel.Shows(t.parts, reach, Vector3.Dot(t.at, -d.normalized))", "RM_KnownPlacesKernel.Shows(t.parts, reach, 1.0)"),
+    (t_seals_shrink_and_thin, CODE, "* (float)RM_WorldZoomKernel.Shrink(far);", ";"),
+    (t_seals_shrink_and_thin, CODE, LEAVES, ";"),
+    (t_seals_shrink_and_thin, CODE, "t.turn = t.s.Tile.tileId * 0.6180339887498949 % 1.0;", ""),
+    (t_seals_shrink_and_thin, CODE, "marks = down ? RM_WorldZoom.Ground(far) : 0f", "marks = 1f"),
+    (t_seals_shrink_and_thin, CODE, "t.s.Faction.GetUniqueLoadID()", "t.s.GetUniqueLoadID()"),
+    (t_one_height_one_view, CODE, "RM_KnownPlacesKernel.Fade(t.faded, stands, step)", "stands"),
+    (t_one_height_one_view, CODE, "bool changed = fading;", "bool changed = false;"),
+    (t_one_height_one_view, CODE, "changed || down != placedDown || now", "changed || now"),
+    (t_one_height_one_view, CODE, "float far = from.magnitude, marks", "float far = Find.WorldCameraDriver.altitude, marks"),
+    (t_one_height_one_view, PLACES, "FadeSeconds = 0.2,", "FadeSeconds = 2.0,"),
+    (t_one_join, ZOOM, "PlanetLayer.Selected = ground;", ""),
+    (t_one_join, ZOOM, "after >= __state.wanted || !Prefs.ZoomSwitchWorldLayer ||", "after >= __state.wanted ||"),
+    (t_one_join, ZOOM, "lastLayer(d) = layer;", ""),
+    (t_one_join, FX, "Mathf.SmoothDamp(cloudShare, orbit,", "Mathf.SmoothDamp(cloudShare, down ? 0f : 1f,"),
+    (t_one_join, LOOK, "RM_WorldZoom.Patch(harmony);", ""),
+    (t_one_join, MOD, '"worldZoomJoined", true);', '"worldZoomJoined", false);'),
+    (t_one_join, ZOOM, "|| !RM_BiomesSettings.worldZoomJoined) return;", ") return;"),
     (t_seals_apart_and_inside, SEAL, "light += on * ", "light += "),
     (t_others_stay, CODE, "!__result && Ours(worldObject)", "!__result"),
     (t_others_stay, CODE, "__result != 0f && Ours(wo)", "__result != 0f"),
@@ -308,8 +534,10 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_signs_beside_the_seals, CODE, "(h - p.y) / scale", "(h + p.y) / scale"),
     (t_lit_once, FX, "ours && RM_WorldSettlements.LitByUs(s)", "false"),
     (t_lit_once, FX, "&& ours == townsOurs", ""),
-    (t_the_click_finds_the_picture, CODE, "t.spot.y - t.seen.y", "0f"),
-    (t_the_click_finds_the_picture, CODE, "if (Seen(o, out Vector2 moved, out float size))", "Vector2 moved = default; float size = 1f;"),
+    (t_the_click_finds_the_picture, CODE, "t.under ? 0f : tilePx", "tilePx"),
+    (t_the_click_finds_the_picture, CODE, "t.near > 0f && !t.under) return t;", "t.near > 0f) return t;"),
+    (t_the_click_finds_the_picture, CODE, "if (Seen(o, out float size))", "float size = 1f;"),
+    (t_lit_once, FX, "bool ours = RM_WorldSettlements.LightsOurs;", "bool ours = false;"),
     (t_town_or_seal, CODE, "townGone = 200f", "townGone = 250f"),
     (t_town_or_seal, CODE, "sealFrom = 176f, sealWhole = 194f", "sealFrom = 196f, sealWhole = 230f"),
     (t_town_or_seal, CODE, "townFrom = 180f, townGone = 200f;          // the town fades between these\n        public static float sealFrom = 176f, sealWhole = 194f;",
@@ -327,7 +555,9 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_dark_behind_the_hologram, CODE, "NameAt = 2.18f", "NameAt = 2.50f"),
     (t_own_is_marked, CODE, "own ? sealQueue + 1 : sealQueue", "sealQueue"),
     (t_own_is_marked, CODE, "ring = own || s.HasMap", "ring = s.HasMap"),
-    (t_own_is_marked, CODE, "if (a.own) b.seen += d * (2f * push);", "if (false) { }"),
+    (t_own_is_marked, CODE, "Mathf.Max(full * 1.12f, ownLeast * Prefs.UIScale)", "full * 1.12f"),
+    (t_own_is_marked, CODE, "stands = t.ring ? 1.0 :", "stands ="),
+    (t_own_is_marked, CODE, "PlanetLayer.Selected.Def.isSpace &&", "false &&"),
     (t_a_row_is_whole, "rows", "<li>TribeCivil</li>", "<li>?</li>"),
     (t_a_row_is_whole, "rows", "<li>TribeCivil</li>", "<li>Empire</li>"),
     (t_a_row_is_whole, "rows", "<li>TribeCivil</li>", "<li>TribeCivill</li>"),
@@ -349,13 +579,44 @@ MUTANTS = (  # (the check that must go red, file, old, new)
 )
 
 
+KERNEL_MUTANTS = (  # (the check that must go red, file, old, new)
+    (k_one_stands_for_its_neighbours, KERNEL, "ThinFrom = 180.0", "ThinFrom = 100.0"),
+    (k_one_stands_for_its_neighbours, PLACES, "part[next] = near[next];", "part[next] = near[next] * (k % 9 == 3 ? 0.2 : 1.0);"),
+    (k_seals_apart, KERNEL, "Widest = 0.7", "Widest = 0.05"),
+    (k_seals_shrink_and_thin, KERNEL, "Wide(height) / Wide(FullSize)", "1.0"),
+    (k_seals_shrink_and_thin, KERNEL, "Widest = 0.7", "Widest = 0.35"),
+    (k_seals_shrink_and_thin, KERNEL, "FadeFrom = 820.0", "FadeFrom = 999.0"),
+    (k_seals_shrink_and_thin, KERNEL, "LeaveFrom + turn * (FadeGone - LeaveOver - LeaveFrom)", "LeaveFrom"),
+    (k_one_join, KERNEL, "!busy && before >= Join && after < Join", "before >= Join && after < Join"),
+    (k_one_join, KERNEL, "before >= Join && after < Join", "after < Join"),
+    (k_one_join, KERNEL, "before >= Join && after < Join", "after < 425.0"),
+    (k_one_join, KERNEL, "(height - FadeGone) / (Join - FadeGone)", "height - Join"),
+)
+
+
 def main():
     f = load()
-    checks = (t_every_settlement_is_seen, t_seals_apart_and_inside, t_others_stay, t_signs_beside_the_seals, t_lit_once, t_the_click_finds_the_picture, t_town_or_seal, t_dark_behind_the_hologram, t_own_is_marked,
+    try:
+        dotnet = winbuild.dotnet_exe()
+    except SystemExit as e:
+        print("RESULT: UNMEASURED, not a pass or a fail: no dotnet.exe here to run the kernel (%s)" % e)
+        return 2
+    scratch = os.environ.get("RM_SELFTEST_EXEC_SCRATCH", "").strip() or rm_str("selftest_tmp")
+    os.makedirs(scratch, exist_ok=True)
+    where = tempfile.mkdtemp(prefix="worldzoom_", dir=scratch)
+    atexit.register(shutil.rmtree, where, ignore_errors=True)
+    on_kernel = (k_one_stands_for_its_neighbours, k_seals_apart, k_seals_shrink_and_thin, k_one_join)
+    checks = (t_every_settlement_is_seen, t_seals_apart_and_inside, t_seals_shrink_and_thin, t_one_height_one_view, t_one_join, t_others_stay, t_signs_beside_the_seals, t_lit_once, t_the_click_finds_the_picture, t_town_or_seal, t_dark_behind_the_hologram, t_own_is_marked,
               t_a_row_is_whole, t_the_shaders_are_whole, t_over_and_under, t_ships_on_and_switches,
               t_the_hide_button_places_again)
-    bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
+    k = run(f, dotnet, where)
+    bad = [(c.__name__, w) for c in on_kernel for w in c(k)] + [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
     if not bad:
+        for check, name, old, new in KERNEL_MUTANTS:
+            if old not in f[name]:
+                bad.append(("mutants", "%s: %r is not in the file: update the fault" % (name, old)))
+            elif not check(run(dict(f, **{name: f[name].replace(old, new)}), dotnet, where)):
+                bad.append(("mutants", "%s stays green with a fault in %s (%r)" % (check.__name__, name, old)))
         for check, name, old, new in MUTANTS:
             if old not in f[name]:
                 bad.append(("mutants", "%s: %r is not in the file: update the fault" % (name, old)))
@@ -363,7 +624,7 @@ def main():
                 bad.append(("mutants", "%s stays green with a fault in %s (%r)" % (check.__name__, name, old)))
     for n, w in bad:
         print("FAIL %s: %s" % (n, w))
-    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(checks) + 1, len(MUTANTS)))
+    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(checks) + len(on_kernel) + 1, len(MUTANTS) + len(KERNEL_MUTANTS)))
     return 1 if bad else 0
 
 

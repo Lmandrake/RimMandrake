@@ -22,8 +22,8 @@ SAVED = dict(Faction_12="Empire", Faction_5="Hive", Faction_6="FreeDroids", Fact
              Faction_2="Hutts", Faction_1="Junkers", Faction_0="Moot", Faction_10="Tusken", Faction_8="Homestead")
 
 
-def number(name):
-    m = re.search(r"\b%s = ([\d.]+)f" % name, open(CS, encoding="utf-8").read())
+def number(name, file=CS, tail="f"):
+    m = re.search(r"\b%s = ([\d.]+)%s" % (name, tail), open(file, encoding="utf-8").read())
     if not m: raise SystemExit("RM_WorldSettlements.cs has no number " + name)
     return float(m[1])
 
@@ -59,6 +59,20 @@ def rows():
             townSize=f("townSize", .8), groundSize=f("groundSize", 1.3), townLight=f("townLight", 1), groundLight=f("groundLight", 1), fromLand=f("fromLand", .22),
             windows=rgb("windows"), hologram=rgb("hologram"), firesByDay=f("firesByDay", 0), smokeGrey=f("smokeGrey", .7),
             chimneys=[[float(x) for x in re.findall(r"[\d.]+", li.text)] for li in d.findall("chimneys/li")])
+    return out
+
+
+def zoomed(name): return number(name, os.path.join(HERE, "Source/RM_WorldZoomKernel.cs"), "")
+def near_(name): return number(name, os.path.join(HERE, "Source/RM_KnownPlacesKernel.cs"), "")
+
+
+def parts(at, family, always):
+    """RM_KnownPlacesKernel.Part: the reach at which each seal parts from its neighbours."""
+    d = lambda a, b: math.dist(a, b)
+    near, out = [min([d(a, o) * near_("Town") for o in always] or [math.inf]) for a in at], [None] * len(at)
+    while None in out:
+        k = max((i for i in range(len(at)) if out[i] is None), key=lambda i: (near[i], -i)); out[k] = near[k]
+        near = [min(n, d(at[i], at[k]) * (1 if family[i] == family[k] else near_("OtherFamily"))) for i, n in enumerate(near)]
     return out
 
 
@@ -127,29 +141,23 @@ class Bench:
         self.ctx.enable(self.gl.BLEND); self.ctx.blend_func = self.gl.ONE, self.gl.ONE_MINUS_SRC_ALPHA
 
         town, seal = 1 - smooth(number("townFrom"), number("townGone"), alt), smooth(number("sealFrom"), number("sealWhole"), alt)
-        px = max(number("sealSize") * h, 30) / 2; rim = R / alt; disc = focal * math.tan(math.asin(rim))
+        rim = R / alt; disc = focal * math.tan(math.asin(rim)); wide = lambda x: 1 / math.sqrt((x / R) ** 2 - 1)
+        ground_ = 1 - smooth(zoomed("FadeFrom"), zoomed("FadeGone"), alt); full = max(number("sealSize") * h, 30) / 2 * min(1, wide(alt) / wide(zoomed("FullSize")))
+        px, own_px = full * (.4 + .6 * ground_), max(full * 1.12, number("ownLeast"))
+        reach = zoomed("Widest") * min(1, max(0, (alt - zoomed("ThinFrom")) / (zoomed("ThinMost") - zoomed("ThinFrom"))))
+        rest = [s for s in self.S if s["name"] not in own]
+        part = {id(s): p for s, p in zip(rest, parts([V[s["tile"]] for s in rest], [s["faction"] for s in rest], [V[s["tile"]] for s in self.S if s["name"] in own]))}
         marks = []
         for s in self.S:
-            at = V[s["tile"]]; d = at * R - eye; depth = -float(d @ n); m = smooth(rim, rim + .012, float(at @ n))
-            if m <= 0: continue
+            at = V[s["tile"]]; d = at * R - eye; depth = -float(d @ n)
+            if float(at @ n) <= rim: continue
             spot = np.array([d @ right, d @ up]) / depth * focal; p = s["p"]; mine = s["name"] in own; bare = p in blank
-            lit = .5 + .5 * at[0]; share = 1.0 if mine or bare else seal
-            marks.append(dict(s=s, p=p, at=at, depth=depth, near=m, spot=spot, seen=spot.copy(), own=mine, bare=bare, seal=share * m, dark=1 - smooth(.44, .54, lit), r=px * (1.12 if mine else 1)))
+            lit = .5 + .5 * at[0]; share = 1.0 if mine or bare else seal; size = own_px if mine else px; faces = -float(at @ d) / float(np.linalg.norm(d))
+            stands = mine or reach <= 0 or part[id(s)] * faces / reach >= 1.075
+            turn = s["tile"] * 0.6180339887498949 % 1.0; goes = zoomed("LeaveFrom") + turn * (zoomed("FadeGone") - zoomed("LeaveOver") - zoomed("LeaveFrom"))
+            m = smooth(.2, 1.2, (disc - float(np.linalg.norm(spot))) / size)
+            marks.append(dict(s=s, p=p, at=at, depth=depth, near=m, spot=spot, seen=spot, own=mine, bare=bare, seal=share * m * stands * (1 if mine else 1 - smooth(goes, goes + zoomed("LeaveOver"), alt)), dark=1 - smooth(.44, .54, lit), r=size))
         marks.sort(key=lambda k: not k["own"]); shown = [k for k in marks if k["seal"] > .003]
-        for _ in range(40):
-            calm = True
-            for i, b in enumerate(shown):
-                for a in shown[:i]:
-                    want = (a["r"] + b["r"] + (0.56 if a["own"] or b["own"] else .34) * px) * min(a["near"], b["near"]) * (seal if not (a["own"] or a["bare"] or b["own"] or b["bare"]) else 1)
-                    d = b["seen"] - a["seen"]; l = float(np.linalg.norm(d))
-                    if l >= want - .25: continue
-                    d = d / l if l > .01 else np.array([0, 1.0]); push = (want - l) / 2; calm = False
-                    if a["own"]: b["seen"] = b["seen"] + 2 * push * d
-                    else: a["seen"], b["seen"] = a["seen"] - push * d, b["seen"] + push * d
-            for k in shown:
-                room, l = max(0, disc - k["r"] * 1.20), float(np.linalg.norm(k["seen"]))
-                if l > room: k["seen"] = k["seen"] * room / l
-            if calm: break
 
         def fields(p):
             r = self.rows[p]; f = dict(_Show=[town, clock, 1, 0], _Town=[r["townSize"], r["groundSize"], r["townLight"], r["groundLight"]], _Land=[r["fromLand"], .16, 1, 0],

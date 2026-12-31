@@ -48,7 +48,8 @@ namespace RimMandrake.Biomes
         // heights are distances of the camera from the middle of the planet, whose radius is 100; the closest is 125
         public static float townFrom = 180f, townGone = 200f;          // the town fades between these
         public static float sealFrom = 176f, sealWhole = 194f;         // and the seal comes
-        public static float sealSize = 0.037f;                         // of the height of the screen
+        public static float sealSize = 0.037f;                         // of the height of the screen, up to the middle height; farther out RM_WorldZoomKernel.Shrink
+        public static float ownLeast = 13f;                            // half the least width of the player's own seal, in points of the interface: it is found at every height
         public static float signClose = 0.075f, signFar = 0.052f;
         public static float lift = 0.05f;                              // under the living effects (0.06), over landforms (0.03)
         public static int groundQueue = 3530, townQueue = 3541, sealQueue = 3611;    // rivers and roads 3540, marks of the game 3550, map names 3610: they do not run over a seal
@@ -73,9 +74,13 @@ namespace RimMandrake.Biomes
             public Vector3 at;                                         // on a planet of radius 1
             public bool own, ring, built;                              // own = the player's; built = a town of ours stands there
             public float dark, number;
+            public float parts;                                        // the reach at which its seal parts from its neighbours: it stands while the reach is smaller
+            public double turn;                                        // when it goes on the way to the orbit: 0 the first, 1 the last. Of its tile, so it never changes
+            public double faded;                                       // how strongly its seal was drawn last; below 0: not yet
             // on the screen, in points from its middle, y up
-            public Vector2 spot, seen;                                 // where its tile is, and where its seal is
-            public float depth, seal, near;                            // near = 0 at the rim of the planet, 1 a little inside
+            public Vector2 spot;                                       // where its tile is; its seal stands there, nowhere else
+            public float depth, seal, near;                            // near = 0 behind the rim of the planet, 1 a little inside
+            public bool under;                                         // the seal of a neighbour lies over its place
         }
 
         static readonly int ShowId = Shader.PropertyToID("_Show"), NameId = Shader.PropertyToID("_Name"), HoloId = Shader.PropertyToID("_Holo");
@@ -89,7 +94,9 @@ namespace RimMandrake.Biomes
         static float tileWidth, radius;
         static Vector4 placedFor;                                      // the camera and the screen that the marks were placed for
         static Quaternion placedTurn;
-        static float height, focal, sealPx, townShare, sealShare, townPx;
+        static bool placedDown;                                        // the ground was the chosen layer, not the orbit
+        static float height, focal, sealPx, ownPx, townShare, sealShare, townPx, tilePx;
+        static bool fading;                                            // a seal comes or goes: the next frame places them again
         static Material holo;
         static Mesh holoMesh;
         static Town hover, holoOf;
@@ -113,9 +120,13 @@ namespace RimMandrake.Biomes
         static bool TryLayer(out WorldDrawLayer_Terrain layer) => ground.TryGetTarget(out layer) && layer.planetLayer != null && Find.World != null
             && Find.WorldGrid.PlanetLayers.Values.Contains(layer.planetLayer);
 
-        /// <summary>True when this frame shows our towns and seals: the ground is the chosen layer. From orbit the game shows no settlement of the ground.</summary>
-        public static bool Drawing => On && TryLayer(out WorldDrawLayer_Terrain layer) && PlanetLayer.Selected == layer.planetLayer
+        /// <summary>True when this frame shows marks of ours: the ground or the orbit round it is the chosen layer. From orbit only the player's own is seen.</summary>
+        public static bool Drawing => On && TryLayer(out WorldDrawLayer_Terrain layer) && PlanetLayer.Selected != null
+            && (PlanetLayer.Selected == layer.planetLayer || PlanetLayer.Selected.Def.isSpace && PlanetLayer.Selected.Origin == layer.planetLayer.Origin)
             && !WorldRendererUtility.WorldBackgroundNow && layer.Visible && DebugViewSettings.drawWorldObjects;
+
+        /// <summary>Our towns and seals are drawn, with a light of their own in the dark. Farther out, and in the view from orbit, RM_FxTowns lights every settlement.</summary>
+        public static bool LightsOurs => Drawing && PlanetLayer.Selected.IsRootSurface && RM_WorldZoom.Height < RM_WorldZoomKernel.FadeGone;
 
         /// <summary>A settlement that we draw instead of the game.</summary>
         static bool Ours(WorldObject o) => On && o is Settlement s && s.Faction != null && TryLayer(out WorldDrawLayer_Terrain layer) && s.Tile.Layer == layer.planetLayer;
@@ -172,21 +183,16 @@ namespace RimMandrake.Biomes
         // where the game looks for it under the mouse
         static void IconRectPostfix(WorldObject o, float factor, ref Rect __result)
         {
-            if (Seen(o, out Vector2 moved, out float size))
-                __result = new Rect(__result.center.x + moved.x - size * factor / 2f, __result.center.y + moved.y - size * factor / 2f, size * factor, size * factor);
+            if (Seen(o, out float size)) __result = new Rect(__result.center.x - size * factor / 2f, __result.center.y - size * factor / 2f, size * factor, size * factor);
         }
 
-        /// <summary>How far the picture of a settlement stands from its tile, and how wide it is, in points of the interface, y down.</summary>
-        static bool Seen(WorldObject o, out Vector2 moved, out float size)
+        /// <summary>How wide the picture of a settlement is, in points of the interface: its seal, its town, or its bare tile when the seal of a neighbour stands
+        /// for it. Under that seal it is nothing: the mouse finds the one that is seen.</summary>
+        static bool Seen(WorldObject o, out float size)
         {
-            moved = Vector2.zero; size = 0f;
+            size = 0f;
             if (!(o is Settlement s) || !Ours(o) || !towns.TryGetValue(s, out Town t) || placedFor == Vector4.zero) return false;
-            if (t.seal > 0.4f || !t.built)
-            {
-                moved = new Vector2(t.seen.x - t.spot.x, t.spot.y - t.seen.y) / Prefs.UIScale;
-                size = 2f * Radius(t) / Prefs.UIScale;
-            }
-            else size = townPx * 0.85f / Prefs.UIScale;
+            size = (t.seal > 0.4f ? 2f * Radius(t) : t.built && townShare > 0.1f ? townPx * 0.85f : t.under ? 0f : tilePx * 0.8f) / Prefs.UIScale;
             return true;
         }
 
@@ -194,10 +200,10 @@ namespace RimMandrake.Biomes
         static readonly Vector2[] bracket = new Vector2[4];
         static bool BracketPrefix(WorldObject obj)
         {
-            if (!Drawing || !Seen(obj, out Vector2 moved, out float size)) return true;
+            if (!Drawing || !Seen(obj, out float size)) return true;
             Texture2D tex = SelectionDrawerUtility.SelectedTexGUI;
             size = Mathf.Max(35f, size * 1.06f);
-            Vector2 mid = obj.ScreenPos() + moved;
+            Vector2 mid = obj.ScreenPos();
             SelectionDrawerUtility.CalculateSelectionBracketPositionsUI(bracket, obj, new Rect(mid.x - size / 2f, mid.y - size / 2f, size, size),
                 WorldSelectionDrawer.SelectTimes, new Vector2(tex.width, tex.height) * 0.4f, 25f);
             GUI.color = obj.HiddenBehindTerrainNow() ? new Color(1f, 1f, 1f, 0.35f) : Color.white;
@@ -314,14 +320,26 @@ namespace RimMandrake.Biomes
                 var t = new Town
                 {
                     s = s, p = p, at = pl.GetTileCenter(s.Tile).normalized, own = own, ring = own || s.HasMap, built = p.town != null,
-                    number = s.Tile.tileId * 7919L % 9973 / 9973f,
+                    number = s.Tile.tileId * 7919L % 9973 / 9973f, faded = -1.0,
                 };
                 float light = 0.5f + 0.5f * Vector3.Dot(t.at, sun);                                       // the same night as in the shaders
                 t.dark = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.44f, 0.54f, light));
                 p.towns.Add(t); towns[s] = t; order.Add(t);
             }
-            order.Sort((a, b) => a.own != b.own ? (a.own ? -1 : 1) : a.s.ID.CompareTo(b.s.ID));            // the player's own stands first and is not pushed
+            order.Sort((a, b) => a.s.ID.CompareTo(b.s.ID));
+            Part();
             foreach (People p in peoples.Values) if (p.town != null) p.tiles = TilesOf(p, pl);
+        }
+
+        // From afar one seal stands for its neighbours of the same people, by the rule of the signs of marked places. The player's own, and one whose map
+        // is open, always stand; the others give way to them.
+        static void Part()
+        {
+            double[] At(Town t) => new double[] { t.at.x, t.at.y, t.at.z };
+            List<Town> rest = order.Where(t => !t.ring).ToList();
+            double[] parts = RM_KnownPlacesKernel.Part(rest.Select(At).ToList(), rest.Select(t => t.s.Faction.GetUniqueLoadID()).ToList(), order.Where(t => t.ring).Select(At).ToList());
+            foreach (Town t in order) { t.parts = float.PositiveInfinity; t.turn = t.s.Tile.tileId * 0.6180339887498949 % 1.0; }      // the golden section spreads them evenly
+            for (int i = 0; i < rest.Count; i++) rest[i].parts = (float)parts[i];
         }
 
         // the triangles between the centres of the tiles round each town
@@ -401,7 +419,7 @@ namespace RimMandrake.Biomes
             Vector3 from = cam.position - layer.Position;
             Town under = Under(layer.planetLayer);
             float step = Time.unscaledDeltaTime;
-            bool changed = false;
+            bool changed = fading;
             long hidden = 0;                                           // a press of the game's button that hides the icons moves nothing else
             foreach (Town t in order) hidden = unchecked(hidden * 31 + (ExpandableWorldObjectsUtility.HiddenByRules(t.s) ? 2 : 1));
             if (hidden != hiddenFor) { hiddenFor = hidden; changed = true; }
@@ -412,7 +430,8 @@ namespace RimMandrake.Biomes
             changed |= was != holoShow || under != hover;
             hover = under;
             var now = new Vector4(from.x, from.y, from.z, Screen.height * 10000f + Screen.width);
-            if (changed || now != placedFor || Quaternion.Angle(cam.rotation, placedTurn) > 0.0001f) Place(from, cam, now);
+            bool down = PlanetLayer.Selected == layer.planetLayer;
+            if (changed || down != placedDown || now != placedFor || Quaternion.Angle(cam.rotation, placedTurn) > 0.0001f) Place(from, cam, now, down, step);
 
             float clock = RM_WorldSeaLooks.Now, windows = RM_WorldEffects.TownLight();
             Vector3 at = layer.Position;
@@ -436,37 +455,46 @@ namespace RimMandrake.Biomes
             Graphics.DrawMesh(holoMesh, at, Quaternion.identity, holo, WorldCameraManager.WorldLayer);
         }
 
-        static float Radius(Town t) => sealPx * (t.own ? 1.12f : 1f);
+        static float Radius(Town t) => t.own ? ownPx : sealPx;
         static float Shape(Town t) => Radius(t) * (t.built ? Mathf.Lerp(0.6f, 1f, sealShare) : 1f);               // it grows as it comes
 
-        // The marks of this camera: where each seal stands on the screen, and the meshes that face it.
-        static void Place(Vector3 from, Transform cam, Vector4 now)
+        // The marks of this camera: which seals stand, how large they are, and the meshes that face it. A seal stands on its tile and nowhere else. Which
+        // ones stand hangs on the height and on how the ground faces the camera; a seal that comes or goes takes a fifth of a second and never rests between.
+        static void Place(Vector3 from, Transform cam, Vector4 now, bool down, float step)
         {
-            placedFor = now; placedTurn = cam.rotation;
+            placedFor = now; placedTurn = cam.rotation; placedDown = down;
             height = Screen.height;
             focal = height / 2f / Mathf.Tan(Find.WorldCamera.fieldOfView * Mathf.Deg2Rad / 2f);
-            float far = from.magnitude;
-            townShare = 1f - Smooth(townFrom, townGone, far);
+            float far = from.magnitude, marks = down ? RM_WorldZoom.Ground(far) : 0f;
+            townShare = down ? 1f - Smooth(townFrom, townGone, far) : 0f;
             sealShare = Smooth(sealFrom, sealWhole, far);
-            sealPx = Mathf.Max(sealSize * height, 30f * Prefs.UIScale) / 2f;
-            townPx = tileWidth * radius * 0.8f * focal / Mathf.Max(1f, far - radius);
+            float full = Mathf.Max(sealSize * height, 30f * Prefs.UIScale) / 2f * (float)RM_WorldZoomKernel.Shrink(far);
+            sealPx = full * Mathf.Lerp(0.4f, 1f, marks);                                                      // a point at the last
+            ownPx = Mathf.Max(full * 1.12f, ownLeast * Prefs.UIScale);
+            tilePx = tileWidth * radius * focal / Mathf.Max(1f, far - radius);
+            townPx = tilePx * 0.8f;
+            double reach = RM_WorldZoomKernel.Reach(far);
             Vector3 toward = from / far, right = cam.right, up = cam.up, ahead = cam.forward;
             float rim = radius / far, disc = focal * Mathf.Tan(Mathf.Asin(Mathf.Min(0.999f, rim)));
             shown.Clear();
+            fading = false;
             foreach (Town t in order)
             {
                 Vector3 d = t.at * radius - from;
                 t.depth = Vector3.Dot(d, ahead);
-                t.near = Smooth(rim, rim + 0.012f, Vector3.Dot(t.at, toward));
-                t.seal = 0f;
-                if (t.depth <= 1f || t.near <= 0f) { t.near = 0f; continue; }
-                t.seen = t.spot = new Vector2(Vector3.Dot(d, right), Vector3.Dot(d, up)) / t.depth * focal;
+                t.near = t.seal = 0f;
+                if (t.depth <= 1f || Vector3.Dot(t.at, toward) <= rim) { t.faded = -1.0; continue; }                    // behind the planet
+                t.spot = new Vector2(Vector3.Dot(d, right), Vector3.Dot(d, up)) / t.depth * focal;
+                t.near = Smooth(0.2f, 1.2f, (disc - t.spot.magnitude) / Radius(t));                                  // at the rim it goes: each is wholly on the planet
+                double stands = t.ring ? 1.0 : marks <= 0f ? 0.0 : RM_KnownPlacesKernel.Shows(t.parts, reach, Vector3.Dot(t.at, -d.normalized));
+                t.faded = RM_KnownPlacesKernel.Fade(t.faded, stands, step);
+                fading |= t.faded > 0.0 && t.faded < 1.0;
                 float share = t.built ? sealShare : 1f;
                 if (ExpandableWorldObjectsUtility.HiddenByRules(t.s)) share = t.built ? 0f : 1f - sealShare;     // the button of the game that hides them: from afar
-                t.seal = share * t.near;
+                t.seal = share * t.near * (float)t.faded * (t.own ? 1f : down ? (float)RM_WorldZoomKernel.Leave(far, t.turn) : 0f);
                 if (t.seal > 0.003f) shown.Add(t);
             }
-            Spread(disc);
+            foreach (Town t in order) t.under = t.near > 0f && t.seal <= 0.4f && shown.Any(o => o.seal > 0.4f && (o.spot - t.spot).magnitude < Radius(o) + tilePx * 0.4f);
             PlaceHologram(far);
 
             foreach (People p in peoples.Values)
@@ -476,8 +504,8 @@ namespace RimMandrake.Biomes
                 {
                     float show = t.seal * (UnderHologram(t) ? 1f - holoShow : 1f);
                     if (show <= 0.003f) continue;
-                    Quad(from, right, up, t, t.seen, Shape(t), new Rect(-SealQuad, -SealQuad, 2f * SealQuad, 2f * SealQuad),
-                        show, t.dark, new Vector4(t.ring ? 1f : 0f, -t.seen.x / Shape(t), -t.seen.y / Shape(t), disc / Shape(t)), t.s.Faction.Color);
+                    Quad(from, right, up, t, t.spot, Shape(t), new Rect(-SealQuad, -SealQuad, 2f * SealQuad, 2f * SealQuad),
+                        show, t.dark, new Vector4(t.ring ? 1f : 0f, -t.spot.x / Shape(t), -t.spot.y / Shape(t), disc / Shape(t)), t.s.Faction.Color);
                 }
                 if (T.Count == 0 && p.seals == null) continue;
                 p.seals = Fill(p.seals ?? new Mesh());
@@ -493,11 +521,11 @@ namespace RimMandrake.Biomes
             holoMesh = Fill(holoMesh ?? new Mesh());
         }
 
-        // Where the hologram stands: on the seal, or on the town while the town is seen.
+        // Where the hologram stands: on the settlement, whether its town, its seal or nothing of it is seen there.
         static void PlaceHologram(float far)
         {
             if (holoOf == null) return;
-            holoAt = Vector2.Lerp(holoOf.spot, holoOf.seen, holoOf.seal);
+            holoAt = holoOf.spot;
             signPx = Mathf.Max(height * Mathf.Lerp(signClose, signFar, Mathf.InverseLerp(140f, 400f, far)), 52f * Prefs.UIScale);
             if (nameOf == null) nameSize = new Vector2(holoOf.s.LabelCap.Length * 11f, 28f);                // until the interface has measured it
             holoHalf = nameSize.x * Prefs.UIScale / 2f / signPx;
@@ -510,7 +538,7 @@ namespace RimMandrake.Biomes
         static bool UnderHologram(Town t)
         {
             if (holoOf == null || t == holoOf || t.own) return false;
-            return InHologram(t.seen, Radius(t));
+            return InHologram(t.spot, Radius(t));
         }
 
         // A round thing on the screen, of this radius, in the way of the sign, the name or the beam.
@@ -541,7 +569,7 @@ namespace RimMandrake.Biomes
                     bool seal = t.seal > 0.4f;
                     if (!seal && (!t.built || townShare < 0.1f)) continue;                                     // nothing of it is seen here
                     float keep = (seal ? Radius(t) * (t.ring ? 1.25f : 1.03f) : townPx * 0.45f) + r * 0.85f;
-                    Vector2 d = p - (seal ? t.seen : t.spot);
+                    Vector2 d = p - t.spot;
                     if (d.x >= keep || d.x <= -keep || d.y >= keep || d.y <= -keep) continue;
                     float l = d.magnitude;
                     if (l >= keep - 0.5f) continue;
@@ -574,37 +602,6 @@ namespace RimMandrake.Biomes
             T.Add(at); T.Add(at + 1); T.Add(at + 2); T.Add(at); T.Add(at + 2); T.Add(at + 3);
         }
 
-        // Seals that would lie on each other step apart, as little as is needed, and each stays wholly on the planet. One that only comes over
-        // the rim pushes little, so nothing jumps while the globe turns.
-        static void Spread(float disc)
-        {
-            for (int round = 0; round < 40; round++)
-            {
-                bool calm = true;
-                for (int i = 0; i < shown.Count; i++)
-                    for (int j = 0; j < i; j++)
-                    {
-                        Town a = shown[j], b = shown[i];                                                   // a comes first: the player's own
-                        float want = (Radius(a) + Radius(b) + (a.ring || b.ring ? 0.56f : 0.34f) * sealPx) * Mathf.Min(a.near, b.near) * (a.built && b.built ? sealShare : 1f);
-                        Vector2 d = b.seen - a.seen;
-                        if (Mathf.Abs(d.x) >= want || Mathf.Abs(d.y) >= want) continue;
-                        float l = d.magnitude;
-                        if (l >= want - 0.25f) continue;
-                        d = l > 0.01f ? d / l : Vector2.up;
-                        float push = (want - l) / 2f;
-                        if (a.own) b.seen += d * (2f * push);
-                        else { a.seen -= d * push; b.seen += d * push; }
-                        calm = false;
-                    }
-                foreach (Town t in shown)
-                {
-                    float room = Mathf.Max(0f, disc - Radius(t) * 1.20f), l = t.seen.magnitude;
-                    if (l > room) t.seen *= room / l;
-                }
-                if (calm) return;
-            }
-        }
-
         // ---------------------------------------------------------------- the mouse
         static Town Under(PlanetLayer pl)
         {
@@ -616,13 +613,13 @@ namespace RimMandrake.Biomes
             float near = float.MaxValue;
             foreach (Town t in shown)
             {
-                float d = (t.seen - m).magnitude;
+                float d = (t.spot - m).magnitude;
                 if (t.seal > 0.4f && d < Radius(t) && d < near) { best = t; near = d; }
             }
             if (best != null) return best;
             PlanetTile tile = GenWorld.MouseTile();
             if (!tile.Valid || tile.Layer != pl) return null;
-            foreach (Town t in order) if (t.s.Tile == tile && t.near > 0.3f) return t;
+            foreach (Town t in order) if (t.s.Tile == tile && t.near > 0f && !t.under) return t;
             return null;
         }
 
@@ -634,7 +631,7 @@ namespace RimMandrake.Biomes
             GameFont font = Text.Font; TextAnchor anchor = Text.Anchor; Color was = GUI.color; bool wrap = Text.WordWrap;
             Text.Font = GameFont.Medium; Text.Anchor = TextAnchor.MiddleCenter; Text.WordWrap = false;
             if (nameOf != name) { nameOf = name; nameSize = Text.CalcSize(name); placedFor = Vector4.zero; }
-            Vector2 at = holoOf.s.ScreenPos() + (new Vector2(holoAt.x - holoOf.spot.x, holoOf.spot.y - holoAt.y) + new Vector2(nameShift, -NameAt * holoSide) * signPx) / Prefs.UIScale;
+            Vector2 at = holoOf.s.ScreenPos() + new Vector2(nameShift, -NameAt * holoSide) * signPx / Prefs.UIScale;
             var r = new Rect(at.x - nameSize.x / 2f - 12f, at.y - nameSize.y / 2f - 4f, nameSize.x + 24f, nameSize.y + 8f);
             float show = Mathf.SmoothStep(0f, 1f, holoShow);
             GUI.color = new Color(0f, 0f, 0f, 0.55f * show);
@@ -660,8 +657,8 @@ namespace RimMandrake.Biomes
                 Town t = order.Find(o => o.s.Tile.tileId == tile);
                 if (t == null) return "no settlement of ours on tile " + tile;
                 Rect r = ExpandableWorldObjectsUtility.ExpandedIconScreenRect(t.s);
-                return string.Format(CultureInfo.InvariantCulture, "x={0:0.0} y={1:0.0} size={2:0.0} seal={3:0.00} town={4:0.00} near={5:0.00} dark={6:0.00} name={7}",
-                    r.center.x * Prefs.UIScale, r.center.y * Prefs.UIScale, r.width * Prefs.UIScale, t.seal, t.built ? townShare : 0f, t.near, t.dark, t.s.LabelCap);
+                return string.Format(CultureInfo.InvariantCulture, "x={0:0.0} y={1:0.0} size={2:0.0} seal={3:0.00} town={4:0.00} near={5:0.00} dark={6:0.00} under={7} name={8}",
+                    r.center.x * Prefs.UIScale, r.center.y * Prefs.UIScale, r.width * Prefs.UIScale, t.seal, t.built ? townShare : 0f, t.near, t.dark, t.under ? 1 : 0, t.s.LabelCap);
             }
             else if (what == "find")
             {
@@ -684,6 +681,13 @@ namespace RimMandrake.Biomes
             return sb.ToString();
         }
 
+        /// <summary>For the live proof: which settlements have a seal in this view, by tile, with how strongly it is drawn and how wide it is in points of the
+        /// screen; before them whether one still comes or goes, and how wide the planet is.</summary>
+        public static string Standing() => string.Format(CultureInfo.InvariantCulture, "height={0:0.0} fading={1} planet={2:0}", RM_WorldZoom.Height, fading,
+                2f * focal / Mathf.Sqrt(Mathf.Max(1e-4f, RM_WorldZoom.Height * RM_WorldZoom.Height / (radius * radius) - 1f)))
+            + string.Concat(shown.Where(t => t.seal > 0.02f).OrderBy(t => t.s.Tile.tileId).Select(t => string.Format(CultureInfo.InvariantCulture, " {0}{1}:{2:0.00}:{3:0.0}",
+                t.s.Tile.tileId, t.own ? "own" : "", t.seal, 2f * Shape(t))));
+
         /// <summary>For the live proof: how many pairs of seals touch, how many hang over the rim of the planet, and how many signs of marked places lie on a seal.</summary>
         public static string Crowd()
         {
@@ -691,14 +695,14 @@ namespace RimMandrake.Biomes
             float rim = radius / Mathf.Max(radius, new Vector3(placedFor.x, placedFor.y, placedFor.z).magnitude), disc = focal * Mathf.Tan(Mathf.Asin(Mathf.Min(0.999f, rim)));
             for (int i = 0; i < shown.Count; i++)
             {
-                if (shown[i].near < 0.99f) continue;
-                if (shown[i].seen.magnitude + Radius(shown[i]) > disc + 1f) over++;
+                if (shown[i].seal < 0.5f) continue;
+                if (shown[i].spot.magnitude + Radius(shown[i]) * 0.5f > disc + 1f) over++;
                 for (int j = 0; j < i; j++)
-                    if (shown[j].near >= 0.99f && (shown[i].seen - shown[j].seen).magnitude < Radius(shown[i]) + Radius(shown[j]) - 1f) touch++;
+                    if (shown[j].seal >= 0.5f && (shown[i].spot - shown[j].spot).magnitude < Radius(shown[i]) + Radius(shown[j]) - 1f) touch++;
             }
             float scale = Prefs.UIScale;
             int covered = RM_PlaceSigns.Drawn.Count(r => shown.Any(t => t.seal > 0.4f
-                && (new Vector2(r.center.x * scale - Screen.width / 2f, Screen.height / 2f - r.center.y * scale) - t.seen).magnitude < Radius(t)));
+                && (new Vector2(r.center.x * scale - Screen.width / 2f, Screen.height / 2f - r.center.y * scale) - t.spot).magnitude < Radius(t)));
             return "seals=" + shown.Count + " touch=" + touch + " over=" + over + " signs=" + RM_PlaceSigns.Drawn.Count + " covered=" + covered;
         }
     }

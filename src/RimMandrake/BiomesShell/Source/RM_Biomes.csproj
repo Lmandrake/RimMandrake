@@ -54,6 +54,8 @@
     <Compile Include="RM_AsteroidLineKernel.cs" />
     <Compile Include="RM_AsteroidLine.cs" />
     <Compile Include="RM_WorldSettlements.cs" />
+    <Compile Include="RM_WorldZoomKernel.cs" />
+    <Compile Include="RM_WorldZoom.cs" />
     <Compile Include="RM_WorldAsteroids.cs" />
     <Compile Include="RM_WorldBelt.cs" />
     <Compile Include="RM_AsteroidBeltKernel.cs" />
