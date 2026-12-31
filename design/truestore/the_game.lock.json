@@ -423,6 +423,17 @@
    }
   },
   {
+   "statement": "The interface of the game looks like the helm of the Utinni: every window, button and bar is a panel of ancient ship controls, \"old and worn but not brown rusted\"; the rusty scavenger look and rusty buttons are out. [HISWORDS:839]",
+   "sources": {
+    "HISWORDS:839": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/ui_shell_spec.md:17.w1\", \"at\": \"2026-09-05T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I think the console should be more like the ancient ship controls than the rusty scavenger look. The whole UI should look like you are at the helm of the Utinni. So it can look old and worn but not brown rusted.\", \"subjects\": [\"art_and_look\", \"the_ship\"], \"about\": \"the screens look like the old, worn helm of the Utinni\", \"context\": \"He was speaking of the windows and buttons of the game.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Empire is the one military pursuer that escalates, and it searches from orbit. Its detection timer forces the ship off any open-sky tile in under one growing season. [CAMPAIGN:53-55]",
    "sources": {
     "CAMPAIGN:53-55": {
