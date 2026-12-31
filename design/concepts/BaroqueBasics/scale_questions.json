@@ -1,7 +1,7 @@
 {
  "asked": "2026-12-31",
  "line": "RIMMANDRAKE_THE_PAGE_THAT_SHOWS_HIM_THE_SCALE_OF_THE",
- "counted": "2026-12-31 10:51 PST",
+ "counted": "2026-12-31 11:03 PST",
  "answers": "answers.jsonl in the folder of the page; a key that is absent or empty is not answered, and a pick below is never his answer",
  "keys": {
   "done_<id>": "an example of the plain repaint: right | not",
@@ -1742,6 +1742,7 @@
     "AncientEnemyTerminal",
     "AncientExostriderRemains",
     "AncientGravEngine",
+    "AncientGravReactor",
     "AncientHatch",
     "AncientHermeticCrate",
     "AncientLamp",
@@ -1758,6 +1759,7 @@
     "AncientSmokeVent",
     "AncientTerminal",
     "AncientTerminal_Worshipful",
+    "AncientTerraformer",
     "AncientToxVent",
     "AncientTransportPod",
     "AncientUplink",
@@ -1777,6 +1779,7 @@
     "Harp",
     "Harpsichord",
     "InfiniteChemreactor",
+    "LifeSupportUnit",
     "MajorArchotechStructureStudiable",
     "MalfunctioningTransportPod",
     "MechCapsule",
@@ -1810,7 +1813,8 @@
     "VanometricPowerCell",
     "VoidMonolith",
     "VoidNode",
-    "VoidStructure"
+    "VoidStructure",
+    "WaspDroneTrap"
    ]
   }
  ],
