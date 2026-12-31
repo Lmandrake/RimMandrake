@@ -49,6 +49,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - Two things hold the red slime to its mountains. The clouds there are "semi-continual" and shield it "from the intense UV that destroys them otherwise". It also needs great heat "for their excessive metabolism, so they cannot survive past 1/2 the way towards the terminator due to temperature" (2026-12-29). That half is measured from the shore of the Scald, along the wind, so the Dew Horn stays red (his card of 2026-12-30). [HISANSWER:24] [SAID:3109]
 - The river of Warthorn begins on "a tremendously tall mountain with contagion on top", which explains the river (2026-12-30). It is the tallest mountain of the planet. [SAID:3118]
 - DELEGATED (2026-12-30; the user may change it): the tallest mountain is called Cloudthief. It is 5000 m high, about twice as high as any other peak, with dark shoulders at 2300 m, and people can climb it. It stands almost under the sun, where the ordinary peaks are dry: the ground wind blows toward that point, is heated there and rises, and only a top this high reaches the wet stream that the risen air feeds. [SAID:3118]
+- BUILT (2026-12-31): the ship can land on every tile of the Contagion and of the Forge. The game itself lets a ship land on mountains, but it refuses impassable mountains, which are 64 of the 504 tiles of the Contagion; Baroque Biomes opens those for a ship, and a switch in its Mod Settings turns that off. People on foot still cannot cross them, so there the ship is the only way in and out. [BOUNDARY:7]
 
 ## What a crew takes away
 
@@ -128,3 +129,4 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 | PLANTGROWTH | `old-designs:design/Jawa/worldbuilding/explosive_plant_growth_design.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
 | HISANSWER | `world/map_table/his_answers_2026-12-29.md` |
+| BOUNDARY | `design/specs/2026-12-31-land-on-peaks/boundary.md` |

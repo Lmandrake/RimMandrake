@@ -180,6 +180,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - At first the ship has no shield: "initially they have NO shield, then only modern weak ones around prized areas of the ship, then a larger modern one, then they begin to obtain ancient technology.. but the other may vary, it's a chose your own adventure type game" (2026-12-31). So the order may vary. [WORDS:5]
 - PROPOSED (the design of 2026-12-31; nothing in it is ruled): what each of the four shields stops, what it costs and how it fails, how a modern shield and the ancient one differ, and what each biome and the storm wall ask of them. `/home/mandrake/hansolo/concepts/ShipShields/DESIGN.md`; six questions wait for him in `QUESTIONS.md` beside it. [DESIGN:1-3]
 - "Slow pressing things move through all shields", the crew too (2026-09-02). A modern Atmospheric Shield handles air, gas and vacuum, and lets water and Jawas through. Only the ancient, Rakatan one also holds back the sea, so a clan without it still needs a sealed hull on a sea floor (card of 2026-12-31). [WORDS:7-11]
+- BUILT (2026-12-31): the ship can land on every tile of the Contagion and of the Forge. The game itself lets a ship land on mountains, but it refuses impassable mountains, which are 64 of the 504 tiles of the Contagion; Baroque Biomes opens those for a ship, and a switch in its Mod Settings turns that off. People on foot still cannot cross them, so there the ship is the only way in and out. [BOUNDARY:7]
 
 ## The sister ship
 
@@ -227,3 +228,4 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 | STEAM | `/home/mandrake/hansolo/concepts/FlowWorks/STEAM.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/ShipShields/WORDS.md` |
 | DESIGN | `/home/mandrake/hansolo/concepts/ShipShields/DESIGN.md` |
+| BOUNDARY | `design/specs/2026-12-31-land-on-peaks/boundary.md` |

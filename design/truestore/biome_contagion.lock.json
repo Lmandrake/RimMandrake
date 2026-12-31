@@ -657,6 +657,17 @@
    }
   },
   {
+   "statement": "BUILT (2026-12-31): the ship can land on every tile of the Contagion and of the Forge. The game itself lets a ship land on mountains, but it refuses impassable mountains, which are 64 of the 504 tiles of the Contagion; Baroque Biomes opens those for a ship, and a switch in its Mod Settings turns that off. People on foot still cannot cross them, so there the ship is the only way in and out. [BOUNDARY:7]",
+   "sources": {
+    "BOUNDARY:7": {
+     "file": "design/specs/2026-12-31-land-on-peaks/boundary.md",
+     "text": [
+      "The user, 2026-12-31: \"We should ensure we can land on the mountains where the contagion the forge dwell. Is that a setting we simply specify? Or will the game"
+     ]
+    }
+   }
+  },
+  {
    "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, a changed body. Whatever changed leaves with the crew. [VISIT:24]",
    "sources": {
     "VISIT:24": {
