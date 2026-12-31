@@ -1,17 +1,17 @@
 {
  "all_switches": [
   {
-   "act": "ct_001467",
-   "at_pacific": "2026-12-31 09:56:27 AM PST",
+   "act": "ct_001468",
+   "at_pacific": "2026-12-31 09:57:19 AM PST",
    "date": "2026-12-31",
    "layer": "control",
-   "said": "Please pass the Droidworks briefing to CODEX along with your concept for the interface [...] Then Use Codex at the Astra level for this.",
+   "said": "PleasE ONLY use Codex for art, ok? It's really low.",
    "scope": "all",
    "until": 1799343000.0,
-   "why": "his order: one design job on Codex Astra (the Droids window); set back to art only when the job has started"
+   "why": "art only again: the one design job of his order of 9:54 AM Dec 31 has started; the week reads 100% since his larger plan"
   }
  ],
- "last_act_at": 1798739787.5606754,
+ "last_act_at": 1798739839.6789541,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -47,10 +47,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1467,
+ "rev": 1468,
  "schema": 1,
- "sent_at": 1798739816.428414,
- "sent_at_utc": "2026-12-31T17:56:56Z",
+ "sent_at": 1798740717.037995,
+ "sent_at_utc": "2026-12-31T18:11:57Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -867,15 +867,15 @@
  "source_host": "Archmagi",
  "switches": [
   {
-   "act": "ct_001467",
-   "at_pacific": "2026-12-31 09:56:27 AM PST",
+   "act": "ct_001468",
+   "at_pacific": "2026-12-31 09:57:19 AM PST",
    "date": "2026-12-31",
-   "extra": "{\"provider\": \"codex\", \"except_kind\": [\"art\", \"design\"], \"temporary_stop\": {\"what\": \"new starts on all\", \"why\": \"his order: one design job on Codex Astra (the Droids window); set back to art only when the job has started\", \"expected_end\": \"2027-01-07 09:30\", \"expected_end_at\": 1799343000.0, \"ages_out_at\": 1799343000.0, \"started_at\": 1798739787.5606754, \"stated_by\": \"user\", \"owner_words\": \"Please pass the Droidworks briefing to CODEX along with your concept for the interface [...] Then Use Codex at the Astra level for this.\", \"targets\": [\"all\"], \"missing\": [\"what\"]}}",
+   "extra": "{\"provider\": \"codex\", \"except_kind\": [\"art\"], \"temporary_stop\": {\"what\": \"new starts on all\", \"why\": \"art only again: the one design job of his order of 9:54 AM Dec 31 has started; the week reads 100% since his larger plan\", \"expected_end\": \"2027-01-07 09:30\", \"expected_end_at\": 1799343000.0, \"ages_out_at\": 1799343000.0, \"started_at\": 1798739839.6789541, \"stated_by\": \"user\", \"owner_words\": \"PleasE ONLY use Codex for art, ok? It's really low.\", \"targets\": [\"all\"], \"missing\": [\"what\"]}}",
    "layer": "control",
-   "said": "Please pass the Droidworks briefing to CODEX along with your concept for the interface [...] Then Use Codex at the Astra level for this.",
+   "said": "PleasE ONLY use Codex for art, ok? It's really low.",
    "scope": "all",
    "until": 1799343000.0,
-   "why": "his order: one design job on Codex Astra (the Droids window); set back to art only when the job has started"
+   "why": "art only again: the one design job of his order of 9:54 AM Dec 31 has started; the week reads 100% since his larger plan"
   },
   {
    "act": "ct_001466",
