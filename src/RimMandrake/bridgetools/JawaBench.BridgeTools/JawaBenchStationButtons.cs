@@ -52,6 +52,7 @@ namespace JawaBench.BridgeTools
             string why = Core.Parse(field, out List<Core.Button> buttons, out int[] at);
             if (why != null) return why;
             if (buttons.Count == 0) return null;
+            if (at != null && !new IntVec3(at[0], 0, at[1]).InBounds(map)) return "the named object of this station lies outside the map";
             foreach (Core.Button b in buttons)
                 foreach (Core.Step s in b.Steps)
                 {
@@ -60,6 +61,7 @@ namespace JawaBench.BridgeTools
                     {
                         Act act = FindAct(s.Name, out bad);
                         if (act != null) bad = PlaceFault(act.Name, TypeOf(act), s);
+                        if (act != null && bad == null) bad = Runnable(act, TypeOf(act), out _, out _);
                     }
                     else if (s.Kind == Core.Kind.Press) bad = FindCommand(map, s, out string none) == null ? none : null;
                     else if (s.Kind == Core.Kind.Setting && !FindSetting(s.Name, s.Value, out _, out _, out _, out string not)) bad = not;
@@ -110,6 +112,14 @@ namespace JawaBench.BridgeTools
 
         private static string PlaceFault(string name, DebugActionType type, Core.Step s) => Core.PlaceFault(name, type == DebugActionType.ToolWorld,
             type == DebugActionType.ToolMap || type == DebugActionType.ToolMapForPawns, s.HasCell);
+
+        private static string Runnable(Act act, DebugActionType type, out Action go, out Action<Pawn> goPawn)
+        {
+            bool onPawns = type == DebugActionType.ToolMapForPawns;
+            go = act.Node != null ? act.Node.action : act.Method.GetParameters().Length == 0 ? (Action)(() => act.Method.Invoke(null, null)) : null;
+            goPawn = act.Node != null ? act.Node.pawnAction : act.Method.GetParameters().Length == 1 ? (Action<Pawn>)(p => act.Method.Invoke(null, new object[] { p })) : null;
+            return (onPawns ? goPawn == null : go == null) ? "'" + act.Name + "' cannot be run from a button" : null;
+        }
 
         private static bool IsMenu(MethodInfo m) => m.ReturnType == typeof(List<DebugActionNode>) || m.ReturnType == typeof(DebugActionNode);
 
@@ -206,9 +216,8 @@ namespace JawaBench.BridgeTools
             bool onPawns = type == DebugActionType.ToolMapForPawns;
             string misplaced = PlaceFault(act.Name, type, s);
             if (misplaced != null) return misplaced;
-            Action go = act.Node != null ? act.Node.action : act.Method.GetParameters().Length == 0 ? (Action)(() => act.Method.Invoke(null, null)) : null;
-            Action<Pawn> goPawn = act.Node != null ? act.Node.pawnAction : act.Method.GetParameters().Length == 1 ? (Action<Pawn>)(p => act.Method.Invoke(null, new object[] { p })) : null;
-            if (onPawns ? goPawn == null : go == null) return "'" + act.Name + "' cannot be run from a button";
+            string unrunnable = Runnable(act, type, out Action go, out Action<Pawn> goPawn);
+            if (unrunnable != null) return unrunnable;
             IntVec3 cell = new IntVec3(s.X, 0, s.Z);
             try
             {

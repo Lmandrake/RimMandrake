@@ -70,6 +70,8 @@ WIRING = [
     (RESET, "what comes while the reset runs goes too", r"Place\(k, map, pic, gaps\)[\s\S]*Clear\(map, pic\)[\s\S]*Sky\(map, pic\)", True),
     (RESET, "what a mod keeps to itself is copied, never torn from it", r"Limbo\(", True),
     (BUTTONS, "a tool without its place is refused when the sign is placed", r"string Bind\([\s\S]*?bad = PlaceFault\(act\.Name, TypeOf\(act\), s\);[\s\S]*?label\.Buttons = buttons;[\s\S]*Core\.PlaceFault\(", True),
+    (BUTTONS, "an action that cannot run from a button is refused when the sign is placed", r"string Bind\([\s\S]*?Runnable\(act, TypeOf\(act\),[\s\S]*?label\.Buttons = buttons;[\s\S]*string Runnable\([\s\S]*goPawn == null : go == null", True),
+    (BUTTONS, "a place outside the map is refused when the sign is placed", r"string Bind\([\s\S]*?at\[0\], 0, at\[1\]\)\.InBounds\(map\)[\s\S]*?s\.X, 0, s\.Z\)\.InBounds\(map\)[\s\S]*?s\.X2, 0, s\.Z2\)\.InBounds\(map\)[\s\S]*?label\.Buttons = buttons;", True),
     (BUTTONS, "the place of an action is set before it runs", r"if \(s\.HasCell\) _cell = cell;\s*if \(!onPawns\) go\(\);[\s\S]{0,400}goPawn\(p\)", True),
     (BUTTONS, "a reset puts its station's settings back", r"else\s*\{\s*SettingsBack\(station\);\s*why = JawaBenchStationReset\.Restore", True),
     (BUTTONS, "a changed setting is remembered by its own name", r"Before\.Keep\(station, field\.DeclaringType\.FullName \+ \"\.\" \+ field\.Name,", True),
@@ -93,6 +95,8 @@ def t_a_wrong_button_is_refused_when_the_sign_is_placed():
                 "a_tool_without_its_place_is_refused",
                 "a_world_tool_is_refused",
                 "a tool without its place is refused when the sign is placed",
+                "an action that cannot run from a button is refused when the sign is placed",
+                "a place outside the map is refused when the sign is placed",
                 "every name is looked up when the sign is placed",
                 "the button of a thing is looked up when the sign is placed")
 
