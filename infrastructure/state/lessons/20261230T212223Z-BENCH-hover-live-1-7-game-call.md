@@ -1,1 +1,3 @@
 To hover in a live 1.7 game, call jawa/static_call UnityEngine.InputSystem.InputSystem QueueMouseMove x,y (y from the bottom): a WM_MOUSEMOVE does not hold, because the game parks its mouse at -1,-1 while the real pointer is elsewhere. To click, post WM_MBUTTONDOWN, WM_LBUTTONDOWN, WM_LBUTTONUP (wParam 0x10), WM_MBUTTONUP: a release with no other button down parks the mouse before the click is heard.
+
+For a right click, post WM_RBUTTONDOWN alone, read rimworld/get_ui_state (floatMenuOpen), then post WM_RBUTTONUP: down and up together read as doing nothing, because the mouse is parked on the release and the menu of orders closes (prove_station_posts.py).
