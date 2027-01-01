@@ -63,8 +63,8 @@
 #    /tmp is tmpfs: its pages are charged to the seat as shmem and outlive the
 #    writer, which is how six seats died between 10-01 and 10-08. ext4 page cache is
 #    reclaimable. Loose entries are aged out after 72 h by scratch_reap.py's seat
-#    TMPDIR backstop; the 3-day age of claude-seat-tmp.conf (systemd-tmpfiles,
-#    installed below) counts atime, which walks keep fresh, so it rarely fires.
+#    TMPDIR backstop; claude-seat-tmp.conf (systemd-tmpfiles, installed below)
+#    ages only the background-task output files, after 2 days.
 #    Each launcher holds a shared flock on its seat dir, which tmpfiles honours.
 # 3. Terminal reset. No `exec`: when Claude exits for ANY reason (kill -9 and OOM
 #    included) this script turns mouse tracking, bracketed paste and the alt screen
@@ -214,10 +214,10 @@ TMPFILES_DST="${XDG_CONFIG_HOME:-$HOME/.config}/user-tmpfiles.d/claude-seat-tmp.
 if [ -f "$TMPFILES_SRC" ] && ! cmp -s "$TMPFILES_SRC" "$TMPFILES_DST" 2>/dev/null; then
   mkdir -p "$(dirname "$TMPFILES_DST")" && cp "$TMPFILES_SRC" "$TMPFILES_DST"
 fi
-# The user clean timer ships disabled on this distro; without it nothing ages out.
+# The user clean timer ships disabled on this distro; without it task output files do not age out.
 systemctl --user is-enabled -q systemd-tmpfiles-clean.timer 2>/dev/null ||
   systemctl --user enable --now -q systemd-tmpfiles-clean.timer 2>/dev/null ||
-  red "!!! claude_bounded: could not enable systemd-tmpfiles-clean.timer — ~/.seat-tmp will not age out."
+  red "!!! claude_bounded: could not enable systemd-tmpfiles-clean.timer — background-task output files will not age out."
 SEAT_TMP="$SEAT_TMP_ROOT/$SEAT"
 if mkdir -p -m 0700 "$SEAT_TMP_ROOT" "$SEAT_TMP" && chmod 0700 "$SEAT_TMP_ROOT" "$SEAT_TMP" &&
    exec 9<"$SEAT_TMP" && flock -s -n 9; then
