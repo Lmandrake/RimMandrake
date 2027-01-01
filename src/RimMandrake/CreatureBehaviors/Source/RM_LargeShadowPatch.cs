@@ -11,7 +11,8 @@ namespace RimMandrake.CreatureBehaviors
     /// of its picture, and a flier one dot of 0.75 square: under a beast of ten squares that is a small grey box above its back,
     /// and a dot beside it in the air. Here the shadow comes from the picture itself: it lies at the feet, as wide as they stand,
     /// and under the whole body in flight, so a size that a def changes needs no new shadow numbers.
-    /// A creature that floats (RM_FloatExtension) has its own shadow (RM_Floating.cs). A race with specialShadowData keeps it.
+    /// A creature that hangs aloft has the floating shadow (RM_Floating.cs); a floater that stands on the ground, by the switch or
+    /// stranded, has this one. A race with specialShadowData keeps it.
     /// </summary>
     [StaticConstructorOnStartup]
     public static class RM_LargeShadowPatch
@@ -41,7 +42,7 @@ namespace RimMandrake.CreatureBehaviors
             Pawn pawn = ___pawn;
             if (!RM_CreatureBehaviorsSettings.largeShadowEnabled || !pawn.Spawned || pawn.RaceProps.Humanlike) return true;
             Graphic body = pawn.Drawer.renderer.BodyGraphic;
-            if (body == null || body.drawSize.x < RM_LargeShadowMath.Least || RM_Floating.Floats(pawn.def)
+            if (body == null || body.drawSize.x < RM_LargeShadowMath.Least || RM_Floating.OwnsShadow(pawn)
                 || pawn.def.race.specialShadowData != null) return true;
             bool flying = pawn.Flying;
             // The game's own cases with no shadow.

@@ -619,7 +619,8 @@ namespace RimMandrake.CreatureBehaviors
 
         /// <summary>Group header (click to collapse), then the "Used by" line and effect scope, then a reset button. Returns
         /// whether the controls should draw. A search matches the group title or any of its setting names.</summary>
-        private static bool Group(Listing_Standard list, string title, string[] names, string[] keywords, RimMandrake.Shared.SettingScope scope = RimMandrake.Shared.SettingScope.Now)
+        private static bool Group(Listing_Standard list, string title, string[] names, string[] keywords, RimMandrake.Shared.SettingScope scope = RimMandrake.Shared.SettingScope.Now,
+            string noDefs = "Used by: a map-wide message, no creature def")
         {
             bool searching = !string.IsNullOrWhiteSpace(searchQuery);
             if (searching)
@@ -637,7 +638,7 @@ namespace RimMandrake.CreatureBehaviors
             Text.Font = GameFont.Small;
             if (!open) return false;
             List<string> users = UsedBy(keywords);
-            string who = keywords.Length == 0 ? "Used by: a map-wide message, no creature def"
+            string who = keywords.Length == 0 ? noDefs
                        : users.Count == 0 ? "Used by: no loaded def uses this right now"
                        : "Used by " + users.Count + " loaded def" + (users.Count == 1 ? "" : "s") + " (hover to list)";
             // Scope AUDITED per group against the source (2026-10-10): every setting is read where it acts, on a tick, a job or an
@@ -1449,7 +1450,7 @@ namespace RimMandrake.CreatureBehaviors
                 }
                 list.GapLine();
             }
-            if (Group(list, "Shadows of large beasts", new[] { "largeShadowEnabled" }, new string[0]))
+            if (Group(list, "Shadows of large beasts", new[] { "largeShadowEnabled" }, new string[0], noDefs: "Used by: any animal drawn 4.9 squares or more"))
             {
                 list.CheckboxLabeled("A large beast's shadow lies at its feet", ref largeShadowEnabled,
                     "An animal larger than a thrumbo casts a soft shadow as wide as its feet stand, and a large flier casts one under its "

@@ -4,6 +4,8 @@
      same medium and a reason, each floater of that list carries it, and nothing the list leaves out does. A list or a scan
      that finds nothing fails.
   2. THE MOTION (C#): CreatureBehaviors/Source/SelfTestFloat/Program.cs over the production RM_FloatMotionMath.cs.
+  3. THE SHADOW OF LARGE BEASTS (source): it gives way only where the floating code draws the shadow, and its settings group
+     does not call itself a message.
 Not covered: the Harmony hooks, the shadow picture and the click. They need the game.
 
     python3 src/RimMandrake/Utils/selftest_float_motion.py
@@ -139,9 +141,40 @@ def check_gait(root=REPO):
     return bool(faults)
 
 
+def check_large_shadow(root=REPO):
+    """A large floater that the floating code does not draw (switch off, stranded water floater) keeps the large shadow."""
+    source = os.path.join(root, "src", "RimMandrake", "CreatureBehaviors", "Source")
+
+    def read(name):
+        with open(os.path.join(source, name), encoding="utf-8") as fh:
+            return _strip_cs_comments(fh.read())
+
+    floating, large, mod = read("RM_Floating.cs"), read("RM_LargeShadowPatch.cs"), read("RM_CreatureBehaviorsMod.cs")
+    prefix = _cs_method_body(large, "Prefix")
+    decider = _cs_method_body(floating, "ShadowState")
+    faults = []
+    if "RM_Floating.OwnsShadow(pawn)" not in prefix or "RM_Floating.Floats(" in prefix:
+        faults.append("RM_LargeShadowPatch.Prefix gives way by the race, not by whether the floating code draws this shadow")
+    if not (re.search(r"\bTryExt\s*\(", decider) and re.search(r"\baloft\s*>\s*0f", decider)):
+        faults.append("RM_Floating.ShadowState does not ask both the float switch (TryExt) and aloft > 0")
+    if not (re.search(r"OwnsShadow\s*\(\s*Pawn pawn\s*\)\s*=>\s*ShadowState\(pawn,[^;]*!=\s*null", floating)
+            and "ShadowState(" in _cs_method_body(floating, "ShadowPrefix")):
+        faults.append("RM_Floating.OwnsShadow and ShadowPrefix do not share the one decider ShadowState")
+    call = re.search(r'Group\(list, "Shadows of large beasts",[^\n]*', mod)
+    who = re.search(r'noDefs:\s*"([^"]*)"', call.group(0)) if call else None
+    if not who or "message" in who.group(1) or not re.search(r"keywords\.Length == 0 \? noDefs\b", _cs_method_body(mod, "Group")):
+        faults.append("the settings group of the large shadows says it is used by a message")
+    for f in faults:
+        print("FAIL  " + f)
+    if not faults:
+        print("PASS  large shadows: give way only to a drawn floating shadow; the settings group names its animals")
+    return bool(faults)
+
+
 def main():
     bad = check_list()
     bad = check_gait() or bad
+    bad = check_large_shadow() or bad
     rc, rec = winbuild.stage_build(CSPROJ, stage_name="CreatureBehaviorsFloatSelfTest",
                                    extra_dirs=[os.path.join(REPO, "src", "RimMandrake", "CreatureBehaviors", "Source")])
     if rc:

@@ -152,6 +152,18 @@ namespace RimMandrake.CreatureBehaviors
             return ext != null && RM_CreatureBehaviorsSettings.floatEnabled;
         }
 
+        /// <summary>The one decider of whose shadow a standing pawn has: null when this code does not draw it (not a floater, the
+        /// switch off, not spawned, a water floater stranded on land).</summary>
+        private static State ShadowState(Pawn pawn, out RM_FloatExtension ext)
+        {
+            if (!TryExt(pawn, out ext) || !pawn.Spawned) return null;
+            State s = Now(pawn, ext, pawn.Map, pawn.Position);
+            return s.aloft > 0f ? s : null;
+        }
+
+        /// <summary>For RM_LargeShadowPatch, which gives way only to a shadow that this code draws.</summary>
+        internal static bool OwnsShadow(Pawn pawn) => ShadowState(pawn, out _) != null;
+
         private static State Now(Pawn pawn, RM_FloatExtension ext, Map map, IntVec3 cell)
         {
             State s = states.GetValue(pawn, NewState);
@@ -243,9 +255,8 @@ namespace RimMandrake.CreatureBehaviors
         [HarmonyPriority(Priority.Last)]
         public static bool ShadowPrefix(Pawn ___pawn, Vector3 drawLoc)
         {
-            if (!TryExt(___pawn, out RM_FloatExtension ext) || !___pawn.Spawned) return true;
-            State s = Now(___pawn, ext, ___pawn.Map, ___pawn.Position);
-            if (s.aloft <= 0f) return true;   // a water floater stranded on land: an animal like any other
+            State s = ShadowState(___pawn, out RM_FloatExtension ext);
+            if (s == null) return true;   // an animal like any other
             DrawShadow(___pawn, ext, s, drawLoc, ___pawn.Map, ___pawn.Position);
             return false;
         }
