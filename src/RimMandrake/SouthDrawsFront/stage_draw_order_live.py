@@ -124,7 +124,7 @@ def ids(reply):
 
 class Stage:
     def __init__(self, g, x0, z0):
-        self.g, self.x0, self.z0, self.code, self.said = g, x0, z0, 0, []
+        self.g, self.x0, self.z0, self.code, self.said, self.judged = g, x0, z0, 0, [], 0
 
     def note(self, r, what, ok=None):
         if not (r.get("success", True) if ok is None else ok):
@@ -159,6 +159,7 @@ class Stage:
         g.call("rimworld/set_camera_zoom", rootSize=max(w * 0.4, h * 0.62, 12))
         time.sleep(1)           # wait-for: the frames that bring the new view
         code, lines = P.judge(P.read(g.static), need)
+        self.judged += 1
         print("%s: %s\n   %s" % (name, ["HOLDS", "FAILS", "UNMEASURED"][code], "\n   ".join(lines)))
         self.code = 1 if 1 in (self.code, code) else max(self.code, code)
         if not pictures:
@@ -316,6 +317,9 @@ def main():
         return 0
     for name in a.scenes.split(","):
         SCENES[name](s, out, not a.no_pictures)
+    if not s.judged:
+        print("UNMEASURED no scene was judged")
+        return 2
     return s.code
 
 

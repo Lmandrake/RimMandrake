@@ -540,10 +540,10 @@ def built_mod_check():
     of_game = "../ludeon.rimworld.anomaly/textures/Things/C/Mass/"
     mass["pics"] = [dict(key="things/c/mass/large/massc", file=os.path.normpath(picture(of_game + "Large/MassC", (20, 30, 107, 99))), mask=None)]
     picture(of_game + "Outline_Large/MassC_Outline", (20, 30, 107, 99), (0, 0, 0))
-    of_stuff = {**thing("core", "Bench", "south"), "stuff": True}
+    of_stuff = {**thing("core", "Workbench", "south"), "stuff": True}
     half_stuff = {**thing("core", "Bed", "south", mask=True), "stuff": True, "shader": "CutoutComplex"}
     set_up(thing("core", "Stool", "south", mask=True), thing("biotech", "Crib", "north"), mass, of_stuff, half_stuff)
-    for rel, size in (("B/Stool_south", 640), ("B/Stool_southm", 512), ("B/Crib_north", 640), ("C/Mass/Large/MassC", 640), ("B/Bench_south", 640), ("B/Bed_south", 640)):
+    for rel, size in (("B/Stool_south", 640), ("B/Stool_southm", 512), ("B/Crib_north", 640), ("C/Mass/Large/MassC", 640), ("B/Workbench_south", 640), ("B/Bed_south", 640)):
         p = V.WORK / "passed/Things" / (rel + ".png")
         p.parent.mkdir(parents=True, exist_ok=True)
         im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
@@ -562,19 +562,22 @@ def built_mod_check():
                 points[str(dst.relative_to(mod_))] = np.asarray(im.convert("RGBA")).astype(float)
         return {}
     (ROOM / "none_dropped.txt").write_text("")
-    was = M.ours, M.put_in, M.DROPPED, M.PUT_RIGHT, M.ALSO, M.TINTED
+    was = M.ours, M.put_in, M.DROPPED, M.PUT_RIGHT, M.ALSO, M.TINTED, M.asked_by_the_game
     M.ours, M.put_in, M.DROPPED = set, put_in, ROOM / "none_dropped.txt"
+    # the defs of the game, stood in for: one def spells its picture with other letters than the file has
+    M.asked_by_the_game = lambda: M.asked(["<graphicData><texPath>Things/B/WorkBench</texPath></graphicData>"])
     M.PUT_RIGHT = {"things/b/stool_south": (0, 0, .5, 1)}
     M.ALSO = {"things/b/crib_north": [("_south", None, 1)]}
     M.TINTED = {"things/b/crib_north"}
     try:
         M.build(mod, ROOM / "left_out.txt")
     finally:
-        M.ours, M.put_in, M.DROPPED, M.PUT_RIGHT, M.ALSO, M.TINTED = was
+        M.ours, M.put_in, M.DROPPED, M.PUT_RIGHT, M.ALSO, M.TINTED, M.asked_by_the_game = was
     check("the build puts a picture of the game into Textures and one of an expansion into that expansion's folder",
           set(got) == {"Textures/Things/B/Stool_south.png", "Textures/Things/B/Stool_southm.png", "Biotech/Textures/Things/B/Crib_north.png", "Biotech/Textures/Things/B/Crib_south.png",
                        "Anomaly/Textures/Things/C/Mass/Large/MassC.png", "Anomaly/Textures/Things/C/Mass/Outline_Large/MassC_Outline.png",
-                       "Biotech/Textures/Things/B/Crib_northm.png", "Textures/Things/B/Bench_south.png", "Textures/Things/B/Bed_south.png", "Textures/Things/B/Bed_southm.png"}, str(sorted(got)))
+                       "Biotech/Textures/Things/B/Crib_northm.png", "Textures/Things/B/WorkBench_south.png", "Textures/Things/B/Bed_south.png", "Textures/Things/B/Bed_southm.png"}, str(sorted(got)))
+    check("the build writes each picture with the letters of the def", "Textures/Things/B/WorkBench_south.png" in got, str(sorted(got)))
     none = np.zeros((8, 8, 4))
 
     def mean(rel, x0, x1):          # the mean colour of a band of the painted square, x0 to x1 as parts of the canvas
@@ -582,7 +585,7 @@ def built_mod_check():
         h, w = a.shape[:2]
         return a[int(h * .35):int(h * .65), int(w * x0):int(w * x1), :3].mean((0, 1))
     pale, brown = 180 * M.NEAR, (200, 150, 90)          # 180: the grey of the game's picture
-    bench = mean("Bench_south.png", .3, .7)
+    bench = mean("WorkBench_south.png", .3, .7)
     check("the build gives a thing of a material the colour of the game's picture", abs(bench - pale).max() <= 6, str(bench))
     left, right = mean("Bed_south.png", .3, .45), mean("Bed_south.png", .55, .7)
     check("the build colours a masked material where its mask says and nowhere else", abs(left - brown).max() <= 6 and abs(right - pale).max() <= 6, "%s %s" % (left, right))

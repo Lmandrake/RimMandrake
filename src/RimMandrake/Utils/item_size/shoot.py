@@ -6,7 +6,8 @@
 Needs the game up with Repaint and RM_ItemSizeTest (make_test_mod.py) loaded, and its bridge held by the caller. It makes a new
 map, lays five grounds with the same kind of dressing (plants, stone chunks, a wall, a table, three people), and takes each ground by
 day, under a roof by day, and at night. In each of these 15 places it takes 7 scenes with the 7 items, each item at another size in
-each scene, and one scene with no item. A scene is taken off screen at 38 pixels a square (the default zoom in his window), at 23 (his
+each scene, and one scene with no item. A scene whose items did not all land gets no picture and no
+manifest row, and the run exits 1. A scene is taken off screen at 38 pixels a square (the default zoom in his window), at 23 (his
 far zoom there; the default zoom on a 1080p screen) and at 14 (the far zoom on a 1080p screen). manifest.json holds the truth.
 """
 import argparse
@@ -91,6 +92,11 @@ def page_plan(seed=7):
     return out
 
 
+def take_away(g, ox, oz, items):
+    """The items of one scene off the map, before the next scene."""
+    g.call("jawa/destroy_batch", rects=";".join("%d,%d,1,1" % (ox + i["at"][0], oz + i["at"][1]) for i in items), categories="Item")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--game", required=True)
@@ -109,7 +115,7 @@ def main():
     noon = g.call("jawa/time_clock")["ticksGame"]
     todo = page_plan() if a.page else plan()
     shots = {38: (0, 0) + VIEW} if a.page else SHOTS
-    rows = []
+    rows, faults = [], 0
     for ground, (ox, oz) in PLACES.items():
         wall, table, chunks, plants, people = todo[ground]["dress"]
         say("%s: %s" % (ground, brief(g.call("jawa/set_terrain_batch", ops="%s:%d,%d,%d,%d" % (GROUNDS[ground], ox - 3, oz - 3, VIEW[0] + 5, VIEW[1] + 5), clearOverlays=True, _timeout=280))))
@@ -133,7 +139,10 @@ def main():
                 if s["items"]:
                     r = g.call("jawa/spawn_batch", ops=";".join("%s:%d,%d" % (def_name(i["item"], i["feet"]), ox + i["at"][0], oz + i["at"][1]) for i in s["items"]))
                     if r.get("spawned", r.get("placed")) not in (len(s["items"]), None) or not r.get("success"):
-                        say("  SPAWN FAULT %s" % json.dumps(r)[:400])
+                        say("  SPAWN FAULT, scene left out %s" % json.dumps(r)[:400])
+                        faults += 1
+                        take_away(g, ox, oz, s["items"])
+                        continue
                 for ppc, (x, z, w, h) in shots.items():
                     name = "%s_%s_%d_%d.png" % (ground.replace(" ", ""), light, s["n"], ppc)
                     r = g.call("jawa/artboard_capture", x=ox + x, z=oz + z, w=w, h=h, ppc=ppc, frames=3, path=win(out) + "\\" + name, _timeout=120)
@@ -144,11 +153,13 @@ def main():
                                  "items": [{"item": i["item"], "feet": i["feet"], "px": i["feet"] * 1.15 / 1.75 * .3048 * ppc,
                                             "u": (i["at"][0] - x + .5) * ppc, "v": (z + h - i["at"][1] - .5) * ppc} for i in s["items"]]})
                 if s["items"]:
-                    g.call("jawa/destroy_batch", rects=";".join("%d,%d,1,1" % (ox + i["at"][0], oz + i["at"][1]) for i in s["items"]), categories="Item")
+                    take_away(g, ox, oz, s["items"])
         (out / "manifest.json").write_text(json.dumps(rows, indent=1))
         say("%s done: %d pictures" % (light, len(rows)))
     say("first exception: %s" % json.dumps(g.call("jawa/first_exception", action="read"))[:600])
-    return 0
+    if faults:
+        say("%d scene(s) left out: their items did not all land" % faults)
+    return 1 if faults else 0
 
 
 if __name__ == "__main__":

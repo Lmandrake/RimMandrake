@@ -63,6 +63,17 @@ def t_a_glow_counts_in_the_dark():
     assert glow > 1.3 * plain, (plain, glow)
 
 
+def t_a_glowing_item_is_drawn_no_larger_than_its_glow_needs():
+    red = bar((150, 60, 50), .3)
+    # at .4 feet the glow stands out as it is: the reading at true size counts the glow
+    assert N.feet_to_draw(red, .4, glows=True)[0] == .4 < N.feet_to_draw(red, .4)[0]
+    # at .2 feet it grows until it is seen: the readings in steps count the glow too
+    feet = N.feet_to_draw(red, .2, glows=True)[0]
+    assert .2 < feet < N.feet_to_draw(red, .2)[0] and feet < N.FLOOR, feet
+    assert min(N.seen_numbers(red, feet, glows=True).values()) >= N.SEEN, "at the size that it gives, the glow is not yet seen"
+    assert min(N.seen_numbers(red, feet - N.STEP, glows=True).values()) < N.SEEN, "a smaller size was enough"
+
+
 def t_the_number_grows_in_step_with_the_length():
     a, b = (min(N.seen_numbers(BOOK, f).values()) for f in (1.0, 2.0))
     assert abs(b / a - 2) < .1, (a, b)
