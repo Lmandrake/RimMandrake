@@ -108,6 +108,12 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - A sledge is in: "a sledge makes a great deal of sense". Rollers "seem like a pain in the butt (but I'm open to hearing your ideas)". Pack animals pull a load and never carry it: "they can't carry, just pull"; this ability "belongs in Gimme a Hand", not in Utility Creatures. (2026-12-31) [SAID:3709]
 - A small colony simply does not move huge things, and that is accepted: "You rarely NEED to move something really big. You still have all the vanilla ways of handling things. You can just butcher in place if you have to rather than drag a muffalo back." (2026-12-31) [SAID:3709]
 - The mod is named Gimme A Hand, "kin to Gimme Some Slack". It is why a strong droid is useful "other than 'they have a big inventory'", and the Small Things mod needs it "to help them carry normal stuff". (2026-12-31) [SAID:3706]
+- Masses are realistic everywhere, for goods, ore, stone, metal, wood and materials too, and a built thing weighs about what went into it: "All your picks except we do want realistic masses everywhere." (2026-12-31) [SAID:3717]
+- A friend who is shot down is always brought in: mass sets the pace, one person can always move one living person, and the ground does him no harm. He took this pick of the six cards: "All your picks". (2026-12-31) [SAID:3717]
+- Enemies and heavy loads: thieves carry by the same rule of mass and strength and break nothing free; rival scavengers break machines free on sites that nobody holds. He took this pick of the six cards: "All your picks". (2026-12-31) [SAID:3717]
+- A loose wall section gives cover where it lies, like a stone chunk; cover while it is carried waits for a live trial. He took this pick of the six cards: "All your picks". (2026-12-31) [SAID:3717]
+- On a site that others hold, anybody with the strength may break a thing free and take it, and it is an act of taking that the holders hear and answer. He took this pick of the six cards: "All your picks". (2026-12-31) [SAID:3717]
+- For the first version, strength comes from the size of the body and the health of the hands (the carrying capacity of the game), and no person has a strength of his own. He took this pick of the six cards: "All your picks". (2026-12-31) [SAID:3717]
 ## Research and what a tribe may build
 
 - Factories and grav technology are researched only through quests. [ARCS:164-165]
