@@ -42,6 +42,7 @@ imports it.
 | `store-grep`: a recursive search of a whole transcript store (or the whole home) by a many-threaded search (the Claude shell's own `grep`, `ugrep`, `rg`) holds 14 threads in disk wait | 2 searches on stevedesktop, 2026-12-27, one 19 minutes: load 45 of 18 CPUs, CPU pressure 1%, disk pressure 93% | hook |
 | `history-search`: `git log -S` / `-G`, or `git grep` over `git rev-list`, in RimMandrake or HanSolo with no named code (`src/`, a `.py` file). `./lore` answers what it looks for | 1 run of 40 minutes on 2026-12-28 that found nothing; the answer stood on a page under another name | hook |
 | `journal-glob`: `journalctl -u` with a `*` in the unit's name reads every unit name in the whole journal | 1 on 2026-12-31: 236 s of processor time against 0.05 s for a whole name; the wait was reported as a hung Nomad | hook |
+| `link-delete`: `rm -r`, `find -delete` (or `-exec rm`) or `rsync --delete` that reaches a RimWorld install through a link | 1 on 2027-01-01, ordered by the Conductor after one sighting because of the harm: `rm -rf <copy>/Data/Biotech` with `<copy>/Data` linked to the Steam install deleted 260 files of the user's game | hook |
 | `mktime-timezone`: `time.mktime(...) - time.timezone` is an hour off under DST | 2 (tool_traps.md; a live instance) | lint |
 | `twice-defined`: a module defines one top-level name twice; the second silently wins | 2 lessons | lint |
 | `case-twin-paths`: two tracked paths differ only by case; NTFS folds them in the build stage | 2 (tool_traps.md; 1 lesson) | lint |
@@ -78,6 +79,12 @@ Code: `src/RimMandrake/Utils/trap_lint.py`, `.claude/hooks/block_trap_commands.p
 - **hook-refuses-each-trap-and-passes-mentions.** The hook refuses each planted command with its rule and route, and
   allows each clean twin, mention, heredoc body, `trap-ok` command, other tool and unreadable input
   (`.claude/hooks/selftest_block_trap_commands.py`).
+- **delete-through-a-link-into-a-game-refused.** The hook refuses a recursive delete whose target, its parent links
+  followed, lies in a game install that the typed path reached through a link. Removing the link itself passes, and so
+  does a path typed inside the install (a deploy tool). Tests: `link_delete_cases` of the hook's selftest, on temporary
+  installs. Not seen by the hook: a link that the same command makes, a link deeper in a tree that `find -L` or
+  `rsync -K` follows, a path from a variable the text does not set, a delete inside a script, a heredoc or `ssh`, and
+  any other way to delete (`xargs rm`, Python's `shutil`).
 
 The registered hook command still refuses (`.claude/hooks/selftest_hook_registrations_refuse.py`, row
 `block_trap_commands.py`), and the gate gives the same verdicts (`.claude/hooks/selftest_bash_gate.py`, case

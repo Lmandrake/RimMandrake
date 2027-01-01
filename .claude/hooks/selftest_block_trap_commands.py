@@ -8,6 +8,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 
 HOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "block_trap_commands.py")
 
@@ -24,6 +25,7 @@ ROUTES = {
     "history-search": "./lore",
     "journal-glob": "--since",
     "filter-reference-clone": "drop --filter",
+    "link-delete": "remove the link itself",
 }
 # The pool root under this machine's home, handed to the hook as RM_POOL_ROOT (scratch_clone.pool_root reads it): the
 # test's ~ and $HOME then name the pool on every machine, not only where the home is /home/mandrake.
@@ -180,10 +182,114 @@ GREEN = [
 ]
 
 
-def run(cmd, tool="Bash"):
+def link_delete_cases():
+    """Temporary installs and links into them. Nothing here is ever deleted by the hook: it reads the command's text and
+    the links. -> the number of failed cases."""
+    with tempfile.TemporaryDirectory() as tmp:
+        t = os.path.realpath(tmp)
+        steam = t + "/lib/steamapps/common/RimWorld"          # the install game_paths names (RM_STEAMAPPS)
+        named = t + "/instances/b/game"                       # a named game's install (RM_INSTANCES_ROOT)
+        other = t + "/lib2/steamapps/common/RimWorld"         # a Steam library that no variable names
+        for root in (steam, named, other):
+            os.makedirs(root + "/Data/Biotech")
+            os.makedirs(root + "/Mods/OurMod")
+            open(root + "/Data/Biotech/a.xml", "w").close()
+        copy, copy_b, copy_o, plain = t + "/copy", t + "/copy_b", t + "/copy_o", t + "/plain"
+        for d in (copy + "/Own/sub", copy_b, copy_o, plain + "/sub", t + "/empty"):
+            os.makedirs(d)
+        os.symlink(steam + "/Data", copy + "/Data")           # what `cp -as` left on 2027-01-01
+        os.symlink(named + "/Data", copy_b + "/Data")
+        os.symlink(other + "/Data", copy_o + "/Data")
+        os.symlink(steam, t + "/gamelink")
+        os.symlink(plain, t + "/plainlink")
+
+        red = [
+            "rm -rf {copy}/Data/Biotech",
+            "rm -r -f {copy}/Data/Biotech",
+            "rm --recursive --force {copy}/Data/Biotech",
+            "timeout 60 rm -fR {copy}/Data/Biotech 2>&1 | tail -2",
+            "cd {copy} && rm -rf Data/Biotech",
+            "cd {copy}/Data && rm -rf Biotech",
+            "C={copy}; rm -rf \"$C/Data/Biotech\"",
+            "export C={t}; D=$C/copy\nrm -rf ${{D}}/Data/Biotech",
+            "rm -rf {copy}/Data/*",
+            "rm -rf {copy}/*/Biotech",
+            "rm -rf {copy}/Data/{{Biotech,Royalty}}",
+            "rm -rf {copy}/Data/",
+            "rm -rf {t}/gamelink/",
+            "rm -rf -- {t}/gamelink/Mods",
+            "rm -rf {copy_b}/Data/Biotech",
+            "rm -rf {copy_o}/Data/Biotech",
+            "bash -c 'rm -rf {copy}/Data/Biotech'",
+            "if true; then rm -rf {copy}/Data/Biotech; fi",
+            "find {copy}/Data/Biotech -delete",
+            "find {copy}/Data/ -name '*.xml' -delete",
+            "find -H {copy}/Data -type f -delete",
+            "find {copy}/Data/Biotech -type f -exec rm {{}} +",
+            "cd {copy}/Data && find . -name '*.xml' -delete",
+            "rsync -a --delete {t}/empty/ {copy}/Data",
+            "rsync -a --delete-after {t}/empty/ {copy}/Data/Biotech/ --exclude keep",
+            "rsync -rv --del {t}/empty/ {t}/gamelink",
+            "rm -rf {copy}/Data/Biotech  # don't",
+            "C={copy}; C=$C/Data; rm -rf $C/Biotech",
+        ]
+        green = [
+            "rm {copy}/Data",
+            "rm -f {copy}/Data",
+            "rm -rf {copy}/Data",
+            "rm -rf {copy}",
+            "rm -rf {copy}/*",
+            "unlink {copy}/Data",
+            "rm -rf {copy}/Own/sub",
+            "rm -rf {plain}/sub {t}/plainlink/sub",
+            "rm -rf {steam}/Mods/OurMod",                     # a deploy tool's own delete: the install typed by its name
+            "cd {steam}/Mods && rm -rf OurMod",
+            "find {steam}/Mods/OurMod -delete",
+            "rsync -a --delete {t}/empty/ {steam}/Mods/OurMod/",
+            "rm -rf $UNSET_HERE/Data/Biotech",
+            "rm -rf {copy}/Data/$UNSET_HERE",
+            "C=$(mktemp -d); rm -rf $C/Data/Biotech",
+            "find {copy}/Data -delete",                       # find does not follow its start link
+            "find {copy} -name '*.xml' -delete",
+            "find {copy}/Data/Biotech -name '*.xml'",
+            "rsync -a {t}/empty/ {copy}/Data",
+            "rsync -an --delete {t}/empty/ {copy}/Data",
+            "rsync -a --delete --dry-run {t}/empty/ {copy}/Data",
+            "rsync -a --delete {copy}/Data/ {plain}/sub/",    # the link is on the source side
+            "ssh host 'rm -rf {copy}/Data/Biotech'",          # another machine's paths
+            "echo 'rm -rf {copy}/Data/Biotech'",
+            "ls {copy}/Data  # then rm -rf {copy}/Data/Biotech",
+            "rm -rf {copy}/Data/Biotech  # trap-ok: planted",
+            "cat > x.sh <<EOF\nrm -rf {copy}/Data/Biotech\nEOF\necho done",
+            "C={copy}; C=$(mktemp -d); rm -rf $C/Data/Biotech",
+        ]
+        env = {"RM_STEAMAPPS": t + "/lib/steamapps", "RM_INSTANCES_ROOT": t + "/instances"}
+        names = dict(t=t, copy=copy, copy_b=copy_b, copy_o=copy_o, plain=plain, steam=steam)
+        bad = 0
+        for want, cases in ((2, red), (0, green)):
+            for case in cases:
+                cmd = case.format(**names)
+                rc, err = run(cmd, env_add=env)
+                ok = refused(rc, err, "link-delete") if want else rc == 0
+                bad += not ok
+                print("%s %s link-delete %s%s" % ("PASS" if ok else "FAIL", "refuse" if want else "allow ",
+                                                 case.replace("\n", " "), "" if ok else "  -> rc=%s %s" % (rc, err)))
+        for cmd, want in (("rm -rf Data/Biotech", 2), ("rm -rf Own/sub", 0)):   # the folder is the call's own cwd
+            payload = {"tool_name": "Bash", "cwd": copy, "tool_input": {"command": cmd}}
+            r = subprocess.run([sys.executable, HOOK], input=json.dumps(payload), capture_output=True, text=True,
+                               timeout=60, env=dict(os.environ, **env))
+            ok = refused(r.returncode, r.stderr, "link-delete") if want else r.returncode == 0
+            bad += not ok
+            print("%s link-delete from the call's cwd: %s -> %d" % ("PASS" if ok else "FAIL", cmd, r.returncode))
+        assert os.path.exists(steam + "/Data/Biotech/a.xml")
+    return bad
+
+
+def run(cmd, tool="Bash", env_add=None):
     env = dict(os.environ)
     env.pop("WSLENV", None)
     env["RM_POOL_ROOT"] = POOL
+    env.update(env_add or {})
     r = subprocess.run([sys.executable, HOOK], input=json.dumps({"tool_name": tool, "tool_input": {"command": cmd}}),
                        capture_output=True, text=True, timeout=60, env=env)
     return r.returncode, r.stderr
@@ -220,6 +326,7 @@ def main():
         ok = refused(r.returncode, r.stderr, "pool-hand-clone")
         bad += not ok
         print("%s default pool root refused -> %d" % ("PASS" if ok else "FAIL", r.returncode))
+    bad += link_delete_cases()
     rc, _ = run(RED[0][1], tool="Read")
     bad += rc != 0
     print("%s another tool is never read" % ("PASS" if rc == 0 else "FAIL"))

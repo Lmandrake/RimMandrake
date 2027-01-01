@@ -47,12 +47,19 @@ Refuses (exit 2, reason on stderr):
   journal-glob    `journalctl -u '<name with *>'`. It reads every unit name in the whole journal: 236 s of processor time on
                   Archmagi (2.9 GB of journal, 2026-12-31) against 0.05 s for a unit named whole. One such line stood in front
                   of a call to Nomad, the wait read "a command to Nomad hung", and a worker was sent to repair healthy games.
+  link-delete     `rm -r`, `find ... -delete` (or -exec rm) or `rsync --delete` whose target, its parent links followed,
+                  lies in a RimWorld game install that the typed path reached through a link. On 2027-01-01 a test ran
+                  `rm -rf <copy>/Data/Biotech`, `<copy>/Data` being a link to the Steam install: 260 files of the user's game
+                  were deleted. Installs: game_paths.A_GAME_DIR, game_instance.root()/<letter>/game, and any
+                  steamapps/common/RimWorld. Removing the link itself passes; so does a path typed inside the install. A
+                  path with a variable the text cannot resolve is not refused.
 
 Only invocations are read: a mention (grep, echo, a path, a quoted note) passes. A command carrying a
 `# trap-ok: <why>` comment passes whole. A crash or unreadable input lets the command through (fails open).
 
     python3 .claude/hooks/selftest_block_trap_commands.py
 """
+import glob
 import json
 import os
 import re
@@ -89,6 +96,9 @@ ROUTE = {
                       "git log -S<text> -- src/ (or the file)",
     "journal-glob": "name the unit whole, or read a time span and filter it: journalctl --user --since <time> --no-pager | "
                     "grep <words> (the units: systemctl --user list-units --all '<glob>')",
+    "link-delete": "the delete would remove files of a real game: remove the link itself (rm <link>, no slash at the "
+                   "end), or build the test folder with a link to each part but the one it must lack, and delete nothing "
+                   "below a link (readlink -f <path> shows where a path leads)",
 }
 # `git clone` options whose value is the next word, so that value is never read as the repo to clone.
 CLONE_VALUE = {"--reference", "--reference-if-able", "-b", "--branch", "--depth", "-o", "--origin", "-c", "--config",
@@ -477,6 +487,199 @@ def journal_glob(command):
     return False
 
 
+# Options of rsync whose value is the next word, so that value is never read as the destination.
+RSYNC_VALUE = {"-e", "-f", "-B", "-T", "-M", "--rsh", "--filter", "--exclude", "--include", "--exclude-from",
+               "--include-from", "--files-from", "--log-file", "--temp-dir", "--backup-dir", "--suffix", "--link-dest",
+               "--compare-dest", "--copy-dest", "--partial-dir", "--timeout", "--chmod", "--chown", "--max-size",
+               "--min-size", "--bwlimit", "--out-format", "--max-delete"}
+VARIABLE = re.compile(r"\$(?:\{([A-Za-z_][A-Za-z0-9_]*)\}|([A-Za-z_][A-Za-z0-9_]*))")
+BRACES = re.compile(r"\{([^{}]*,[^{}]*)\}")
+STEAM_INSTALL = re.compile(r"/steamapps/common/RimWorld(?=/|$)", re.I)
+
+
+def _substitute(word, known):
+    """-> `word` with a leading ~ and each variable this text sets put in; any other variable stays as typed."""
+    word = re.sub(r"^~(?=/|$)", lambda _m: known.get("HOME", "~"), word)
+    return VARIABLE.sub(lambda m: known.get(m.group(1) or m.group(2), m.group(0)), word)
+
+
+def _expand(word, known, cwd):
+    """-> `word` as an absolute path (`..` kept: the kernel applies it after a link), or None when the text alone cannot
+    say: a variable or substitution that nothing here sets, or a relative path with no known folder."""
+    word = _substitute(word, known)
+    if not word or "$" in word or "`" in word:
+        return None
+    if os.path.isabs(word):
+        return word
+    return os.path.join(cwd, word) if cwd else None
+
+
+def _brace_words(word):
+    """`a/{b,c}` -> a/b and a/c, as the shell does; `${NAME}` is not a brace list."""
+    m = BRACES.search(word)
+    if not m or word[:m.start()].endswith("$"):
+        return [word]
+    return [w for part in m.group(1).split(",") for w in _brace_words(word[:m.start()] + part + word[m.end():])]
+
+
+def _plain_words(words):
+    """The words of a command without its redirections and without a trailing comment."""
+    out, skip = [], False
+    for word in words:
+        if word.startswith("#"):
+            break
+        if skip:
+            skip = False
+        elif re.fullmatch(r"\d*(>>?|<)", word):
+            skip = True
+        elif ">" not in word and "<" not in word:
+            out.append(word)
+    return out
+
+
+def _rm_targets(args):
+    cut = args.index("--") if "--" in args else len(args)
+    options = [a for a in args[:cut] if a.startswith("-")]
+    if not any(a == "--recursive" or re.fullmatch(r"-[A-Za-z]*[rR][A-Za-z]*", a) for a in options):
+        return []
+    return [(a, False) for a in args[:cut] if not a.startswith("-")] + [(a, False) for a in args[cut + 1:]]
+
+
+def _find_targets(words):
+    deletes = "-delete" in words or any(a in ("-exec", "-execdir") and os.path.basename(b) == "rm"
+                                        for a, b in zip(words, words[1:]))
+    if not deletes:
+        return []
+    follow = bool({"-H", "-L", "-follow"} & set(words))
+    return [(s, follow) for s in walk_starts(words) or ["."]]
+
+
+def _rsync_targets(args):
+    plain, dry, deletes, args = [], False, False, iter(args)
+    for word in args:
+        if word in RSYNC_VALUE:
+            next(args, None)
+        elif word.startswith("--"):
+            deletes = deletes or word.startswith("--del")
+            dry = dry or word == "--dry-run"
+        elif word.startswith("-") and len(word) > 1:
+            dry = dry or "n" in word
+        else:
+            plain.append(word)
+    if not deletes or dry or len(plain) < 2 or re.match(r"[^/]*:", plain[-1]):   # host:path is another machine's
+        return []
+    return [(plain[-1], True)]                                   # rsync follows a destination that is a link
+
+
+def delete_targets(command, cwd=None, depth=0):
+    """-> [(absolute typed path, follow its last part)] of every `rm -r`, `find -delete` and `rsync --delete` of the
+    text. `cd` and plain variable assignments earlier in the text are followed; `ssh` is another machine and not read."""
+    known = {"HOME": os.path.expanduser("~")}
+    if cwd:
+        known["PWD"] = cwd
+    out = []
+    for seg in command_segments(command.replace("\\\n", " ").replace("\\(", " ").replace("\\)", " ")):
+        seg = _plain_words(seg)
+        bare = seg[1:] if seg[:1] == ["export"] else seg
+        if bare and all(ASSIGN.match(w) for w in bare):
+            for word in bare:
+                name, value = word.split("=", 1)
+                value = _substitute(value, known)
+                if "$" in value or "`" in value:
+                    known.pop(name, None)
+                else:
+                    known[name] = value
+            continue
+        i = 0
+        while i < len(seg) and (ASSIGN.match(seg[i]) or seg[i] in SHELL_WORDS):
+            i += 1
+        words = trap_lint.head_words(seg[i:])
+        if not words:
+            continue
+        head = os.path.basename(words[0])
+        if head in ("cd", "pushd"):
+            args = [a for a in words[1:] if not a.startswith("-") or a == "-"]
+            to = None if args[:1] == ["-"] else _expand(args[0] if args else "~", known, cwd)
+            cwd = os.path.normpath(to) if to else None
+            if cwd:
+                known["PWD"] = cwd
+            continue
+        if head in ("bash", "sh", "zsh") and depth < 3:
+            for flag, inner in zip(words[1:], words[2:]):
+                if re.fullmatch(r"-[A-Za-z]*c", flag):
+                    out += delete_targets(inner, cwd, depth + 1)
+                    break
+            continue
+        targets = (_rm_targets(words[1:]) if head == "rm" else
+                   _find_targets(words) if head == "find" else
+                   _rsync_targets(words[1:]) if head == "rsync" else [])
+        for word, follow in targets:
+            for one in _brace_words(word):
+                path = _expand(one, known, cwd)
+                if path:
+                    out.append((path, follow))
+    return out
+
+
+def _under(path, root):
+    path, root = path.lower(), root.rstrip("/").lower()          # /mnt drives ignore case
+    return path == root or path.startswith(root + "/")
+
+
+def configured_installs():
+    """[(folder as the repository names it, pattern of an install below it)] from game_paths and game_instance."""
+    out = []
+    try:
+        import game_paths                                        # only a delete through a link pays for these imports
+        out.append((game_paths.win_to_wsl(game_paths.A_GAME_DIR), ""))
+    except Exception:  # noqa: BLE001 - the steamapps shape below still names every Steam install
+        pass
+    try:
+        import game_instance
+        out.append((game_instance.root(), r"/[a-z]/game"))
+    except Exception:  # noqa: BLE001 - no data root on this machine: no named game here
+        pass
+    return out
+
+
+def install_of(real, typed, installs):
+    """-> the install folder that holds `real` when `typed` does not name that folder itself, else None."""
+    forms = []                                                   # the names of the install that holds `real`
+    for folder_, below in installs:
+        target = os.path.realpath(folder_)
+        m = re.match(re.escape(target.rstrip("/")) + below + r"(?=/|$)", real, re.I)
+        if m:
+            tail = m.group(0)[len(target.rstrip("/")):]
+            forms += [target.rstrip("/") + tail, os.path.normpath(folder_).rstrip("/") + tail]
+    if not forms:
+        m = STEAM_INSTALL.search(real)
+        if not m:
+            return None
+        forms = [real[:m.end()]]
+    return None if any(_under(typed, f) for f in forms) else forms[0]
+
+
+def link_delete(command, cwd=None):
+    """-> 'typed is really real' for the first delete that reaches a game install through a link, else ''."""
+    if not re.search(r"\b(rm|find|rsync)\b", command):
+        return ""
+    installs = None
+    for path, follow in delete_targets(command, cwd):
+        for one in (glob.glob(path) or [path]) if glob.has_magic(path) else [path]:
+            if follow or one.endswith(("/", "/.")) or os.path.basename(one) in (".", ".."):
+                real = os.path.realpath(one)
+            else:                                                # the last part is removed itself, never followed
+                real = os.path.join(os.path.realpath(os.path.dirname(one)), os.path.basename(one))
+            typed = os.path.normpath(one)
+            if real.lower() == typed.lower():
+                continue                                         # no link on the way
+            if installs is None:
+                installs = configured_installs()
+            if install_of(real, typed, installs):
+                return "%s is really %s" % (typed, real)
+    return ""
+
+
 def problems(command, cwd=None):
     if not command or OK_MARK in command:
         return []
@@ -502,7 +705,11 @@ def problems(command, cwd=None):
         out.append("history-search")
     if journal_glob(command):
         out.append("journal-glob")
-    return [(r, ", ".join(miss) if r == "wslenv-missing" else "") for r in out]
+    through = link_delete(command, cwd)
+    if through:
+        out.append("link-delete")
+    detail = {"wslenv-missing": ", ".join(miss), "link-delete": through}
+    return [(r, detail.get(r, "")) for r in out]
 
 
 def main():
