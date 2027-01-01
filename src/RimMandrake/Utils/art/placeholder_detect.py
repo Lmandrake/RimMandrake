@@ -117,6 +117,18 @@ def geometry_metrics(src) -> dict:
             "ellipse_iou": round(ell_iou, 3), "rect_fill": round(float(n / box), 3)}
 
 
+def is_light_falloff(a) -> bool:
+    """True for a soft light mask (the glow that a lamp shader tints): most visible pixels are half-transparent and the
+    alpha runs through many levels, none of them common. A drawn flat shape is solid up to its edge, so it never reads so.
+    (WreckedMachines Lights/Glow.png read as a flat circle, because the silhouette fit sees only alpha over 128.)"""
+    import numpy as np
+    al = a[..., 3][a[..., 3] > 0]
+    if len(al) < FLAT_MIN_PIXELS:
+        return False
+    _, cnt = np.unique(al, return_counts=True)
+    return float((al < 240).mean()) >= 0.8 and len(cnt) >= 64 and cnt.max() / len(al) <= 0.1
+
+
 def _quick_reject(a) -> bool:
     """Cheap pre-pass: True when the picture certainly is NOT a geometric placeholder (too few opaque pixels, too many
     colours or no dominant colour) — skips the silhouette fit for almost every real sprite."""
@@ -143,7 +155,7 @@ def placeholder_reason(src):
         return None
     if max(im.size) > 256:      # NEAREST keeps the exact colours; the silhouette fit is scale-free
         im = im.resize((max(1, im.width * 256 // max(im.size)), max(1, im.height * 256 // max(im.size))), Image.NEAREST)
-    if _quick_reject(np.asarray(im).astype(int)):
+    if _quick_reject(np.asarray(im).astype(int)) or is_light_falloff(np.asarray(im)):
         return None
     b = io.BytesIO()
     im.save(b, "PNG")

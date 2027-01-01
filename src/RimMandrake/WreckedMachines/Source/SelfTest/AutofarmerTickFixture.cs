@@ -141,6 +141,7 @@ namespace HarmonyLib
 
 namespace Verse
 {
+    public static class GenTypes { public static Type GetTypeInAnyAssembly(string name) => Type.GetType(name); }
     public class Graphic
     {
         public string path;
@@ -148,7 +149,8 @@ namespace Verse
     public class ThingDef
     {
         public Graphic graphic;
-        public T GetCompProperties<T>() where T : class => null;
+        internal object props;
+        public T GetCompProperties<T>() where T : class => props as T;
     }
     public class Thing
     {
@@ -162,8 +164,8 @@ namespace RimWorld { }
 
 namespace PipeSystem
 {
-    internal sealed class ProcessDef { public string defName => ""; }
-    internal sealed class CompProperties_AdvancedResourceProcessor { public List<ProcessDef> processes => null; }
+    internal sealed class ProcessDef { public string defName; }
+    internal sealed class CompProperties_AdvancedResourceProcessor { public List<ProcessDef> processes = new List<ProcessDef>(); }
     internal sealed class CompAdvancedResourceProcessor
     {
         public void GetNotInRoomRoleFactor() { }
@@ -184,16 +186,17 @@ namespace RimMandrake.WreckedMachines
 {
     public sealed class RM_MachineLineDef
     {
-        public Verse.ThingDef original => null;
-        public Verse.ThingDef kludged => null;
-        public Verse.ThingDef refurbished => null;
+        public string key;
+        public Verse.ThingDef original;
+        public Verse.ThingDef kludged;
+        public Verse.ThingDef refurbished;
         internal List<PipeSystem.ProcessDef> kludgedProcessDefs => null;
         public int kludgedProcessCount => 0;
     }
 
     internal static class RM_MachineLines
     {
-        public static RM_MachineLineDef[] All => Array.Empty<RM_MachineLineDef>();
+        public static RM_MachineLineDef[] All = Array.Empty<RM_MachineLineDef>();
         public static RM_MachineLineDef LineOf(Verse.ThingDef def, out int level)
         {
             level = RM_WreckedMachinesKernel.Kludged;

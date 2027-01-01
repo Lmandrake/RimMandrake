@@ -9,7 +9,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_WM_AutomatedCrematorium_Wrecked</defName>
     <label>wrecked conveyor crematorium</label>
-    <description>What is left of a conveyor crematorium. It has no power in it and nothing to give.\n\nA researcher can study it where it stands, and what they learn opens the research to patch it back into service. It can be carried. The repair itself is ordered on the machine, once the research is done.</description>
+    <description>The wreck of a conveyor crematorium, three paces on a side. The furnace doors are torn through, the feed conveyor is smashed, and loose leads hang out of its control box. There is no power in it, and it burns nothing. Taken apart, it gives back a little steel.\n\nA researcher can study it where it stands, in three sessions of about four hours each, and what they learn opens the research to patch it back into service. It can be carried. Carry it onto factory floor first, where it should stay: the repair will not start anywhere else, and once patched, its splices pin it to the spot. The patched furnace burns only animal carcasses and apparel. The repair itself is ordered on the machine, once the research is done.</description>
     <drawerType>MapMeshOnly</drawerType>
     <graphicData>
       <texPath>WreckedMachines/Factories/ConveyorCrematorium/Wrecked/ConveyorCrematorium</texPath>
@@ -70,7 +70,7 @@
         <jobString>study the wrecked conveyor crematorium</jobString>
         <inspectString>A researcher can study how this conveyor crematorium was put together.</inspectString>
         <completedLetterLabel>Wrecked conveyor crematorium studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the wrecked conveyor crematorium, {PAWN_labelShort} has worked out how it can be patched back into service.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the repair on the conveyor crematorium itself.</completedLetter>
+        <completedLetter>Behind the torn furnace doors and dangling leads of the ruined crematorium, {PAWN_labelShort} has found a circuit that still makes sense. Those findings open {RESEARCH} at a research bench. With that work finished, the iron hulk must stand on factory floor to be patched back into service. So patched, the furnace will burn only animal carcasses and apparel. It will not be dignified, yet the yard will stay the cleaner for it.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -92,7 +92,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_WM_AutomatedCrematorium_Kludged</defName>
     <label>kludged conveyor crematorium</label>
-    <description>A conveyor crematorium dragged back into service by people who did not build it. The worst of the damage is plated over and the wiring is spliced by hand.\n\nIt can only do part of what the original did: cremate animal; burn apparel. The rest of the original's work is beyond it. It draws more power, runs hotter than it should, breaks down often and cannot be overclocked. The splicing holds it in place, so it cannot be carried.\n\nA researcher can study it further, and what they learn opens the research to refurbish it properly. The refurbishment is ordered on the machine and needs an ancient component.\n\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>
+    <description>A conveyor crematorium, burning again under a skin of odd plates, lashed timber and a red toolbox bolted to its side. The wiring is spliced by hand. It draws more power than it should and breaks down often. It cannot be overclocked. It runs very hot, and left in a closed room it will bake that room far past what anyone can stand.\n\nIt burns animal carcasses and apparel, and nothing else. Human dead, weapons and drugs were the original's work and are beyond it. The splicing holds it in place, so it cannot be carried.\n\nA researcher can study it further, and what they learn opens the research to refurbish it properly. The refurbishment is ordered on the machine itself and needs an ancient component.\n\nLike every factory building, it takes and gives through factory hoppers and stands only on factory floor. Outside a factory room it works at half speed.</description>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium</texPath>
@@ -192,7 +192,7 @@
         <jobString>study the kludged conveyor crematorium</jobString>
         <inspectString>A researcher can study how to refurbish this conveyor crematorium.</inspectString>
         <completedLetterLabel>Kludged conveyor crematorium studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the kludged conveyor crematorium, {PAWN_labelShort} has found which of its splices can stay and which must be redone to bring the machine close to what it was.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the refurbishment on the conveyor crematorium itself. It needs an ancient component.</completedLetter>
+        <completedLetter>{PAWN_labelShort} has taken the measure of the patched crematorium. At last someone knows which makeshift splices can stay and which must be stripped away. The full refurbishment now waits at the bench as {RESEARCH}. Once that knowledge is won, and an ancient component is on hand, the furnace itself can be rebuilt to handle every burden its maker intended. The lashed timber and the red toolbox will not be missed.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -214,7 +214,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_WM_AutomatedCrematorium_Refurbished</defName>
     <label>refurbished conveyor crematorium</label>
-    <description>A conveyor crematorium refurbished from salvage by people who learned it from the wreck. The breaches are sealed, the wiring is mostly original again, and an ancient component holds the worst of it together.\n\nIt does everything the original did. It draws a little more power, runs a little hotter, breaks down more often and cannot be overclocked. It can be carried.\n\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>
+    <description>A conveyor crematorium rebuilt from a wreck by people who learned the machine by taking it apart. The breaches are sealed, most of the wiring is original again, and one ancient component carries the load that the old parts no longer can.\n\nIt does everything the original did. Animals, the human dead, apparel, weapons and drugs all go into the fire again. It draws a little more power, runs a little hotter and breaks down more often, and it cannot be overclocked. It still heats its room hard, so give it air. It can be carried.\n\nDeconstructed, it gives back steel and components, but never the ancient component. That is spent for good.\n\nIt takes and gives through factory hoppers, stands only on factory floor, and works at half speed outside a factory room.</description>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>Things/Building/Factories/ConveyorCrematorium/ConveyorCrematorium</texPath>

@@ -54,7 +54,7 @@
   <ThingDef ParentName="RM_WM_PowerCellBase">
     <defName>RM_WM_PowerCell_Wrecked</defName>
     <label>wrecked vanometric power cell</label>
-    <description>A vanometric power cell, ancient and broken. The housing is cracked and the field lattice is dark. Only a faint glow still shows at an indicator. It is not producing any power.\n\nA researcher can study it where it stands, and what they learn opens the research to coax it back into a trickle of power. It can be carried. The repair itself is ordered on the machine, once the research is done.</description>
+    <description>A long crystal of dark violet lies in a frame of rusted plates. One corner is cracked open, and torn wires hang out of it. The field lattice along the crystal is dark. One indicator still glows, faintly, and no power comes out of it at all. Cells like this were made to draw power from nothing, with no fuel, for ever, and the lattice that did it is still here, broken.\n\nA researcher can study it where it stands, and what they learn opens the research to coax it back into a trickle of power, carried round the dead lattice on ordinary cable. It can be carried. Once that research is done, the repair is ordered on the machine itself.</description>
     <graphicData>
       <texPath>WreckedMachines/Mobile/VanometricPowerCell/Wrecked/VanometricPowerCell</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
@@ -94,7 +94,7 @@
         <jobString>study the wrecked vanometric power cell</jobString>
         <inspectString>A researcher can study how this power cell was put together.</inspectString>
         <completedLetterLabel>Wrecked power cell studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the wrecked vanometric power cell, {PAWN_labelShort} has worked out how its dark field lattice can be coaxed back into a trickle of power.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the repair on the power cell itself.</completedLetter>
+        <completedLetter>{PAWN_labelShort} has finished peering into the dead power cell and believes it can be persuaded to wake. Not to what its makers built it for, of course. Only to a thin, stubborn trickle, routed around the ruined lattice on ordinary wire. The old engineers would weep to see it. Still, free power from a ruin is not to be sneered at.\n\n{RESEARCH} is now available at a research bench; once finished, select the cell to order the repair.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -117,7 +117,7 @@
   <ThingDef ParentName="RM_WM_PowerCellBase">
     <defName>RM_WM_PowerCell_Kludged</defName>
     <label>kludged vanometric power cell</label>
-    <description>A wrecked vanometric power cell coaxed back into a fraction of its old output. The cracked housing is strapped shut, the dead lattice segments are bypassed with ordinary cable, and it hums unevenly. It makes a fifth of what an intact cell would: free power, forever, just not much of it.\n\nA researcher can study it further, and what they learn opens the research to refurbish it properly. The refurbishment is ordered on the machine and needs an ancient component. It can be carried.</description>
+    <description>The violet crystal is lit again, in a frame held shut with rope, a length of chain and a striped plate bolted over the worst crack. Ordinary cable runs round the dead parts of the lattice. It hums unevenly, and its lights flicker, catch, and flicker again. It gives a fifth of what a whole cell would, and it burns nothing to do it, for as long as it stands.\n\nA researcher can study it further, and what they learn opens the research to refurbish it properly. The refurbishment is ordered on the machine and needs an ancient component. It can be carried.</description>
     <graphicData>
       <texPath>WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
@@ -163,7 +163,7 @@
         <jobString>study the kludged vanometric power cell</jobString>
         <inspectString>A researcher can study how to refurbish this power cell.</inspectString>
         <completedLetterLabel>Kludged power cell studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the kludged vanometric power cell, {PAWN_labelShort} has found which of its bypasses can stay and which must be redone to bring the field lattice close to what it was.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the refurbishment on the power cell itself. It needs an ancient component.</completedLetter>
+        <completedLetter>The patched power cell has given up another secret to {PAWN_labelShort}. Most of the jury-rigged bypasses can come off, it seems, and much of the original lattice can carry load again. Nobody here understands how such a thing draws power from nothing, yet stopping the leaks is craft enough. Doing the work properly will ask for an ancient component, and those are rarely found lying about.\n\nBench work for {RESEARCH} is open; the refurbishment starts from the kludged cell and requires an ancient component.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -186,7 +186,7 @@
   <ThingDef ParentName="RM_WM_PowerCellBase">
     <defName>RM_WM_PowerCell_Refurbished</defName>
     <label>refurbished vanometric power cell</label>
-    <description>A vanometric power cell refurbished from a wreck. Most of the field lattice glows again, held in place by an ancient component nobody could have made, and it gives three-quarters of what an intact cell would. The seams still show; it is a kludge that happens to work very well.\n\nIt can be carried.</description>
+    <description>Most of the lattice glows again, a steady amber along the violet crystal, and now and then a slow pulse comes up from deep inside it. At its heart sits an ancient component, a part that no living hand could make, and the rest is fitted round it with every seam still showing. Three-quarters of a whole cell's power flows out of it once more, for nothing, and it burns no fuel and has no end. The wrong tools did this, and did it well.\n\nIt can be carried.</description>
     <thingCategories>
       <li>BuildingsSpecial</li>
     </thingCategories>
@@ -247,6 +247,7 @@
       </damageData>
     </graphicData>
     <uiIconScale>0.85</uiIconScale>
+    <drawerType>MapMeshAndRealTime</drawerType>   <!-- 0.2.0: the level's light is drawn in real time (RM_Lights.cs) -->
     <altitudeLayer>Building</altitudeLayer>
     <building>
       <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
@@ -268,7 +269,7 @@
       </buildingTags>
     </building>
     <label>wrecked psychic emanator</label>
-    <description>An ancient psychic emanator, long dead. The field coil is fused and the casing is pitted through. Whatever it once did to the minds around it, it does nothing now.\n\nA researcher can study it where it stands, and what they learn opens the research to patch it back into a weak field. It can be carried. The repair itself is ordered on the machine, once the research is done.</description>
+    <description>A rusted frame stands on two splayed legs, a cracked dish raised at its head, the casing pitted through in a dozen places. The field coil inside has fused into one lump, and no power runs in it. A whole one of these calms every mind near it, even through walls, and the people around it are the happier for it. Can any of that calm come back out of this wreck? A little can. Patched and wired to power, it gives back a small part.\n\nA researcher can study it where it stands, and what they learn opens the research to patch it back into a weak field. It can be carried. The repair is ordered on the machine once that research is done, and it costs steel and components.</description>
     <graphicData>
       <texPath>WreckedMachines/Mobile/PsychicEmanator/Wrecked/PsychicEmanator</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -299,7 +300,7 @@
         <jobString>study the wrecked psychic emanator</jobString>
         <inspectString>A researcher can study how this emanator was put together.</inspectString>
         <completedLetterLabel>Wrecked emanator studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the wrecked psychic emanator, {PAWN_labelShort} has worked out how its fused field coil can be patched into a weak, uneven field.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the repair on the emanator itself.</completedLetter>
+        <completedLetter>An old mind-quieting engine has yielded a little of its sense to {PAWN_labelShort}. Its fused coil will not sing cleanly again, not by any skill on hand. Still, a crude splice should wake a ragged whisper of the calm it once spread, enough to take the sharp edge off a tired room. The household has known worse comforts.\n\nFinish {RESEARCH} at a bench to enable the kludge option on the wrecked emanator.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -322,7 +323,7 @@
   <ThingDef ParentName="RM_WM_EmanatorBase">
     <defName>RM_WM_PsychicEmanator_Kludged</defName>
     <label>kludged psychic emanator</label>
-    <description>A wrecked psychic emanator patched back into a weak, uneven field. It soothes the people around it a little, draws more power than it should, and breaks down often.\n\nA researcher can study it further, and what they learn opens the research to refurbish it properly. The refurbishment is ordered on the machine and needs an ancient component. It can be carried.</description>
+    <description>The rusted frame stands up again, a striped yellow plate bolted over the broken dish and a nest of orange wire wound round its middle. With power in it, its light stutters, and the field it gives is weak and uneven. People near it feel a faint buzz at the edge of the mind, and they grow a little calmer. It eats more power than it should, and when it breaks down or loses power the calm stops until it runs again.\n\nA researcher can study what was done to it, and what they learn opens the research to refurbish it properly. It can be carried. The refurbishment is ordered on the emanator itself and needs an ancient component.</description>
     <graphicData>
       <texPath>WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -369,7 +370,7 @@
         <jobString>study the kludged psychic emanator</jobString>
         <inspectString>A researcher can study how to refurbish this emanator.</inspectString>
         <completedLetterLabel>Kludged emanator studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the kludged psychic emanator, {PAWN_labelShort} has found which of its patches can stay and which must be redone to steady the field.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the refurbishment on the emanator itself. It needs an ancient component.</completedLetter>
+        <completedLetter>{PAWN_labelShort} has finished examining the patched psychic emanator. Between the hasty shortcuts that make its field stutter, enough of the original work survives to guide a proper restoration. The principle behind such a device remains beyond living hands, yet {RESEARCH} can now be worked through at a bench. When that is done, the refurbishment can be set in motion on the emanator itself, provided an ancient component can be spared.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -393,7 +394,7 @@
   <ThingDef ParentName="RM_WM_EmanatorBase">
     <defName>RM_WM_PsychicEmanator_Refurbished</defName>
     <label>refurbished psychic emanator</label>
-    <description>A psychic emanator refurbished from a wreck around an ancient component. Its field is steady again, if not as strong as an intact one: the people around it feel strange, and mostly relaxed.\n\nIt can be carried.</description>
+    <description>A soft violet light lies on the floor all round it, and it holds steady, with a slow pulse now and then from within. The field is whole again, built round an ancient component, though weaker than one that never broke. Those who come near it, even on the far side of a wall, feel strange, and then mostly at ease. It needs power to do it, and it can still break down.\n\nIt can be carried.</description>
     <thingCategories>
       <li>BuildingsSpecial</li>
     </thingCategories>

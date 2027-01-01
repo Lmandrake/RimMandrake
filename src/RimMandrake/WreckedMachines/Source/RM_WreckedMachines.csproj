@@ -19,7 +19,8 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>RimMandrakeWreckedMachines</AssemblyName>
     <RootNamespace>RimMandrake.WreckedMachines</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.2.10</Version>
+    <DepVer Condition="'$(DepVer)' == ''">1.7</DepVer>
 
     <OutputPath>..\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -48,13 +49,18 @@
     <Compile Include="RM_MachineLineDef.cs" />
     <Compile Include="RM_MachineRepair.cs" />
     <Compile Include="RM_RepairJobs.cs" />
+    <Compile Include="RM_CarryOver.cs" />
     <Compile Include="RM_ProcessLists.cs" />
+    <Compile Include="RM_Grades.cs" />
     <Compile Include="RM_LevelPictures.cs" />
     <Compile Include="RM_WreckedMachinesProof.cs" />
     <Compile Include="RM_MachineStudy.cs" />
     <Compile Include="Kernel\RM_WreckedMachinesPlacement.cs" />
     <Compile Include="RM_WreckPlacer.cs" />
     <Compile Include="RM_Lift.cs" />
+    <Compile Include="RM_Upright.cs" />
+    <Compile Include="Kernel\RM_WreckedMachinesLights.cs" />
+    <Compile Include="RM_Lights.cs" />
     <Compile Include="..\..\_Shared\SalvageRule\RM_SalvageRule.cs" Link="Shared\RM_SalvageRule.cs" />
     <Compile Include="..\..\_Shared\SalvageRule\RM_SalvageRuleKernel.cs" Link="Shared\RM_SalvageRuleKernel.cs" />
     <Compile Include="..\..\_Shared\HarmonyResilience\PatchApplier.cs" Link="Shared\PatchApplier.cs" />
@@ -74,11 +80,11 @@
       <Private>false</Private>
     </Reference>
     <Reference Include="PipeSystem">
-      <HintPath>$(WorkshopRoot)\2023507013\1.6\Assemblies\PipeSystem.dll</HintPath>
+      <HintPath>$(WorkshopRoot)\2023507013\$(DepVer)\Assemblies\PipeSystem.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="VanillaFurnitureExpandedFactory">
-      <HintPath>$(WorkshopRoot)\3686924415\1.6\Assemblies\VanillaFurnitureExpandedFactory.dll</HintPath>
+      <HintPath>$(WorkshopRoot)\3686924415\$(DepVer)\Assemblies\VanillaFurnitureExpandedFactory.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Assembly-CSharp">

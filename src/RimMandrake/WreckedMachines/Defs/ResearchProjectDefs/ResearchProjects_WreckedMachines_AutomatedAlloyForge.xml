@@ -8,7 +8,7 @@
   <ResearchProjectDef>
     <defName>RM_WM_AutomatedAlloyForgeKludging</defName>
     <label>automated alloy forge kludging</label>
-    <description>Work out how to patch a wrecked automated alloy forge back into crude service. Needs a wrecked automated alloy forge that a researcher has studied.\n\nOnce this is done, order the kludge on the wrecked automated alloy forge where it stands.</description>
+    <description>Work out how to get a wrecked automated alloy forge hot again. It is a heavy job, with a great deal of steel and components to patch the crucibles. The kludge pours only obsidian and bronze, at about a fifth of its old pace, and it cannot be moved. Needs a wrecked automated alloy forge that a researcher has studied.\n\nOnce this is done, order the kludge on the wrecked automated alloy forge where it stands.</description>
     <baseCost>1750</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>RM_WM_Restoration</tab>
@@ -21,7 +21,7 @@
   <ResearchProjectDef>
     <defName>RM_WM_AutomatedAlloyForgeRestoration</defName>
     <label>automated alloy forge refurbishment</label>
-    <description>Learn to bring a kludged automated alloy forge close to what it was. This is not the original engineering, which its makers already solved. It is the colony's own hard-won knowledge of how to bring a dead one back. Needs a kludged automated alloy forge that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged automated alloy forge where it stands. It needs an ancient component.</description>
+    <description>Learn to rebuild a kludged automated alloy forge properly, so that it pours more than obsidian and bronze and works at about three-quarters of its old pace. Every step of it is worked out on the colony's own kludge. Needs a kludged automated alloy forge that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged automated alloy forge where it stands. It needs an ancient component and spacer components as well as steel and ordinary components. A refurbished forge can be moved; a kludged one cannot.</description>
     <baseCost>3500</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>RM_WM_Restoration</tab>

@@ -8,7 +8,7 @@
   <ResearchProjectDef>
     <defName>RM_WM_AutofarmerKludging</defName>
     <label>autofarmer kludging</label>
-    <description>Work out how to patch a wrecked autofarmer back into crude service. Needs a wrecked autofarmer that a researcher has studied.\n\nOnce this is done, order the kludge on the wrecked autofarmer where it stands.</description>
+    <description>Work out how to get a wrecked autofarmer tending its field again: new steel where the frame has rusted through, and fresh components spliced in where the old ones are dust. It works at about a fifth of its old pace, and it is stuck where it was found. Needs a wrecked autofarmer that a researcher has studied.\n\nOnce this is done, order the kludge on the wrecked autofarmer where it stands.</description>
     <baseCost>750</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>RM_WM_Restoration</tab>
@@ -21,7 +21,7 @@
   <ResearchProjectDef>
     <defName>RM_WM_AutofarmerRestoration</defName>
     <label>autofarmer refurbishment</label>
-    <description>Learn to bring a kludged autofarmer close to what it was. This is not the original engineering, which its makers already solved. It is the colony's own hard-won knowledge of how to bring a dead one back. Needs a kludged autofarmer that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged autofarmer where it stands. It needs an ancient component.</description>
+    <description>Learn to rebuild a kludged autofarmer properly, until it tends its field at about three-quarters of its old pace. Every step of it is worked out on the colony's own kludge. Needs a kludged autofarmer that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged autofarmer where it stands. It needs an ancient component as well as steel and components. A refurbished autofarmer can be moved; a kludged one cannot.</description>
     <baseCost>1500</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>RM_WM_Restoration</tab>

@@ -84,7 +84,7 @@
         <jobString>study the wrecked automated smelter</jobString>
         <inspectString>A researcher can study how this smelter was put together.</inspectString>
         <completedLetterLabel>Wrecked smelter studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the wrecked automated smelter, {PAWN_labelShort} has worked out how its split casing and dead magnets can be patched back into service.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the repair on the smelter itself.</completedLetter>
+        <completedLetter>{PAWN_labelShort} has looked inside the cracked dome of the ruined smelter and come away convinced it will burn again. An ambitious notion, considering the burst conduits and the shredded belt hanging from its flank. Still, {RESEARCH} can now be done at a research bench.\n\nFinish {RESEARCH}, move the smelter so that factory floor lies under every cell of it, and order the repair on the smelter itself.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -109,7 +109,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_WM_AutomatedSmelter_Kludged</defName>
     <label>kludged automated smelter</label>
-    <description>An automated smelter dragged back into service by people who did not build it. Mismatched plating covers the worst of the breach, the coil loom is spliced by hand, and something that was never meant to be a thermal regulator is bolted across the intake.\n\nIt melts anything already mostly metal. Ask it for precision and it will give you slag and a temperature alarm. It runs hotter than it should, breaks down often, and cannot be overclocked. The splicing holds it to the floor, so it cannot be carried.\n\nA researcher can study it further, and what they learn opens the research to refurbish it properly. The refurbishment is ordered on the machine and needs an ancient component.\n\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>
+    <description>An automated smelter that people who never built it have patched back into service. A torn red plate covers the hole in the dome, a hose is clamped into the top, a scavenged little screen is wired to the front, and the spare coils are bound up with cord. It glows orange while it works.\n\nIt melts slag, mechanoid slag and old weapons back into metal. Apparel, chunks and whole mechanoids are beyond it. It draws more power than the original, runs hotter than it should, breaks down often and cannot be overclocked. The splicing holds it to the floor, so it cannot be carried.\n\nA researcher can study it further, and what they learn opens the research to refurbish it properly. The refurbishment is ordered on the machine and needs an ancient component.\n\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>WreckedMachines/Factories/AutomatedSmelter/Kludged/AutomatedSmelter</texPath>
@@ -217,7 +217,7 @@
         <jobString>study the kludged automated smelter</jobString>
         <inspectString>A researcher can study how to refurbish this smelter.</inspectString>
         <completedLetterLabel>Kludged smelter studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the kludged automated smelter, {PAWN_labelShort} has found which of its splices can stay and which must be redone to bring the machine close to what it was.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the refurbishment on the smelter itself. It needs an ancient component.</completedLetter>
+        <completedLetter>At long last, {PAWN_labelShort} has traced every scorched wire and stray bolt on the smoking smelter. What began as a noisy hazard can be brought close to its old craft, with the dome sealed and the feed restored to full appetite. {RESEARCH} can now be pursued at a research bench. When those studies conclude, the furnace awaits refurbishment in place, if an ancient component can be spared.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -243,7 +243,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_WM_AutomatedSmelter_Refurbished</defName>
     <label>refurbished automated smelter</label>
-    <description>An automated smelter refurbished from salvage by people who learned it from the wreck. The breaches are sealed, the coil loom is mostly original again, and a scavenged ancient component holds the thermal stage together.\n\nIt melts everything the original did, a whole mechanoid included, but it runs a little slower, breaks down more often, and cannot be overclocked. It can be carried.\n\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>
+    <description>An automated smelter refurbished from salvage by people who learned it from the wreck. The breaches are sealed, the coil loom is mostly original again, and a scavenged ancient component holds the thermal stage together.\n\nIt melts everything the original did, a whole mechanoid included, but it breaks down more often, and cannot be overclocked. It can be carried.\n\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>WreckedMachines/Factories/AutomatedSmelter/Repaired/AutomatedSmelter</texPath>

@@ -4,112 +4,133 @@
  "verdict": "keep",
  "slots": [
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Pristine/AutomatedAmmunitionPress_south.png",
-   "sha": "34241584647bb3b6d8027ec00c95257c66b24e2750ffd06f338543809732b259",
-   "tier": "pristine",
-   "facing": "south"
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress_east.png",
+   "sha": "f1150e78c5fd93152b7ba39031f14ad15df2e8617ac794eeb25587ade72906ba",
+   "tier": "kludged",
+   "facing": "east",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress_north.png",
+   "sha": "4fb1ccd9f505317a7046eed287991e412b22db699bf83d5aed45bba38e98455a",
+   "tier": "kludged",
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress_south.png",
+   "sha": "4f88cced1dbe4696be67df5f18823d12fd26d6f34aefe1719159b5bb1c01669f",
+   "tier": "kludged",
+   "facing": "south",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress_west.png",
+   "sha": "62393f264d7ec2c2cb55a147429350ef633110141ca1971571a711ca2a2f3256",
+   "tier": "kludged",
+   "facing": "west",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Pristine/AutomatedAmmunitionPress_east.png",
    "sha": "8e90d481820ab7518fa6b53a03671aacd342eaaace10e92872f5071f8d3d77f1",
    "tier": "pristine",
-   "facing": "east"
+   "facing": "east",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Pristine/AutomatedAmmunitionPress_north.png",
    "sha": "beb44c0195f0654468eace8f8bc04357a064cd2d5f712d06b00d5978e6175dc0",
    "tier": "pristine",
-   "facing": "north"
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Pristine/AutomatedAmmunitionPress_south.png",
+   "sha": "34241584647bb3b6d8027ec00c95257c66b24e2750ffd06f338543809732b259",
+   "tier": "pristine",
+   "facing": "south",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Pristine/AutomatedAmmunitionPress_west.png",
    "sha": "d129c1817534f5bcb942363fabea4600d59563904dd65b5144c9743248005d5e",
    "tier": "pristine",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress_south.png",
-   "sha": "a4a9d86662bbb5cc2b8c34aede942c7d7d26d5e2226e364bc3b49c1ddafaf02e",
-   "tier": "wrecked",
-   "facing": "south"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress_east.png",
-   "sha": "b565cfdf1d5f517884bc43b53fea6e042c0d8461a0ecd56f5df6e6f7a01d2bfe",
-   "tier": "wrecked",
-   "facing": "east"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress_north.png",
-   "sha": "175519626f98dfe333aa4bbec57f3e6f55a1047c3144e4bd27f4ae3dc01fb994",
-   "tier": "wrecked",
-   "facing": "north"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress_west.png",
-   "sha": "5c70ade321e6d707ab8400c54e350e4fac00366fed9f28322c3e4025303f0652",
-   "tier": "wrecked",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress_south.png",
-   "sha": "05298bb58305095e814bba68e8a1811e8d7c00390c899cf40aaf2783771ba319",
-   "tier": "kludged",
-   "facing": "south"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress_east.png",
-   "sha": "f2284522a7b75b5abb65a1af2c17cf0a3770c4bfc9e4682e400473ae78469de8",
-   "tier": "kludged",
-   "facing": "east"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress_north.png",
-   "sha": "e3471a49a68b289843bac9328d2c9c82960b6f6d741b0305d0a46d617272cb4f",
-   "tier": "kludged",
-   "facing": "north"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress_west.png",
-   "sha": "3add5a04566a9029cd987e0de702f69d4a2eff248df396fd2276cf3e31369cdd",
-   "tier": "kludged",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Refurbished/AutomatedAmmunitionPress_south.png",
-   "sha": "0738694c2b24d2b7ed79db8a330cbb7a486f0d53c903a496c81e94adb9408ef8",
-   "tier": "refurbished",
-   "facing": "south"
+   "facing": "west",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Refurbished/AutomatedAmmunitionPress_east.png",
    "sha": "fbd0d23f4299dbd83900cb4990b4d871a27b4d281e54c397b5a370a60610d3b9",
    "tier": "refurbished",
-   "facing": "east"
+   "facing": "east",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Refurbished/AutomatedAmmunitionPress_north.png",
-   "sha": "0ddebbcb2e6c3d63a30a9568ba093f10c17db878cb03d8c3fd69ee1c367814c1",
+   "sha": "0ae7628e399fa9b77b5f69c7d932e0a9681dc073c158df6e19e276ac06a72da0",
    "tier": "refurbished",
-   "facing": "north"
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Refurbished/AutomatedAmmunitionPress_south.png",
+   "sha": "f18701e69d71bd34d5ba5d8be01ca9e0319f827b10cbd527f1b2ff7a48ca1675",
+   "tier": "refurbished",
+   "facing": "south",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Refurbished/AutomatedAmmunitionPress_west.png",
-   "sha": "4c087033aeb7c5d9f179b78221063b425f55c4d1bc17fd0a7fc1cb00311c629c",
+   "sha": "704d99faf1027f25d8d6efd08aa541a9634bb48fb69cb599132ea27425e4e7cb",
    "tier": "refurbished",
-   "facing": "west"
+   "facing": "west",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress_east.png",
+   "sha": "b565cfdf1d5f517884bc43b53fea6e042c0d8461a0ecd56f5df6e6f7a01d2bfe",
+   "tier": "wrecked",
+   "facing": "east",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress_north.png",
+   "sha": "175519626f98dfe333aa4bbec57f3e6f55a1047c3144e4bd27f4ae3dc01fb994",
+   "tier": "wrecked",
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress_south.png",
+   "sha": "a4a9d86662bbb5cc2b8c34aede942c7d7d26d5e2226e364bc3b49c1ddafaf02e",
+   "tier": "wrecked",
+   "facing": "south",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress_west.png",
+   "sha": "5c70ade321e6d707ab8400c54e350e4fac00366fed9f28322c3e4025303f0652",
+   "tier": "wrecked",
+   "facing": "west",
+   "filled_from": null
   }
  ],
  "not_kept": [],
  "judge": {
-  "agent": "independent Gemini blind read",
-  "brief": "design/RimMandrake/art_judge_brief.md",
+  "agent": "a fresh Claude judge of the HanSolo run WreckedMachines-20261220T044944Z, blind first, then labelled (outbox/pick_sheet/judge/AutomatedAmmunitionPress.json)",
+  "brief": "HanSolo runs/WreckedMachines-20261220T044944Z/tools/judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-12-14T00:52:20.084904+00:00"
+  "judged_at": "2026-12-28T11:58:10.742216+00:00"
+ },
+ "grades": {
+  "Wrecked": "PASS",
+  "Kludged": "PASS",
+  "Refurbished": "PASS",
+  "Original": "PASS"
  },
  "maker": {
-  "agent": "Codex",
-  "tool": "built-in image_gen; existing conformance tools"
+  "agent": "Codex; some pictures then mended by pixels in the same run (FINDINGS.md of the run)"
  },
- "reasons": "Per-picture grades and facings read against Smelter: src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/judge_final.json"
+ "reasons": "His words of 2026-12-31, 9:25 PM PST, on phone pictures of all 21 machines: \"Pass and allow redraws.\" The judge passed every grade."
 }

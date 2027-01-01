@@ -49,11 +49,11 @@ namespace RimMandrake.WreckedMachines
             if (c == null || !c.Active || !t.Spawned) return null;
             if (t.Faction != null && t.Faction != pawn.Faction) return null;
             if (t.IsForbidden(pawn) || t.IsBurning()) return null;
-            if (t.Map.designationManager.DesignationOn(t, DesignationDefOf.Uninstall) != null
-                || t.Map.designationManager.DesignationOn(t, DesignationDefOf.Deconstruct) != null) return null;
+            if (c.ToBeMoved) return null;
             if (!c.SiteOk())
             {
-                JobFailReason.Is("The repair waits: the line is off or the ground is wrong.");
+                JobFailReason.Is(!RM_MachineLines.IsOn(c.Line) ? "The repair waits: this machine is switched off in Mod Settings."
+                    : "The repair waits: the machine must stand on " + RM_GradeText.GroundName(c.TargetDef) + " under every cell.");
                 return null;
             }
             if (!pawn.CanReserve(t, 1, -1, null, forced)) return null;
@@ -71,8 +71,18 @@ namespace RimMandrake.WreckedMachines
                 if (missing <= 0) continue;
                 ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(rec.defs[i]);
                 if (d == null) continue;
-                Thing found = GenClosest.ClosestThingReachable(pawn.Position, pawn.Map, ThingRequest.ForDef(d), PathEndMode.ClosestTouch,
-                    TraverseParms.For(pawn), 9999f, x => !x.IsForbidden(pawn) && pawn.CanReserve(x, 1, -1, null, forced));
+                // review_005 WM5-2: the stack nearest the machine, not the pawn, so one repair does not take another's pile
+                Thing found = null;
+                float best = float.MaxValue;
+                foreach (Thing x in pawn.Map.listerThings.ThingsOfDef(d))
+                {
+                    float dist = (x.Position - c.parent.Position).LengthHorizontalSquared;
+                    if (dist >= best) continue;
+                    if (!x.Spawned || x.IsForbidden(pawn)) continue;
+                    if (!pawn.CanReserve(x, 1, -1, null, forced) || !pawn.CanReach(x, PathEndMode.ClosestTouch, Danger.Deadly)) continue;
+                    found = x;
+                    best = dist;
+                }
                 if (found == null) continue;
                 count = System.Math.Min(missing, found.stackCount);
                 int space = pawn.carryTracker.MaxStackSpaceEver(d);
@@ -129,7 +139,7 @@ namespace RimMandrake.WreckedMachines
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOnDestroyedOrNull(TargetIndex.B);
-            this.FailOn(() => Comp == null || Comp.rec.phase != RM_WreckedMachinesRepair.Ordered || !Comp.SiteOk());
+            this.FailOn(() => Comp == null || Comp.rec.phase != RM_WreckedMachinesRepair.Ordered || Comp.ToBeMoved || !Comp.SiteOk());
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch)
                 .FailOnDespawnedNullOrForbidden(TargetIndex.A).FailOnSomeonePhysicallyInteracting(TargetIndex.A);
             yield return Toils_Haul.StartCarryThing(TargetIndex.A, false, true);
@@ -171,7 +181,7 @@ namespace RimMandrake.WreckedMachines
             {
                 Pawn actor = work.actor;
                 CompWreckedMachine c = Comp;
-                if (c == null || c.rec.phase != RM_WreckedMachinesRepair.Working || !c.SiteOk())
+                if (c == null || c.rec.phase != RM_WreckedMachinesRepair.Working || c.ToBeMoved || !c.SiteOk())
                 {
                     EndJobWith(JobCondition.Incompletable);
                     return;

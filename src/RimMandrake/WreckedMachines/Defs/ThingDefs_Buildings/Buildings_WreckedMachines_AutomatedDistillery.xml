@@ -9,7 +9,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_WM_AutomatedDistillery_Wrecked</defName>
     <label>wrecked automated distillery</label>
-    <description>What is left of an automated distillery. It has no power in it and nothing to give.\n\nA researcher can study it where it stands, and what they learn opens the research to patch it back into service. It can be carried. The repair itself is ordered on the machine, once the research is done.</description>
+    <description>The wreck of an automated distillery, three paces on a side. The copper boiler is split wide open, the coils are snapped in half, and there is no power in any of it. As it stands it brews nothing.\n\nA researcher can study it where it stands, in three sessions of about four hours each, and what they learn opens the research to patch it back into service. It can be carried. Carry it onto factory floor first, where it should stay: the repair will not start anywhere else, and once patched, its splices pin it to the spot. The patched still brews only beer from hops. The repair itself is ordered on the machine, once the research is done.</description>
     <drawerType>MapMeshOnly</drawerType>
     <graphicData>
       <texPath>WreckedMachines/Factories/AutomatedDistillery/Wrecked/AutomatedDistillery</texPath>
@@ -70,7 +70,7 @@
         <jobString>study the wrecked automated distillery</jobString>
         <inspectString>A researcher can study how this automated distillery was put together.</inspectString>
         <completedLetterLabel>Wrecked automated distillery studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the wrecked automated distillery, {PAWN_labelShort} has worked out how it can be patched back into service.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the repair on the automated distillery itself.</completedLetter>
+        <completedLetter>After peering into that split copper boiler, {PAWN_labelShort} believes the dead distillery can still be made to brew. The snapped coils are past saving, yet a simpler loop will serve for plain beer, if the still is set onto factory floor beforehand. Necessity, it seems, is remarkably thirsty.\n\nStart {RESEARCH} at a research bench. Once it is done, place the wrecked distillery on factory floor and select it to order the repair.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -92,7 +92,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_WM_AutomatedDistillery_Kludged</defName>
     <label>kludged automated distillery</label>
-    <description>An automated distillery dragged back into service by people who did not build it. The worst of the damage is plated over and the wiring is spliced by hand.\n\nIt can only do part of what the original did: make batch of beer from hops. The rest of the original's work is beyond it. It draws more power, runs hotter than it should and breaks down often. The splicing holds it in place, so it cannot be carried.\n\nA researcher can study it further, and what they learn opens the research to refurbish it properly. The refurbishment is ordered on the machine and needs an ancient component.\n\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>
+    <description>An automated distillery patched back to work by people who did not build it. A fuel can is chained over the tank, a garden hose stands in for the snapped coils, and an upturned bucket is roped over the split boiler. It brews beer from hops and nothing else. It draws more power than it should, runs hot and breaks down often, and rain shorts it, so keep it under a roof. The splices hold it where it stands, so it cannot be carried.\n\nA researcher can study it further, and what they learn opens the research to refurbish it properly. The refurbishment is ordered on the machine and needs an ancient component. Refurbished, it brews everything the original could.\n\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>WreckedMachines/Factories/AutomatedDistillery/Kludged/AutomatedDistillery</texPath>
@@ -188,7 +188,7 @@
         <jobString>study the kludged automated distillery</jobString>
         <inspectString>A researcher can study how to refurbish this automated distillery.</inspectString>
         <completedLetterLabel>Kludged automated distillery studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the kludged automated distillery, {PAWN_labelShort} has found which of its splices can stay and which must be redone to bring the machine close to what it was.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the refurbishment on the automated distillery itself. It needs an ancient component.</completedLetter>
+        <completedLetter>{PAWN_labelShort} has finished tracing the hoses and hand-spliced leads of the patched distillery. Beneath the chained fuel can and the upturned bucket, the real design has at last shown itself. The household now knows how to seal the still properly and bring back its full range of brews, instead of coaxing beer alone from leaking seams. The work will still ask for an ancient component, as proper work always does.\n\n{RESEARCH} is now open at a research bench. Once finished, the refurbishment can be ordered on the distillery itself.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -210,7 +210,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_WM_AutomatedDistillery_Refurbished</defName>
     <label>refurbished automated distillery</label>
-    <description>An automated distillery refurbished from salvage by people who learned it from the wreck. The breaches are sealed, the wiring is mostly original again, and an ancient component holds the worst of it together.\n\nIt does everything the original did. It draws a little more power, runs a little hotter and breaks down more often. It can be carried.\n\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>
+    <description>An automated distillery rebuilt from salvage by people who learned it from the wreck. The boiler is sealed, the wiring is mostly original again, and one ancient component holds the worst of it together. That component is lost for good if the still is ever taken apart or destroyed.\n\nIt does everything the original did. It brews beer from hops and every other drink the original could. It draws a little more power, runs a little hotter and breaks down more often than a new one. It can be carried.\n\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>Things/Building/Factories/AutomatedDistillery/AutomatedDistillery</texPath>

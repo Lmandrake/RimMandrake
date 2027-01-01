@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- line number 21; only beside FlowWorks, whose converter it runs on. No Original: the game has none. -->
+<Defs>
+
+  <RimMandrake.WreckedMachines.RM_MachineLineDef MayRequire="mandrake.rm.flowworks">
+    <defName>RM_WM_Line_distillation</defName>
+    <key>distillation</key>
+    <label>distillation module</label>
+    <wrecked>RM_WM_Distillation_Wrecked</wrecked>
+    <kludged>RM_WM_Distillation_Kludged</kludged>
+    <refurbished>RM_WM_Distillation_Repaired</refurbished>
+    <firstProject>RM_WM_DistillationKludging</firstProject>
+    <secondProject>RM_WM_DistillationRestoration</secondProject>
+    <kludgeCost>
+      <Steel>60</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </kludgeCost>
+    <kludgeWork>2500</kludgeWork>
+    <refurbishCost>
+      <Steel>120</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <RM_WM_AncientComponent>1</RM_WM_AncientComponent>
+    </refurbishCost>
+    <refurbishWork>4000</refurbishWork>
+    <kludgedMovable>true</kludgedMovable>
+    <refurbishedMovable>true</refurbishedMovable>
+  </RimMandrake.WreckedMachines.RM_MachineLineDef>
+
+</Defs>

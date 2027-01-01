@@ -77,11 +77,17 @@ namespace RimMandrake.WreckedMachines
         // ── Where wrecks are found (RM_WreckPlacer; plan.md, order step 5). Read once, when a new map is generated. ──
         // Shipped default: ON. Wrecks, and now and then an Ancient Component, lie in the rooms of ancient ruins.
         public static bool placeInRuins = true;
-        // Shipped default: ON. Now and then a new map with no ruin holds one wreck among rubble.
-        public static bool placeOnOrdinaryMaps = true;
+        // Shipped default: OFF (the owner, 2026-12-20: no guaranteed wreck at later landings, "They will come from utinni dungeon maps").
+        // On: now and then a new map with no ruin holds one wreck among rubble.
+        public static bool placeOnOrdinaryMaps = false;
         // Shipped default: 0.2. The chance that a new map with no ruin holds that wreck (the bar wreck_is_found: "how often is a Mod
         // Setting"; "some new maps hold one such wreck and many hold none").
         public static float ordinaryMapWreckChance = 0.2f;
+
+        // ── 0.2.0. Shipped default: ON. A powered machine shows its light, and the light tells its level (RM_Lights.cs). ──
+        public static bool lightsTellTheStory = true;
+        // Shipped default: ON. A Wrecked, Kludged or Refurbished machine adds nothing to the wealth raids are sized by.
+        public static bool relicsOutOfWealth = true;
 
 
         /// <summary>The ratios the ladder uses: ordered and held inside the slider ranges, whatever the saved config says.</summary>
@@ -101,8 +107,10 @@ namespace RimMandrake.WreckedMachines
             Scribe_Values.Look(ref smeltersFollowSalvageRule, "smeltersFollowSalvageRule", true, true);
             Scribe_Values.Look(ref cremateWithoutStripping, "cremateWithoutStripping", true, true);
             Scribe_Values.Look(ref placeInRuins, "placeInRuins", true, true);
-            Scribe_Values.Look(ref placeOnOrdinaryMaps, "placeOnOrdinaryMaps", true, true);
+            Scribe_Values.Look(ref placeOnOrdinaryMaps, "placeOnOrdinaryMaps", false, true);
             Scribe_Values.Look(ref ordinaryMapWreckChance, "ordinaryMapWreckChance", 0.2f, true);
+            Scribe_Values.Look(ref lightsTellTheStory, "lightsTellTheStory", true, true);
+            Scribe_Values.Look(ref relicsOutOfWealth, "relicsOutOfWealth", true, true);
             Scribe_Collections.Look(ref machineLines, "machineLines", LookMode.Value, LookMode.Value);
             if (machineLines == null) machineLines = new Dictionary<string, bool>();
         }
@@ -207,16 +215,13 @@ namespace RimMandrake.WreckedMachines
 
             if (Group(list, "Ancient machines", RimMandrake.Shared.SettingScope.Now, new[] { "machineLines" }))
             {
-                list.Label("Each machine below is found as a wreck and repaired where it stands. Off: the machine is the factory "
-                    + "mod's ordinary building again, buildable from the Architect menu, and its restoration projects are hidden. "
-                    + "A machine of it already on the map stays as it is and takes no repair order.");
+                list.Label("Each machine below is found as a wreck and repaired where it stands. Off: no new wrecks of it appear (a ruin drawn with one in it still holds it), its restoration projects leave the research tab, and factory machines return to the Architect menu while base-game ones return to rewards, loot and trade. Any already on the map stay as they are and take no study or repair order.");
                 foreach (RM_MachineLineDef line in RM_MachineLines.All)
                 {
                     bool on = RM_MachineLines.IsOn(line);
                     bool was = on;
                     list.CheckboxLabeled(LineLabel(line), ref on,
-                        "On (shipped default): the " + (line.label ?? line.key) + " is found wrecked and repaired in steps. "
-                        + "Off: it is built new from the Architect menu, as its own mod has it.");
+                        "On (shipped default): the " + (line.label ?? line.key) + " is found wrecked and repaired in steps. Off: its restoration is disabled and any original comes from its usual source again (buildable in the Architect menu, or found through normal quests, loot and traders).");
                     if (on != was) machineLines[line.key] = on;
                 }
                 list.GapLine();
@@ -232,10 +237,24 @@ namespace RimMandrake.WreckedMachines
                 list.CheckboxLabeled(
                     "Now and then a wreck lies on a new map (new maps only)",
                     ref placeOnOrdinaryMaps,
-                    "On (shipped default): a new map with no ruin sometimes holds one wrecked machine among rubble. "
-                    + "Off: only ruins hold wrecks. Maps already made stay as they are.");
+                    "On: a new map with no ruin sometimes holds one wrecked machine among rubble. "
+                    + "Off (shipped default): only ruins hold wrecks. Maps already made stay as they are.");
                 list.Label("Chance of that wreck on a new map: " + ordinaryMapWreckChance.ToStringPercent() + " (new maps only)");
                 ordinaryMapWreckChance = list.Slider(ordinaryMapWreckChance, 0f, 1f);
+                list.GapLine();
+            }
+
+            if (Group(list, "Lights and wealth", RimMandrake.Shared.SettingScope.Now, new[] { "lightsTellTheStory", "relicsOutOfWealth" }))
+            {
+                list.CheckboxLabeled(
+                    "Powered machines show their lights",
+                    ref lightsTellTheStory,
+                    "On (shipped default): a powered automated smelter, vanometric power cell or psychic emanator shows its level's light. A Kludged one gutters, a Refurbished one holds steady and now and then surges, and an Original holds steady; the smelter's light is its fire and smoke. A Wrecked, unpowered or broken-down machine is dark. Off: none of these lights or smoke are drawn.");
+                list.CheckboxLabeled(
+                    "Relics do not count toward colony wealth",
+                    ref relicsOutOfWealth,
+                    "On (shipped default): a Wrecked, Kludged or Refurbished machine adds nothing to the colony wealth that raids are "
+                    + "sized by; it still sells for its value. Off: it counts as any building does. Takes effect at the next wealth count.");
                 list.GapLine();
             }
 
@@ -248,14 +267,12 @@ namespace RimMandrake.WreckedMachines
                 researchCostFactor = list.Slider(researchCostFactor, 0.25f, 4f);
                 list.Label("Repair material cost: " + materialCostFactor.ToString("0.00") + "x");
                 list.Label(
-                    "Scales the steel and components a repair asks for (the Ancient Component is never scaled). "
-                    + "1.0x is the shipped cost. A repair already ordered keeps the amounts it was given.");
+                    "Scales the materials a repair asks for (the Ancient Component is never scaled). 1.0x is the shipped cost. A repair already ordered keeps the amounts it was given.");
                 materialCostFactor = list.Slider(materialCostFactor, 0.25f, 4f);
                 list.CheckboxLabeled(
                     "Repairs need no research",
                     ref skipRestorationResearch,
-                    "Off (shipped default): each repair step needs its machine's restoration project "
-                    + "finished first. On: the repair order does not ask for the project; materials and work alone.");
+                    "Off (shipped default): each repair step needs its machine's restoration project finished first. On: the repair order does not ask for the restoration project; it still needs the required ground, materials and work.");
                 list.GapLine();
             }
 
@@ -348,6 +365,7 @@ namespace RimMandrake.WreckedMachines
             // closed the window with, so every switch and slider takes
             // effect without a restart (the Architect buttons are rebuilt).
             WreckedMachinesPatcher.Apply();
+            RM_WreckedMachinesGame.SettingsClosed();
         }
     }
 
@@ -393,6 +411,7 @@ namespace RimMandrake.WreckedMachines
             }
             RM_ProcessLists.Capture();
             RM_HandoutTags.Capture();
+            RM_GradeText.AddSpeedComps();
             Apply();
         }
 
@@ -414,6 +433,7 @@ namespace RimMandrake.WreckedMachines
             LadderPatcher.Apply();
             RM_ProcessLists.Apply();
             RM_HandoutTags.Apply();
+            RM_GradeText.Apply();
         }
 
         /// <summary>The machine-line switches. On: the donor has no Architect category (a wreck repaired is the way in) and its

@@ -15,6 +15,8 @@ WHAT IT READS
                                  and, with Vanilla Cooking Expanded, its Mods/VanillaCookingExpanded folder. The conveyors, the
                                  hopper, the booster and the heatsink are in other files and are not production machines (rule
                                  R_parts_stay).
+  FlowWorks' one line            the distillation module is a machine of no other mod (its file says so): it loads only beside
+                                 FlowWorks (MayRequire) and names no original. It is the one line of that kind.
   the two base-game machines     VanometricPowerCell and PsychicEmanator, looked up in the installed game's Data/Core/Defs.
 
 ROWS
@@ -38,6 +40,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LINES_DIR = os.path.join(HERE, "Defs", "MachineLines")
 LINE_TAG = "RimMandrake.WreckedMachines.RM_MachineLineDef"
 COOKING = "VanillaExpanded.VCookE"
+FLOWWORKS, MODULE = "mandrake.rm.flowworks", "distillation"
 BASE_GAME = ("VanometricPowerCell", "PsychicEmanator")
 from selftest_wm_onboarding_table import A_GAME_DIR, VFEF_DEFAULT  # noqa: E402
 
@@ -100,14 +103,20 @@ def lines(lines_dir=LINES_DIR):
     return out
 
 
+def _module(row):
+    """FlowWorks' distillation module: the one line with no original in the game."""
+    return row["key"] == MODULE and row["requires"].lower() == FLOWWORKS and not row["original"]
+
+
 def rows_for(table, without, with_cooking):
     """One (row, ok, worst, cases, detail) per rule."""
     rows = []
     rows.append(("factory_has_17_and_18", len(without) == 17 and len(with_cooking) == 18, abs(len(without) - 17) + abs(len(with_cooking) - 18),
                  len(with_cooking), "the factory mod holds %d production machines without Vanilla Cooking Expanded and %d with it"
                  % (len(without), len(with_cooking))))
-    for name, want, tab in (("set_without_cooking", without, [r for r in table if r["requires"].lower() != COOKING.lower()]),
-                            ("set_with_cooking", with_cooking, table)):
+    donors = [r for r in table if not _module(r)]
+    for name, want, tab in (("set_without_cooking", without, [r for r in donors if r["requires"].lower() != COOKING.lower()]),
+                            ("set_with_cooking", with_cooking, donors)):
         want = set(want) | set(BASE_GAME)
         got = set(r["original"] for r in tab)
         missing, extra = sorted(want - got), sorted(got - want)
@@ -119,9 +128,9 @@ def rows_for(table, without, with_cooking):
     for field in ("key", "original") + LEVELS:
         seen = {}
         for r in table:
-            if not r[field]:
+            if not r[field] and not (field == "original" and _module(r)):
                 bad.append("a line in %s names no %s" % (r["file"], field))
-            elif r[field] in seen:
+            elif r[field] and r[field] in seen:
                 bad.append("%s %s is named by two lines" % (field, r[field]))
             seen[r[field]] = 1
     rows.append(("one_line_each", bool(table) and not bad, len(bad) if table else 1, len(table),
@@ -137,6 +146,8 @@ def _planted(table, without, with_cooking, how):
         t.append(dict(t[0], key="conveyor", original="VFEFactory_Conveyor", wrecked="a", kludged="b", refurbished="c"))
     elif how == "key_twice":
         t[1] = dict(t[1], key=t[0]["key"])
+    elif how == "a_line_loses_its_original":
+        t[0] = dict(t[0], original="")
     elif how == "cannery_loads_without_cooking":
         for r in t:
             r["requires"] = ""
@@ -147,6 +158,7 @@ def _planted(table, without, with_cooking, how):
 
 
 PLANTS = (("line_dropped", "set_with_cooking"), ("line_for_a_conveyor", "set_with_cooking"), ("key_twice", "one_line_each"),
+          ("a_line_loses_its_original", "one_line_each"),
           ("cannery_loads_without_cooking", "set_without_cooking"), ("factory_gains_a_machine", "factory_has_17_and_18"))
 
 

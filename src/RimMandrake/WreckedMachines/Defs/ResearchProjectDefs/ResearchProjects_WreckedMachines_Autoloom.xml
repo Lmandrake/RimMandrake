@@ -8,7 +8,7 @@
   <ResearchProjectDef>
     <defName>RM_WM_AutoloomKludging</defName>
     <label>autoloom kludging</label>
-    <description>Work out how to patch a wrecked autoloom back into crude service. Needs a wrecked autoloom that a researcher has studied.\n\nOnce this is done, order the kludge on the wrecked autoloom where it stands.</description>
+    <description>Work out how to get a wrecked autoloom running again on hand-spliced parts. It manages only one job, stitching scraps into patchleather, at about a fifth of its old pace, and it cannot be moved. Needs a wrecked autoloom that a researcher has studied.\n\nOnce this is done, order the kludge on the wrecked autoloom where it stands.</description>
     <baseCost>750</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>RM_WM_Restoration</tab>
@@ -21,7 +21,7 @@
   <ResearchProjectDef>
     <defName>RM_WM_AutoloomRestoration</defName>
     <label>autoloom refurbishment</label>
-    <description>Learn to bring a kludged autoloom close to what it was. This is not the original engineering, which its makers already solved. It is the colony's own hard-won knowledge of how to bring a dead one back. Needs a kludged autoloom that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged autoloom where it stands. It needs an ancient component.</description>
+    <description>Learn to rebuild a kludged autoloom properly, so that it weaves more than patchleather and works at about three-quarters of its old pace. Every step of it is worked out on the colony's own kludge. Needs a kludged autoloom that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged autoloom where it stands. It needs an ancient component as well as steel and components. A refurbished autoloom can be moved; a kludged one cannot.</description>
     <baseCost>1500</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>RM_WM_Restoration</tab>

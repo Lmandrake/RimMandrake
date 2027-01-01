@@ -6,8 +6,10 @@
   Defs/MachineLines/MachineLines_WreckedMachines.xml; the second project keeps the defName its neighbours already read
   (Cold Storage, the Cuisine mod, ResearchRetag).
 
-  baseCost: the second project keeps the cost it had; the first is half of it (rounded to the same step). Both are provisional.
-  techLevel is kept from before: Industrial for the smelter, Spacer for the two archotech machines.
+  baseCost: the second project keeps the cost it had; the first is half of it (rounded to the same step), except the two
+  first machines (smelter 400, power cell 600: 0.2.0, the first kludge inside the first week). All are provisional.
+  techLevel is kept from before: Industrial for the smelter, Spacer for the two archotech machines (the power cell's kludging
+  alone is Industrial since 0.2.0).
 
   No techprint gate: no design doc maps the campaign factions to a tech domain (TECHPRINT_FACTION_GATING_1), so none is invented.
 -->
@@ -25,7 +27,7 @@
     <defName>RM_WM_AutomatedSmelterKludging</defName>
     <label>automated smelter kludging</label>
     <description>Work out how to patch a wrecked automated smelter back into crude service: which breaches to plate over, which coils to splice by hand, and how little of it can be made to run. Needs a wrecked smelter that a researcher has studied.\n\nOnce this is done, order the kludge on the wrecked smelter where it stands.</description>
-    <baseCost>1000</baseCost>
+    <baseCost>400</baseCost>   <!-- 0.2.0: was 1000; one researcher at a simple bench makes ~7.3 points an hour on the whole list (measured 2026-12-20); the smelter starts aboard The Utinni, and its kludge fits the first week -->
     <techLevel>Industrial</techLevel>
     <tab>RM_WM_Restoration</tab>
     <requiredAnalyzed>
@@ -47,7 +49,7 @@
   <ResearchProjectDef>
     <defName>RM_WM_AutomatedSmelterRestoration</defName>
     <label>automated smelter refurbishment</label>
-    <description>Learn to bring a kludged automated smelter close to what it was. This is not the smelter's original engineering, which its makers already solved. It is the colony's own hard-won knowledge of how to bring a dead one back. Needs a kludged smelter that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged smelter where it stands. It needs an ancient component.</description>
+    <description>Learn to rebuild a kludged automated smelter properly, coil by coil and plate by plate, until it smelts at about three-quarters of its old pace. Every step of it is worked out on the colony's own kludge. Needs a kludged smelter that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged smelter where it stands. It needs an ancient component as well as steel and components. A refurbished smelter can be moved; a kludged one cannot.</description>
     <baseCost>2000</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>RM_WM_Restoration</tab>
@@ -76,8 +78,10 @@
     <defName>RM_WM_PowerCellKludging</defName>
     <label>power cell kludging</label>
     <description>Work out how to coax a wrecked vanometric power cell back into a trickle of power by bypassing its dead lattice with ordinary cable. Needs a wrecked power cell that a researcher has studied.\n\nOnce this is done, order the kludge on the wrecked power cell where it stands.</description>
-    <baseCost>1250</baseCost>
-    <techLevel>Spacer</techLevel>
+    <!-- 0.2.0 bar "A wreck in the first week": the kludge is ordinary cable around a dead lattice, so it is Industrial work and
+         cheap enough that one researcher at a simple bench has it about three days after the study (was 1250, Spacer). -->
+    <baseCost>600</baseCost>
+    <techLevel>Industrial</techLevel>
     <tab>RM_WM_Restoration</tab>
     <requiredAnalyzed>
       <li>RM_WM_PowerCell_Wrecked</li>

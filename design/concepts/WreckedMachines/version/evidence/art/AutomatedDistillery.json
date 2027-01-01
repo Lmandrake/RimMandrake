@@ -4,112 +4,133 @@
  "verdict": "keep",
  "slots": [
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Pristine/AutomatedDistillery_south.png",
-   "sha": "944c484ab9dd3bfbd4033daeeaf8c0467963bce9994cb3711bbaeb35967c176e",
-   "tier": "pristine",
-   "facing": "south"
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Kludged/AutomatedDistillery_east.png",
+   "sha": "b6b5fd27927ed600ef074bb88409b19b2b5b503f2940c3cc5f709bf335686e26",
+   "tier": "kludged",
+   "facing": "east",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Kludged/AutomatedDistillery_north.png",
+   "sha": "e9271fdaefda19bc264f3fd02f13213b17abe564d0a15997fabd0716d0e7f16c",
+   "tier": "kludged",
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Kludged/AutomatedDistillery_south.png",
+   "sha": "03a2e1fb6f77811b0c010370e7cf217bfe55feacfd78582ed5c19542a98ae720",
+   "tier": "kludged",
+   "facing": "south",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Kludged/AutomatedDistillery_west.png",
+   "sha": "cee0ce610076f713edb3c4c5d07034728aa9efbdf83038fb284757f69b8bf8c4",
+   "tier": "kludged",
+   "facing": "west",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Pristine/AutomatedDistillery_east.png",
    "sha": "a3c9f8b5cdfafaecfc3782f4c99722a5218a17558783565ebf2589a6b278982c",
    "tier": "pristine",
-   "facing": "east"
+   "facing": "east",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Pristine/AutomatedDistillery_north.png",
    "sha": "29144c2c30cd338ba27434610d9e4daa7b3b1d5586bdba851b5bdbb1ebd56c88",
    "tier": "pristine",
-   "facing": "north"
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Pristine/AutomatedDistillery_south.png",
+   "sha": "944c484ab9dd3bfbd4033daeeaf8c0467963bce9994cb3711bbaeb35967c176e",
+   "tier": "pristine",
+   "facing": "south",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Pristine/AutomatedDistillery_west.png",
    "sha": "e50157bbb1205140304578bd5c77a60f5440a8c4d5e94d1712b0f411c5ac40fd",
    "tier": "pristine",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Wrecked/AutomatedDistillery_south.png",
-   "sha": "701d0e8b0f96223bad1fb920a6ddf8495d47907fd0f0ee10609127eba324ab30",
-   "tier": "wrecked",
-   "facing": "south"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Wrecked/AutomatedDistillery_east.png",
-   "sha": "9767697569311b7b95294e0263d99290068070572ef4f3658d3b7397277e0cdd",
-   "tier": "wrecked",
-   "facing": "east"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Wrecked/AutomatedDistillery_north.png",
-   "sha": "b276f3ce2660d2196afcec71b863cb0565e5ad5e3ae15ee02a79470db50ad321",
-   "tier": "wrecked",
-   "facing": "north"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Wrecked/AutomatedDistillery_west.png",
-   "sha": "1af10e3349cd6f7c5231642e4ba754b603fcda4b5f3595358645a435fd0fc1b8",
-   "tier": "wrecked",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Kludged/AutomatedDistillery_south.png",
-   "sha": "b46f05e6ed89370f891303d4b7f624b764da28c614bf643b72f94254ddb1d91c",
-   "tier": "kludged",
-   "facing": "south"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Kludged/AutomatedDistillery_east.png",
-   "sha": "da3e7f3aafe5c4697ff5f7a1309ee5df7afe2afe7b22db14d84f3fe578bc904d",
-   "tier": "kludged",
-   "facing": "east"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Kludged/AutomatedDistillery_north.png",
-   "sha": "7ea295674194f21030ecbb1e3ea414825b30861d493d68923ae85b145164c595",
-   "tier": "kludged",
-   "facing": "north"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Kludged/AutomatedDistillery_west.png",
-   "sha": "aa34e57a79610f46acd79471e34d79233af18f5f48d3a6885a66dd8be34de77a",
-   "tier": "kludged",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Refurbished/AutomatedDistillery_south.png",
-   "sha": "2a3c3e16eef3b06303e8f1f0a4a0fee5c359a9f130056ca2666d9d9e6ee66fd8",
-   "tier": "refurbished",
-   "facing": "south"
+   "facing": "west",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Refurbished/AutomatedDistillery_east.png",
    "sha": "593644588074d6b341f1250c2568954d4c4cd91afea41d320ef6ff9fed73b102",
    "tier": "refurbished",
-   "facing": "east"
+   "facing": "east",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Refurbished/AutomatedDistillery_north.png",
-   "sha": "d7382a8046d0aa4f525e2be34fba188b003fbeaf85cbb3b9151efd13e80c9237",
+   "sha": "80414b491da2058b072ef91cebe15e08ca91a7f760a187d570a9d5157b4b545b",
    "tier": "refurbished",
-   "facing": "north"
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Refurbished/AutomatedDistillery_south.png",
+   "sha": "6c9e1d36faa38db48e6e6ee42b7759888c61e724bb90e1cead03192356432ee5",
+   "tier": "refurbished",
+   "facing": "south",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Refurbished/AutomatedDistillery_west.png",
-   "sha": "d208fc49fd48993c5a83ed1af631f4d3a407aa98335c413bd86d940f9c7062ae",
+   "sha": "a5fb571844fbf075932f33bb9c142a9a5704f0222ee6798c51e1d97016eb3e83",
    "tier": "refurbished",
-   "facing": "west"
+   "facing": "west",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Wrecked/AutomatedDistillery_east.png",
+   "sha": "9767697569311b7b95294e0263d99290068070572ef4f3658d3b7397277e0cdd",
+   "tier": "wrecked",
+   "facing": "east",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Wrecked/AutomatedDistillery_north.png",
+   "sha": "b276f3ce2660d2196afcec71b863cb0565e5ad5e3ae15ee02a79470db50ad321",
+   "tier": "wrecked",
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Wrecked/AutomatedDistillery_south.png",
+   "sha": "701d0e8b0f96223bad1fb920a6ddf8495d47907fd0f0ee10609127eba324ab30",
+   "tier": "wrecked",
+   "facing": "south",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDistillery/Wrecked/AutomatedDistillery_west.png",
+   "sha": "1af10e3349cd6f7c5231642e4ba754b603fcda4b5f3595358645a435fd0fc1b8",
+   "tier": "wrecked",
+   "facing": "west",
+   "filled_from": null
   }
  ],
  "not_kept": [],
  "judge": {
-  "agent": "independent Gemini blind read",
-  "brief": "design/RimMandrake/art_judge_brief.md",
+  "agent": "a fresh Claude judge of the HanSolo run WreckedMachines-20261220T044944Z, blind first, then labelled (outbox/pick_sheet/judge/AutomatedDistillery.json)",
+  "brief": "HanSolo runs/WreckedMachines-20261220T044944Z/tools/judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-12-14T01:09:42.948615+00:00"
+  "judged_at": "2026-12-28T11:58:10.742428+00:00"
+ },
+ "grades": {
+  "Wrecked": "PASS",
+  "Kludged": "PASS",
+  "Refurbished": "PASS",
+  "Original": "PASS"
  },
  "maker": {
-  "agent": "Codex",
-  "tool": "built-in image_gen; existing conformance tools"
+  "agent": "Codex; some pictures then mended by pixels in the same run (FINDINGS.md of the run)"
  },
- "reasons": "Per-picture grades and facings read against Smelter: src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDistillery/judge.json"
+ "reasons": "His words of 2026-12-31, 9:25 PM PST, on phone pictures of all 21 machines: \"Pass and allow redraws.\" The judge passed every grade."
 }

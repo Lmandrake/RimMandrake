@@ -9,7 +9,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_WM_NeutroamineSynthesizer_Wrecked</defName>
     <label>wrecked neutroamine synthesizer</label>
-    <description>What is left of a neutroamine synthesizer. It has no power in it and nothing to give.\n\nA researcher can study it where it stands, and what they learn opens the research to patch it back into service. It can be carried. The repair itself is ordered on the machine, once the research is done.</description>
+    <description>What is left of a neutroamine synthesizer, the factory machine that makes neutroamine, the base of medicine and of many drugs. The vats are cracked open, the lines are snapped, and it draws no power and makes nothing.\n\nA researcher can study it where it stands, and what they learn opens the research to patch it back into service. It can be carried. The repair itself is ordered on the machine, once the research is done. Carry it to where it will stay first: the patched machine needs factory floor under its whole frame and can no longer be moved.</description>
     <drawerType>MapMeshOnly</drawerType>
     <graphicData>
       <texPath>WreckedMachines/Factories/NeutroamineSynthesizer/Wrecked/NeutroamineSynthesizer</texPath>
@@ -70,7 +70,7 @@
         <jobString>study the wrecked neutroamine synthesizer</jobString>
         <inspectString>A researcher can study how this neutroamine synthesizer was put together.</inspectString>
         <completedLetterLabel>Wrecked neutroamine synthesizer studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the wrecked neutroamine synthesizer, {PAWN_labelShort} has worked out how it can be patched back into service.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the repair on the neutroamine synthesizer itself.</completedLetter>
+        <completedLetter>The ruined neutroamine synthesizer has yielded its secrets to {PAWN_labelShort}. Its vats are shattered and its lines are snapped, yet the works are plain enough to coax back into crude production. That leaves {RESEARCH} ready to be worked out at a bench. Once the household has settled the method, the machine itself will accept the work order, though it will ask for factory floor beneath its whole frame before a single bolt is turned.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -195,7 +195,7 @@
         <jobString>study the kludged neutroamine synthesizer</jobString>
         <inspectString>A researcher can study how to refurbish this neutroamine synthesizer.</inspectString>
         <completedLetterLabel>Kludged neutroamine synthesizer studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the kludged neutroamine synthesizer, {PAWN_labelShort} has found which of its splices can stay and which must be redone to bring the machine close to what it was.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the refurbishment on the neutroamine synthesizer itself. It needs an ancient component.</completedLetter>
+        <completedLetter>After long inspection of the lashed hoses and patched housing, {PAWN_labelShort} has traced how the kludged neutroamine synthesizer might be brought close to its former self. The benches may now take up {RESEARCH}. With those plans drawn, the synthesizer will stand ready for a refurbishment order on its own frame, freeing it from its rough braces and restoring most of its old pace. Only an ancient component stands in the way of that ambition.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>

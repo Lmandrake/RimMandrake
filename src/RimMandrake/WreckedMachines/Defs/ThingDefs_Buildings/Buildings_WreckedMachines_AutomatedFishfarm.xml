@@ -9,7 +9,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_WM_AutomatedFishfarm_Wrecked</defName>
     <label>wrecked automated fishfarm</label>
-    <description>What is left of an automated fishfarm. It has no power in it and nothing to give.\n\nA researcher can study it where it stands, and what they learn opens the research to patch it back into service. It can be carried. The repair itself is ordered on the machine, once the research is done.</description>
+    <description>The wreck of an automated fishfarm, a square steel frame around a ring-shaped tank. The ring is dry and torn open, one bar of the frame is broken through, and there is no power in it. Nothing could live in that tank as it is.\n\nA researcher can study it where it stands, in three sessions of about four hours each, and what they learn opens the research to patch it back into service. It can be carried. Carry it first, to where it should stay: once patched, its splices pin it to the spot, and the patched farm does only two of the original's jobs. The repair itself is ordered on the machine, once the research is done.</description>
     <drawerType>MapMeshOnly</drawerType>
     <graphicData>
       <texPath>WreckedMachines/Factories/AutomatedFishfarm/Wrecked/AutomatedFishfarm</texPath>
@@ -70,7 +70,7 @@
         <jobString>study the wrecked automated fishfarm</jobString>
         <inspectString>A researcher can study how this automated fishfarm was put together.</inspectString>
         <completedLetterLabel>Wrecked automated fishfarm studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the wrecked automated fishfarm, {PAWN_labelShort} has worked out how it can be patched back into service.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the repair on the automated fishfarm itself.</completedLetter>
+        <completedLetter>{PAWN_labelShort} has finished peering into the rusted ring of the dead fishfarm and drawn up a scheme to make the thing turn again. It is not the plan its makers would have signed, one notes, though it appears the household prefers rough fish to dry frames. The bench will settle whether the guesswork holds.\n\nResearch {RESEARCH} at a bench, then order the repair on the fishfarm.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -92,7 +92,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_WM_AutomatedFishfarm_Kludged</defName>
     <label>kludged automated fishfarm</label>
-    <description>An automated fishfarm dragged back into service by people who did not build it. The worst of the damage is plated over and the wiring is spliced by hand.\n\nIt can only do part of what the original did. It draws more power and breaks down often. The splicing holds it in place, so it cannot be carried.\n\nA researcher can study it further, and what they learn opens the research to refurbish it properly. The refurbishment is ordered on the machine and needs an ancient component.\n\nFactory buildings need factory hoppers for input and output.</description>
+    <description>An automated fishfarm patched back to work by people who did not build it. Rope is lashed round the ring tank to hold its cracks shut, sheet patches cover the holes, and a spare cylinder is tied on beside the pump. It does only two of the original's jobs, and the rest is beyond it. Select it to see which two. It draws more power than it should and breaks down often. The splices hold it where it stands, so it cannot be carried.\n\nA researcher can study it further, and what they learn opens the research to refurbish it properly. The refurbishment is ordered on the machine and needs an ancient component. Refurbished, it does all of the original's work again and can be moved.\n\nFactory buildings need factory hoppers for input and output.</description>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>WreckedMachines/Factories/AutomatedFishfarm/Kludged/AutomatedFishfarm</texPath>
@@ -173,7 +173,7 @@
         <jobString>study the kludged automated fishfarm</jobString>
         <inspectString>A researcher can study how to refurbish this automated fishfarm.</inspectString>
         <completedLetterLabel>Kludged automated fishfarm studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the kludged automated fishfarm, {PAWN_labelShort} has found which of its splices can stay and which must be redone to bring the machine close to what it was.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the refurbishment on the automated fishfarm itself. It needs an ancient component.</completedLetter>
+        <completedLetter>The patched fishfarm has given up the rest of its secrets to {PAWN_labelShort}. Those rope lashings need not be permanent, it appears. With sound seals and one ancient component, the ring tank could return to its full catch and bear moving again. One is almost relieved for the fish.\n\nComplete {RESEARCH} to unlock refurbishment on the fishfarm; an ancient component is required.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>

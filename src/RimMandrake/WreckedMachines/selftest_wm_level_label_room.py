@@ -32,7 +32,7 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 TABLE = os.path.join(REPO, "design", "concepts", "WreckedMachines", "version", "test_table.json")
 TEST_ID = "sc_text_names_no_setting"
 SMELTER = "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedSmelter.xml"
-DISTILL = "src/RimMandrake/WreckedMachines/Patches/WreckedMachines_DistillationModule.xml"
+DISTILL = "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_Distillation.xml"
 SMELTER_DESC = "<description>An automated smelter refurbished from salvage"
 TIMEOUT_S = 600
 
@@ -42,7 +42,7 @@ CASES = (
     ("smelter_label_repaired", SMELTER, "<label>refurbished automated smelter</label>",
      "<label>repaired automated smelter</label>", True, "Buildings_WreckedMachines_AutomatedSmelter.xml"),
     ("distillation_label_repaired", DISTILL, "<label>refurbished distillation module</label>",
-     "<label>repaired distillation module</label>", True, "WreckedMachines_DistillationModule.xml"),
+     "<label>repaired distillation module</label>", True, "Buildings_WreckedMachines_Distillation.xml"),
     ("verb_in_description_not_a_hit", SMELTER, SMELTER_DESC,
      "<description>It can be repaired when it breaks down. An automated smelter refurbished from salvage", False, None),
 )

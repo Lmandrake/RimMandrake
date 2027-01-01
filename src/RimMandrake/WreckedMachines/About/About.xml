@@ -3,42 +3,29 @@
   <name>Wrecked Machines</name>
   <author>Mandrake</author>
   <packageId>mandrake.rm.wreckedmachines</packageId>
+  <modVersion>0.2.10</modVersion>
   <supportedVersions>
     <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
-  <description>Ancient wreckage.
+  <description>Ancient machines, found broken and brought back by hand.
 
-Ancient machines do not fail politely. Wrecks lie where ancient machines died — split open, scavenged, corroded, half-buried in slag — and some machines are still, faintly, working. Ancient technology is robust: it does not stop, it sags. Bring one home, study it, and build it back up one grade at a time.
+The rooms of ancient ruins hold wrecked machines, and now and then an Ancient Component. A wreck is dead: it does no work and gives no power. Study it, research how to mend it, and repair it where it stands, one level at a time.
 
-Every treated machine sits on one ladder of grades:
+Wrecked: inert. It does nothing until it is repaired.
+Kludged: patched up with steel and components. It works at about a fifth of the original, and a factory machine keeps only a few of its recipes.
+Refurbished: a careful repair that needs one Ancient Component as well as steel and components. It works at about three-quarters of the original. This is as far as repair goes.
+Original: the machine as it was built, shown for comparison. Repair never reaches it.
 
-  WRECKED      Dead. Inert: it does no work and gives no power.
-  KLUDGED      Works, badly, visibly bodged. About a fifth of the original.
-  REFURBISHED  The ceiling you normally reach: three-quarters of the original,
-               with a competent repair made using the wrong technology.
-               Needs scarce ancient components.
-  ORIGINAL     The improved picture of the machine as it was built. Shown
-               for comparison; restoration stops at Refurbished.
+Each step has its own research project, and it opens only after a researcher has studied a machine of the level below. With Research Reinvented, the wreck itself is the subject of the study.
 
-Each grade is built over the one below it. Studying the wreck itself is how you
-learn to restore it (with Research Reinvented, the wreck is the research
-subject). Mobile machines are on the ladder too: salvaged power cells and
-psychic emanators can be carried off and installed wherever they are needed.
+The machines are the automated smelter, the vanometric power cell, the psychic emanator, and the automated machines of Vanilla Furniture Expanded - Factory: alloy forge, ammunition press, assembler, autofarmer, autoloom, biofuel refinery, cannery, conveyor oven, conveyor crematorium, distillation module, distillery, drill platform, fishfarm, machining bay, masonry saw, medicine granulator, mincer and neutroamine synthesizer. While a machine is switched on here, a fresh one cannot be built from the Architect menu. The vanilla electric smelter is untouched. A kludged power cell or emanator can be carried off and installed elsewhere, and so can any refurbished machine.
 
-Advancing a grade costs materials, tools and earned knowledge, never a research
-grind alone. Every ratio is tunable in Mod Settings.
+A powered smelter, power cell or emanator shows its level by its light. A kludged one gutters and a refurbished one holds steady. Wrecked, kludged and refurbished machines add nothing to the colony wealth that raids are sized by, and they still sell for their value.
 
-This mod adds new art for Wrecked, Kludged, Refurbished and Original. Original
-and Refurbished have distinct pictures; the new Original pictures replace the
-comparison machines' old textures. The donor mod's original Automated Smelter
-ThingDef keeps its stats and comps, and our smelter grades still run its processes,
-but it no longer appears in the Architect build menu, so a player cannot build
-a fresh one alongside our grades. Vanilla's own hand-run electric smelter is
-untouched.
+One salvage rule: apparel and weapons smelted in any automated smelter return exactly what the vanilla electric smelter returns, a quarter of each smeltable material and never components. Cremating a corpse returns the same for what it wore, held or carried.
 
-One salvage rule: apparel and weapons smelted in any automated smelter return
-exactly what the vanilla electric smelter returns, and cremating a corpse
-returns the same for what it wore, held or carried. Both are Mod Settings.</description>
+In Mod Settings each machine can be switched off, and the level ratios, the research and material costs, where wrecks lie, the lights, the wealth rule and the salvage rule can all be changed.</description>
 
   <modDependencies>
     <li>

@@ -4,112 +4,133 @@
  "verdict": "keep",
  "slots": [
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Pristine/Autoloom_south.png",
-   "sha": "2c532f325a172ca68446615eccbdbdb6bc08bb4cb2ab9f177ca92e8a9784ef72",
-   "tier": "pristine",
-   "facing": "south"
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Kludged/Autoloom_east.png",
+   "sha": "9d20e35f7cd72cfe5f85063d0b158d4beed7d0ab80dc02b8ab7e70e7415546fc",
+   "tier": "kludged",
+   "facing": "east",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Kludged/Autoloom_north.png",
+   "sha": "a3861c48bac833f40d5b14b1f3065d4545f812de0871ff80c7ec6f8a38071f1a",
+   "tier": "kludged",
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Kludged/Autoloom_south.png",
+   "sha": "a40ca447250d9d5c986e05b51f183e7b4dc1e70c9087a29f21caf840f2ee66d1",
+   "tier": "kludged",
+   "facing": "south",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Kludged/Autoloom_west.png",
+   "sha": "bf05f5022e79bf1fc9844a4e23aa0d4eb19472a6229521c42f463240cf1f8326",
+   "tier": "kludged",
+   "facing": "west",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Pristine/Autoloom_east.png",
    "sha": "08fa25de09cd1848834fc85f232917be95a813a80dc92bf6b2fe6301b5121b84",
    "tier": "pristine",
-   "facing": "east"
+   "facing": "east",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Pristine/Autoloom_north.png",
    "sha": "3915a91404ff0ea3b9b2afd12978028b97243dc98bd0652818857ff952a7796d",
    "tier": "pristine",
-   "facing": "north"
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Pristine/Autoloom_south.png",
+   "sha": "2c532f325a172ca68446615eccbdbdb6bc08bb4cb2ab9f177ca92e8a9784ef72",
+   "tier": "pristine",
+   "facing": "south",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Pristine/Autoloom_west.png",
    "sha": "c867737265e88d13c0fae4a37dd8bdf946cbc628962506d0535e6f7c339ce0f5",
    "tier": "pristine",
-   "facing": "west"
+   "facing": "west",
+   "filled_from": null
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Wrecked/Autoloom_south.png",
-   "sha": "5a9f8c07cb40e0cc1d518f0f78c8a1a8d1d184b0d22ec736d48dfd6b7a11daf6",
-   "tier": "wrecked",
-   "facing": "south"
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Refurbished/Autoloom_east.png",
+   "sha": "cf821b3f45c6c213caa92ad8f7cdc948c69138146eb58273794f73164b651b80",
+   "tier": "refurbished",
+   "facing": "east",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Refurbished/Autoloom_north.png",
+   "sha": "8e37bc959920260cffa348062bb31a9d8dc2a35f7dbeb1cc3784611aecfc8136",
+   "tier": "refurbished",
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Refurbished/Autoloom_south.png",
+   "sha": "a2095d8d55dd2b2bd0ec9600c3b525bb0d60842b2bf0dbe4c64fd880862f916a",
+   "tier": "refurbished",
+   "facing": "south",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Refurbished/Autoloom_west.png",
+   "sha": "82710f0cf698d419b4546abf0eca6e5152d85cf830aee4855a0d2821a16c6d66",
+   "tier": "refurbished",
+   "facing": "west",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Wrecked/Autoloom_east.png",
    "sha": "d6c6224d1dd6fe09b02e033054fa0c4c6563762aa15324cffc5f0b5860d17e4f",
    "tier": "wrecked",
-   "facing": "east"
+   "facing": "east",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Wrecked/Autoloom_north.png",
-   "sha": "da8b248eb84687c7160af0b5212aae0f95ed010af442d828746adeee99e49bc9",
+   "sha": "b5d680697deab97edca6b29c95ec552c9f513bfb2b0064cef56c86b1566dc55a",
    "tier": "wrecked",
-   "facing": "north"
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Wrecked/Autoloom_south.png",
+   "sha": "2d89a259e2789da72427b0bff235e46c44c3327bcbd12b9ce4cc5923f7fd5499",
+   "tier": "wrecked",
+   "facing": "south",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Wrecked/Autoloom_west.png",
-   "sha": "2d0bfce6b02b947f459ea6a4c2ca9ecd0e7c55f7571c357b7025253b13c8634b",
+   "sha": "1decff3bf096f6c1b559e4db40511a67d43db689cd8522e53c53c6ca0908459c",
    "tier": "wrecked",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Kludged/Autoloom_south.png",
-   "sha": "efd21072cfced632a308edd6a9ccb73506b5e6e44aaac95be4bb9fe48419ac8d",
-   "tier": "kludged",
-   "facing": "south"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Kludged/Autoloom_east.png",
-   "sha": "abea4b5d23875f913bf0c24ad92cf6bc5e98bf2b2e4a3ce0624dccf106ec9aa9",
-   "tier": "kludged",
-   "facing": "east"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Kludged/Autoloom_north.png",
-   "sha": "f9ec712d804c48d1c5ec202468e27cfe27f6c5391e9519c18774666a18b3d58c",
-   "tier": "kludged",
-   "facing": "north"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Kludged/Autoloom_west.png",
-   "sha": "fe540ac98b83733394174918ccdac5e50695208861bc9690f3bef56c26091309",
-   "tier": "kludged",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Refurbished/Autoloom_south.png",
-   "sha": "94e490611b03f42ea20ca6c828a23823ee69eb256dc5a8dd2a8ba3e1ea12b5e6",
-   "tier": "refurbished",
-   "facing": "south"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Refurbished/Autoloom_east.png",
-   "sha": "0bb6c3421e743071c3e866fc571ea714974975938f1c1b00ca3f7eb354b2a5fe",
-   "tier": "refurbished",
-   "facing": "east"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Refurbished/Autoloom_north.png",
-   "sha": "cbe8671918d8e60d40baa4f144adeceb499b178533e42431c9bd2a7dc3b217f0",
-   "tier": "refurbished",
-   "facing": "north"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/Autoloom/Refurbished/Autoloom_west.png",
-   "sha": "636c52a44083a6107e8c15ec664ed53293a8317c14f24b8abc462f074cbbf457",
-   "tier": "refurbished",
-   "facing": "west"
+   "facing": "west",
+   "filled_from": null
   }
  ],
  "not_kept": [],
  "judge": {
-  "agent": "independent Gemini blind read",
-  "brief": "design/RimMandrake/art_judge_brief.md",
+  "agent": "a fresh Claude judge of the HanSolo run WreckedMachines-20261220T044944Z, blind first, then labelled (outbox/pick_sheet/judge/Autoloom.json)",
+  "brief": "HanSolo runs/WreckedMachines-20261220T044944Z/tools/judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-12-13T23:45:41.735956+00:00"
+  "judged_at": "2026-12-28T12:11:53.641727+00:00"
+ },
+ "grades": {
+  "Wrecked": "PASS",
+  "Kludged": "PASS",
+  "Refurbished": "PASS",
+  "Original": "PASS"
  },
  "maker": {
-  "agent": "Codex",
-  "tool": "built-in image_gen; existing conformance tools"
+  "agent": "Codex; some pictures then mended by pixels in the same run (FINDINGS.md of the run)"
  },
- "reasons": "Per-picture grades and facings read against Smelter: src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/ACCEPTED.json"
+ "reasons": "His words of 2026-12-31, 9:25 PM PST, on phone pictures of all 21 machines: \"Pass and allow redraws.\" The judge passed every grade."
 }

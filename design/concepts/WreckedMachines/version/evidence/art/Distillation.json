@@ -1,0 +1,44 @@
+{
+ "subject": "Distillation",
+ "line": "distillation",
+ "verdict": "keep",
+ "slots": [
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Modules/Distillation/Kludged/RM_WM_Distillation.png",
+   "sha": "4768e372333c74b382b15cb9da034351391e4feb04857904ff756061771df1ed",
+   "tier": "kludged",
+   "facing": "single",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Modules/Distillation/Refurbished/RM_WM_Distillation.png",
+   "sha": "ce5c557e6d254b533ae578fc5edc13ceaf77cf60417941ebec7b7b7a434097f9",
+   "tier": "refurbished",
+   "facing": "single",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Modules/Distillation/Wrecked/RM_WM_Distillation.png",
+   "sha": "e9af29e6bf26602a9d9a20c1df5e6f94ea471485b159b46a421f78a170af9209",
+   "tier": "wrecked",
+   "facing": "single",
+   "filled_from": null
+  }
+ ],
+ "not_kept": [],
+ "judge": {
+  "agent": "a fresh Claude judge of the HanSolo run WreckedMachines-20261220T044944Z, blind first, then labelled (outbox/pick_sheet/judge/Distillation.json)",
+  "brief": "HanSolo runs/WreckedMachines-20261220T044944Z/tools/judge_brief.md",
+  "made_it": false,
+  "judged_at": "2026-12-29T02:23:47.856654+00:00"
+ },
+ "grades": {
+  "Wrecked": "PASS",
+  "Kludged": "PASS",
+  "Refurbished": "PASS"
+ },
+ "maker": {
+  "agent": "Codex; some pictures then mended by pixels in the same run (FINDINGS.md of the run)"
+ },
+ "reasons": "His words of 2026-12-31, 9:25 PM PST, on phone pictures of all 21 machines: \"Pass and allow redraws.\" The judge passed every grade."
+}

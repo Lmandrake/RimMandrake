@@ -9,7 +9,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_WM_MedicineGranulator_Wrecked</defName>
     <label>wrecked medicine granulator</label>
-    <description>What is left of a medicine granulator. It has no power in it and nothing to give.\n\nA researcher can study it where it stands, and what they learn opens the research to patch it back into service. It can be carried. The repair itself is ordered on the machine, once the research is done.</description>
+    <description>What is left of a medicine granulator, a factory machine that made medicine and drugs by the batch. The glass of its round central drum is shattered and dark, the canisters beside it are dented, and panels hang torn from both flanks. It draws no power and makes nothing.\n\nA researcher can study it where it stands, and what they learn opens the research to patch it back into service. Patched, it only rolls smokeleaf joints and brews psychite tea; medicine waits for a full refurbishment with an ancient component. It can be carried. Carry it to where it will stay first: the patched machine needs factory floor under its whole frame and can no longer be moved. The repair itself is ordered on the machine, once the research is done.</description>
     <drawerType>MapMeshOnly</drawerType>
     <graphicData>
       <texPath>WreckedMachines/Factories/MedicineGranulator/Wrecked/MedicineGranulator</texPath>
@@ -70,7 +70,7 @@
         <jobString>study the wrecked medicine granulator</jobString>
         <inspectString>A researcher can study how this medicine granulator was put together.</inspectString>
         <completedLetterLabel>Wrecked medicine granulator studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the wrecked medicine granulator, {PAWN_labelShort} has worked out how it can be patched back into service.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the repair on the medicine granulator itself.</completedLetter>
+        <completedLetter>{PAWN_labelShort} has climbed out of the wrecked medicine granulator with enough sketches to coax the frame back to life. What emerges will scarcely deserve the name of pharmacy, as the finer presses are ruined past makeshift mending. Still, the old chassis can be made to turn again, once it rests on proper factory floor.\n\nWork on {RESEARCH} can now begin at a research bench, after which the kludge can be ordered on the granulator itself.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -196,7 +196,7 @@
         <jobString>study the kludged medicine granulator</jobString>
         <inspectString>A researcher can study how to refurbish this medicine granulator.</inspectString>
         <completedLetterLabel>Kludged medicine granulator studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the kludged medicine granulator, {PAWN_labelShort} has found which of its splices can stay and which must be redone to bring the machine close to what it was.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the refurbishment on the medicine granulator itself. It needs an ancient component.</completedLetter>
+        <completedLetter>After long hours over the rattling medicine granulator, {PAWN_labelShort} has decided the rope-bound fan and glass jars have had their day. The real presses can be rebuilt to handle medicine and heavier compounds alike, though no amount of scrap iron will replace the missing heart of it. An ancient component will have to be found.\n\nThe bench can now take up {RESEARCH}. When that work finishes, the granulator may be refurbished in place with an ancient component.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>

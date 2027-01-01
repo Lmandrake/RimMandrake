@@ -4,16 +4,9 @@
  "verdict": "keep",
  "slots": [
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Wrecked/PsychicEmanator.png",
-   "sha": "73ef8065a34b0fa5994318d64280979190f8ce41d4e5ae245984d5b46dc5f549",
-   "tier": "wrecked",
-   "facing": "single",
-   "filled_from": null
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Refurbished/PsychicEmanator.png",
-   "sha": "d298912b195fad437a3ca3fa3ccb121d909a5177c4a20d56d3bd44144bbc87fb",
-   "tier": "refurbished",
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator.png",
+   "sha": "5c85a0df0ec53529a67059f3b8496fcc7c35c0d6aec4d0d03ba873822abbae3a",
+   "tier": "kludged",
    "facing": "single",
    "filled_from": null
   },
@@ -23,35 +16,37 @@
    "tier": "pristine",
    "facing": "single",
    "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Refurbished/PsychicEmanator.png",
+   "sha": "7cd302436ef03253e8b38b5b6f64862d5c1010e78b11e97c7fcc2c41b0d8726a",
+   "tier": "refurbished",
+   "facing": "single",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Wrecked/PsychicEmanator.png",
+   "sha": "7872a3ff41d6e34448cc2af894678ad209945b9261c8f155902c53e9c9a1a21a",
+   "tier": "wrecked",
+   "facing": "single",
+   "filled_from": null
   }
  ],
  "not_kept": [],
  "judge": {
-  "agent": "agy Gemini",
-  "brief": "design/RimMandrake/art_judge_brief.md",
+  "agent": "a fresh Claude judge of the HanSolo run WreckedMachines-20261220T044944Z, blind first, then labelled (outbox/pick_sheet/judge/PsychicEmanator.json)",
+  "brief": "HanSolo runs/WreckedMachines-20261220T044944Z/tools/judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-12-13T22:43:54.609975+00:00"
+  "judged_at": "2026-12-28T11:56:44.228542+00:00"
+ },
+ "grades": {
+  "Wrecked": "PASS",
+  "Kludged": "PASS",
+  "Refurbished": "PASS",
+  "Original": "PASS"
  },
  "maker": {
-  "agent": "Codex",
-  "tool": "built-in image_gen; conform_sprite.py for size and registration"
+  "agent": "Codex; some pictures then mended by pixels in the same run (FINDINGS.md of the run)"
  },
- "constraints": [
-  "B1",
-  "B1a",
-  "B2",
-  "B3",
-  "B4",
-  "B5",
-  "C3",
-  "C6",
-  "D1",
-  "D2",
-  "D3",
-  "D4",
-  "E1",
-  "E2",
-  "E4"
- ],
- "reasons": "Independent per-picture KEEP verdicts, source hashes, and visual evidence are recorded in src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/PsychicEmanator/judge.json"
+ "reasons": "His words of 2026-12-31, 9:25 PM PST, on phone pictures of all 21 machines: \"Pass and allow redraws.\" The judge passed every grade."
 }

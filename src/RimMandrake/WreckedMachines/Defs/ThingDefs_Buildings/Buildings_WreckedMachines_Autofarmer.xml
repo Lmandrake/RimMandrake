@@ -69,7 +69,7 @@
         <jobString>study the wrecked autofarmer</jobString>
         <inspectString>A researcher can study how this autofarmer was put together.</inspectString>
         <completedLetterLabel>Wrecked autofarmer studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the wrecked autofarmer, {PAWN_labelShort} has worked out how it can be patched back into service.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the repair on the autofarmer itself.</completedLetter>
+        <completedLetter>{PAWN_labelShort} has spent hours poking through the rusted gears of the wrecked autofarmer. Out of bent struts and torn wire, a rough plan has somehow taken shape. It will not be elegant, and its original makers would likely avert their eyes. Even so, the rig should sow a field again once {RESEARCH} is worked out at a bench.\n\nSelect the wrecked autofarmer to order the kludge once the project is finished.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -163,7 +163,7 @@
         <jobString>study the kludged autofarmer</jobString>
         <inspectString>A researcher can study how to refurbish this autofarmer.</inspectString>
         <completedLetterLabel>Kludged autofarmer studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the kludged autofarmer, {PAWN_labelShort} has found which of its splices can stay and which must be redone to bring the machine close to what it was.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the refurbishment on the autofarmer itself. It needs an ancient component.</completedLetter>
+        <completedLetter>{PAWN_labelShort} has finished sorting the workable splices from the disgraceful ones on the patched autofarmer. One notes that the household is growing ambitious. Merely keeping the crop rows turning no longer satisfies them. With {RESEARCH} completed at a bench, the rig can be properly refurbished, provided an ancient component is on hand to anchor the work.\n\nAfter finishing the research, use the refurbishment command on the kludged autofarmer with an ancient component in stock.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>

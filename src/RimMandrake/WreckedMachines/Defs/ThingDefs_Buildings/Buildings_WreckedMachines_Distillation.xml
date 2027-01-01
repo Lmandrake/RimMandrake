@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  WreckedMachines - the distillation module line (key distillation, line number 21), only beside FlowWorks, whose converter it runs on
+  (CompLiquidConverter; the owner, 2026-09-13: the ship's Wrecked Machines "should now include a Distillation system that produces
+  clean water out of the appropriate sources (e.g. not oil)"). Found, studied and repaired like every other line; nobody builds a
+  level here (review 001, WM-R10: until 0.2.0 the Kludged and Refurbished ones stood on the build menu with placeholder pictures).
+  There is no Original in the game: the ratios are of 64,000 litres of input a day. The top level keeps its old defName
+  (_Repaired) because saves and neighbours name it.
+-->
+<Defs>
+  <ThingDef ParentName="BuildingBase" MayRequire="mandrake.rm.flowworks">
+    <defName>RM_WM_Distillation_Wrecked</defName>
+    <label>wrecked distillation module</label>
+    <description>An ancient water distillation module, torn off its mounts long ago. The boiler is cracked open and the condenser coil crushed flat. It has no power in it and nothing to give.\n\nA researcher can study it where it stands, and what they learn opens the research to patch it back into service. It can be carried. The repair itself is ordered on the machine, once the research is done.</description>
+    <thingClass>Building</thingClass>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData>
+      <texPath>WreckedMachines/Modules/Distillation/Wrecked/RM_WM_Distillation</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.3,2.3)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.75</fillPercent>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <tickerType>Never</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <statBases>
+      <MarketValue>200</MarketValue>
+      <Mass>40</Mass>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>-10</Beauty>
+      <WorkToBuild>800</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>25</Steel>
+    </costList>
+    <building>
+      <isInert>true</isInert>
+      <buildingTags>
+        <li>RM_RuinDrawsPipes</li>
+        <li>RM_RuinDrawsConduit</li>   <!-- draw only: it joins no net -->
+      </buildingTags>
+    </building>
+    <comps>
+      <li Class="CompProperties_CompAnalyzableUnlockResearch">
+        <compClass>RimMandrake.WreckedMachines.CompMachineStudy</compClass>
+        <analysisID>77120211</analysisID>
+        <requiresMechanitor>false</requiresMechanitor>
+        <canStudyInPlace>true</canStudyInPlace>
+        <analysisRequiredRange>3~3</analysisRequiredRange>
+        <analysisDurationHours>4</analysisDurationHours>
+        <cooldownTicks>20000</cooldownTicks>
+        <destroyedOnAnalyzed>false</destroyedOnAnalyzed>
+        <activateTexPath>UI/Icons/Study</activateTexPath>
+        <jobString>study the wrecked distillation module</jobString>
+        <inspectString>A researcher can study how this distillation module was put together.</inspectString>
+        <completedLetterLabel>Wrecked distillation module studied: {RESEARCH} unlocked</completedLetterLabel>
+        <completedLetter>{PAWN_labelShort} has peered long enough into that cracked boiler and its flattened coil to see how clean water might still be wrung from it. Salt, brine, and sour runoff are plentiful enough on any dry stretch, and a patched still would make them drinkable again. The sketches wait for a bench; once they are settled, the module can be mended where it stands.\n\nAssign {RESEARCH} at a bench, then select the distillation module to rebuild it where it sits.</completedLetter>
+        <completedLetterDef>PositiveEvent</completedLetterDef>
+        <targetingParameters>
+          <canTargetBuildings>false</canTargetBuildings>
+          <canTargetAnimals>false</canTargetAnimals>
+          <canTargetMechs>false</canTargetMechs>
+          <onlyTargetControlledPawns>true</onlyTargetControlledPawns>
+        </targetingParameters>
+      </li>
+      <li Class="RimMandrake.WreckedMachines.CompProperties_WreckedMachine" />
+    </comps>
+    <modExtensions>
+      <li Class="RimMandrake.WreckedMachines.WreckedMachineGrade">
+        <grade>Wrecked</grade>
+        <line>distillation</line>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase" MayRequire="mandrake.rm.flowworks">
+    <defName>RM_WM_Distillation_Kludged</defName>
+    <label>kludged distillation module</label>
+    <description>An ancient distillation module, patched back together with a scavenged coil and a boiler closed with pot lids. It takes salt water, brine, foul rain, boiling, icy or poisoned water from a tank on its line and puts clean water into another, slowly. It will not touch acid water, tar, oil, fuel or slime.\n\nA researcher can study it further, and what they learn opens the research to refurbish it properly. The refurbishment is ordered on the machine and needs an ancient component. It can be carried.</description>
+    <thingClass>Building</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>WreckedMachines/Modules/Distillation/Kludged/RM_WM_Distillation</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.3,2.3)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.75</fillPercent>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <tickerType>Rare</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <Mass>40</Mass>
+      <MaxHitPoints>220</MaxHitPoints>
+      <Flammability>0.3</Flammability>
+      <Beauty>-6</Beauty>
+      <WorkToBuild>2500</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>250</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="RimMandrake.FlowWorks.Machinery.CompProperties_LiquidConverter">
+        <tier>Household</tier>
+        <processes><li>RM_WM_RainRecovery</li></processes>
+        <distillsAny>true</distillsAny>
+        <distillProduct>RM_Liquid_FreshWater</distillProduct>
+        <distillInputLitres>400</distillInputLitres>
+        <distillOutputLitres>200</distillOutputLitres>
+        <inputLitresPerDay>64000</inputLitresPerDay>
+        <tierRate>0.2</tierRate>   <!-- set again in code from the grade's ratio (RM_GradeText) -->
+      </li>
+      <li Class="CompProperties_CompAnalyzableUnlockResearch">
+        <compClass>RimMandrake.WreckedMachines.CompMachineStudy</compClass>
+        <analysisID>77120212</analysisID>
+        <requiresMechanitor>false</requiresMechanitor>
+        <canStudyInPlace>true</canStudyInPlace>
+        <analysisRequiredRange>3~3</analysisRequiredRange>
+        <analysisDurationHours>4</analysisDurationHours>
+        <cooldownTicks>20000</cooldownTicks>
+        <destroyedOnAnalyzed>false</destroyedOnAnalyzed>
+        <activateTexPath>UI/Icons/Study</activateTexPath>
+        <jobString>study the kludged distillation module</jobString>
+        <inspectString>A researcher can study how to refurbish this distillation module.</inspectString>
+        <completedLetterLabel>Kludged distillation module studied: {RESEARCH} unlocked</completedLetterLabel>
+        <completedLetter>{PAWN_labelShort} has finished examining the patched distillation module, pot lids and all. It appears the household no longer means to trust its drinking water to rope and a salvaged hose. A proper copper rebuild is within reach, though an ancient component will be wanted to hold the works together.\n\n{RESEARCH} is now open at a research bench. Once finished, order the refurbishment on the distillation module itself, with an ancient component on hand.</completedLetter>
+        <completedLetterDef>PositiveEvent</completedLetterDef>
+        <targetingParameters>
+          <canTargetBuildings>false</canTargetBuildings>
+          <canTargetAnimals>false</canTargetAnimals>
+          <canTargetMechs>false</canTargetMechs>
+          <onlyTargetControlledPawns>true</onlyTargetControlledPawns>
+        </targetingParameters>
+      </li>
+      <li Class="RimMandrake.WreckedMachines.CompProperties_WreckedMachine" />
+    </comps>
+    <modExtensions>
+      <li Class="RimMandrake.WreckedMachines.WreckedMachineGrade">
+        <grade>Kludged</grade>
+        <line>distillation</line>
+      </li>
+      <li Class="RimMandrake.FlowWorks.Machinery.RM_MachineToggleExtension">
+        <key>RM_WM_Distillation</key>
+        <label>Distillation module (Wrecked Machines)</label>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase" MayRequire="mandrake.rm.flowworks">
+    <defName>RM_WM_Distillation_Repaired</defName>
+    <label>refurbished distillation module</label>
+    <description>An ancient distillation module, refurbished from salvage by people who learned it from the wreck; an ancient component holds the worst of it together. It takes salt water, brine, foul rain, boiling, icy or poisoned water from a tank on its line and puts clean water into another. It will not touch acid water, tar, oil, fuel or slime.\n\nIt can be carried.</description>
+    <thingClass>Building</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>WreckedMachines/Modules/Distillation/Refurbished/RM_WM_Distillation</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.3,2.3)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.75</fillPercent>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <tickerType>Rare</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <statBases>
+      <MarketValue>900</MarketValue>
+      <Mass>40</Mass>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Beauty>-4</Beauty>
+      <WorkToBuild>5000</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>120</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <RM_WM_AncientComponent>1</RM_WM_AncientComponent>
+    </costList>
+    <building>
+      <leavingsBlacklist>
+        <li>RM_WM_AncientComponent</li>
+      </leavingsBlacklist>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>350</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="RimMandrake.FlowWorks.Machinery.CompProperties_LiquidConverter">
+        <tier>Industrial</tier>
+        <processes><li>RM_WM_RainRecovery</li></processes>
+        <distillsAny>true</distillsAny>
+        <distillProduct>RM_Liquid_FreshWater</distillProduct>
+        <distillInputLitres>400</distillInputLitres>
+        <distillOutputLitres>200</distillOutputLitres>
+        <inputLitresPerDay>64000</inputLitresPerDay>
+        <tierRate>0.75</tierRate>   <!-- set again in code from the grade's ratio (RM_GradeText) -->
+      </li>
+      <li Class="RimMandrake.WreckedMachines.CompProperties_WreckedMachine" />
+    </comps>
+    <modExtensions>
+      <li Class="RimMandrake.WreckedMachines.WreckedMachineGrade">
+        <grade>Refurbished</grade>
+        <line>distillation</line>
+      </li>
+      <li Class="RimMandrake.FlowWorks.Machinery.RM_MachineToggleExtension">
+        <key>RM_WM_Distillation</key>
+        <label>Distillation module (Wrecked Machines)</label>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

@@ -4,112 +4,133 @@
  "verdict": "keep",
  "slots": [
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Pristine/ConveyorOven_south.png",
-   "sha": "55f478adff128d1eca85e3fc743a83526aba869741bc038eaa007e793b3b7c39",
-   "tier": "pristine",
-   "facing": "south"
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Kludged/ConveyorOven_east.png",
+   "sha": "cd7027db0b6a177132d6be3710cec41aa9b3e432db38252bc1a19eb29e07d42c",
+   "tier": "kludged",
+   "facing": "east",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Kludged/ConveyorOven_north.png",
+   "sha": "21826e961163f19c9baf711faabb4470e5b2be3d602eb817c759eddb60365740",
+   "tier": "kludged",
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Kludged/ConveyorOven_south.png",
+   "sha": "488414bf289e33b30823e2eaabf5a7d07e480bb31fd69513ae936835b5ddccd6",
+   "tier": "kludged",
+   "facing": "south",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Kludged/ConveyorOven_west.png",
+   "sha": "088392ac80da38ab642971895f4e898898a4830663538dfa9fbbf8652295f2e4",
+   "tier": "kludged",
+   "facing": "west",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Pristine/ConveyorOven_east.png",
    "sha": "457bc4ca2ca9a627c396ed6390fff2c9a966ed41e25e291e482b482ac0861c04",
    "tier": "pristine",
-   "facing": "east"
+   "facing": "east",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Pristine/ConveyorOven_north.png",
    "sha": "9d33da7690351b475dd5ceb360948e6847312322c86c5b35fc15eff8a669c702",
    "tier": "pristine",
-   "facing": "north"
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Pristine/ConveyorOven_south.png",
+   "sha": "55f478adff128d1eca85e3fc743a83526aba869741bc038eaa007e793b3b7c39",
+   "tier": "pristine",
+   "facing": "south",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Pristine/ConveyorOven_west.png",
    "sha": "8b02e4ec9ea9c15111d8397df7b04276080196a412dc52430afa04bce2537c07",
    "tier": "pristine",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Wrecked/ConveyorOven_south.png",
-   "sha": "4f801b32c50577aa2b31d33b0c55297773103934cd4d053723ca36ca95228d85",
-   "tier": "wrecked",
-   "facing": "south"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Wrecked/ConveyorOven_east.png",
-   "sha": "a60e6223011b65c5bf0a799ace0a2432454e98c804c52311b1cc7a68bc080ecf",
-   "tier": "wrecked",
-   "facing": "east"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Wrecked/ConveyorOven_north.png",
-   "sha": "0d54988658730e4368a4cf13d56414d8a7761300c8b665a405594a51f10ffa58",
-   "tier": "wrecked",
-   "facing": "north"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Wrecked/ConveyorOven_west.png",
-   "sha": "7a072071d40dfed0cf8a9fdbb3dda4f8f2a9207ea6973dc7880e9ea2a77195eb",
-   "tier": "wrecked",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Kludged/ConveyorOven_south.png",
-   "sha": "c3298641f444757b2f121046bc760f1514fada767ba5459d346eb404c7ce9208",
-   "tier": "kludged",
-   "facing": "south"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Kludged/ConveyorOven_east.png",
-   "sha": "6e90f673c9bfe144e164f6a02b623565c0e5d54aec5261d66c6e2f548eec7012",
-   "tier": "kludged",
-   "facing": "east"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Kludged/ConveyorOven_north.png",
-   "sha": "a60f858df2ebeed3b9cad3c7aac33cfc17085794dff7e8b9d8463469410cbf57",
-   "tier": "kludged",
-   "facing": "north"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Kludged/ConveyorOven_west.png",
-   "sha": "a8708e10a4379b970897e4cbd3257aa28dfa7bffb3f8506a07d48b74a02288a2",
-   "tier": "kludged",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Refurbished/ConveyorOven_south.png",
-   "sha": "f573cba116ef0e8f5874ddd973aadaf4badd6ea62d0e64769662ca13197d79ef",
-   "tier": "refurbished",
-   "facing": "south"
+   "facing": "west",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Refurbished/ConveyorOven_east.png",
-   "sha": "23c609ff45b777307e55e7ab1f9fbb46ea9f05e84d2d4721691784a3c1180c33",
+   "sha": "20a91395153f346e2e7decfa7c9ba6fec0c882063609906050b4d99fcec73adb",
    "tier": "refurbished",
-   "facing": "east"
+   "facing": "east",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Refurbished/ConveyorOven_north.png",
-   "sha": "372dcc6b933e10d7833475de470ad7bed6f680fc71f1a181c4d9bd655f376ef0",
+   "sha": "8070eccebf2f55a62ce550e182663fdc92474407b228dcd7324c3d62f1ffe9ae",
    "tier": "refurbished",
-   "facing": "north"
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Refurbished/ConveyorOven_south.png",
+   "sha": "b11148463bcc5107e0ef8dcd83e55b280cc046f5da74ee56ae417d8a52d36c36",
+   "tier": "refurbished",
+   "facing": "south",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Refurbished/ConveyorOven_west.png",
-   "sha": "2ad34ff2c171545d022cb95262f032a068fd73772ca9b02298f5628a9cceef05",
+   "sha": "68ff89ceacbabe4288d8a80ffc382c1bd253db4d438ce261375f6e18645d1f1a",
    "tier": "refurbished",
-   "facing": "west"
+   "facing": "west",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Wrecked/ConveyorOven_east.png",
+   "sha": "fab1229750505ddcc71d67011dcd1c5abe07ea1c0e417a4e6bd0ddddee1e226b",
+   "tier": "wrecked",
+   "facing": "east",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Wrecked/ConveyorOven_north.png",
+   "sha": "995b4bf4a8b54850034b7078a8a8aaf5aeade5bbc62e950c2c33c0c74bf0b133",
+   "tier": "wrecked",
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Wrecked/ConveyorOven_south.png",
+   "sha": "fba21ac7db43c31633d8e64eab6c5ca8310db7cb1eda3d70194301e21cab8061",
+   "tier": "wrecked",
+   "facing": "south",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Wrecked/ConveyorOven_west.png",
+   "sha": "3e073c06914cfcfbf913767c4b205b16e4976fd479851d7b67ed4523f46c70d6",
+   "tier": "wrecked",
+   "facing": "west",
+   "filled_from": null
   }
  ],
  "not_kept": [],
  "judge": {
-  "agent": "independent Gemini blind read",
-  "brief": "design/RimMandrake/art_judge_brief.md",
+  "agent": "a fresh Claude judge of the HanSolo run WreckedMachines-20261220T044944Z, blind first, then labelled (outbox/pick_sheet/judge/ConveyorOven.json)",
+  "brief": "HanSolo runs/WreckedMachines-20261220T044944Z/tools/judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-12-14T00:07:40.326559+00:00"
+  "judged_at": "2026-12-28T11:56:44.226130+00:00"
+ },
+ "grades": {
+  "Wrecked": "PASS",
+  "Kludged": "WEAK",
+  "Refurbished": "PASS",
+  "Original": "PASS"
  },
  "maker": {
-  "agent": "Codex",
-  "tool": "built-in image_gen; existing conformance tools"
+  "agent": "Codex; some pictures then mended by pixels in the same run (FINDINGS.md of the run)"
  },
- "reasons": "Per-picture grades and facings read against Smelter: src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/judge.json"
+ "reasons": "His words of 2026-12-31, 9:25 PM PST, on phone pictures of all 21 machines: \"Pass and allow redraws.\" The judge called not passing: Kludged (WEAK): Loud junk patching, but the same upright roof-and-scrap cluster is pasted on east and west without turning with the machine, hiding its vertical louvre panel. His pass keeps it until a redraw is plainly better."
 }

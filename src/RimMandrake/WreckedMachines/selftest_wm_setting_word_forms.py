@@ -35,8 +35,8 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 TABLE = os.path.join(REPO, "design", "concepts", "WreckedMachines", "version", "test_table.json")
 TEST_ID = "sc_text_names_no_setting"
 SMELTER = "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedSmelter.xml"
-DISTILL = "src/RimMandrake/WreckedMachines/Patches/WreckedMachines_DistillationModule.xml"
-KLUDGED = "An automated smelter dragged back into service"
+DISTILL = "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_Distillation.xml"
+KLUDGED = "An automated smelter that people who never built it have patched back into service"
 WRECKED_DISTILL = "An ancient water distillation module, torn off its mounts long ago."
 TIMEOUT_S = 600
 # The command imports modcheck's suite from here; a judge's room holds it as a support folder, not as a declared read.
@@ -44,7 +44,7 @@ SUPPORT = ("src/RimMandrake/Utils",)
 
 
 def _smelter(extra):
-    return KLUDGED.replace("dragged back", extra + " and dragged back")
+    return KLUDGED.replace("patched back", extra + " and patched back")
 
 
 # (row, file, old text, new text, should the check FAIL, the file the hit must name, the word the hit must name)
@@ -60,7 +60,7 @@ CASES = (
      "Buildings_WreckedMachines_AutomatedSmelter.xml", "'clan'"),
     ("distillation_starship", DISTILL, WRECKED_DISTILL,
      "An ancient water distillation module, torn off a crashed starship long ago.", True,
-     "WreckedMachines_DistillationModule.xml", "'ship'"),
+     "Buildings_WreckedMachines_Distillation.xml", "'ship'"),
     ("abstract_ship_words_not_hits", SMELTER, KLUDGED,
      "Its workmanship and its relationship to the line are plain, a hardship to own. " + KLUDGED, False, None, None),
 )

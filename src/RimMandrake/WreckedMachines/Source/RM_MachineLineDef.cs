@@ -204,5 +204,18 @@ namespace RimMandrake.WreckedMachines
             foreach (var kv in baseResearch)
                 kv.Key.baseCost = RM_WreckedMachinesKernel.ScaledResearch(kv.Value, WreckedMachinesSettings.researchCostFactor);
         }
+
+        /// <summary>review_006 WM6-7: the game calls a project finished while its progress reaches its cost, so when the cost moves the
+        /// progress moves with it: a finished project stays finished, a half-done one half done. `was` is the slider's old number.</summary>
+        public static void CarryProgress(Dictionary<ResearchProjectDef, float> progress, float was)
+        {
+            Build();
+            foreach (var kv in baseResearch)
+            {
+                if (!progress.TryGetValue(kv.Key, out float done) || done <= 0f) continue;
+                float oldCost = RM_WreckedMachinesKernel.ScaledResearch(kv.Value, was);
+                progress[kv.Key] = done >= oldCost - 0.01f ? kv.Key.baseCost : done / oldCost * kv.Key.baseCost;
+            }
+        }
     }
 }

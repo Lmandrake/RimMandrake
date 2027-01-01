@@ -114,7 +114,7 @@ Namespace `RimMandrake.WreckedMachines`, assembly `RimMandrakeWreckedMachines`, 
   swap to the next level, the level-changed signal.
 - `RM_RepairJobs.cs`: one work giver of the Construction work type and two jobs: carry a missing material to the machine,
   and work on it where it stands.
-- `RM_MachineStudy.cs`: `CompMachineStudy : CompAnalyzableUnlockResearch` (the study toggle, progress in the inspect text)
+- `RM_MachineStudy.cs`: `CompMachineStudy : CompAnalyzableUnlockResearch` (the study toggle, one plain inspect line, progress on the information card)
   and a work giver of the Research work type that gives the base game's own `AnalyzeItem` job.
 - `WreckedMachinesMod.cs`: Mod Settings and `WreckedMachinesPatcher.Apply` (re-derives every def edit from the shipped def).
 - `RM_WreckedMachinesProof.cs`: the static type the proof script reads through `jawa/static_call`. Reads only.
@@ -178,7 +178,7 @@ without one.
 ## The checks
 
 `old-designs:design/concepts/WreckedMachines/version/test_table.md` lists them. Offline, built: `T_KERNEL_FUZZ` (its family `process`
-reads the two process-list rules), `T_REPAIR_STATE_WALK`, `T_SALVAGE_RULE`, `T_DISTILLATION_LOADS`, `T_LATER_STAYS_OUT`,
+reads the two process-list rules), `T_REPAIR_STATE_WALK`, `T_SALVAGE_RULE`, `T_LATER_STAYS_OUT`,
 `T_ONBOARDED_SET`, `T_ONBOARDING_COMPLETE`, `T_ONBOARDING_TABLE_OFFLINE`, `T_LEVEL_NUMBERS`, `T_NEIGHBOUR_NAMES`,
 `T_FORGE_GATES_GONE`, `T_STATIC`, the two lints and the two offline scenes. The live scenes are the chains `scene_*` of
 `validation.py`, read through the proof type. Each live run a builder makes is a row of
@@ -192,7 +192,7 @@ Built 2026-12-05 (item RIMMANDRAKE_BUILD_WRECKEDMACHINES_PLACEMENT_ROWS_RUIN_AND
   has generated a new map. A map with rooms of an ancient ruin (a structure whose layout's defName starts with a prefix of
   `Defs/Placement/Placement_WreckedMachines.xml`, shipped `Ancient`: Odyssey's ruins and ancient structures, the ancient
   complexes) gets 1 to 3 wrecks, one a room, and on about half of such maps one Ancient Component in a room. A map with no
-  such room gets, at the chance of the Mod Setting `ordinaryMapWreckChance` (shipped 0.2), one wreck on open ground among
+  such room gets, at the chance of the Mod Setting `ordinaryMapWreckChance` (shipped 0.2, behind the switch `placeOnOrdinaryMaps`, shipped off since 0.2.0), one wreck on open ground among
   rubble, 10 cells from the edge, 12 from each colonist, reachable on foot from the edge. Every wreck is the Wrecked level of
   a line that is on, picked by its `placementWeight` (Defs/MachineLines; default 1). Space and pocket maps get nothing; an
   enemy settlement's map gets no ordinary wreck. The switches `placeInRuins` and `placeOnOrdinaryMaps` act on new maps only.

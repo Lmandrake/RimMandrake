@@ -43,7 +43,7 @@ namespace RimMandrake.WreckedMachines
             return l;
         }
 
-        public const string Refusal = "this machine's data does not let this pawn lift it";
+        public const string Refusal = "Cannot lift this machine";
     }
 
     [HarmonyLib.HarmonyPatch(typeof(WorkGiver_Uninstall), nameof(WorkGiver_Uninstall.HasJobOnThing))]

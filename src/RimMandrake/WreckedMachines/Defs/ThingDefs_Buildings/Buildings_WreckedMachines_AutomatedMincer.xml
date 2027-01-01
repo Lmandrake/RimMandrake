@@ -9,7 +9,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_WM_AutomatedMincer_Wrecked</defName>
     <label>wrecked automated mincer</label>
-    <description>What is left of an automated mincer. It has no power in it and nothing to give.\n\nA researcher can study it where it stands, and what they learn opens the research to patch it back into service. It can be carried. The repair itself is ordered on the machine, once the research is done.</description>
+    <description>What is left of an automated mincer. Its pipes are torn off and trail loose wire, the grinding teeth behind its grilles are broken, and rust has eaten holes through the housing. It runs nothing and holds no power. Taken apart, it gives back a little steel.\n\nA researcher can study it where it stands. What they learn opens the research to patch it back into service, and a patched mincer minces animal corpses again. Human and insectoid corpses wait until it is refurbished. It can be carried. The patched mincer must stand on factory floor, and the repair itself is ordered on the machine, once the research is done.</description>
     <drawerType>MapMeshOnly</drawerType>
     <graphicData>
       <texPath>WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer</texPath>
@@ -70,7 +70,7 @@
         <jobString>study the wrecked automated mincer</jobString>
         <inspectString>A researcher can study how this automated mincer was put together.</inspectString>
         <completedLetterLabel>Wrecked automated mincer studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the wrecked automated mincer, {PAWN_labelShort} has worked out how it can be patched back into service.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the repair on the automated mincer itself.</completedLetter>
+        <completedLetter>{PAWN_labelShort} has finished picking over the broken mincer and believes the blades can turn again. A neat piece of stubbornness, given that half the housing is rusted through and the feed rollers are full of holes. The notes are ready for a bench under {RESEARCH}. Once that work is through, the machine can be patched where it stands, provided a proper factory floor lies beneath it.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -92,7 +92,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_WM_AutomatedMincer_Kludged</defName>
     <label>kludged automated mincer</label>
-    <description>An automated mincer dragged back into service by people who did not build it. The worst of the damage is plated over and the wiring is spliced by hand.\n\nIt can only do part of what the original did: mince corpses. The rest of the original's work is beyond it. It draws more power, runs hotter than it should, breaks down often and cannot be overclocked. The splicing holds it in place, so it cannot be carried.\n\nA researcher can study it further, and what they learn opens the research to refurbish it properly. The refurbishment is ordered on the machine and needs an ancient component.\n\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>
+    <description>An automated mincer that people who never built it have dragged back to work. A rusted oil drum is welded on top, a timber prop and a lashing of rope hold one side together, and three saw blades turn behind a bent grille. It is ugly work, and it holds.\n\nIt minces animal corpses and nothing else. Human, insect and other corpses, which the original took, are beyond it. It draws more power than the original, runs hotter than it should, breaks down often and cannot be overclocked. The splicing holds it to the floor, so it cannot be carried.\n\nA researcher can study it further, and what they learn opens the research to refurbish it properly. The refurbishment is ordered on the machine and needs an ancient component.\n\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer</texPath>
@@ -192,7 +192,7 @@
         <jobString>study the kludged automated mincer</jobString>
         <inspectString>A researcher can study how to refurbish this automated mincer.</inspectString>
         <completedLetterLabel>Kludged automated mincer studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the kludged automated mincer, {PAWN_labelShort} has found which of its splices can stay and which must be redone to bring the machine close to what it was.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the refurbishment on the automated mincer itself. It needs an ancient component.</completedLetter>
+        <completedLetter>Having studied the patched-up mincer, {PAWN_labelShort} has had quite enough of its timber props and welded oil drum. The household now knows which rough splices can stay and which must give way to sound parts. That opens {RESEARCH} for study at a research bench, after which the mincer can be refurbished right where it stands at the price of an ancient component.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>

@@ -52,8 +52,20 @@ namespace RimMandrake.WreckedMachines
                 if (k != null) c.kludgedAsLoaded = k.Where(p => p != null).Distinct().ToList();
                 List<ProcessDef> r = ListOf(l.refurbished);
                 if (r != null) c.refurbishedAsLoaded = r.Where(p => p != null).Distinct().ToList();
+                // Armoury's startup switch only removes the donor recipe. Its XML also adds it directly
+                // to both repair grades. Read the startup setting once, independent of constructor order.
+                if (l.key == "alloyforge" && !DurasteelEnabled())
+                    foreach (var list in new[] { c.donor, c.kludgedAsLoaded, c.refurbishedAsLoaded })
+                        list.RemoveAll(p => p.defName == "RSW_AlloyDurasteel");
                 captured[l] = c;
             }
+        }
+
+        private static bool DurasteelEnabled()
+        {
+            Type settings = GenTypes.GetTypeInAnyAssembly("RimMandrake.StarWars.Armoury.RSW_ArmourySettings");
+            var toggle = settings?.GetField("durasteelAlloyEnabled", BindingFlags.Public | BindingFlags.Static);
+            return !(toggle?.GetValue(null) is bool enabled) || enabled;
         }
 
         /// <summary>Sets both levels' lists by the kernel's two rules (RM_WreckedMachinesKernel.KludgedProcesses and
@@ -69,7 +81,15 @@ namespace RimMandrake.WreckedMachines
                 if (r != null) Set(r, RM_WreckedMachinesKernel.RefurbishedProcesses(c.donor, c.refurbishedAsLoaded));
 
                 List<ProcessDef> k = ListOf(l.kludged);
-                if (k != null) Set(k, RM_WreckedMachinesKernel.KludgedProcesses(c.donor, l.kludgedProcessDefs, l.kludgedProcessCount, c.kludgedAsLoaded));
+                if (k != null)
+                {
+                    var jobs = RM_WreckedMachinesKernel.KludgedProcesses(c.donor, l.kludgedProcessDefs, l.kludgedProcessCount, c.kludgedAsLoaded);
+                    // Without Odyssey or Classical and with durasteel off, the generic first-recipe
+                    // fallback could promote plasteel to the first grade. These two require restoration.
+                    if (l.key == "alloyforge")
+                        jobs.RemoveAll(p => p.defName == "VFEFactory_AlloyPlasteel" || p.defName == "VFEFactory_AlloyGravlite");
+                    Set(k, jobs);
+                }
             }
         }
 
@@ -88,11 +108,12 @@ namespace RimMandrake.WreckedMachines
             refurbished = (ListOf(line?.refurbished) ?? new List<ProcessDef>()).Where(p => p != null).Select(p => p.defName).ToList();
         }
 
-        /// <summary>The ratio our postfix applies to this def now, or 1: a Kludged or Refurbished level of a line that is on.</summary>
+        /// <summary>The ratio our postfix applies to this def now, or 1. The line's switch does not matter: off, a machine that already
+        /// stands keeps its grade, and so its speed (review 001, WM-R8).</summary>
         public static float RatioOf(ThingDef def)
         {
             RM_MachineLineDef l = RM_MachineLines.LineOf(def, out int level);
-            if (l == null || !RM_MachineLines.IsOn(l)) return 1f;
+            if (l == null) return 1f;
             if (level != RM_WreckedMachinesKernel.Kludged && level != RM_WreckedMachinesKernel.Refurbished) return 1f;
             return RM_WreckedMachinesKernel.RatioFor(level, WreckedMachinesSettings.Ladder);
         }

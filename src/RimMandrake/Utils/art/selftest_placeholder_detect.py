@@ -169,6 +169,15 @@ def run() -> int:
         im.save(d / "g.png")
         check(P.is_placeholder(d / "g.png"), f"synthetic {name} is a geometric placeholder")
     check(not P.is_placeholder(d / "painted.png"), "noisy painted round blob is not a geometric placeholder")
+    # a light mask (one colour, its alpha fading from the centre) is no stand-in; a disc with a soft rim, and a half-clear one, are
+    r = np.hypot(xx - 63.5, yy - 63.5) / 64
+    for name, alpha, want in (("light falloff", 255 * np.clip(1 - r, 0, 1) ** 1.6, False),
+                              ("disc with a soft rim", 255 * np.clip((0.9 - r) / 0.2, 0, 1), True),
+                              ("half-clear disc", 150 * (r < 0.8), True)):
+        g = np.full((128, 128, 4), 255, np.uint8)
+        g[..., 3] = alpha.astype(np.uint8)
+        Image.fromarray(g).save(d / "g.png")
+        check(P.is_placeholder(d / "g.png") is want, f"{name}: placeholder {want}", P.geometry_metrics(d / "g.png"))
     tri = P.is_placeholder(d / "wedge.png")
     check(not tri, "a flat triangle is not claimed as circle/rect (FLAT rule covers it)")
     print(f"calibration precision: {len(tp)} TP / {len(tp) + len(fp) + len(fpa)} flagged; "

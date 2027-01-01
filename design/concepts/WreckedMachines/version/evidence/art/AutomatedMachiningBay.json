@@ -4,112 +4,133 @@
  "verdict": "keep",
  "slots": [
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Pristine/AutomatedMachiningBay_south.png",
-   "sha": "b1b9dad65eb5be83d49d7362b10e6ea2c8948005db976065617e66ac225f9b1e",
-   "tier": "pristine",
-   "facing": "south"
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay_east.png",
+   "sha": "eaa5cbfc1a9985a24aacb9673699c2649922d2948aa441257cfda72142b25549",
+   "tier": "kludged",
+   "facing": "east",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay_north.png",
+   "sha": "1ea92c6b9d9b50370821381df5f6c7324b027ab25904e04501b4edfa897b47de",
+   "tier": "kludged",
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay_south.png",
+   "sha": "cb977d7e649804a978344872843d733590763c18a818d8fd5b5de1fbbfbde91f",
+   "tier": "kludged",
+   "facing": "south",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay_west.png",
+   "sha": "06bb15addfa677cdaa3a04ead7088067c7efa7740528f11c6b2af7f359ed170c",
+   "tier": "kludged",
+   "facing": "west",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Pristine/AutomatedMachiningBay_east.png",
    "sha": "630ef1a2f506ca45e6ee8dd8beab82c59e3bbbfb20c78d2c4616fce8ba40c6ce",
    "tier": "pristine",
-   "facing": "east"
+   "facing": "east",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Pristine/AutomatedMachiningBay_north.png",
    "sha": "8e24f5beb55dcbbc6706bed877d9ccc1b08de0cfd3aa49ea9f1b3351dd9c83fe",
    "tier": "pristine",
-   "facing": "north"
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Pristine/AutomatedMachiningBay_south.png",
+   "sha": "b1b9dad65eb5be83d49d7362b10e6ea2c8948005db976065617e66ac225f9b1e",
+   "tier": "pristine",
+   "facing": "south",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Pristine/AutomatedMachiningBay_west.png",
    "sha": "3cd500ecf13386cd54fb4da0dceb7d91dad70339d65ee025ef4a5e258784f4d0",
    "tier": "pristine",
-   "facing": "west"
+   "facing": "west",
+   "filled_from": null
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Wrecked/AutomatedMachiningBay_south.png",
-   "sha": "0b42b2a4bee948c4f568b2014ba1bdc2aa7dc596339a1cea699a865cd8d3abff",
-   "tier": "wrecked",
-   "facing": "south"
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_east.png",
+   "sha": "974fb307a7048f6bddb139d07576caf1f8e224ae6f22360c3851f43c15c4f0b6",
+   "tier": "refurbished",
+   "facing": "east",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_north.png",
+   "sha": "8588a515f999cf308537af12b0568937c8a8e5f8d699e027e4f6637891f459b2",
+   "tier": "refurbished",
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_south.png",
+   "sha": "05393faa32005e73392861210bf16739f340e2567db254dd2168915d2ef34a04",
+   "tier": "refurbished",
+   "facing": "south",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_west.png",
+   "sha": "02548bc250ac6024891f32baad557ee6cbcf02f228924d4319bb0cd8fcbc2eba",
+   "tier": "refurbished",
+   "facing": "west",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Wrecked/AutomatedMachiningBay_east.png",
    "sha": "e08877516481670c5891c16a694e853c8cc5bb7686747f6d4e2d0d8f0a449841",
    "tier": "wrecked",
-   "facing": "east"
+   "facing": "east",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Wrecked/AutomatedMachiningBay_north.png",
    "sha": "006788ba098f1f66db622cda4f15d151ab88accbf4fa0faffc7369a9f5a39372",
    "tier": "wrecked",
-   "facing": "north"
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Wrecked/AutomatedMachiningBay_south.png",
+   "sha": "e1fd62b3ebe3eff324ead18edab81dc2a36bdd9bd06862e0ce4cf3ba4c1f5a36",
+   "tier": "wrecked",
+   "facing": "south",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Wrecked/AutomatedMachiningBay_west.png",
-   "sha": "752edba7a31c476101de908018f77c989984d812bc85c9927c4f84816f8d934f",
+   "sha": "be85b151180e2f8526b3116c064c5744aecadb24d5ffa2e62421889c4e9c5876",
    "tier": "wrecked",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay_south.png",
-   "sha": "35265432f7f98c3279b6ea8af5610a8a5a654fa9620ea2df8aa3f18397702919",
-   "tier": "kludged",
-   "facing": "south"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay_east.png",
-   "sha": "22322164fd572c4d4ee5d40d1fc87ea2aae943230373be272b7339f66730c36c",
-   "tier": "kludged",
-   "facing": "east"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay_north.png",
-   "sha": "0dc88e1d04bbdd15e121d7e5216e0cc2cd77e380495754e5f2b28f842aa30dad",
-   "tier": "kludged",
-   "facing": "north"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Kludged/AutomatedMachiningBay_west.png",
-   "sha": "1cab3eabe541c61f761d42ab752a41d1cb7f25da1bbffb4ba127f22f94e308b6",
-   "tier": "kludged",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_south.png",
-   "sha": "049676a4ed9eefe8c7a9f0fd2bf40d5cc366e886ea817da21c380f7f69bd44ef",
-   "tier": "refurbished",
-   "facing": "south"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_east.png",
-   "sha": "bbe3cad9fedcb0083f96d3d4ae1f0cb35a74327fe3a48450a8c52832123e664d",
-   "tier": "refurbished",
-   "facing": "east"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_north.png",
-   "sha": "a508f90a6af24e25469194f524edd14d165db77421c6ddc8b646de3890bf5dbf",
-   "tier": "refurbished",
-   "facing": "north"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_west.png",
-   "sha": "58414c8a6c54c4670ccdd40fffbe02a6d949142d7f9a70d414f94e022f395fee",
-   "tier": "refurbished",
-   "facing": "west"
+   "facing": "west",
+   "filled_from": null
   }
  ],
  "not_kept": [],
  "judge": {
-  "agent": "independent Gemini blind read",
-  "brief": "design/RimMandrake/art_judge_brief.md",
+  "agent": "a fresh Claude judge of the HanSolo run WreckedMachines-20261220T044944Z, blind first, then labelled (outbox/pick_sheet/judge/AutomatedMachiningBay.json)",
+  "brief": "HanSolo runs/WreckedMachines-20261220T044944Z/tools/judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-12-14T01:13:58.001232+00:00"
+  "judged_at": "2026-12-28T11:56:44.223953+00:00"
+ },
+ "grades": {
+  "Wrecked": "PASS",
+  "Kludged": "PASS",
+  "Refurbished": "WEAK",
+  "Original": "PASS"
  },
  "maker": {
-  "agent": "Codex",
-  "tool": "built-in image_gen; existing conformance tools"
+  "agent": "Codex; some pictures then mended by pixels in the same run (FINDINGS.md of the run)"
  },
- "reasons": "Per-picture grades and facings read against Smelter: src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_final.json"
+ "reasons": "His words of 2026-12-31, 9:25 PM PST, on phone pictures of all 21 machines: \"Pass and allow redraws.\" The judge called not passing: Refurbished (WEAK): Same teal housings, silver rams and dark belt as Original; only the patched frame, small gauges and brass strips differ, so it reads as Original with trim. His pass keeps it until a redraw is plainly better."
 }

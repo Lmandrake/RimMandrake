@@ -21,7 +21,7 @@
   <ResearchProjectDef>
     <defName>RM_WM_AutomatedMasonrySawRestoration</defName>
     <label>automated masonry saw refurbishment</label>
-    <description>Learn to bring a kludged automated masonry saw close to what it was. This is not the original engineering, which its makers already solved. It is the colony's own hard-won knowledge of how to bring a dead one back. Needs a kludged automated masonry saw that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged automated masonry saw where it stands. It needs an ancient component.</description>
+    <description>Learn to refurbish a kludged automated masonry saw properly. The patched saw does the original's one job, cutting stone chunks into blocks, but at about a fifth of its old pace. Refurbished, it works at about three-quarters of the original's pace, and it can be uninstalled and carried. It still draws more power, runs hotter and breaks down more often than the original, and it cannot be overclocked. Needs a kludged automated masonry saw that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged automated masonry saw where it stands. It needs an ancient component, and nobody alive can make one.</description>
     <baseCost>1400</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>RM_WM_Restoration</tab>

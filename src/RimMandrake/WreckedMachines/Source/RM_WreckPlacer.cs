@@ -169,6 +169,7 @@ namespace RimMandrake.WreckedMachines
                     FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_RubbleBuilding);
         }
 
+
         /// <summary>The proof's placement list: "PLACE <def> | where <ruin|ordinary>", read from the switches now.</summary>
         public static IEnumerable<string> PlacementLines()
         {
@@ -249,6 +250,98 @@ namespace RimMandrake.WreckedMachines
             RM_MachineLineDef line = RM_MachineLines.LineOf(def, out int level);
             return RM_WreckedMachinesPlacement.StripsHandout(def.defName == RM_MachineLines.AncientComponent, line != null, level,
                 line != null && RM_MachineLines.IsOn(line));
+        }
+    }
+}
+
+namespace RimMandrake.WreckedMachines
+{
+    /// <summary>A relic's value is left out of colony wealth (0.2.0 bar "A relic brings no raids"): after the game has counted a
+    /// map's wealth, what it counted for Wrecked, Kludged and Refurbished machines of a line is taken out again, standing
+    /// (buildings) or minified (items). The machine keeps its market value for trade. Rule: RM_WreckedMachinesLights.OutOfWealth.</summary>
+    [HarmonyPatch(typeof(WealthWatcher), nameof(WealthWatcher.ForceRecount))]
+    [RimMandrake.Shared.PatchFeature("A relic's value is left out of colony wealth")]
+    public static class Patch_RelicWealth
+    {
+        private static readonly AccessTools.FieldRef<WealthWatcher, float> Items = AccessTools.FieldRefAccess<WealthWatcher, float>("wealthItems");
+        private static readonly AccessTools.FieldRef<WealthWatcher, float> Buildings = AccessTools.FieldRefAccess<WealthWatcher, float>("wealthBuildings");
+        private static readonly AccessTools.FieldRef<WealthWatcher, Map> MapOf = AccessTools.FieldRefAccess<WealthWatcher, Map>("map");
+        private static readonly List<Thing> tmp = new List<Thing>();
+
+        public static bool IsRelic(ThingDef def)
+        {
+            RM_MachineLineDef line = RM_MachineLines.LineOf(def, out int level);
+            return RM_WreckedMachinesLights.OutOfWealth(WreckedMachinesSettings.relicsOutOfWealth, line != null, level);
+        }
+
+        /// <summary>What the game's own count holds for relics on this map: standing ones of the player (buildings) and minified
+        /// ones anywhere the game counts items (on the ground unfogged, carried, stored).</summary>
+        public static void Sum(Map map, out float buildings, out float items, out int count)
+        {
+            buildings = 0f; items = 0f; count = 0;
+            if (map == null || !WreckedMachinesSettings.relicsOutOfWealth) return;
+            foreach (RM_MachineLineDef l in RM_MachineLines.All)
+                foreach (ThingDef d in new[] { l.wrecked, l.kludged, l.refurbished })
+                {
+                    if (d == null || !IsRelic(d)) continue;
+                    foreach (Thing t in map.listerThings.ThingsOfDef(d))
+                        if (t.Faction == Faction.OfPlayer) { buildings += t.GetStatValue(StatDefOf.MarketValueIgnoreHp); count++; }
+                }
+            tmp.Clear();
+            ThingOwnerUtility.GetAllThingsRecursively(map, ThingRequest.ForGroup(ThingRequestGroup.MinifiedThing), tmp, false, WealthWatcher.WealthItemsFilter);
+            foreach (Thing t in tmp)
+                if (t is MinifiedThing m && m.InnerThing != null && IsRelic(m.InnerThing.def) && t.SpawnedOrAnyParentSpawned && !t.PositionHeld.Fogged(map))
+                { items += t.MarketValue * t.stackCount; count++; }
+            tmp.Clear();
+        }
+
+        public static void Postfix(WealthWatcher __instance, bool allowDuringInit)
+        {
+            if (!allowDuringInit && Verse.Current.ProgramState != ProgramState.Playing) return;   // the game counted nothing
+            if (!WreckedMachinesSettings.relicsOutOfWealth) return;
+            try
+            {
+                Sum(MapOf(__instance), out float b, out float i, out int _);
+                Buildings(__instance) = System.Math.Max(0f, Buildings(__instance) - b);
+                Items(__instance) = System.Math.Max(0f, Items(__instance) - i);
+            }
+            catch (System.Exception e)
+            {
+                Log.WarningOnce("[Wrecked Machines] could not leave relics out of the colony wealth: " + e, 77120901);
+            }
+        }
+    }
+    /// <summary>A relic carried home in a caravan is left out of the caravan's wealth too, so the walk home with a wreck draws
+    /// no stronger ambush. Mirrors Caravan.PlayerWealthForStoryteller: inventory value times 0.7.</summary>
+    [HarmonyPatch(typeof(RimWorld.Planet.Caravan), nameof(RimWorld.Planet.Caravan.PlayerWealthForStoryteller), MethodType.Getter)]
+    [RimMandrake.Shared.PatchFeature("A relic in a caravan is left out of the caravan's wealth")]
+    public static class Patch_RelicCaravanWealth
+    {
+        public static float Relics(RimWorld.Planet.Caravan caravan)
+        {
+            float sum = 0f;
+            if (caravan == null || !caravan.IsPlayerControlled || !WreckedMachinesSettings.relicsOutOfWealth) return 0f;
+            foreach (Pawn p in caravan.PawnsListForReading)
+            {
+                if (p.inventory == null) continue;
+                foreach (Thing t in p.inventory.innerContainer)
+                    if (t is MinifiedThing m && m.InnerThing != null && Patch_RelicWealth.IsRelic(m.InnerThing.def))
+                        sum += t.MarketValue * t.stackCount;
+            }
+            return sum;
+        }
+
+        public static void Postfix(RimWorld.Planet.Caravan __instance, ref float __result)
+        {
+            try
+            {
+                float r = Relics(__instance);
+                if (r > 0f) __result = System.Math.Max(0f, __result - r * 0.7f);
+            }
+            catch (System.Exception e)
+            {
+                Log.WarningOnce("[Wrecked Machines] could not take relics out of a caravan's wealth: " + e, 0x52C4A1);
+            }
         }
     }
 }

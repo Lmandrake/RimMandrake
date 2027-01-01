@@ -11,6 +11,8 @@ namespace RimMandrake.WreckedMachines.SelfTest
     {
         private static int Main(string[] args)
         {
+            if (Array.IndexOf(args, "--forge") >= 0) return ForgeCheck.Run();
+            if (Array.IndexOf(args, "--lights") >= 0) return LightsCheck.Run() ? 0 : 1;
             if (Array.IndexOf(args, "--walk") >= 0)
             {
                 double ws = 1;

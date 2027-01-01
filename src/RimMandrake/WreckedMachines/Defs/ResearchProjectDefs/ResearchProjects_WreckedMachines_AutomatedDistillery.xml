@@ -21,7 +21,7 @@
   <ResearchProjectDef>
     <defName>RM_WM_AutomatedDistilleryRestoration</defName>
     <label>automated distillery refurbishment</label>
-    <description>Learn to bring a kludged automated distillery close to what it was. This is not the original engineering, which its makers already solved. It is the colony's own hard-won knowledge of how to bring a dead one back. Needs a kludged automated distillery that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged automated distillery where it stands. It needs an ancient component.</description>
+    <description>Learn which of the hand splices in a kludged automated distillery can stay, and which must be redone. Kludged, the distillery brews only beer from hops, and its splicing pins it where it stands. Refurbished, it does everything the original did and can be carried again. It still never runs as clean as the original: it takes a little more power, gives off a little more heat and breaks down more often. Needs a kludged automated distillery that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged automated distillery where it stands. It needs an ancient component that no other open repair is waiting for.</description>
     <baseCost>1200</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>RM_WM_Restoration</tab>

@@ -9,7 +9,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_WM_AutomatedMasonrySaw_Wrecked</defName>
     <label>wrecked automated masonry saw</label>
-    <description>What is left of an automated masonry saw. It has no power in it and nothing to give.\n\nA researcher can study it where it stands, and what they learn opens the research to patch it back into service. It can be carried. The repair itself is ordered on the machine, once the research is done.</description>
+    <description>What is left of an automated masonry saw. The blade housing is torn open, the blade inside is snapped, and rust has eaten holes all round the frame. It runs nothing and holds no power. Taken apart, it gives back a little steel.\n\nA researcher can study it where it stands. What they learn opens the research to patch it back into service, and a patched saw cuts stone chunks into blocks again, which beats cutting them by hand. It can be carried. Carry it onto factory floor first, to the place where it should stay. The patch is done where the wreck stands, it waits until the saw is on factory floor, and its splices pin the patched saw to that spot. The repair itself is ordered on the machine, once the research is done.</description>
     <drawerType>MapMeshOnly</drawerType>
     <graphicData>
       <texPath>WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw</texPath>
@@ -70,7 +70,7 @@
         <jobString>study the wrecked automated masonry saw</jobString>
         <inspectString>A researcher can study how this automated masonry saw was put together.</inspectString>
         <completedLetterLabel>Wrecked automated masonry saw studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the wrecked automated masonry saw, {PAWN_labelShort} has worked out how it can be patched back into service.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the repair on the automated masonry saw itself.</completedLetter>
+        <completedLetter>{PAWN_labelShort} has come away from the rusted masonry saw with grease to the elbows and a working notion of how its blades once turned. One doubts the original makers would approve of what is planned for it, yet a crude splice beats cutting stone by hand. {RESEARCH} is now open at a research bench. When that is finished, the repair is started on the saw itself, once it stands on factory floor.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -92,7 +92,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_WM_AutomatedMasonrySaw_Kludged</defName>
     <label>kludged automated masonry saw</label>
-    <description>An automated masonry saw dragged back into service by people who did not build it. The worst of the damage is plated over and the wiring is spliced by hand.\n\nIt does the original's one job, in a crude way: cut 20 blocks from a stone chunk. It draws more power, runs hotter than it should, breaks down often and cannot be overclocked. The splicing holds it in place, so it cannot be carried.\n\nA researcher can study it further, and what they learn opens the research to refurbish it properly. The refurbishment is ordered on the machine and needs an ancient component.\n\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>
+    <description>An automated masonry saw dragged back into service by people who did not build it. A striped plank is nailed across the blade guard, a cylinder is bound on with knotted rope, and a bent pipe feeds it from the side.\n\nIt still does the original's one job, roughly: it cuts 20 blocks from each stone chunk. It draws more power than the original and throws more heat. It breaks down a great deal more than a saw should, and it cannot be overclocked. The splicing holds it in place, so it cannot be carried.\n\nA researcher can study it further, and what they learn opens the research to refurbish it properly. The refurbishment is ordered on the machine and needs an ancient component.\n\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw</texPath>
@@ -192,7 +192,7 @@
         <jobString>study the kludged automated masonry saw</jobString>
         <inspectString>A researcher can study how to refurbish this automated masonry saw.</inspectString>
         <completedLetterLabel>Kludged automated masonry saw studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the kludged automated masonry saw, {PAWN_labelShort} has found which of its splices can stay and which must be redone to bring the machine close to what it was.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the refurbishment on the automated masonry saw itself. It needs an ancient component.</completedLetter>
+        <completedLetter>At last, {PAWN_labelShort} has seen past the nailed plank and knotted rope of the kludged masonry saw, and knows how to fit it properly. It is something of a mercy, for the thing has groaned through every chunk of stone fed to it. A researcher may now pursue {RESEARCH} at a bench. When that work closes, the refurbishment can be called for on the saw itself, with an ancient component set aside for the job.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>

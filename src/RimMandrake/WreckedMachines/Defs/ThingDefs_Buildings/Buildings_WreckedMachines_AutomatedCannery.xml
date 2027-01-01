@@ -9,7 +9,7 @@
   <ThingDef ParentName="BuildingBase" MayRequire="VanillaExpanded.VCookE">
     <defName>RM_WM_AutomatedCannery_Wrecked</defName>
     <label>wrecked automated cannery</label>
-    <description>What is left of an automated cannery. It has no power in it and nothing to give.\n\nA researcher can study it where it stands, and what they learn opens the research to patch it back into service. It can be carried. The repair itself is ordered on the machine, once the research is done.</description>
+    <description>A long frame of rusted plate, torn open along every edge. The great gear housing in the middle has split, and its teeth and the wiring behind them lie bare. Pipes run nowhere, and the belts at both ends hang in pieces. This was an automated cannery, a machine that sealed meat, produce, eggs and soup into tins. No power runs in it now and it cans nothing, though taking it apart gives back a little steel.\n\nA researcher can study it where it stands, and what they learn opens the research to patch it back into service. It can be carried. The repair itself is ordered on the machine, once the research is done. Patched, it cans plant produce and nothing else, and the splicing holds it in place until it is refurbished.</description>
     <drawerType>MapMeshOnly</drawerType>
     <graphicData>
       <texPath>WreckedMachines/Factories/AutomatedCannery/Wrecked/AutomatedCannery</texPath>
@@ -70,7 +70,7 @@
         <jobString>study the wrecked automated cannery</jobString>
         <inspectString>A researcher can study how this automated cannery was put together.</inspectString>
         <completedLetterLabel>Wrecked automated cannery studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the wrecked automated cannery, {PAWN_labelShort} has worked out how it can be patched back into service.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the repair on the automated cannery itself.</completedLetter>
+        <completedLetter>Against reasonable expectation, {PAWN_labelShort} has made sense of the rusted cannery. Inside the torn casing and rusted drives, enough of the old mechanism survives to seal tins again, after a fashion.\n\nWork on {RESEARCH} may now begin at a research bench. Once that is settled, the cannery itself can be patched back into rough service, provided proper factory flooring sits beneath it.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -92,7 +92,7 @@
   <ThingDef ParentName="BuildingBase" MayRequire="VanillaExpanded.VCookE">
     <defName>RM_WM_AutomatedCannery_Kludged</defName>
     <label>kludged automated cannery</label>
-    <description>An automated cannery dragged back into service by people who did not build it. The worst of the damage is plated over and the wiring is spliced by hand.\n\nIt can only do part of what the original did: make canned produce. The rest of the original's work is beyond it. It draws more power, runs hotter than it should, breaks down often and cannot be overclocked. The splicing holds it in place, so it cannot be carried.\n\nA researcher can study it further, and what they learn opens the research to refurbish it properly. The refurbishment is ordered on the machine and needs an ancient component.\n\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>
+    <description>An automated cannery, running again on nerve and spare parts. A battered stockpot and a wooden crate hold up what the old frame no longer can, and the wiring is spliced by hand. It draws more power than it should, runs hot and breaks down often, so keep components near it. It cannot be overclocked.\n\nIt cans plant produce, and nothing else. Meat, eggs and soup were the original's work and are beyond it. The splicing holds it in place, so it cannot be carried.\n\nA researcher can study it further, and what they learn opens the research to refurbish it properly. The refurbishment is ordered on the machine itself and needs an ancient component.\n\nLike every factory building, it takes and gives through factory hoppers and stands only on factory floor. Outside a factory room it works at half speed.</description>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>WreckedMachines/Factories/AutomatedCannery/Kludged/AutomatedCannery</texPath>
@@ -192,7 +192,7 @@
         <jobString>study the kludged automated cannery</jobString>
         <inspectString>A researcher can study how to refurbish this automated cannery.</inspectString>
         <completedLetterLabel>Kludged automated cannery studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the kludged automated cannery, {PAWN_labelShort} has found which of its splices can stay and which must be redone to bring the machine close to what it was.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the refurbishment on the automated cannery itself. It needs an ancient component.</completedLetter>
+        <completedLetter>A battered stockpot and a crate have kept that cannery turning, which says more for nerve than for craft. {PAWN_labelShort} has finished tracing the real workings underneath and knows at last how to rebuild the line properly.\n\nThe project {RESEARCH} is now ready at a research bench. When it concludes, the cannery can take its refurbishment in place, once an ancient component is brought to bear.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -214,7 +214,7 @@
   <ThingDef ParentName="BuildingBase" MayRequire="VanillaExpanded.VCookE">
     <defName>RM_WM_AutomatedCannery_Refurbished</defName>
     <label>refurbished automated cannery</label>
-    <description>An automated cannery refurbished from salvage by people who learned it from the wreck. The breaches are sealed, the wiring is mostly original again, and an ancient component holds the worst of it together.\n\nIt does everything the original did. It draws a little more power, runs a little hotter, breaks down more often and cannot be overclocked. It can be carried.\n\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>
+    <description>An automated cannery rebuilt from a wreck by people who learned the machine by taking it apart. The breaches are sealed, most of the wiring is original again, and one ancient component carries the load that the old parts no longer can.\n\nIt does everything the original did. Meat, produce, eggs and soup all go into tins again. It draws a little more power, runs a little hotter and breaks down more often, and it cannot be overclocked. It can be carried.\n\nDeconstructed, it gives back steel and components, but never the ancient component. That is spent for good.\n\nIt takes and gives through factory hoppers, stands only on factory floor, and works at half speed outside a factory room.</description>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>Things/Building/Factories/AutomatedCannery/AutomatedCannery</texPath>

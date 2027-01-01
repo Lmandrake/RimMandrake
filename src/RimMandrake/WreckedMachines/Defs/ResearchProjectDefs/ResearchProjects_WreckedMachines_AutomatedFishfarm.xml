@@ -21,7 +21,7 @@
   <ResearchProjectDef>
     <defName>RM_WM_AutomatedFishfarmRestoration</defName>
     <label>automated fishfarm refurbishment</label>
-    <description>Learn to bring a kludged automated fishfarm close to what it was. This is not the original engineering, which its makers already solved. It is the colony's own hard-won knowledge of how to bring a dead one back. Needs a kludged automated fishfarm that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged automated fishfarm where it stands. It needs an ancient component.</description>
+    <description>Learn to refurbish a kludged automated fishfarm properly. The patched one does only part of the original's work, and slowly. Refurbished, it does every job the original did, at most of its speed, and it can be uninstalled and carried. It still draws more power and breaks down more often than the original. Needs a kludged automated fishfarm that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged automated fishfarm where it stands. It needs an ancient component, and nobody alive can make one.</description>
     <baseCost>900</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>RM_WM_Restoration</tab>

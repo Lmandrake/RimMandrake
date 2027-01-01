@@ -70,7 +70,7 @@
         <jobString>study the wrecked automated alloy forge</jobString>
         <inspectString>A researcher can study how this automated alloy forge was put together.</inspectString>
         <completedLetterLabel>Wrecked automated alloy forge studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the wrecked automated alloy forge, {PAWN_labelShort} has worked out how it can be patched back into service.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the repair on the automated alloy forge itself.</completedLetter>
+        <completedLetter>{PAWN_labelShort} has come away from the shattered alloy forge covered in rust and unexpectedly pleased. Its blown chambers and snapped stack look fit only for the scrapheap, yet the core workings are plain enough to patch back into crude service.\n\nFinish {RESEARCH} at a research bench, move the forge so that factory floor lies under every cell of it, and order the repair on the forge itself.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -196,7 +196,7 @@
         <jobString>study the kludged automated alloy forge</jobString>
         <inspectString>A researcher can study how to refurbish this automated alloy forge.</inspectString>
         <completedLetterLabel>Kludged automated alloy forge studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the kludged automated alloy forge, {PAWN_labelShort} has found which of its splices can stay and which must be redone to bring the machine close to what it was.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the refurbishment on the automated alloy forge itself. It needs an ancient component.</completedLetter>
+        <completedLetter>{PAWN_labelShort} has finished peering behind the chains and rope of the cobbled alloy forge, and appears pleased with what lies underneath. The household now knows which of those frantic splices may stay and which must give way to proper metalwork, if the forge is ever to turn out its full range of alloys again. One notes with mild relief that the boards nailed to the corners are not considered permanent.\n\n{RESEARCH} is now open at the research bench. Once it is finished, use the repair order on the forge with an ancient component ready.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -218,7 +218,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_WM_AutomatedAlloyForge_Refurbished</defName>
     <label>refurbished automated alloy forge</label>
-    <description>An automated alloy forge refurbished from salvage by people who learned it from the wreck. The breaches are sealed, the wiring is mostly original again, and an ancient component holds the worst of it together.\n\nIt does everything the original did. It draws a little more power, runs a little hotter, breaks down more often and cannot be overclocked. It can be carried.\n\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>
+    <description>An automated alloy forge, rebuilt from a wreck by a crew that learned the machine by taking it apart. The breaches are sealed, and most of the wiring is the right wiring again. One ancient component sits in the heart of it and holds the worst of the old damage together.\n\nIt does everything the original did. It makes plasteel, and every other alloy the original made. It draws a little more power, runs a little hotter and breaks down more often, and it cannot be overclocked. It can be carried. Take it apart, though, and the ancient component is lost with it.\n\nFactory buildings need factory hoppers for input and output. Needs factory floor.</description>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>Things/Building/Factories/AutomatedAlloyForge/AutomatedAlloyForge</texPath>

@@ -4,112 +4,133 @@
  "verdict": "keep",
  "slots": [
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Pristine/NeutroamineSynthesizer_south.png",
-   "sha": "103fe4aea7b82d014e94a5430cdee80935855b9d1add93cba4961c38b2dc694e",
-   "tier": "pristine",
-   "facing": "south"
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Kludged/NeutroamineSynthesizer_east.png",
+   "sha": "f3884c30ed1cb4a10b50052a66586525f84741fe48a2a4f694f8fc56dd9de2ae",
+   "tier": "kludged",
+   "facing": "east",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Kludged/NeutroamineSynthesizer_north.png",
+   "sha": "85e89a0e59c0d60e0bd2955e84928d6664cab266e459352ffcd666c8dcbb8bd4",
+   "tier": "kludged",
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Kludged/NeutroamineSynthesizer_south.png",
+   "sha": "085f3a6345ba691218bede53b5b9746745742263e0438b12024e15800c3eb00d",
+   "tier": "kludged",
+   "facing": "south",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Kludged/NeutroamineSynthesizer_west.png",
+   "sha": "1ab62bf78b593614b924a50f771fe8bd7a1cdb2cefa39d3c222fc53c3f0a272a",
+   "tier": "kludged",
+   "facing": "west",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Pristine/NeutroamineSynthesizer_east.png",
    "sha": "231c0b1a3947f79d2988a30bcef1a12c05e7d071ee8964509de506ea4e31af59",
    "tier": "pristine",
-   "facing": "east"
+   "facing": "east",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Pristine/NeutroamineSynthesizer_north.png",
    "sha": "8aeeff2868b14079d01ead61c03e87c3dfd4dc4bee55c5455dc8e354f95c04ab",
    "tier": "pristine",
-   "facing": "north"
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Pristine/NeutroamineSynthesizer_south.png",
+   "sha": "103fe4aea7b82d014e94a5430cdee80935855b9d1add93cba4961c38b2dc694e",
+   "tier": "pristine",
+   "facing": "south",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Pristine/NeutroamineSynthesizer_west.png",
    "sha": "0025fd7644620cc35b75d6848b0acd25090dcde64f10c346df9761f4b2f365a2",
    "tier": "pristine",
-   "facing": "west"
+   "facing": "west",
+   "filled_from": null
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Wrecked/NeutroamineSynthesizer_south.png",
-   "sha": "ca786c947589a19823dc0d9b28cb00ad052096574659dbc5b6d6d8ba9a8e5e0c",
-   "tier": "wrecked",
-   "facing": "south"
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Refurbished/NeutroamineSynthesizer_east.png",
+   "sha": "a1035651d27c79c02a84ab23fc8b0fb7dddd7a9c08e0955cf7a8cac557921b99",
+   "tier": "refurbished",
+   "facing": "east",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Refurbished/NeutroamineSynthesizer_north.png",
+   "sha": "9e871b9d98a83f1aa623df00f4e080a9c5e11e153ade3a19185200185f1cf2e3",
+   "tier": "refurbished",
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Refurbished/NeutroamineSynthesizer_south.png",
+   "sha": "7ce23f8f99a04641a7995aba6489558fff16a87c06b58231984c4e69ab9d013f",
+   "tier": "refurbished",
+   "facing": "south",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Refurbished/NeutroamineSynthesizer_west.png",
+   "sha": "0ad5cc1bb8e1fb9784baae17c80f8fb9df0fed8561131a451d62447a2b344add",
+   "tier": "refurbished",
+   "facing": "west",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Wrecked/NeutroamineSynthesizer_east.png",
-   "sha": "2c024b7eb05f9d7027437ef99f4555982b23c86116559882ff9cb8f29318ad9f",
+   "sha": "1cb47f89c935c97942be2a9ea68e5feae6ae387397380e923e3e479c8820c5c5",
    "tier": "wrecked",
-   "facing": "east"
+   "facing": "east",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Wrecked/NeutroamineSynthesizer_north.png",
    "sha": "e1378a1479a2d7edb031be93c436362c3d39cb4d211d8ff4870cd0fb3702ca2f",
    "tier": "wrecked",
-   "facing": "north"
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Wrecked/NeutroamineSynthesizer_south.png",
+   "sha": "ca786c947589a19823dc0d9b28cb00ad052096574659dbc5b6d6d8ba9a8e5e0c",
+   "tier": "wrecked",
+   "facing": "south",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Wrecked/NeutroamineSynthesizer_west.png",
-   "sha": "0fab02f4cc06e03bfed888bf4871846f7afdf21a53dc97a73f1daa58dec4b360",
+   "sha": "a896fd7547edab2c1f1cc87f98a4ce0d9bac21cad3f17f2322be06f96a3ff4e4",
    "tier": "wrecked",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Kludged/NeutroamineSynthesizer_south.png",
-   "sha": "7de49ace34b4e6febba88b0e3f1538d1679623a400964f31220b2166ec5f1bed",
-   "tier": "kludged",
-   "facing": "south"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Kludged/NeutroamineSynthesizer_east.png",
-   "sha": "2a2a6f64b3030d08d27e0ee6825fa74db0d3602ca0fffc59e6c08d72a85777c9",
-   "tier": "kludged",
-   "facing": "east"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Kludged/NeutroamineSynthesizer_north.png",
-   "sha": "00529e425fafdf9c8d82324a74b2f1174e8379eb38c81d69c5471258535c4c1a",
-   "tier": "kludged",
-   "facing": "north"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Kludged/NeutroamineSynthesizer_west.png",
-   "sha": "73453a7f69a17df640364ae2c3e15f814ee0843a2b065a2e83f0fa9e505c8d3c",
-   "tier": "kludged",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Refurbished/NeutroamineSynthesizer_south.png",
-   "sha": "1bc8ecc64ba8157aa4862120c6e3776922ff24d5612afdad6867d52a31a1fd20",
-   "tier": "refurbished",
-   "facing": "south"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Refurbished/NeutroamineSynthesizer_east.png",
-   "sha": "1f7089108b060d016cc7f7e2de753805f00674a75ea817efa0c8a381a68962a4",
-   "tier": "refurbished",
-   "facing": "east"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Refurbished/NeutroamineSynthesizer_north.png",
-   "sha": "598b0a4bc3a89c24bd77132a7175bf2b3ffbdaf7d33d7d2598f9d8a87c800aae",
-   "tier": "refurbished",
-   "facing": "north"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/NeutroamineSynthesizer/Refurbished/NeutroamineSynthesizer_west.png",
-   "sha": "f1abbc91cc96f01bdd47fe28979ab1a1c2a0153ff536468c3918a05db988546f",
-   "tier": "refurbished",
-   "facing": "west"
+   "facing": "west",
+   "filled_from": null
   }
  ],
  "not_kept": [],
  "judge": {
-  "agent": "independent Gemini blind read",
-  "brief": "design/RimMandrake/art_judge_brief.md",
+  "agent": "a fresh Claude judge of the HanSolo run WreckedMachines-20261220T044944Z, blind first, then labelled (outbox/pick_sheet/judge/NeutroamineSynthesizer.json)",
+  "brief": "HanSolo runs/WreckedMachines-20261220T044944Z/tools/judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-12-14T01:32:06.260045+00:00"
+  "judged_at": "2026-12-28T11:56:44.228095+00:00"
+ },
+ "grades": {
+  "Wrecked": "PASS",
+  "Kludged": "PASS",
+  "Refurbished": "PASS",
+  "Original": "PASS"
  },
  "maker": {
-  "agent": "Codex",
-  "tool": "built-in image_gen; existing conformance tools"
+  "agent": "Codex; some pictures then mended by pixels in the same run (FINDINGS.md of the run)"
  },
- "reasons": "Per-picture grades and facings read against Smelter: src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/NeutroamineSynthesizer/judge.json"
+ "reasons": "His words of 2026-12-31, 9:25 PM PST, on phone pictures of all 21 machines: \"Pass and allow redraws.\" The judge passed every grade."
 }

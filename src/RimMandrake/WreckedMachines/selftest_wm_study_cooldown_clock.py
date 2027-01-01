@@ -62,7 +62,7 @@ def clock_cooldown(text):
         "StartCooldown leaves the base counter at zero":
             r"override\s+void\s+StartCooldown\s*\(\s*\)\s*\{[^}]*cooldownTicks\s*=\s*0\s*;",
         "CanInteract refuses while the clock is before the end tick":
-            r"override\s+AcceptanceReport\s+CanInteract\s*\([^)]*\)\s*\{\s*if\s*\(\s*Cooling\s*\)",
+            r"override\s+AcceptanceReport\s+CanInteract\s*\([^)]*\)\s*\{(?:(?!base\.CanInteract)[^}])*if\s*\(\s*Cooling\s*\)\s*return\s+\"",
         "Cooling reads the game clock":
             r"Cooling\s*=>\s*Find\.TickManager\.TicksGame\s*<\s*cooldownUntil",
         "legacy cooldown is moved to the game clock and the base counter is cleared":

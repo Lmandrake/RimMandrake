@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WreckedMachines - the distillation module line: its two research projects on the tab RM_WM_Restoration. -->
+<Defs>
+  <ResearchProjectDef MayRequire="mandrake.rm.flowworks">
+    <defName>RM_WM_DistillationKludging</defName>
+    <label>distillation module kludging</label>
+    <description>Work out how to patch a wrecked distillation module back into crude service. Needs a wrecked distillation module that a researcher has studied.\n\nOnce this is done, order the kludge on the wrecked distillation module where it stands.</description>
+    <baseCost>600</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>RM_WM_Restoration</tab>
+    <requiredAnalyzed>
+      <li>RM_WM_Distillation_Wrecked</li>
+    </requiredAnalyzed>
+    <researchViewX>0</researchViewX>
+    <researchViewY>21</researchViewY>
+  </ResearchProjectDef>
+  <ResearchProjectDef MayRequire="mandrake.rm.flowworks">
+    <defName>RM_WM_DistillationRestoration</defName>
+    <label>distillation module refurbishment</label>
+    <description>Learn to refurbish a kludged distillation module properly. The patched one cleans salt water, brine, foul rain, boiling, icy or poisoned water, but slowly. Refurbished, it does the same work several times faster, though it draws more power. Neither will touch acid water, tar, oil, fuel or slime. Needs a kludged distillation module that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged distillation module where it stands. It needs an ancient component, and nobody alive can make one.</description>
+    <baseCost>1200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>RM_WM_Restoration</tab>
+    <prerequisites>
+      <li>RM_WM_DistillationKludging</li>
+    </prerequisites>
+    <requiredAnalyzed>
+      <li>RM_WM_Distillation_Kludged</li>
+    </requiredAnalyzed>
+    <researchViewX>1</researchViewX>
+    <researchViewY>21</researchViewY>
+  </ResearchProjectDef>
+</Defs>

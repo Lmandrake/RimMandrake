@@ -21,7 +21,7 @@
   <ResearchProjectDef>
     <defName>RM_WM_AutomatedBiofuelRefineryRestoration</defName>
     <label>automated biofuel refinery refurbishment</label>
-    <description>Learn to bring a kludged automated biofuel refinery close to what it was. This is not the original engineering, which its makers already solved. It is the colony's own hard-won knowledge of how to bring a dead one back. Needs a kludged automated biofuel refinery that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged automated biofuel refinery where it stands. It needs an ancient component.</description>
+    <description>Learn which of the hand splices in a kludged automated biofuel refinery can stay, and which must be redone. Kludged, the refinery turns only wood into chemfuel, and its splicing pins it where it stands. Refurbished, it does everything the original did and can be carried again. It still never runs as clean as the original: it takes a little more power, gives off a little more heat, breaks down more often and cannot be overclocked. Needs a kludged automated biofuel refinery that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged automated biofuel refinery where it stands. It needs an ancient component that no other open repair is waiting for.</description>
     <baseCost>1500</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>RM_WM_Restoration</tab>

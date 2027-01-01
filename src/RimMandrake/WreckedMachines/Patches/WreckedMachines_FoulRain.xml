@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Foul rain has a recipe for ordinary stills but lacks the ship's distillable flag.
+     Only these two machines opt in. The ordinary distill process also admits slime. -->
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RimMandrake.FlowWorks.LiquidTypes.LiquidDef[defName="RM_Liquid_FoulRain"]/conversions</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RimMandrake.FlowWorks.LiquidTypes.LiquidDef[defName="RM_Liquid_FoulRain"]/conversions</xpath>
+      <value>
+        <li>
+          <tier>Household</tier>
+          <process>RM_WM_RainRecovery</process>
+          <product>RM_Liquid_FreshWater</product>
+          <inputLitres>400</inputLitres>
+          <outputLitres>200</outputLitres>
+        </li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

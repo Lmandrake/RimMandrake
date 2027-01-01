@@ -13,6 +13,10 @@ ship either of them half-built. An absence check, read from the mod's shipped fi
                        (record.json, inv_wealth_exclusion, search_scope)
 
 The version that builds either one deletes its row here with the bar's move out of `later`.
+
+0.2.0 (2026-12-19) BUILDS the wealth exclusion (bar "A relic brings no raids": Patch_RelicWealth in Source/RM_WreckPlacer.cs), so
+the C# half of no_wealth_exclusion is gone. What stays of the row is `value_kept`: the exclusion is the patch, never a def
+with a MarketValue of zero or less ("the machine keeps its trade value").
 Exit 0 both PASS; 1 a FAIL; 2 COULD NOT LOOK (the mod's Defs or Source could not be read), never a verdict on the mod. Each row
 is shown able to fail on a planted def and a planted patch; a plant that is not found fails the run.
 """
@@ -57,11 +61,13 @@ def turret_hits(root):
 WEALTH = re.compile(r"WealthWatcher|\bwealth\w*|StatDefOf\s*\.\s*MarketValue\w*|StatWorker_MarketValue\w*|\"MarketValue\w*\"", re.I)
 
 
-def wealth_hits(root):
-    """-> ([hits], count of C# files read, count of defs read)."""
+def wealth_hits(root, code=False):
+    """-> ([hits], count of C# files read, count of defs read). code=True also reads the C# for wealth names (the 0.1.0 row)."""
     hits, n, ndefs = [], 0, 0
     for p in _files(root, "Source", ".cs"):
         n += 1
+        if not code:
+            continue
         txt = open(p, encoding="utf-8", errors="replace").read()
         txt = re.sub(r"/\*.*?\*/", lambda m: "\n" * m.group(0).count("\n"), txt, flags=re.S)
         for i, line in enumerate(txt.splitlines(), 1):
@@ -134,7 +140,7 @@ def _planted(kind):
     return d
 
 
-PLANTS = (("turret_def", "turret"), ("turret_patch", "turret"), ("wealth_patch", "wealth"), ("wealth_stat", "wealth"),
+PLANTS = (("turret_def", "turret"), ("turret_patch", "turret"),
           ("zero_value", "wealth"), ("zero_value_inherited", "wealth"), ("clean", None))
 
 
@@ -151,7 +157,7 @@ def main():
         return 2
     print("no_turret_line      %s worst %d hits, limit 0, %d xml files read%s" % ("PASS" if not th else "FAIL", len(th), nx,
                                                                               "".join("\n    " + h for h in th[:8])))
-    print("no_wealth_exclusion %s worst %d hits, limit 0, %d C# files and %d ThingDefs read%s"
+    print("value_kept          %s worst %d hits, limit 0, %d C# files and %d ThingDefs read%s"
           % ("PASS" if not wh else "FAIL", len(wh), ncs, ndefs, "".join("\n    " + h for h in wh[:8])))
     blind = []
     for kind, want in PLANTS:

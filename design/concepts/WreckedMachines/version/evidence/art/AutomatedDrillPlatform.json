@@ -4,112 +4,133 @@
  "verdict": "keep",
  "slots": [
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform_south.png",
-   "sha": "5361521dc0fee5eaf4dcac877195f9c30960d6b5f208ebc697cf48ea7480f733",
-   "tier": "pristine",
-   "facing": "south"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform_east.png",
-   "sha": "6f3f7d4affe342d52a3b2dba9ba332b35856d6a20aaa342030225c78afd34710",
-   "tier": "pristine",
-   "facing": "east"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform_north.png",
-   "sha": "24a494bcf37bc000a316b1f7b0b6b77491910294a85c7c3482a8b7f294e5d9c4",
-   "tier": "pristine",
-   "facing": "north"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform_west.png",
-   "sha": "82109c82fa00a3e82b7e874b293bfccd3a582f7bf7a1a179df4215670dcd29a3",
-   "tier": "pristine",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform_south.png",
-   "sha": "44873641f1dc7b926dcbc102c150fb9999efbde6cde6adc3ef97ce6872abd1a9",
-   "tier": "wrecked",
-   "facing": "south"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform_east.png",
-   "sha": "c138171916a75c23725ac49136c7ad54c1fd188b5a3fd31d4a84bbc52175e2fe",
-   "tier": "wrecked",
-   "facing": "east"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform_north.png",
-   "sha": "c93cc24746cf9e281228077fb180515fcc0c6e1c1b10d75ebd7ae04047ceacb7",
-   "tier": "wrecked",
-   "facing": "north"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform_west.png",
-   "sha": "a5dc190e21353ec073fe049fedb55196200286c6c4a1cbda1e2e23c5296e3cc7",
-   "tier": "wrecked",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Kludged/AutomatedDrillPlatform_south.png",
-   "sha": "3620913398ce02bcce6cdd4db65b5eca299dd3b98c39543c6f954fa05b8a8f6b",
-   "tier": "kludged",
-   "facing": "south"
-  },
-  {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Kludged/AutomatedDrillPlatform_east.png",
-   "sha": "61b95323647e3cfbc1514e992975bbf850f5fed93b642b2a3086faa4f89ebca9",
+   "sha": "87656863936225e296442e89352d490eb83b58d8ccf3d12a36c0ae6bd2180650",
    "tier": "kludged",
-   "facing": "east"
+   "facing": "east",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Kludged/AutomatedDrillPlatform_north.png",
-   "sha": "d90cc7e44ffef7dbdd3a815e9df24fbe5832aba22c92355ad0f1d237dbb4ad8b",
+   "sha": "4e9e03305ade640c716933a89727278873c2cdb0804dd7dfebf53c57501c75a9",
    "tier": "kludged",
-   "facing": "north"
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Kludged/AutomatedDrillPlatform_south.png",
+   "sha": "bf2fb4d2bbf05d15ad8e7e6faef7f442fee095496aa898a813be32887abade23",
+   "tier": "kludged",
+   "facing": "south",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Kludged/AutomatedDrillPlatform_west.png",
-   "sha": "abb7fb8d38dafc145aa22f8809ede2f23bf7e927b7d74e8f9ccdbaf9c84e612f",
+   "sha": "b7b72eff458e5d60f8ca7556dc94f9aec35a6e4c2beeb12ff8298e00ba31118b",
    "tier": "kludged",
-   "facing": "west"
+   "facing": "west",
+   "filled_from": null
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Refurbished/AutomatedDrillPlatform_south.png",
-   "sha": "9254cc15d213dc081990d20474a10d4fe4882147b18d1272c97c7b50eec7fab2",
-   "tier": "refurbished",
-   "facing": "south"
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform_east.png",
+   "sha": "38cecb26cfe001680e8f57fbeb85d1da6dac8657bea938bbc9afaaa39cfddf60",
+   "tier": "pristine",
+   "facing": "east",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform_north.png",
+   "sha": "2e21f03ed76bad8f23fc6f6a2d6eee3c1fd672463175eee38333a96fb3c846f8",
+   "tier": "pristine",
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform_south.png",
+   "sha": "3735c4d208339becba2907aaf76eabdc9a3ddbaef76e0a7626ed4b1d8f2efcf0",
+   "tier": "pristine",
+   "facing": "south",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Pristine/AutomatedDrillPlatform_west.png",
+   "sha": "1a2316c8e0b70bae7d792f65afc6cd3ce10c16a3e0c11c225187a52a14998d14",
+   "tier": "pristine",
+   "facing": "west",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Refurbished/AutomatedDrillPlatform_east.png",
-   "sha": "8fbf579c8869471d82446a90684c9042d7240a9452f5843871629289f8174e40",
+   "sha": "867b68c55780b63374f4e974f22873a503c7d7e4fc39361068215e1a71a943c5",
    "tier": "refurbished",
-   "facing": "east"
+   "facing": "east",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Refurbished/AutomatedDrillPlatform_north.png",
-   "sha": "cfc2d8726f2ba3f3fa3aeb591f456564ef936f2740b4fad0957dfbbd524c3373",
+   "sha": "1f0cbae68fc6cdd61407068c7e88c508004f4d8b6bef29faf963ee311cae2ce3",
    "tier": "refurbished",
-   "facing": "north"
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Refurbished/AutomatedDrillPlatform_south.png",
+   "sha": "913c9220045c61f1d8ccb81059c319dd6b65d183a3561ee631a3f5ccfff4a757",
+   "tier": "refurbished",
+   "facing": "south",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Refurbished/AutomatedDrillPlatform_west.png",
-   "sha": "b88a18533a3efd0dd9ff0b192b33a5087df05dc165597da55b837b2b37f393e9",
+   "sha": "34fb4a85b113bf8296baa846c4b88225fb0d963ab60f52bdfecfd4217df1121b",
    "tier": "refurbished",
-   "facing": "west"
+   "facing": "west",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform_east.png",
+   "sha": "f736ba44152e220855d84158377518bdefa7254c7936966d29c805b56ec129aa",
+   "tier": "wrecked",
+   "facing": "east",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform_north.png",
+   "sha": "edc75a6814af7f8c810c4c80c0d95de59fe98f75c5b89d7e1bfa995d5e95585c",
+   "tier": "wrecked",
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform_south.png",
+   "sha": "e423055c42bdfad116fa638f7d82104837fdac121a50e45cf7492909d717eb60",
+   "tier": "wrecked",
+   "facing": "south",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedDrillPlatform/Wrecked/AutomatedDrillPlatform_west.png",
+   "sha": "350f0ed2d50919b727457a6cb3ce0774936d9fce5823b01775cab13940a4213d",
+   "tier": "wrecked",
+   "facing": "west",
+   "filled_from": null
   }
  ],
  "not_kept": [],
  "judge": {
-  "agent": "independent Gemini blind read",
-  "brief": "design/RimMandrake/art_judge_brief.md",
+  "agent": "a fresh Claude judge of the HanSolo run WreckedMachines-20261220T044944Z, blind first, then labelled (outbox/pick_sheet/judge/AutomatedDrillPlatform.json)",
+  "brief": "HanSolo runs/WreckedMachines-20261220T044944Z/tools/judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-12-13T23:38:50.346716+00:00"
+  "judged_at": "2026-12-29T02:23:47.854861+00:00"
+ },
+ "grades": {
+  "Wrecked": "PASS",
+  "Kludged": "PASS",
+  "Refurbished": "PASS",
+  "Original": "PASS"
  },
  "maker": {
-  "agent": "Codex",
-  "tool": "built-in image_gen; existing conformance tools"
+  "agent": "Codex; some pictures then mended by pixels in the same run (FINDINGS.md of the run)"
  },
- "reasons": "Per-picture grades and facings read against Smelter: src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedDrillPlatform/judge.json"
+ "reasons": "His words of 2026-12-31, 9:25 PM PST, on phone pictures of all 21 machines: \"Pass and allow redraws.\" The judge passed every grade."
 }

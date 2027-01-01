@@ -228,7 +228,8 @@ def rows_for(mod, repo, donors):
                 faults.append("%s is not a number" % work)
         if row.find("refurbishCost/" + COMPONENT) is None:
             faults.append("the last repair costs no Ancient Component")
-        if not (row.findtext("original") or "").strip():
+        # FlowWorks' distillation module is the one line of a machine that no mod ships whole (selftest_wm_onboarded_set.py)
+        if not (row.findtext("original") or "").strip() and not (key == "distillation" and row.get("MayRequire") == "mandrake.rm.flowworks"):
             faults.append("no original")
         if faults:
             bad["table_row_whole"].append("%s: %s" % (key, ", ".join(faults)))

@@ -24,6 +24,9 @@
     <Compile Include="..\Kernel\RM_WreckedMachinesKernel.cs" />
     <Compile Include="..\Kernel\RM_WreckedMachinesRepair.cs" />
     <Compile Include="..\Kernel\RM_WreckedMachinesPlacement.cs" />
+    <Compile Include="..\Kernel\RM_WreckedMachinesLights.cs" />
+    <Compile Include="LightsCheck.cs" />
+    <Compile Include="ForgeCheck.cs" />
     <Compile Include="..\..\..\_Shared\SalvageRule\RM_SalvageRuleKernel.cs" Link="Shared\RM_SalvageRuleKernel.cs" />
     <Compile Include="WreckedFuzz.cs" />
     <Compile Include="RepairWalk.cs" />

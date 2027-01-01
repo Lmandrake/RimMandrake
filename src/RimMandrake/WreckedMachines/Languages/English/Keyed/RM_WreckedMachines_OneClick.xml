@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The pane (one click): what a person standing there notices. In Parts, {0} is one of the three part lists below; in Study_Rest, {0} is a time. -->
+  <RM_WreckedMachines_Pane_Wreck>Nothing inside works anymore, and it gives you nothing as it stands. A crew can still patch this wreck back into service.</RM_WreckedMachines_Pane_Wreck>
+  <RM_WreckedMachines_Pane_Kludged_Runs>Hand-spliced cables hum unevenly inside the casing. Running on a rough bodge like this, it gives only a fraction of its proper output.</RM_WreckedMachines_Pane_Kludged_Runs>
+  <RM_WreckedMachines_Pane_Kludged_Still>Power is off here right now. The kludge work is rough, so expect weak performance once it comes back on.</RM_WreckedMachines_Pane_Kludged_Still>
+  <RM_WreckedMachines_Pane_Refurbished_Runs>The unit is live and holding steady. Refurbishment has taken this machine as far as anyone here can.</RM_WreckedMachines_Pane_Refurbished_Runs>
+  <RM_WreckedMachines_Pane_Refurbished_Still>No current is running through this one at the moment. Its refurbishment is finished, so there is no further rebuild to order.</RM_WreckedMachines_Pane_Refurbished_Still>
+  <RM_WreckedMachines_Pane_Parts>Its panels are off, and it waits for parts.\n{0}.</RM_WreckedMachines_Pane_Parts>
+  <RM_WreckedMachines_Pane_Builder>The parts lie beside it. It wants a builder.</RM_WreckedMachines_Pane_Builder>
+  <RM_WreckedMachines_Pane_Begun>Half its panels are off. Somebody has begun on it.</RM_WreckedMachines_Pane_Begun>
+  <RM_WreckedMachines_Pane_NoHands>The parts lie beside it, and nobody here does construction work.</RM_WreckedMachines_Pane_NoHands>
+  <RM_WreckedMachines_Pane_NoHandsNoParts>Its panels are off, and nobody here does construction work.</RM_WreckedMachines_Pane_NoHandsNoParts>
+  <RM_WreckedMachines_Pane_Forbidden>The repair has stopped. This machine is forbidden.</RM_WreckedMachines_Pane_Forbidden>
+  <RM_WreckedMachines_Pane_TakenUp>The repair has stopped. It is to be taken up, and its parts come back then.</RM_WreckedMachines_Pane_TakenUp>
+  <RM_WreckedMachines_Pane_Floor>The next repair needs another floor under it.</RM_WreckedMachines_Pane_Floor>
+  <RM_WreckedMachines_Pane_LineOff>Switched off under Ancient machines in Mod Settings. It cannot be studied or repaired.</RM_WreckedMachines_Pane_LineOff>
+  <RM_WreckedMachines_Pane_Speed_Fraction>It works at a fraction of the pace it was built for.</RM_WreckedMachines_Pane_Speed_Fraction>
+  <RM_WreckedMachines_Pane_Speed_Half>It works at about half the pace it was built for.</RM_WreckedMachines_Pane_Speed_Half>
+  <RM_WreckedMachines_Pane_Speed_Most>It runs past half speed, still noticeably short of full.</RM_WreckedMachines_Pane_Speed_Most>
+  <RM_WreckedMachines_Pane_Speed_Room>It labors here. It was built for another kind of room.</RM_WreckedMachines_Pane_Speed_Room>
+  <RM_WreckedMachines_Pane_Study_Never>Nobody has looked inside one of these yet. A researcher could.</RM_WreckedMachines_Pane_Study_Never>
+  <RM_WreckedMachines_Pane_Study_More>The last look left questions. A researcher could go on.</RM_WreckedMachines_Pane_Study_More>
+  <RM_WreckedMachines_Pane_Study_Open>Its cover is off, with notes on the floor. The study is partway done, and any researcher can finish it.</RM_WreckedMachines_Pane_Study_Open>
+  <RM_WreckedMachines_Pane_Study_NoHands>Study is ordered, but no colonist does Research work.</RM_WreckedMachines_Pane_Study_NoHands>
+  <RM_WreckedMachines_Pane_Study_Rest>The notes are still being worked through. {0} until the next look.</RM_WreckedMachines_Pane_Study_Rest>
+
+  <!-- What a repair still waits for: number, thing. -->
+  <RM_WreckedMachines_Parts_One>{0} more {1}</RM_WreckedMachines_Parts_One>
+  <RM_WreckedMachines_Parts_Two>{0} more {1}, and {2} {3}</RM_WreckedMachines_Parts_Two>
+  <RM_WreckedMachines_Parts_More>{0} more {1}, {2} {3}, and more</RM_WreckedMachines_Parts_More>
+
+  <!-- The information card (the i button): label, value and explanation of each row. -->
+  <RM_WreckedMachines_Card_Condition_Label>Condition</RM_WreckedMachines_Card_Condition_Label>
+  <RM_WreckedMachines_Card_Condition_Wrecked>Rust and ruin. The next repair makes it a kludge, which runs, badly.</RM_WreckedMachines_Card_Condition_Wrecked>
+  <RM_WreckedMachines_Card_Condition_Kludged>Patched together to run well below its original strength. The next repair refurbishes it, bringing it closer to the original without ever matching one.</RM_WreckedMachines_Card_Condition_Kludged>
+  <RM_WreckedMachines_Card_Condition_Refurbished>Put back as near to what it was as anyone here can. There is no further repair.</RM_WreckedMachines_Card_Condition_Refurbished>
+  <RM_WreckedMachines_Card_Repair_Label>Repair under way</RM_WreckedMachines_Card_Repair_Label>
+  <RM_WreckedMachines_Card_Repair_Value>to {0}</RM_WreckedMachines_Card_Repair_Value>
+  <RM_WreckedMachines_Card_Repair_Desc>What the machine will be when this repair is finished.</RM_WreckedMachines_Card_Repair_Desc>
+  <RM_WreckedMachines_Card_Delivered_Label>Delivered</RM_WreckedMachines_Card_Delivered_Label>
+  <RM_WreckedMachines_Card_Delivered_Item>{0} {1} of {2}</RM_WreckedMachines_Card_Delivered_Item>
+  <RM_WreckedMachines_Card_Delivered_None>nothing needed</RM_WreckedMachines_Card_Delivered_None>
+  <RM_WreckedMachines_Card_Delivered_Desc>What has been carried to it for this repair.</RM_WreckedMachines_Card_Delivered_Desc>
+  <RM_WreckedMachines_Card_Work_Label>Work done</RM_WreckedMachines_Card_Work_Label>
+  <RM_WreckedMachines_Card_Work_Value>{0} of {1}</RM_WreckedMachines_Card_Work_Value>
+  <RM_WreckedMachines_Card_Work_Desc>How much of the repair is finished.</RM_WreckedMachines_Card_Work_Desc>
+  <RM_WreckedMachines_Card_Short_Label>Still short of {0}</RM_WreckedMachines_Card_Short_Label>
+  <RM_WreckedMachines_Card_Short_Desc>What this repair needs and nobody can bring it now.</RM_WreckedMachines_Card_Short_Desc>
+  <RM_WreckedMachines_Card_Unusable_Label>{0} you cannot use yet</RM_WreckedMachines_Card_Unusable_Label>
+  <RM_WreckedMachines_Card_Unusable_Forbidden>{0} forbidden</RM_WreckedMachines_Card_Unusable_Forbidden>
+  <RM_WreckedMachines_Card_Unusable_Far>{0} out of reach</RM_WreckedMachines_Card_Unusable_Far>
+  <RM_WreckedMachines_Card_Unusable_Desc>It is on the map, but nobody can fetch it.</RM_WreckedMachines_Card_Unusable_Desc>
+  <RM_WreckedMachines_Card_Promised_Label>{0} wanted elsewhere</RM_WreckedMachines_Card_Promised_Label>
+  <RM_WreckedMachines_Card_Promised_Desc>Other open repairs on this map are waiting for this many too, drawing from the same stock.</RM_WreckedMachines_Card_Promised_Desc>
+  <RM_WreckedMachines_Card_Floor_Label>Floor it needs</RM_WreckedMachines_Card_Floor_Label>
+  <RM_WreckedMachines_Card_Floor_Desc>Every cell under the machine must have this floor before a repair can be ordered or carried out.</RM_WreckedMachines_Card_Floor_Desc>
+  <RM_WreckedMachines_Card_Line_Label>Its line</RM_WreckedMachines_Card_Line_Label>
+  <RM_WreckedMachines_Card_Line_Value>off</RM_WreckedMachines_Card_Line_Value>
+  <RM_WreckedMachines_Card_Line_Desc>This machine is switched off under Ancient machines in Mod Settings. While off, it cannot be studied or repaired, and it stays in its current condition.</RM_WreckedMachines_Card_Line_Desc>
+  <RM_WreckedMachines_Card_Speed_Label>Work speed against the original</RM_WreckedMachines_Card_Speed_Label>
+  <RM_WreckedMachines_Card_Speed_Desc>How fast this grade works compared with an unbroken original. Refurbishing a kludged machine raises its pace, though no repair matches the original.</RM_WreckedMachines_Card_Speed_Desc>
+  <RM_WreckedMachines_Card_Room_Label>Outside its proper room</RM_WreckedMachines_Card_Room_Label>
+  <RM_WreckedMachines_Card_Room_Desc>It works slower still until it stands in the room it was built for.</RM_WreckedMachines_Card_Room_Desc>
+  <RM_WreckedMachines_Card_Studied_Label>Studied</RM_WreckedMachines_Card_Studied_Label>
+  <RM_WreckedMachines_Card_Studied_Value>{0} of {1} sessions</RM_WreckedMachines_Card_Studied_Value>
+  <RM_WreckedMachines_Card_Studied_None>not begun</RM_WreckedMachines_Card_Studied_None>
+  <RM_WreckedMachines_Card_Studied_Desc>Finishing all study sessions unlocks this machine's restoration research. Completed sessions count for every machine of this kind.</RM_WreckedMachines_Card_Studied_Desc>
+  <RM_WreckedMachines_Card_Session_Label>This session</RM_WreckedMachines_Card_Session_Label>
+  <RM_WreckedMachines_Card_Session_Value>{0} done</RM_WreckedMachines_Card_Session_Value>
+  <RM_WreckedMachines_Card_Session_Desc>Work completed toward the current study session. Progress stays on this machine if a researcher leaves, and any researcher can continue it.</RM_WreckedMachines_Card_Session_Desc>
+  <RM_WreckedMachines_Card_Next_Label>Next session</RM_WreckedMachines_Card_Next_Label>
+  <RM_WreckedMachines_Card_Next_Value>in {0}</RM_WreckedMachines_Card_Next_Value>
+  <RM_WreckedMachines_Card_Next_Desc>Wait time before this machine can be studied again after its last session. Nothing needs to be done during the wait; if Study is toggled on, a researcher returns when it ends.</RM_WreckedMachines_Card_Next_Desc>
+</LanguageData>

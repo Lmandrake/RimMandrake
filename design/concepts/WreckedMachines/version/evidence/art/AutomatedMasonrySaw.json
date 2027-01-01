@@ -4,112 +4,133 @@
  "verdict": "keep",
  "slots": [
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Pristine/AutomatedMasonrySaw_south.png",
-   "sha": "f261f38f12b537f82bc061e463cdf74c395ce31570235a61679396d0bff2c8b0",
-   "tier": "pristine",
-   "facing": "south"
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_east.png",
+   "sha": "4f75a32465757af32f03e5b48f5b8753064fc0d5e1cc28d3a1428a1aa375bac3",
+   "tier": "kludged",
+   "facing": "east",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_north.png",
+   "sha": "5dc5347a823dc0cfc238e7304035968ebd1d4bdad784395c93e02d61890703f7",
+   "tier": "kludged",
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_south.png",
+   "sha": "b4bf0951f1fb21b5f0ab132097c43ac05d79f67b8b01ca7ed93934bfc0f58257",
+   "tier": "kludged",
+   "facing": "south",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_west.png",
+   "sha": "c7cf2bebbaaeca49bc5adb0a75e9f1346d94024cfaad76bd0d67c182529b6a4c",
+   "tier": "kludged",
+   "facing": "west",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Pristine/AutomatedMasonrySaw_east.png",
    "sha": "fda18883290ff5a77fd97f19a3fd01b6445ec98550eebbb9cea824677526044f",
    "tier": "pristine",
-   "facing": "east"
+   "facing": "east",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Pristine/AutomatedMasonrySaw_north.png",
    "sha": "6a8c9f35ebef61b872b2a62838f4c884ebc03513b83c07511701c90986920710",
    "tier": "pristine",
-   "facing": "north"
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Pristine/AutomatedMasonrySaw_south.png",
+   "sha": "f261f38f12b537f82bc061e463cdf74c395ce31570235a61679396d0bff2c8b0",
+   "tier": "pristine",
+   "facing": "south",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Pristine/AutomatedMasonrySaw_west.png",
    "sha": "7cc7318449e49fd2e349e8d0bd6594066eef7959cc752134b0ffaa607aea0e7f",
    "tier": "pristine",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw_south.png",
-   "sha": "dd7705fd01c615ec2a64c2446aa1f822073c292349ee99ac29a267f417288f08",
-   "tier": "wrecked",
-   "facing": "south"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw_east.png",
-   "sha": "0d2bebfe6a061da49768750a8f45e96164a7d925c84d57a376f019fd6a498e19",
-   "tier": "wrecked",
-   "facing": "east"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw_north.png",
-   "sha": "d4336f349adf9ed9c1732595b73502409da49857b56d82957a71d50bcce7186b",
-   "tier": "wrecked",
-   "facing": "north"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw_west.png",
-   "sha": "abef9b4bd65dc5c56fd394a912ecf60ec34eb67cfeea0cd4ebe4c1bea75e77ce",
-   "tier": "wrecked",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_south.png",
-   "sha": "6e7af69a8d2f28392ae034dfa5dacf247a7d2e4770727445271a2c1b30da530f",
-   "tier": "kludged",
-   "facing": "south"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_east.png",
-   "sha": "5672245cb33c42c0e2bb51a62709636167a8a2f3cda2e4750c75767c0b74377d",
-   "tier": "kludged",
-   "facing": "east"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_north.png",
-   "sha": "5b038f146e00fa652ff2e3a8c4ed9c5c11e3a517a52f3a9e3cec5241642002a4",
-   "tier": "kludged",
-   "facing": "north"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_west.png",
-   "sha": "b454f23a35bf8b80392aa6e76bf6ce72a636306826a292dc0ff34e6d5de036ec",
-   "tier": "kludged",
-   "facing": "west"
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Refurbished/AutomatedMasonrySaw_south.png",
-   "sha": "71e856600bbedc8ee2087c1b7c1ad0696937a2b9799f00cee91d2ca4e51c1dd1",
-   "tier": "refurbished",
-   "facing": "south"
+   "facing": "west",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Refurbished/AutomatedMasonrySaw_east.png",
-   "sha": "c2ea7c69840e8e8243011a1675fe89a83327a0e86e6d7d56336b2212838e4521",
+   "sha": "5123746ac514dd0033fe2a5f18db48842cf04a500930ef2b2254d984e6a5a6bc",
    "tier": "refurbished",
-   "facing": "east"
+   "facing": "east",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Refurbished/AutomatedMasonrySaw_north.png",
-   "sha": "b8448ab0413c0ce4d8e86c6260d3255f0fce31159e266ef841a132a8acc4d768",
+   "sha": "9a12964f322612e596a7315bb39d0331c24d9a4ed46e624cfbc576d3381a6ef7",
    "tier": "refurbished",
-   "facing": "north"
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Refurbished/AutomatedMasonrySaw_south.png",
+   "sha": "4edcf93953d464b0c1fc57e783286daa07b7c792d4f88c0fbcf1e5ad5ecd41a8",
+   "tier": "refurbished",
+   "facing": "south",
+   "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Refurbished/AutomatedMasonrySaw_west.png",
-   "sha": "02a6188bdef6e7bc042ed2bc51fab4766d55736f19bc43f668c775bbec53892d",
+   "sha": "8d0d40b4209539b686e35c318ce4ceb23be508300977e7c69c9a54a038d1d3d4",
    "tier": "refurbished",
-   "facing": "west"
+   "facing": "west",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw_east.png",
+   "sha": "d2b00562b9064f8b490b2a759ba8e32c863663cb1a8df67a24797c0c71d45829",
+   "tier": "wrecked",
+   "facing": "east",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw_north.png",
+   "sha": "e61b69214dfe4fe429741b9d879337ba891fe4cd65ebc2d13933619b22ee8e24",
+   "tier": "wrecked",
+   "facing": "north",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw_south.png",
+   "sha": "f467f5dfdd5cb06ceab1d08933de9669cd990a2431576a7ad1b2198d43970276",
+   "tier": "wrecked",
+   "facing": "south",
+   "filled_from": null
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Wrecked/AutomatedMasonrySaw_west.png",
+   "sha": "79ade19bbcf548a1a8f34eb08d6f3023efc4066f047540868d4c58aa1444eff5",
+   "tier": "wrecked",
+   "facing": "west",
+   "filled_from": null
   }
  ],
  "not_kept": [],
  "judge": {
-  "agent": "independent Gemini blind read",
-  "brief": "design/RimMandrake/art_judge_brief.md",
+  "agent": "a fresh Claude judge of the HanSolo run WreckedMachines-20261220T044944Z, blind first, then labelled (outbox/pick_sheet/judge/AutomatedMasonrySaw.json)",
+  "brief": "HanSolo runs/WreckedMachines-20261220T044944Z/tools/judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-12-13T23:52:25.361250+00:00"
+  "judged_at": "2026-12-28T12:12:07.792464+00:00"
+ },
+ "grades": {
+  "Wrecked": "PASS",
+  "Kludged": "WEAK",
+  "Refurbished": "PASS",
+  "Original": "PASS"
  },
  "maker": {
-  "agent": "Codex",
-  "tool": "built-in image_gen; existing conformance tools"
+  "agent": "Codex; some pictures then mended by pixels in the same run (FINDINGS.md of the run)"
  },
- "reasons": "Per-picture grades and facings read against Smelter: src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/judge.json"
+ "reasons": "His words of 2026-12-31, 9:25 PM PST, on phone pictures of all 21 machines: \"Pass and allow redraws.\" The judge called not passing: Kludged (WEAK): Torn grille, roped yellow ram and hazard board, but both belts are factory-clean and the base plate and housings are sound; reads as a tidy repair more than barely working; the lower-right corner still shows a serrated stepped bite in south, east and west. His pass keeps it until a redraw is plainly better."
 }

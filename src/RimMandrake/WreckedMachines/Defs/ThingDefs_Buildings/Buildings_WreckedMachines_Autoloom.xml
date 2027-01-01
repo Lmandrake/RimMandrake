@@ -70,7 +70,7 @@
         <jobString>study the wrecked autoloom</jobString>
         <inspectString>A researcher can study how this autoloom was put together.</inspectString>
         <completedLetterLabel>Wrecked autoloom studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the wrecked autoloom, {PAWN_labelShort} has worked out how it can be patched back into service.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the repair on the autoloom itself.</completedLetter>
+        <completedLetter>{PAWN_labelShort} has finished examining the broken autoloom and believes the thing can be coaxed to weave once more. The shuttles are bent and half the casing is gone, yet the plan makes enough sense for the bench. {RESEARCH} is now open to the household. Once the bench work is settled, the patch may be commissioned on the loom, provided factory floor lies beneath it.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>
@@ -195,7 +195,7 @@
         <jobString>study the kludged autoloom</jobString>
         <inspectString>A researcher can study how to refurbish this autoloom.</inspectString>
         <completedLetterLabel>Kludged autoloom studied: {RESEARCH} unlocked</completedLetterLabel>
-        <completedLetter>By studying the kludged autoloom, {PAWN_labelShort} has found which of its splices can stay and which must be redone to bring the machine close to what it was.\n\nThe research project {RESEARCH} can now be done at a research bench. Once it is done, order the refurbishment on the autoloom itself. It needs an ancient component.</completedLetter>
+        <completedLetter>After long hours beside the rattling loom, {PAWN_labelShort} can finally tell which makeshift splices are holding and which must come out. The rope and scrap plating were always an indignity, even for this workshop. {RESEARCH} now awaits attention at a research bench. Finishing it permits a true refurbishment on the machine itself, provided the stores can spare an ancient component to bring back its full craft.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <targetingParameters>
           <canTargetBuildings>false</canTargetBuildings>

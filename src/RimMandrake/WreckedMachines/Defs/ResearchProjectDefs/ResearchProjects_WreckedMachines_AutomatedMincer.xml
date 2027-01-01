@@ -21,7 +21,7 @@
   <ResearchProjectDef>
     <defName>RM_WM_AutomatedMincerRestoration</defName>
     <label>automated mincer refurbishment</label>
-    <description>Learn to bring a kludged automated mincer close to what it was. This is not the original engineering, which its makers already solved. It is the colony's own hard-won knowledge of how to bring a dead one back. Needs a kludged automated mincer that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged automated mincer where it stands. It needs an ancient component.</description>
+    <description>Learn to refurbish a kludged automated mincer properly. The patched one does only part of the original's work, and slowly. Refurbished, it does every job the original did, at most of its speed, and it can be uninstalled and carried. It still draws more power, runs hotter and breaks down more often than the original, and it cannot be overclocked. Needs a kludged automated mincer that a researcher has studied.\n\nOnce this is done, order the refurbishment on the kludged automated mincer where it stands. It needs an ancient component, and nobody alive can make one.</description>
     <baseCost>1500</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>RM_WM_Restoration</tab>

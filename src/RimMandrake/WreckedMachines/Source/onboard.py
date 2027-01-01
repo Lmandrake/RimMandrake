@@ -358,10 +358,9 @@ def texts_for(label, donor, row, procs_kl, donor_procs, labels):
                        "Once it is done, order the refurbishment on the %s itself. It needs an ancient component." % (L, L))
     out["p1"] = ("Work out how to patch a wrecked %s back into crude service. Needs a wrecked %s that a researcher has studied.\\n\\nOnce "
                  "this is done, order the kludge on the wrecked %s where it stands." % (L, L, L))
-    out["p2"] = ("Learn to bring a kludged %s close to what it was. This is not the original engineering, which its makers already solved. "
-                 "It is the colony's own hard-won knowledge of how to bring a dead one back. Needs a kludged %s that a researcher has "
-                 "studied.\\n\\nOnce this is done, order the refurbishment on the kludged %s where it stands. It needs an ancient "
-                 "component." % (L, L, L))
+    out["p2"] = ("Learn to refurbish a kludged %s properly, so that it does everything the original did. Every step of it is worked "
+                 "out on the colony's own kludge. Needs a kludged %s that a researcher has studied.\\n\\nOnce this is done, order the "
+                 "refurbishment on the kludged %s where it stands. It needs an ancient component." % (L, L, L))
     return out
 
 

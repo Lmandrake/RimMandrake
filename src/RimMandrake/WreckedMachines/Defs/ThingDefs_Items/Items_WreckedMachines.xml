@@ -17,7 +17,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>RM_WM_AncientComponent</defName>
     <label>ancient component</label>
-    <description>A component pulled from an ancient machine. Nobody alive can make one: the tolerances are wrong for any modern fabricator, the materials are not on any known list, and after an age of neglect it still works. Restoring an ancient machine past a bodge needs parts like this, and there are never enough.</description>
+    <description>A pale core the colour of old bone, caged in dark metal and half sunk in the dust among the dead machines. It comes up out of the dust lighter than it looks. The hands that made it are long gone, and nothing on this world makes another. No trader carries one, and no reward brings one. A ruin holds one at the very most, and often none. The wrecks around it can be patched back to crude work without it, but only a core like this carries one of them past the patching, all the way to a true refurbishment. Once fitted, it stays in that machine for good. If the machine is broken up for its steel, or destroyed, the core goes with it. Which of the dead machines is worth it?</description>
     <graphicData>
       <texPath>WreckedMachines/Items/AncientComponent</texPath>
       <graphicClass>Graphic_Single</graphicClass>

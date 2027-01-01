@@ -23,4 +23,12 @@
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
 
+  <!-- like the base game's Research job -->
+  <JobDef>
+    <defName>RM_WM_StudyMachine</defName>
+    <driverClass>RimMandrake.WreckedMachines.JobDriver_StudyMachine</driverClass>
+    <reportString>studying TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
 </Defs>

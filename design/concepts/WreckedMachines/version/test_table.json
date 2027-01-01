@@ -152,7 +152,14 @@
     "src/RimMandrake/WreckedMachines/Source/SelfTest/PlacementFuzz.cs",
     "src/RimMandrake/WreckedMachines/Source/SelfTest/AutofarmerTickFixture.cs",
     "src/RimMandrake/WreckedMachines/Source/SelfTest/AutofarmerLiftFuzz.cs",
-    "src/RimMandrake/WreckedMachines/Source/SelfTest/AutofarmerPictureFixture.cs"
+    "src/RimMandrake/WreckedMachines/Source/SelfTest/AutofarmerPictureFixture.cs",
+    "src/RimMandrake/WreckedMachines/Source/RM_Grades.cs",
+    "src/RimMandrake/WreckedMachines/Source/RM_CarryOver.cs",
+    "src/RimMandrake/WreckedMachines/Source/RM_Upright.cs",
+    "src/RimMandrake/WreckedMachines/Source/RM_Lights.cs",
+    "src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesLights.cs",
+    "src/RimMandrake/WreckedMachines/Source/SelfTest/ForgeCheck.cs",
+    "src/RimMandrake/WreckedMachines/Source/SelfTest/LightsCheck.cs"
    ],
    "command": "python3 src/RimMandrake/WreckedMachines/selftest_salvage_rule.py",
    "runs_today": {
@@ -373,7 +380,7 @@
    "stage": "4-5",
    "file": "src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py",
    "check": "C_distillation_loads",
-   "observes": "The distillation machine's patch still applies to FlowWorks' defs (an offline patch read), until the machine moves to FlowWorks.",
+   "observes": "The distillation module line still fits FlowWorks' defs and classes, and its rates, refusals and pictures hold (an offline read).",
    "reads": [
     "src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py",
     "src/RimMandrake/WreckedMachines/Patches",
@@ -385,7 +392,7 @@
     "src/RimMandrake/FlowWorks/Source",
     "src/RimMandrake/FlowWorks/Textures"
    ],
-   "whole_why": "The clause rows of the blind round read every texPath of every XML in WreckedMachines' Defs and Patches (sprites_unused: none may draw the three distillation sprites, and a new def anywhere could), and look up each level's texPath under the Textures roots of WreckedMachines and FlowWorks (tinted_vanilla: a picture of either mod is not vanilla), so no list of parts can be complete.",
+   "whole_why": "The rows read every LiquidDef, class and def of FlowWorks, and every patch of WreckedMachines that gives a FlowWorks liquid a conversion, so no list of parts can be complete.",
    "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py",
    "runs_today": {
     "ran": true,
