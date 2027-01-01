@@ -164,7 +164,8 @@ def _run_claude(prompt, cwd=None):
     hand-write the output a verifier would have produced)."""
     cmd = [CLAUDE, "-p", prompt,
            "--output-format", "json", "--dangerously-skip-permissions",
-           "--allowed-tools", "Read"] + EF.effort_args() \
+           # --tools takes the other built-in tools away; --allowed-tools only approves, and the skip flag approves the rest
+           "--tools", "Read", "--strict-mcp-config", "--allowed-tools", "Read"] + EF.effort_args() \
         + JT.title_args("Modcheck judge", os.path.basename(os.path.normpath(cwd)) if cwd else "one judgement")
     try:
         r = harness_run.run(cmd, CLAUDE_TIMEOUT_S, cwd=cwd)  # rm-harness.slice, not the seat

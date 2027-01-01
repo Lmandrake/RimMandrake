@@ -94,6 +94,8 @@ def call_claude(prompt: str, cwd: Path, rung: str = "opus", timeout: int = 420, 
     model = model_for(rung)
     cmd = [CLAUDE, "-p", "--output-format", "json", "--model", model, "--dangerously-skip-permissions"] + EF.effort_args(model) \
         + JT.title_args("Art judge", Path(cwd).name)
+    # --tools takes the other built-in tools away ("" leaves none); --allowed-tools only approves, the skip flag the rest
+    cmd += ["--tools", tools, "--strict-mcp-config"]
     if tools:
         cmd += ["--allowed-tools", tools]
     t0 = time.time()

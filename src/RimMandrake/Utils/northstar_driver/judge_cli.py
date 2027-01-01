@@ -233,7 +233,9 @@ def claude_runner(model, timeout, effort=None):
             local = os.path.join(d, "shot" + (os.path.splitext(image)[1] or ".png"))
             shutil.copyfile(image, local)
             cmd = [CLAUDE, "-p", prompt_for(local), "--output-format", "json",
-                   "--model", model, "--dangerously-skip-permissions", "--allowed-tools", "Read"] + EF.effort_args(model, effort) \
+                   "--model", model, "--dangerously-skip-permissions",
+                   # --tools takes the other built-in tools away; --allowed-tools only approves, the skip flag the rest
+                   "--tools", "Read", "--strict-mcp-config", "--allowed-tools", "Read"] + EF.effort_args(model, effort) \
                 + JT.title_args("North-star picture judge", os.path.basename(image))
             try:
                 r = harness_run.run(cmd, timeout, cwd=d)  # rm-harness.slice, not the seat

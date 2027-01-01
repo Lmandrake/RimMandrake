@@ -421,7 +421,8 @@ def judge(c, d, runner=None):
     g = given(d)
     base = [CLAUDE, "-p", None, "--model", model, "--output-format", "json",
             "--json-schema", json.dumps(SCHEMA, separators=(",", ":")), "--dangerously-skip-permissions",
-            "--allowed-tools", "Read",
+            # --tools takes the other built-in tools away; --allowed-tools only approves, the skip flag the rest
+            "--tools", "Read", "--strict-mcp-config", "--allowed-tools", "Read",
             *JT.title_args("Art calibration", "case %s" % c["id"])] + EF.effort_args(model, effort)
     argv = list(base)
     argv[2] = prompt(d, c["id"])
