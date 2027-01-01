@@ -834,6 +834,9 @@ start here rather than from scratch.
 
 ### 4d.3 🐛 Intimacy – Gender Works is version-drifted against 1.6
 
+**The mod left our game on 2027-01-01** (`retired_mods.json`). A log made after that day that holds these lines comes
+from a list that still loads the mod.
+
 ```
 Tried to calculate chance for father with gender "Female".   ×55
 Tried to calculate chance for mother with gender "Male".     ×17

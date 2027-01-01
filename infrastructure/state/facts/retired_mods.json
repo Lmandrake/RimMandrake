@@ -232,6 +232,16 @@
       "outOf": "every list",
       "commit": "RIMMANDRAKE_BUILD_PASSES_AGAINST_HIS_CARD_ANSWERS_OF_DEC_27",
       "why": "user card 2026-12-27 about 1:12 AM PST, does the mod leave the game: \"It goes, we rebuild its animations\" (\"Why: hides and troopers then work as you ruled, and the fights still look good.\"); its armour code skips a creature's own hide and makes a trooper take about 19 bolts, so no hide rule of ours works beside it. The mod stays on disk; which animations he meant is open (HanSolo concepts/Arms/ANSWERS.md, 6)"
+    },
+    {
+      "packageId": "lovelydovey.sex.withrosaline",
+      "modNames": [
+        "Intimacy - Gender Works"
+      ],
+      "retiredOn": "2027-01-01",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_GENDER_WORKS_LEAVES_THE_GAME_AND_NOTHING_OF_OURS",
+      "why": "the user, 2027-01-01 7:09 AM PST: \"Is the gender works mod in the way harming us or useful? Make that call. We can remove it. It was only here if it helps.\" The Conductor's call: remove it. It switches the egg of our own JawaRules off and takes over every pregnancy rule of the game. Intimacy itself (lovelydovey.sex.witheuterpe) stays. A player may still add the mod: JawaRules then keeps its own egg still"
     }
   ]
 }

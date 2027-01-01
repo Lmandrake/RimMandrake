@@ -520,7 +520,7 @@ def t_starwarsraces():
     import re
     with open(os.path.join(runner.find_mod_dir("StarWarsRaces"), "Defs", "XenotypeDefs",
                            "MandrakeJawaXenotype.xml"), encoding="utf-8") as f:
-        declared = re.findall(r"<li>\s*([A-Za-z0-9_]+)\s*</li>",
+        declared = re.findall(r"<li(?:\s[^>]*)?>\s*([A-Za-z0-9_]+)\s*</li>",
                               re.search(r"<genes>(.*?)</genes>", f.read(), re.S).group(1))
     donor = [g for g in declared if g.split("_")[0] in ("AG", "SEX", "Outland", "VRE", "BS", "AptitudeStrong",
                                                        "AptitudeTerrible")]

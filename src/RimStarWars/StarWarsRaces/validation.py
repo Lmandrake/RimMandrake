@@ -33,7 +33,10 @@ GROUNDING:
     `SEX_AlwaysAphrodor`) are NOT in the owner's saved `.xtp` and are
     "SILENTLY LOST" by a careless re-transcribe -- "the def still loads,
     every Jawa still generates, and the only symptoms are a clan that farms
-    happily, digs its own ore, and quietly reverts to two ordinary sexes."
+    happily and digs its own ore." (`SEX_AlwaysAphrodor` and `SEX_Ovipositor`
+    work only with the mod Intimacy - Gender Works, which our game does not
+    load since 2027-01-01; they stay for a player who adds it, so the count
+    of declared genes stays 38.)
     That is exactly the kind of regression this suite exists to catch, so
     all three are asserted by name, not just a gene COUNT.
   - `Defs/GeneDefs/Jawa_MiningDisabled.xml` -- `disabledWorkTags: Mining`,
@@ -110,7 +113,7 @@ def _declared_genes():
     with open(path, "r", encoding="utf-8") as f:
         xml = f.read()
     m = re.search(r"<genes>(.*?)</genes>", xml, re.S)
-    return re.findall(r"<li>\s*([A-Za-z0-9_]+)\s*</li>", m.group(1)) if m else []
+    return re.findall(r"<li(?:\s[^>]*)?>\s*([A-Za-z0-9_]+)\s*</li>", m.group(1)) if m else []      # a gene with a MayRequire counts too
 
 
 def _spawn_pawn_forced_xenotype(t, kind_def, xenotype, count=1):

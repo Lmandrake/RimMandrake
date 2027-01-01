@@ -1,8 +1,8 @@
 {
  "name": "FULL",
- "captured": "2026-12-27T08:34:32",
+ "captured": "2027-01-01T07:18:07",
  "source": "infrastructure/state/modlists/ModsConfig.FULL.LATEST.xml",
- "count": 311,
+ "count": 310,
  "ids": [
   "zetrith.prepatcher",
   "brrainz.harmony",
@@ -260,7 +260,6 @@
   "redmattis.optional",
   "avilmask.commonsense",
   "mandrake.rsw.desertvehiclereskin",
-  "lovelydovey.sex.withrosaline",
   "neronix17.outerrim.galacticempire",
   "neronix17.outerrim.rebelalliance",
   "frozensnowfox.complexjobs",
@@ -316,5 +315,5 @@
   "mandrake.rut.pawnflavor",
   "mandrake.rut.pyrelandsmechanics"
  ],
- "modsconfig_sha256": "cd4893a9466771e44465aa460a8fa389d0ca9cebf1646597a7eaea460532a475"
+ "modsconfig_sha256": "ef102f60157788d6f2b3b3dd7eebeab131a38144657af071debcea8fd2e44c9b"
 }
