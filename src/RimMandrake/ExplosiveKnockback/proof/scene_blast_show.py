@@ -131,7 +131,6 @@ ROT = ("RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings", "acce
 # under the flash, but the off-screen capture (jawa/artboard_capture) draws it over the glow flecks as hard grey squares: the
 # first pad's grey cells of visit 2 of 0.3.0 (game frame 0.0% grey, capture 10.8% on one blast; visit_2/evidence/canopy_*).
 # The station's trees are gone, so the right look there is no tint: the scene holds it off for its run and puts it back.
-TINT = ("RimMandrake.CreatureBehaviors.RM_CreatureBehaviorsSettings", "canopyGroundTint")
 SCAR_NAME = re.compile(r"RM_KnockbackBlast(Crater|Scorch)_(\d+)Wide$")   # RM_KnockbackShow.ScarDefName
 CANOPY = 12             # cells round the station cleared of plants: a giant plant's canopy reaches this far over its trunk
 HALF = 4                # a pad's reading rect is its centre +-4 cells; the antigrain's reaches +-12 (its 20-cell scar)
@@ -287,7 +286,6 @@ PLANT = scene.plant()
 planted = PLANT                 # read by blasts(): slider_ignored, far_in_view
 entries = [
     {"typeName": ROT[0], "field": ROT[1], "value": "False"},
-    {"typeName": TINT[0], "field": TINT[1], "value": "False"},
 ]
 if PLANT == "show_off":
     entries += [{"typeName": SETTINGS, "field": f, "value": "False"} for f in SWITCHES]

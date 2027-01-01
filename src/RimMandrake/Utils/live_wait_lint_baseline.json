@@ -50,24 +50,6 @@
    "count": 1
   },
   {
-   "file": "src/RimMandrake/CreatureBehaviors/live_crown_shadow_experiment.py",
-   "kind": "wait",
-   "sha": "4ed5715caa503635",
-   "count": 2
-  },
-  {
-   "file": "src/RimMandrake/CreatureBehaviors/live_crown_shadow_experiment.py",
-   "kind": "wait",
-   "sha": "9b5de1b954b3b3d7",
-   "count": 1
-  },
-  {
-   "file": "src/RimMandrake/CreatureBehaviors/live_crown_shadow_experiment.py",
-   "kind": "wait",
-   "sha": "bf3844f97836f8f8",
-   "count": 1
-  },
-  {
    "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py",
    "kind": "advance",
    "sha": "3d375c827862bdb1",

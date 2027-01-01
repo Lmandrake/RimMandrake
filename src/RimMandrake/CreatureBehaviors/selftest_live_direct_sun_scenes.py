@@ -158,11 +158,11 @@ class Fake:
                 for pair in spec.split(';'):
                     if ',' not in pair: continue
                     x, z = (int(v) for v in pair.split(','))
-                    a = 1.0 if (s.on('renderedCrownShadows') and s.on('shadeGridEnabled') and s.in_mountain_band((x, z))) else 0.0
+                    a = 1.0 if (s.on('mountainShadeEnabled') and s.on('shadeGridEnabled') and s.in_mountain_band((x, z))) else 0.0
                     if s.real_shade():   # RM_ShadeOverlayDrawers stamps the solids' lee and the gear at the grid's value
                         # by the solids' own lee (grid.SolidLee), not by the cell's named cause: a rock's lee inside the
                         # mountain's band reads 'mountain shade' but is stamped all the same (ArchSmall 2026-12-15: three
-                        # drawn cells with renderedCrownShadows off, the real shade's lee under the band's first cells)
+                        # drawn cells with mountainShadeEnabled off, the real shade's lee under the band's first cells)
                         c = s.cell((x, z))
                         lee = c['cause'] in ('lee', 'shade tent') or s.in_solid_lee((x, z))
                         if lee and (x, z) not in s.roof:
@@ -175,10 +175,10 @@ class Fake:
                     parts.append('%d,%d=%.3f' % (x, z, a))
                 return {'success': True, 'result': ';'.join(parts)}
             if m == 'CrownShadowReport':
-                bd = 50 if (s.on('renderedCrownShadows') and s.on('mountainShadeEnabled') and (s.mroof_thick or s.mroof_thin)) else 0
+                bd = 50 if (s.on('mountainShadeEnabled') and (s.mroof_thick or s.mroof_thin)) else 0
                 pd = len(s.worn) if (s.real_shade() and s.on('parasolShadeEnabled')) else 0
-                return {'success': True, 'result': 'enabled=%s built=0 drawn=0 meshes=%d rebuildMs=0.5 drawUsMean=10 frameMsMean=16 frames=5 bandBuilt=%d bandDrawn=%d realShade=%s parasolsDrawn=%d' % (
-                    s.on('renderedCrownShadows'), 1 if bd else 0, bd, bd, s.real_shade(), pd)}
+                return {'success': True, 'result': 'meshes=%d rebuildMs=0.5 drawUsMean=10 frameMsMean=16 frames=5 bandBuilt=%d bandDrawn=%d realShade=%s parasolsDrawn=%d' % (
+                    1 if bd else 0, bd, bd, s.real_shade(), pd)}
             if m == 'ShadowVectorReport':
                 # the game's shadow vector: the grid's (east here) times cot E clamped where the real shade is drawn,
                 # else the base game's clock vector (a fixed morning one in this toy world)
@@ -555,8 +555,8 @@ MUT = {
  'overcast_ignored': ("def weather_factor(s): return 0.5 if s.weather == 'Overcast' else 1.0", "def weather_factor(s): return 1.0"),
  'mast_row_dead': ("elif s.on('sunShieldEnabled') and any(z == b and 1 <= x - a <= ml + 1 for a, b in s.masts):", "elif any(z == b and 1 <= x - a <= ml + 1 for a, b in s.masts):"),
  'moving_row_dead': ("if s.on('movingShadeEnabled') and any(s.pos.get(h)", "if any(s.pos.get(h)"),
- 'drawn_row_dead': ("a = 1.0 if (s.on('renderedCrownShadows') and s.on('shadeGridEnabled') and s.in_mountain_band((x, z))) else 0.0",
-                    "a = 1.0 if s.in_mountain_band((x, z)) else 0.0"),
+ 'drawn_row_dead': ("a = 1.0 if (s.on('mountainShadeEnabled') and s.on('shadeGridEnabled') and s.in_mountain_band((x, z))) else 0.0",
+                    "a = 1.0   # the drawing stays when its row is off"),
  'glare_hits_paved': ("if s.on('sandGlareEnabled') and s.on('glareBlindEnabled') and c in s.sand and c not in s.paved",
                       "if s.on('sandGlareEnabled') and s.on('glareBlindEnabled') and c in s.sand"),
  'tick_cost_spike': ("'maxMs': 4.2", "'maxMs': 78.5"),

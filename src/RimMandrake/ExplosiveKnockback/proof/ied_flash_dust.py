@@ -37,7 +37,6 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Utils"))
 
 PASS_MAX, FAIL_MIN, WHITE_MIN = 0.003, 0.02, 0.20
-TINT = ("RimMandrake.CreatureBehaviors.RM_CreatureBehaviorsSettings", "canopyGroundTint")
 
 
 def shares(img):
@@ -78,7 +77,7 @@ def main(argv=None):
     host, port, token = resolve_endpoint()
     readings = []
     with RimBridge(host, port, token) as rb:
-        holds = [TINT]
+        holds = []     # the tint under trees that was held off here is gone (2027-01-01)
         prior = {}
         try:
             for type_name, field in holds:

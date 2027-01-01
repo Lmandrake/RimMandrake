@@ -1217,88 +1217,18 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 Console.WriteLine("  E 14: crown offset " + (hc * cot14).ToString("0.0") + " cells for a 4-cell tree, the giant's capped at 16");
             });
 
-            Case("drawn crown shadow: the greatbole's soft disc sits on the cells its crown shades, down-sun, and only with a sun vector", () =>
+            Case("no round shade: nothing in the shipped files can draw a disc round a tree (his walk of 2027-01-01)", () =>
             {
-                // RIMMANDRAKE_TRY_RENDERED_CROWN_SHADOW_ON_ONE_GIANT_TREE. A grown greatbole (drawn 12 to 16, factors 0.97 /
-                // 0.79 from Patches/RM_TreeCrowns_Giants.xml) at E 14 and E 40 with the sun from four bearings.
-                foreach (float drawn in new[] { 12f, 16f })
-                    foreach (float elev in new[] { 14f, 40f, 89f })
-                        foreach (var dir in new[] { (0f, -1f), (1f, 0f), (-0.6f, 0.8f), (0.7071f, 0.7071f) })
-                        {
-                            const int W = 81;
-                            float r = RM_TreeCrown.Radius(drawn, 0.97f);
-                            float hc = RM_TreeCrown.Height(drawn, 0.79f);
-                            float cot = RM_SunHeatMath.ShadowLengthPerHeight(elev);
-                            float[] g = new float[W * W];
-                            RM_SunHeatMath.CastCrown(g, W, W, 40, 40, r, hc, dir.Item1, dir.Item2, cot, 16f, 1f, null, 0);
-                            RM_SunHeatMath.CrownShadowQuad(40, 40, r, hc, dir.Item1, dir.Item2, cot, 16f, out float sx, out float sz, out float half);
-                            int raised = 0;
-                            for (int z = 0; z < W; z++)
-                                for (int x = 0; x < W; x++)
-                                {
-                                    if (g[z * W + x] < 0.999f) continue;
-                                    raised++;
-                                    float dx = x + 0.5f - sx, dz = z + 0.5f - sz;
-                                    float d = (float)Math.Sqrt(dx * dx + dz * dz) / half;
-                                    Assert(RM_SunHeatMath.CrownShadowAlpha(d, RM_SunHeatMath.CrownShadowCore) >= 0.999f,
-                                        "drawn " + drawn + " E " + elev + ": shaded cell " + x + "," + z + " is outside the drawn shadow's dark core (d " + d + ")");
-                                }
-                            Assert(raised > 0, "no cell shaded");
-                            // The drawn disc fades within one cell outside the shaded cells: its edge is no more than the
-                            // penumbra beyond the crown radius.
-                            Assert(Math.Abs(half - r - RM_SunHeatMath.CrownShadowPenumbra) < 1e-4f, "half side " + half + " for r " + r);
-                            // Down-sun: the drawn centre moved along the shadow vector, by the same offset the grid casts.
-                            RM_SunHeatMath.CrownFootprint(40, 40, hc, dir.Item1, dir.Item2, cot, 16f, out float ox, out float oz);
-                            Assert(Math.Abs(sx - (ox + 0.5f)) < 1e-4f && Math.Abs(sz - (oz + 0.5f)) < 1e-4f, "drawn centre " + sx + "," + sz + " vs footprint " + ox + "," + oz);
-                            float along = (sx - 40.5f) * dir.Item1 + (sz - 40.5f) * dir.Item2;
-                            Assert(elev > 80f || along > 1f, "E " + elev + ": the drawn shadow is not down-sun (" + along + ")");
-                        }
-                // The soft edge: full inside the core, falling, 0 at the edge and beyond.
-                Assert(RM_SunHeatMath.CrownShadowAlpha(0f, 0.85f) == 1f && RM_SunHeatMath.CrownShadowAlpha(0.85f, 0.85f) == 1f, "core not full");
-                Assert(RM_SunHeatMath.CrownShadowAlpha(1f, 0.85f) == 0f && RM_SunHeatMath.CrownShadowAlpha(1.3f, 0.85f) == 0f, "edge not clear");
-                float prev = 1f;
-                for (float d = 0.85f; d <= 1f; d += 0.01f)
+                // His words: "I'm getting real tired of seeing these circular shade marks around trees."
+                foreach (string f in new[] { "RM_ShadeOverlay.cs", "RM_MapComponent_ShadeGrid.cs", "RM_CreatureBehaviorsMod.cs", "RM_TreeCrownExtension.cs", "RM_SunHeatMath.cs" })
                 {
-                    float a = RM_SunHeatMath.CrownShadowAlpha(d, 0.85f);
-                    Assert(a <= prev + 1e-6f, "the edge is not falling at " + d);
-                    prev = a;
+                    string src = MaskCode(ReadShipped("CreatureBehaviors", "Source", f));
+                    foreach (string gone in new[] { "canopyGroundTint", "renderedCrownShadows", "shapedShadeEnabled", "renderedShadow", "RenderedCrown", "TintCrown", "RebuildTint", "StampCrownShadow", "DrawDisc" })
+                        Assert(!src.Contains(gone), f + " holds " + gone + " again: a disc of shade can be drawn");
                 }
-                // Overlapping shadows make one shadow, not a darker one: the drawn layer keeps the max of the discs (a real
-                // shadow is the union of what blocks the sun). Two greatbole discs 6 cells apart, 3 texels per cell.
-                {
-                    const int TW = 120, TH = 90;
-                    const float T = 3f;
-                    float[] a = new float[TW * TH];
-                    RM_SunHeatMath.StampCrownShadow(a, TW, TH, T, 17f, 15f, 6.8f, RM_SunHeatMath.CrownShadowCore, 1f);
-                    float[] one = (float[])a.Clone();
-                    RM_SunHeatMath.StampCrownShadow(a, TW, TH, T, 23f, 15f, 6.8f, RM_SunHeatMath.CrownShadowCore, 1f);
-                    float maxA = 0f;
-                    int grew = 0;
-                    for (int k = 0; k < a.Length; k++)
-                    {
-                        if (a[k] > maxA) maxA = a[k];
-                        if (a[k] > one[k] + 1e-6f) grew++;
-                    }
-                    Assert(maxA <= 1f + 1e-6f, "two overlapping discs reach alpha " + maxA + ": they stack");
-                    Assert(grew > 0, "the second disc added nothing");
-                    int mid = (int)(15f * T) * TW + (int)(20f * T);
-                    Assert(Math.Abs(a[mid] - 1f) < 1e-6f, "the overlap's centre reads " + a[mid] + ", want exactly one shadow (1)");
-                    // The stamp agrees with the quad: inside the core 1, beyond the half side 0, scaled by opacity.
-                    float[] b = new float[TW * TH];
-                    RM_SunHeatMath.StampCrownShadow(b, TW, TH, T, 17f, 15f, 6.8f, RM_SunHeatMath.CrownShadowCore, 0.3f);
-                    int c0 = (int)(15f * T) * TW + (int)(17f * T);
-                    int far = (int)(15f * T) * TW + (int)((17f + 7f) * T);
-                    Assert(Math.Abs(b[c0] - 0.3f) < 1e-6f && b[far] == 0f, "opacity 0.3: centre " + b[c0] + ", outside " + b[far]);
-                    // A disc off the edge of the map writes only inside it (no index fault).
-                    RM_SunHeatMath.StampCrownShadow(b, TW, TH, T, -3f, 28f, 6.8f, RM_SunHeatMath.CrownShadowCore, 1f);
-                    RM_SunHeatMath.StampCrownShadow(b, TW, TH, T, 39f, 29f, 6.8f, RM_SunHeatMath.CrownShadowCore, 1f);
-                }
-                // The gate: tree crowns on, a sun vector, the flagged species, a crown that casts. Each missing one: no draw.
-                Assert(RM_SunHeatMath.DrawsCrownShadow(true, true, true, 1f), "the greatbole under a fixed sun draws no shadow");
-                Assert(!RM_SunHeatMath.DrawsCrownShadow(false, true, true, 1f), "crowns off still draw");
-                Assert(!RM_SunHeatMath.DrawsCrownShadow(true, false, true, 1f), "no sun vector still draws");
-                Assert(!RM_SunHeatMath.DrawsCrownShadow(true, true, false, 1f), "an unflagged species draws");
-                Assert(!RM_SunHeatMath.DrawsCrownShadow(true, true, true, 0f), "a crown that casts nothing draws");
+                string grid = MaskCode(ReadShipped("CreatureBehaviors", "Source", "RM_MapComponent_ShadeGrid.cs"));
+                Assert(grid.Contains("public bool ShapedShade => directional;"), "under a fixed sun a tree does not always throw its own shape");
+                Assert(grid.Contains("public byte[] ShapeTexels => shapesThrown > 0 && ShapedShade ? shapeTexels : null;"), "shapes are handed to the drawer on a map with no fixed sun");
             });
 
             Case("tree crowns: a seedling casts by its drawn size, leafless thins it, the dial scales it, off casts only the trunk", () =>
@@ -1534,12 +1464,12 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                     {
                         Tuple.Create("ShadowLength", 1, "sunLengthPerHeight"), Tuple.Create("CastBand", 6, "sunLengthPerHeight"),
                         Tuple.Create("moving.Refresh", 8, "sunLengthPerHeight"), Tuple.Create("CastCrown", 9, "cot"),
-                        Tuple.Create("CrownShadowQuad", 6, "cot"), Tuple.Create("CrownFootprint", 5, "cot"),
+                        Tuple.Create("CrownFootprint", 5, "cot"),
                         Tuple.Create("CastInto", 7, "len"), Tuple.Create("CastBody", 9, "len"), Tuple.Create("ShadowBounds", 8, "len"),
                     };
                     // the fewest calls of each that the shipped grid and moving layer hold (a rename reads as blind, not green)
                     var least = new Dictionary<string, int> { { "ShadowLength", 4 }, { "CastBand", 1 }, { "moving.Refresh", 1 }, { "CastCrown", 2 },
-                                                              { "CrownShadowQuad", 2 }, { "CastInto", 3 }, { "CastBody", 1 }, { "ShadowBounds", 1 } };
+                                                              { "CastInto", 3 }, { "CastBody", 1 }, { "ShadowBounds", 1 } };
                     var count = new Dictionary<string, int>();
                     var lenForms = new HashSet<string> { "SL", "directional ? SL : 0f", "p.fallbackLeeCells", "Mathf.Max(len, 1f)" };
                     string dir = System.IO.Path.Combine(FindModsRoot(), "CreatureBehaviors", "Source");
@@ -1782,8 +1712,8 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                     int bCells = RM_MountainShade.CastBand(shh, sm, sw, sh, 1f, 0f, RM_SunHeatMath.ShadowLengthPerHeight(30f), tip, sb);
                     Assert(bCells > 0, "small massif cast no band");
                     var alpha = new float[sw * tpc * sh * tpc];
-                    // Stamp a crown overlapping the band first; max-join must never exceed 1.
-                    RM_SunHeatMath.StampCrownShadow(alpha, sw * tpc, sh * tpc, tpc, 10.5f, 10.5f, 3f, RM_SunHeatMath.CrownShadowCore, 0.9f);
+                    // A shape overlapping the band first; max-join must never exceed 1.
+                    for (int z = 8 * tpc; z < 13 * tpc; z++) for (int x = 8 * tpc; x < 13 * tpc; x++) alpha[z * sw * tpc + x] = 0.9f;
                     int stamped = RM_MountainShade.StampBandShadow(alpha, sw * tpc, sh * tpc, tpc, sb, sw, sh);
                     Assert(stamped == bCells, "StampBandShadow counted " + stamped + " cells, band had " + bCells);
                     int bandHit = 0, openZero = 0;
@@ -2216,36 +2146,6 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 Assert(eOld == "FAIL" && aOld == "FAIL", "the check cannot see the old staircase: edge " + eOld + ", area " + aOld);
                 Assert(eNew == "PASS", "the drawn shade's outline is not straight: " + eNew + " at " + edgeNew + " cells (" + worstAt + ")");
                 Assert(aNew == "PASS", "the drawn shade does not cover the projected footprint: " + aNew + " at " + areaNew);
-            });
-
-            Case("drawn_shade_parasol_falls_where_the_grid_shades", () =>
-            {
-                // The second disc lies on the one cell RefreshParasolLayer shades (AdjacentShadowCell from the wearer).
-                for (int b = 0; b < 360; b += 5)
-                {
-                    double rad = b * Math.PI / 180.0;
-                    float dx = (float)-Math.Sin(rad), dz = (float)-Math.Cos(rad);
-                    Assert(RM_SunHeatMath.ParasolDiscs(dx, dz, 0.75f, 0.4f, out int sx, out int sz, out float wa, out float aa), "no disc at b " + b);
-                    Assert(RM_SunHeatMath.AdjacentShadowCell(40, 40, dx, dz, out int ax, out int az), "no adjacent cell at b " + b);
-                    Assert(sx == ax - 40 && sz == az - 40, "b " + b + ": disc step (" + sx + "," + sz + ") is not the grid's cell (" + (ax - 40) + "," + (az - 40) + ")");
-                    Assert(Math.Abs(wa - 0.75f) < 1e-6f && Math.Abs(aa - 0.3f) < 1e-6f, "b " + b + ": alphas " + wa + ", " + aa);
-                }
-                Assert(!RM_SunHeatMath.ParasolDiscs(0f, 0f, 0.75f, 0.4f, out _, out _, out _, out _), "a parasol with no sun drew a disc");
-            });
-
-            Case("drawn_shade_parasol_tracks_the_cells_that_receive_cover", () =>
-            {
-                // Walking east from (40,40) to (41,40) before the next refresh moves worn cover to
-                // (41,40). The grid still protects (41,40) beside the old position, not (42,40).
-                string grid = MaskCode(ReadShipped("CreatureBehaviors", "Source", "RM_MapComponent_ShadeGrid.cs"));
-                string drawer = MaskCode(ReadShipped("CreatureBehaviors", "Source", "RM_ShadeOverlay.cs"));
-                Assert(drawer.Contains("DrawDisc(w.pawn.Position.ToVector3ShiftedWithAltitude(y), ParasolDiscSize, wearerAlpha)"),
-                    "the wearer disc must stay centred on the cell ExposureFor reads during interpolation");
-                Assert(grid.Contains("positionAtRefresh = pawn.Position;") &&
-                    drawer.Contains("IntVec3 adjacent = w.positionAtRefresh + new IntVec3(sx, 0, sz);") &&
-                    System.Text.RegularExpressions.Regex.IsMatch(drawer,
-                        @"if\s*\(adjacent\.InBounds\(map\)\)\s*\{\s*DrawDisc\(adjacent\.ToVector3ShiftedWithAltitude\(y\), ParasolDiscSize, adjacentAlpha\)"),
-                    "the adjacent disc must stay on the last in-bounds cell stamped by RefreshParasolLayer");
             });
 
             Case("drawn_shade_wiring_in_the_shipped_files", () =>

@@ -101,19 +101,11 @@ def test_goggles_draw_scale_fits_head():
         assert 0.55 <= scale <= 0.80, "%s drawData/scale=%.2f outside [0.55, 0.80]" % (name, scale)
 
 
-def test_ordinary_tree_tint_is_smooth_not_cell_quads():
+def test_no_disc_of_shade_round_a_tree():
+    """His walk of 2027-01-01: "I'm getting real tired of seeing these circular shade marks around trees." """
     src = _read("src/RimMandrake/CreatureBehaviors/Source/RM_ShadeOverlay.cs")
-    m = re.search(r"private void RebuildTint\(\)([\s\S]*)", src)
-    assert m, "RebuildTint not found in RM_ShadeOverlay.cs"
-    body = m.group(1)
-    assert "new Vector3(x + 1, y, z + 1)" not in body, (
-        "RebuildTint still draws hard 1x1 cell-grid quads for non-greatbole trees (D5 2x2 square box)"
-    )
-    assert "StampCrownShadow" in body, "RebuildTint must stamp smooth radial crown discs (StampCrownShadow)"
-    assert "FilterMode.Bilinear" in body or "tintLayer" in body, "RebuildTint must draw through a bilinear Texture2D"
-    assert "renderedCrownShadows && grid.RenderedCrownOwnsIndex(ci)" in body, (
-        "RebuildTint must still skip cells owned by a rendered crown shadow"
-    )
+    for gone in ("RebuildTint", "tintLayer", "StampCrownShadow", "RenderedCrowns", "DrawDisc", "canopyGroundTint", "MovingShadeTex"):
+        assert gone not in src, "RM_ShadeOverlay.cs draws a round patch of shade again (%s)" % gone
 
 
 def test_tree_trunks_not_stamped_as_solid_1x1_blocks():
@@ -160,7 +152,7 @@ TESTS = [
     test_overhead_canopy_altitude_layers,
     test_parasol_draws_overhead,
     test_goggles_draw_scale_fits_head,
-    test_ordinary_tree_tint_is_smooth_not_cell_quads,
+    test_no_disc_of_shade_round_a_tree,
     test_tree_trunks_not_stamped_as_solid_1x1_blocks,
     test_walk_build_staging_fixes,
 ]

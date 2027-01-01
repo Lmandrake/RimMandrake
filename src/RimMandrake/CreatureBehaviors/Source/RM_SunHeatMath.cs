@@ -736,38 +736,7 @@ namespace RimMandrake.CreatureBehaviors
             return RasterDisc(grid, width, height, ox, oz, radius, opacity, owner, id);
         }
 
-        /// <summary>RIMMANDRAKE_TRY_RENDERED_CROWN_SHADOW_ON_ONE_GIANT_TREE: whether a crown's shadow is DRAWN (the owner's
-        /// experiment, card 2026-10-19 Q3 option 3): tree crowns on, a sun vector to follow (no vector, no drawn shadow:
-        /// the ground tint shows those maps' crowns), the species flagged by RM_TreeCrownExtension.renderedShadow, and a
-        /// crown that casts at all.</summary>
-        public static bool DrawsCrownShadow(bool settingOn, bool directional, bool speciesFlagged, float opacity)
-        {
-            return settingOn && directional && speciesFlagged && opacity > 0f;
-        }
-
-        /// <summary>The drawn crown shadow's square, in world units: centred on the crown's footprint (CrownFootprint;
-        /// a grid cell x has its world centre at x + 0.5), half side = radius + CrownShadowPenumbra, so the soft disc's
-        /// full-dark core covers every cell RasterDisc raises and its edge fades over one cell outside them.</summary>
-        public static void CrownShadowQuad(int cx, int cz, float radius, float crownHeight, float dirX, float dirZ,
-            float cotE, float cap, out float centreX, out float centreZ, out float halfSide)
-        {
-            CrownFootprint(cx, cz, crownHeight, dirX, dirZ, cotE, cap, out float ox, out float oz);
-            centreX = ox + 0.5f;
-            centreZ = oz + 0.5f;
-            halfSide = (radius < 0f ? 0f : radius) + CrownShadowPenumbra;
-        }
-
-        /// <summary>The width in cells of the drawn shadow's soft edge (INVENTED: one cell reads as soft at the
-        /// default zoom and is still inside the next cell).</summary>
-        public const float CrownShadowPenumbra = 1f;
-
-        /// <summary>The drawn disc's full-dark core as a fraction of its half side. A shaded cell's centre lies within r
-        /// of the disc's centre, so the core must reach r: core >= r / (r + penumbra 1). A greatbole grown is drawn 12 to
-        /// 16 cells, r = 0.97 x drawn / 2 = 5.8 to 7.8 cells, r / (r + 1) = 0.853 to 0.886; 0.9 covers them all with a
-        /// fade of about 0.7 to 0.9 cells (the selftest checks drawn 12 and 16).</summary>
-        public const float CrownShadowCore = 0.9f;
-
-        /// <summary>The drawn shadow's alpha at distance d from its centre, as a fraction of the half side (0 centre, 1
+        /// <summary>A soft edge (a parasol's rim): the alpha at distance d from the centre, as a fraction of the half side (0 centre, 1
         /// the square's inscribed circle): 1 inside `core`, a smoothstep down to 0 at 1, 0 beyond.</summary>
         public static float CrownShadowAlpha(float d, float core)
         {
@@ -781,42 +750,6 @@ namespace RimMandrake.CreatureBehaviors
             }
             float t = (d - core) / (1f - core);
             return 1f - t * t * (3f - 2f * t);
-        }
-
-        /// <summary>One drawn crown shadow into the map's shadow layer `alpha` (row-major, texW x texH texels,
-        /// `texelsPerCell` texels per cell, world (0,0) at texel (0,0)): each texel within the disc of half side `half`
-        /// round (cx, cz) takes opacity x CrownShadowAlpha(d / half, core), keeping the MAX of what is there, so two
-        /// crowns that overlap cast one shadow, not a darker one (a real shadow is the union of what blocks the sun).
-        /// Writes only texels inside the layer. Returns the texels raised.</summary>
-        public static int StampCrownShadow(float[] alpha, int texW, int texH, float texelsPerCell, float cx, float cz,
-            float half, float core, float opacity)
-        {
-            if (half <= 0f || opacity <= 0f || texelsPerCell <= 0f)
-            {
-                return 0;
-            }
-            float o = Clamp01(opacity);
-            int minX = Math.Max(0, (int)Math.Floor((cx - half) * texelsPerCell));
-            int maxX = Math.Min(texW - 1, (int)Math.Ceiling((cx + half) * texelsPerCell));
-            int minZ = Math.Max(0, (int)Math.Floor((cz - half) * texelsPerCell));
-            int maxZ = Math.Min(texH - 1, (int)Math.Ceiling((cz + half) * texelsPerCell));
-            int raised = 0;
-            for (int z = minZ; z <= maxZ; z++)
-            {
-                float dz = (z + 0.5f) / texelsPerCell - cz;
-                for (int x = minX; x <= maxX; x++)
-                {
-                    float dx = (x + 0.5f) / texelsPerCell - cx;
-                    float a = o * CrownShadowAlpha((float)Math.Sqrt(dx * dx + dz * dz) / half, core);
-                    int i = z * texW + x;
-                    if (a > alpha[i])
-                    {
-                        alpha[i] = a;
-                        raised++;
-                    }
-                }
-            }
-            return raised;
         }
 
         // ── The drawn real shade (RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR, his card of 2026-12-15:
@@ -980,17 +913,6 @@ namespace RimMandrake.CreatureBehaviors
             tz0 = Math.Min(tz0, (int)Math.Floor((c.z + Math.Min(0f, ez)) * tpc) - 1);
             tx1 = Math.Max(tx1, (int)Math.Ceiling((c.x + 1f + Math.Max(0f, ex)) * tpc) + 1);
             tz1 = Math.Max(tz1, (int)Math.Ceiling((c.z + 1f + Math.Max(0f, ez)) * tpc) + 1);
-        }
-
-        /// <summary>The two soft discs a parasol's shade is drawn as, in cells from the wearer's drawn position: the
-        /// wearer's own (centre 0,0, alpha = the wearer's cover) and the one cell its shadow falls on (the same
-        /// AdjacentShadowCell step the grid shades, alpha = cover × adjacentFactor). False with no direction.</summary>
-        public static bool ParasolDiscs(float dirX, float dirZ, float cover, float adjacentFactor,
-            out int stepX, out int stepZ, out float wearerAlpha, out float adjacentAlpha)
-        {
-            wearerAlpha = Clamp01(cover);
-            adjacentAlpha = Clamp01(cover * adjacentFactor);
-            return AdjacentShadowCell(0, 0, dirX, dirZ, out stepX, out stepZ);
         }
 
         public static float Clamp01(float v)

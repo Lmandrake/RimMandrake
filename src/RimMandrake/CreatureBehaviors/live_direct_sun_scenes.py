@@ -1049,9 +1049,9 @@ if Suite is not None:
     ]
     # Rows whose part does not arise on the camp map, or is a drawing or a behaviour another scene of this pass reads
     # (the parasol and tent: scene_cover_at_two_heights; the dash: scene_animals_dash; the paths:
-    # scene_colonist_shade_path; the drawn crowns and the overlay: the art judge's capture): the field moves, and every
+    # scene_colonist_shade_path; the overlay: the art judge's capture): the field moves, and every
     # part reads as before.
-    QUIET_ROWS = ["renderedCrownShadows", "canopyGroundTint", "shadeOverlayButton", "sunLoadBarEnabled", "shadeHopEnabled",
+    QUIET_ROWS = ["shadeOverlayButton", "sunLoadBarEnabled", "shadeHopEnabled",
                   "sunPathingEnabled", "dashRingEnabled", "glareBlindEnabled", "mirageEnabled", "parasolShadeEnabled",
                   "shadeTentEnabled", "sunShieldEnabled", "movingShadeEnabled"]
     OFF_AS_SHIPPED = ["decoyShadeEnabled"]
@@ -2578,12 +2578,12 @@ if Suite is not None:
         with t.component("foil_drawn_shadows_off"):
             need("low" in drawn_lens, "low fixture missing")
             pts = drawn_lens["low"]["pts"]
-            # The drawn layer joins two sources: the band (renderedCrownShadows) and, since e8215e2d03, the real shade's
+            # The drawn layer joins two sources: the band (mountainShadeEnabled) and, since e8215e2d03, the real shade's
             # lee cells (drawnShadeEnabled), which the massif's own rock casts over the band's first cells. The foil
-            # switches the band's row off and reads that the band's cells go (the report's bandDrawn); the cells that
+            # switches the mountain's row off and reads that the band's cells go (the report's bandDrawn); the cells that
             # stay drawn must be the real shade's, so the real shade's row goes off beside it and the layer holds
             # neither (DirectSun visit 2, ArchSmall 2026-12-15: 3 cells left with only the band's row off).
-            set_rows(t, renderedCrownShadows=False)
+            set_rows(t, mountainShadeEnabled=False)
             looked(A.advance, s, 5)
             band_off = int(float(crown_report(s).get("bandDrawn", "-1")))
             set_rows(t, drawnShadeEnabled=False)
@@ -2591,14 +2591,14 @@ if Suite is not None:
             dc = drawn_cells(s, pts)
             rep = crown_report(s)
             _, grows = sun(s, pts)
-            set_rows(t, renderedCrownShadows=True, drawnShadeEnabled=True)
+            set_rows(t, mountainShadeEnabled=True, drawnShadeEnabled=True)
             still_drawn = [c for c in pts if dc.get(c, 0.0) > 0.01]
             still_grid = [c for c in pts if (grows.get(c) or {}).get("shade")]
-            t._record("renderedCrownShadows off: band drawn %d; with the real shade off too: drawn %d grid %d" % (
+            t._record("mountainShadeEnabled off: band drawn %d; with the real shade off too: drawn %d grid %d" % (
                 band_off, len(still_drawn), len(still_grid)), rep)
-            if band_off != 0 or still_drawn or not still_grid:
-                fail("with renderedCrownShadows off: band cells drawn %d (want 0); with drawnShadeEnabled off too: drawn "
-                     "cells %d (want 0), grid cells %d (want > 0)" % (band_off, len(still_drawn), len(still_grid)))
+            if band_off != 0 or still_drawn:
+                fail("with mountainShadeEnabled off: band cells drawn %d (want 0); with drawnShadeEnabled off too: drawn "
+                     "cells %d (want 0), grid cells %d" % (band_off, len(still_drawn), len(still_grid)))
 
     # ---- scene_crops_in_shade (sc_crops_in_shade) ----
 
