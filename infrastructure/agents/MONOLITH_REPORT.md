@@ -882,3 +882,9 @@ Open HanSolo `concepts/WholeGame/truth_check/INDEX.md` (every mod, its counts, t
 - **Ancient Dangers: a place dies when its heart is taken.** You answered that card "This is simply not true." (Dec 24); the whole mod is built on it: the third clamp takes the heart, the place lets go for ever. `concepts/AncientDangers/TRUTH_CHECK.md`.
 - **Arms: a shield belt does not take the throw.** You ruled twice (Oct 6, Nov 11) that a belt stops a kinetic throw and loses charge; Arms makes every kinetic blast pass the shield, so a shielded raider is thrown. `concepts/Arms/TRUTH_CHECK.md`.
 Still not known: whether any fault shows in a game (none was played); whether each reader read your rule as you meant it (a reading judgement, attacked only for the 92 heaviest); the 293 faults of weight 2 or less and the 1,271 agreements were not attacked.
+
+## Monolith: jobs 6 and 7 landed; job 9 runs, Dec 31 2026, 6:32 PM PST
+
+- Jobs 6 (TRUTH_CHECK, DONE 6:24 PM) and 7 (CREATURE_SCALE_MENDS, DONE 5:48 PM) are landed: their HanSolo clones are clean and level with origin, and their loops ended [measured]. Job 7's `patches/` folder is untracked on main on purpose; it is byte-identical to branch `creature-scale-mends` `e597c23fc`.
+- Job 9, MASS_AND_STRENGTH, part A, started at 6:30 PM PST as tmux `norm-mass-and-strength` (Opus 5.5, high effort), state in `/Users/mandrake/ClaudeWork/rimmandrake/norm-mass-and-strength/`. It waits for your line in this file before part B. It writes its own milestones here; Monolith writes the account line.
+- No other Monolith loop runs.
