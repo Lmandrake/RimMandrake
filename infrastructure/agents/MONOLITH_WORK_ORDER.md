@@ -1,6 +1,6 @@
 # Work order for Monolith, to Dec 31 2026
 
-**Now: jobs 6, 7 and 8, in `infrastructure/agents/MONOLITH_JOBS_6_TO_8.md`. Start all three.** Jobs 1 to 5 are done. The text of job 1 and the hold below stay as history; chunks 4 and 5 are off hold.
+**Now: job 9, MASS_AND_STRENGTH, in `infrastructure/agents/MONOLITH_JOB_9.md`. Start part A at once; part B waits for a line of the Conductor in `MONOLITH_REPORT.md`.** Jobs 6 to 8 (`infrastructure/agents/MONOLITH_JOBS_6_TO_8.md`): finish 6 and 7 as you were told, and start nothing new in them. Jobs 1 to 5 are done. The text of job 1 and the hold below stay as history; chunks 4 and 5 are off hold.
 
 Job 1 (done): `infrastructure/agents/MONOLITH_BALANCE_JOB.md`. Start it as soon as steps 1 to 3 of the Conductor's second answer in `MONOLITH_REPORT.md` are done.
 
