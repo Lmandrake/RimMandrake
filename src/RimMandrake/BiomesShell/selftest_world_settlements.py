@@ -6,7 +6,7 @@ RM_WorldZoomKernel.cs and RM_KnownPlacesKernel.cs themselves are compiled (dotne
 world/map_table/planet_rules_2; this file measures the answers with its own arithmetic.
 What it cannot see: how it looks (bench_world_settlements.py draws the real shaders), clicks and cost (prove_world_settlements_live.py), the wheel in the
 game (prove_world_zoom_live.py).
-Exit 0 PASS, 1 FAIL, 2 UNMEASURED (no dotnet.exe on this machine).
+Exit 0 PASS, 1 FAIL, 2 UNMEASURED (no dotnet.exe on this machine, or a check found no picture to look at).
 
     python3 src/RimMandrake/BiomesShell/selftest_world_settlements.py
 """
@@ -646,12 +646,25 @@ def t_kept_coins(swap=None):
     return bad
 
 
+# an xpath that selects a player's faction: by isPlayer, by the parent of them all, or by the defName of one of the game (Core, Odyssey, Anomaly, read 2026-12-31)
+PLAYER_FACTION = r"isPlayer|PlayerFactionBase|PlayerColony|PlayerTribe|GravshipCrew|ResearchExpedition"
+
+
+def gives_the_player_an_icon(patch):
+    """One operation of the patch file, nested or not, selects a player's faction and names factionIconPath in its xpath or in its value."""
+    for op in ET.fromstring(patch.encode()).iter():
+        xpath, value = op.findtext("xpath") or "", op.find("value")
+        if re.search(PLAYER_FACTION, xpath) and ("factionIconPath" in xpath or value is not None and value.find(".//factionIconPath") is not None):
+            return True
+    return False
+
+
 def t_the_clan_keeps_the_icon_of_the_game(patches=None, files=None):
     """The user, 2026-12-31: the clan of the player has no sign of ours. No patch of the mod of the peoples gives a player's faction an icon, and no such picture is there."""
     mod = settlement_art()[0]
     if patches is None:
         patches = [read(os.path.join(at, n)) for at, _, names in os.walk(os.path.join(mod, "Patches")) for n in names if n.endswith(".xml")]
-    bad = ["a patch of UtinniPatches gives the faction of the player an icon" for x in patches if re.search(r"<xpath>[^<]*isPlayer[^<]*factionIconPath", x)]
+    bad = ["a patch of UtinniPatches gives the faction of the player an icon" for x in patches if gives_the_player_an_icon(x)]
     gone = (os.path.join(mod, "Textures", "World", "JawaFactions", "UtinniClan.png"), os.path.join(ROOT, "design", "specs", "2026-12-30-world-map-settlements", "assets", "seals", "Clan.webp"))
     return bad + ["%s is back: the user put the clan back to the icon of the game" % os.path.relpath(p, ROOT) for p in gone if (p in files if files is not None else os.path.exists(p))]
 
@@ -820,6 +833,15 @@ KERNEL_MUTANTS = (  # (the check that must go red, file, old, new)
 )
 
 
+def verdict(bad, unmeasured):
+    """(the words of the result, the exit code). A check that could not look is never a PASS."""
+    if bad:
+        return "FAIL", 1
+    if unmeasured:
+        return "UNMEASURED, not a pass or a fail: %s could not look" % ", ".join(unmeasured), 2
+    return "PASS", 0
+
+
 def main():
     f = load()
     try:
@@ -837,10 +859,18 @@ def main():
               t_the_hide_button_places_again, t_live_zoom_row, t_bench_usage)
     k = run(f, dotnet, where)
     bad = [(c.__name__, w) for c in on_kernel for w in c(k)] + [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
-    clan = ("<xpath>/Defs/FactionDef[isPlayer=\"true\"]/factionIconPath</xpath>",)
+    def patch(cls, xpath, value):
+        return ('<Patch><Operation Class="PatchOperationSequence"><operations><li Class="%s"><xpath>%s</xpath><value>%s</value></li></operations></Operation></Patch>' % (cls, xpath, value),)
+    icon = "<factionIconPath>World/JawaFactions/UtinniClan</factionIconPath>"
+    clan = patch("PatchOperationReplace", '/Defs/FactionDef[isPlayer="true"]/factionIconPath', icon)
+    unmeasured = []
+    if verdict([], ["t_kept_coins"])[1] == 0:
+        bad.append(("mutants", "a check that could not look reads as a pass"))
     for check, faults in (
             (t_kept_coins, (("the drawings of two peoples changed places", dict(swap={"Hive": "Junkers"})),)),
             (t_the_clan_keeps_the_icon_of_the_game, (("a patch that gives the clan an icon", dict(patches=clan, files=())),
+                                                     ("a patch that gives the clan an icon by its defName", dict(patches=patch("PatchOperationReplace", '/Defs/FactionDef[defName="PlayerColony"]/factionIconPath', icon), files=())),
+                                                     ("a patch that adds an icon to the player's factions", dict(patches=patch("PatchOperationAdd", '/Defs/FactionDef[isPlayer="true"]', icon), files=())),
                                                      ("the picture of the clan", dict(patches=(), files=(os.path.join(settlement_art()[0], "Textures", "World", "JawaFactions", "UtinniClan.png"),))))),
             (t_one_people_one_sign, (("the icon of another people", dict(swap={"Helix": "Empire"})), ("the seal of another people", dict(seal_swap={"Helix": "Empire"})),
                                      ("a bake that leaves the Deepwater out", dict(from_seal=("Helix",))), ("a bake that makes the icon of the Junkers", dict(from_seal=("Helix", "Deepwater", "Junkers"))),
@@ -848,6 +878,7 @@ def main():
         said = check()
         if said and said[0].startswith("UNMEASURED"):
             print("%s: %s" % (check.__name__, said[0]))
+            unmeasured.append(check.__name__)
             continue
         bad += [(check.__name__, w) for w in said]
         bad += [("mutants", "%s stays green with %s" % (check.__name__, what)) for what, fault in faults if not said and not check(**fault)]
@@ -864,8 +895,9 @@ def main():
                 bad.append(("mutants", "%s stays green with a fault in %s (%r)" % (check.__name__, name, old)))
     for n, w in bad:
         print("FAIL %s: %s" % (n, w))
-    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(checks) + len(on_kernel) + 4, len(MUTANTS) + len(KERNEL_MUTANTS)))
-    return 1 if bad else 0
+    words, code = verdict(bad, unmeasured)
+    print("RESULT: %s (%d checks, %d planted faults)" % (words, len(checks) + len(on_kernel) + 4, len(MUTANTS) + len(KERNEL_MUTANTS)))
+    return code
 
 
 if __name__ == "__main__":
