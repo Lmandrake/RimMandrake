@@ -264,7 +264,7 @@ def main():
             ("repo-kept alias: ALIAS-REPO reported, not blocking",
              "ALIAS-REPO ThingDef RSW_Keep -> RM_X" in out_x and "! ALIAS-STALE ThingDef RSW_Keep" not in out_x),
             ("orphan game folder dup: blocks ModY, fix line says remove by hand, no --with",
-             "DUP ThingDef RM_Yonly" in out_y and "orphan game folder(s) ModGone" in out_y
+             "! DUP ThingDef RM_Yonly" in out_y and "orphan game folder(s) ModGone" in out_y
              and "--mod ModGone" not in out_y),
             ("orphan NOT on the owner's full list: out of scope, named, no RM_Yonly dup",
              "out of scope: 1 orphan game folder(s)" in out_y2 and "ModGone" in out_y2
