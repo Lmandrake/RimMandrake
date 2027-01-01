@@ -221,6 +221,7 @@ public static partial class Scenarios
     {
         float closest = 9f, over = 9f, upright = 9f;
         string where = "";
+        float[] parts = { -Node, 0f, Node, 2f * Node };   // behind the body, the body, two pictures on it
         foreach (bool lies in new[] { false, true })
             foreach (float cells in new[] { lies ? 2.5f : 3.2f, 4.2f, 10.9f })
             {
@@ -229,8 +230,8 @@ public static partial class Scenarios
                     for (int dx = 1; dx < 12 && dx < cells; dx++)
                     {
                         Pawn a = Beast("a", m, x + 0.5f, 60.5f, 0f, cells), b = Beast("b", m, x + dx + 0.5f, 60.5f, 0f, cells);
-                        foreach (float na in new[] { 0f, Node })   // the body, and what lies on it
-                            foreach (float nb in new[] { 0f, Node })
+                        foreach (float na in parts)
+                            foreach (float nb in parts)
                             {
                                 if (lies && dx >= 8) continue;
                                 float gap = Math.Abs(Y(a, v + na) - Y(b, v + nb));
@@ -243,12 +244,16 @@ public static partial class Scenarios
                             over = Math.Min(over, Y(small, v - 10 * Node) - Y(a, v + 3 * Node));
                         }
                     }
-                Pawn one = Beast("one", m, 100.5f, 60.5f, 0f, cells);
-                upright = Math.Min(upright, Y(one, v + Node) - Y(one, v));
+                for (int x = 100; x < 112; x++)
+                {
+                    Pawn one = Beast("one", m, x + 0.5f, 60.5f, 0f, cells);
+                    for (int i = 1; i < parts.Length; i++)
+                        upright = Math.Min(upright, Y(one, v + parts[i]) - Y(one, v + parts[i - 1]));
+                }
             }
         Check("two beasts of one row, as wide as they are, never share a height", closest > 0.9f * K.MinGap, where + ": " + closest / K.DepthStep + " depth steps");
         Check("... a small one in the same place of the row is in front of it with every picture", over > K.MinGap, (over / K.DepthStep).ToString());
-        Check("... and what lies on a beast stays over its body", upright > 0.9f * K.MinGap, (upright / K.DepthStep).ToString());
+        Check("... and a beast's own pictures keep their order: behind the body, the body, two on it", upright > 0.9f * K.MinGap, (upright / K.DepthStep).ToString());
         Pawn bigNorth = Beast("north", m, 103.5f, 61.5f, 0f, 10f), tiny = Beast("south", m, 100.5f, 60.5f, 0f, 1f);
         Check("... and the southern row stays in front", Y(tiny, 23 * Layer - 10 * Node) > Y(bigNorth, 23 * Layer + 5 * Node), "");
 

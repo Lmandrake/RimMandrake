@@ -201,19 +201,23 @@ namespace RimMandrake.SouthDrawsFront
         // One pawn's own pictures, from its base: u in node layers. Its numbered nodes lie at -6..34, a weapon at -10 or 90.
         // The start of each pawn's place is kept for wide beasts (WidePlace).
         private static readonly float[] NodeAt = { -100f, -6f, 34f, 105f, 2700f };
-        private static readonly float[] NodeTo = { 0.0125f, 0.0128f, 0.0728f, 0.077f, 0.0795f };
+        private static readonly float[] NodeTo = { 0.0214f, 0.0217f, 0.0749f, 0.077f, 0.0795f };
 
         // A beast wider than this reaches over the next one that has its column: three standing columns, two lying, were made for
-        // people. Such beasts share the start of their column's place, four of them, each a body and what lies on it. So they lie
-        // behind a smaller one of their column, and only two that stand 12 cells apart (lying: 8) have one height.
+        // people. Such beasts share the start of their column's place, four of them, each with four rungs: what is behind the body
+        // (-1 node layer and further), the body, what lies on it (1), and everything above that (2 and up). So they lie behind a
+        // smaller one of their column, and only two that stand 12 cells apart (lying: 8) have one height. A rung is 2.3 depth
+        // steps at 250 rows and 2.1 at 275; all sixteen end under where a smaller pawn's place starts (NodeTo).
         public const float WideBeast = 2f;       // cells
-        public const float WideSlot = 0.003f;    // of the row
-        private const int WideSlots = 4;
+        public const float WideRung = 0.00133f;  // of the row
+        private const int WideSlots = 4, WideRungs = 4;
 
         private static float WidePlace(float u, int x, int columns, out float slope)
         {
-            slope = u <= 0f || u >= 1f ? 0f : WideSlot / 2f;
-            return Column(x, columns * WideSlots) / columns * WideSlot + (u <= 0f ? 0f : u >= 1f ? WideSlot / 2f : u * WideSlot / 2f);
+            float rung = u + 1f;
+            slope = rung <= 0f || rung >= WideRungs - 1 ? 0f : WideRung;
+            rung = rung < 0f ? 0f : rung > WideRungs - 1 ? WideRungs - 1 : rung;
+            return (Column(x, columns * WideSlots) / columns * WideRungs + rung) * WideRung;
         }
 
         /// <summary>The order between columns that stand side by side in one row: neighbours never share a place.</summary>
