@@ -44,6 +44,8 @@ TICKNAME = re.compile(r"(?i)tick$")
 
 # relpath::field -> why it is safe across a game reload. Read the code before adding a line here.
 REVIEWED = {
+    # JawaBench, reviewed 2026-12-31 (RIMMANDRAKE_THE_FIRST_TOUR_SEVERAL_MODS_WALKS_IN_ONE_GAME)
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapRest.cs::_view": "set at the start of every tick while the rest is on for the loaded game (a WeakReference to that game is compared with Current.Game first); null at once when another game is loaded, when the rest goes off and on a fault",
     # JawaBench, reviewed 2026-12-31 (RIMMANDRAKE_ADD_A_NEXT_STATION_CLICK_TO_EVERY_WALK)
     "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchStationPosts.cs::Spots": "cleared by Refresh when the game object, the map or the signs change; keys are station numbers, values screen places, no Map or Thing reference",
     "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchStationPosts.cs::SignBoxes": "cleared at the start of every frame that draws the posts; keys are station numbers, values screen rectangles of that frame",

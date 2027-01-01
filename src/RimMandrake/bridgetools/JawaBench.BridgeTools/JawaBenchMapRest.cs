@@ -46,7 +46,7 @@ namespace JawaBench.BridgeTools
             Asked.SetTarget(on ? Current.Game : null);
             if (on) LastFault = null;
             _on = on;
-            _view = Find.CurrentMap;
+            _view = on ? Find.CurrentMap : null;
         }
 
         private static MethodBase Need(MethodBase m, string name) => m ?? throw new MissingMethodException(name + " is not in this game version");
@@ -59,7 +59,7 @@ namespace JawaBench.BridgeTools
             if (!_on) return;
             try
             {
-                if (!On) { _on = false; return; }
+                if (!On) { _on = false; _view = null; return; }
                 _view = Find.CurrentMap;
             }
             catch (Exception e) { Fault("tick", e); }
@@ -91,6 +91,7 @@ namespace JawaBench.BridgeTools
         private static void Fault(string where, Exception e)
         {
             _on = false;
+            _view = null;
             LastFault = where + ": " + e.GetType().Name + ": " + e.Message;
         }
     }
