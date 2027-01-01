@@ -184,9 +184,10 @@ def t_a_killed_ssh_leaves_no_process():
 
 def t_a_lost_start_is_tried_again():
     lost_once = "if len(open(%r).read().split()) == 1:\n    time.sleep(600)\n" % str(MARK)
-    got, rc, _, _ = dial(fake_exe(lost_once + WORKS), RELAY_PORT)
+    got, rc, err, _ = dial(fake_exe(lost_once + WORKS), RELAY_PORT, {"PYTHONWARNINGS": "always::DeprecationWarning"})
     pids = MARK.read_text().split()
     check(got == b"SSH-2.0-HOME\r\n" and rc == 0 and len(pids) == 2 and gone(pids[0]), "a-lost-start-is-tried-again", repr((got, rc, pids)))
+    check(err == "", "a-lost-start-is-tried-again", "nothing is added to the caller's stderr: " + repr(err))
 
 
 def t_a_silent_home_falls_back():

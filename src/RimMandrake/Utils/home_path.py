@@ -29,6 +29,7 @@ import subprocess
 import sys
 import threading
 import time
+import warnings
 
 TAILSCALE_EXE = "/mnt/c/Program Files/Tailscale/tailscale.exe"
 PEERS = {"archmagi": "stevedesktop-wsl", "stevedesktop": "archmagi-wsl"}     # this machine -> the far Linux's ssh name
@@ -111,8 +112,11 @@ def by_home(host, port, limit, started):
 def end_with_ssh(proc):
     """A forked watcher ends the Windows process when ssh is gone, and itself when that process ends. Without it, WSL keeps the
     process of an ssh that was killed with unread data (measured 2026-12-31: a killed bulk pull left it running)."""
-    if os.fork():
-        return
+    with warnings.catch_warnings():
+        # Python warns of a fork beside a live thread (a losing way's), on the caller's stderr; this child takes no lock
+        warnings.simplefilter("ignore", DeprecationWarning)
+        if os.fork():
+            return
     os.setsid()
     null = os.open(os.devnull, os.O_RDWR)
     for fd in (0, 1, 2):
