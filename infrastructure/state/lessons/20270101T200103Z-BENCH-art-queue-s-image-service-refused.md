@@ -1,0 +1,1 @@
+The art queue's image service refused all three Hutt orders (hutt1_east_v1 to v3) at the output stage (moderation_blocked) when film stills of Jabba were sent as canon_reference; a Blender sculpt made on our own machine gave the pictures instead.

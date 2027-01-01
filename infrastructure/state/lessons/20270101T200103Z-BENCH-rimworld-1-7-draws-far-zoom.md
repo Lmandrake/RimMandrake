@@ -1,0 +1,1 @@
+RimWorld 1.7 draws a far-zoom pawn from an atlas frame only 2 squares wide, so a pawn drawn as one picture wider than 2 squares loses its ends at far zoom unless PawnRenderer.ParallelGetPreRenderResults gets disableCache = true.
