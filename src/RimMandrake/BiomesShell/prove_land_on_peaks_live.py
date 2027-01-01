@@ -118,8 +118,8 @@ def main():
             end = time.time() + LOAD_S
             while True:
                 try:
-                    if g.call("rimworld/get_game_info")["status"] == "game_loaded":
-                        break
+                    if g.call("rimworld/get_game_info")["status"] == "game_loaded" and g.call("jawa/gravship_status")["state"]["programState"] == "Playing":
+                        break           # a busy machine says game_loaded while the map is still being set up
                 except G.GameSays:      # between the menu and the game the bridge has no answer to give
                     pass
                 if time.time() > end:
