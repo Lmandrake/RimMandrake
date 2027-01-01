@@ -21,6 +21,9 @@
 // before ANY jawa/ call comes up bare, and the builder's --labels puts the labels back.
 // A sub line may hold the two-character escape \n: each one is a line break (a sign: LOOK / DO / DECIDE lines). When
 // the camera is zoomed out (a cell under 28 px) only the sub's first line is drawn, so signs never carpet the map.
+//
+// NEXT-STATION POSTS (the user, 2026-12-31): beside each station sign of a walk stand "Next: S5" and "Back: S3", which take the
+// camera there; two keys do the same. JawaBenchStationPosts.cs draws them from here and reads the clicks (ClickPrefix).
 
 using System;
 using System.Collections.Generic;
@@ -69,6 +72,9 @@ namespace JawaBench.BridgeTools
         private static readonly Color Bg = new Color(0.10f, 0.07f, 0.04f, 0.82f);
         private static readonly Color SubColor = new Color(0.88f, 0.84f, 0.76f, 1f);
         internal static bool SidecarHooks;
+        internal static bool PostsHook;          // the next-station posts are drawn only while their clicks are read
+        internal static string PostsError;
+        private static readonly Dictionary<JawaReviewLabel, Rect> SignRects = new Dictionary<JawaReviewLabel, Rect>();
         internal static string SidecarError, PendingSave, LastSidecarRead, LastSidecarWritten;
         internal static int LastSidecarCount;
         private static System.WeakReference<Map> _mapAtLoad;     // the sidecar waits for the current map to change
@@ -277,6 +283,17 @@ namespace JawaBench.BridgeTools
                 Installed = true;
                 try
                 {
+                    var clicks = AccessTools.Method(t, "HandleMapClicks");
+                    if (clicks == null) PostsError = "RimWorld.MapInterface.HandleMapClicks not found";
+                    else
+                    {
+                        h.Patch(clicks, prefix: new HarmonyMethod(typeof(JawaBenchReviewLabelDrawer).GetMethod("ClickPrefix", F)));
+                        PostsHook = true;
+                    }
+                }
+                catch (Exception e3) { PostsError = "clicks hook: " + e3.GetType().Name + ": " + e3.Message; }
+                try
+                {
                     var save = AccessTools.Method(typeof(GameDataSaveLoader), nameof(GameDataSaveLoader.SaveGame), new[] { typeof(string) });
                     var load = AccessTools.Method(typeof(GameDataSaveLoader), nameof(GameDataSaveLoader.LoadGame), new[] { typeof(string) });
                     if (save == null || load == null) { SidecarError = "GameDataSaveLoader.SaveGame/LoadGame(string) not found"; return; }
@@ -288,6 +305,30 @@ namespace JawaBench.BridgeTools
                 catch (Exception e2) { SidecarError = "sidecar hooks: " + e2.GetType().Name + ": " + e2.Message; }
             }
             catch (Exception e) { InstallError = e.GetType().Name + ": " + e.Message; }
+        }
+
+        private static void ClickPrefix()
+        {
+            try { if (PostsHook && Labels.Count > 0) JawaBenchStationPosts.OnInput(); }
+            catch (Exception e)
+            {
+                PostsHook = false;      // a throwing hook would spam every click: the posts go, the signs stay
+                PostsError = "posts switched off after a click: " + e.GetType().Name + ": " + e.Message;
+            }
+        }
+
+        /// <summary>What a label draws under its title: the whole sub, or its first line when the camera is far.</summary>
+        private static string SubOf(JawaReviewLabel l, bool whole) =>
+            whole || l.Sub == null || l.Sub.IndexOf('\n') < 0 ? l.Sub : l.Sub.Substring(0, l.Sub.IndexOf('\n'));
+
+        /// <summary>The size of a label's box on the screen. Leaves Text.Font changed.</summary>
+        internal static Vector2 SizeOf(JawaReviewLabel l, bool whole)
+        {
+            Text.Font = l.Font;
+            Vector2 s1 = Text.CalcSize(l.Text), s2 = Vector2.zero;
+            string sub = SubOf(l, whole);
+            if (!string.IsNullOrEmpty(sub)) { Text.Font = GameFont.Small; s2 = Text.CalcSize(sub); }
+            return new Vector2(Mathf.Max(s1.x, s2.x) + 14f, s1.y + s2.y + 6f);
         }
 
         private static void Postfix()
@@ -302,7 +343,9 @@ namespace JawaBench.BridgeTools
                 int id = map.uniqueID;
                 Vector2 c0 = new Vector3(0.5f, 0f, 0.5f).MapToUIPosition();
                 Vector2 c1 = new Vector3(1.5f, 0f, 0.5f).MapToUIPosition();
-                bool zoomedOut = Mathf.Abs(c1.x - c0.x) < SignMinCellPx;
+                float cellPx = Mathf.Abs(c1.x - c0.x);
+                bool zoomedOut = cellPx < SignMinCellPx;
+                SignRects.Clear();
                 GameFont oldFont = Text.Font;
                 TextAnchor oldAnchor = Text.Anchor;
                 Color oldColor = GUI.color;
@@ -316,11 +359,11 @@ namespace JawaBench.BridgeTools
                     Text.Font = l.Font;
                     Vector2 s1 = Text.CalcSize(l.Text);
                     Vector2 s2 = Vector2.zero;
-                    string sub = l.Sub;
-                    if (zoomedOut && sub != null && sub.IndexOf('\n') >= 0) sub = sub.Substring(0, sub.IndexOf('\n'));
+                    string sub = SubOf(l, !zoomedOut || (PostsHook && JawaBenchStationPosts.DrawsWhole(l)));
                     if (!string.IsNullOrEmpty(sub)) { Text.Font = GameFont.Small; s2 = Text.CalcSize(sub); }
                     float w = Mathf.Max(s1.x, s2.x) + 14f, hgt = s1.y + s2.y + 6f;
                     var r = new Rect(p.x - w / 2f, p.y - hgt / 2f, w, hgt);
+                    SignRects[l] = r;
                     Widgets.DrawBoxSolid(r, l.BgColor ?? Bg);
                     GUI.color = l.Color;
                     Widgets.DrawBox(r, 1);
@@ -339,6 +382,15 @@ namespace JawaBench.BridgeTools
                         Widgets.Label(new Rect(inner.x, r.y + 2f + s1.y, inner.width, s2.y + 2f), sub);
                     }
                     GUI.color = Color.white;
+                }
+                if (PostsHook)
+                {
+                    try { JawaBenchStationPosts.Draw(map, SignRects, cellPx); }
+                    catch (Exception e)
+                    {
+                        PostsHook = false;      // the posts go, the signs stay
+                        PostsError = "posts switched off after drawing: " + e.GetType().Name + ": " + e.Message;
+                    }
                 }
                 }
                 finally
@@ -371,8 +423,11 @@ namespace JawaBench.BridgeTools
                 "them), EXCEPT that every SaveGame writes this map's labels to a sidecar " +
                 "(<SaveDataFolder>/JawaBenchReviewSigns/<save>.txt) and loading that save reads them back. A sub may hold " +
                 "the escape \\n for line breaks (signs); zoomed out, only its first line draws. action=save_sidecar / " +
-                "load_sidecar (saveName) does that by hand. Refuses an op with a cell out of bounds and reports each refusal.",
-            ResultDescription = "success, installed, added, refused[], removed, count (this map), labels[] for list, draws.")]
+                "load_sidecar (saveName) does that by hand. Refuses an op with a cell out of bounds and reports each refusal. " +
+                "Beside each station sign of a walk ('S5 ...', 'STATION 5: ...') the drawer puts two posts, 'Next: S6' and 'Back: S4', " +
+                "that take the camera there on a click; two keys do the same. They need nothing from the caller; list returns them in posts.",
+            ResultDescription = "success, installed, added, refused[], removed, count (this map), labels[] and posts (stops, at, keys, drawn[] with the " +
+                "window pixel of each post's middle, lastGo, camera) for list, draws.")]
         public static async Task<object> ReviewLabel(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -447,6 +502,9 @@ namespace JawaBench.BridgeTools
                     count = mine.Count,
                     draws = JawaBenchReviewLabelDrawer.Draws,
                     labels = act == "list" ? mine.Select(l => new { x = l.X, z = l.Z, text = l.Text, sub = l.Sub, tag = l.Tag, format = l.FmtRaw }).ToList() : null,
+                    postsHook = JawaBenchReviewLabelDrawer.PostsHook,
+                    postsError = JawaBenchReviewLabelDrawer.PostsError,
+                    posts = act == "list" ? JawaBenchStationPosts.Read(map) : null,
                     ticksGame = TicksGameSafe()
                 };
             }, cancellationToken);

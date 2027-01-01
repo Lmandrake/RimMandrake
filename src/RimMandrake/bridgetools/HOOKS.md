@@ -48,7 +48,7 @@ Column meanings:
 | `JawaBenchThingTickTiming.cs` | 1 | armed | off | rejected | Pre[c,th] Fin[vf,c,or] | static audit (armed per run, never always-on) |
 | `JawaBenchAllocProbe.cs` | 2 | armed | off | main only (Live() checks IsInMainThread, foreign calls counted) | Pre[c] Fin[vf,c,or] TickPre[c] TickFin[vf,c,or] FrameFin[vf,c] CollectPre[c] | static audit (armed per run by `jawa/alloc_probe start`, TEST profile only, never always-on) |
 | `JawaBenchNullTextureProbe.cs` | 1 | startup | on, but inert until armed | main only (Game.FinalizeInit); the null draws come from a log listener, not a hook | WorldLoaded[c] | static audit (an unarmed hook returns before any work) |
-| `JawaBenchReviewLabels.cs` | 3 | startup | on | main only (GUI and save/load) | Postfix[c] SavePrefix[c] SavePostfix[c,ro] LoadPrefix[c] | static audit |
+| `JawaBenchReviewLabels.cs` | 4 | startup | on | main only (GUI and save/load) | Postfix[c] ClickPrefix[c] SavePrefix[c] SavePostfix[c,ro] LoadPrefix[c] | `StationPostsSelfTest/Program.cs`, live `prove_station_posts.py` |
 | `JawaBenchHudLease.cs` | 1 | lazy | off | main only (GUI) | Postfix[c] | static audit |
 | `JawaBenchArtboardTools.cs` | 1 | armed | off | main only (camera) | ViewRectPostfix[c] | static audit |
 | `JawaBenchFlowWorksPlaytest.cs` | 1 | armed | off | main only (Root_Play.Update) | PlaytestRootPostfix[c] | static audit |
