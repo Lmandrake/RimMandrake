@@ -52,7 +52,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
             if (p == null) return Say("wearer", "gone");
             List<Pawn> folk = m.mapPawns.AllPawnsSpawned.Where(x => x.Faction != Faction.OfPlayer && x.RaceProps.Humanlike).ToList();
             return Say("wearer", p.LabelShort, "place", m.Parent?.GetType().Name + " of " + m.Parent?.Faction, "wears", string.Join(",", p.apparel.WornApparel.Select(a => a.def.defName)), "job", p.CurJobDef?.defName, "downed", p.Downed, "hour", GenLocalDate.HourOfDay(m), "tick", Find.TickManager.TicksGame,
-                "folk", folk.Count, "awake", folk.Count(x => x.Awake() && !x.Downed), "hostile", folk.Count(x => x.HostileTo(Faction.OfPlayer)), "near", folk.Count(x => x.Position.InHorDistOf(p.Position, RimMandrake.Property.PropertySettings.witnessRadius)),
+                "folk", folk.Count, "awake", folk.Count(x => x.Awake() && !x.Downed), "hostile", folk.Count(x => x.HostileTo(Faction.OfPlayer)),
                 "inSight", folk.Count(x => GenSight.LineOfSight(x.Position, p.Position, m)), "nearest", folk.Count == 0 ? -1 : (int)folk.Min(x => x.Position.DistanceTo(p.Position)));
         }
 

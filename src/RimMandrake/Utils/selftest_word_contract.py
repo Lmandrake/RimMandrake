@@ -41,8 +41,9 @@ def mod_faults(files, internal):
             head = text[:m.start()].rsplit("[MethodImpl(MethodImplOptions.NoInlining)]", 1)
             if len(head) < 2 or head[1].count("{") - head[1].count("}") != 1:
                 bad.append("%s: Declare is not in a method of its own with NoInlining" % name)
-        if "RimMandrake.Property" in text:
-            bad += ["%s: uses %s, which is no part of the contract" % (name, t) for t in sorted(internal) if re.search(r"(?<![\w.])%s\b" % t, text)]
+        # A bare name needs the namespace in the file; "Property.X" and "RimMandrake.Property.X" need nothing.
+        spelled = r"(?<![\w.])(?:(?:RimMandrake\.)?Property\.)" + ("?" if "RimMandrake.Property" in text else "")
+        bad += ["%s: uses %s, which is no part of the contract" % (name, t) for t in sorted(internal) if re.search(spelled + t + r"\b", text)]
     return bad
 
 
@@ -78,6 +79,8 @@ def main():
     good = 'x = GenTypes.GetTypeInAnyAssembly("RimMandrake.Property.RM_WordOfAThing");\n[MethodImpl(MethodImplOptions.NoInlining)]\nvoid D() { RM_WordOfAThing.Declare('
     check("planted: a good one is clean", not mod_faults({"a": good}, internal))
     check("planted: an internal type is caught", mod_faults({"a": "using RimMandrake.Property;\n" + good + "FactionRecord r"}, internal))
+    check("planted: a type named with its namespace is caught", mod_faults({"a": good + "RimMandrake.Property.FactionRecord r"}, internal))
+    check("planted: a type named from the enclosing namespace is caught", mod_faults({"a": good, "b": "namespace RimMandrake.Utinni { Property.PerceptionUtility u"}, internal))
     check("planted: an unguarded call is caught", mod_faults({"a": "void D() { RM_WordOfAThing.Declare("}, internal))
     check("planted: a name in Property is caught", property_faults('string s = "Beskar";', ["beskar"]))
     return 1 if fails else 0
