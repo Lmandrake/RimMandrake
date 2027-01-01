@@ -77,6 +77,7 @@ for side in ("South", "East", "North"):
         import numpy as np
         im = Image.open(ep).convert("RGBA")
         a = np.asarray(im)[..., 3] > 127
+        check(f"{ep.name}: the eyes are painted", a.any())
         check(f"{ep.name}: fine enough for a body of {canvas:g} squares", im.size[0] / canvas >= 256, im.size)
         check(f"{ep.name}: not cut off at the edge of the picture", not (a[0].any() or a[-1].any() or a[:, 0].any() or a[:, -1].any()))
     else:
