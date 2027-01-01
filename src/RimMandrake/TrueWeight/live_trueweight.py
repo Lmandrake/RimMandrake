@@ -106,9 +106,10 @@ def masses(g):
             continue
         n["built" if built else "goods"] += 1
         near(("built " if built else "thing ") + name, float(have["mass"]), want, 0.01, 5.01 if built and r["costStuff"] not in ("", "0") and r["costList"] else 0.001)
-    for v, kg in (("RM_Barrel_FreshWater", 211), ("RM_Bucket_FreshWater", 15.8), ("RM_Bottle_FreshWater", 1.65)):
-        if (v, "") in on:
-            near("full " + v, float(on[(v, "")]["mass"]), kg)
+    for v in ("RM_Barrel_FreshWater", "RM_Bucket_FreshWater", "RM_Bottle_FreshWater"):
+        if (v, "") in on:       # FlowWorks weighs the vessel and its litres; this mod adds nothing to them
+            near(v + " weighs the same with this mod and without", float(on[(v, "")]["mass"]), float(off[(v, "")]["mass"]))
+            print("  ", v, on[(v, "")]["mass"])
     sizes = {}
     for (name, _), have in on.items():
         kind = have["kind"]

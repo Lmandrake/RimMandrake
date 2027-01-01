@@ -89,9 +89,7 @@ namespace RimMandrake.TrueWeight.SelfTest
             }
             Check("the table has built things", seen > 600, seen.ToString());
             Console.WriteLine("masses: " + t.Count + " things read, " + seen + " built, " + oneUnit + " one unit off by the two counts");
-            foreach (string v in new[] { "RM_Barrel_FreshWater", "RM_Barrel_Tar", "RM_Bucket_SaltWater", "RM_Bottle_FreshWater", "RM_BarrelEmpty" }) k.AddGood(new RM_Good { name = v, mass = 8 });
-            Near("a full barrel weighs its 208 litres", k.UnitMass("RM_Barrel_FreshWater"), 211); Near("whatever is in it", k.UnitMass("RM_Barrel_Tar"), 211);
-            Near("a full bucket", k.UnitMass("RM_Bucket_SaltWater"), 15.8); Near("a full bottle", k.UnitMass("RM_Bottle_FreshWater"), 1.65); Near("an empty barrel keeps its own mass", k.UnitMass("RM_BarrelEmpty"), 8);
+            k.AddGood(new RM_Good { name = "RM_Barrel_FreshWater", mass = 18 }); Near("a vessel keeps its own mass: FlowWorks adds what is in it", k.UnitMass("RM_Barrel_FreshWater"), 18);
             k.AddGood(new RM_Good { name = "Jade", mass = 0.5f, cats = new List<string> { "Stony" } }); Near("jade is a gem where the game files it with the stones", k.UnitMass("Jade"), 0.5);
             // the page's own examples, and a wall of each stuff
             RM_ThingIn wall = In(t.First(x => x["defName"] == "Wall")), bed = In(t.First(x => x["defName"] == "Bed")), turret = In(t.First(x => x["defName"] == "Turret_MiniTurret"));

@@ -45,16 +45,6 @@ def class_pack(build, m, pack_animal):
     return max(b, 0.5) if pack_animal else b
 
 
-VESSELS = """    </exceptions>
-      <!-- A full vessel of FlowWorks holds 1.5, 15 or 208 litres at a kilogram each, and the empty vessel (0.15, 0.8, 3 kg). -->
-      <vessels>
-        <li><prefix>RM_Bottle_</prefix><massKg>1.65</massKg></li>
-        <li><prefix>RM_Bucket_</prefix><massKg>15.8</massKg></li>
-        <li><prefix>RM_Barrel_</prefix><massKg>211</massKg></li>
-      </vessels>
-"""
-
-
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--hansolo", required=True); a.add_argument("--comps", required=True)
@@ -74,7 +64,6 @@ def main():
     def keep(m):
         return m.group(0) if float(re.search(r"<mendedMassKg>([^<]*)<", m.group(0)).group(1)) < plain[re.search(r"<defName>([^<]*)<", m.group(0)).group(1)] else ""
     body = re.sub(r"\s*<li>\s*<defName>[^<]*</defName>\s*<kind>mend</kind>.*?</li>", keep, body, flags=re.S)
-    body = body.replace("    </exceptions>\n", VESSELS, 1)
     body = body.replace("    <gemCategory>", "    <gems><li>Jade</li></gems>  <!-- a gem also where no mod of gems is loaded: the base game files it with the stones -->\n    <gemCategory>", 1)
     n_ex = len(ET.fromstring(body)[0].find("rules/exceptions"))
     open(os.path.join(MOD, "Defs", "RM_MassRules.xml"), "w", encoding="utf-8").write(body)

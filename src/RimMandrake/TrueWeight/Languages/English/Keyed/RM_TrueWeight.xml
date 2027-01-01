@@ -44,7 +44,7 @@
   <RM_Weight_Team>{0}: a team of {1} moves {2} kg, which is {3} kg of load (it holds {4})</RM_Weight_Team>
   <RM_Weight_NoTeam>{0}: nobody pulls it. It weighs {1} kg empty, and the free beasts are too weak for it or better under packs</RM_Weight_NoTeam>
   <RM_Weight_Ground>Loaded wagons on {0}: x{1} = {2} tiles per day</RM_Weight_Ground>
-  <RM_Weight_Room>Room in the hold: {0} of {1}</RM_Weight_Room>
+  <RM_Weight_Room>The hold: {0} of {1} places taken</RM_Weight_Room>
   <RM_Weight_RoomTip>Weight is no matter for a craft of this kind; room is. A place is one full stack of anything, ten weapons or garments, or one cell of a packed building. A person takes one.</RM_Weight_RoomTip>
   <RM_Weight_RoomFull>The hold is too full: {0} places taken, and it has {1}.</RM_Weight_RoomFull>
 </LanguageData>

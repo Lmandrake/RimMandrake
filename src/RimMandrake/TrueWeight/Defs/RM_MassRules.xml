@@ -869,12 +869,6 @@
         <reason>recipe_disagree: recipe sum 300.6 kg vs stated 150 kg (x2); mend: rule 3 (a quarter of wood, stone, metal)</reason>
       </li>
     </exceptions>
-      <!-- A full vessel of FlowWorks holds 1.5, 15 or 208 litres at a kilogram each, and the empty vessel (0.15, 0.8, 3 kg). -->
-      <vessels>
-        <li><prefix>RM_Bottle_</prefix><massKg>1.65</massKg></li>
-        <li><prefix>RM_Bucket_</prefix><massKg>15.8</massKg></li>
-        <li><prefix>RM_Barrel_</prefix><massKg>211</massKg></li>
-      </vessels>
     </rules>
   </RimMandrake.TrueWeight.RM_MassRulesDef>
 </Defs>

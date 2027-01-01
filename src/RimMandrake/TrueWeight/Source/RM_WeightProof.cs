@@ -81,7 +81,7 @@ namespace RimMandrake.TrueWeight
         {
             string[] a = spec.Split(' ');
             int beasts = int.Parse(a[1]), steel = int.Parse(a[3]);
-            bool send = a.Length > 4 && a[4] == "send", sent = false;
+            bool send = a.Length > 4 && a[4] == "send", open = a.Length > 4 && a[4] == "stay", sent = false;
             Map map = Find.CurrentMap;
             var mine = new List<Thing>();
             IntVec3 at = map.mapPawns.FreeColonistsSpawned.First().Position;
@@ -114,7 +114,7 @@ namespace RimMandrake.TrueWeight
                 }
                 return (send ? "sent " + sent + " " : "") + "capacity " + N(cap) + " usage " + N(use) + " person " + N(MassUtility.Capacity(who)) + " tilesPerDay " + N(speed) + " biome " + map.Biome.defName + "\n" + why + "\n---\n" + how;
             }
-            finally { w.Close(false); if (!sent) foreach (Thing t in mine) if (!t.Destroyed) t.Destroy(); }
+            finally { if (!open) w.Close(false); if (!sent && !open) foreach (Thing t in mine) if (!t.Destroyed) t.Destroy(); }
         }
         /// <summary>Where the caravans are that were sent: still loading on a map, or on the world with their mass numbers and goods.</summary>
         public static string Gone(string _)
@@ -159,6 +159,43 @@ namespace RimMandrake.TrueWeight
             }
             finally { c.Destroy(); }
         }
+
+        /// <summary>Opens a window for a picture, in a game that draws: "settings", "hold Shuttle" (that craft and 900 steel), "caravan large 4 Muffalo 400". "wagons" stands both wagons
+        /// in their three views beside a muffalo and gives the cell of the first. What it makes stays on the map.</summary>
+        public static string Show(string what)
+        {
+            Map map = Find.CurrentMap; IntVec3 at = map.mapPawns.FreeColonistsSpawned.First().Position;
+            if (what == "settings") { Find.WindowStack.Add(new Dialog_ModSettings(LoadedModManager.GetMod<RM_TrueWeightMod>())); return "open"; }
+            if (what.StartsWith("hold "))
+            {
+                var t = (ThingWithComps)GenSpawn.Spawn(ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(what.Substring(5))), CellFinder.RandomClosewalkCellNear(at, map, 12), map);
+                t.SetFaction(Faction.OfPlayer);
+                for (int i = 0; i < 12; i++) { Thing g = ThingMaker.MakeThing(ThingDefOf.Steel); g.stackCount = 75; Put(g, at, map); }
+                var d = new Dialog_LoadTransporters(map, new List<CompTransporter> { t.GetComp<CompTransporter>() });
+                Find.WindowStack.Add(d); Goods(d);
+                foreach (TransferableOneWay x in (List<TransferableOneWay>)AccessTools.Field(d.GetType(), "transferables").GetValue(d)) if (x.ThingDef == ThingDefOf.Steel) x.AdjustTo(x.MaxCount);
+                AccessTools.Method(d.GetType(), "CountToTransferChanged").Invoke(d, null);
+                return "open";
+            }
+            if (what == "wagons")
+            {
+                IntVec3 c = at + new IntVec3(-9, 0, 6);
+                foreach (IntVec3 x in CellRect.FromLimits(c.x - 3, c.z - 4, c.x + 21, c.z + 10)) { if (!x.InBounds(map)) continue; foreach (Thing t in x.GetThingList(map).ToList()) if (!(t is Pawn)) t.Destroy(); map.roofGrid.SetRoof(x, null); map.fogGrid.Unfog(x); map.terrainGrid.SetTerrain(x, TerrainDefOf.Sand); }
+                for (int row = 0; row < 2; row++) for (int i = 0; i < 3; i++)
+                    GenSpawn.Spawn(ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(row == 0 ? "RM_WagonLarge" : "RM_WagonLight")), c + new IntVec3(i * 6, 0, row * 6), map, new[] { Rot4.East, Rot4.South, Rot4.North }[i]).SetFaction(Faction.OfPlayer);
+                GenSpawn.Spawn(PawnGenerator.GeneratePawn(DefDatabase<PawnKindDef>.GetNamed("Muffalo"), Faction.OfPlayer), c + new IntVec3(17, 0, 0), map);
+                return c.ToString();
+            }
+            string said = Window(what.Substring(8) + " stay");
+            // The window hands over to the planner of routes as it opens; this puts the window back, without a route.
+            var w = (Dialog_FormCaravan)AccessTools.Field(typeof(WorldRoutePlanner), "currentFormCaravanDialog").GetValue(Find.WorldRoutePlanner);
+            Find.WorldRoutePlanner.Stop(); CameraJumper.TryHideWorld();
+            if (w != null) Find.WindowStack.Add(w); else w = Find.WindowStack.WindowOfType<Dialog_FormCaravan>();
+            if (w == null) return "no caravan window\n" + said;
+            Goods(w); return said;
+        }
+        /// <summary>Turns a loading window to its page of goods.</summary>
+        private static void Goods(Window w) { FieldInfo f = AccessTools.Field(w.GetType(), "tab"); f.SetValue(w, Enum.Parse(f.FieldType, "Items")); }
 
         /// <summary>How many errors the log of this game holds, and the first lines of the last ones.</summary>
         public static string Errors(string _)

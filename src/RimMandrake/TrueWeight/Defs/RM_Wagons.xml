@@ -5,7 +5,7 @@
   <ThingDef Name="RM_WagonBase" ParentName="BuildingBase" Abstract="True">
     <graphicData>
       <graphicClass>Graphic_Multi</graphicClass>
-      <shadowData><volume>(1.6, 0.6, 2.4)</volume></shadowData>
+      <shadowData><volume>(1.5, 0.5, 2)</volume></shadowData>
     </graphicData>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
@@ -53,6 +53,7 @@
     <graphicData>
       <texPath>Things/Building/RM_WagonLight</texPath>
       <drawSize>(3.4,3.4)</drawSize>
+      <shadowData><volume>(1.1, 0.3, 1.2)</volume></shadowData>
     </graphicData>
     <costList><WoodLog>65</WoodLog><Steel>8</Steel></costList>
     <statBases><Mass>300</Mass><MaxHitPoints>160</MaxHitPoints><WorkToBuild>3000</WorkToBuild><Flammability>1</Flammability><Beauty>0</Beauty></statBases>

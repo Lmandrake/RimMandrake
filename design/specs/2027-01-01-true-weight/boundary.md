@@ -7,7 +7,7 @@ What it is: one mod that reads every def once at the start, and writes what thin
 
 ## PROMISES
 
-- **a-thing-weighs-what-went-into-it.** A good weighs its real kilograms, a built thing weighs its recipe, a full bottle, bucket or barrel weighs its litres, and the 117 machines whose recipe is far too heavy weigh their mended figure. The game's number equals the table of HanSolo within 1 %, or within one unit of the stuff.
+- **a-thing-weighs-what-went-into-it.** A good weighs its real kilograms, a built thing weighs its recipe, and the 117 machines whose recipe is far too heavy weigh their mended figure. A full bottle, bucket or barrel is weighed by Flow Works (`RM_StatPart_LiquidMass`): this mod adds nothing to it. The game's number equals the table of HanSolo within 1 %, or within one unit of the stuff.
 - **a-beast-is-as-strong-as-its-body.** A creature's mass is 60 kg x its kind's density x the cube of its body size; its pack and its pull follow from that mass and its build.
 - **the-team-sets-what-a-wagon-moves.** The caravan window's number is what the hitched beasts move on a road, never more than the wagons hold, plus the packs of the beasts that are free. Each beast does one thing.
 - **an-orbital-hold-counts-places.** A shuttle of the air is limited by weight, an orbital one by weight and by places: a full stack is one place.
