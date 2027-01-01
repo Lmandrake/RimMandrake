@@ -49,7 +49,8 @@ each with every detailed behaviour and its tuning beneath. All off is vanilla.
 
 This is the engine only. A plant opts in with the RM_HugePlantExtension, a
 race with the RM_HugePawnExtension or RM_TitanicExtension modExtension (or
-simply a large enough body size). This mod replaces "RimMandrake: Titanic
+simply a large enough body size). A race that is drawn 3 cells or longer is
+clicked on its picture, whatever its body size. This mod replaces "RimMandrake: Titanic
 Creatures" (mandrake.rm.titaniccreatures), which is now part of it.</description>
   <modDependencies>
     <li>

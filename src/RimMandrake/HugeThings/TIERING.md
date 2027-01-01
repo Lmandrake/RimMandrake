@@ -11,3 +11,15 @@ At shipped 4/8/20: RM_ReefbackJuv base32 stages0.2/0.5 has AdultTier T3, Spacing
 `DefQualifies` stays a separate conservative startup comp-attachment policy, with the factor floor1. Startup comp/footprint attachment is not recomputed by runtime threshold changes; crossing T1 needs a restart as the settings already say. Event tiers read the current valid custom ladder each call; disabled or malformed custom ladders use shipped thresholds. No new tier cache is added; the shipped-def cache and fixed-roster sea cache are unchanged. A missing shipped definition retains the existing logged hardcoded4/8/20 fallback. Existing malformed positive-infinite stages can classify AdultTier as T3 while conservative comp code treats the factor as1; this unit preserves that behavior.
 
 Def-level spacing cannot foresee external runtime body-size modifiers. Actual GetTier/T3OnMap remain authoritative for present pawns. This decision changes no roster, combat profile, T2 population cap, pathfinding, warning, flight or passage completion requirement.
+
+## A click on a large picture
+
+The tier comes from the body size. The click comes from the picture also. At startup, the mod looks at each pawn kind, each life stage, and the male and female body pictures. If one picture of a race has a `drawSize` of 3 cells or more on a side, the player can click that race on its picture. The body size does not matter for this.
+
+- The picture gives the click only. It gives no tier, no footprint, no wake and no corpse rule.
+- Each pawn race is included: animals, mechanoids and humanlikes. The tier opt-in has the same scope.
+- `forceEnabled` false removes a race from the tiers. It does not remove the click on a large picture.
+- The setting for the animal click area stops this click too.
+- The startup line in `Player.log` gives the number of these races: "other pawn races clicked on their picture".
+
+Enforced by: `src/RimMandrake/Utils/selftest_hugethings_fuzz.py`, family `pawnpicture`.

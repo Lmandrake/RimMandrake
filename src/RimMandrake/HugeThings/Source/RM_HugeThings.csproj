@@ -50,6 +50,7 @@
     <Compile Include="CompHugeFootprint.cs" />
     <Compile Include="Extensions.cs" />
     <Compile Include="Kernel\RM_LargePlantClickKernel.cs" />
+    <Compile Include="Kernel\RM_PawnPictureKernel.cs" />
     <Compile Include="LargePlantClicks.cs" />
     <Compile Include="FootprintMath.cs" />
     <Compile Include="HugeThingsCore.cs" />

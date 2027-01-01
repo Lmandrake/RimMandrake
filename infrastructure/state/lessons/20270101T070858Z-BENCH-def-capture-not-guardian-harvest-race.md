@@ -1,0 +1,3 @@
+The def capture of HanSolo jobs 5 and 7 (balance-job/capture/<date>) is not on Guardian. A job that needs a race field the capture tables do not hold (description, MaxFlightTime, milk, wool) can harvest race XML with its ParentName chain from /mnt/d/SteamLibrary/steamapps/common/RimWorld/Data, the same folder's Mods, and the clone's src: 919 races in one pass (HanSolo concepts/WholeGame/normalization_2026-12/BEAST_BODY/tools/race_facts.py). Walking all of Mods on drvfs takes minutes; walking only */Textures took 13 seconds.
+item: RIMMANDRAKE_FIX_BEAST_SIZE_MASS_AND_SPEED_AS_THE_FIRST_SET
+home: NONE

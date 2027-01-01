@@ -331,9 +331,32 @@ namespace RimMandrake.HugeThings
                     pawns++;
                 }
             }
+            // the picture opts in the rest. The titan half opts in each race that it tiers, before or after this constructor (the
+            // order is not fixed), so a tiered race is left out here and not counted
+            List<ThingDef> byPicture = RM_PawnPictureKernel.RacesToOptIn(DrawnPictures(), td =>
+                td.GetModExtension<RM_HugePawnExtension>() != null || RimMandrake.TitanicCreatures.TitanicTierUtility.DefQualifies(td));
+            foreach (ThingDef td in byPicture) HugeThingsApi.OptInPawn(td);
             LargePlantClicks.Init();
             Log.Message("[RimMandrake.HugeThings] ready: " + plants + " huge plants, " + pawns + " huge pawn races, "
+                        + byPicture.Count + " other pawn races clicked on their picture, "
                         + LargePlantClicks.Count + " other plants clicked on their picture.");
+        }
+
+        /// <summary>The body pictures (male and female) of every life stage of every pawn kind. All defs are loaded and their
+        /// references resolved before the game runs a [StaticConstructorOnStartup] (PlayDataLoader.DoPlayLoad).</summary>
+        private static IEnumerable<(ThingDef race, float x, float y)> DrawnPictures()
+        {
+            foreach (PawnKindDef kind in DefDatabase<PawnKindDef>.AllDefsListForReading)
+            {
+                if (kind.race?.race == null || kind.lifeStages == null) continue;
+                foreach (PawnKindLifeStage stage in kind.lifeStages)
+                {
+                    if (stage?.bodyGraphicData != null)
+                        yield return (kind.race, stage.bodyGraphicData.drawSize.x, stage.bodyGraphicData.drawSize.y);
+                    if (stage?.femaleGraphicData != null)
+                        yield return (kind.race, stage.femaleGraphicData.drawSize.x, stage.femaleGraphicData.drawSize.y);
+                }
+            }
         }
 
         /// <summary>The assembly holds two halves (giant plants and pawns here, titans in RimMandrake.TitanicCreatures), each with
