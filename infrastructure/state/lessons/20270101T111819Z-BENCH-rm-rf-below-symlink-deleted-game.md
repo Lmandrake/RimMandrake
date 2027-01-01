@@ -1,0 +1,3 @@
+An rm -rf of a path BELOW a symlink deletes the real files. On Jan 1 2027 a test copied a scratch game folder with 'cp -as', which keeps a symlinked folder (Data -> the Steam install) as a link, and then ran rm -rf copy/Data/Biotech: 260 files of the user's own RimWorld Biotech were deleted (Assets.zip was locked by the running game). They were copied back from instances/j/game/Data/Biotech (same version) and compared by md5 with Guardian's Steam install, 261 of 261 equal. To test with a part missing, build a folder that links each part except that one, and never remove anything below a link; check with 'readlink -f' before rm -rf.
+item: NONE
+home: infrastructure/state/facts/tool_traps.md
