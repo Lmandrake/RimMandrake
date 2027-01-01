@@ -268,6 +268,43 @@ namespace RimMandrake.GravshipLanding.SelfTest
                     True(inside == (wide == 5), "hole " + wide + " wide: outline inside is " + inside);
                 }
             });
+            t("the red bars cover each red cell by the same pattern, and nothing else", () =>
+            {
+                var rnd = new Random(31);
+                for (int m = 0; m < 200; m++)
+                {
+                    int w = rnd.Next(1, 24), h = rnd.Next(1, 24); var on = new bool[w * h]; double dense = rnd.NextDouble();
+                    for (int i = 0; i < on.Length; i++) on[i] = rnd.NextDouble() < dense;
+                    List<float> q = AreaRects.Bars(on, w, h, 4, 2);
+                    for (int z = 0; z < h; z++) for (int x = 0; x < w; x++) for (int s = 0; s < 2; s++)
+                    {
+                        float px = x + (s == 0 ? 0.3f : 0.8f), pz = z + (s == 0 ? 0.25f : 0.7f);      // the near half and the far half of the cell
+                        int hits = 0;
+                        for (int i = 0; i < q.Count; i += 8)
+                        {
+                            bool inside = true;
+                            for (int a = 0; a < 4; a++)
+                            {
+                                float ax = q[i + a * 2], az = q[i + a * 2 + 1], bx = q[i + (a + 1) % 4 * 2], bz = q[i + (a + 1) % 4 * 2 + 1];
+                                inside &= (bx - ax) * (pz - az) - (bz - az) * (px - ax) <= 0f;           // clockwise, as the camera sees the front of a face
+                            }
+                            if (inside) hits++;
+                        }
+                        int want = on[z * w + x] && (x + z + s) % 4 < 2 ? 1 : 0;
+                        True(hits == want, "map " + m + " cell " + x + "," + z + " half " + s + ": " + hits + " bars, want " + want);
+                    }
+                }
+            });
+            t("green draws no line where red stands on the other side, and keeps the rest of its line", () =>
+            {
+                const int w = 12, h = 8;
+                bool[] green = new bool[w * h], red = new bool[w * h];
+                for (int z = 1; z < 7; z++) for (int x = 1; x < 11; x++) { green[z * w + x] = x < 6; red[z * w + x] = x >= 6 && z < 5; }
+                int length = 0;
+                AreaRects a = AreaRects.Of(green, w, h, 0, red);
+                for (int i = 0; i < a.edges.Count; i += 4) length += a.edges[i + 2] - a.edges[i] + a.edges[i + 3] - a.edges[i + 1];
+                True(length == 5 + 5 + 6 + 2, "the line is " + length + " long, 18 wanted (22 round the area, 4 of them along red)");
+            });
             t("a map of 325 by 325 is answered for the size of the Utinni in half a second", () =>
             {
                 var rnd = new Random(5);

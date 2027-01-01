@@ -20,7 +20,8 @@ namespace RimMandrake.GravshipLanding
     {
         public FieldAnswer field;
         public AreaRects green, red;
-        public Mesh greenFill, redFill;
+        public List<float> bars;
+        public Mesh greenFill, redFill, redBars;
         public readonly Mesh[] greenCase = new Mesh[RM_LandingGuide.Widths.Length], greenLine = new Mesh[RM_LandingGuide.Widths.Length], redLine = new Mesh[RM_LandingGuide.Widths.Length];
     }
 
@@ -135,8 +136,9 @@ namespace RimMandrake.GravshipLanding
                 var red = new bool[codes.Length];
                 // Deep water stops the ship only beyond the overhang: where the hull may reach over the shore, the water is green.
                 for (int c = 0; c < red.Length; c++) red[c] = resists[c] || (lakes[c] && !a.field.cover[c]);
-                a.green = AreaRects.Of(a.field.cover, w, h, QuietHole);
+                a.green = AreaRects.Of(a.field.cover, w, h, QuietHole, red);
                 a.red = AreaRects.Of(red, w, h);
+                a.bars = AreaRects.Bars(red, w, h, 4, 2);
                 all[turn] = a;
             }
             return all;
@@ -199,42 +201,24 @@ namespace RimMandrake.GravshipLanding
         // ---- drawing -----------------------------------------------------------------------------------------------------------------
 
         private static readonly Color GreenFill = new Color(0.10f, 1f, 0.45f, 0.20f), GreenLine = new Color(0.55f, 1f, 0.70f, 0.95f);
-        private static readonly Color RedFill = new Color(1f, 0.13f, 0.08f, 0.62f), RedLine = new Color(1f, 0.25f, 0.18f, 0.95f);
+        private static readonly Color RedFill = new Color(1f, 0.13f, 0.08f, 0.20f), RedBar = new Color(1f, 0.16f, 0.08f, 0.36f), RedLine = new Color(1f, 0.36f, 0.22f, 0.95f);
         private static readonly Color Casing = new Color(0.03f, 0.03f, 0.03f, 0.75f);
-        private static Material greenFillMat, greenLineMat, redFillMat, redLineMat, casingMat;
+        private static Material greenFillMat, greenLineMat, redFillMat, redBarMat, redLineMat, casingMat;
 
         private static void Materials()
         {
             if (greenFillMat != null) return;
-            greenFillMat = Mat(BaseContent.WhiteTex, GreenFill, 3600);
-            casingMat = Mat(BaseContent.WhiteTex, Casing, 3602);
-            greenLineMat = Mat(BaseContent.WhiteTex, GreenLine, 3604);
-            redFillMat = Mat(Hatch(), RedFill, 3601);
-            redLineMat = Mat(BaseContent.WhiteTex, RedLine, 3605);
+            greenFillMat = Mat(GreenFill, 3600);
+            redFillMat = Mat(RedFill, 3600);
+            redBarMat = Mat(RedBar, 3601);          // red differs from green in its pattern too, not only in its colour
+            casingMat = Mat(Casing, 3602);
+            greenLineMat = Mat(GreenLine, 3604);
+            redLineMat = Mat(RedLine, 3605);
         }
 
-        private static Material Mat(Texture2D tex, Color color, int queue)
+        private static Material Mat(Color color, int queue)
         {
-            return new Material(ShaderDatabase.MetaOverlay) { name = "RM_LandingGuide", mainTexture = tex, color = color, renderQueue = queue };
-        }
-
-        /// <summary>Slanted bars, so that red differs from green in its pattern and not only in its colour. The bars blur to an even tone
-        /// when the camera is far.</summary>
-        private static Texture2D Hatch()
-        {
-            const int n = 64;
-            var tex = new Texture2D(n, n, TextureFormat.RGBA32, true) { name = "RM_LandingHatch", wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Trilinear };
-            var px = new Color32[n * n];
-            for (int y = 0; y < n; y++)
-                for (int x = 0; x < n; x++)
-                {
-                    float d = Mathf.Abs(((x + y) % n) / (float)n - 0.5f);                 // 0 at the middle of a bar
-                    float a = Mathf.Lerp(1f, 0.38f, Mathf.InverseLerp(0.20f, 0.26f, d));
-                    px[y * n + x] = new Color(1f, 1f, 1f, a);
-                }
-            tex.SetPixels32(px);
-            tex.Apply(true, true);
-            return tex;
+            return new Material(ShaderDatabase.MetaOverlay) { name = "RM_LandingGuide", mainTexture = BaseContent.WhiteTex, color = color, renderQueue = queue };
         }
 
         public static void Draw(int turn)
@@ -254,33 +238,43 @@ namespace RimMandrake.GravshipLanding
             float cellsPerPixel = 2f * Find.Camera.orthographicSize / Mathf.Max(1, Screen.height);
             int k = 0;
             while (k < Widths.Length - 1 && Widths[k] < 2.6f * cellsPerPixel) k++;
-            if (t.greenFill == null) t.greenFill = Fill(t.green.fill.ToArray(), 0f);
-            if (t.redFill == null) t.redFill = Fill(t.red.fill.ToArray(), 1f / HatchCells);
-            if (t.greenCase[k] == null) t.greenCase[k] = Fill(AreaRects.Lines(t.green.edges, Widths[k] * CaseWider), 0f);
-            if (t.greenLine[k] == null) t.greenLine[k] = Fill(AreaRects.Lines(t.green.edges, Widths[k]), 0f);
-            if (t.redLine[k] == null) t.redLine[k] = Fill(AreaRects.Lines(t.red.edges, Widths[k]), 0f);
+            if (t.greenFill == null) t.greenFill = Shapes(Corners(t.green.fill));
+            if (t.redFill == null) t.redFill = Shapes(Corners(t.red.fill));
+            if (t.redBars == null) t.redBars = Shapes(t.bars);
+            if (t.greenCase[k] == null) t.greenCase[k] = Shapes(Corners(AreaRects.Lines(t.green.edges, Widths[k] * CaseWider)));
+            if (t.greenLine[k] == null) t.greenLine[k] = Shapes(Corners(AreaRects.Lines(t.green.edges, Widths[k])));
+            if (t.redLine[k] == null) t.redLine[k] = Shapes(Corners(AreaRects.Lines(t.red.edges, Widths[k])));
             float y = AltitudeLayer.MetaOverlays.AltitudeFor() - 0.02f;      // under the ghost of the ship
             Put(t.greenFill, greenFillMat, y);
             Put(t.redFill, redFillMat, y + 0.001f);
+            Put(t.redBars, redBarMat, y + 0.0015f);
             Put(t.greenCase[k], casingMat, y + 0.002f);
             Put(t.greenLine[k], greenLineMat, y + 0.004f);
             Put(t.redLine[k], redLineMat, y + 0.003f);
         }
 
-        private const float HatchCells = 3f;        // one bar of the red pattern to each three cells
-
         private static void Put(Mesh mesh, Material mat, float y) { Graphics.DrawMesh(mesh, Matrix4x4.Translate(new Vector3(0f, y, 0f)), mat, 0); }
 
-        private static Mesh Fill(IList<float> rects, float uvPerCell)
+        private static List<float> Corners(IList<float> rects)
         {
-            int n = rects.Count / 4;
+            var q = new List<float>(rects.Count * 2);
+            for (int i = 0; i < rects.Count; i += 4)
+            {
+                float x0 = rects[i], z0 = rects[i + 1], x1 = rects[i + 2], z1 = rects[i + 3];
+                q.Add(x0); q.Add(z0); q.Add(x0); q.Add(z1); q.Add(x1); q.Add(z1); q.Add(x1); q.Add(z0);
+            }
+            return q;
+        }
+
+        /// <summary>One mesh of many shapes of four corners, clockwise: x and z of each corner.</summary>
+        private static Mesh Shapes(List<float> corners)
+        {
+            int n = corners.Count / 8;
             var v = new Vector3[n * 4]; var uv = new Vector2[n * 4]; var tri = new int[n * 6];
+            for (int i = 0; i < v.Length; i++) { v[i] = new Vector3(corners[i * 2], 0f, corners[i * 2 + 1]); uv[i] = new Vector2(0.5f, 0.5f); }
             for (int i = 0; i < n; i++)
             {
-                float x0 = rects[i * 4], z0 = rects[i * 4 + 1], x1 = rects[i * 4 + 2], z1 = rects[i * 4 + 3];
                 int a = i * 4, b = i * 6;
-                v[a] = new Vector3(x0, 0f, z0); v[a + 1] = new Vector3(x0, 0f, z1); v[a + 2] = new Vector3(x1, 0f, z1); v[a + 3] = new Vector3(x1, 0f, z0);
-                for (int j = 0; j < 4; j++) uv[a + j] = uvPerCell > 0f ? new Vector2(v[a + j].x, v[a + j].z) * uvPerCell : new Vector2(0.5f, 0.5f);
                 tri[b] = a; tri[b + 1] = a + 1; tri[b + 2] = a + 2; tri[b + 3] = a; tri[b + 4] = a + 2; tri[b + 5] = a + 3;
             }
             var m = new Mesh { name = "RM_LandingGuide", indexFormat = IndexFormat.UInt32 };
@@ -293,7 +287,7 @@ namespace RimMandrake.GravshipLanding
         {
             if (old == null) return;
             foreach (TurnAnswer t in old)
-                foreach (Mesh m in new[] { t.greenFill, t.redFill }.Concat(t.greenCase).Concat(t.greenLine).Concat(t.redLine))
+                foreach (Mesh m in new[] { t.greenFill, t.redFill, t.redBars }.Concat(t.greenCase).Concat(t.greenLine).Concat(t.redLine))
                     if (m != null) UnityEngine.Object.Destroy(m);
         }
     }

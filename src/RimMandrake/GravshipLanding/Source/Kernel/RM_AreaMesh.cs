@@ -11,8 +11,10 @@ namespace RimMandrake.GravshipLanding
         public readonly List<int> edges = new List<int>();      // border pieces on the cell lines, x0, z0, x1, z1: one of the two spans is 0
         public int areas;
 
-        /// <summary>A hole of `quietHole` cells or fewer stays out of the fill and gets no outline: a ring round a few cells reads as a speck.</summary>
-        public static AreaRects Of(bool[] on, int w, int h, int quietHole = 0)
+        /// <summary>A hole of `quietHole` cells or fewer stays out of the fill and gets no outline: a ring round a few cells reads as a speck.
+        /// Where a cell of `otherLine` stands on the far side there is no border either: that area draws its own line there, and two lines on one
+        /// edge show as broken pieces of the lower one.</summary>
+        public static AreaRects Of(bool[] on, int w, int h, int quietHole = 0, bool[] otherLine = null)
         {
             var a = new AreaRects();
             bool[] lined = on;
@@ -22,6 +24,12 @@ namespace RimMandrake.GravshipLanding
                 for (int i = 0; i < off.Length; i++) off[i] = !on[i];
                 lined = RM_FieldKernel.BodiesOver(off, w, h, quietHole);
                 for (int i = 0; i < lined.Length; i++) lined[i] = !lined[i];
+            }
+            bool Border(int x, int z, int px, int pz)
+            {
+                bool here = At(lined, w, h, x, z);
+                if (here == At(lined, w, h, px, pz)) return false;
+                return otherLine == null || !(here ? At(otherLine, w, h, px, pz) : At(otherLine, w, h, x, z));
             }
             // Rows of joined cells, and a row that repeats the one below it only makes that rectangle taller.
             var open = new Dictionary<long, int>();             // (x0, x1) -> index of its rectangle in fill
@@ -44,14 +52,14 @@ namespace RimMandrake.GravshipLanding
                 for (int x = 0; x < w; x++)
                 {
                     int x0 = x;
-                    while (x < w && At(lined, w, h, x, z) != At(lined, w, h, x, z - 1)) x++;
+                    while (x < w && Border(x, z, x, z - 1)) x++;
                     if (x > x0) { a.edges.Add(x0); a.edges.Add(z); a.edges.Add(x); a.edges.Add(z); }
                 }
             for (int x = 0; x <= w; x++)
                 for (int z = 0; z < h; z++)
                 {
                     int z0 = z;
-                    while (z < h && At(lined, w, h, x, z) != At(lined, w, h, x - 1, z)) z++;
+                    while (z < h && Border(x, z, x - 1, z)) z++;
                     if (z > z0) { a.edges.Add(x); a.edges.Add(z0); a.edges.Add(x); a.edges.Add(z); }
                 }
             bool[] seen = RM_FieldKernel.BodiesOver(on, w, h, 0, out a.areas);
@@ -59,6 +67,36 @@ namespace RimMandrake.GravshipLanding
         }
 
         private static bool At(bool[] on, int w, int h, int x, int z) { return x >= 0 && z >= 0 && x < w && z < h && on[z * w + x]; }
+
+        /// <summary>Slanted bars over the cells that are on: the points where (x + z) modulo `period` is less than `bar`. Shapes of four corners,
+        /// x and z of each: made of the ground itself, so the pattern is there at every zoom and on every graphics card.</summary>
+        public static List<float> Bars(bool[] on, int w, int h, int period, int bar)
+        {
+            var q = new List<float>();
+            for (int c = 0; c < w + h; c++)
+            {
+                if (c % period >= bar) continue;
+                // The strip between x + z = c and x + z = c + 1 is a row of half cells: the near half of cell (x, c - x), the far half of (x, c - x - 1).
+                float b0 = 0f, t0 = 0f, b1 = 0f, t1 = 0f;
+                bool open = false;
+                for (int k = 0; k <= 2 * w; k++)
+                {
+                    int x = k / 2;
+                    bool far = k % 2 == 1;
+                    if (k < 2 * w && At(on, w, h, x, far ? c - x - 1 : c - x))
+                    {
+                        if (!open) { open = true; b0 = x; t0 = far ? x + 1 : x; }
+                        b1 = far ? x + 1 : x; t1 = x + 1;
+                    }
+                    else if (open)
+                    {
+                        open = false;
+                        q.Add(b0); q.Add(c - b0); q.Add(t0); q.Add(c + 1 - t0); q.Add(t1); q.Add(c + 1 - t1); q.Add(b1); q.Add(c - b1);
+                    }
+                }
+            }
+            return q;
+        }
 
         /// <summary>The outline as rectangles of one width, square at each corner.</summary>
         public static float[] Lines(List<int> edges, float width)
