@@ -110,6 +110,13 @@ def t_trap_ok_mark_allows_one_line():
                                         '# trap-ok: filters itself below\n',
                          "src/kept.sh": "# trap-ok: one game only on this box\ntaskkill /IM a.exe\n"}))
     assert rc == 0, out
+    rc, out = lint(tree({"src/kept.py": 'import subprocess\nsubprocess.run(["pgrep", "-f", "x"])  '
+                                        '# trap-ok: filters itself below\n'
+                                        'subprocess.run(["pgrep", "-f", "y"])\n',
+                         "src/kept.sh": "# trap-ok: one game only on this box\ntaskkill /IM a.exe\n"
+                                        "taskkill /IM b.exe\n"}))
+    places = sorted(line.split()[2] for line in out.splitlines() if line.startswith("FAIL "))
+    assert rc == 1 and places == ["src/kept.py:3", "src/kept.sh:3"], out
 
 
 def t_baseline_holds_old_scripts_not_new_ones():
