@@ -1,0 +1,176 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using HarmonyLib;
+using RimWorld;
+using RimWorld.Planet;
+using Verse;
+
+namespace RimMandrake.TrueWeight
+{
+    /// <summary>Questions that a test asks of a running game (one text in, one text out). Nothing here runs by itself. live_trueweight.py is the one caller.</summary>
+    public static class RM_WeightProof
+    {
+        private static string N(float v) => v.ToString("R", System.Globalization.CultureInfo.InvariantCulture);
+
+        /// <summary>Writes what every thing of this game weighs into a table, and gives its path. A built thing has a row for each of its first stuffs.</summary>
+        public static string Masses(string _)
+        {
+            string path = Path.Combine(GenFilePaths.SaveDataFolderPath, "RM_TrueWeight_masses.tsv");
+            using (var w = new StreamWriter(path, false, new UTF8Encoding(false)))
+            {
+                w.WriteLine("defName\tmod\tkind\tstuff\tmass\tsize\tprice\tcost");
+                foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+                {
+                    RM_Bodies.Body b = RM_Bodies.Of(d.IsCorpse ? d.ingestible?.sourceDef : d);
+                    string kind = b != null ? (d.IsCorpse ? "corpse " : "") + b.kind : d.category.ToString();
+                    float size = b != null ? (d.IsCorpse ? d.ingestible.sourceDef : d).race.baseBodySize : 0f;
+                    var stuffs = new List<ThingDef> { null };
+                    if (d.MadeFromStuff && d.category == ThingCategory.Building)
+                    {
+                        string first = RM_Masses.Inputs.FirstOrDefault(p => p.Key == d).Value is RM_ThingIn t ? RM_Masses.Kernel.DefaultStuff(t) : null;
+                        foreach (string s in new[] { first, "WoodLog", "Steel", "BlocksGranite", "Gold" })
+                        {
+                            ThingDef x = s == null ? null : DefDatabase<ThingDef>.GetNamedSilentFail(s);
+                            if (x != null && x.stuffProps.CanMake(d) && !stuffs.Contains(x)) stuffs.Add(x);
+                        }
+                    }
+                    foreach (ThingDef s in stuffs)
+                    {
+                        string cost = "", price = "";
+                        if (d.BuildableByPlayer || d.recipeMaker != null)
+                        {
+                            try { if (s != null || !d.MadeFromStuff) cost = string.Join(";", d.CostListAdjusted(s).Select(c => c.thingDef.defName + ":" + c.count)); price = N(StatWorker_MarketValue.CalculatedBaseMarketValue(d, s)); }
+                            catch (Exception e) { cost = "ERROR " + e.GetType().Name; }
+                        }
+                        w.WriteLine(string.Join("\t", d.defName, d.modContentPack?.Name ?? "", kind, s?.defName ?? "", N(d.GetStatValueAbstract(StatDefOf.Mass, s)), N(size), price, cost));
+                    }
+                }
+            }
+            return path;
+        }
+
+        /// <summary>"Muffalo": the mass of a living one, grown and newborn, of its corpse, and its pack and pull.</summary>
+        public static string Body(string race)
+        {
+            PawnKindDef k = DefDatabase<PawnKindDef>.AllDefsListForReading.First(x => x.race.defName == race);
+            var s = new StringBuilder();
+            foreach (float age in new[] { 0f, -1f })
+            {
+                Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(k, Faction.OfPlayerSilentFail, forceGenerateNewPawn: true, fixedBiologicalAge: age < 0f ? k.race.race.lifeStageAges.Last().minAge + 1f : 0.001f));
+                s.Append((age < 0f ? "grown" : "newborn") + " size " + N(p.BodySize) + " mass " + N(p.GetStatValue(StatDefOf.Mass) - MassUtility.GearAndInventoryMass(p)) + " pack " + N(MassUtility.Capacity(p)) + " pull " + N(RM_Bodies.Pull(p)) + "; ");
+                p.Destroy();
+            }
+            return s.ToString();
+        }
+
+        private static Thing Wagon(string size) => ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(size == "large" ? "RM_WagonLarge" : "RM_WagonLight")).MakeMinified();
+
+        /// <summary>"large 4 Muffalo 100": opens the game's own caravan window on the map, takes one person, four muffalos, a large wagon and 100 bars of steel,
+        /// and reads what the window says. "none" for no wagon.</summary>
+        public static string Window(string spec)
+        {
+            string[] a = spec.Split(' ');
+            int beasts = int.Parse(a[1]), steel = int.Parse(a[3]);
+            Map map = Find.CurrentMap;
+            var mine = new List<Thing>();
+            IntVec3 at = map.mapPawns.FreeColonistsSpawned.First().Position;
+            PawnKindDef kind = DefDatabase<PawnKindDef>.AllDefsListForReading.First(x => x.race.defName == a[2]);
+            for (int i = 0; i < beasts; i++)
+                mine.Add(GenSpawn.Spawn(PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, Faction.OfPlayer, forceGenerateNewPawn: true, fixedBiologicalAge: kind.race.race.lifeStageAges.Last().minAge + 1f)), CellFinder.RandomClosewalkCellNear(at, map, 6), map));
+            if (a[0] != "none") mine.Add(Put(Wagon(a[0]), at, map));
+            for (int left = steel; left > 0;) { Thing t = ThingMaker.MakeThing(ThingDefOf.Steel); t.stackCount = Math.Min(left, t.def.stackLimit); left -= t.stackCount; mine.Add(Put(t, at, map)); }
+            var w = new Dialog_FormCaravan(map);
+            try
+            {
+                Find.WindowStack.Add(w);
+                Pawn who = map.mapPawns.FreeColonistsSpawned.First();
+                var take = new HashSet<Thing>(mine) { who };
+                foreach (TransferableOneWay t in w.transferables) { int n = t.things.Where(take.Contains).Sum(x => x.stackCount); t.ForceTo(Math.Min(n, t.MaxCount)); }
+                typeof(Dialog_FormCaravan).GetMethod("CountToTransferChanged", AccessTools.all).Invoke(w, null);
+                float cap = w.MassCapacity, use = w.MassUsage;
+                float speed = (float)AccessTools.PropertyGetter(typeof(Dialog_FormCaravan), "TilesPerDay").Invoke(w, null);
+                string why = (string)AccessTools.Field(typeof(Dialog_FormCaravan), "cachedMassCapacityExplanation").GetValue(w), how = (string)AccessTools.Field(typeof(Dialog_FormCaravan), "cachedTilesPerDayExplanation").GetValue(w);
+                return "capacity " + N(cap) + " usage " + N(use) + " person " + N(MassUtility.Capacity(who)) + " tilesPerDay " + N(speed) + " biome " + map.Biome.defName + "\n" + why + "\n---\n" + how;
+            }
+            finally { w.Close(false); foreach (Thing t in mine) if (!t.Destroyed) t.Destroy(); }
+        }
+        private static Thing Put(Thing t, IntVec3 at, Map map) { GenPlace.TryPlaceThing(t, at, map, ThingPlaceMode.Near, out Thing put); return put ?? t; }
+
+        /// <summary>"large 6 Muffalo 1000": a caravan on the world with that team and load: its mass numbers, and what each neighbour tile costs, with the wagon and without.</summary>
+        public static string Caravan(string spec)
+        {
+            string[] a = spec.Split(' ');
+            PawnKindDef kind = DefDatabase<PawnKindDef>.AllDefsListForReading.First(x => x.race.defName == a[2]);
+            var ps = new List<Pawn> { PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer) };
+            for (int i = 0; i < int.Parse(a[1]); i++) ps.Add(PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, Faction.OfPlayer, forceGenerateNewPawn: true, fixedBiologicalAge: kind.race.race.lifeStageAges.Last().minAge + 1f)));
+            Caravan c = CaravanMaker.MakeCaravan(ps, Faction.OfPlayer, Find.CurrentMap.Tile, true);
+            try
+            {
+                if (a[0] != "none") CaravanInventoryUtility.GiveThing(c, Wagon(a[0]));
+                for (int left = int.Parse(a[3]); left > 0;) { Thing t = ThingMaker.MakeThing(ThingDefOf.Steel); t.stackCount = Math.Min(left, t.def.stackLimit); left -= t.stackCount; CaravanInventoryUtility.GiveThing(c, t); }
+                var s = new StringBuilder("capacity " + N(c.MassCapacity) + " usage " + N(c.MassUsage) + " stuck " + (c.MassUsage > c.MassCapacity) + " ticksPerMove " + c.TicksPerMove + "\n");
+                var near = new List<PlanetTile>();
+                Find.WorldGrid.GetTileNeighbors(c.Tile, near);
+                foreach (PlanetTile n in near)
+                {
+                    if (Find.World.Impassable(n)) continue;
+                    float d = RM_Wagons.Draft(c.Tile, n, out string ground);
+                    s.AppendLine(n.tileId + " " + Find.WorldGrid[n].PrimaryBiome.defName + " ground " + ground + " draft " + N(d) + " with " + Caravan_PathFollower.CostToMove(c, c.Tile, n) + " without " + Caravan_PathFollower.CostToMove(c.TicksPerMove, c.Tile, n));
+                }
+                return s.ToString() + TilesPerDayCalculator.ApproxTilesPerDay(c);
+            }
+            finally { c.Destroy(); }
+        }
+
+        /// <summary>Every shuttle of this game: a real one is made and asked for its hold and its room; an orbital one is then filled with room's limit and one stack more.</summary>
+        public static string Shuttles(string _)
+        {
+            var s = new StringBuilder();
+            foreach (KeyValuePair<ThingDef, string> k in RM_Holds.kinds)
+            {
+                var t = (ThingWithComps)ThingMaker.MakeThing(k.Key, k.Key.MadeFromStuff ? GenStuff.DefaultStuffFor(k.Key) : null);
+                CompTransporter c = t.GetComp<CompTransporter>();
+                s.Append(k.Key.defName + " " + k.Value + " hold " + N(c.MassCapacity) + " room " + N(RM_Holds.Room(c)));
+                if (RM_Holds.Room(c) > 0f)
+                {
+                    for (int i = 0; i < (int)RM_Holds.Room(c); i++) { Thing w = ThingMaker.MakeThing(ThingDefOf.Steel); w.stackCount = w.def.stackLimit; c.innerContainer.TryAdd(w, false); }
+                    s.Append(" full " + N(RM_Holds.Used(c)) + " kg " + N(c.MassUsage));
+                }
+                s.AppendLine();
+                c.innerContainer.ClearAndDestroyContents();
+            }
+            return s.ToString();
+        }
+
+        /// <summary>"goods=false": sets a switch or a number of the settings and writes the defs again. "defaults" sets them all back. "" reads them.</summary>
+        public static string Set(string spec)
+        {
+            if (spec == "defaults") RM_WeightSettings.Defaults();
+            else if (!spec.NullOrEmpty())
+            {
+                string[] a = spec.Split('='); FieldInfo f = typeof(RM_WeightSettings).GetField(a[0]);
+                f.SetValue(null, f.FieldType == typeof(bool) ? (object)bool.Parse(a[1]) : float.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture));
+            }
+            RM_TrueWeightStart.Write();
+            return string.Join(" ", typeof(RM_WeightSettings).GetFields(BindingFlags.Public | BindingFlags.Static).Select(f => f.Name + "=" + f.GetValue(null)));
+        }
+
+        /// <summary>"40": that many rewards of 1,000 silver under a limit of 20 kg: how many came out empty, and what they weigh now.</summary>
+        public static string Rewards(string n)
+        {
+            int empty = 0, all = int.Parse(n); float kg = 0f, worth = 0f;
+            for (int i = 0; i < all; i++)
+            {
+                var p = default(ThingSetMakerParams); p.totalMarketValueRange = new FloatRange(1000f, 1000f); p.maxTotalMass = 20f;
+                List<Thing> l = ThingSetMakerDefOf.Reward_ItemsStandard.root.Generate(p);
+                if (l.Count == 0) empty++;
+                foreach (Thing t in l) { kg += t.GetStatValue(StatDefOf.Mass) * t.stackCount; worth += t.MarketValue * t.stackCount; t.Destroy(); }
+            }
+            return "rewards " + all + " empty " + empty + " meanKg " + N(kg / all) + " meanSilver " + N(worth / all) + " counting " + RM_Masses.countingOld;
+        }
+    }
+}

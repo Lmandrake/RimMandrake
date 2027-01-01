@@ -1,0 +1,873 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The rules of mass (HanSolo concepts/GimmeAHand/MASSES.md), one file for the whole game. Written by tools/make_data.py; do not edit by hand. -->
+<Defs>
+  <RimMandrake.TrueWeight.RM_MassRulesDef>
+    <defName>RM_MassRules</defName>
+    <rules>
+    <timesTen>10.0</timesTen>  <!-- rule 1: wood, stone, metal weigh ten times the game's number -->
+    <litreKg>0.8</litreKg>  <!-- rule 1: one unit of Chemfuel is a litre -->
+    <heavyCategories><li>Metallic</li><li>Woody</li><li>Stony</li></heavyCategories>
+    <heavyByNamePrefix>Chunk</heavyByNamePrefix>
+    <keepUnits><li>Gold</li><li>Silver</li></keepUnits>
+    <gildedStuffWeighsAs>WoodLog</gildedStuffWeighsAs>  <!-- a thing built of gold or silver weighs as wood -->
+    <defaultStuffOrder><li><stuffCategory>Metallic</stuffCategory><good>Steel</good></li><li><stuffCategory>Woody</stuffCategory><good>WoodLog</good></li><li><stuffCategory>Stony</stuffCategory><good>BlocksGranite</good></li><li><stuffCategory>Fabric</stuffCategory><good>Cloth</good></li><li><stuffCategory>Leathery</stuffCategory><good>Leather_Plain</good></li></defaultStuffOrder>
+    <wallUnitsPerCell>20</wallUnitsPerCell>  <!-- rule 2 -->
+    <coverUnitsPerCell>10</coverUnitsPerCell>  <!-- rule 2: a barricade -->
+    <stoneMultiplier>2</stoneMultiplier>  <!-- rule 2: stone takes twice as many -->
+    <furnitureDivisor>4</furnitureDivisor>  <!-- rule 3: a quarter of wood, stone, metal (furniture and one-cell machines) -->
+    <handThingMassFactor>2</handThingMassFactor>  <!-- rule 4: wood, stone, metal of a hand thing are cut to twice its own mass, at least one unit -->
+    <machineRecipeAsIs>true</machineRecipeAsIs>  <!-- rule 5 -->
+    <noRecipeMachineKgPerCell>150.0</noRecipeMachineKgPerCell>  <!-- a thing with no recipe and machine parts -->
+    <noRecipeWallStuff>BlocksGranite</noRecipeWallStuff>  <!-- a thing with no recipe weighs as a wall of this, times its fill, per cell -->
+    <noRecipeMinFill>0.5</noRecipeMinFill>  <!-- under this fill and no machine: keeps its own mass -->
+    <sandbagsKgPerCell>300.0</sandbagsKgPerCell>
+    <peoplesKg>60</peoplesKg>  <!-- peoples: kg x size^peoplesExp -->
+    <peoplesExp>1.3</peoplesExp>
+    <animalKg>60</animalKg>  <!-- animals: kg x size^animalExp -->
+    <animalExp>3</animalExp>
+    <machineBodyFactor>1.5</machineBodyFactor>  <!-- droids, mechs, vehicles: the peoples' law x this -->
+    <machineFlesh><li>AV_WoodenAndDogVehicle</li><li>AV_WoodenAndHorseVehicle</li><li>AV_WoodenAndOxVehicle</li><li>Drone</li><li>EntityMechanical</li><li>GR_Mechanoid</li><li>Mechanoid</li><li>MetalVehicle</li><li>RSW_DW_FleshType_Droid</li></machineFlesh>
+    <peoplesClasses><li>humanlike</li><li>xenotype</li></peoplesClasses>
+    <peoplesIntelligence>Humanlike</peoplesIntelligence>  <!-- peoples: job 5 class humanlike or xenotype, or (no class known) this intelligence; anything else is an animal (the cube) -->
+    <machineBodyClasses><li>droid</li><li>mech</li></machineBodyClasses>
+    <vehicleThingClass>VehiclePawn</vehicleThingClass>  <!-- a pawn of this thingClass, or of a machineFlesh, takes the machine body -->
+    <machineCompRegex>Power|Refuel|Breakdown|Flick|Fuel</machineCompRegex>  <!-- a building is a machine if any comp class matches -->
+    <machineClassRegex>Turret|WorkTable|Generator|Shuttle|Vehicle</machineClassRegex>  <!-- or its thingClass matches -->
+    <machineNameRegex>Machine|Engine|Generator|Stove|Console|Terminal|Pod|Turret|Drill|Crate|Safe|Rack|Cannon|Table|Casket|Reactor|Cabinet|Chest</machineNameRegex>  <!-- or its defName matches -->
+    <structureClassHolds>Door</structureClassHolds>  <!-- structure (recipe as it is): thingClass holds this -->
+    <structureNameSuffixRegex>(Door|Fence|Column|Gate)$</structureNameSuffixRegex>  <!-- or the defName matches -->
+    <structureNamePrefixes><li>Fence</li><li>Column</li></structureNamePrefixes>
+    <structureDefNames><li>Autodoor</li><li>Barricade</li><li>Column</li><li>Door</li><li>Fence</li><li>Sandbags</li><li>Wall</li></structureDefNames>
+    <rockInPlaceFlags><li>natural_rock</li><li>mineable</li></rockInPlaceFlags>
+    <rockInPlaceRule>keep</rockInPlaceRule>  <!-- a building with no recipe and one of these flags keeps its own mass: never carried, its chunks carry the mass -->
+    <noRecipeKeepFill>0.0</noRecipeKeepFill>  <!-- a building with no recipe and fill at most this keeps its own mass (a decal, a mark) -->
+    <statedMinKg>10.0</statedMinKg>  <!-- a building's stated mass under this counts as not authored -->
+    <mendRulesOfClass><li>3</li><li>5</li></mendRulesOfClass>
+    <categoryMap><li><nameHolds>Metal</nameHolds><category>Metallic</category></li><li><nameHolds>Wood</nameHolds><category>Woody</category></li><li><nameHolds>Stone</nameHolds><category>Stony</category></li><li><nameHolds>Stony</nameHolds><category>Stony</category></li><li><nameHolds>Rock</nameHolds><category>Stony</category></li></categoryMap>
+    <gemCategory>Gemstones</gemCategory>  <!-- a good of this category keeps its mass -->
+    <nameHeavyRegex>(Chunk|Ore|Slag)(?![a-z])</nameHeavyRegex>  <!-- a good with no stuff category, named so, takes rule 1 -->
+    <nameHeavyNotRegex>Flesh|Meat|Corpse|Psytrainer</nameHeavyNotRegex>  <!-- except a beast's body part -->
+    <exceptions>
+      <li>
+        <defName>VFES_Turret_ChargeRailgun</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>241.1</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 953.6 kg vs stated 125 kg (x7.63); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>OuterRim_BactaBreeder</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>515.6</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 2034 kg vs stated 300 kg (x6.78); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>ZNLGrand</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>441.2</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1751 kg vs stated 280 kg (x6.25); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>OuterRim_HypertechResearchBench</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>302.6</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1187 kg vs stated 200 kg (x5.93); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VVE_GarageBench</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>279.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1105 kg vs stated 200 kg (x5.52); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>SubcoreRipscanner</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>348.6</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1379 kg vs stated 250 kg (x5.51); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VGE_GiantThruster</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>603.6</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 2404 kg vs stated 450 kg (x5.34); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>LargeThruster</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>395.6</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1554 kg vs stated 300 kg (x5.18); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>kotor_DrugLab</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>265.9</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1022 kg vs stated 200 kg (x5.11); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>OuterRim_HypertechFabricator</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>258.9</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1015 kg vs stated 200 kg (x5.07); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>FabricationBench</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>258.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1008 kg vs stated 200 kg (x5.04); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VGE_GravtechConsole</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>128.6</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 503.6 kg vs stated 100 kg (x5.04); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>TM_Tinkerbench</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>252.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1002 kg vs stated 200 kg (x5.01); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>StandardRecharger</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>316.2</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1251 kg vs stated 250 kg (x5); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>ToolCabinet</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>250</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1000 kg vs stated 200 kg (x5); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>BreadMoAM_AncientTunnelStructuralSupport_a</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>190</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 750 kg vs stated 150 kg (x5); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>MUS_SpaceBase_BigTelevision</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>362</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1412 kg vs stated 300 kg (x4.71); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>SmallThruster</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>227.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 902.4 kg vs stated 200 kg (x4.51); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>SubcoreSoftscanner</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>284.9</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1127 kg vs stated 250 kg (x4.51); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>PS_DeepchemTank</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>225</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 900 kg vs stated 200 kg (x4.5); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>RSW_RN2SWGun_EWeb_MG</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>138</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 528 kg vs stated 120 kg (x4.4); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>LargeMechGestator</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>378.6</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1504 kg vs stated 350 kg (x4.3); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>ElectricSmelter</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>216.2</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 851.2 kg vs stated 200 kg (x4.26); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VHGE_GasPoweredSmelter</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>216.2</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 851.2 kg vs stated 200 kg (x4.26); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>OuterRim_HypertechTerminal</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>205.7</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 813.2 kg vs stated 200 kg (x4.07); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>LaserTableSculpting</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>203.6</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 803.6 kg vs stated 200 kg (x4.02); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>BandNode</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>252.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1002 kg vs stated 250 kg (x4.01); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VCE_CondimentPrepTable</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>100</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 400 kg vs stated 100 kg (x4); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>TM_Biohacker</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>193.6</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 753.6 kg vs stated 200 kg (x3.77); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>RM_CapstanTurret_PitRigged</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>76.1</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 226.1 kg vs stated 60 kg (x3.77); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>TableMachining</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>193</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 753 kg vs stated 200 kg (x3.77); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>BiofuelRefinery</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>191.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 751.8 kg vs stated 200 kg (x3.76); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VHGE_GasPoweredRefinery</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>191.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 751.8 kg vs stated 200 kg (x3.76); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>FT_TableLathe</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>191.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 751.8 kg vs stated 200 kg (x3.76); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>FT_TableConcreteMixer</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>191.2</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 751.2 kg vs stated 200 kg (x3.76); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>OuterRim_ProtonArtillery</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>1118</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 4405 kg vs stated 1200 kg (x3.67); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>OuterRim_HeavyImperialTurbolaser</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>1113</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 4400 kg vs stated 1200 kg (x3.67); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>OuterRim_HeavyIonCannon</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>1113</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 4400 kg vs stated 1200 kg (x3.67); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>OuterRim_HeavyLaserCannon</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>1113</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 4400 kg vs stated 1200 kg (x3.67); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>OuterRim_HeavyTurbolaser</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>1113</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 4400 kg vs stated 1200 kg (x3.67); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VVE_GarageCabinet</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>177.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 702.4 kg vs stated 200 kg (x3.51); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>SerumCentrifuge</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>176.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 701.8 kg vs stated 200 kg (x3.51); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>PS_ChemfuelTank</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>175</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 700 kg vs stated 200 kg (x3.5); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VGE_CompactMachiningTable</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>130.1</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 505.1 kg vs stated 150 kg (x3.37); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VanometricPowerCell</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>128.6</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 503.6 kg vs stated 150 kg (x3.36); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VGE_CompactRefinery</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>128.3</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 503.3 kg vs stated 150 kg (x3.36); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>HemogenAmplifier</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>252.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1002 kg vs stated 300 kg (x3.34); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>KOTORInstrument_Nalargon</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>253.2</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1001 kg vs stated 300 kg (x3.34); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>Harpsichord</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>252</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1000 kg vs stated 300 kg (x3.33); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>GravEngine</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>274.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 949.8 kg vs stated 300 kg (x3.17); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VFEFactory_AutomatedDrillPlatform</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>281</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1106 kg vs stated 350 kg (x3.16); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>Brewery</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>160</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 630 kg vs stated 200 kg (x3.15); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>HyperweaveRefiner</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>318.6</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1254 kg vs stated 400 kg (x3.13); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VGE_GravshipStandardRecharger</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>194.9</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 755 kg vs stated 250 kg (x3.02); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>RM_ConstellationCageSphere</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>76.5</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 301.5 kg vs stated 100 kg (x3.02); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>RM_ConstellationCageCube</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>76.5</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 301.5 kg vs stated 100 kg (x3.02); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>GR_GeneticsTinkeringTable</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>269.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1055 kg vs stated 350 kg (x3.01); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>MechGestator</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>191.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 751.8 kg vs stated 250 kg (x3.01); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>DeathrestAccelerator</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>377.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1502 kg vs stated 500 kg (x3); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>OuterRim_BactaPod</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>376.1</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1490 kg vs stated 500 kg (x2.98); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>kotor_holo_dancerF</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>101.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 401.8 kg vs stated 140 kg (x2.87); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>kotor_holo_dancerM</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>101.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 401.8 kg vs stated 140 kg (x2.87); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>kotor_holo_bith</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>101.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 401.8 kg vs stated 140 kg (x2.87); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>InfiniteChemreactor</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>253.6</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1004 kg vs stated 350 kg (x2.87); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>GeneAssembler</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>252.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1002 kg vs stated 350 kg (x2.86); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>guy762_decor_BigRebelScreen</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>100.6</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 400.6 kg vs stated 140 kg (x2.86); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>RM_DeepfirePress</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>148.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 571.8 kg vs stated 200 kg (x2.86); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>BrokenGravEngine</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>109.3</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 409.4 kg vs stated 150 kg (x2.73); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VGE_CompactFabBench</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>209.9</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 809.9 kg vs stated 300 kg (x2.7); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>RM_WM_PowerCell_Refurbished</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>102.6</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 402.6 kg vs stated 150 kg (x2.68); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>RM_OldLineTurret</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>264.3</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1052 kg vs stated 400 kg (x2.63); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>FT_TableChemistry</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>129</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 504 kg vs stated 200 kg (x2.52); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>ElectricSmithy</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>126.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 501.8 kg vs stated 200 kg (x2.51); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VHGE_GasPoweredSmithy</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>126.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 501.8 kg vs stated 200 kg (x2.51); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>GR_GeneticExtractionTable</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>126.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 501.8 kg vs stated 200 kg (x2.51); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>GrowthVat</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>192.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 752.4 kg vs stated 300 kg (x2.51); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>ToxifierGenerator</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>161.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 626.8 kg vs stated 250 kg (x2.51); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>NeutroamineRefiner</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>253</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1003 kg vs stated 400 kg (x2.51); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VFEFactory_AutomatedMincer</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>252.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1002 kg vs stated 400 kg (x2.51); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>BasicRecharger</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>160.6</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 625.6 kg vs stated 250 kg (x2.5); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>FueledSmithy</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>125</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 500 kg vs stated 200 kg (x2.5); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VHGE_GasTank</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>125</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 500 kg vs stated 200 kg (x2.5); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>FuelPowerplant</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>404.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1605 kg vs stated 650 kg (x2.47); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>Piano</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>370</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1480 kg vs stated 600 kg (x2.47); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>RM_WM_AutomatedDrillPlatform_Refurbished</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>220</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 855 kg vs stated 350 kg (x2.44); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>OuterRim_BactaStorageTank</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>123.1</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 474.1 kg vs stated 200 kg (x2.37); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>OuterRim_TibannaTankSmall</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>123.1</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 474.1 kg vs stated 200 kg (x2.37); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>KOTOR_RhydoniumTank</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>236.2</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 945 kg vs stated 400 kg (x2.36); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>KOTOR_TibannaTank</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>236.2</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 945 kg vs stated 400 kg (x2.36); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VGE_SmallHeatsink</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>177</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 702 kg vs stated 300 kg (x2.34); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VGE_GravFieldAmplifier</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>257.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 932.4 kg vs stated 400 kg (x2.33); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VFEFactory_AutomatedAlloyForge</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>585.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 2311 kg vs stated 1000 kg (x2.31); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VGE_CompactTailor</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>117.7</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 452.7 kg vs stated 200 kg (x2.26); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>OuterRim_MediumLaserCannon</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>681.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 2706 kg vs stated 1200 kg (x2.26); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>OuterRim_ProtonMortar</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>681.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 2706 kg vs stated 1200 kg (x2.26); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>OuterRim_Turbolaser</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>681.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 2706 kg vs stated 1200 kg (x2.26); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VFEFactory_AutomatedMasonrySaw</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>226.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 901.8 kg vs stated 400 kg (x2.25); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>GR_DNAStorageBank</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>153.3</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 563.3 kg vs stated 250 kg (x2.25); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>SynthamideRefiner</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>222.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 877.4 kg vs stated 400 kg (x2.19); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>Turret_Sniper</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>548.6</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 2179 kg vs stated 1000 kg (x2.18); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VFEFactory_AutomatedSmelter</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>329.2</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1304 kg vs stated 600 kg (x2.17); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>RM_SlimeCompressor</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>107</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 420 kg vs stated 200 kg (x2.1); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VFEFactory_AutomatedCannery</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>342.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1352 kg vs stated 650 kg (x2.08); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VGE_CompactDrugLab</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>80.1</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 305.1 kg vs stated 150 kg (x2.03); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VGE_CompactStove</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>77.7</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 302.7 kg vs stated 150 kg (x2.02); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VGE_CompactSmithy</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>103.3</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 403.3 kg vs stated 200 kg (x2.02); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VFEFactory_AutomatedAssembler</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>515.6</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 2016 kg vs stated 1000 kg (x2.02); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VFEFactory_NeutroamineSynthesizer</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>332.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1307 kg vs stated 650 kg (x2.01); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>MechBooster</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>127.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 502.4 kg vs stated 250 kg (x2.01); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>ResourceConsole</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>152.4</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 602.4 kg vs stated 300 kg (x2.01); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>RM_WM_PowerCell_Kludged</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>76.2</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 301.2 kg vs stated 150 kg (x2.01); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>SubcoreEncoder</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>126.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 501.8 kg vs stated 250 kg (x2.01); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>FT_FuelGenerator</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>126.8</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 501.8 kg vs stated 250 kg (x2.01); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>ElectricStove</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>101.2</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 401.2 kg vs stated 200 kg (x2.01); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VGE_LargeHeatsink</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>252.9</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 1003 kg vs stated 500 kg (x2.01); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>VHGE_GasPoweredStove</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>101.2</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 401.2 kg vs stated 200 kg (x2.01); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+      <li>
+        <defName>RM_ChillStonewaterExtractor</defName>
+        <kind>mend</kind>
+        <value>3</value>
+        <mendedMassKg>75.6</mendedMassKg>
+        <reason>recipe_disagree: recipe sum 300.6 kg vs stated 150 kg (x2); mend: rule 3 (a quarter of wood, stone, metal)</reason>
+      </li>
+    </exceptions>
+    </rules>
+  </RimMandrake.TrueWeight.RM_MassRulesDef>
+</Defs>

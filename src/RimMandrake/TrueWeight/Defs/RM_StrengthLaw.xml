@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How strong a body is, from its mass and its build (HanSolo concepts/WholeGame/mass_and_strength/LAW_SPEC.md). The anchor is the draft horse of 600 kg. -->
+<Defs>
+  <RimMandrake.TrueWeight.RM_StrengthLawDef>
+    <defName>RM_StrengthLaw</defName>
+    <law>
+      <packShare>0.29</packShare>               <!-- a pack of a working day, as a part of the body, up to 600 kg of body -->
+      <packLargeKg>174</packLargeKg>            <!-- and above it 174 kg x (mass / 600) ^ 2/3 -->
+      <packLargeExp>0.6666667</packLargeExp>
+      <pullKgf>81.6</pullKgf>                   <!-- Watt's horse pulls 81.6 kg of force all day; it grows with mass ^ 0.75 -->
+      <pullExp>0.75</pullExp>
+      <anchorKg>600</anchorKg>
+      <packAnimalAtLeast>0.5</packAnimalAtLeast>
+      <peoplePackPerSize>35</peoplePackPerSize> <!-- people pack what the base game says -->
+      <builds>
+        <li><name>people</name><pack>0.5</pack><pull>1</pull></li>
+        <li><name>ape</name><pack>0.3</pack><pull>1</pull></li>
+        <li><name>hooves</name><pack>1</pack><pull>1</pull></li>
+        <li><name>pads</name><pack>0.4</pack><pull>0.7</pull></li>
+        <li><name>paws</name><pack>0.6</pack><pull>1</pull></li>
+        <li><name>biped beast</name><pack>0.8</pack><pull>0.8</pull></li>
+        <li><name>crawler</name><pack>0.6</pack><pull>1.1</pull></li>
+        <li><name>serpent</name><pack>0</pack><pull>0.6</pull></li>
+        <li><name>insect and crab</name><pack>0.5</pack><packSmall>3</packSmall><pull>2</pull><pullCap>5</pullCap></li>
+        <li><name>flyer</name><pack>0</pack><pull>0.3</pull></li>
+        <li><name>swimmer</name><pack>0</pack><pull>0.5</pull></li>
+        <li><name>floater</name><pack>0</pack><pull>0</pull></li>
+        <li><name>droid and mech</name><pack>1</pack><pull>1.5</pull></li>
+      </builds>
+    </law>
+    <!-- How hard a wheel rolls: the pull as a part of the whole weight, iron tyres (Ramsower 1917 and Tillers, in WAGONS.md section 3) -->
+    <roadDraft>0.085</roadDraft>                <!-- the road that the caravan window counts with: a dirt road. A horse of 829 kg moves 1,224 kg. -->
+    <grounds>
+      <li><name>asphalt</name><draft>0.054</draft><roads><li>AncientAsphaltRoad</li><li>AncientAsphaltHighway</li></roads></li>
+      <li><name>stone road</name><draft>0.065</draft><roads><li>StoneRoad</li></roads></li>
+      <li><name>dirt road</name><draft>0.085</draft><roads><li>DirtRoad</li></roads></li>
+      <li><name>dirt path</name><draft>0.1</draft><roads><li>DirtPath</li></roads></li>
+      <li><name>ice and snow</name><draft>0.1</draft><terrainRegex>Ice|Snow|Propane</terrainRegex></li>
+      <li><name>sand</name><draft>0.25</draft><terrainRegex>Sand(?!stone)|Ash|Dune</terrainRegex></li>
+      <li><name>mud</name><draft>0.24</draft><terrainRegex>Mud|Marsh|Bog|Slime|Water|Brine</terrainRegex></li>
+      <li><name>firm ground</name><draft>0.124</draft><terrainRegex>.</terrainRegex></li>
+    </grounds>
+  </RimMandrake.TrueWeight.RM_StrengthLawDef>
+</Defs>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A wagon goes along with a caravan when it is packed (uninstall it, then take it in the caravan window). The beasts hitch themselves.
+       Each weighs the sum of its wood and iron: 350 x 4 + 20 x 5 = 1,500 kg, and 65 x 4 + 8 x 5 = 300 kg. Real ones: HanSolo WAGONS.md (Conestoga 1,360 to 1,590 kg, prairie wagon 450 to 635). -->
+  <ThingDef Name="RM_WagonBase" ParentName="BuildingBase" Abstract="True">
+    <graphicData>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shadowData><volume>(1.6, 0.6, 2.4)</volume></shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <rotatable>true</rotatable>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <designationCategory>Misc</designationCategory>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <constructEffect>ConstructWood</constructEffect>
+    <soundImpactDefault>BulletImpact_Wood</soundImpactDefault>
+    <repairEffect>ConstructWood</repairEffect>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <tradeability>Sellable</tradeability>
+    <building>
+      <destroySound>BuildingDestroyed_Wood_Big</destroySound>
+      <uninstallWork>300</uninstallWork>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="RM_WagonBase">
+    <defName>RM_WagonLarge</defName>
+    <label>freight wagon</label>
+    <description>A long bed on four high iron-shod wheels. It holds six tons, and a full one wants six or seven beasts of a horse's size before it; great beasts do it with two or three.\n\nPack it up and take it along in a caravan: the strongest beasts are hitched by themselves, and the rest carry packs as before. Sand and mud slow a full wagon.</description>
+    <size>(2,4)</size>
+    <uiOrder>2210</uiOrder>
+    <graphicData>
+      <texPath>Things/Building/RM_WagonLarge</texPath>
+      <drawSize>(4.6,4.6)</drawSize>
+    </graphicData>
+    <costList><WoodLog>350</WoodLog><Steel>20</Steel></costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <statBases><Mass>1500</Mass><MaxHitPoints>350</MaxHitPoints><WorkToBuild>9000</WorkToBuild><Flammability>1</Flammability><Beauty>0</Beauty></statBases>
+    <modExtensions><li Class="RimMandrake.TrueWeight.RM_WagonExt"><large>true</large></li></modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="RM_WagonBase">
+    <defName>RM_WagonLight</defName>
+    <label>light wagon</label>
+    <description>A short bed on four wheels. It holds a ton and a half. One beast of a horse's size pulls most of that, and two pull it full.\n\nPack it up and take it along in a caravan: the strongest beasts are hitched by themselves, and the rest carry packs as before. Sand and mud slow a full wagon.</description>
+    <size>(2,3)</size>
+    <uiOrder>2205</uiOrder>
+    <graphicData>
+      <texPath>Things/Building/RM_WagonLight</texPath>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <costList><WoodLog>65</WoodLog><Steel>8</Steel></costList>
+    <statBases><Mass>300</Mass><MaxHitPoints>160</MaxHitPoints><WorkToBuild>3000</WorkToBuild><Flammability>1</Flammability><Beauty>0</Beauty></statBases>
+    <modExtensions><li Class="RimMandrake.TrueWeight.RM_WagonExt"><large>false</large></li></modExtensions>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,1084 @@
+defName	build	mass	packAnimal	size	packDay	pullDay
+Bear_Grizzly	pads	596.3	0	2.15	69.17	56.86
+Bear_Polar	pads	596.3	0	2.15	69.17	56.86
+Ostrich	biped beast	60	0	1	13.92	11.61
+Emu	biped beast	12.96	0	0.6	3.007	3.678
+Cassowary	flyer	12.96	0	0.6	0	1.379
+Cougar	pads	60	0	1	6.96	10.16
+Panther	pads	60	0	1	6.96	10.16
+Lynx	pads	12.96	0	0.6	1.503	3.218
+Cat	pads	1.966	0	0.32	0.2281	0.7823
+YorkshireTerrier	paws	1.966	0	0.32	0.3421	0.983
+GuineaPig	pads	0.48	0	0.2	0.05568	0.24
+LabradorRetriever	paws	25.31	0	0.75	4.404	7.596
+Husky	paws	38.16	0	0.86	6.64	10.34
+Monkey	ape	2.572	0	0.35	0.2238	1.286
+Chicken	flyer	1.62	0	0.3	0	0.29
+Duck	flyer	1.62	0	0.3	0	0.29
+Turkey	flyer	12.96	0	0.6	0	1.379
+Goose	flyer	12.96	0	0.6	0	1.379
+Cow	hooves	829.4	0	2.4	215.9	104
+Boomalope	hooves	480	0	2	139.2	69.03
+Muffalo	hooves	829.4	1	2.4	215.9	104
+Bison	hooves	829.4	1	2.4	215.9	104
+Dromedary	hooves	555.7	1	2.1	161.1	77.03
+Goat	hooves	25.31	0	0.75	7.341	7.596
+Elk	hooves	555.7	0	2.1	161.1	77.03
+Yak	hooves	555.7	1	2.1	161.1	77.03
+Caribou	hooves	60	0	1	17.4	14.51
+Horse	hooves	829.4	1	2.4	215.9	104
+Donkey	hooves	164.6	1	1.4	47.75	30.94
+Elephant	hooves	3840	1	4	599.8	328.3
+Rhinoceros	hooves	1620	0	3	337.4	171.9
+Hare	pads	0.48	0	0.2	0.05568	0.24
+Snowhare	pads	0.48	0	0.2	0.05568	0.24
+Megascarab	insect and crab	0.48	0	0.2	0.4176	0.7763
+Spelopede	insect and crab	30.72	0	0.8	10.16	17.57
+Megaspider	insect and crab	103.7	0	1.2	15.03	43.74
+Thrumbo	hooves	3840	0	4	599.8	328.3
+Cobra	serpent	0.9375	0	0.25	0	0.3848
+Tortoise	crawler	7.5	0	0.5	1.305	3.356
+Alphabeaver	pads	5.468	0	0.45	0.6342	1.685
+Pig	hooves	294.8	0	1.7	85.49	47.89
+WildBoar	hooves	36.85	0	0.85	10.69	10.07
+Ibex	hooves	60	0	1	17.4	14.51
+Deer	hooves	103.7	0	1.2	30.07	21.87
+Gazelle	hooves	20.58	0	0.7	5.968	6.504
+Chinchilla	pads	2.572	0	0.35	0.2984	0.9571
+Sheep	hooves	25.31	0	0.75	7.341	7.596
+Alpaca	hooves	60	1	1	17.4	14.51
+Megasloth	pads	3840	0	4	239.9	229.8
+Capybara	pads	25.31	0	0.75	2.936	5.317
+Squirrel	pads	0.48	0	0.2	0.05568	0.24
+Rat	pads	0.48	0	0.2	0.05568	0.24
+Boomrat	pads	0.48	0	0.2	0.05568	0.24
+Raccoon	pads	3.84	0	0.4	0.4454	1.292
+Iguana	crawler	3.84	0	0.4	0.6682	1.92
+Warg	paws	164.6	0	1.4	28.65	30.94
+Wolf_Timber	paws	36.85	0	0.85	6.411	10.07
+Wolf_Arctic	paws	36.85	0	0.85	6.411	10.07
+Fox_Fennec	paws	9.983	0	0.55	1.737	3.78
+Fox_Red	paws	9.983	0	0.55	1.737	3.78
+Fox_Arctic	paws	9.983	0	0.55	1.737	3.78
+Human	people	60	0	1	35	14.51
+Mech_CentipedeBlaster	droid and mech	375.4	0	3	108.9	86.11
+Mech_CentipedeGunner	droid and mech	375.4	0	3	108.9	86.11
+Mech_CentipedeBurner	droid and mech	375.4	0	3	108.9	86.11
+Mech_Lancer	droid and mech	90	0	1	26.1	29.5
+Mech_Scyther	droid and mech	90	0	1	26.1	29.5
+Mech_Pikeman	droid and mech	90	0	1	26.1	29.5
+Mech_Termite	droid and mech	165.8	0	1.6	48.08	46.65
+Dryad_Basic	pads	17.8	0	0.667	2.065	4.084
+Dryad_Woodmaker	pads	17.8	0	0.667	2.065	4.084
+Dryad_Berrymaker	pads	17.8	0	0.667	2.065	4.084
+Dryad_Medicinemaker	pads	17.8	0	0.667	2.065	4.084
+Dryad_Gaumaker	pads	17.8	0	0.667	2.065	4.084
+Dryad_Carrier	pads	17.8	0	0.667	2.065	4.084
+Dryad_Clawer	pads	17.8	0	0.667	2.065	4.084
+Dryad_Barkskin	pads	16.48	0	0.65	1.911	3.853
+WasteRat	pads	1.62	0	0.3	0.1879	0.6766
+Toxalope	hooves	164.6	0	1.4	47.75	30.94
+Mech_Tunneler	droid and mech	458.7	0	3.5	133	100.1
+Mech_Militor	droid and mech	56.61	0	0.7	16.42	20.84
+Mech_Lifter	droid and mech	56.61	0	0.7	16.42	20.84
+Mech_Constructoid	droid and mech	56.61	0	0.7	16.42	20.84
+Mech_Fabricor	droid and mech	56.61	0	0.7	16.42	20.84
+Mech_Agrihand	droid and mech	56.61	0	0.7	16.42	20.84
+Mech_Cleansweeper	droid and mech	18.81	0	0.3	5.456	9.121
+Mech_WarUrchin	droid and mech	56.61	0	0.7	16.42	20.84
+Mech_Paramedic	droid and mech	56.61	0	0.7	16.42	20.84
+Mech_Legionary	droid and mech	90	0	1	26.1	29.5
+Mech_Tesseron	droid and mech	90	0	1	26.1	29.5
+Mech_Scorcher	droid and mech	90	0	1	26.1	29.5
+Mech_Apocriton	droid and mech	90	0	1	26.1	29.5
+Mech_Centurion	droid and mech	475.8	0	3.6	138	102.9
+Mech_Warqueen	droid and mech	545.7	0	4	158.2	114
+Mech_Diabolus	droid and mech	545.7	0	4	158.2	114
+Nociosphere	floater	2799	0	3.6	0	0
+Metalhorror	floater	79.86	0	1.1	0	0
+Revenant	people	60	0	1	35	14.51
+Sightstealer	people	30.72	0	0.8	28	8.783
+CreepJoiner	people	60	0	1	35	14.51
+Noctol	swimmer	60	0	1	0	7.255
+FleshmassNucleus	floater	60	0	1	0	0
+Gorehulk	floater	480	0	2	0	0
+Devourer	ape	3840	0	4	179.9	328.3
+Chimera	pads	596.3	0	2.15	69.17	56.86
+Bulbfreak	floater	2572	0	3.5	0	0
+Toughspike	floater	60	0	1	0	0
+Trispike	floater	60	0	1	0	0
+Fingerspike	paws	12.96	0	0.6	2.255	4.598
+Dreadmeld	floater	7500	0	5	0	0
+BogHound	paws	36.85	0	0.85	6.411	10.07
+MonitorLizard	crawler	12.96	0	0.6	2.255	5.057
+PrairieDog	paws	0.48	0	0.2	0.08352	0.24
+Porcupine	pads	2.572	0	0.35	0.2984	0.9571
+Mastodon	hooves	5468	1	4.5	759.1	428
+Cat_Scimitar	pads	131.8	0	1.3	15.29	18.33
+Wolverine	pads	20.58	0	0.7	2.387	4.553
+Wolf_Great	paws	202.5	0	1.5	35.23	36.13
+Moose	hooves	937.5	0	2.5	234.3	114
+AlphaThrumbo	hooves	7500	0	5	937.2	542.5
+Muskox	hooves	937.5	0	2.5	234.3	114
+Tiger	pads	164.6	0	1.4	19.1	21.66
+Mink	pads	2.572	0	0.35	0.2984	0.9571
+Gorilla	ape	480	0	2	41.76	69.03
+Badger	pads	12.96	0	0.6	1.503	3.218
+Panda	pads	202.5	0	1.5	23.49	25.29
+Hippo	hooves	1317	0	2.8	293.9	147.2
+Megavole	pads	30.72	0	0.8	3.564	6.148
+Armadillo	pads	3.84	0	0.4	0.4454	1.292
+Alligator	crawler	202.5	0	1.5	35.23	39.75
+Bullfrog	pads	0.48	0	0.2	0.05568	0.24
+ColossusToad	pads	30.72	0	0.8	3.564	6.148
+LavaSnail	floater	43.74	0	0.9	0	0
+Sparrow	flyer	0.1037	0	0.12	0	0.0369
+Crow	flyer	0.2025	0	0.15	0	0.06096
+Bluebird	flyer	0.2025	0	0.15	0	0.06096
+Quail	flyer	0.9375	0	0.25	0	0.1924
+Macaw	flyer	2.572	0	0.35	0	0.4102
+Flamingo	flyer	12.96	0	0.6	0	1.379
+Heron	flyer	12.96	0	0.6	0	1.379
+Swan	flyer	12.96	0	0.6	0	1.379
+Peacock	flyer	12.96	0	0.6	0	1.379
+Vulture	flyer	12.96	0	0.6	0	1.379
+Penguin	flyer	12.96	0	0.6	0	1.379
+Walrus	swimmer	480	0	2	0	34.51
+SeaLion	swimmer	103.7	0	1.2	0	10.93
+Seal	swimmer	30.72	0	0.8	0	4.391
+HermitCrab	insect and crab	0.48	0	0.2	0.4176	0.7763
+StoneCrab	insect and crab	1.62	0	0.3	1.286	1.933
+SeaTurtle	crawler	7.5	0	0.5	1.305	3.356
+Otter	pads	3.84	0	0.4	0.4454	1.292
+Larva	insect and crab	0.48	0	0.2	0.4176	0.7763
+HiveQueen	insect and crab	5468	0	4.5	379.6	855.9
+Locust	insect and crab	12.96	0	0.6	6.048	9.195
+Drone_Hunter	droid and mech	56.61	0	0.7	16.42	20.84
+Drone_Wasp	droid and mech	14.84	0	0.25	4.305	7.422
+Drone_Sentry	droid and mech	90	0	1	26.1	29.5
+Mech_Cyclops	droid and mech	90	0	1	26.1	29.5
+BS_Centaur	people	60	0	1	35	14.51
+BS_HumanFouramed	people	60	0	1	35	14.51
+BS_Naga	people	60	0	1	35	14.51
+BS_Marlith	people	60	0	1	35	14.51
+BS_UrbMech	people	60	0	1	35	14.51
+BS_SixArmedHuman	people	60	0	1	35	14.51
+BS_SpiderPersonRace	people	60	0	1	35	14.51
+BS_HumanoidWithTail	people	60	0	1	35	14.51
+BS_HumanoidWithWings	people	60	0	1	35	14.51
+BS_JustAHead	people	76.05	0	1.2	42	17.33
+PoisonDeer	hooves	43.74	0	0.9	12.68	11.45
+PoisonRat	pads	0.2025	0	0.15	0.02349	0.1012
+MutantCow	hooves	480	0	2	139.2	69.03
+PoisonButterfly	insect and crab	0.48	0	0.2	0.4176	0.7763
+AM_Dryad_Ocular	pads	17.8	0	0.667	2.065	4.084
+AM_Dryad_Spitter	pads	16.48	0	0.65	1.911	3.853
+AM_Dryad_Corruptor	pads	17.8	0	0.667	2.065	4.084
+AM_Dryad_Unstable	pads	16.48	0	0.65	1.911	3.853
+AM_Dryad_Tumorous	pads	17.8	0	0.667	2.065	4.084
+AA_Eyeling	floater	3.84	0	0.4	0	0
+AM_UnshackledDryad	pads	17.8	0	0.667	2.065	4.084
+IronScruff_Tardigrade	insect and crab	829.4	1	2.4	108	208.1
+IronScruff_Hydrazoa	insect and crab	60	0	1	13.53	29.02
+IronScruff_Flatworm	paws	25.31	0	0.75	4.404	7.596
+IronScruff_Jellybird	insect and crab	0.48	0	0.2	0.4176	0.7763
+Scuttlebug	serpent	0.48	0	0.2	0	0.2329
+VGE_Astronaut	droid and mech	90	0	1	26.1	29.5
+VGE_Astropede	droid and mech	375.4	0	3	108.9	86.11
+VGE_Hunter	droid and mech	90	0	1	26.1	29.5
+VFEP_Mech_Wardrone	droid and mech	14.84	0	0.25	4.305	7.422
+VFEP_Mech_Spidermine	droid and mech	14.84	0	0.25	4.305	7.422
+GR_EldritchBear	pads	2572	0	3.5	183.7	170.2
+GR_EldritchBoomalope	floater	2572	0	3.5	0	0
+GR_EldritchChicken	flyer	13.96	0	0.615	0	1.458
+GR_EldritchInsectoid	insect and crab	1018	0	2.57	123.8	242.7
+GR_EldritchMuffalo	hooves	1620	1	3	337.4	171.9
+GR_EldritchReptile	serpent	656.5	0	2.22	0	52.38
+GR_EldritchThrumbo	hooves	2.067e+04	0	7.01	1842	1160
+GR_EldritchWolf	paws	202.5	0	1.5	35.23	36.13
+GR_Cathulhu	pads	202.5	0	1.5	23.49	25.29
+GR_ArchotechCentipede	droid and mech	4422	0	20	658.9	547.5
+GR_Chickenbear	flyer	1.62	0	0.3	0	0.29
+GR_Chickenlope	flyer	0.3499	0	0.18	0	0.09187
+GR_Chickenffalo	flyer	0.48	1	0.2	0.0696	0.1164
+GR_Chickenwolf	paws	1.62	0	0.3	0.2819	0.81
+GR_Chickenrabbit	flyer	0.00384	0	0.04	0	0.00192
+GR_Chickencat	flyer	1.62	0	0.3	0	0.29
+GR_Turkeyman	flyer	12.96	0	0.6	0	1.379
+GR_Boomabear	hooves	937.5	0	2.5	234.3	114
+GR_Boomachicken	flyer	25.31	0	0.75	0	2.279
+GR_Boomffalo	hooves	683.4	0	2.25	189.8	89.97
+GR_Boomwolf	paws	202.5	0	1.5	35.23	36.13
+GR_Boomsquirrel	pads	131.8	0	1.3	15.29	18.33
+GR_Boomcat	pads	202.5	0	1.5	23.49	25.29
+GR_Booman	hooves	117.2	0	1.25	33.98	23.97
+GR_Wolfbear	paws	60	0	1	10.44	14.51
+GR_Wolfalope	paws	36.85	0	0.85	6.411	10.07
+GR_Wolfchicken	paws	16.48	0	0.65	2.867	5.505
+GR_Wolffalo	paws	202.5	1	1.5	35.23	36.13
+GR_Wolfbeaver	paws	36.85	0	0.85	6.411	10.07
+GR_Wolfcat	paws	60	0	1	10.44	14.51
+GR_Dogman	paws	25.31	0	0.75	4.404	7.596
+GR_Thrumbear	hooves	1.296e+04	0	6	1350	817.6
+GR_Thrumbalope	hooves	3840	0	4	599.8	328.3
+GR_Thrumbochicken	pads	1620	0	3	135	120.3
+GR_Thrumffalo	hooves	3.556e+04	1	8.4	2645	1743
+GR_Thrumwolf	paws	638.9	0	2.2	108.9	85.53
+GR_Thrumbocat	hooves	480	0	2	139.2	69.03
+GR_Thrumbospider	insect and crab	5468	0	4.5	379.6	855.9
+GR_Thrumbolizard	hooves	2572	0	3.5	459.2	243.1
+GR_Thrumborat	hooves	202.5	0	1.5	58.72	36.13
+GR_Thrumhorse	hooves	5468	1	4.5	759.1	428
+GR_Thrumboman	hooves	1.409e+04	0	6.17	1427	870.6
+GR_Bearhorse	hooves	2572	1	3.5	459.2	243.1
+GR_Boomhorse	hooves	480	1	2	139.2	69.03
+GR_Chickenhorse	hooves	60	1	1	17.4	14.51
+GR_Cathorse	pads	480	1	2	69.6	48.32
+GR_Molehorse	hooves	60	1	1	17.4	14.51
+GR_Wolfhorse	paws	1317	1	2.8	176.3	147.2
+GR_Muffalohorse	hooves	2358	1	3.4	433.4	227.8
+GR_Crocorse	hooves	1248	1	2.75	283.5	141.3
+GR_Spiderhorse	insect and crab	829.4	1	2.4	108	208.1
+GR_Hurseman	hooves	829.4	1	2.4	215.9	104
+GR_Fleshling	serpent	0.48	0	0.2	0	0.2329
+GR_AberrantFleshbeast	serpent	7500	0	5	0	325.5
+GR_FleshMonstrosity	serpent	7500	0	5	0	325.5
+GR_FleshGrowth	serpent	7500	0	5	0	325.5
+GR_FleshFlies	insect and crab	60	0	1	13.53	29.02
+GR_Catbear	pads	3.84	0	0.4	0.4454	1.292
+GR_Catalope	pads	0.9949	0	0.255	0.1154	0.4694
+GR_Catchicken	pads	0.9949	0	0.255	0.1154	0.4694
+GR_Catffalo	hooves	3.84	1	0.4	1.114	1.846
+GR_Catrabbit	pads	1.62	0	0.3	0.1879	0.6766
+GR_Catwolf	paws	3.84	0	0.4	0.6682	1.846
+GR_Catman	pads	0.9949	0	0.255	0.1154	0.4694
+GR_Manbear	ape	2.572	0	0.35	0.2238	1.286
+GR_Manalope	hooves	7.5	0	0.5	2.175	3.051
+GR_Manchicken	flyer	480	0	2	0	20.71
+GR_Manffalo	hooves	4105	1	4.09	627.1	345.2
+GR_Manwolf	paws	480	0	2	83.52	69.03
+GR_Mancat	pads	202.5	0	1.5	23.49	25.29
+GR_Mansquirrel	pads	1.62	0	0.3	0.1879	0.6766
+GR_Bearscarab	insect and crab	1620	0	3	168.7	343.8
+GR_Boombeetle	insect and crab	202.5	0	1.5	29.36	72.26
+GR_Chickenspider	insect and crab	202.5	0	1.5	29.36	72.26
+GR_Muffalopede	insect and crab	1275	1	2.77	143.8	287.3
+GR_Wolfscarab	paws	36.85	0	0.85	6.411	10.07
+GR_Spidercat	insect and crab	36.85	0	0.85	11.13	20.13
+GR_Manscarab	insect and crab	509.4	0	2.04	73.86	144.3
+GR_Mechabear	droid and mech	221.6	0	2	64.27	57.99
+GR_Mechalope	droid and mech	152.5	0	1.5	44.21	43.81
+GR_Mechachicken	droid and mech	61.92	0	0.75	17.96	22.29
+GR_Mechaspider	droid and mech	669.2	0	4.68	187.1	132.8
+GR_Mechamuffalo	droid and mech	2526	1	13	453.6	359.7
+GR_Mecharat	droid and mech	11.11	0	0.2	3.221	5.553
+GR_Mechaturtle	droid and mech	90	0	1	26.1	29.5
+GR_Mechawolf	droid and mech	152.5	0	1.5	44.21	43.81
+GR_Mechathrumbo	droid and mech	1796	0	10	361.4	278.5
+GR_Mechacat	droid and mech	126.6	0	1.3	36.71	38.1
+GR_Mechahorse	droid and mech	545.7	1	4	158.2	114
+GR_Mechamime	droid and mech	90	0	1	26.1	29.5
+GR_Muffalobear	hooves	937.5	1	2.5	234.3	114
+GR_Muffalope	hooves	480	1	2	139.2	69.03
+GR_Muffalochicken	flyer	349.9	1	1.8	50.74	16.34
+GR_Muffalowolf	paws	480	1	2	83.52	69.03
+GR_Muffalocat	hooves	379.9	1	1.85	110.2	57.92
+GR_Muffalorat	pads	30.72	1	0.8	4.454	6.148
+GR_Muffaloman	hooves	1572	1	2.97	330.7	168
+GR_ParagonBear	pads	1540	0	2.95	130.5	115.8
+GR_ParagonBoomalope	hooves	638.9	0	2.2	181.4	85.53
+GR_ParagonChicken	flyer	7.5	0	0.5	0	0.9152
+GR_ParagonMuffalo	hooves	937.5	1	2.5	234.3	114
+GR_ParagonWolf	paws	60	0	1	10.44	14.51
+GR_ParagonRat	pads	71.46	0	1.06	8.289	11.58
+GR_ParagonIguana	crawler	3.84	0	0.4	0.6682	1.92
+GR_ParagonHorse	hooves	1620	1	3	337.4	171.9
+GR_ParagonThrumbo	hooves	5468	0	4.5	759.1	428
+GR_ParagonHumanoid	ape	730	0	2.3	59.49	94.53
+GR_ParagonFeline	pads	349.9	0	1.8	40.59	38.12
+GR_ParagonInsectoid	insect and crab	937.5	0	2.5	117.1	228.1
+GR_Bearodile	pads	2572	0	3.5	183.7	170.2
+GR_Boomsnake	serpent	202.5	0	1.5	0	21.68
+GR_Chickenlizard	flyer	6.636	0	0.48	0	0.8348
+GR_Muffalokomodo	hooves	2572	1	3.5	459.2	243.1
+GR_Spidersnake	serpent	0.9375	0	0.25	0	0.3848
+GR_Wolfsnake	paws	60	0	1	10.44	14.51
+GR_Snakecat	crawler	202.5	0	1.5	35.23	39.75
+GR_Lizardman	crawler	202.5	0	1.5	35.23	39.75
+GR_Molebear	pads	948.8	0	2.51	94.47	80.55
+GR_Squirralope	pads	0.48	0	0.2	0.05568	0.24
+GR_Rabbitchicken	pads	0.06	0	0.1	0.00696	0.03
+GR_Ratffalo	pads	321.6	1	1.75	46.63	35.78
+GR_Beaverwolf	paws	43.74	0	0.9	7.611	11.45
+GR_Rabbitcat	pads	937.5	0	2.5	93.72	79.83
+GR_Moleman	pads	202.5	0	1.5	23.49	25.29
+GR_Bearalope	pads	202.5	0	1.5	23.49	25.29
+GR_Bearchicken	flyer	31.89	0	0.81	0	2.71
+GR_Bearffalo	pads	2400	1	3.42	219.2	161.6
+GR_Bearwolf	paws	60	0	1	10.44	14.51
+GR_Bearmole	pads	30.72	0	0.8	3.564	6.148
+GR_Bearcat	pads	321.6	0	1.75	37.3	35.78
+GR_Bearman	pads	1091	0	2.63	103.7	89.47
+BS_GluttonRace	people	67.91	0	1.1	38.5	15.92
+BS_InsectoidHumanoid_FourArmed	people	60	0	1	35	14.51
+RSW_DW_Race_JDSCIS_Pistoeka_Sotage_Droid	droid and mech	56.61	0	0.7	16.42	20.84
+RSW_DW_Race_JDSCIS_B1_Battle_Droid	droid and mech	56.61	0	0.7	16.42	20.84
+RSW_DW_Race_JDSCIS_B1_Security_Droid	droid and mech	56.61	0	0.7	16.42	20.84
+RSW_DW_Race_JDSCIS_B1_Commander_Droid	droid and mech	56.61	0	0.7	16.42	20.84
+RSW_DW_Race_JDSCIS_BX_Commando_Droid	droid and mech	56.61	0	0.7	16.42	20.84
+RSW_DW_Race_JDSCIS_IG-100_MagnaGuards	droid and mech	56.61	0	0.7	16.42	20.84
+RSW_DW_Race_JDSCIS_T1_Tactical_Droid	droid and mech	56.61	0	0.7	16.42	20.84
+RSW_DW_Race_JDSCIS_ST_Super_Tactical_Droid	droid and mech	56.61	0	0.7	16.42	20.84
+RSW_DW_Race_JDSCIS_B2_Super_Battle_Droid	droid and mech	183.5	0	1.73	53.22	50.34
+RSW_DW_Race_JDSCIS_B2_HA_Super_Battle_Droid	droid and mech	176.7	0	1.68	51.23	48.92
+RSW_DW_Race_JDSCIS_AQ_Battle_Droid	droid and mech	56.61	0	0.7	16.42	20.84
+RSW_DW_Race_JDSCIS_Droideka_Droid	droid and mech	56.61	0	0.7	16.42	20.84
+RSW_DW_Race_JDSCIS_Droideka_Sharpshooter_Droid	droid and mech	56.61	0	0.7	16.42	20.84
+RSW_DW_Race_JDSCIS_Demolition_Droid	droid and mech	122.8	0	1.27	35.61	37.24
+RSW_DW_Race_JDSCIS_DSD1_Dwarf_Spider_Droid	droid and mech	56.61	0	0.7	16.42	20.84
+RSW_DW_Race_JDSCIS_LR-57_Combat_Droid	droid and mech	101.9	0	1.1	29.54	32.37
+RSW_DW_Race_guy762_DroidRace_HKseries	droid and mech	114.1	0	1.2	33.08	35.24
+RSW_DW_Race_guy762_DroidRace_HK50series	droid and mech	114.1	0	1.2	33.08	35.24
+RSW_DW_Race_guy762_DroidRace_HK51series	droid and mech	114.1	0	1.2	33.08	35.24
+RSW_DW_Race_guy762_DroidRace_GE3PD	droid and mech	90	0	1	26.1	29.5
+RSW_DW_Race_guy762_DroidRace_GE3LD	droid and mech	90	0	1	26.1	29.5
+RSW_DW_Race_guy762_DroidRace_GOTO	droid and mech	120.3	0	1.25	34.88	36.67
+RSW_DW_Race_guy762_DroidRace_KM1MD	droid and mech	152.5	0	1.5	44.21	43.81
+RSW_DW_Race_guy762_DroidRace_KM1HMD	droid and mech	152.5	0	1.5	44.21	43.81
+RSW_DW_Race_guy762_DroidRace_KX12UPD	droid and mech	27.35	0	0.4	7.931	12.07
+RSW_DW_Race_guy762_DroidRace_KX12APD	droid and mech	27.35	0	0.4	7.931	12.07
+RSW_DW_Race_guy762_DroidRace_MPDMkI	droid and mech	36.55	0	0.5	10.6	15.01
+RSW_DW_Race_guy762_DroidRace_R8009UD	droid and mech	51.41	0	0.65	14.91	19.38
+RSW_DW_Race_guy762_DroidRace_T3series	droid and mech	51.41	0	0.65	14.91	19.38
+RSW_DW_Race_guy762_DroidRace_3Cseries	droid and mech	51.41	0	0.65	14.91	19.38
+RSW_DW_Race_guy762_DroidRace_ITseries	droid and mech	51.41	0	0.65	14.91	19.38
+RSW_DW_Race_guy762_DroidRace_DevWD	droid and mech	90	0	1	26.1	29.5
+RSW_DW_Race_guy762_DroidRace_DevAD	droid and mech	90	0	1	26.1	29.5
+RSW_DW_Race_guy762_DroidRace_SentWD	droid and mech	90	0	1	26.1	29.5
+RSW_DW_Race_guy762_DroidRace_ADMkI	droid and mech	152.5	0	1.5	44.21	43.81
+RSW_DW_Race_guy762_DroidRace_ADMkI_sf	droid and mech	152.5	0	1.5	44.21	43.81
+RSW_DW_Race_guy762_DroidRace_ADMkIV	droid and mech	296.2	0	2.5	85.89	72.08
+RSW_DW_Race_guy762_DroidRace_ADMkIV_sith	droid and mech	296.2	0	2.5	85.89	72.08
+RSW_DW_Race_OuterRim_BattleDroid	droid and mech	90	0	1	26.1	29.5
+RSW_DW_Race_OuterRim_BattleDroidAdvanced	droid and mech	90	0	1	26.1	29.5
+RSW_DW_Race_OuterRim_CommandoDroid	droid and mech	90	0	1	26.1	29.5
+RSW_DW_Race_OuterRim_HKDroid	droid and mech	90	0	1	26.1	29.5
+RSW_DW_Race_OuterRim_ImperialLaborDroid	droid and mech	90	0	1	26.1	29.5
+RSW_DW_Race_OuterRim_KXSecurityDroid	droid and mech	90	0	1	26.1	29.5
+RSW_DW_Race_OuterRim_MagnaGuardDroid	droid and mech	90	0	1	26.1	29.5
+RSW_DW_Race_OuterRim_ProtocolDroid	droid and mech	90	0	1	26.1	29.5
+RSW_DW_Race_OuterRim_SuperBattleDroid	droid and mech	90	0	1	26.1	29.5
+RSW_DW_Race_OuterRim_SuperTacticalDroid	droid and mech	90	0	1	26.1	29.5
+RSW_DW_Race_OuterRim_TacticalDroid	droid and mech	90	0	1	26.1	29.5
+RSW_DW_Race_OuterRim_AstromechDroid	droid and mech	61.92	0	0.75	17.96	22.29
+RSW_DW_Race_OuterRim_MuckrakerDroid	droid and mech	114.1	0	1.2	33.08	35.24
+RSW_DW_Race_OuterRim_DestroyerDroid	droid and mech	90	0	1	26.1	29.5
+RSW_DW_Race_OuterRim_DUMDroid	droid and mech	61.92	0	0.75	17.96	22.29
+RSW_DW_Race_OuterRim_FX7Droid	droid and mech	61.92	0	0.75	17.96	22.29
+RSW_DW_Race_OuterRim_GNKDroid	droid and mech	90	0	1	26.1	29.5
+RSW_DW_Race_OuterRim_MSEDroid	droid and mech	36.55	0	0.5	10.6	15.01
+RSW_DW_Race_OuterRim_SalvageAssistDroid	droid and mech	106.7	0	1.14	30.95	33.52
+RSW_DW_Race_Primitive_G2Unit	droid and mech	61.92	0	0.75	17.96	22.29
+RSW_DW_Race_Primitive_Junker	droid and mech	46.33	0	0.6	13.43	17.93
+RM_Colossia	pads	30.72	0	0.8	3.564	6.148
+RM_Gorrask	crawler	2.025e+05	0	15	5061	7068
+RM_GorraskCondenser	crawler	2.025e+05	0	15	5061	7068
+RM_Murrin	swimmer	0.2025	0	0.15	0	0.1012
+RM_Skarrin	swimmer	0.6389	0	0.22	0	0.2405
+RM_Karrek	swimmer	0.03072	0	0.08	0	0.01536
+RM_Vizhik	swimmer	0.2025	0	0.15	0	0.1012
+RM_Vhorrin	swimmer	25.31	0	0.75	0	3.798
+RM_Loomu	crawler	2.572	0	0.35	0.4476	1.286
+RM_Huldu	crawler	1.62	0	0.3	0.2819	0.81
+RM_Ivvol	crawler	3.84	0	0.4	0.6682	1.92
+RM_Sillik	ape	0.1011	0	0.119	0.008797	0.05055
+RM_Mirrik	insect and crab	0.0075	0	0.05	0.006525	0.03431
+RM_Ssurr	paws	1.194	0	0.271	0.2078	0.5971
+RM_Tirbak	hooves	2572	1	3.5	459.2	243.1
+RM_Burrak	crawler	638.9	0	2.2	108.9	94.09
+RM_Vhakk	pads	39.92	0	0.873	4.631	7.483
+RM_Vellak	hooves	245.8	1	1.6	71.27	41.78
+RM_Kirruk	flyer	0.73	0	0.23	0	0.1595
+RM_Ollathrix	insect and crab	2.541e+04	0	7.51	1057	2710
+RM_Quarrok	insect and crab	202.5	0	1.5	29.36	72.26
+RM_Vennick	insect and crab	0.1037	0	0.12	0.0902	0.246
+RM_Skennet	hooves	0.06946	0	0.105	0.02014	0.03473
+RM_Cravvet	crawler	7.5	0	0.5	1.305	3.356
+RM_Sivvern	flyer	0.07986	0	0.11	0	0.03034
+RM_Boilhide	hooves	20.58	0	0.7	5.968	6.504
+RM_Excretor	hooves	79.86	0	1.1	23.16	17.98
+RM_Frethik	insect and crab	1.966	0	0.32	1.501	2.235
+RM_Gravelgut	crawler	26.13	0	0.758	4.547	8.557
+RM_Grimewing	flyer	1.985	0	0.321	0	0.3376
+RM_Gripper	insect and crab	0.02239	0	0.072	0.01948	0.07793
+RM_Gristleswarm	insect and crab	1.62	0	0.3	1.286	1.933
+RM_SootGristleswarm	insect and crab	0.009448	0	0.054	0.00822	0.04079
+RM_Kroffa	hooves	60	0	1	17.4	14.51
+RM_Scabspinner	insect and crab	0.2322	0	0.157	0.202	0.4503
+RM_Scumslider	pads	2.572	0	0.35	0.2984	0.9571
+RM_Slagmole	crawler	25.82	0	0.755	4.493	8.481
+RM_Sloghog	hooves	5.468	0	0.45	1.586	2.407
+RM_Smolderback	crawler	31.53	0	0.807	5.487	9.853
+RM_Sootgrazer	hooves	2.079	0	0.326	0.6028	1.039
+RM_AncientServitor	droid and mech	29.05	0	0.419	8.424	12.63
+RM_Bileworm	serpent	3840	0	4	0	197
+RM_Chotrix	pads	43.74	0	0.9	5.074	8.014
+RM_ElectricGryllotalpa	insect and crab	0.1172	0	0.125	0.102	0.2696
+RM_ElectricTick	insect and crab	0.00384	0	0.04	0.003341	0.0192
+RM_JuggernautBeetle	insect and crab	1620	0	3	168.7	343.8
+RM_Korrum	crawler	3840	0	4	359.9	361.2
+RM_Rakeshank	hooves	0.9152	0	0.248	0.2654	0.4576
+RM_Rimclaw	crawler	739.6	0	2.31	120	105
+RM_Totchak	hooves	1.646e+05	0	14	7347	5501
+RM_Chatrak	hooves	1620	0	3	337.4	171.9
+RM_Tetchik	insect and crab	0.06	0	0.1	0.0522	0.1632
+RM_Pallbearer	pads	638.9	0	2.2	72.58	59.87
+RM_ScarRoach	insect and crab	0.9375	0	0.25	0.8156	1.283
+RM_Kethrel	pads	131.8	0	1.3	15.29	18.33
+RM_SumpMouse	pads	0.2025	0	0.15	0.02349	0.1012
+RM_Gulveth	hooves	202.5	0	1.5	58.72	36.13
+RM_Thrummel	pads	1.62	0	0.3	0.1879	0.6766
+RM_ThrummelWarden	pads	7.5	0	0.5	0.87	2.135
+RM_ThrummelBroodmother	paws	43.74	0	0.9	7.611	11.45
+RM_Dredgel	insect and crab	0.6744	0	0.224	0.5867	1.002
+RM_Skarrid	crawler	25.31	0	0.75	4.404	8.355
+RM_Skellarn	flyer	202.5	0	1.5	0	10.84
+RM_TarBeast	pads	4.374e+04	0	9	1215	1425
+RM_Agaripawn	pads	8.773e+04	0	11.35	1932	2402
+RM_Agaripod	pads	1.543e+05	0	13.7	2814	3668
+RM_MycoidColossus	hooves	1.543e+05	0	13.7	7036	5240
+RM_Chittik	pads	0.00384	0	0.04	0.0004454	0.00192
+RM_Dustveil	insect and crab	25.31	0	0.75	9.145	15.19
+RM_DustveilLarva	insect and crab	0.3053	0	0.172	0.2656	0.5529
+RM_Hwelgrue	serpent	3.072e+04	0	8	0	937.1
+RM_Shambles	hooves	245.8	0	1.6	71.27	41.78
+RM_Brogg	hooves	555.7	0	2.1	161.1	77.03
+RM_IllothLarvae	serpent	7.5	0	0.5	0	1.83
+RM_Brullith	biped beast	2.771e+04	0	7.73	1792	1157
+RM_ThozzikColonyQueen	insect and crab	424.7	0	1.92	61.58	125.9
+RM_ThozzikColony	insect and crab	1.966	0	0.32	1.501	2.235
+RM_Grellik	insect and crab	202.5	0	1.5	29.36	72.26
+RM_Skerrith	insect and crab	480	0	2	69.6	138.1
+RM_ThozzikQueen	insect and crab	871.6	0	2.44	111.6	215.9
+RM_Illoth	insect and crab	27.39	0	0.77	9.556	16.12
+RM_Thozzik	insect and crab	7.189	0	0.493	4.022	5.911
+RM_Bulloo	swimmer	0.48	0	0.2	0	0.1941
+RM_ColossalAerofleet	swimmer	480	0	2	0	34.51
+RM_Dhoggur	pads	5.468	0	0.45	0.6342	1.685
+RM_FleetFlier	flyer	0.1037	0	0.12	0	0.0369
+RM_Metallovore	serpent	480	0	2	0	41.42
+RM_Dhokkur	hooves	8.936e+04	0	11.42	4889	3479
+RM_Julmox	hooves	103.7	0	1.2	30.07	21.87
+RM_Jossur	flyer	245.8	0	1.6	0	12.53
+RM_Dhuvvox	insect and crab	0.01171	0	0.058	0.01018	0.04791
+RM_Ummisk	floater	30.72	0	0.8	0	0
+RM_Hesuun	hooves	2572	0	3.5	459.2	243.1
+RM_Fessk	serpent	43.74	0	0.9	0	6.869
+RM_Essarn	swimmer	0.00384	0	0.04	0	0.00192
+RM_Otheska	serpent	0.008436	0	0.052	0	0.004218
+RM_Orruhmu	serpent	3.986	0	0.405	0	1.139
+RM_Sallik	serpent	0.06	0	0.1	0	0.03
+RM_Karrud	swimmer	0.48	0	0.2	0	0.1941
+RM_Hessal	serpent	0.00384	0	0.04	0	0.00192
+RM_Oomal	swimmer	0.9375	0	0.25	0	0.3206
+RM_Maalu	serpent	0.2025	0	0.15	0	0.1012
+RM_Immu	serpent	0.03072	0	0.08	0	0.01536
+RM_Haarn	serpent	3.84	0	0.4	0	1.108
+RM_Nissik	serpent	0.03072	0	0.08	0	0.01536
+RM_Thollim	serpent	0.48	0	0.2	0	0.2329
+RM_Grusk	serpent	0.004135	0	0.041	0	0.002068
+RM_Corrik	serpent	0.1117	0	0.123	0	0.05583
+RM_Noohm	serpent	0.0735	0	0.107	0	0.03675
+RM_Shulla	swimmer	0.2025	0	0.15	0	0.1012
+RM_Eesh	swimmer	0.00384	0	0.04	0	0.00192
+RM_Doss	serpent	0.0075	0	0.05	0	0.00375
+RM_Muddal	serpent	0.2025	0	0.15	0	0.1012
+RM_Thuum	swimmer	0.48	0	0.2	0	0.1941
+RM_Karrash	serpent	1.62	0	0.3	0	0.5799
+RM_Ekkel	swimmer	0.06	0	0.1	0	0.03
+RM_Bladderboil	serpent	1.62	0	0.3	0	0.5799
+RM_ScaldWalker	hooves	7500	0	5	937.2	542.5
+RM_CrimsonOpee	insect and crab	1.509e+05	0	13.6	3467	1.031e+04
+RM_ShaleGorger	insect and crab	480	0	2	69.6	138.1
+RM_AbyssalColo	crawler	157.7	0	1.38	27.44	32.95
+RM_ThornbackColo	crawler	16.33	0	0.648	2.841	6.013
+RM_GrippingTerror	pads	4.8e+05	0	20	5998	8592
+RM_StormSando	pads	1.037e+05	0	12	2159	2722
+RM_SiltLamprey	swimmer	0.1288	0	0.129	0	0.0644
+RM_SiltLampreyJuv	swimmer	0.06	0	0.1	0	0.03
+RM_RustNipper	insect and crab	0.9375	0	0.25	0.8156	1.283
+RM_RustNipperJuv	insect and crab	0.1172	0	0.125	0.102	0.2696
+RM_Reefback	swimmer	1.966e+06	0	32	0	1.767e+04
+RM_Starmaw	swimmer	2.799e+06	0	36	0	2.303e+04
+RM_Lanternwhale	swimmer	3.84e+06	0	40	0	2.919e+04
+RM_CrimsonOpeeJuv	insect and crab	882.4	0	2.45	112.5	217.9
+RM_ShaleGorgerJuv	insect and crab	1.317	0	0.28	1.089	1.655
+RM_ThornbackColoJuv	crawler	0.03816	0	0.086	0.00664	0.01908
+RM_ReefbackJuv	swimmer	2.458e+05	0	16	0	3715
+RM_Heemin	swimmer	0.0075	0	0.05	0	0.00375
+RM_Oovanam	serpent	0.9375	0	0.25	0	0.3848
+RM_Hoolen	serpent	0.00384	0	0.04	0	0.00192
+RM_Vaunoom	serpent	79.86	0	1.1	0	10.79
+RM_Fessu	swimmer	0.01296	0	0.06	0	0.00648
+RM_Krellik	serpent	0.6389	0	0.22	0	0.2886
+RM_Oddu	floater	0.2025	0	0.15	0	0
+RM_Oovu	serpent	0.03072	0	0.08	0	0.01536
+RM_Iliss	swimmer	0.48	0	0.2	0	0.1941
+RM_Tarnn	floater	1.62	0	0.3	0	0
+RM_Zhiil	serpent	0.2025	0	0.15	0	0.1012
+RM_Vaulisk	swimmer	164.6	0	1.4	0	15.47
+RM_Noolim	swimmer	0.00384	0	0.04	0	0.00192
+RM_Loohn	serpent	30.03	0	0.794	0	5.181
+RM_Weloon	serpent	0.03189	0	0.081	0	0.01594
+RM_Lunoowa	serpent	0.06946	0	0.105	0	0.03473
+RM_Niim	swimmer	0.01296	0	0.06	0	0.00648
+RM_Pallu	serpent	0.2025	0	0.15	0	0.1012
+RM_Tikkarr	serpent	0.9375	0	0.25	0	0.3848
+RM_Nuudal	serpent	0.6216	0	0.218	0	0.2827
+RM_Aluun	serpent	0.2025	0	0.15	0	0.1012
+RM_Kellu	swimmer	2.572	0	0.35	0	0.6836
+RM_Murrol	swimmer	3.84	0	0.4	0	0.9232
+RM_Hollu	serpent	0.2025	0	0.15	0	0.1012
+RM_DancingSkresh	serpent	0.03951	0	0.087	0	0.01976
+RM_Oobo	serpent	5.468	0	0.45	0	1.444
+RM_Liiru	swimmer	0.06	0	0.1	0	0.03
+RM_Aurrok	hooves	3840	1	4	599.8	328.3
+RM_Drazzik	pads	638.9	0	2.2	72.58	59.87
+RM_Nizzek	flyer	0.48	0	0.2	0	0.1164
+RM_Guzzka	pads	9982	0	5.5	453.6	470.5
+RM_Ikee	ape	0.01111	0	0.057	0.0009667	0.005556
+RM_Muurrok	serpent	1.646e+05	0	14	0	3301
+RM_Oommok	hooves	2.799e+06	0	36	4.858e+04	4.606e+04
+RM_Qorrax	swimmer	103.7	0	1.2	0	10.93
+RM_Ruukka	pads	7500	0	5	374.9	379.7
+RM_Oorrik	pads	0.3499	0	0.18	0.04059	0.175
+RM_ShadeMite	pads	0.3499	0	0.18	0.04059	0.175
+RM_Siidda	pads	0.2025	0	0.15	0.02349	0.1012
+RM_Soorrak	flyer	5468	0	4.5	0	128.4
+RM_Gaanok	hooves	7500	0	5	937.2	542.5
+RM_LikkaLikka	insect and crab	0.1037	0	0.12	0.0902	0.246
+RM_Duumma	crawler	349.9	0	1.8	60.89	59.9
+RM_Veessa	insect and crab	0.2025	0	0.15	0.1762	0.4064
+RM_Loomma	crawler	0.9375	0	0.25	0.1631	0.4688
+RM_Vaalok	hooves	3840	1	4	599.8	328.3
+RM_Vekka	pads	480	0	2	55.68	48.32
+RM_Vozzik	crawler	7500	0	5	562.3	596.7
+RM_Zuurrik	insect and crab	0.1037	0	0.12	0.0902	0.246
+RM_Shivven	paws	30.72	0	0.8	5.345	8.783
+RM_TelluroxRace	hooves	1055	1	2.6	253.4	124.6
+RM_Zhissa	floater	16.48	0	0.65	0	0
+RM_Borehulk	droid and mech	924.4	0	6	232.1	169.3
+RM_CathedralRoach	droid and mech	7.641	0	0.15	2.216	3.821
+RM_CoolantEel	swimmer	0.48	0	0.2	0	0.1941
+RM_HullBolt	droid and mech	1.371	0	0.04	0.3975	0.6853
+RM_LivingBolt	droid and mech	1.371	0	0.04	0.3975	0.6853
+RM_Ashwallow	hooves	131.8	0	1.3	38.23	26.19
+RM_Emberscythe	insect and crab	501.9	0	2.03	72.78	142.8
+RM_FireHawk	flyer	1.433	0	0.288	0	0.2645
+RM_FurnaceBeast	hooves	4.374e+04	0	9	3036	2036
+RM_Flamefang	serpent	202.5	0	1.5	0	21.68
+RM_Sytheclaw	pads	60	0	1	6.96	10.16
+RM_Barbslinger	insect and crab	937.5	0	2.5	117.1	228.1
+RM_FireWasp	insect and crab	29.58	0	0.79	9.962	17.08
+RM_Ullai	hooves	349.9	0	1.8	101.5	54.46
+RM_Bozzuga	pads	43.74	0	0.9	5.074	8.014
+RM_DecayDrake	pads	398.7	0	1.88	46.25	42.04
+RM_Mantrap	floater	480	0	2	0	0
+RM_Liliana	paws	60	0	1	10.44	14.51
+RM_Karravel	insect and crab	0.05308	0	0.096	0.04618	0.1489
+RM_Karrimeth	insect and crab	0.00384	0	0.04	0.003341	0.0192
+RM_Karrolun	insect and crab	2.572	0	0.35	1.855	2.734
+RM_FeverSwarm	insect and crab	0.0075	0	0.05	0.006525	0.03431
+RM_Karrobel	insect and crab	7.5	0	0.5	4.146	6.101
+RM_Ondrukka	insect and crab	0.48	0	0.2	0.4176	0.7763
+RM_Sharpshrimp	pads	164.6	0	1.4	19.1	21.66
+RM_Siezer	pads	937.5	0	2.5	93.72	79.83
+RM_Thermadon	insect and crab	202.5	0	1.5	29.36	72.26
+RM_WardenMother	swimmer	3.072e+04	0	8	0	780.9
+RM_Bokka	crawler	3.84	0	0.4	0.6682	1.92
+RM_Vosska	pads	480	0	2	55.68	48.32
+RM_Khorrak	crawler	202.5	0	1.5	35.23	39.75
+RM_Ommok	ape	60	0	1	5.22	14.51
+RM_Ulgga	serpent	1.252e+05	0	12.78	0	2689
+RM_Dunejelly	insect and crab	16.48	0	0.65	7.067	11.01
+RM_TruffleMole	pads	0.00384	0	0.04	0.0004454	0.00192
+RM_Gulloth	swimmer	937.5	0	2.5	0	57.02
+RM_Oreclaw	pads	480	0	2	55.68	48.32
+RM_Chorn	hooves	3840	1	4	599.8	328.3
+RM_Gennok	hooves	2799	1	3.6	485.8	259
+RM_Tebbra	pads	0.6476	0	0.221	0.07513	0.3238
+RM_Dakkra	pads	245.8	0	1.6	28.51	29.25
+RM_Pirrik	flyer	0.06	0	0.1	0	0.02448
+RM_Skiralim	flyer	43.74	0	0.9	0	3.434
+RM_Vrekka	pads	7.5	0	0.5	0.87	2.135
+RM_Sippra	hooves	0.9375	0	0.25	0.2719	0.4688
+RM_Tazzok	pads	1.62	0	0.3	0.1879	0.6766
+RM_Gloomcast	hooves	8.294e+05	0	24	2.159e+04	1.85e+04
+RM_Harrok	pads	103.7	0	1.2	12.03	15.31
+RM_Mirrak	pads	60	0	1	6.96	10.16
+RM_Baseopsis	insect and crab	1620	0	3	168.7	343.8
+RM_Diplocaulus	pads	202.5	0	1.5	23.49	25.29
+RM_Holcorobeus	insect and crab	202.5	1	1.5	29.36	72.26
+RM_Platyhystrix	pads	202.5	0	1.5	23.49	25.29
+RM_Protosolpuga	insect and crab	15.95	0	0.643	6.923	10.74
+RM_Protovermes	pads	0.48	0	0.2	0.05568	0.24
+RM_Segnosaurus	pads	5468	0	4.5	303.6	299.6
+RM_Termitotron	insect and crab	1620	0	3	168.7	343.8
+RM_Chikka	pads	7.5	0	0.5	0.87	2.135
+RM_Durrok	pads	164.6	0	1.4	19.1	21.66
+RM_Fuzzrunner	pads	0.48	0	0.2	0.05568	0.24
+RM_Thornhold	pads	0.9152	0	0.248	0.1062	0.4409
+RM_Shokka	pads	16.55	0	0.651	1.92	3.867
+RM_Zellik	flyer	43.74	0	0.9	0	3.434
+RM_Fuzzviper	serpent	0.02531	0	0.075	0	0.01266
+RM_Surrik	serpent	7.5	0	0.5	0	1.83
+RM_Ribbonwhip	serpent	0.9375	0	0.25	0	0.3848
+RM_Vissler	crawler	0.2025	0	0.15	0.03523	0.1012
+RM_Dustflutter	insect and crab	0.2025	0	0.15	0.1762	0.4064
+RM_Shirrel	pads	3.532	0	0.389	0.4097	1.214
+RM_Crustweevil	insect and crab	0.0075	0	0.05	0.006525	0.03431
+RM_Rollbug	insect and crab	0.01296	0	0.06	0.01128	0.05171
+RM_Tikkit	insect and crab	0.00384	0	0.04	0.003341	0.0192
+RM_Mullgoth	pads	7.025e+04	0	10.54	1666	2033
+RM_Thunderstep	pads	6.966e+04	0	10.51	1656	2020
+RM_TunnelSnake	serpent	103.7	0	1.2	0	13.12
+RM_Vurra	serpent	12.96	0	0.6	0	2.759
+RM_Cleaver	insect and crab	5.802	0	0.459	3.442	5.033
+RM_Gembug	insect and crab	2.256	0	0.335	1.674	2.478
+RM_BloodropMoth	insect and crab	27.39	0	0.77	9.556	16.12
+RM_MossBeetleLarvae	serpent	0.09125	0	0.115	0	0.04563
+RM_FacetMothLarvae	serpent	0.3738	0	0.184	0	0.1869
+RM_Megapleura	insect and crab	829.4	0	2.4	108	208.1
+RM_Drifter	insect and crab	2.572	0	0.35	1.855	2.734
+RM_Candler	insect and crab	103.7	0	1.2	15.03	43.74
+RM_Galuush	insect and crab	1.296e+04	0	6	674.8	1635
+RM_Shoal	swimmer	0.48	0	0.2	0	0.1941
+RM_Slick	serpent	1.736	0	0.307	0	0.6108
+RM_Blinker	insect and crab	0.8089	0	0.238	0.7037	1.148
+RM_Knocker	insect and crab	12.96	0	0.6	6.048	9.195
+RM_Hush	serpent	245.8	0	1.6	0	25.07
+RM_Sipper	insect and crab	0.005111	0	0.044	0.004447	0.02556
+RM_Tapper	insect and crab	1.275	0	0.277	1.061	1.615
+RM_Pooler	serpent	1.604	0	0.299	0	0.5756
+RM_OrunGhal	droid and mech	1.026e+04	0	5.55	1155	1029
+RM_CanopySwinger	ape	0.03816	0	0.086	0.00332	0.01908
+RM_Dhollock	crawler	937.5	0	2.5	140.6	125.4
+RM_GreatboleGrub	insect and crab	5.468	0	0.45	3.294	4.813
+RM_Gristle	insect and crab	202.5	0	1.5	29.36	72.26
+RM_Illisk	swimmer	0.1037	0	0.12	0	0.05184
+RM_Krannock	paws	15.8	0	0.641	2.75	5.335
+RM_Saluksis	insect and crab	0.48	0	0.2	0.4176	0.7763
+RM_Skerrel	insect and crab	0.06	0	0.1	0.0522	0.1632
+RM_Sulleth	hooves	17.97	0	0.669	5.21	5.874
+RM_Thurrock	hooves	3.072e+04	0	8	2399	1562
+RM_Vurrak	crawler	379.9	0	1.85	66.1	63.71
+RM_Yammeth	flyer	1.62	0	0.3	0	0.29
+RM_Zrrik	pads	60	0	1	6.96	10.16
+RM_Dwommo	flyer	12.96	0	0.6	0	1.379
+RM_Fubbum	pads	43.74	0	0.9	5.074	8.014
+RM_GappoLesser	hooves	0.9375	0	0.25	0.2719	0.4688
+RM_Gappo	hooves	6.553	0	0.478	1.9	2.757
+RM_GappoGreater	hooves	1620	0	3	337.4	171.9
+RM_Gelatid	crawler	9.983	0	0.55	1.737	4.158
+RM_Oomb	floater	30.72	0	0.8	0	0
+RM_LesserOomb	floater	0.48	0	0.2	0	0
+RM_GreaterOomb	floater	202.5	0	1.5	0	0
+RM_Wuum	floater	7.5	0	0.5	0	0
+RM_Titanoslime	floater	3.846e+06	0	40.02	0	0
+RM_Chellow	flyer	0.1144	0	0.124	0	0.03972
+RM_Murrelith	flyer	0.1117	0	0.123	0	0.039
+RM_Skellick	flyer	0.6389	0	0.22	0	0.1443
+RM_Grolth	serpent	30.72	0	0.8	0	5.27
+RM_Brathek	serpent	8.006	0	0.511	0	1.922
+RM_Silloch	insect and crab	12.96	0	0.6	6.048	9.195
+RM_Kasselith	insect and crab	2.572	0	0.35	1.855	2.734
+RM_Thornbug	insect and crab	904.2	0	2.47	114.4	222
+RM_Vaulm	insect and crab	0.9375	0	0.25	0.8156	1.283
+RM_Ollareth	insect and crab	0.05822	0	0.099	0.05065	0.1596
+RM_Drommath	insect and crab	0.9375	0	0.25	0.8156	1.283
+RM_Sekkulaath_Juvenile	serpent	3.811	0	0.399	0	1.102
+RM_Irqit	pads	0.1037	0	0.12	0.01203	0.05184
+RM_Tarruq	ape	5.468	0	0.45	0.4757	2.407
+RM_Uttaqar	crawler	5468	0	4.5	455.5	470.8
+RM_Muttavaq	crawler	7500	0	5	562.3	596.7
+RM_TheUnfinished	pads	1.448	0	0.289	0.168	0.622
+RM_InfectedAerofleet	floater	0.48	0	0.2	0	0
+RM_OcularJelly	swimmer	7.5	0	0.5	0	1.525
+RM_BloodyMess	pads	0.3	0	0.171	0.0348	0.15
+RM_Gawpsack	pads	0.3271	0	0.176	0.03794	0.1636
+RM_Blisterfloat	flyer	4.445	0	0.42	0	0.6182
+RM_Scorchpod	crawler	0.2695	0	0.165	0.0469	0.1348
+RM_Bloodlurk	crawler	0.48	0	0.2	0.08352	0.24
+RM_Meltgut	hooves	3840	0	4	599.8	328.3
+RM_Sparkleech	flyer	0.04984	0	0.094	0	0.0213
+RM_SparkleechGrub	pads	0.00384	0	0.04	0.0004454	0.00192
+RM_Scaldhide	crawler	21.93	0	0.715	3.816	7.504
+RM_Doublemaw	pads	0.1258	0	0.128	0.0146	0.06291
+RM_Gnashling	pads	0.48	0	0.2	0.05568	0.24
+RM_ContagionIkee	pads	0.04672	0	0.092	0.00542	0.02336
+RM_Peeper	pads	0.6926	0	0.226	0.08034	0.3463
+RM_Eyestinger	crawler	937.5	0	2.5	140.6	125.4
+RM_Fleshsop	pads	0.8191	0	0.239	0.09502	0.4057
+RM_Skinflap	flyer	0.2025	0	0.15	0	0.06096
+RM_Gorekite	flyer	245.8	0	1.6	0	12.53
+RM_Danglemaw	serpent	7.366	0	0.497	0	1.806
+RM_Crispling	pads	3.84	0	0.4	0.4454	1.292
+RM_Sloshbelly	paws	12.96	0	0.6	2.255	4.598
+RM_Ogleknot	insect and crab	0.3738	0	0.184	0.3252	0.6435
+RM_BedBug	insect and crab	7.5	0	0.5	4.146	6.101
+RM_Suush	flyer	131.8	0	1.3	0	7.856
+RM_Vexxiss	hooves	5.613e+04	0	9.78	3586	2454
+RM_Zisska	hooves	60	0	1	17.4	14.51
+RM_Eskith	flyer	2.572	0	0.35	0	0.4102
+RM_CrystalMit	crawler	122.9	0	1.27	21.39	27.33
+RM_Garsulix	insect and crab	1.62	0	0.3	1.286	1.933
+RM_Radyak	hooves	937.5	0	2.5	234.3	114
+RM_Rhossak	pads	17.8	0	0.667	2.065	4.084
+RM_GalledRhossak	pads	17.8	0	0.667	2.065	4.084
+RM_SikkaSikka	flyer	305.3	0	1.72	0	14.75
+RM_Visceral	insect and crab	103.7	0	1.2	15.03	43.74
+RM_Dorrak	hooves	52.75	0	0.958	15.3	13.18
+RM_Krissek	pads	7.366	0	0.497	0.8544	2.107
+RM_Vekkit	pads	5.468	0	0.45	0.6342	1.685
+RM_Zhaaz	pads	638.9	0	2.2	72.58	59.87
+RM_Vrisk	flyer	1.018	0	0.257	0	0.2047
+RM_Dovvik	pads	12.96	0	0.6	1.503	3.218
+RM_Utikka	pads	0.1144	0	0.124	0.01327	0.0572
+RM_Vhaulk	hooves	5.964e+04	0	9.98	3734	2569
+RM_Murrek	pads	103.7	0	1.2	12.03	15.31
+RM_Ossivel	pads	2.572	0	0.35	0.2984	0.9571
+RM_Thunderbeast	hooves	25.31	0	0.75	7.341	7.596
+RM_Aveluthia	hooves	1317	1	2.8	293.9	147.2
+RM_Cindermare	pads	131.8	0	1.3	15.29	18.33
+RM_Drokattak	paws	1620	0	3	202.4	171.9
+RM_Durrgak	pads	103.7	0	1.2	12.03	15.31
+RM_Gharrek	serpent	12.96	0	0.6	0	2.759
+RM_Krizzak	flyer	1.62	0	0.3	0	0.29
+RM_Lirrith	pads	2.572	0	0.35	0.2984	0.9571
+RM_Moravatha	insect and crab	1.105e+04	1	5.69	606.8	1451
+RM_Nevarithia	hooves	202.5	0	1.5	58.72	36.13
+RM_Olumetha	hooves	937.5	0	2.5	234.3	114
+RM_Ossumatha	hooves	103.7	0	1.2	30.07	21.87
+RM_Sesserith	pads	60	0	1	6.96	10.16
+RM_Skarnix	pads	1.985	0	0.321	0.2302	0.7878
+RM_Summ	hooves	1.792e+05	0	14.4	7773	5861
+RM_Ysvaltha	paws	202.5	0	1.5	35.23	36.13
+SWPotF_RaceDef_ysalamir	crawler	3.84	0	0.4	0.6682	1.92
+RSW_Vozzik	crawler	7500	0	5	562.3	596.7
+RSW_Zhakka	insect and crab	147.6	0	1.35	21.41	57.01
+RSW_Zakkro	pads	9982	0	5.5	453.6	470.5
+RSW_Acklay	pads	1620	0	3	135	120.3
+RSW_Akk	paws	1620	0	3	202.4	171.9
+RSW_Anooba	paws	51.44	0	0.95	8.951	12.93
+RSW_Bantha	hooves	3840	1	4	599.8	328.3
+RSW_Behemoth	hooves	1.296e+04	1	6	1619	817.6
+RSW_Beldon	floater	1.296e+04	0	6	0	0
+RSW_Blarth	pads	0.1144	0	0.124	0.01327	0.0572
+RSW_Blixus	pads	3840	0	4	239.9	229.8
+RSW_Blurrg	biped beast	937.5	1	2.5	234.3	91.23
+RSW_Boarwolf	paws	480	0	2	83.52	69.03
+RSW_Bogwing	flyer	2.464	0	0.345	0	0.3971
+RSW_Bolotaur	crawler	1620	1	3	202.4	189.1
+RSW_Boma	pads	7189	0	4.93	364.4	367.9
+RSW_Borcatu	pads	3.84	0	0.4	0.4454	1.292
+RSW_Bordok	hooves	164.6	1	1.4	47.75	30.94
+RSW_Brezak	pads	1620	1	3	168.7	120.3
+RSW_Bursa	pads	4477	0	4.21	265.8	257.9
+RSW_CanCell	flyer	182.9	0	1.45	0	10.04
+RSW_Cannok	pads	210.7	0	1.52	24.44	26.06
+RSW_ChrysalideRancor	pads	3.072e+04	0	8	959.7	1093
+RSW_Clodhopper	hooves	7.5	0	0.5	2.175	3.051
+RSW_Convor	flyer	3.84	0	0.4	0	0.5539
+RSW_CorellianHound	paws	36.85	1	0.85	6.411	10.07
+RSW_Corinathoth	hooves	3840	0	4	599.8	328.3
+RSW_Dactillion	flyer	1620	1	3	168.7	51.56
+RSW_Dalgo	hooves	937.5	1	2.5	234.3	114
+RSW_Devourers	ape	937.5	0	2.5	70.29	114
+RSW_Dewback	crawler	1620	1	3	337.4	189.1
+RSW_Dianoga	pads	3.272e+04	0	8.17	1001	1146
+RSW_Dragonsnake	serpent	3840	0	4	0	197
+RSW_DragonsnakeAlbino	serpent	2.88e+04	0	7.83	0	892.9
+RSW_Drexl	pads	7500	0	5	374.9	379.7
+RSW_EnergySpider	insect and crab	1620	0	3	168.7	343.8
+RSW_Eopie	hooves	164.6	1	1.4	47.75	30.94
+RSW_Falumpaset	hooves	1620	1	3	337.4	171.9
+RSW_Fambaa	crawler	1.296e+04	1	6	809.7	899.3
+RSW_Fanback	swimmer	480	0	2	0	34.51
+RSW_FeralGrazer	hooves	480	0	2	139.2	69.03
+RSW_FeralNerf	hooves	60	0	1	17.4	14.51
+RSW_FrilledGorg	crawler	3.84	0	0.4	0.6682	1.92
+RSW_FrogDog	paws	10.76	0	0.564	1.873	4
+RSW_Gelagrub	insect and crab	829.4	1	2.4	108	208.1
+RSW_Gizka	crawler	0.3499	0	0.18	0.06089	0.175
+RSW_Gorg	crawler	0.5557	0	0.21	0.09668	0.2778
+RSW_Gornt	hooves	36.85	0	0.85	10.69	10.07
+RSW_GraniteSlug	serpent	0.48	0	0.2	0	0.2329
+RSW_Grank	pads	36.85	0	0.85	4.274	7.047
+RSW_Grazer	hooves	1248	0	2.75	283.5	141.3
+RSW_GreaterKraytDragon	pads	2.025e+05	0	15	3374	4498
+RSW_Gualaar	hooves	1620	1	3	337.4	171.9
+RSW_Gullipud	pads	3.84	0	0.4	0.4454	1.292
+RSW_Gundark	ape	1620	0	3	101.2	171.9
+RSW_Gutkurr	pads	480	0	2	55.68	48.32
+RSW_HarvesterBeetle	insect and crab	7500	1	5	468.6	1085
+RSW_Hawkbat	flyer	106.3	0	1.21	0	6.685
+RSW_Horax	pads	2.025e+05	0	15	3374	4498
+RSW_Hrumph	hooves	937.5	0	2.5	234.3	114
+RSW_Hssiss	pads	1248	0	2.75	113.4	98.92
+RSW_Igitz	pads	7.233	0	0.494	0.8391	2.078
+RSW_Insectomorph	insect and crab	480	0	2	69.6	138.1
+RSW_Iriaz	hooves	20.58	0	0.7	5.968	6.504
+RSW_IridonianReek	crawler	1620	0	3	202.4	189.1
+RSW_IthorianReek	crawler	5468	1	4.5	455.5	470.8
+RSW_Jakobeast	hooves	1.123e+04	0	5.72	1227	734.2
+RSW_Jamel	hooves	411.5	1	1.9	119.3	61.5
+RSW_Jerba	hooves	164.6	1	1.4	47.75	30.94
+RSW_Jimvu	crawler	480	0	2	83.52	75.93
+RSW_JungleRancor	pads	2.025e+05	0	15	3374	4498
+RSW_Kaadu	biped beast	202.5	1	1.5	58.72	28.91
+RSW_Katarn	pads	3840	0	4	239.9	229.8
+RSW_KellDragon	pads	3840	1	4	299.9	229.8
+RSW_Kinrath	insect and crab	103.7	0	1.2	15.03	43.74
+RSW_Klorslug	insect and crab	202.5	0	1.5	29.36	72.26
+RSW_KowakianMonkeyLizard	ape	2.572	0	0.35	0.2238	1.286
+RSW_Kreetle	insect and crab	0.48	0	0.2	0.4176	0.7763
+RSW_Krykna	insect and crab	125.8	0	1.28	18.25	50.58
+RSW_KwazelMaw	pads	3840	0	4	239.9	229.8
+RSW_Kwi	biped beast	1620	0	3	269.9	137.5
+RSW_Kybuck	hooves	60	1	1	17.4	14.51
+RSW_LavaFlea	pads	5541	1	4.52	382.9	302.6
+RSW_Leaftail	pads	0.48	0	0.2	0.05568	0.24
+RSW_LongtailGorg	crawler	4.445	0	0.42	0.7735	2.223
+RSW_Lothcat	pads	2.572	0	0.35	0.2984	0.9571
+RSW_LothWolf	paws	2572	0	3.5	275.5	243.1
+RSW_Lylek	pads	7500	0	5	374.9	379.7
+RSW_Maalraas	pads	480	0	2	55.68	48.32
+RSW_Manka	pads	1620	0	3	135	120.3
+RSW_MarshHaunt	pads	202.5	0	1.5	23.49	25.29
+RSW_Massiff	pads	36.85	0	0.85	4.274	7.047
+RSW_MastiffPhalone	pads	480	0	2	55.68	48.32
+RSW_Mastmot	hooves	1.296e+04	1	6	1350	817.6
+RSW_Mawvorr	pads	937.5	0	2.5	93.72	79.83
+RSW_Mott	pads	25.31	0	0.75	2.936	5.317
+RSW_Mudhorn	hooves	3840	1	4	599.8	328.3
+RSW_Narglatch	pads	3840	1	4	299.9	229.8
+RSW_Neebray	flyer	0.48	0	0.2	0	0.1164
+RSW_Nerf	hooves	480	1	2	139.2	69.03
+RSW_Nexu	pads	937.5	0	2.5	93.72	79.83
+RSW_Nuna	flyer	12.96	0	0.6	0	1.379
+RSW_Ollopom	hooves	12.96	0	0.6	3.758	4.598
+RSW_Orray	pads	480	1	2	69.6	48.32
+RSW_PaintedSpat	pads	202.5	0	1.5	23.49	25.29
+RSW_PekoPeko	flyer	3015	0	3.69	0	82.15
+RSW_Pikobis	swimmer	12.96	0	0.6	0	2.299
+RSW_Porg	swimmer	0.3499	0	0.18	0	0.1531
+RSW_Pufferpig	hooves	7.5	0	0.5	2.175	3.051
+RSW_Qormot	hooves	60	0	1	17.4	14.51
+RSW_Rancor	pads	1.296e+04	0	6	539.8	572.3
+RSW_Raxshir	pads	2572	0	3.5	183.7	170.2
+RSW_Reek	crawler	1620	1	3	202.4	189.1
+RSW_Rikknit	insect and crab	0.009983	0	0.055	0.008685	0.04251
+RSW_Roggwart	pads	7500	0	5	374.9	379.7
+RSW_Ronto	hooves	1.296e+04	1	6	1350	817.6
+RSW_Runyip	hooves	202.5	1	1.5	58.72	36.13
+RSW_SandStalker	pads	79.86	0	1.1	9.264	12.59
+RSW_Scavrat	pads	202.5	0	1.5	23.49	25.29
+RSW_ScrapNestBird	flyer	5.468	0	0.45	0	0.722
+RSW_Scurrier	pads	0.48	0	0.2	0.05568	0.24
+RSW_Shaak	hooves	1620	1	3	337.4	171.9
+RSW_ShadeWhale	swimmer	2.458e+05	0	16	0	3715
+RSW_Shiro	crawler	7.5	0	0.5	1.305	3.356
+RSW_ShiroTrap	pads	25.31	0	0.75	2.936	5.317
+RSW_Shyrack	pads	25.31	0	0.75	2.936	5.317
+RSW_Silooth	insect and crab	7.727e+04	0	10.88	2219	6239
+RSW_Skalder	hooves	3840	1	4	599.8	328.3
+RSW_Sketto	flyer	3.84	0	0.4	0	0.5539
+RSW_Snoruuk	floater	7.5	0	0.5	0	0
+RSW_Squall	pads	1.62	0	0.3	0.1879	0.6766
+RSW_Stintaril	crawler	0.006229	0	0.047	0.001084	0.003115
+RSW_Strill	pads	60	0	1	6.96	10.16
+RSW_Tach	ape	7.5	0	0.5	0.6525	3.051
+RSW_Taozin	insect and crab	1.543e+05	0	13.7	3518	1.048e+04
+RSW_TaozinGrub	insect and crab	0.06	0	0.1	0.0522	0.1632
+RSW_Tauntaun	biped beast	60	1	1	17.4	11.61
+RSW_TeeMuss	hooves	555.7	1	2.1	161.1	77.03
+RSW_TetnissCrab	insect and crab	0.1011	0	0.119	0.08797	0.2414
+RSW_Thranta	flyer	3840	1	4	299.9	98.5
+RSW_Tibidee	flyer	1.037e+05	0	12	0	1167
+RSW_Tooke	pads	0.06	0	0.1	0.00696	0.03
+RSW_Torton	pads	5.063e+04	0	9.45	1339	1590
+RSW_Tukata	paws	3840	0	4	359.9	328.3
+RSW_TunnelSnake	serpent	103.7	0	1.2	0	13.12
+RSW_TuskCat	pads	1620	1	3	168.7	120.3
+RSW_Urusai	flyer	25.31	0	0.75	0	2.279
+RSW_Uvak	flyer	1620	1	3	168.7	51.56
+RSW_Vapaad	pads	3840	0	4	239.9	229.8
+RSW_Varactyl	biped beast	1.887e+04	1	6.8	1387	866.8
+RSW_Veermok	ape	5111	0	4.4	217.7	406.9
+RSW_VentStalker	insect and crab	103.7	0	1.2	15.03	43.74
+RSW_Voorpak	pads	2.572	0	0.35	0.2984	0.9571
+RSW_Vornskyr	paws	480	0	2	83.52	69.03
+RSW_Vulptex	pads	9.983	0	0.55	1.158	2.646
+RSW_Wampa	ape	1.296e+04	0	6	404.9	817.6
+RSW_Warbird	flyer	7500	0	5	0	162.7
+RSW_WarWyrm	pads	6.834e+05	0	22.5	7591	1.12e+04
+RSW_Whisperbird	swimmer	96.1	0	1.17	0	10.33
+RSW_WompRat	pads	25.31	0	0.75	2.936	5.317
+RSW_Woolamander	ape	25.31	0	0.75	2.202	7.596
+RSW_Worrt	pads	49.36	0	0.937	5.726	8.774
+RSW_Wraid	crawler	1620	0	3	202.4	189.1
+RSW_WraidAlpha	crawler	2358	0	3.4	260	250.6
+RSW_Zakkeg	pads	3.308e+04	0	8.2	1008	1156
+RSW_Zeer	hooves	5468	0	4.5	759.1	428
+RSW_PodWorm	serpent	3840	0	4	0	197
+RSW_AaroxisDendoria	insect and crab	60	0	1	13.53	29.02
+RSW_BloodletterPetrel	flyer	1.966	0	0.32	0	0.3353
+RSW_SandPillar	serpent	30.72	0	0.8	0	5.27
+RSW_FoundryBeetle	insect and crab	829.4	1	2.4	108	208.1
+RSW_Diggerpede	insect and crab	202.5	0	1.5	29.36	72.26
+RSW_MossBeetle	insect and crab	5.468	0	0.45	3.294	4.813
+RSW_Creature_Mantrap	floater	103.7	0	1.2	0	0
+RSW_Screecher	flyer	60	0	1	0	4.353
+RSW_BunkerBug	insect and crab	3840	0	4	299.9	656.7
+RSW_Maligoat	hooves	60	0	1	17.4	14.51
+RSW_MegaphoridLarva	serpent	0.4115	0	0.19	0	0.2058
+RSW_MutagenicNorphea	insect and crab	1.966	0	0.32	1.501	2.235
+RSW_SandLeaper	biped beast	2.098	0	0.327	0.4867	0.9387
+RSW_Sacapillar	serpent	829.4	1	2.4	108	62.42
+RSW_CrestedDragon	crawler	1.822	0	0.312	0.3171	0.9111
+RSW_CaveLemming	pads	60	0	1	6.96	10.16
+RSW_Maguana	crawler	555.7	0	2.1	96.68	84.74
+RSW_Moornak	pads	7.5	0	0.5	0.87	2.135
+RSW_Onnik	hooves	79.86	0	1.1	23.16	17.98
+RSW_ColoClawFish	crawler	1620	0	3	202.4	189.1
+RSW_AbyssalColo	crawler	157.7	0	1.38	27.44	32.95
+RSW_ThornbackColo	crawler	16.33	0	0.648	2.841	6.013
+RSW_Reefback	swimmer	1.966e+06	0	32	0	1.767e+04
+RSW_Starmaw	swimmer	2.799e+06	0	36	0	2.303e+04
+RSW_Lanternwhale	swimmer	3.84e+06	0	40	0	2.919e+04
+RSW_MeeJuv	swimmer	0.00384	0	0.04	0	0.00192
+RSW_FaaJuv	serpent	0.00384	0	0.04	0	0.00192
+RSW_LaaJuv	swimmer	0.48	0	0.2	0	0.1941
+RSW_YobshrimpJuv	insect and crab	0.06	0	0.1	0.0522	0.1632
+RSW_SiltLampreyJuv	serpent	0.06	0	0.1	0	0.03
+RSW_RustNipperJuv	insect and crab	0.1172	0	0.125	0.102	0.2696
+RSW_OpeeSeaKillerJuv	insect and crab	20.58	0	0.7	8.106	13.01
+RSW_OpeeSeaKiller	insect and crab	7.558e+04	0	10.8	2186	6137
+RSW_CrimsonOpee	insect and crab	1.543e+05	0	13.7	3518	1.048e+04
+RSW_ShaleGorger	insect and crab	480	0	2	69.6	138.1
+RSW_SandoAquaMonster	pads	1.646e+05	0	14	2939	3851
+RSW_ElderSando	pads	4.8e+05	0	20	5998	8592
+RSW_StormSando	pads	1.037e+05	0	12	2159	2722
+RSW_Mee	swimmer	0.00384	0	0.04	0	0.00192
+RSW_Faa	serpent	0.00384	0	0.04	0	0.00192
+RSW_Laa	serpent	3.84	0	0.4	0	1.108
+RSW_Yobshrimp	swimmer	0.48	0	0.2	0	0.1941
+RSW_SiltLamprey	swimmer	0.1288	0	0.129	0	0.0644
+RSW_RustNipper	insect and crab	0.9375	0	0.25	0.8156	1.283
+RSW_Mynock	flyer	0.1037	0	0.12	0	0.0369
+RM_Skivvik	flyer	0.01171	0	0.058	0	0.005853
+RM_Rattagh	pads	1.181	0	0.27	0.137	0.5338
+RM_Gorrud	paws	25.31	0	0.75	4.404	7.596
+RM_Fethrik	insect and crab	202.5	0	1.5	29.36	72.26
+JOE_Landopus	swimmer	0.2025	0	0.15	0	0.1012
+JOE_Nautilant	pads	3.308e+04	0	8.2	1008	1156
+VAEWaste_Megatardi	insect and crab	480	1	2	69.6	138.1
+RUT_BrineBattery	crawler	5.468	0	0.45	0.9513	2.647
+RUT_EmperorVulture	flyer	164.6	0	1.4	0	9.281
+RUT_HorrorBulwark	insect and crab	1.43e+04	0	6.2	720.5	1760
+RUT_HorrorBroodLord	insect and crab	1.38e+05	0	13.2	3266	9639
+RUT_HorrorHarvester	insect and crab	1.38e+05	0	13.2	3266	9639
+RUT_HorrorProwler	insect and crab	1067	0	2.61	127.7	251.3
+RUT_Placeholder_GreentideGnawerRace	pads	1.62	0	0.3	0.1879	0.6766
+RUT_BurnerAscendant	pads	202.5	0	1.5	23.49	25.29
+RUT_VWake	serpent	79.86	0	1.1	0	10.79
+RUT_Radiothermal	pads	122.9	0	1.27	14.26	17.39
+RUT_SealedSleeper	pads	20.58	0	0.7	2.387	4.553
+RUT_Vhessk	hooves	1620	0	3	337.4	171.9
+G_CentaurFourArm	people	60	0	1	35	14.51
+G_CentaurFourArmWinged	people	60	0	1	35	14.51
+G_CentaurSixArm	people	60	0	1	35	14.51
+G_CentaurSixArmWinged	people	60	0	1	35	14.51
+G_CentaurWinged	people	60	0	1	35	14.51
+G_SnekFourArm	people	60	0	1	35	14.51
+G_SnekFourArmWinged	people	60	0	1	35	14.51
+G_SnekSixArm	people	60	0	1	35	14.51
+G_SnekSixArmWinged	people	60	0	1	35	14.51
+G_SnekWinged	people	60	0	1	35	14.51
+G_SpooderFourArm	people	60	0	1	35	14.51
+G_SpooderFourArmWinged	people	60	0	1	35	14.51
+G_SpooderSixArm	people	60	0	1	35	14.51
+G_SpooderSixArmWinged	people	60	0	1	35	14.51
+G_SpooderWinged	people	60	0	1	35	14.51
+G_FourArmTailed	people	60	0	1	35	14.51
+G_FourArmTailedWinged	people	60	0	1	35	14.51
+G_FourArmWinged	people	60	0	1	35	14.51
+G_SixArmTailed	people	60	0	1	35	14.51
+G_SixArmTailedWinged	people	60	0	1	35	14.51
+G_SixArmWinged	people	60	0	1	35	14.51
+G_TailedWinged	people	60	0	1	35	14.51
+M_MechaCentaurFourArm	people	60	0	1	35	14.51
+M_MechaCentaurFourArmWinged	people	60	0	1	35	14.51
+M_MechaCentaurSixArm	people	60	0	1	35	14.51
+M_MechaCentaurSixArmWinged	people	60	0	1	35	14.51
+M_MechaCentaurWinged	people	60	0	1	35	14.51
+M_MechaSnekFourArm	people	60	0	1	35	14.51
+M_MechaSnekFourArmWinged	people	60	0	1	35	14.51
+M_MechaSnekSixArm	people	60	0	1	35	14.51
+M_MechaSnekSixArmWinged	people	60	0	1	35	14.51
+M_MechaSnekWinged	people	60	0	1	35	14.51
+M_MechaSpooderFourArm	people	60	0	1	35	14.51
+M_MechaSpooderFourArmWinged	people	60	0	1	35	14.51
+M_MechaSpooderSixArm	people	60	0	1	35	14.51
+M_MechaSpooderSixArmWinged	people	60	0	1	35	14.51
+M_MechaSpooderWinged	people	60	0	1	35	14.51
+M_MechaFourArmTailed	people	60	0	1	35	14.51
+M_MechaFourArmTailedWinged	people	60	0	1	35	14.51
+M_MechaFourArmWinged	people	60	0	1	35	14.51
+M_MechaSixArmTailed	people	60	0	1	35	14.51
+M_MechaSixArmTailedWinged	people	60	0	1	35	14.51
+M_MechaSixArmWinged	people	60	0	1	35	14.51
+M_MechaTailedWinged	people	60	0	1	35	14.51
+M_MechaCentaur	people	60	0	1	35	14.51
+M_MechaSnek	people	60	0	1	35	14.51
+M_MechaSpooder	people	60	0	1	35	14.51
+M_MechaFourArm	people	60	0	1	35	14.51
+M_MechaSixArm	people	60	0	1	35	14.51
+M_MechaTailed	people	60	0	1	35	14.51
+M_MechaWinged	people	60	0	1	35	14.51
+Human/RSW_MandrakeJawa	people	34.27	0	0.65	22.75	9.534
+Human/RSW_RimMandrakeBothan	people	44.89	0	0.8	28	11.67
+Human/RSW_RimMandrakeCerean	people	92.92	0	1.4	49	20.14
+Human/RSW_RimMandrakeChadraFan	people	34.27	0	0.65	22.75	9.534
+Human/RSW_RimMandrakeDefel	people	44.89	0	0.8	28	11.67
+Human/RSW_RimMandrakeEwok	people	34.27	0	0.65	22.75	9.534
+Human/RSW_RimMandrakeFeeorin	people	124.2	0	1.75	61.25	25.04
+Human/RSW_RimMandrakeGamorrean	people	92.92	0	1.4	49	20.14
+Human/RSW_RimMandrakeGand	people	44.89	0	0.8	28	11.67
+Human/RSW_RimMandrakeGeonosianVariants	people	44.89	0	0.8	28	11.67
+Human/RSW_RimMandrakeGungan	people	92.92	0	1.4	49	20.14
+Human/RSW_RimMandrakeHerglic	people	124.2	0	1.75	61.25	25.04
+Human/RSW_RimMandrakeHutt	people	124.2	0	1.75	61.25	25.04
+Human/RSW_RimMandrakeIthorian	people	92.92	0	1.4	49	20.14
+Human/RSW_RimMandrakeJawa	people	34.27	0	0.65	22.75	9.534
+Human/RSW_RimMandrakeKaleesh	people	92.92	0	1.4	49	20.14
+Human/RSW_RimMandrakeKaminoan	people	124.2	0	1.75	61.25	25.04
+Human/RSW_RimMandrakeKelDor	people	92.92	0	1.4	49	20.14
+Human/RSW_RimMandrakeKlatoonian	people	92.92	0	1.4	49	20.14
+Human/RSW_RimMandrakeLasat	people	124.2	0	1.75	61.25	25.04
+Human/RSW_RimMandrakeMuun	people	92.92	0	1.4	49	20.14
+Human/RSW_RimMandrakeNagai	people	92.92	0	1.4	49	20.14
+Human/RSW_RimMandrakeNelvaanian	people	76.05	0	1.2	42	17.33
+Human/RSW_RimMandrakePyke	people	92.92	0	1.4	49	20.14
+Human/RSW_RimMandrakeRakata	people	92.92	0	1.4	49	20.14
+Human/RSW_RimMandrakeSelkath	people	44.89	0	0.8	28	11.67
+Human/RSW_RimMandrakeSithMassassi	people	124.2	0	1.75	61.25	25.04
+Human/RSW_RimMandrakeSnivvian	people	44.89	0	0.8	28	11.67
+Human/RSW_RimMandrakeSullustan	people	44.89	0	0.8	28	11.67
+Human/RSW_RimMandrakeTaung	people	92.92	0	1.4	49	20.14
+Human/RSW_RimMandrakeTogorian	people	92.92	0	1.4	49	20.14
+Human/RSW_RimMandrakeTrandoshan	people	92.92	0	1.4	49	20.14
+Human/RSW_RimMandrakeUgnaught	people	34.27	0	0.65	22.75	9.534
+Human/RSW_RimMandrakeWookiee	people	124.2	0	1.75	61.25	25.04
+Human/RSW_RimMandrakeYoderForceGremlin	people	18.23	0	0.4	14	5.939
+Human/RSW_Jawa_Xeno_Gamorrean	people	92.92	0	1.4	49	20.14

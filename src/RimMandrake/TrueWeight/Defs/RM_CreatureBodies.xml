@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What a creature is, in two words: its kind (droid, terrestrial, flier, sea creature, floater) and its build. With its size these give its mass, its pack and its pull.
+     density: the mass of its body against flesh of the same size (gas 0.1, a body that flies 0.5, stone 2.5). pack: only where the strength table has its own number.
+     Written by tools/make_data.py from creature_strength.csv and beasts.csv. A creature that is not named here is read by rule from its def. -->
+<Defs>
+  <RimMandrake.TrueWeight.RM_CreatureBodiesDef>
+    <defName>RM_CreatureBodies</defName>
+    <groups>
+      <li>
+        <kind>droid</kind><density>1</density><build>droid and mech</build>
+        <creatures><li>Drone_Hunter</li><li>Drone_Sentry</li><li>Drone_Wasp</li><li>GR_ArchotechCentipede</li><li>GR_Mechabear</li><li>GR_Mechacat</li><li>GR_Mechachicken</li><li>GR_Mechahorse</li><li>GR_Mechalope</li><li>GR_Mechamime</li><li>GR_Mechamuffalo</li><li>GR_Mecharat</li><li>GR_Mechaspider</li><li>GR_Mechathrumbo</li><li>GR_Mechaturtle</li><li>GR_Mechawolf</li><li>Mech_Agrihand</li><li>Mech_Apocriton</li><li>Mech_CentipedeBlaster</li><li>Mech_CentipedeBurner</li><li>Mech_CentipedeGunner</li><li>Mech_Centurion</li><li>Mech_Cleansweeper</li><li>Mech_Constructoid</li><li>Mech_Cyclops</li><li>Mech_Diabolus</li><li>Mech_Fabricor</li><li>Mech_Lancer</li><li>Mech_Legionary</li><li>Mech_Lifter</li><li>Mech_Militor</li><li>Mech_Paramedic</li><li>Mech_Pikeman</li><li>Mech_Scorcher</li><li>Mech_Scyther</li><li>Mech_Termite</li><li>Mech_Tesseron</li><li>Mech_Tunneler</li><li>Mech_WarUrchin</li><li>Mech_Warqueen</li><li>RM_AncientServitor</li><li>RM_Borehulk</li><li>RM_CathedralRoach</li><li>RM_HullBolt</li><li>RM_LivingBolt</li><li>RSW_DW_Race_JDSCIS_AQ_Battle_Droid</li><li>RSW_DW_Race_JDSCIS_B1_Battle_Droid</li><li>RSW_DW_Race_JDSCIS_B1_Commander_Droid</li><li>RSW_DW_Race_JDSCIS_B1_Security_Droid</li><li>RSW_DW_Race_JDSCIS_B2_HA_Super_Battle_Droid</li><li>RSW_DW_Race_JDSCIS_B2_Super_Battle_Droid</li><li>RSW_DW_Race_JDSCIS_BX_Commando_Droid</li><li>RSW_DW_Race_JDSCIS_DSD1_Dwarf_Spider_Droid</li><li>RSW_DW_Race_JDSCIS_Demolition_Droid</li><li>RSW_DW_Race_JDSCIS_Droideka_Droid</li><li>RSW_DW_Race_JDSCIS_Droideka_Sharpshooter_Droid</li><li>RSW_DW_Race_JDSCIS_IG-100_MagnaGuards</li><li>RSW_DW_Race_JDSCIS_LR-57_Combat_Droid</li><li>RSW_DW_Race_JDSCIS_Pistoeka_Sotage_Droid</li><li>RSW_DW_Race_JDSCIS_ST_Super_Tactical_Droid</li><li>RSW_DW_Race_JDSCIS_T1_Tactical_Droid</li><li>RSW_DW_Race_OuterRim_AstromechDroid</li><li>RSW_DW_Race_OuterRim_BattleDroid</li><li>RSW_DW_Race_OuterRim_BattleDroidAdvanced</li><li>RSW_DW_Race_OuterRim_CommandoDroid</li><li>RSW_DW_Race_OuterRim_DUMDroid</li><li>RSW_DW_Race_OuterRim_DestroyerDroid</li><li>RSW_DW_Race_OuterRim_FX7Droid</li><li>RSW_DW_Race_OuterRim_GNKDroid</li><li>RSW_DW_Race_OuterRim_HKDroid</li><li>RSW_DW_Race_OuterRim_ImperialLaborDroid</li><li>RSW_DW_Race_OuterRim_KXSecurityDroid</li><li>RSW_DW_Race_OuterRim_MSEDroid</li><li>RSW_DW_Race_OuterRim_MagnaGuardDroid</li><li>RSW_DW_Race_OuterRim_MuckrakerDroid</li><li>RSW_DW_Race_OuterRim_ProtocolDroid</li><li>RSW_DW_Race_OuterRim_SalvageAssistDroid</li><li>RSW_DW_Race_OuterRim_SuperBattleDroid</li><li>RSW_DW_Race_OuterRim_SuperTacticalDroid</li><li>RSW_DW_Race_OuterRim_TacticalDroid</li><li>RSW_DW_Race_Primitive_G2Unit</li><li>RSW_DW_Race_Primitive_Junker</li><li>RSW_DW_Race_guy762_DroidRace_3Cseries</li><li>RSW_DW_Race_guy762_DroidRace_ADMkI</li><li>RSW_DW_Race_guy762_DroidRace_ADMkIV</li><li>RSW_DW_Race_guy762_DroidRace_ADMkIV_sith</li><li>RSW_DW_Race_guy762_DroidRace_ADMkI_sf</li><li>RSW_DW_Race_guy762_DroidRace_DevAD</li><li>RSW_DW_Race_guy762_DroidRace_DevWD</li><li>RSW_DW_Race_guy762_DroidRace_GE3LD</li><li>RSW_DW_Race_guy762_DroidRace_GE3PD</li><li>RSW_DW_Race_guy762_DroidRace_GOTO</li><li>RSW_DW_Race_guy762_DroidRace_HK50series</li><li>RSW_DW_Race_guy762_DroidRace_HK51series</li><li>RSW_DW_Race_guy762_DroidRace_HKseries</li><li>RSW_DW_Race_guy762_DroidRace_ITseries</li><li>RSW_DW_Race_guy762_DroidRace_KM1HMD</li><li>RSW_DW_Race_guy762_DroidRace_KM1MD</li><li>RSW_DW_Race_guy762_DroidRace_KX12APD</li><li>RSW_DW_Race_guy762_DroidRace_KX12UPD</li><li>RSW_DW_Race_guy762_DroidRace_MPDMkI</li><li>RSW_DW_Race_guy762_DroidRace_R8009UD</li><li>RSW_DW_Race_guy762_DroidRace_SentWD</li><li>RSW_DW_Race_guy762_DroidRace_T3series</li><li>VFEP_Mech_Spidermine</li><li>VFEP_Mech_Wardrone</li><li>VGE_Astronaut</li><li>VGE_Astropede</li><li>VGE_Hunter</li></creatures>
+      </li>
+      <li>
+        <kind>flier</kind><density>0.05</density><build>insect and crab</build>
+        <creatures><li>RM_FeverSwarm</li></creatures>
+      </li>
+      <li>
+        <kind>flier</kind><density>0.5</density><build>flyer</build>
+        <creatures><li>Bluebird</li><li>Cassowary</li><li>Chicken</li><li>Crow</li><li>Duck</li><li>Flamingo</li><li>GR_Bearchicken</li><li>GR_Boomachicken</li><li>GR_Chickenbear</li><li>GR_Chickencat</li><li>GR_Chickenffalo</li><li>GR_Chickenlope</li><li>GR_Manchicken</li><li>GR_Muffalochicken</li><li>GR_ParagonChicken</li><li>GR_Turkeyman</li><li>Goose</li><li>Heron</li><li>Macaw</li><li>Peacock</li><li>Quail</li><li>RM_Chellow</li><li>RM_FireHawk</li><li>RM_FleetFlier</li><li>RM_Gorekite</li><li>RM_Grimewing</li><li>RM_Jossur</li><li>RM_Kirruk</li><li>RM_Krizzak</li><li>RM_Murrelith</li><li>RM_Pirrik</li><li>RM_Sivvern</li><li>RM_Skellarn</li><li>RM_Skellick</li><li>RM_Skinflap</li><li>RM_Skiralim</li><li>RM_Skivvik</li><li>RM_Soorrak</li><li>RM_Sparkleech</li><li>RM_Vrisk</li><li>RM_Yammeth</li><li>RM_Zellik</li><li>RSW_BloodletterPetrel</li><li>RSW_Bogwing</li><li>RSW_CanCell</li><li>RSW_Convor</li><li>RSW_Dactillion</li><li>RSW_Hawkbat</li><li>RSW_Mynock</li><li>RSW_Neebray</li><li>RSW_PekoPeko</li><li>RSW_ScrapNestBird</li><li>RSW_Screecher</li><li>RSW_Sketto</li><li>RSW_Thranta</li><li>RSW_Tibidee</li><li>RSW_Urusai</li><li>RSW_Uvak</li><li>Sparrow</li><li>Swan</li><li>Turkey</li><li>Vulture</li></creatures>
+      </li>
+      <li>
+        <kind>flier</kind><density>0.5</density><build>insect and crab</build>
+        <creatures><li>Locust</li><li>RM_BloodropMoth</li><li>RM_Dustflutter</li><li>RM_Dustveil</li><li>RM_FireWasp</li><li>RM_Illoth</li><li>RM_Mirrik</li><li>RM_Skerrel</li><li>RM_Thozzik</li><li>RM_ThozzikColony</li><li>RM_ThozzikColonyQueen</li><li>RM_ThozzikQueen</li></creatures>
+      </li>
+      <li>
+        <kind>flier</kind><density>0.5</density><build>pads</build>
+        <creatures><li>RM_Shirrel</li><li>RSW_Brezak</li><li>RSW_Drexl</li><li>RSW_Leaftail</li><li>RSW_Shyrack</li><li>RSW_Strill</li></creatures>
+      </li>
+      <li>
+        <kind>flier</kind><density>0.5</density><build>paws</build>
+        <creatures><li>RM_Krannock</li></creatures>
+      </li>
+      <li>
+        <kind>flier</kind><density>0.5</density><build>swimmer</build>
+        <creatures><li>RSW_Porg</li><li>RSW_Whisperbird</li></creatures>
+      </li>
+      <li>
+        <kind>floater</kind><density>0.05</density><build>floater</build>
+        <creatures><li>RSW_Beldon</li></creatures>
+      </li>
+      <li>
+        <kind>floater</kind><density>0.05</density><build>flyer</build>
+        <creatures><li>RM_Blisterfloat</li><li>RM_Dwommo</li><li>RM_Suush</li><li>RUT_EmperorVulture</li></creatures>
+      </li>
+      <li>
+        <kind>floater</kind><density>0.05</density><build>serpent</build>
+        <creatures><li>RSW_Sacapillar</li></creatures>
+      </li>
+      <li>
+        <kind>floater</kind><density>0.1</density><build>floater</build>
+        <creatures><li>RM_InfectedAerofleet</li></creatures>
+      </li>
+      <li>
+        <kind>floater</kind><density>0.1</density><build>insect and crab</build>
+        <creatures><li>RM_Drifter</li><li>RM_Galuush</li><li>RM_Garsulix</li></creatures>
+      </li>
+      <li>
+        <kind>floater</kind><density>0.1</density><build>pads</build>
+        <creatures><li>RM_Gawpsack</li></creatures>
+      </li>
+      <li>
+        <kind>floater</kind><density>0.1</density><build>serpent</build>
+        <creatures><li>RM_Bladderboil</li><li>RM_Corrik</li></creatures>
+      </li>
+      <li>
+        <kind>floater</kind><density>0.1</density><build>swimmer</build>
+        <creatures><li>RM_Bulloo</li><li>RM_ColossalAerofleet</li><li>RM_OcularJelly</li></creatures>
+      </li>
+      <li>
+        <kind>floater</kind><density>0.7</density><build>floater</build>
+        <creatures><li>RSW_Creature_Mantrap</li><li>RSW_Snoruuk</li></creatures>
+      </li>
+      <li>
+        <kind>floater</kind><density>1</density><build>floater</build>
+        <creatures><li>AA_Eyeling</li><li>Bulbfreak</li><li>Dreadmeld</li><li>GR_EldritchBoomalope</li><li>Gorehulk</li><li>LavaSnail</li><li>Metalhorror</li><li>RM_GreaterOomb</li><li>RM_LesserOomb</li><li>RM_Mantrap</li><li>RM_Oddu</li><li>RM_Oomb</li><li>RM_Titanoslime</li><li>RM_Wuum</li><li>RM_Zhissa</li><li>Toughspike</li><li>Trispike</li></creatures>
+      </li>
+      <li>
+        <kind>floater</kind><density>1.5</density><build>floater</build>
+        <creatures><li>FleshmassNucleus</li><li>Nociosphere</li></creatures>
+      </li>
+      <li>
+        <kind>floater</kind><density>2.5</density><build>floater</build>
+        <creatures><li>RM_Tarnn</li><li>RM_Ummisk</li></creatures>
+      </li>
+      <li>
+        <kind>sea creature</kind><density>0.1</density><build>swimmer</build>
+        <creatures><li>RM_Shoal</li></creatures>
+      </li>
+      <li>
+        <kind>sea creature</kind><density>1</density><build>swimmer</build>
+        <creatures><li>JOE_Landopus</li><li>Noctol</li><li>RM_CoolantEel</li><li>RM_Eesh</li><li>RM_Ekkel</li><li>RM_Essarn</li><li>RM_Gulloth</li><li>RM_Heemin</li><li>RM_Iliss</li><li>RM_Illisk</li><li>RM_Karrek</li><li>RM_Karrud</li><li>RM_Kellu</li><li>RM_Lanternwhale</li><li>RM_Liiru</li><li>RM_Murrin</li><li>RM_Murrol</li><li>RM_Niim</li><li>RM_Noolim</li><li>RM_Oomal</li><li>RM_Qorrax</li><li>RM_Reefback</li><li>RM_ReefbackJuv</li><li>RM_Shulla</li><li>RM_SiltLamprey</li><li>RM_SiltLampreyJuv</li><li>RM_Skarrin</li><li>RM_Starmaw</li><li>RM_Thuum</li><li>RM_Vaulisk</li><li>RM_Vhorrin</li><li>RM_Vizhik</li><li>RM_WardenMother</li><li>RSW_Fanback</li><li>RSW_LaaJuv</li><li>RSW_Lanternwhale</li><li>RSW_Mee</li><li>RSW_MeeJuv</li><li>RSW_Pikobis</li><li>RSW_Reefback</li><li>RSW_ShadeWhale</li><li>RSW_SiltLamprey</li><li>RSW_Starmaw</li><li>RSW_Yobshrimp</li><li>SeaLion</li><li>Seal</li><li>Walrus</li></creatures>
+      </li>
+      <li>
+        <kind>sea creature</kind><density>2.5</density><build>swimmer</build>
+        <creatures><li>RM_Fessu</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>0.1</density><build>insect and crab</build>
+        <creatures><li>GR_FleshFlies</li><li>RM_Zuurrik</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>0.7</density><build>pads</build>
+        <creatures><li>RM_Agaripawn</li><li>RM_Agaripod</li><li>RM_Durrok</li><li>RM_GalledRhossak</li><li>RM_Rhossak</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>1</density><build>ape</build>
+        <creatures><li>Devourer</li><li>GR_Manbear</li><li>GR_ParagonHumanoid</li><li>Gorilla</li><li>Monkey</li><li>RM_CanopySwinger</li><li>RM_Ikee</li><li>RM_Ommok</li><li>RM_Sillik</li><li>RM_Tarruq</li><li>RSW_Devourers</li><li>RSW_Gundark</li><li>RSW_KowakianMonkeyLizard</li><li>RSW_Tach</li><li>RSW_Veermok</li><li>RSW_Wampa</li><li>RSW_Woolamander</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>1</density><build>biped beast</build>
+        <creatures><li>Emu</li><li>Ostrich</li><li>RM_Brullith</li><li>RSW_Kwi</li><li>RSW_SandLeaper</li><li>RSW_Varactyl</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>1</density><build>biped beast</build><pack>1</pack>
+        <creatures><li>RSW_Blurrg</li><li>RSW_Kaadu</li><li>RSW_Tauntaun</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>1</density><build>crawler</build>
+        <creatures><li>Alligator</li><li>GR_Lizardman</li><li>GR_ParagonIguana</li><li>GR_Snakecat</li><li>Iguana</li><li>MonitorLizard</li><li>RM_AbyssalColo</li><li>RM_Bloodlurk</li><li>RM_Bokka</li><li>RM_Burrak</li><li>RM_Cravvet</li><li>RM_Dhollock</li><li>RM_Duumma</li><li>RM_Eyestinger</li><li>RM_Gelatid</li><li>RM_Gorrask</li><li>RM_GorraskCondenser</li><li>RM_Gravelgut</li><li>RM_Huldu</li><li>RM_Ivvol</li><li>RM_Khorrak</li><li>RM_Korrum</li><li>RM_Loomma</li><li>RM_Loomu</li><li>RM_Muttavaq</li><li>RM_Rimclaw</li><li>RM_Scaldhide</li><li>RM_Skarrid</li><li>RM_Slagmole</li><li>RM_Smolderback</li><li>RM_ThornbackColo</li><li>RM_ThornbackColoJuv</li><li>RM_Uttaqar</li><li>RM_Vissler</li><li>RM_Vozzik</li><li>RM_Vurrak</li><li>RSW_AbyssalColo</li><li>RSW_Bolotaur</li><li>RSW_ColoClawFish</li><li>RSW_CrestedDragon</li><li>RSW_Fambaa</li><li>RSW_FrilledGorg</li><li>RSW_Gizka</li><li>RSW_Gorg</li><li>RSW_IridonianReek</li><li>RSW_IthorianReek</li><li>RSW_Jimvu</li><li>RSW_LongtailGorg</li><li>RSW_Maguana</li><li>RSW_Reek</li><li>RSW_Shiro</li><li>RSW_Stintaril</li><li>RSW_ThornbackColo</li><li>RSW_Vozzik</li><li>RSW_Wraid</li><li>RSW_WraidAlpha</li><li>RUT_BrineBattery</li><li>SWPotF_RaceDef_ysalamir</li><li>SeaTurtle</li><li>Tortoise</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>1</density><build>crawler</build><pack>1</pack>
+        <creatures><li>RSW_Dewback</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>1</density><build>flyer</build>
+        <creatures><li>GR_Chickenlizard</li><li>GR_Chickenrabbit</li><li>GR_EldritchChicken</li><li>Penguin</li><li>RM_Eskith</li><li>RM_Nizzek</li><li>RM_SikkaSikka</li><li>RSW_Nuna</li><li>RSW_Warbird</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>1</density><build>hooves</build>
+        <creatures><li>Alpaca</li><li>AlphaThrumbo</li><li>Bison</li><li>Boomalope</li><li>Caribou</li><li>Cow</li><li>Deer</li><li>Donkey</li><li>Dromedary</li><li>Elephant</li><li>Elk</li><li>GR_Bearhorse</li><li>GR_Boomabear</li><li>GR_Booman</li><li>GR_Boomffalo</li><li>GR_Boomhorse</li><li>GR_Catffalo</li><li>GR_Chickenhorse</li><li>GR_Crocorse</li><li>GR_EldritchMuffalo</li><li>GR_EldritchThrumbo</li><li>GR_Hurseman</li><li>GR_Manalope</li><li>GR_Manffalo</li><li>GR_Molehorse</li><li>GR_Muffalobear</li><li>GR_Muffalocat</li><li>GR_Muffalohorse</li><li>GR_Muffalokomodo</li><li>GR_Muffaloman</li><li>GR_Muffalope</li><li>GR_ParagonBoomalope</li><li>GR_ParagonHorse</li><li>GR_ParagonMuffalo</li><li>GR_ParagonThrumbo</li><li>GR_Thrumbalope</li><li>GR_Thrumbear</li><li>GR_Thrumbocat</li><li>GR_Thrumbolizard</li><li>GR_Thrumboman</li><li>GR_Thrumborat</li><li>GR_Thrumffalo</li><li>GR_Thrumhorse</li><li>Gazelle</li><li>Goat</li><li>Hippo</li><li>Horse</li><li>Ibex</li><li>Mastodon</li><li>Moose</li><li>Muffalo</li><li>Muskox</li><li>MutantCow</li><li>Pig</li><li>PoisonDeer</li><li>RM_Ashwallow</li><li>RM_Aurrok</li><li>RM_Aveluthia</li><li>RM_Boilhide</li><li>RM_Brogg</li><li>RM_Chatrak</li><li>RM_Chorn</li><li>RM_Dhokkur</li><li>RM_Dorrak</li><li>RM_Excretor</li><li>RM_FurnaceBeast</li><li>RM_Gaanok</li><li>RM_Gappo</li><li>RM_GappoGreater</li><li>RM_GappoLesser</li><li>RM_Gennok</li><li>RM_Gloomcast</li><li>RM_Gulveth</li><li>RM_Hesuun</li><li>RM_Julmox</li><li>RM_Kroffa</li><li>RM_Meltgut</li><li>RM_MycoidColossus</li><li>RM_Nevarithia</li><li>RM_Olumetha</li><li>RM_Oommok</li><li>RM_Ossumatha</li><li>RM_Radyak</li><li>RM_Rakeshank</li><li>RM_ScaldWalker</li><li>RM_Shambles</li><li>RM_Sippra</li><li>RM_Skennet</li><li>RM_Sloghog</li><li>RM_Sootgrazer</li><li>RM_Sulleth</li><li>RM_Summ</li><li>RM_TelluroxRace</li><li>RM_Thunderbeast</li><li>RM_Thurrock</li><li>RM_Tirbak</li><li>RM_Totchak</li><li>RM_Ullai</li><li>RM_Vaalok</li><li>RM_Vellak</li><li>RM_Vexxiss</li><li>RM_Vhaulk</li><li>RM_Zisska</li><li>RSW_Bantha</li><li>RSW_Bordok</li><li>RSW_Clodhopper</li><li>RSW_Corinathoth</li><li>RSW_Dalgo</li><li>RSW_Eopie</li><li>RSW_Falumpaset</li><li>RSW_FeralGrazer</li><li>RSW_FeralNerf</li><li>RSW_Gornt</li><li>RSW_Grazer</li><li>RSW_Gualaar</li><li>RSW_Hrumph</li><li>RSW_Iriaz</li><li>RSW_Jakobeast</li><li>RSW_Jamel</li><li>RSW_Jerba</li><li>RSW_Kybuck</li><li>RSW_Maligoat</li><li>RSW_Mastmot</li><li>RSW_Mudhorn</li><li>RSW_Nerf</li><li>RSW_Ollopom</li><li>RSW_Onnik</li><li>RSW_Pufferpig</li><li>RSW_Qormot</li><li>RSW_Ronto</li><li>RSW_Runyip</li><li>RSW_Shaak</li><li>RSW_Skalder</li><li>RSW_TeeMuss</li><li>RSW_Zeer</li><li>RUT_Vhessk</li><li>Rhinoceros</li><li>Sheep</li><li>Thrumbo</li><li>Toxalope</li><li>WildBoar</li><li>Yak</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>1</density><build>hooves</build><pack>1.2</pack>
+        <creatures><li>RSW_Behemoth</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>1</density><build>insect and crab</build>
+        <creatures><li>GR_Bearscarab</li><li>GR_Boombeetle</li><li>GR_Chickenspider</li><li>GR_EldritchInsectoid</li><li>GR_Manscarab</li><li>GR_Muffalopede</li><li>GR_ParagonInsectoid</li><li>GR_Spidercat</li><li>GR_Spiderhorse</li><li>GR_Thrumbospider</li><li>HermitCrab</li><li>HiveQueen</li><li>IronScruff_Hydrazoa</li><li>IronScruff_Jellybird</li><li>IronScruff_Tardigrade</li><li>Larva</li><li>Megascarab</li><li>Megaspider</li><li>PoisonButterfly</li><li>RM_Barbslinger</li><li>RM_Baseopsis</li><li>RM_BedBug</li><li>RM_Blinker</li><li>RM_Candler</li><li>RM_CrimsonOpee</li><li>RM_CrimsonOpeeJuv</li><li>RM_Crustweevil</li><li>RM_Dhuvvox</li><li>RM_Dredgel</li><li>RM_Drommath</li><li>RM_Dunejelly</li><li>RM_DustveilLarva</li><li>RM_ElectricGryllotalpa</li><li>RM_ElectricTick</li><li>RM_Emberscythe</li><li>RM_Fethrik</li><li>RM_Frethik</li><li>RM_Gembug</li><li>RM_GreatboleGrub</li><li>RM_Grellik</li><li>RM_Gripper</li><li>RM_Gristle</li><li>RM_Gristleswarm</li><li>RM_Holcorobeus</li><li>RM_JuggernautBeetle</li><li>RM_Karravel</li><li>RM_Karrimeth</li><li>RM_Karrobel</li><li>RM_Karrolun</li><li>RM_Kasselith</li><li>RM_Knocker</li><li>RM_LikkaLikka</li><li>RM_Megapleura</li><li>RM_Moravatha</li><li>RM_Ogleknot</li><li>RM_Ollareth</li><li>RM_Ollathrix</li><li>RM_Ondrukka</li><li>RM_Protosolpuga</li><li>RM_Quarrok</li><li>RM_Rollbug</li><li>RM_RustNipper</li><li>RM_RustNipperJuv</li><li>RM_Saluksis</li><li>RM_Scabspinner</li><li>RM_ScarRoach</li><li>RM_ShaleGorger</li><li>RM_ShaleGorgerJuv</li><li>RM_Silloch</li><li>RM_Sipper</li><li>RM_Skerrith</li><li>RM_SootGristleswarm</li><li>RM_Tapper</li><li>RM_Termitotron</li><li>RM_Tetchik</li><li>RM_Thermadon</li><li>RM_Thornbug</li><li>RM_Tikkit</li><li>RM_Vaulm</li><li>RM_Veessa</li><li>RM_Vennick</li><li>RM_Visceral</li><li>RSW_AaroxisDendoria</li><li>RSW_BunkerBug</li><li>RSW_CrimsonOpee</li><li>RSW_Diggerpede</li><li>RSW_EnergySpider</li><li>RSW_FoundryBeetle</li><li>RSW_Gelagrub</li><li>RSW_HarvesterBeetle</li><li>RSW_Insectomorph</li><li>RSW_Kinrath</li><li>RSW_Klorslug</li><li>RSW_Kreetle</li><li>RSW_Krykna</li><li>RSW_MossBeetle</li><li>RSW_MutagenicNorphea</li><li>RSW_OpeeSeaKiller</li><li>RSW_OpeeSeaKillerJuv</li><li>RSW_Rikknit</li><li>RSW_RustNipper</li><li>RSW_RustNipperJuv</li><li>RSW_ShaleGorger</li><li>RSW_Silooth</li><li>RSW_Taozin</li><li>RSW_TaozinGrub</li><li>RSW_TetnissCrab</li><li>RSW_VentStalker</li><li>RSW_YobshrimpJuv</li><li>RSW_Zhakka</li><li>RUT_HorrorBroodLord</li><li>RUT_HorrorBulwark</li><li>RUT_HorrorHarvester</li><li>RUT_HorrorProwler</li><li>Spelopede</li><li>StoneCrab</li><li>VAEWaste_Megatardi</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>1</density><build>pads</build>
+        <creatures><li>AM_Dryad_Corruptor</li><li>AM_Dryad_Ocular</li><li>AM_Dryad_Spitter</li><li>AM_Dryad_Tumorous</li><li>AM_Dryad_Unstable</li><li>AM_UnshackledDryad</li><li>Alphabeaver</li><li>Armadillo</li><li>Badger</li><li>Bear_Grizzly</li><li>Bear_Polar</li><li>Boomrat</li><li>Bullfrog</li><li>Capybara</li><li>Cat</li><li>Cat_Scimitar</li><li>Chimera</li><li>Chinchilla</li><li>ColossusToad</li><li>Cougar</li><li>Dryad_Barkskin</li><li>Dryad_Basic</li><li>Dryad_Berrymaker</li><li>Dryad_Carrier</li><li>Dryad_Clawer</li><li>Dryad_Gaumaker</li><li>Dryad_Medicinemaker</li><li>Dryad_Woodmaker</li><li>GR_Bearalope</li><li>GR_Bearcat</li><li>GR_Bearffalo</li><li>GR_Bearman</li><li>GR_Bearmole</li><li>GR_Bearodile</li><li>GR_Boomcat</li><li>GR_Boomsquirrel</li><li>GR_Catalope</li><li>GR_Catbear</li><li>GR_Catchicken</li><li>GR_Cathorse</li><li>GR_Cathulhu</li><li>GR_Catman</li><li>GR_Catrabbit</li><li>GR_EldritchBear</li><li>GR_Mancat</li><li>GR_Mansquirrel</li><li>GR_Molebear</li><li>GR_Moleman</li><li>GR_Muffalorat</li><li>GR_ParagonBear</li><li>GR_ParagonFeline</li><li>GR_ParagonRat</li><li>GR_Rabbitcat</li><li>GR_Rabbitchicken</li><li>GR_Ratffalo</li><li>GR_Squirralope</li><li>GR_Thrumbochicken</li><li>GuineaPig</li><li>Hare</li><li>JOE_Nautilant</li><li>Lynx</li><li>Megasloth</li><li>Megavole</li><li>Mink</li><li>Otter</li><li>Panda</li><li>Panther</li><li>PoisonRat</li><li>Porcupine</li><li>RM_BloodyMess</li><li>RM_Bozzuga</li><li>RM_Chikka</li><li>RM_Chittik</li><li>RM_Chotrix</li><li>RM_Cindermare</li><li>RM_Colossia</li><li>RM_ContagionIkee</li><li>RM_Crispling</li><li>RM_Dakkra</li><li>RM_DecayDrake</li><li>RM_Dhoggur</li><li>RM_Diplocaulus</li><li>RM_Doublemaw</li><li>RM_Dovvik</li><li>RM_Drazzik</li><li>RM_Durrgak</li><li>RM_Fleshsop</li><li>RM_Fubbum</li><li>RM_Fuzzrunner</li><li>RM_Gnashling</li><li>RM_GrippingTerror</li><li>RM_Guzzka</li><li>RM_Harrok</li><li>RM_Irqit</li><li>RM_Kethrel</li><li>RM_Krissek</li><li>RM_Lirrith</li><li>RM_Mirrak</li><li>RM_Mullgoth</li><li>RM_Murrek</li><li>RM_Oorrik</li><li>RM_Oreclaw</li><li>RM_Ossivel</li><li>RM_Pallbearer</li><li>RM_Peeper</li><li>RM_Platyhystrix</li><li>RM_Protovermes</li><li>RM_Rattagh</li><li>RM_Ruukka</li><li>RM_Scumslider</li><li>RM_Segnosaurus</li><li>RM_Sesserith</li><li>RM_ShadeMite</li><li>RM_Sharpshrimp</li><li>RM_Shokka</li><li>RM_Siezer</li><li>RM_Siidda</li><li>RM_Skarnix</li><li>RM_SparkleechGrub</li><li>RM_StormSando</li><li>RM_SumpMouse</li><li>RM_Sytheclaw</li><li>RM_TarBeast</li><li>RM_Tazzok</li><li>RM_Tebbra</li><li>RM_TheUnfinished</li><li>RM_Thornhold</li><li>RM_Thrummel</li><li>RM_ThrummelWarden</li><li>RM_Thunderstep</li><li>RM_TruffleMole</li><li>RM_Utikka</li><li>RM_Vekka</li><li>RM_Vekkit</li><li>RM_Vhakk</li><li>RM_Vosska</li><li>RM_Vrekka</li><li>RM_Zhaaz</li><li>RM_Zrrik</li><li>RSW_Acklay</li><li>RSW_Blarth</li><li>RSW_Blixus</li><li>RSW_Boma</li><li>RSW_Borcatu</li><li>RSW_Bursa</li><li>RSW_Cannok</li><li>RSW_CaveLemming</li><li>RSW_ChrysalideRancor</li><li>RSW_Dianoga</li><li>RSW_ElderSando</li><li>RSW_Grank</li><li>RSW_GreaterKraytDragon</li><li>RSW_Gullipud</li><li>RSW_Gutkurr</li><li>RSW_Horax</li><li>RSW_Hssiss</li><li>RSW_Igitz</li><li>RSW_JungleRancor</li><li>RSW_Katarn</li><li>RSW_KellDragon</li><li>RSW_KwazelMaw</li><li>RSW_LavaFlea</li><li>RSW_Lothcat</li><li>RSW_Lylek</li><li>RSW_Maalraas</li><li>RSW_Manka</li><li>RSW_MarshHaunt</li><li>RSW_Massiff</li><li>RSW_MastiffPhalone</li><li>RSW_Mawvorr</li><li>RSW_Moornak</li><li>RSW_Mott</li><li>RSW_Narglatch</li><li>RSW_Nexu</li><li>RSW_Orray</li><li>RSW_PaintedSpat</li><li>RSW_Rancor</li><li>RSW_Raxshir</li><li>RSW_Roggwart</li><li>RSW_SandStalker</li><li>RSW_SandoAquaMonster</li><li>RSW_Scavrat</li><li>RSW_Scurrier</li><li>RSW_ShiroTrap</li><li>RSW_Squall</li><li>RSW_StormSando</li><li>RSW_Tooke</li><li>RSW_Torton</li><li>RSW_TuskCat</li><li>RSW_Vapaad</li><li>RSW_Voorpak</li><li>RSW_Vulptex</li><li>RSW_WarWyrm</li><li>RSW_WompRat</li><li>RSW_Worrt</li><li>RSW_Zakkeg</li><li>RSW_Zakkro</li><li>RUT_BurnerAscendant</li><li>RUT_Placeholder_GreentideGnawerRace</li><li>RUT_Radiothermal</li><li>RUT_SealedSleeper</li><li>Raccoon</li><li>Rat</li><li>Snowhare</li><li>Squirrel</li><li>Tiger</li><li>WasteRat</li><li>Wolverine</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>1</density><build>paws</build>
+        <creatures><li>BogHound</li><li>Fingerspike</li><li>Fox_Arctic</li><li>Fox_Fennec</li><li>Fox_Red</li><li>GR_Bearwolf</li><li>GR_Beaverwolf</li><li>GR_Boomwolf</li><li>GR_Catwolf</li><li>GR_Chickenwolf</li><li>GR_Dogman</li><li>GR_EldritchWolf</li><li>GR_Manwolf</li><li>GR_Muffalowolf</li><li>GR_ParagonWolf</li><li>GR_Thrumwolf</li><li>GR_Wolfalope</li><li>GR_Wolfbear</li><li>GR_Wolfbeaver</li><li>GR_Wolfcat</li><li>GR_Wolfchicken</li><li>GR_Wolffalo</li><li>GR_Wolfhorse</li><li>GR_Wolfscarab</li><li>GR_Wolfsnake</li><li>Husky</li><li>IronScruff_Flatworm</li><li>LabradorRetriever</li><li>PrairieDog</li><li>RM_Drokattak</li><li>RM_Gorrud</li><li>RM_Liliana</li><li>RM_Shivven</li><li>RM_Sloshbelly</li><li>RM_Ssurr</li><li>RM_ThrummelBroodmother</li><li>RM_Ysvaltha</li><li>RSW_Akk</li><li>RSW_Anooba</li><li>RSW_Boarwolf</li><li>RSW_CorellianHound</li><li>RSW_FrogDog</li><li>RSW_LothWolf</li><li>RSW_Tukata</li><li>RSW_Vornskyr</li><li>Warg</li><li>Wolf_Arctic</li><li>Wolf_Great</li><li>Wolf_Timber</li><li>YorkshireTerrier</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>1</density><build>serpent</build>
+        <creatures><li>Cobra</li><li>GR_AberrantFleshbeast</li><li>GR_Boomsnake</li><li>GR_EldritchReptile</li><li>GR_FleshGrowth</li><li>GR_FleshMonstrosity</li><li>GR_Fleshling</li><li>GR_Spidersnake</li><li>RM_Aluun</li><li>RM_Bileworm</li><li>RM_Brathek</li><li>RM_DancingSkresh</li><li>RM_Danglemaw</li><li>RM_Doss</li><li>RM_FacetMothLarvae</li><li>RM_Fessk</li><li>RM_Flamefang</li><li>RM_Fuzzviper</li><li>RM_Gharrek</li><li>RM_Grolth</li><li>RM_Grusk</li><li>RM_Haarn</li><li>RM_Hessal</li><li>RM_Hollu</li><li>RM_Hoolen</li><li>RM_Hush</li><li>RM_Hwelgrue</li><li>RM_IllothLarvae</li><li>RM_Immu</li><li>RM_Karrash</li><li>RM_Krellik</li><li>RM_Loohn</li><li>RM_Lunoowa</li><li>RM_Maalu</li><li>RM_Metallovore</li><li>RM_MossBeetleLarvae</li><li>RM_Muddal</li><li>RM_Muurrok</li><li>RM_Nissik</li><li>RM_Noohm</li><li>RM_Nuudal</li><li>RM_Oobo</li><li>RM_Oovanam</li><li>RM_Oovu</li><li>RM_Orruhmu</li><li>RM_Otheska</li><li>RM_Pallu</li><li>RM_Pooler</li><li>RM_Ribbonwhip</li><li>RM_Sallik</li><li>RM_Sekkulaath_Juvenile</li><li>RM_Slick</li><li>RM_Surrik</li><li>RM_Thollim</li><li>RM_Tikkarr</li><li>RM_TunnelSnake</li><li>RM_Ulgga</li><li>RM_Vaunoom</li><li>RM_Vurra</li><li>RM_Weloon</li><li>RM_Zhiil</li><li>RSW_Dragonsnake</li><li>RSW_DragonsnakeAlbino</li><li>RSW_Faa</li><li>RSW_FaaJuv</li><li>RSW_GraniteSlug</li><li>RSW_Laa</li><li>RSW_MegaphoridLarva</li><li>RSW_PodWorm</li><li>RSW_SandPillar</li><li>RSW_SiltLampreyJuv</li><li>RSW_TunnelSnake</li><li>RUT_VWake</li><li>Scuttlebug</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>1.5</density><build>droid and mech</build>
+        <creatures><li>RM_OrunGhal</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>2.5</density><build>crawler</build>
+        <creatures><li>RM_CrystalMit</li><li>RM_Scorchpod</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>2.5</density><build>insect and crab</build>
+        <creatures><li>RM_Cleaver</li></creatures>
+      </li>
+    </groups>
+  </RimMandrake.TrueWeight.RM_CreatureBodiesDef>
+</Defs>

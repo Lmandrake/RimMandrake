@@ -1,0 +1,168 @@
+// Offline test of True Weight: the tables of the laws against the production kernel. Args: the mod folder. Exit 1 on a fault.
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Xml.Linq;
+
+namespace RimMandrake.TrueWeight.SelfTest
+{
+    internal static class Program
+    {
+        private static int faults, cases;
+        private static void Check(string name, bool ok, string detail = "")
+        {
+            cases++;
+            if (ok) return;
+            if (faults++ < 40) Console.WriteLine("FAIL " + name + " " + detail);
+        }
+        private static void Near(string name, double got, double want, double part = 0.01, double abs = 1e-4) =>
+            Check(name, Math.Abs(got - want) <= part * Math.Abs(want) + abs, "got " + got.ToString("0.####") + ", want " + want.ToString("0.####"));
+        private static float F(string s) => string.IsNullOrEmpty(s) ? 0f : float.Parse(s, CultureInfo.InvariantCulture);
+
+        /// <summary>Reads a def's XML into the kernel's own classes, as the game's loader does: by field name. An element with no field is a fault.</summary>
+        private static object Read(XElement e, Type t)
+        {
+            if (t == typeof(string)) return e.Value.Trim();
+            if (t == typeof(float)) return F(e.Value);
+            if (t == typeof(int)) return (int)F(e.Value);
+            if (t == typeof(bool)) return bool.Parse(e.Value);
+            if (t.IsGenericType)
+            {
+                var l = (IList)Activator.CreateInstance(t);
+                foreach (XElement li in e.Elements("li")) l.Add(Read(li, t.GetGenericArguments()[0]));
+                return l;
+            }
+            object o = Activator.CreateInstance(t);
+            foreach (XElement c in e.Elements())
+            {
+                FieldInfo f = t.GetField(c.Name.LocalName);
+                Check("field " + c.Name, f != null, "no such field on " + t.Name);
+                if (f != null) f.SetValue(o, Read(c, f.FieldType));
+            }
+            return o;
+        }
+        private static List<Dictionary<string, string>> Table(string path)
+        {
+            string[] lines = File.ReadAllLines(path); string[] h = lines[0].Split('\t');
+            return lines.Skip(1).Where(l => l.Length > 0).Select(l => { var p = l.Split('\t'); return h.Select((k, i) => (k, i)).ToDictionary(x => x.k, x => x.i < p.Length ? p[x.i] : ""); }).ToList();
+        }
+        private static List<string> Cut(string s) => s.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+
+        private static int Main(string[] a)
+        {
+            string mod = a[0];
+            var rules = (RM_MassRules)Read(XDocument.Load(Path.Combine(mod, "Defs", "RM_MassRules.xml")).Root.Elements().First().Element("rules"), typeof(RM_MassRules));
+            var law = (RM_StrengthLaw)Read(XDocument.Load(Path.Combine(mod, "Defs", "RM_StrengthLaw.xml")).Root.Elements().First().Element("law"), typeof(RM_StrengthLaw));
+            Masses(mod, rules); Strength(mod, rules, law); Wagons(law); Room();
+            Console.WriteLine((faults == 0 ? "PASS " : "FAIL ") + (cases - faults) + " of " + cases + " checks");
+            return faults == 0 ? 0 : 1;
+        }
+
+        private static void Masses(string mod, RM_MassRules rules)
+        {
+            var k = new RM_MassKernel(rules);
+            List<Dictionary<string, string>> t = Table(Path.Combine(mod, "tests", "things.tsv"));
+            foreach (var r in t.Where(x => x["category"] == "Item"))
+                k.AddGood(new RM_Good { name = r["defName"], mass = r["massAuthored"] == "" ? 1f : F(r["massAuthored"]), cats = Cut(r["stuffCats"]), hand = r["weapon"] == "1" || r["apparel"] == "1" });
+            Near("steel", k.UnitMass("Steel"), 5); Near("silver", k.UnitMass("Silver"), 0.008); Near("chemfuel", k.UnitMass("Chemfuel"), 0.8); Near("cloth", k.UnitMass("Cloth"), 0.026);
+            var mends = rules.exceptions.Where(e => e.kind == "mend").ToDictionary(e => e.defName, e => e.mendedMassKg);
+            int oneUnit = 0, seen = 0;
+            foreach (var r in t)
+            {
+                string kind = r["kind"];
+                float want = F(r["massAfter"]);
+                if (kind == "good" || kind == "stuff" || kind == "chunk") { Near("unit " + r["defName"], k.UnitMass(r["defName"]), want); continue; }
+                if (kind != "built") continue;
+                RM_ThingIn i = In(r);
+                if (mends.TryGetValue(r["defName"], out float m)) want = m;
+                string stuff = r["stuffUsed"] != "" ? r["stuffUsed"] : k.DefaultStuff(i);
+                float got = k.BuiltMass(i, stuff); seen++;
+                // the table adds the chosen stuff to the same good of the list before it takes a quarter; the game keeps two counts, so a thing may hold one unit more
+                float slack = i.costStuff > 0 && i.costList.Any(p => p.Key == stuff) ? k.UnitMass(stuff) + 0.01f : 0f;
+                if (slack > 0f && Math.Abs(got - want) > 0.01f * want) oneUnit++;
+                Near("built " + r["defName"], got, want, 0.01, slack + 1e-4);
+            }
+            Check("the table has built things", seen > 600, seen.ToString());
+            Console.WriteLine("masses: " + t.Count + " things read, " + seen + " built, " + oneUnit + " one unit off by the two counts");
+            // the page's own examples, and a wall of each stuff
+            RM_ThingIn wall = In(t.First(x => x["defName"] == "Wall")), bed = In(t.First(x => x["defName"] == "Bed")), turret = In(t.First(x => x["defName"] == "Turret_MiniTurret"));
+            Near("wall of wood", k.BuiltMass(wall, "WoodLog"), 80); Near("wall of steel", k.BuiltMass(wall, "Steel"), 100); Near("wall of granite", k.BuiltMass(wall, "BlocksGranite"), 500);
+            Near("wall of uranium", k.BuiltMass(wall, "Uranium"), 200); Near("gilded wall", k.BuiltMass(wall, "Gold"), 80);
+            Check("a granite wall takes 40", k.StuffCount(wall, "BlocksGranite") == 40); Check("a wood wall takes 20", k.StuffCount(wall, "WoodLog") == 20);
+            Near("bed of wood", k.BuiltMass(bed, "WoodLog"), 48); Near("bed of granite", k.BuiltMass(bed, "BlocksGranite"), 150); Near("a piano is mended down", k.BuiltMass(In(t.First(x => x["defName"] == "Piano")), null), 370);
+            Near("mini-turret", k.BuiltMass(turret, "Steel"), 127, 0.02, 5);
+            RM_ThingIn rifle = In(t.First(x => x["defName"] == "Gun_AssaultRifle"));
+            Check("a rifle takes 2 steel", k.CostList(rifle).First(p => p.Key == "Steel").Value == 2); Check("and its components", k.CostList(rifle).First(p => p.Key == "ComponentIndustrial").Value == 7);
+            RM_ThingIn plate = In(t.First(x => x["defName"] == "Apparel_PlateArmor"));
+            Check("plate armour takes 6 steel", k.StuffCount(plate, "Steel") == 6, k.StuffCount(plate, "Steel").ToString());
+        }
+
+        private static RM_ThingIn In(Dictionary<string, string> r) => new RM_ThingIn
+        {
+            name = r["defName"], thingClass = r["thingClass"], comps = Cut(r["comps"]), cellsX = (int)F(r["cellsX"]), cellsZ = (int)F(r["cellsZ"]), fill = F(r["fill"]),
+            impassable = r["passability"] == "Impassable", rockInPlace = r["naturalRock"] == "1", massAuthored = F(r["massAuthored"]), massToday = r["massAuthored"] == "" ? 1f : F(r["massAuthored"]),
+            costList = Cut(r["costList"]).Select(p => p.Split(':')).Select(p => new KeyValuePair<string, int>(p[0], (int)F(p[1]))).ToList(), costStuff = (int)F(r["costStuff"]), stuffCats = Cut(r["stuff"]),
+            kind = r["kind"] == "built" ? RM_ThingKind.Built : RM_ThingKind.Hand
+        };
+
+        private static void Strength(string mod, RM_MassRules rules, RM_StrengthLaw law)
+        {
+            Near("human", RM_StrengthKernel.BodyMass(rules, "people", 1, 1), 60); Near("jawa", RM_StrengthKernel.BodyMass(rules, "people", 1, 0.65f), 34.27);
+            Near("muffalo", RM_StrengthKernel.BodyMass(rules, "terrestrial", 1, 2.4f), 829.4); Near("lancer", RM_StrengthKernel.BodyMass(rules, "droid", 1, 1), 90);
+            Near("a flier is half", RM_StrengthKernel.BodyMass(rules, "flier", 0.5f, 2), 240); Near("a gas bag", RM_StrengthKernel.BodyMass(rules, "floater", 0.1f, 2), 48);
+            var own = new Dictionary<string, float>();
+            foreach (XElement g in XDocument.Load(Path.Combine(mod, "Defs", "RM_CreatureBodies.xml")).Root.Elements().First().Element("groups").Elements("li"))
+                if (g.Element("pack") != null) foreach (XElement c in g.Element("creatures").Elements()) own[c.Value] = F(g.Element("pack").Value);
+            int n = 0;
+            foreach (var r in Table(Path.Combine(mod, "tests", "strength.tsv")))
+            {
+                RM_Build b = law.builds.FirstOrDefault(x => x.name == r["build"]);
+                Check("build " + r["build"], b != null); if (b == null) continue;
+                float m = F(r["mass"]); n++;
+                Near("pull " + r["defName"], RM_StrengthKernel.PullDay(law, b, m), F(r["pullDay"]), 0.011, 0.001);
+                float pack = r["build"] == "people" ? law.peoplePackPerSize * F(r["size"]) : RM_StrengthKernel.PackDay(law, b, m, r["packAnimal"] == "1", own.TryGetValue(r["defName"], out float o) ? o : -1f);
+                Near("pack " + r["defName"], pack, F(r["packDay"]), 0.011, 0.001);
+            }
+            Check("the strength table was read", n > 1000, n.ToString());
+            Console.WriteLine("strength: " + n + " creatures");
+        }
+
+        private static void Wagons(RM_StrengthLaw law)
+        {
+            RM_Build h = law.builds.First(x => x.name == "hooves");
+            float pull = RM_StrengthKernel.PullDay(law, h, 829.44f), pack = RM_StrengthKernel.PackDay(law, h, 829.44f, true);
+            Near("one horse on a road", pull / 0.085f, 1224, 0.01);
+            float Load(int beasts, params (float hold, float tare)[] w)
+            {
+                var bs = Enumerable.Range(0, beasts).Select(i => new RM_Beast { id = i, pull = pull, pack = pack }).ToList();
+                var ws = w.Select((x, i) => new RM_Wagon { id = i, hold = x.hold, tare = x.tare }).ToList();
+                float all = RM_StrengthKernel.Hitch(bs, ws, 0.085f);
+                foreach (RM_Wagon x in ws) Check("no wagon over its hold", x.gross <= x.hold + x.tare + 0.01f);
+                Check("each beast does one thing", bs.Count(b => b.wagon >= 0) == ws.Sum(x => x.team));
+                return all - w.Sum(x => x.tare);                    // what the wagons weigh stands in the window's usage
+            }
+            var large = (6000f, 1500f); var light = (1500f, 300f);
+            Near("1 beast leaves the large wagon", Load(1, large), pack - 1500, 0.001);
+            Near("2 beasts, large", Load(2, large), 2 * pull / 0.085f - 1500, 0.001);
+            Near("4 beasts, large", Load(4, large), 4 * pull / 0.085f - 1500, 0.001);
+            Near("8 beasts fill the large one, one is free", Load(8, large), 6000 + pack, 0.001);
+            Near("1 beast, light", Load(1, light), pull / 0.085f - 300, 0.001);
+            Near("3 beasts, light: two fill it", Load(3, light), 1500 + pack, 0.001);
+            Near("no wagon", Load(3), 3 * pack, 0.001);
+            Near("no beast", Load(0, large), -1500, 0.001);
+            Check("a full large wagon needs 4 to 8 beasts", Load(6, large) < 6000 && Load(7, large) >= 6000);
+            Near("a full team on sand", RM_StrengthKernel.Slower(7500, 7 * pull, 1f, 0.25f), 7500 * 0.25 / (7 * pull), 0.001);
+            Near("half a load on a road", RM_StrengthKernel.Slower(7500, 7 * pull, 0.5f, 0.085f), 1, 0.001); Near("no wheels", RM_StrengthKernel.Slower(0, 0, 1f, 0.25f), 1, 0.001);
+        }
+
+        private static void Room()
+        {
+            Near("a stack is a place", RM_RoomKernel.Places(150, 75, 0, 0, false), 2); Near("a crate keeps its floor", RM_RoomKernel.Places(1, 1, 6, 0, false), 6);
+            Near("a muffalo", RM_RoomKernel.Places(1, 1, 0, 2.4f, false), 2.4); Near("ten rifles", RM_RoomKernel.Places(10, 1, 0, 0, true), 1);
+        }
+    }
+}

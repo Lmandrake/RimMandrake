@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>RimMandrake: True Weight</name>
+  <packageId>mandrake.rm.trueweight</packageId>
+  <author>Mandrake</author>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modVersion>0.1.0</modVersion>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>mandrake.rm.gimmeahand</li>
+  </loadAfter>
+  <description>A kilogram is a kilogram.
+
+Goods: a bar of steel weighs 5 kg, a billet of wood 4 kg, a boulder 250 kg. A built thing weighs what went into it, so a granite wall is half a ton and a bed is one person's load.
+
+Bodies: a creature's mass comes from its size and its kind. A muffalo is 829 kg, an elephant 3.8 tons, a flier half of what its size says.
+
+Wagons: a beast carries its real pack, and before a wagon it pulls far more. A horse-sized beast moves about 1.2 tons on a road, wagon and load together. A large wagon holds 6 tons and asks for a team of six or seven. The caravan window counts the team. Sand and mud slow a full wagon.
+
+Shuttles: a craft that flies in the air lifts 20 tons. A craft that reaches orbit lifts 100 tons, and the room in its hold is the limit.
+
+Every part has its own switch in Mod Settings.</description>
+</ModMetaData>

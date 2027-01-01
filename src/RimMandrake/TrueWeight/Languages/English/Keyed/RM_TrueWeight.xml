@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RM_Weight_Title>RimMandrake: True Weight</RM_Weight_Title>
+  <RM_Weight_SecMass>What things weigh</RM_Weight_SecMass>
+  <RM_Weight_SetBodies>Real bodies</RM_Weight_SetBodies>
+  <RM_Weight_SetBodiesTip>A creature weighs what its size and its kind say: a muffalo 829 kg, a flier half of what its size says. Off: the base game's 60 kg times body size.</RM_Weight_SetBodiesTip>
+  <RM_Weight_SetBuilt>Real weight of built things</RM_Weight_SetBuilt>
+  <RM_Weight_SetBuiltTip>A wall, a bed or a machine weighs what went into it. Off: the base game's numbers, where a generator is 1 kg.</RM_Weight_SetBuiltTip>
+  <RM_Weight_SetGoods>Real weight of goods</RM_Weight_SetGoods>
+  <RM_Weight_SetGoodsTip>Steel, wood and stone weigh ten times the base game's number, and recipes take amounts that fit: a wall 20 (40 of stone), furniture a quarter, a rifle 2 steel. Prices stay. Off: the base game's weights and recipes. Best set before a new game: what stands already keeps what it was built from.</RM_Weight_SetGoodsTip>
+  <RM_Weight_SecPull>Beasts and wagons</RM_Weight_SecPull>
+  <RM_Weight_SetPull>Real packs</RM_Weight_SetPull>
+  <RM_Weight_SetPullTip>A beast or a droid carries what its body can bear all day: a muffalo 216 kg, an elephant 600. Off: the base game's 35 kg times body size, and no wagon is pulled.</RM_Weight_SetPullTip>
+  <RM_Weight_SetWagons>Wagons in caravans</RM_Weight_SetWagons>
+  <RM_Weight_SetWagonsTip>A packed wagon in a caravan is pulled by its strongest beasts. Off: a wagon is only a heavy crate.</RM_Weight_SetWagonsTip>
+  <RM_Weight_SetDraft>How hard a wagon rolls on a road: {0} of its weight (a horse-sized beast moves {1} kg, wagon and load)</RM_Weight_SetDraft>
+  <RM_Weight_SetDraftTip>Lower: each beast moves more. A stone road is 6.5%, a dirt road 8.5%, a field 12%, sand 25%.</RM_Weight_SetDraftTip>
+  <RM_Weight_SetGround>How much soft ground slows a wagon: {0}</RM_Weight_SetGround>
+  <RM_Weight_SetGroundTip>A full wagon on sand goes at a third of its speed, because the team takes the load over in parts. 0%: every ground is a road.</RM_Weight_SetGroundTip>
+  <RM_Weight_SetLarge>The freight wagon holds {0} kg</RM_Weight_SetLarge>
+  <RM_Weight_SetLargeTip>Real freight wagons held 2.7 to 9 tons.</RM_Weight_SetLargeTip>
+  <RM_Weight_SetLight>The light wagon holds {0} kg</RM_Weight_SetLight>
+  <RM_Weight_SetLightTip>Real settlers' wagons held 0.7 to 1.1 tons, and farm wagons more.</RM_Weight_SetLightTip>
+  <RM_Weight_SecHolds>Shuttles</RM_Weight_SecHolds>
+  <RM_Weight_SetHolds>Real holds of shuttles</RM_Weight_SetHolds>
+  <RM_Weight_SetHoldsTip>A shuttle lifts what a real craft of its kind lifts. Drop pods stay as they are. Off: the base game's 500 and 2,000 kg.</RM_Weight_SetHoldsTip>
+  <RM_Weight_SetAir>A craft that flies in the air lifts {0} kg</RM_Weight_SetAir>
+  <RM_Weight_SetAirTip>A passenger shuttle, a combat shuttle. A C-130 lifts 19 tons.</RM_Weight_SetAirTip>
+  <RM_Weight_SetOrbital>A craft that reaches orbit lifts {0} kg</RM_Weight_SetOrbital>
+  <RM_Weight_SetOrbitalTip>An imperial shuttle, a trader's shuttle from off the world. A C-17 lifts 77 tons.</RM_Weight_SetOrbitalTip>
+  <RM_Weight_SetRoom>Room in an orbital hold: {0} places</RM_Weight_SetRoom>
+  <RM_Weight_SetRoomTip>A place is one full stack of anything, ten weapons or garments, or one cell of a packed building. A person takes one.</RM_Weight_SetRoomTip>
+  <RM_Weight_Defaults>Set everything as it ships</RM_Weight_Defaults>
+
+  <RM_Weight_Kind_droid>a droid, a body of metal</RM_Weight_Kind_droid>
+  <RM_Weight_Kind_people>a person</RM_Weight_Kind_people>
+  <RM_Weight_Kind_terrestrial>a beast of the ground</RM_Weight_Kind_terrestrial>
+  <RM_Weight_Kind_flier>a flier, light for its size</RM_Weight_Kind_flier>
+  <RM_Weight_Kind_seacreature>a sea creature</RM_Weight_Kind_seacreature>
+  <RM_Weight_Kind_floater>a floater</RM_Weight_Kind_floater>
+  <RM_Weight_BodyLine>Real body: {0}, size {1}: {2} kg</RM_Weight_BodyLine>
+  <RM_Weight_BuiltLine>What went into it: {0} {1}, and its parts: {2} kg</RM_Weight_BuiltLine>
+
+  <RM_Weight_Team>{0}: a team of {1} moves {2} kg, which is {3} kg of load (it holds {4})</RM_Weight_Team>
+  <RM_Weight_NoTeam>{0}: nobody pulls it. It weighs {1} kg empty, and the free beasts are too weak for it or better under packs</RM_Weight_NoTeam>
+  <RM_Weight_Ground>Loaded wagons on {0}: x{1} = {2} tiles per day</RM_Weight_Ground>
+  <RM_Weight_Room>Room in the hold: {0} of {1}</RM_Weight_Room>
+  <RM_Weight_RoomTip>Weight is no matter for a craft of this kind; room is. A place is one full stack of anything, ten weapons or garments, or one cell of a packed building. A person takes one.</RM_Weight_RoomTip>
+  <RM_Weight_RoomFull>The hold is too full: {0} places taken, and it has {1}.</RM_Weight_RoomFull>
+</LanguageData>

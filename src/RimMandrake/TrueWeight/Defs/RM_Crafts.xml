@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Which shuttle is which. air: it flies in the air, and weight is its limit (about 20 t, a C-130). orbital: it lifts a full hold to orbit, and room is its limit
+     (about 100 t, a C-17 or a Starship). none: it does not fly, and its hold stays. A shuttle that is not named here counts as air. Real craft: HanSolo CARGO.md. -->
+<Defs>
+  <RimMandrake.TrueWeight.RM_CraftsDef>
+    <defName>RM_Crafts</defName>
+    <crafts>
+      <li><defName>PassengerShuttle</defName><kind>air</kind><reason>Chemfuel, 62 tiles of range, 250 steel and 150 plasteel: a colony builds it. It touches low orbit and no more.</reason></li>
+      <li><defName>GR_CombatShuttle</defName><kind>air</kind><reason>It sets down armed people fast and takes them out again, on one world. Armour is its load.</reason></li>
+      <li><defName>ShuttleCrashed_Exitable_Mechanitor</defName><kind>air</kind><reason>Its own words: a short-range ship.</reason></li>
+      <li><defName>Shuttle</defName><kind>orbital</kind><reason>Uranium drive, built for the way between a surface and orbit, or between moons.</reason></li>
+      <li><defName>ShuttleCrashed_Exitable</defName><kind>orbital</kind><reason>The wreck of the same imperial shuttle.</reason></li>
+      <li><defName>Spaceports_ShuttleA</defName><kind>orbital</kind><reason>Traders' craft from off the world: surface to orbit, or between moons. All the Spaceports craft say the same.</reason></li>
+      <li><defName>Spaceports_ShuttleB</defName><kind>orbital</kind></li>
+      <li><defName>Spaceports_ShuttleC</defName><kind>orbital</kind></li>
+      <li><defName>Spaceports_ShuttleD</defName><kind>orbital</kind></li>
+      <li><defName>Spaceports_ShuttleE</defName><kind>orbital</kind></li>
+      <li><defName>Spaceports_ShuttleF</defName><kind>orbital</kind></li>
+      <li><defName>Spaceports_ShuttleG</defName><kind>orbital</kind></li>
+      <li><defName>Spaceports_ShuttleH</defName><kind>orbital</kind></li>
+      <li><defName>Spaceports_ShuttleI</defName><kind>orbital</kind></li>
+      <li><defName>Spaceports_ShuttleJ</defName><kind>orbital</kind></li>
+      <li><defName>Spaceports_ShuttleK</defName><kind>orbital</kind></li>
+      <li><defName>Spaceports_ShuttleSkip</defName><kind>orbital</kind></li>
+      <li><defName>Spaceports_ShuttleSuperpod</defName><kind>orbital</kind></li>
+      <li><defName>Spaceports_RoyaltyShuttle</defName><kind>orbital</kind></li>
+      <li><defName>Spaceports_SurpriseShuttle</defName><kind>orbital</kind><reason>It comes from off the world with nobody at the radio.</reason></li>
+      <li><defName>Spaceports_ShuttleInert</defName><kind>none</kind><reason>Its reactor is dead. It is scrap.</reason></li>
+    </crafts>
+  </RimMandrake.TrueWeight.RM_CraftsDef>
+</Defs>
