@@ -1,0 +1,1 @@
+A live test list that lacks a mod's dependency makes map generation stop half way: with EnvironmentalHazards absent, broken animal defs threw inside GenerateMap and ancient ruins came out with few rooms, which read as a fault of the mod under test. Before you judge a generated map, read the Player.log for cross-reference errors of the list's own mods.

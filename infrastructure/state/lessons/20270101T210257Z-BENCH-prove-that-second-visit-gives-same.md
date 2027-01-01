@@ -1,0 +1,1 @@
+To prove that a second visit gives the same things, compare the kind and the cell of each thing, not the count: the Antiquities pieces came back in the right number at other spots, and a count test passed.

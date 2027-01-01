@@ -443,6 +443,7 @@ MODS = {
         "The Chill: floor generation (WORLDGEN-AFFECTING)": "NewMapsOnly",
         "Grey Sea: floor generation (WORLDGEN-AFFECTING)": "NewMapsOnly",
         "Sea-floor descent (gravship)": "Now",
+        "Sea-floor animals": "Now",   # RM_SeaFloorFeedsItsLife reads it each time it feeds
         "Sea-floor life (restart)": "NextGameStart",
         "Patch-gated features (restart)": "NextGameStart",
         "The Scald: hot floor": "Now",

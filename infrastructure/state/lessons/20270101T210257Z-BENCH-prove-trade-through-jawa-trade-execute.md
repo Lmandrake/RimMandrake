@@ -1,0 +1,1 @@
+To prove a trade through jawa/trade_execute: jawa/calm_profile holds caravans until action=leave (disarm is not a verb), and the clan's silver counts only on a home-area or storage cell (jawa/paint_area area=Home) and not forbidden; else the tool answers 'cannot afford'.

@@ -21,3 +21,7 @@ The bar is 0.15 to 0.25 pieces a day before the vaults open. Row 1 holds it. It 
 | 12 tiles a day | 0.20 (0.17 to 0.24) | 0.28 (0.23 to 0.31) | 28 | day 147 in 100 % | day 171 in 100 % |
 | finds 70 % | 0.11 (0.09 to 0.17) | 0.11 (0.09 to 0.21) | 26 | day 183 in 44 % | day 222 in 39 % |
 | finds 100 % | 0.20 (0.18 to 0.24) | 0.30 (0.27 to 0.33) | 26 | day 144 in 100 % | day 167 in 100 % |
+
+## What the game itself gave
+
+On 2027-01-01 the headless game NomadH6 (RimWorld 1.7) made 20 maps with an ancient-ruin mark in one world: 1, 2, 1, 1, 2, 3, 0, 3, 2, 3, 1, 2, 2, 2, 3, 1, 1, 3, 2 and 0 pieces, 35 in all. The first 0 is a Gelatinous Slime tile with two rivers, where the game built no ruin room at all; no painted ruin tile has that biome. The last 0 came after the open share of the world was spent, and that ruin held only shards. Three vaults held 8 each. No place gave a piece twice on a second visit.
