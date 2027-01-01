@@ -189,13 +189,39 @@ def t_the_room_is_read_on_the_pools_disk():
             ofree = shutil.disk_usage(other).free / 1e9
             rc, rec, okf = run(base, round(ofree - 1.0, 3), clones=os.path.join(other, "clones"))
             # the pool's folder on another filesystem than the kept check trees: the room is read on the pool's
-            # disk, and a check tree still owed on the other disk takes none of it
+            # disk, and a check tree still owed on the other disk takes none of it; a full clone on the pool's
+            # disk is still sized by the kept check tree
             check(abs(rec.get("free_gb", -1) - ofree) < 0.05 and rec.get("kept_trees_owed_gb") == 0
-                  and rec.get("verdict") == "ROOM",
+                  and abs(rec.get("full_clone_gb", 0) - 0.03) < 0.005 and rec.get("verdict") == "ROOM",
                   "the pool on another disk than the kept trees: free space read on the pool's disk, no owed check tree taken "
-                  "from it (%s)" % rec.get("why"))
+                  "from it, full clone still sized by the kept tree (%s)" % rec.get("why"))
             if os.path.exists(okf):
                 os.remove(okf)
+            # Tight margin on the quiet tmpfs pool with the kept tree on the other disk: proves the 30 MB kept tree is
+            # subtracted as the full-clone reserve across disks (8 more / SHORT, never the 13 / ROOM of a 5 MB reserve)
+            other_kept = os.path.join(other, "kept", "rm-treecheck-kept-0")
+            os.makedirs(other_kept)
+            with open(os.path.join(other_kept, "blob"), "wb") as f:
+                f.write(os.urandom(30 * 10**6))
+            slim_pool = os.path.join(base, "slim-pool")
+            sc = os.path.join(slim_pool, "s.det")
+            os.makedirs(os.path.join(sc, ".git", "info"))
+            with open(os.path.join(sc, "blob"), "wb") as f:
+                f.write(os.urandom(5 * 10**6))
+            sparse(sc, "/*\n!*.png\n")
+            try:
+                bfree = shutil.disk_usage(base).free / 1e9
+                rc, rec, okf = run(base, round(bfree - 0.07, 4), clones=slim_pool,
+                                   kept_root=os.path.join(other, "kept"))
+                check(rc == 1 and rec.get("verdict") == "SHORT" and rec.get("kept_trees_owed_gb") == 0
+                      and abs(rec.get("full_clone_gb", 0) - 0.03) < 0.005 and rec.get("more_clones", 99) <= 9
+                      and not os.path.exists(okf),
+                      "a slim-only pool on another disk than the kept tree: 70 MB over floor reserves the 30 MB kept tree "
+                      "(SHORT, <=9 more), never just the 5 MB slim clone (%s)" % rec.get("why"))
+                if os.path.exists(okf):
+                    os.remove(okf)
+            finally:
+                shutil.rmtree(slim_pool, True)
         finally:
             shutil.rmtree(other, True)
     else:
@@ -250,7 +276,8 @@ def t_a_new_clone_counts_at_a_slim_clones_size():
     # 1 GB over the floor, less the largest clone (40 MB) and the missing machine tree (30 MB): 0.93 GB of 10 MB slim
     # clones is about 93 more, never the 23 a count by the largest clone gives
     check(rc == 0 and rec.get("verdict") == "ROOM" and rec.get("clones_now") == 3 and 80 <= rec.get("more_clones", 0) <= 100
-          and abs(rec.get("largest_clone_gb", 0) - 0.04) < 0.005 and abs(rec.get("new_clone_gb", 0) - 0.01) < 0.003
+          and abs(rec.get("largest_clone_gb", 0) - 0.04) < 0.005 and abs(rec.get("full_clone_gb", 0) - 0.04) < 0.005
+          and abs(rec.get("new_clone_gb", 0) - 0.01) < 0.003
           and abs(rec.get("kept_trees_owed_gb", 0) - 0.03) < 0.005 and os.path.exists(okf),
           "1 GB over the floor: ROOM, each new clone counted at a slim clone's size, the second machine tree reserved, "
           "the lock not counted, the ok reading written (%s)" % rec.get("why"))
@@ -260,9 +287,12 @@ def t_a_new_clone_counts_at_a_slim_clones_size():
     check(rc == 0 and rec.get("kept_trees_owed_gb") == 0 and rec.get("verdict") == "ROOM" and os.path.exists(okf),
           "one tree-check slot and its kept tree there: no check tree owed, ROOM (%s)" % rec.get("why"))
     os.remove(okf)
-    rc, rec, okf = run(base, round(free - 0.1, 3))     # 100 MB above the floor: 3 or so more, short of 10
-    check(rc == 1 and rec.get("verdict") == "SHORT" and rec.get("runs_it_holds", 99) < 10 and not os.path.exists(okf),
-          "100 MB over the floor: SHORT and no ok reading (%s)" % rec.get("why"))
+    now = shutil.disk_usage(base).free / 1e9
+    rc, rec, okf = run(base, round(now - 0.095, 4))    # 95 MB above floor: less 30 MB owed and 40 MB largest clone -> 3 more (30 MB kept-only gives 4)
+    check(rc == 1 and rec.get("verdict") == "SHORT" and rec.get("more_clones") == 3
+          and rec.get("runs_it_holds", 99) < 10 and not os.path.exists(okf),
+          "95 MB over the floor: largest clone (40 MB) > kept tree (30 MB) leaves 3 more, SHORT and no ok reading (%s)"
+          % rec.get("why"))
     rc, rec, okf = run(base, round(free + 1.0, 3))     # under the floor already: no more
     check(rc == 1 and rec.get("more_clones") == 0, "under the floor: 0 more clones (%s)" % rec.get("why"))
 

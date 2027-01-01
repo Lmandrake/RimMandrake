@@ -213,7 +213,7 @@ def measure():
                kept_trees_owed_gb=round(owed / GB, 2))
     # one run that asks for a full clone (as large as a kept check tree) becomes the largest, which each admission subtracts:
     # on 2027-01-01 that took the reading from 12 runs to a refused launch in 22 minutes
-    full = max(largest, *kept.values()) if kept and same_disk(KEPT, CLONES) else largest
+    full = max(largest, *kept.values()) if kept else largest
     rec["full_clone_gb"] = round(full / GB, 2)
     margin = free - floor_bytes - full - owed
     if margin < 0:
