@@ -901,6 +901,17 @@
    }
   },
   {
+   "statement": "Jawas love one another: two Jawas fall in love by themselves and mate freely, though all are male. (His words of 2026-12-24, \"the egg rules and freemating and love rules\") [HISWORDS:4109]",
+   "sources": {
+    "HISWORDS:4109": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261224T211354Z-c49f\", \"at\": \"2026-12-24T21:13:54Z\", \"kind\": \"typed\", \"words\": \"We'll keep them all male / androgynous with the egg rules and freemating and love rules. Star Wars canon stays entirely out of this, conspicuously, so we're creating here, and that's ok.\", \"subjects\": [\"jawa_clan\"], \"about\": \"all Jawas are male or androgynous, with egg, freemating and love rules\", \"context\": \"He was answering whether every Jawa is male, since one cast page had female Jawas.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The faith is The Salvation. The Jawa tribes share it. [RULED:15] [FAITH:1739]",
    "sources": {
     "RULED:15": {

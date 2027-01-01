@@ -1,0 +1,3 @@
+RelationsUtility.AttractedToGender(pawn, gender) does not name the partner. A Harmony rule there that means 'this people loves its own people' makes the pawn drawn to every person of that gender, and the romance order and Intimacy then offer couples of two peoples. Record the pair in a prefix and finalizer on the callers (RomanceEligiblePair, RomanceOption, Intimacy AreMutuallyAttracted) and answer only for a pair that the rule means (JawaRules 1.3.12, Patch_JawaCouple).
+item: RIMMANDRAKE_TWO_MALE_JAWAS_LOVE_EACH_OTHER_BY_THEMSELVES_WITH
+home: skills/rimworld-modding/references/project-engine-facts.md

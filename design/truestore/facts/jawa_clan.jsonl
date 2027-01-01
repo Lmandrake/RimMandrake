@@ -50,6 +50,7 @@
 {"id": "jawa_clan:clan-walking-eye-ikee-bonded-yeku", "mark": "RULED", "says": "The clan's walking eye is the ikee, bonded to Yeku. More can be found in the wild. [CAMPAIGN:78-79]", "about": ["Yeku"], "date": "", "his": []}
 {"id": "jawa_clan:jawa-person-another-people-never-child", "mark": "RULED", "says": "A Jawa and a person of another people never have a child. The Jawas are a people apart, and the clan grows by its own eggs. (Card of 2026-12-31) [HISWORDS:4526]", "about": ["Jawa"], "date": "2026-12-31", "his": ["toolu_013a92FNx9tGMqNpcUyACv7D#3"]}
 {"id": "jawa_clan:hatched-jawa-begins-child-years-walks", "mark": "RULED", "says": "A hatched Jawa begins as a child of 3 years: it walks and feeds itself from its first day. (read in the game 2027-01-01) [MANDRAKEJ:101]", "about": ["Jawa"], "date": "", "his": []}
+{"id": "jawa_clan:jawas-love-another-two-fall-themselves", "mark": "RULED", "says": "Jawas love one another: two Jawas fall in love by themselves and mate freely, though all are male. (His words of 2026-12-24, \"the egg rules and freemating and love rules\") [HISWORDS:4109]", "about": ["Jawa"], "date": "2026-12-24", "his": ["S20261224T211354Z-c49f"]}
 {"line": ""}
 {"line": "## The faith"}
 {"line": ""}
