@@ -265,10 +265,10 @@ Read this list, then each text that concerns your job, at its line.
 - line 2065: 2026-10-02: several art styles for wires: cybertek, modern, Star Wars
 - line 2071: 2026-09-17: universal tanks from many metals with many connectors along the bottom
 - line 2077: 2026-09-16: one fluid mod holds containers, tubing, pumps, canals, sources and sinks
-- line 2083: 2026-09-02: no extra fire on the way home; long hoses run from ship to lake
-- line 2091: 2026-09-02: a broken pipe has valves to close, and costs goodwill
-- line 2099: 2026-09-01: Water-heist pumps can jam and need repairs.
-- line 2107: date not recorded: everything is a too-long extension cord
+- line 2083: 2026-09-02: no extra fire on the way home; long hoses run from ship to lake (REPLACED)
+- line 2093: 2026-09-02: a broken pipe has valves to close, and costs goodwill
+- line 2101: 2026-09-01: Water-heist pumps can jam and need repairs.
+- line 2109: date not recorded: everything is a too-long extension cord
 
 ### 2026-12-24: droids join the grid with GimmeSomeSlack cables
 
@@ -2081,6 +2081,8 @@ as the ledger recorded it, on the ticket LIQUID_BOTTLE_LOOP_1, 2026-09-17, 6:40 
 as the ledger recorded it, on the ticket FLUIDITY_MOD_CONSOLIDATION_1, 2026-09-16, 9:20 AM PST, `ledger:events:2026-09-16T16:20:05Z@8582:ownerSaid`; also in `digging_water_and_pits.md`
 
 ### 2026-09-02: no extra fire on the way home; long hoses run from ship to lake
+
+**REPLACED (the clan may carry and sell the Chill's fuel in drums, and a drum on the deck does add fire; the pipes stay the way the ship itself is filled)** by his words of 2027-01-01, 12:47 AM PST, "the clan may sell the fuel of the Chill in drums, and it is risky cargo".
 
 About: His note on the proposal: trade with propane by ship.
 

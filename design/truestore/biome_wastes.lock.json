@@ -965,7 +965,7 @@
    }
   },
   {
-   "statement": "The Stenchlands (his name for it, 2026-09-29) are one dead sarlacc throat, filled for ages with the worst waste. An unholy glow rises from it, and the ground trembles. It is not alive and not undead, whatever people say: the trembling is gas and settling. [CARRIED:38-45]",
+   "statement": "The Stenchlands (his name for it, 2026-09-29) are the foul land round one dead sarlacc, and the Gaping Doom is its throat in the middle, filled for ages with the worst waste: one place with two names, and the only such dump on the planet (his card of 2027-01-01). An unholy glow rises from the throat, and the ground trembles. It is not alive and not undead, whatever people say: the trembling is gas and settling. [CARRIED:38-45] [HISWORDS:4530]",
    "sources": {
     "CARRIED:38-45": {
      "file": "old-designs:design/concepts/Wastes/old_text_carried_2026-11-28.md",
@@ -978,6 +978,12 @@
       "pockets and settling mass; the Junkers' \"it's just settling\" is technically true and",
       "completely beside the point). Ages of the worst casks are **mingling, changing,",
       "reacting** into a serious regional hazard: potentially explosive, and potentially able to"
+     ]
+    },
+    "HISWORDS:4530": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01Jub4qhxmW2tRAyELq8xDnN#3\", \"at\": \"2027-01-01T08:47:39Z\", \"kind\": \"card\", \"words\": \"One place, two names (Recommended)\", \"question\": \"The Junkers dump deadly waste into a dead sarlacc and sell others the right to dump there. We have it under two names from you: the Gaping Doom (Sep 8) and the Stenchlands (Sep 29). Are they the same place?\", \"picked\": [[\"One place, two names (Recommended)\", \"Keeps one unforgettable spot. The Stenchlands are the foul land, and the Gaping Doom is the throat in the middle. You get: both names and one strong place. You pay: only one such dump on the planet. Why I pick it: both of your descriptions tell the same story.\"]], \"options\": [[\"One place, two names (Recommended)\", \"Keeps one unforgettable spot. The Stenchlands are the foul land, and the Gaping Doom is the throat in the middle. You get: both names and one strong place. You pay: only one such dump on the planet. Why I pick it: both of your descriptions tell the same story.\"], [\"Two dead sarlaccs\", \"Makes the Junkers' trade look bigger. One is the old full pit, the other is the one they fill now. You get: two places to visit and a growing threat. You pay: the second needs its own look and events, or it feels like a copy.\"]], \"subjects\": [\"biome_wastes\", \"factions\"], \"about\": \"the Stenchlands are the foul land and the Gaping Doom is the throat in the middle: one place\"}"
      ]
     }
    }
@@ -1006,19 +1012,12 @@
    }
   },
   {
-   "statement": "OPEN: whether the Stenchlands and the Gaping Doom, the dead sarlacc of the Junkers in `factions.md`, are one place under two names. [CARRIED:38-45]",
+   "statement": "The Gaping Doom, and so the Stenchlands round it, lies in the territory of the Junkers (his words of 2026-09-08). [HISWORDS:922]",
    "sources": {
-    "CARRIED:38-45": {
-     "file": "old-designs:design/concepts/Wastes/old_text_carried_2026-11-28.md",
+    "HISWORDS:922": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "### ⭐ THE STENCHLANDS (true name ruled 2026-09-29, superseding \"The Pit,\" ruled 2026-09-28; \"the Glowing Throat\" was the working name before that)",
-      "",
-      "One dead sarlacc has had so much hideousness thrown down it that **an unholy glow now rises",
-      "from it**, and the ground sometimes trembles as though it were moving or groaning. 🔴 **It",
-      "is not alive and not undead, despite the rumors** (owner's ruling — the trembling is gas",
-      "pockets and settling mass; the Junkers' \"it's just settling\" is technically true and",
-      "completely beside the point). Ages of the worst casks are **mingling, changing,",
-      "reacting** into a serious regional hazard: potentially explosive, and potentially able to"
+      "{\"id\": \"ledger:events:2026-09-09T04:14:05Z@6232:ownerSaid\", \"at\": \"2026-09-09T04:14:05Z\", \"kind\": \"ledger\", \"words\": \"We need a plot element added to the game. 'The Gaping Doom' at 32.12N 94.76E in the Junker territory. This is the dead sarlacc that they've been dumping severe toxic waste into (and selling that right to anyone who has garbage to haul), causing a world-threatening buildup of dangerous chemical, nuclear, and exotic energies. It needs a special piece of art: the sarlacc image, but with a bright green throat dull at the edges and growing brighter near the center (irregularly, not perfectly circular).\", \"subjects\": [\"biome_cracked_lands\", \"the_story\", \"factions\", \"art_and_look\", \"creatures\"], \"about\": \"the Gaping Doom, a dead sarlacc the Junkers fill with toxic waste\", \"ticket\": \"GAPING_DOOM_SITE_1\"}"
      ]
     }
    }

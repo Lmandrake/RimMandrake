@@ -14,6 +14,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - FlowWorks makes its own astrofuel, refined from ordinary chemfuel, and matches it to the astrofuel of the Gravship Expanded mod. (2026-12-22) [HISWORDS:3868]
 - Tibanna, the burning gas that leaks out at the Forge, is neither fuel nor ammunition: "We have not developed ammunition for blasters in this game". A crew can suck it aboard into tanks and sell it at a sure profit (2026-12-28). [HISWORDS:4470]
 - "You should always look for solutions that make you say Very Jawa." [ZWORDS:49]
+- A crew may carry the fuel of the Chill away in drums and sell it, and it is risky cargo: "Drums can leak, burn or blow up if a fight reaches them." It is a rich trade late in the game, and it must not become easy money (his card of 2027-01-01; the words are the card's). He passed over a trade in gas ice only, and fuel for the ship only. [HISWORDS:4531]
 
 ## Trade
 

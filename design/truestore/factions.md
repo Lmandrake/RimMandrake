@@ -179,7 +179,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - The Salvagers of the base game are no people of their own here: they are folded into the Junkers, so there is one people of the caskets (2026-08-29). [FLAVOR:37-40]
 - He wants a bench at which a dead warcasket and a living person go in, and a new warcasket and a corpse come out (2026-08-12). [HISWORDS:321]
 - PROPOSED: the Junkers are the lowest step into the service of the Hutts. The strongest are bought out of the warrens and get better armour, better food and a name, so a Junker who lived through a fight with the clan can come back in the colours of the Cartel. [BIGROSTER:2288-2301]
-- They dump severe toxic waste into the dead sarlacc called the Gaping Doom, and sell the right to dump there. The build-up threatens the world. [FWORDS:223-225]
+- They dump severe toxic waste into the dead sarlacc called the Gaping Doom, the throat in the middle of the foul Stenchlands, and sell the right to dump there. The build-up threatens the world. [FWORDS:223-225] [HISWORDS:4530]
 - They do not know that the Rust Cathedral is alive. [FWORDS:228-229]
 - They are hostile on sight and can be bribed. They are no permanent enemy (his ruling of 2026-08-13). [BIGROSTER:2323-2324]
 

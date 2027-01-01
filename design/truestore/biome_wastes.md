@@ -52,9 +52,9 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 ## The dump and the Stenchlands
 
-- The Stenchlands (his name for it, 2026-09-29) are one dead sarlacc throat, filled for ages with the worst waste. An unholy glow rises from it, and the ground trembles. It is not alive and not undead, whatever people say: the trembling is gas and settling. [CARRIED:38-45]
+- The Stenchlands (his name for it, 2026-09-29) are the foul land round one dead sarlacc, and the Gaping Doom is its throat in the middle, filled for ages with the worst waste: one place with two names, and the only such dump on the planet (his card of 2027-01-01). An unholy glow rises from the throat, and the ground trembles. It is not alive and not undead, whatever people say: the trembling is gas and settling. [CARRIED:38-45] [HISWORDS:4530]
 - What was thrown in there mixes, changes and reacts. It may explode, and it may vent toxins that poison a sizeable part of the world. The Junkers deny all of it, because the fee for dumping is their whole income. [CARRIED:25-28] [CARRIED:44-47]
-- OPEN: whether the Stenchlands and the Gaping Doom, the dead sarlacc of the Junkers in `factions.md`, are one place under two names. [CARRIED:38-45]
+- The Gaping Doom, and so the Stenchlands round it, lies in the territory of the Junkers (his words of 2026-09-08). [HISWORDS:922]
 - Junkers dig up the plants that seal the poison, to feed their dirty reactors and weapons, and so they set old poison free. [CARRIED:24-26]
 - PROPOSED (candidate stories of his of 2026-09-05; none is built): the Stenchlands are a clock that runs toward a disaster of the whole planet. The Junkers cannot admit it, Wildsteam and Deepwater care and have no power, and only the crew can work with all three. [CARRIED:64-71]
 - PROPOSED (the same): the crew may haul the terrible waste away, but it cannot leave the planet, and each place to put it is a moral choice: drop it on the Empire, an act of war; freeze it on the cold side; bury the last Assailants under it; drop it in the propane lakes, which may open the war lab; or pour the living Slime down the Stenchlands and see. [CARRIED:72-91]

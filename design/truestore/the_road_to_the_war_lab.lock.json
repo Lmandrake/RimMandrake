@@ -1207,7 +1207,7 @@
    }
   },
   {
-   "statement": "OPEN: what a crew may do with a first-generation Rakatan that wakes in the lab, beside fighting it and the surrender of a Jawa \"for ever\" that `deep_history.md` tells: \"We need to do design about this.\" Settled on 2026-12-26: such a one is \"ridiculously strong\" and not invulnerable, and Archon neither obeys nor hates them. [OWNER:13405] [LAB:80-81] [HISWORDS:4396]",
+   "statement": "A crew can turn a first-generation Rakatan that wakes in the lab on the Assailant: \"Open the right doors and it attacks the Assailant before you; when they are done, it comes for you.\" If it wins too soon, the crew faces it alone, and it never becomes a friend (his card of 2027-01-01; the words are the card's). A crew can also fight it, or give up a Jawa to it \"for ever\", as `deep_history.md` tells. It is \"ridiculously strong\" and not invulnerable, and Archon neither obeys nor hates such a one (2026-12-26). [OWNER:13405] [LAB:80-81] [HISWORDS:4396] [HISWORDS:4528]",
    "sources": {
     "OWNER:13405": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
@@ -1226,6 +1226,39 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01M49qrL2zM5gFBvreNyQxJk#3\", \"at\": \"2026-12-27T06:40:42Z\", \"kind\": \"card\", \"words\": \"Yes, and it is for ever\", \"question\": \"SURRENDER TO A MAKER. The makers are the first Rakata, ridiculously strong, and they say: \\\"Thieves who have stolen our vessel, surrender as slaves or be destroyed.\\\" Can a Jawa really surrender?\", \"picked\": [[\"Yes, and it is for ever\", \"Why: slavery to a maker should be terrible. Gives: a way to buy the others time by giving one up. Costs: players will almost never choose it.\"]], \"options\": [[\"Yes, by dropping its weapon (Recommended)\", \"Why: it gives a weak crew something to do besides die. An unarmed Jawa is taken: you lose control of it, and it follows and carries for the maker. It can escape, or lead the maker under the ship's guns. Costs: new behaviour to build. Recommended because the player can see the rule: weapon or no weapon.\"], [\"No, it is only a threat\", \"Why: arrogance is all talk, and the makers mean to kill. Gives: no work, and a clear fight-or-flee. Costs: the line promises a choice that is not there.\"], [\"Yes, and it is for ever\", \"Why: slavery to a maker should be terrible. Gives: a way to buy the others time by giving one up. Costs: players will almost never choose it.\"]], \"subjects\": [\"deep_history\", \"jawa_clan\", \"the_story\"], \"about\": \"a Jawa can surrender to a maker, and it is for ever\"}"
+     ]
+    },
+    "HISWORDS:4528": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01Jub4qhxmW2tRAyELq8xDnN#1\", \"at\": \"2027-01-01T08:47:39Z\", \"kind\": \"card\", \"words\": \"Turn it on the Assailant (Recommended)\", \"question\": \"The War Lab under the frozen fuel lake holds about 125 first-generation Rakatans, frozen alive. Warmth wakes them. You called them \\\"Hostile. Powerful. Hateful.\\\", and a crew can fight one or give up a Jawa to it for ever. You said what else can happen still needs design. To them your clan are thieves of their ship, and they hate the Assailant, the enemy also locked in the lab, above all.  What else may a crew do with one that wakes?\", \"picked\": [[\"Turn it on the Assailant (Recommended)\", \"Uses its greatest hatred. Open the right doors and it attacks the Assailant before you; when they are done, it comes for you. You get: a frightening tool and a race to get out. You pay: if it wins too soon, you face it alone. Why I pick it: it never becomes a friend.\"]], \"options\": [[\"Turn it on the Assailant (Recommended)\", \"Uses its greatest hatred. Open the right doors and it attacks the Assailant before you; when they are done, it comes for you. You get: a frightening tool and a race to get out. You pay: if it wins too soon, you face it alone. Why I pick it: it never becomes a friend.\"], [\"Serve it for a while\", \"Lets a crew choose shame over death. It gives orders, such as carry this or open that, and spares you while you obey. You get: tense scenes and a look at ancient secrets. You pay: each order costs you something, and it never lets you go willingly.\"], [\"Freeze it again\", \"Rewards a cool head. Drive it back to its cell, or break the warmth, and the cold takes it. You get: a way to survive without killing or giving up a Jawa. You pay: you must work close to it, and nothing is gained but your lives.\"], [\"Nothing else\", \"Keeps them pure terror. Fight, give up a Jawa, or run. You get: the clearest threat in the game and nothing new to build. You pay: a great moment in the story offers few choices.\"]], \"subjects\": [\"the_road_to_the_war_lab\", \"the_story\", \"deep_history\"], \"about\": \"a crew may turn a woken maker on the Assailant; it never becomes a friend\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2027-01-01; he has not read it): a woken maker attacks the nearest Assailant that it can see, or can reach through open doors, before it attacks the crew. So a crew works with the doors, with warmth, and by staying out of its sight. The end of the fight shows in signs and in no countdown: the flesh stops coming, the strokes of the blade come one by one, then there is quiet, and then the doors open one after another toward the crew. [TURNITONT:12-14] [TURNITONT:42-50]",
+   "sources": {
+    "TURNITONT:12-14": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/TURN_IT_ON_THE_ASSAILANT.md",
+     "text": [
+      "**A woken maker attacks the nearest Assailant that it can see, or can reach through open doors, before it attacks the crew. When none",
+      "is left in its reach, it comes for the crew.** A maker takes no orders and never becomes a friend. The crew has three tools: which doors",
+      "stand open, which rooms are warm, and staying out of the maker's sight behind a shut door."
+     ]
+    },
+    "TURNITONT:42-50": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/TURN_IT_ON_THE_ASSAILANT.md",
+     "text": [
+      "The signs come in this order, and each can be seen or heard from the next room. No bar and no countdown is shown.",
+      "",
+      "1. **The flesh stops coming.** The walls of the hall go grey, the far end first.",
+      "2. **The pauses grow.** The strokes of the blade come one by one.",
+      "3. **Quiet.** The maker stands over the last Assailant and does not move, for about the time that a Jawa needs to cross two halls [guess]. This is the time",
+      "   to run, and the only gift in the whole bargain.",
+      "4. **The doors.** The doors open one after another, toward the crew. The makers built these doors, and a plain door does not hold one. A",
+      "   shut bulkhead does.",
+      ""
      ]
     }
    }
@@ -1315,9 +1348,9 @@
    }
   },
   {
-   "statement": "Codes and key. 2026-09-12: \"The command codes CANNOT be granted by the cathedral.\" 2026-12-26: Archon gives \"the access codes\" of the Spire. Both hold, for two doors: Archon opens the Spire, and never the War Lab. What the older words call the command codes is the key. [CANON:2250-2252] [LAB:34]",
+   "statement": "Codes and key. 2026-09-12: \"The command codes CANNOT be granted by the cathedral.\" 2026-12-26: Archon gives \"the access codes\" of the Spire. Both hold, for two doors: Archon opens the Spire, and never the War Lab. What the older words call the command codes is the key. [CANON:2255-2257] [LAB:34]",
    "sources": {
-    "CANON:2250-2252": {
+    "CANON:2255-2257": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    The command codes CANNOT be granted by the cathedral. They are on an",

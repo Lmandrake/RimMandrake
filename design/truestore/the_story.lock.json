@@ -292,7 +292,7 @@
    }
   },
   {
-   "statement": "**The Rakata reversal.** The player first pities the ancients, through the stories of the sleepers, and then learns what they were. The twist is that the player's own ship is the technology of tyrants. [ARCS:8-10] [CANON:1988-1997]",
+   "statement": "**The Rakata reversal.** The player first pities the ancients, through the stories of the sleepers, and then learns what they were. The twist is that the player's own ship is the technology of tyrants. [ARCS:8-10] [CANON:1993-2002]",
    "sources": {
     "ARCS:8-10": {
      "file": "old-designs:design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
@@ -302,7 +302,7 @@
       "   tyrant technology (`03_deep_history.md`). Register guard: pre-reveal content"
      ]
     },
-    "CANON:1988-1997": {
+    "CANON:1993-2002": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-08-29, verbatim: \"The Rakata were the victims, absolutely...",
@@ -990,7 +990,7 @@
    }
   },
   {
-   "statement": "The Rakatans frozen in the lab are \"first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\" They can be killed, but are \"ridiculously strong\". A Jawa can surrender to one, \"and it is for ever\": that Jawa is gone from the clan, and the others have time to get away (his card of 2026-12-26). What else a crew may do with one that wakes is open: \"We need to do design about this.\" [OWNER:13405] [RECL:8] [RECL:39]",
+   "statement": "The Rakatans frozen in the lab are \"first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\" They can be killed, but are \"ridiculously strong\". A Jawa can surrender to one, \"and it is for ever\": that Jawa is gone from the clan, and the others have time to get away (his card of 2026-12-26). A crew can also turn one on the Assailant: \"Open the right doors and it attacks the Assailant before you; when they are done, it comes for you.\" It never becomes a friend (his card of 2027-01-01; the words are the card's). [OWNER:13405] [RECL:8] [RECL:39] [HISWORDS:4528]",
    "sources": {
     "OWNER:13405": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
@@ -1008,6 +1008,12 @@
      "file": "/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md",
      "text": [
       "- **Can a Jawa surrender to a maker?** Picked: \"Yes, and it is for ever\". The card said: a Jawa that surrenders is gone from the clan; it is a way to buy the others time by giving one up. He passed over \"by dropping its weapon\", where the Jawa could escape, and \"only a threat\"."
+     ]
+    },
+    "HISWORDS:4528": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01Jub4qhxmW2tRAyELq8xDnN#1\", \"at\": \"2027-01-01T08:47:39Z\", \"kind\": \"card\", \"words\": \"Turn it on the Assailant (Recommended)\", \"question\": \"The War Lab under the frozen fuel lake holds about 125 first-generation Rakatans, frozen alive. Warmth wakes them. You called them \\\"Hostile. Powerful. Hateful.\\\", and a crew can fight one or give up a Jawa to it for ever. You said what else can happen still needs design. To them your clan are thieves of their ship, and they hate the Assailant, the enemy also locked in the lab, above all.  What else may a crew do with one that wakes?\", \"picked\": [[\"Turn it on the Assailant (Recommended)\", \"Uses its greatest hatred. Open the right doors and it attacks the Assailant before you; when they are done, it comes for you. You get: a frightening tool and a race to get out. You pay: if it wins too soon, you face it alone. Why I pick it: it never becomes a friend.\"]], \"options\": [[\"Turn it on the Assailant (Recommended)\", \"Uses its greatest hatred. Open the right doors and it attacks the Assailant before you; when they are done, it comes for you. You get: a frightening tool and a race to get out. You pay: if it wins too soon, you face it alone. Why I pick it: it never becomes a friend.\"], [\"Serve it for a while\", \"Lets a crew choose shame over death. It gives orders, such as carry this or open that, and spares you while you obey. You get: tense scenes and a look at ancient secrets. You pay: each order costs you something, and it never lets you go willingly.\"], [\"Freeze it again\", \"Rewards a cool head. Drive it back to its cell, or break the warmth, and the cold takes it. You get: a way to survive without killing or giving up a Jawa. You pay: you must work close to it, and nothing is gained but your lives.\"], [\"Nothing else\", \"Keeps them pure terror. Fight, give up a Jawa, or run. You get: the clearest threat in the game and nothing new to build. You pay: a great moment in the story offers few choices.\"]], \"subjects\": [\"the_road_to_the_war_lab\", \"the_story\", \"deep_history\"], \"about\": \"a crew may turn a woken maker on the Assailant; it never becomes a friend\"}"
      ]
     }
    }

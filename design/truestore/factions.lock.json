@@ -2483,7 +2483,7 @@
    }
   },
   {
-   "statement": "They dump severe toxic waste into the dead sarlacc called the Gaping Doom, and sell the right to dump there. The build-up threatens the world. [FWORDS:223-225]",
+   "statement": "They dump severe toxic waste into the dead sarlacc called the Gaping Doom, the throat in the middle of the foul Stenchlands, and sell the right to dump there. The build-up threatens the world. [FWORDS:223-225] [HISWORDS:4530]",
    "sources": {
     "FWORDS:223-225": {
      "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
@@ -2491,6 +2491,12 @@
       "- 2026-09-09: \"'The Gaping Doom' [...] This is the dead sarlacc that they've been dumping severe toxic waste into (and selling",
       "  that right to anyone who has garbage to haul), causing a world-threatening buildup of dangerous chemical, nuclear, and",
       "  exotic energies.\" (ledger, `GAPING_DOOM_SITE_1`)"
+     ]
+    },
+    "HISWORDS:4530": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01Jub4qhxmW2tRAyELq8xDnN#3\", \"at\": \"2027-01-01T08:47:39Z\", \"kind\": \"card\", \"words\": \"One place, two names (Recommended)\", \"question\": \"The Junkers dump deadly waste into a dead sarlacc and sell others the right to dump there. We have it under two names from you: the Gaping Doom (Sep 8) and the Stenchlands (Sep 29). Are they the same place?\", \"picked\": [[\"One place, two names (Recommended)\", \"Keeps one unforgettable spot. The Stenchlands are the foul land, and the Gaping Doom is the throat in the middle. You get: both names and one strong place. You pay: only one such dump on the planet. Why I pick it: both of your descriptions tell the same story.\"]], \"options\": [[\"One place, two names (Recommended)\", \"Keeps one unforgettable spot. The Stenchlands are the foul land, and the Gaping Doom is the throat in the middle. You get: both names and one strong place. You pay: only one such dump on the planet. Why I pick it: both of your descriptions tell the same story.\"], [\"Two dead sarlaccs\", \"Makes the Junkers' trade look bigger. One is the old full pit, the other is the one they fill now. You get: two places to visit and a growing threat. You pay: the second needs its own look and events, or it feels like a copy.\"]], \"subjects\": [\"biome_wastes\", \"factions\"], \"about\": \"the Stenchlands are the foul land and the Gaping Doom is the throat in the middle: one place\"}"
      ]
     }
    }

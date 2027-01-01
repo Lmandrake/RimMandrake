@@ -1,186 +1,197 @@
 # His own words: The story, from the first launch on
 
-175 messages and card answers of the user, letter for letter, the newest first. `../the_story.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+176 messages and card answers of the user, letter for letter, the newest first. `../the_story.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 185: 2026-12-29: the Spire is immune because it is sealed, and only Archon permits entrance
-- line 198: 2026-12-29: the question of what makes the war mind believe the crew is not answered: he does not see how a player lives through the climb
-- line 208: 2026-12-29: the answer to the war mind is chosen from a fine and impressive list of words
-- line 221: 2026-12-29: the Tusken take goods, stores or a captive at a dry stop; a crappy turret as an early quest
-- line 234: 2026-12-29: the clan may pull out the marker of the other clan, and it costs the good name
-- line 247: 2026-12-29: The Claim is the seventh campaign quest, and his past words on the ion cannon belong to it
-- line 260: 2026-12-29: a ruin may carry a short label only for what people there could have noted
-- line 273: 2026-12-29: only the deeds of the clan open new dangers, apart from the Empire
-- line 286: 2026-12-29: the Power Cubes and the field emitter frame, the first flight that flees, and the other ancient machines
-- line 297: 2026-12-29: the Helix to rescue is one who climbs in after the crew; he can be captured, or ransomed for tech prints
-- line 308: 2026-12-29: floatstone floats on water and on lava; yes to the four picks of the third Forge sheet (the part in the lake rises with the cracks, the Spire in the lava lake with one road, floatstone as stepping stones, the mountain grew over the machinery)
-- line 316: 2026-12-29: no droid-style arms on the Forge; a production factory and smelting forge; the Spire is the black military and command center
-- line 322: 2026-12-28: yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)
-- line 328: 2026-12-28: another war mind, a different one, lies frozen and asleep in the War Lab
-- line 334: 2026-12-28: everybody fears that the factory could wake, and it never does
-- line 344: 2026-12-28: the Spire is the Forge, high above it; nobody ever goes down below the surface
-- line 354: 2026-12-28: the Spire: no guard outside, a few old turrets and the great machines inside, and a war mind that surprises
-- line 364: 2026-12-28: the interstellar engine is in the War Lab; the Spire holds the key and the magnetic spire
-- line 374: 2026-12-27: the clan may pull out the marker of the other clan, and the Nine watch and judge
-- line 384: 2026-12-27: The Claim and the Egg Bounty are both quests; the Fall Line and the ion cannon bring about the same kind of fall
-- line 394: 2026-12-27: a clan that pays a man's debt to the Hutts holds that debt
-- line 404: 2026-12-27: the farmers meet the clan in the long shadow of a great rock
-- line 414: 2026-12-27: each core at the droid factory brings a wave, and waiting adds soldiers
-- line 424: 2026-12-27: one of the clan's own droids asks for help for the free droids
-- line 434: 2026-12-27: the clan plants the stakes where the Imperial survey drills
-- line 444: 2026-12-27: all seven campaign quests are decided by a thing carried and set down
-- line 454: 2026-12-27: the founders brought a mind core to see what still works
-- line 464: 2026-12-27: inside the Spire the Helix race the crew to the military mind
-- line 474: 2026-12-26: one door to the Spire: no engine for a clan that refuses Archon or is not trusted
-- line 484: 2026-12-26: the Helix are on the Forge, not yet in the Spire, and enter it after the players
-- line 494: 2026-12-26: the clan did not mean to fly the ship away: it woke by itself
-- line 504: 2026-12-26: a Jawa can surrender to a maker, and it is for ever
-- line 514: 2026-12-26: the Rakata's wave of disgust strikes everybody on the map, once
-- line 524: 2026-12-26: the retreating Helix take living war children as captives, if the clan protected the Helix
-- line 534: 2026-12-26: take the star drive, then bomb the lab: it seems to end the enemy, and slowly it shows that something escaped
-- line 544: 2026-12-26: Archon wants the War Lab's key so that nobody else can open the lab
-- line 554: 2026-12-26: why the war children and the Helix turn on each other: the false blood and the Assailant's lessons
-- line 564: 2026-12-26: the last battle: a side is chosen by whom you shoot, or you flee and ally with none
-- line 574: 2026-12-26: the military mind in the Spire judges the crew while the fire climbs
-- line 584: 2026-12-26: Archon presses the crew to destroy the War Lab: codes, the military mind, the key, the bomb (REPLACED)
-- line 598: 2026-12-26: the Sun Cage holds people whom the slime had begun to turn
-- line 608: 2026-12-25: voices A, B, C approved; the Narrator goes on as he is
-- line 614: 2026-12-24: the battle comes after the Rust Cathedral speaks through the Utinni
-- line 622: 2026-12-24: a four way conflict on the map, with the players choosing sides
-- line 630: 2026-12-24: woken war children return to take the Utinni; the Helix help
-- line 636: 2026-12-24: rejected: a builder place dies when its heart is taken
-- line 646: 2026-12-24: stop the she-ship stories; restore the Utinni with pieces from Rakatan ruins
-- line 656: 2026-12-24: the descent is a setting where Archon shows its true power
-- line 664: 2026-12-24: the descent under the mine is bizarre: what is its point?
-- line 672: 2026-12-24: the five survivors' skulls lie in the tidy rows of belongings
-- line 682: 2026-12-24: no decision on losing the Stone Below descent: he lacks the context
-- line 692: 2026-12-24: the Spire is the Forge tower; many endings, not just the gate
-- line 698: 2026-12-24: the Forge tower is the Spire; many ways off the planet
-- line 708: 2026-12-24: the lacquered cloak hides the rescued Helix from the Spire's machines (REPLACED)
-- line 720: 2026-12-24: the rescued first Helix: buyers, a refuge or the Helix, all possible
-- line 730: 2026-12-24: a first Helix can leave the Spire, not stay; no trinket cloak
-- line 740: 2026-12-24: shut off the base game's ancient things and make our own places
-- line 750: 2026-12-24: the healed ship's doors stay shut against the woken old builders
-- line 760: 2026-12-24: Inhabited maps get wondrous additions; the dungeon designs need enrichment
-- line 768: 2026-12-24: turn the story you want to tell into RimWorld's materials
-- line 774: 2026-12-23: his canon is a starting point; changing a design is wisdom
-- line 782: 2026-12-23: fit the Forge and its tower into the major plot dungeons
-- line 788: 2026-12-23: the Long Hunger: call it in the dunes, then it hunts
-- line 798: 2026-12-23: your kyber answer is believed until the lie is found out
-- line 808: 2026-12-23: the last droid line battle is fought where the line stands
-- line 818: 2026-12-23: seven campaign quests stay separate for now
-- line 828: 2026-12-23: the Narrator hints sideways, plus a page of what is lacking
-- line 838: 2026-12-23: the Utinni starts fully open, no roof, every room earned
-- line 848: 2026-12-23: the mod alone gets a plain dead hauler
-- line 856: 2026-12-23: if you take the Hutt town, another Hutt moves in
-- line 864: 2026-12-23: the farmers believe you until you are found out
-- line 872: 2026-12-23: the last battle is fought where the droid line stands
-- line 880: 2026-12-22: town dungeon: a beast arena to rob while the beasts sleep
-- line 892: 2026-12-22: the Hutt town admits you: you owe them, coin is good
-- line 902: 2026-12-22: Inhabited builds Zeddo's Toll, the Hutt town by the yard
-- line 912: 2026-12-22: the first flight reaches 40 tiles, seven biomes
-- line 922: 2026-12-22: the shipyard stays, with more loot than you carry; raid it again
-- line 932: 2026-12-22: a hood removes the Jawa daylight mood penalty
-- line 942: 2026-12-22: first week's food: loot the yard, hunt or trade, scavenge local fruit
-- line 952: 2026-12-21: you were never meant to stay on the first map
-- line 968: 2026-12-20: the opening: stealing the ancient ship from a Hutt scrap yard
-- line 978: 2026-12-20: the founders launch the stolen ship at once; an alarm forces them (REPLACED)
-- line 990: 2026-12-01: the pale tree gives no Force ability in the first version
-- line 1000: 2026-11-18: biomes are designed for a short visit by the hunted Utinni
-- line 1006: 2026-11-18: the crew is in over its head, used only to desert roads
-- line 1014: 2026-11-18: each biome is asked how it helps to resist the Empire
-- line 1022: 2026-10-20: the orbital fugitive quest and salvager wreck sites are cut
-- line 1028: 2026-10-19: the derelict gene lab is an ordinary world mutator
-- line 1036: 2026-10-19: ruined temples of several faiths, and temples where religious people still live
-- line 1042: 2026-10-19: ruined and lived-in temples and a lab as mutators; Archonexus and ruin threats already covered
-- line 1048: 2026-10-12: the sekkulaath's damage stays in its region, permanently
-- line 1056: 2026-10-10: the Rust Cathedral wants revenge on the last Assailants
-- line 1064: 2026-10-10: the stranded quest was a test; no official quests exist yet
-- line 1070: 2026-10-10: retire the crew-growth mods, study them for our own quests
-- line 1078: 2026-10-10: study the event mods to make our own custom quests
-- line 1086: 2026-10-10: the sekkulaath's rising shows a whole world upset and more dangerous
-- line 1094: 2026-10-10: the creature beneath stays a mystery for most of the game
-- line 1102: 2026-10-10: one building in the mountains, visible from the Scald's great lake
-- line 1110: 2026-10-10: the second launch is meant, weighty, and on the run
-- line 1116: 2026-10-10: the first lift-off is a shock, a disaster with awe
-- line 1124: 2026-10-10: stealing the droid cores feels like a violation
-- line 1132: 2026-10-09: free a Mandalorian, or break one out of an imperial prison
-- line 1140: 2026-10-09: only a rare person can reforge it, reached through Blackstar
-- line 1148: 2026-10-08: no Anomaly events in the Utinni scenario
-- line 1154: 2026-10-02: achievements may be rewarded with Jawa or world lore
-- line 1160: 2026-10-01: the tar rite must matter to a player on this map
-- line 1168: 2026-10-01: a cargo hoist for the ship, slave pits and dungeons
-- line 1178: 2026-09-27: the Empire can bomb open the War Lab and be overrun
-- line 1186: 2026-09-26: no single person dives or returns; it is ship or nothing
-- line 1194: 2026-09-26: a beautifully useless artifact gains its meaning much later
-- line 1202: 2026-09-26: Geonosians know droid mass production and the free droids want it badly
-- line 1208: 2026-09-24: ancient machines that slowly make oases near shaded rocks (REPLACED)
-- line 1216: 2026-09-20: the player did not fall from space
-- line 1224: 2026-09-20: the player did not fall from space
-- line 1232: 2026-09-20: wreckage in the fall zone leads to quests about lost cargo
-- line 1238: 2026-09-12: the start site is the first and most important map
-- line 1246: 2026-09-12: Knit the story together without a whole new game
-- line 1254: 2026-09-12: one large deep floor in each foundry tower in version 1 (REPLACED)
-- line 1264: 2026-09-12: a scene that first told only aliveness and scale (REPLACED)
-- line 1274: 2026-09-12: the campaign story needs defining, but wandering a fascinating scenario stays primary
-- line 1280: 2026-09-12: The melting event is impossible to miss.
-- line 1288: 2026-09-11: dungeons learn from the best tile-game design and measures of fun
-- line 1294: 2026-09-11: list all places where text belongs and rename to our lore
-- line 1300: 2026-09-11: the Cathedral's old works trickle on; sleep and secrecy preserved them
-- line 1308: 2026-09-10: the scavenger events ship without the rescue event
-- line 1316: 2026-09-10: the splice monsters guard dungeons and are not wild animals
-- line 1324: 2026-09-10: the Cathedral is obsessed with destroying the Assailants
-- line 1332: 2026-09-10: the Cathedral has power but slowly declines, so it waits
-- line 1340: 2026-09-10: the ancients look like Rakata so the standard behaviour serves us (REPLACED)
-- line 1350: 2026-09-10: ancient dangers hold mechanoids or Assailant flesh creatures
-- line 1358: 2026-09-08: the Gaping Doom, a dead sarlacc the Junkers fill with toxic waste
-- line 1364: 2026-09-07: the dark tower in the volcanic lake near the Scald (REPLACED)
-- line 1372: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition (REPLACED)
-- line 1382: 2026-09-06: the ancient ruins mod with its mall maps likely goes
-- line 1388: 2026-09-06: the plot shows the player the canyon flood at least once
-- line 1396: 2026-09-06: terrain descriptions that change as the lore is revealed
-- line 1402: 2026-09-05: the first generated rooms are horrible; rooms must be realistic
-- line 1410: 2026-09-04: the Empire destroys the Geonosian settlements, who misread politics
-- line 1418: 2026-09-04: each faction can earn you a semi-permanent base for your stuff
-- line 1424: 2026-09-03: Anomaly content stays for our dungeons and night creatures, without its research
-- line 1430: 2026-09-02: the language model may decide that the game reacts to an event
-- line 1438: 2026-09-02: a bad rumour must still lead to something fun
-- line 1446: 2026-09-02: Jawas walk into a town; guards watch and locals react (REPLACED)
-- line 1456: 2026-09-02: dry towns send messages offering high barter for water
-- line 1462: 2026-09-02: Anomaly flesh and grab tools for the sarlacc and Assailant dungeon
-- line 1470: 2026-09-02: no sarlacc mind built from its meals, but dungeons inside
-- line 1478: 2026-09-01: a new giant sandworm with its own myth, beside the Krayt
-- line 1484: 2026-09-01: the size of the vaults, and a new organic landmark
-- line 1492: 2026-09-01: only in key places like dungeons, never random or by timeclock
-- line 1500: 2026-08-31: a deep Sarlacc dungeon with wildly animated tentacles
-- line 1506: 2026-08-30: the vault maps are large and impressive
-- line 1514: 2026-08-30: yes to the frozen flesh dungeon of the Assailants (REPLACED)
-- line 1524: 2026-08-30: lightsabers and the Force are peripheral to this story
-- line 1530: 2026-08-29: a disgusting living dungeon reveals the history of the Rakata
-- line 1536: 2026-08-29: dungeons in the old vaults
-- line 1544: 2026-08-29: who wakes from the caskets: the grown children of the last war
-- line 1550: 2026-08-29: the Rakata were victims and tyrants, and the player learns it in that order
-- line 1556: 2026-08-29: Anomaly content serves the Assailant, perhaps also the sarlacc
-- line 1564: 2026-08-24: there is no canon start colony for the player yet (REPLACED)
-- line 1572: 2026-08-22: the opening: Jawa wake the ship in a Hutt junkyard
-- line 1578: 2026-08-20: people who die while you are away are forgotten
-- line 1586: 2026-08-14: start on the broken gravship: fixed pawns, fixed ship, fixed map (REPLACED)
-- line 1594: 2026-08-13: ancient dangers are wanted, perhaps under the name Secret Compound
-- line 1600: 2026-08-13: hiding the ship from pursuit is a big deal
-- line 1606: 2026-08-11: the Curse of the Blind is an excellent, profound change
-- line 1614: 2026-08-11: two new factions: the Indigenous Jawa and the Junkers
-- line 1622: date not recorded: the vault maps should be large in area
-- line 1630: date not recorded: The Rebellion lost here and cannot be helped
-- line 1638: date not recorded: it has nearly nothing to do and lacks its full mind
-- line 1646: date not recorded: most places hold a small mystery, resource or abundance
-- line 1654: date not recorded: calling other Jawa for news of a region is cool
-- line 1662: date not recorded: wandering caravans and quests for nomads sound awesome
-- line 1670: date not recorded: ruins full of malls are not Star Wars; learn their map making
-- line 1678: date not recorded: bring back custom raids in proportion to settlements
-- line 1686: date not recorded: some of the kyber is donated to the cause
+- line 186: 2027-01-01: a crew may turn a woken maker on the Assailant; it never becomes a friend
+- line 196: 2026-12-29: the Spire is immune because it is sealed, and only Archon permits entrance
+- line 209: 2026-12-29: the question of what makes the war mind believe the crew is not answered: he does not see how a player lives through the climb
+- line 219: 2026-12-29: the answer to the war mind is chosen from a fine and impressive list of words
+- line 232: 2026-12-29: the Tusken take goods, stores or a captive at a dry stop; a crappy turret as an early quest
+- line 245: 2026-12-29: the clan may pull out the marker of the other clan, and it costs the good name
+- line 258: 2026-12-29: The Claim is the seventh campaign quest, and his past words on the ion cannon belong to it
+- line 271: 2026-12-29: a ruin may carry a short label only for what people there could have noted
+- line 284: 2026-12-29: only the deeds of the clan open new dangers, apart from the Empire
+- line 297: 2026-12-29: the Power Cubes and the field emitter frame, the first flight that flees, and the other ancient machines
+- line 308: 2026-12-29: the Helix to rescue is one who climbs in after the crew; he can be captured, or ransomed for tech prints
+- line 319: 2026-12-29: floatstone floats on water and on lava; yes to the four picks of the third Forge sheet (the part in the lake rises with the cracks, the Spire in the lava lake with one road, floatstone as stepping stones, the mountain grew over the machinery)
+- line 327: 2026-12-29: no droid-style arms on the Forge; a production factory and smelting forge; the Spire is the black military and command center
+- line 333: 2026-12-28: yes to two proposals of the Conductor: the plot of the Empire's hold on tibanna is dropped and the Empire wants the gas to equip its troops; Archon does not name the war mind of the Spire; the inside of the Spire is designed on five steps (the emptied house, the crew wakes the mind, the turrets turn, the judgement, the Helix behind)
+- line 339: 2026-12-28: another war mind, a different one, lies frozen and asleep in the War Lab
+- line 345: 2026-12-28: everybody fears that the factory could wake, and it never does
+- line 355: 2026-12-28: the Spire is the Forge, high above it; nobody ever goes down below the surface
+- line 365: 2026-12-28: the Spire: no guard outside, a few old turrets and the great machines inside, and a war mind that surprises
+- line 375: 2026-12-28: the interstellar engine is in the War Lab; the Spire holds the key and the magnetic spire
+- line 385: 2026-12-27: the clan may pull out the marker of the other clan, and the Nine watch and judge
+- line 395: 2026-12-27: The Claim and the Egg Bounty are both quests; the Fall Line and the ion cannon bring about the same kind of fall
+- line 405: 2026-12-27: a clan that pays a man's debt to the Hutts holds that debt
+- line 415: 2026-12-27: the farmers meet the clan in the long shadow of a great rock
+- line 425: 2026-12-27: each core at the droid factory brings a wave, and waiting adds soldiers
+- line 435: 2026-12-27: one of the clan's own droids asks for help for the free droids
+- line 445: 2026-12-27: the clan plants the stakes where the Imperial survey drills
+- line 455: 2026-12-27: all seven campaign quests are decided by a thing carried and set down
+- line 465: 2026-12-27: the founders brought a mind core to see what still works
+- line 475: 2026-12-27: inside the Spire the Helix race the crew to the military mind
+- line 485: 2026-12-26: one door to the Spire: no engine for a clan that refuses Archon or is not trusted
+- line 495: 2026-12-26: the Helix are on the Forge, not yet in the Spire, and enter it after the players
+- line 505: 2026-12-26: the clan did not mean to fly the ship away: it woke by itself
+- line 515: 2026-12-26: a Jawa can surrender to a maker, and it is for ever
+- line 525: 2026-12-26: the Rakata's wave of disgust strikes everybody on the map, once
+- line 535: 2026-12-26: the retreating Helix take living war children as captives, if the clan protected the Helix
+- line 545: 2026-12-26: take the star drive, then bomb the lab: it seems to end the enemy, and slowly it shows that something escaped
+- line 555: 2026-12-26: Archon wants the War Lab's key so that nobody else can open the lab
+- line 565: 2026-12-26: why the war children and the Helix turn on each other: the false blood and the Assailant's lessons
+- line 575: 2026-12-26: the last battle: a side is chosen by whom you shoot, or you flee and ally with none
+- line 585: 2026-12-26: the military mind in the Spire judges the crew while the fire climbs
+- line 595: 2026-12-26: Archon presses the crew to destroy the War Lab: codes, the military mind, the key, the bomb (REPLACED)
+- line 609: 2026-12-26: the Sun Cage holds people whom the slime had begun to turn
+- line 619: 2026-12-25: voices A, B, C approved; the Narrator goes on as he is
+- line 625: 2026-12-24: the battle comes after the Rust Cathedral speaks through the Utinni
+- line 633: 2026-12-24: a four way conflict on the map, with the players choosing sides
+- line 641: 2026-12-24: woken war children return to take the Utinni; the Helix help
+- line 647: 2026-12-24: rejected: a builder place dies when its heart is taken
+- line 657: 2026-12-24: stop the she-ship stories; restore the Utinni with pieces from Rakatan ruins
+- line 667: 2026-12-24: the descent is a setting where Archon shows its true power
+- line 675: 2026-12-24: the descent under the mine is bizarre: what is its point?
+- line 683: 2026-12-24: the five survivors' skulls lie in the tidy rows of belongings
+- line 693: 2026-12-24: no decision on losing the Stone Below descent: he lacks the context
+- line 703: 2026-12-24: the Spire is the Forge tower; many endings, not just the gate
+- line 709: 2026-12-24: the Forge tower is the Spire; many ways off the planet
+- line 719: 2026-12-24: the lacquered cloak hides the rescued Helix from the Spire's machines (REPLACED)
+- line 731: 2026-12-24: the rescued first Helix: buyers, a refuge or the Helix, all possible
+- line 741: 2026-12-24: a first Helix can leave the Spire, not stay; no trinket cloak
+- line 751: 2026-12-24: shut off the base game's ancient things and make our own places
+- line 761: 2026-12-24: the healed ship's doors stay shut against the woken old builders
+- line 771: 2026-12-24: Inhabited maps get wondrous additions; the dungeon designs need enrichment
+- line 779: 2026-12-24: turn the story you want to tell into RimWorld's materials
+- line 785: 2026-12-23: his canon is a starting point; changing a design is wisdom
+- line 793: 2026-12-23: fit the Forge and its tower into the major plot dungeons
+- line 799: 2026-12-23: the Long Hunger: call it in the dunes, then it hunts
+- line 809: 2026-12-23: your kyber answer is believed until the lie is found out
+- line 819: 2026-12-23: the last droid line battle is fought where the line stands
+- line 829: 2026-12-23: seven campaign quests stay separate for now
+- line 839: 2026-12-23: the Narrator hints sideways, plus a page of what is lacking
+- line 849: 2026-12-23: the Utinni starts fully open, no roof, every room earned
+- line 859: 2026-12-23: the mod alone gets a plain dead hauler
+- line 867: 2026-12-23: if you take the Hutt town, another Hutt moves in
+- line 875: 2026-12-23: the farmers believe you until you are found out
+- line 883: 2026-12-23: the last battle is fought where the droid line stands
+- line 891: 2026-12-22: town dungeon: a beast arena to rob while the beasts sleep
+- line 903: 2026-12-22: the Hutt town admits you: you owe them, coin is good
+- line 913: 2026-12-22: Inhabited builds Zeddo's Toll, the Hutt town by the yard
+- line 923: 2026-12-22: the first flight reaches 40 tiles, seven biomes
+- line 933: 2026-12-22: the shipyard stays, with more loot than you carry; raid it again
+- line 943: 2026-12-22: a hood removes the Jawa daylight mood penalty
+- line 953: 2026-12-22: first week's food: loot the yard, hunt or trade, scavenge local fruit
+- line 963: 2026-12-21: you were never meant to stay on the first map
+- line 979: 2026-12-20: the opening: stealing the ancient ship from a Hutt scrap yard
+- line 989: 2026-12-20: the founders launch the stolen ship at once; an alarm forces them (REPLACED)
+- line 1001: 2026-12-01: the pale tree gives no Force ability in the first version
+- line 1011: 2026-11-18: biomes are designed for a short visit by the hunted Utinni
+- line 1017: 2026-11-18: the crew is in over its head, used only to desert roads
+- line 1025: 2026-11-18: each biome is asked how it helps to resist the Empire
+- line 1033: 2026-10-20: the orbital fugitive quest and salvager wreck sites are cut
+- line 1039: 2026-10-19: the derelict gene lab is an ordinary world mutator
+- line 1047: 2026-10-19: ruined temples of several faiths, and temples where religious people still live
+- line 1053: 2026-10-19: ruined and lived-in temples and a lab as mutators; Archonexus and ruin threats already covered
+- line 1059: 2026-10-12: the sekkulaath's damage stays in its region, permanently
+- line 1067: 2026-10-10: the Rust Cathedral wants revenge on the last Assailants
+- line 1075: 2026-10-10: the stranded quest was a test; no official quests exist yet
+- line 1081: 2026-10-10: retire the crew-growth mods, study them for our own quests
+- line 1089: 2026-10-10: study the event mods to make our own custom quests
+- line 1097: 2026-10-10: the sekkulaath's rising shows a whole world upset and more dangerous
+- line 1105: 2026-10-10: the creature beneath stays a mystery for most of the game
+- line 1113: 2026-10-10: one building in the mountains, visible from the Scald's great lake
+- line 1121: 2026-10-10: the second launch is meant, weighty, and on the run
+- line 1127: 2026-10-10: the first lift-off is a shock, a disaster with awe
+- line 1135: 2026-10-10: stealing the droid cores feels like a violation
+- line 1143: 2026-10-09: free a Mandalorian, or break one out of an imperial prison
+- line 1151: 2026-10-09: only a rare person can reforge it, reached through Blackstar
+- line 1159: 2026-10-08: no Anomaly events in the Utinni scenario
+- line 1165: 2026-10-02: achievements may be rewarded with Jawa or world lore
+- line 1171: 2026-10-01: the tar rite must matter to a player on this map
+- line 1179: 2026-10-01: a cargo hoist for the ship, slave pits and dungeons
+- line 1189: 2026-09-27: the Empire can bomb open the War Lab and be overrun
+- line 1197: 2026-09-26: no single person dives or returns; it is ship or nothing
+- line 1205: 2026-09-26: a beautifully useless artifact gains its meaning much later
+- line 1213: 2026-09-26: Geonosians know droid mass production and the free droids want it badly
+- line 1219: 2026-09-24: ancient machines that slowly make oases near shaded rocks (REPLACED)
+- line 1227: 2026-09-20: the player did not fall from space
+- line 1235: 2026-09-20: the player did not fall from space
+- line 1243: 2026-09-20: wreckage in the fall zone leads to quests about lost cargo
+- line 1249: 2026-09-12: the start site is the first and most important map
+- line 1257: 2026-09-12: Knit the story together without a whole new game
+- line 1265: 2026-09-12: one large deep floor in each foundry tower in version 1 (REPLACED)
+- line 1275: 2026-09-12: a scene that first told only aliveness and scale (REPLACED)
+- line 1285: 2026-09-12: the campaign story needs defining, but wandering a fascinating scenario stays primary
+- line 1291: 2026-09-12: The melting event is impossible to miss.
+- line 1299: 2026-09-11: dungeons learn from the best tile-game design and measures of fun
+- line 1305: 2026-09-11: list all places where text belongs and rename to our lore
+- line 1311: 2026-09-11: the Cathedral's old works trickle on; sleep and secrecy preserved them
+- line 1319: 2026-09-10: the scavenger events ship without the rescue event
+- line 1327: 2026-09-10: the splice monsters guard dungeons and are not wild animals
+- line 1335: 2026-09-10: the Cathedral is obsessed with destroying the Assailants
+- line 1343: 2026-09-10: the Cathedral has power but slowly declines, so it waits
+- line 1351: 2026-09-10: the ancients look like Rakata so the standard behaviour serves us (REPLACED)
+- line 1361: 2026-09-10: ancient dangers hold mechanoids or Assailant flesh creatures
+- line 1369: 2026-09-08: the Gaping Doom, a dead sarlacc the Junkers fill with toxic waste
+- line 1375: 2026-09-07: the dark tower in the volcanic lake near the Scald (REPLACED)
+- line 1383: 2026-09-07: the Empire holds the tibanna harvest while the resistance lacks ammunition (REPLACED)
+- line 1393: 2026-09-06: the ancient ruins mod with its mall maps likely goes
+- line 1399: 2026-09-06: the plot shows the player the canyon flood at least once
+- line 1407: 2026-09-06: terrain descriptions that change as the lore is revealed
+- line 1413: 2026-09-05: the first generated rooms are horrible; rooms must be realistic
+- line 1421: 2026-09-04: the Empire destroys the Geonosian settlements, who misread politics
+- line 1429: 2026-09-04: each faction can earn you a semi-permanent base for your stuff
+- line 1435: 2026-09-03: Anomaly content stays for our dungeons and night creatures, without its research
+- line 1441: 2026-09-02: the language model may decide that the game reacts to an event
+- line 1449: 2026-09-02: a bad rumour must still lead to something fun
+- line 1457: 2026-09-02: Jawas walk into a town; guards watch and locals react (REPLACED)
+- line 1467: 2026-09-02: dry towns send messages offering high barter for water
+- line 1473: 2026-09-02: Anomaly flesh and grab tools for the sarlacc and Assailant dungeon
+- line 1481: 2026-09-02: no sarlacc mind built from its meals, but dungeons inside
+- line 1489: 2026-09-01: a new giant sandworm with its own myth, beside the Krayt
+- line 1495: 2026-09-01: the size of the vaults, and a new organic landmark
+- line 1503: 2026-09-01: only in key places like dungeons, never random or by timeclock
+- line 1511: 2026-08-31: a deep Sarlacc dungeon with wildly animated tentacles
+- line 1517: 2026-08-30: the vault maps are large and impressive
+- line 1525: 2026-08-30: yes to the frozen flesh dungeon of the Assailants (REPLACED)
+- line 1535: 2026-08-30: lightsabers and the Force are peripheral to this story
+- line 1541: 2026-08-29: a disgusting living dungeon reveals the history of the Rakata
+- line 1547: 2026-08-29: dungeons in the old vaults
+- line 1555: 2026-08-29: who wakes from the caskets: the grown children of the last war
+- line 1561: 2026-08-29: the Rakata were victims and tyrants, and the player learns it in that order
+- line 1567: 2026-08-29: Anomaly content serves the Assailant, perhaps also the sarlacc
+- line 1575: 2026-08-24: there is no canon start colony for the player yet (REPLACED)
+- line 1583: 2026-08-22: the opening: Jawa wake the ship in a Hutt junkyard
+- line 1589: 2026-08-20: people who die while you are away are forgotten
+- line 1597: 2026-08-14: start on the broken gravship: fixed pawns, fixed ship, fixed map (REPLACED)
+- line 1605: 2026-08-13: ancient dangers are wanted, perhaps under the name Secret Compound
+- line 1611: 2026-08-13: hiding the ship from pursuit is a big deal
+- line 1617: 2026-08-11: the Curse of the Blind is an excellent, profound change
+- line 1625: 2026-08-11: two new factions: the Indigenous Jawa and the Junkers
+- line 1633: date not recorded: the vault maps should be large in area
+- line 1641: date not recorded: The Rebellion lost here and cannot be helped
+- line 1649: date not recorded: it has nearly nothing to do and lacks its full mind
+- line 1657: date not recorded: most places hold a small mystery, resource or abundance
+- line 1665: date not recorded: calling other Jawa for news of a region is cool
+- line 1673: date not recorded: wandering caravans and quests for nomads sound awesome
+- line 1681: date not recorded: ruins full of malls are not Star Wars; learn their map making
+- line 1689: date not recorded: bring back custom raids in proportion to settlements
+- line 1697: date not recorded: some of the kyber is donated to the cause
+
+### 2027-01-01: a crew may turn a woken maker on the Assailant; it never becomes a friend
+
+Asked: The War Lab under the frozen fuel lake holds about 125 first-generation Rakatans, frozen alive. Warmth wakes them. You called them "Hostile. Powerful. Hateful.", and a crew can fight one or give up a Jawa to it for ever. You said what else can happen still needs design. To them your clan are thieves of their ship, and they hate the Assailant, the enemy also locked in the lab, above all. What else may a crew do with one that wakes?
+
+> He picked: Turn it on the Assailant
+
+The option "Turn it on the Assailant" said: Uses its greatest hatred. Open the right doors and it attacks the Assailant before you; when they are done, it comes for you. You get: a frightening tool and a race to get out. You pay: if it wins too soon, you face it alone. Why I pick it: it never becomes a friend.
+
+a card answer, 2027-01-01, 12:47 AM PST, `toolu_01Jub4qhxmW2tRAyELq8xDnN#1`; also in `the_road_to_the_war_lab.md`, `deep_history.md`
 
 ### 2026-12-29: the Spire is immune because it is sealed, and only Archon permits entrance
 

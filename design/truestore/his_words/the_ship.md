@@ -216,65 +216,65 @@ Read this list, then each text that concerns your job, at its line.
 - line 2043: 2026-09-02: a heavy shield looks solid, stops shots and may explode
 - line 2051: 2026-09-02: one kind of shield with modules
 - line 2059: 2026-09-02: shields are tuned, and a heat shield keeps the heat in as well
-- line 2067: 2026-09-02: no extra fire on the way home; long hoses run from ship to lake
-- line 2075: 2026-09-02: a dive into a propane lake with strange creatures
-- line 2083: 2026-09-02: what the light shield of the ship keeps out
-- line 2089: 2026-09-02: spores are not magical, just particles
-- line 2095: 2026-09-02: landing the ship on lava is the worst case
-- line 2101: 2026-09-02: foods keep by salt, tar or sand, all salvaged from biomes
-- line 2109: 2026-09-02: the feast of nine calms gods and ship and earns knowledge
-- line 2117: 2026-09-02: slow things pass through all shields, so none holds out water
-- line 2123: 2026-09-02: a hostile place works on the ship; it advises, never dies at once
-- line 2129: 2026-09-01: Sabotaged repulsorlifts create rich wreckage.
-- line 2137: 2026-09-01: Water scarcity creates early trade opportunities.
-- line 2145: 2026-08-31: who holds which technology: factions, Jawas, everyone, or the ship
-- line 2151: 2026-08-31: ship shields against the elements open some maps late
-- line 2157: 2026-08-30: the ship talks to the Cathedral again and finds itself distrusted
-- line 2165: 2026-08-30: the hidden Narrator is what is left of the ship-mind (REPLACED)
-- line 2175: 2026-08-30: The non-dominant gods express themselves aboard ship through door hesitations, hum shifts, and palette flickers.
-- line 2183: 2026-08-30: Multiple gods can be active at once on the ship, showing as shifting colored areas moving along the corridors.
-- line 2191: 2026-08-29: ship systems come online, and weapons are grouped by kind
-- line 2197: 2026-08-29: a disconnected anticraft caster on the starting ship
-- line 2203: 2026-08-29: The turret register records his notes on ship defence.
-- line 2211: 2026-08-29: The turret register records his notes on ship defence.
-- line 2219: 2026-08-29: the Rakata were victims and tyrants, and the player learns it in that order
-- line 2225: 2026-08-29: a room where holograms of the gods give messages
-- line 2233: 2026-08-29: the ship is a temple of nine voices that seek no unity
-- line 2241: 2026-08-28: the Empire finds the ship slower in poorly surveyed areas
-- line 2249: 2026-08-28: the pursuit comes about every five to eight days
-- line 2257: 2026-08-22: the opening: Jawa wake the ship in a Hutt junkyard
-- line 2263: 2026-08-14: start on the broken gravship: fixed pawns, fixed ship, fixed map (REPLACED)
-- line 2271: 2026-08-13: going under the sea: scary monsters, and breathing like in vacuum
-- line 2277: 2026-08-13: the ship hides under water or in the permanently dark terrain
-- line 2285: 2026-08-13: The ship has its own inherited laser technology.
-- line 2291: 2026-08-11: the ship gives Jawas production; droids are repaired, never built (REPLACED)
-- line 2303: 2026-08-11: Jawas start with makeshift weapons and earn better ones
-- line 2311: 2026-08-10: the Helixian geyser is a find, not an infinite source
-- line 2319: 2026-08-08: the derelict parts of the ship are settled as we go
-- line 2327: 2026-08-08: the ship-voice speaks of the health conditions of the colony
-- line 2335: 2026-08-08: trader ships land, on a repurposed Jawa landing pad
-- line 2343: 2026-08-07: Each faction holds particular technologies.
-- line 2349: 2026-08-06: shuttle bay at the ends of the arms, ring centre empty
-- line 2357: 2026-08-06: a ring ship with embedded circles and one long Falcon-like arm
-- line 2365: 2026-08-06: merge the central spine ship with a squared Derelict Halo
-- line 2373: 2026-08-06: ship and factory technology comes through quests and trade, not research
-- line 2379: date not recorded: a shield that takes in heat and holds severe cold off
-- line 2387: date not recorded: when the Cathedral falls something wondrous is gone and the ship mourns
-- line 2395: date not recorded: The fog clears properly on landing, even with buildings
-- line 2403: date not recorded: Fixed hoists come with sites; players do not build them
-- line 2409: date not recorded: Some ship vermin live inside, some outside in vacuum
-- line 2417: date not recorded: the bolts stay on the ship almost like outer hull pets
-- line 2425: date not recorded: slow pressing things pass all shields, so none holds out water
-- line 2431: date not recorded: He favoured the ship awning if it was feasible.
-- line 2439: date not recorded: ship vermin are a nuisance unless there are many
-- line 2447: date not recorded: the ship looks old, rusty brown and terrible
-- line 2455: date not recorded: Ship substructure can serve as decoration.
-- line 2461: date not recorded: nomad beliefs could mistake each landing for a new base
-- line 2469: date not recorded: the ship knows where things are, the Jawa rarely do
-- line 2477: date not recorded: The Jawa gravship looks old and terrible.
-- line 2483: date not recorded: woken Rakata are brutal and claim the ship as theirs
-- line 2489: date not recorded: finding a gizka aboard is an event, cute then a problem
-- line 2497: date not recorded: the ship is restored, never scaled beyond the ship
+- line 2067: 2026-09-02: no extra fire on the way home; long hoses run from ship to lake (REPLACED)
+- line 2077: 2026-09-02: a dive into a propane lake with strange creatures
+- line 2085: 2026-09-02: what the light shield of the ship keeps out
+- line 2091: 2026-09-02: spores are not magical, just particles
+- line 2097: 2026-09-02: landing the ship on lava is the worst case
+- line 2103: 2026-09-02: foods keep by salt, tar or sand, all salvaged from biomes
+- line 2111: 2026-09-02: the feast of nine calms gods and ship and earns knowledge
+- line 2119: 2026-09-02: slow things pass through all shields, so none holds out water
+- line 2125: 2026-09-02: a hostile place works on the ship; it advises, never dies at once
+- line 2131: 2026-09-01: Sabotaged repulsorlifts create rich wreckage.
+- line 2139: 2026-09-01: Water scarcity creates early trade opportunities.
+- line 2147: 2026-08-31: who holds which technology: factions, Jawas, everyone, or the ship
+- line 2153: 2026-08-31: ship shields against the elements open some maps late
+- line 2159: 2026-08-30: the ship talks to the Cathedral again and finds itself distrusted
+- line 2167: 2026-08-30: the hidden Narrator is what is left of the ship-mind (REPLACED)
+- line 2177: 2026-08-30: The non-dominant gods express themselves aboard ship through door hesitations, hum shifts, and palette flickers.
+- line 2185: 2026-08-30: Multiple gods can be active at once on the ship, showing as shifting colored areas moving along the corridors.
+- line 2193: 2026-08-29: ship systems come online, and weapons are grouped by kind
+- line 2199: 2026-08-29: a disconnected anticraft caster on the starting ship
+- line 2205: 2026-08-29: The turret register records his notes on ship defence.
+- line 2213: 2026-08-29: The turret register records his notes on ship defence.
+- line 2221: 2026-08-29: the Rakata were victims and tyrants, and the player learns it in that order
+- line 2227: 2026-08-29: a room where holograms of the gods give messages
+- line 2235: 2026-08-29: the ship is a temple of nine voices that seek no unity
+- line 2243: 2026-08-28: the Empire finds the ship slower in poorly surveyed areas
+- line 2251: 2026-08-28: the pursuit comes about every five to eight days
+- line 2259: 2026-08-22: the opening: Jawa wake the ship in a Hutt junkyard
+- line 2265: 2026-08-14: start on the broken gravship: fixed pawns, fixed ship, fixed map (REPLACED)
+- line 2273: 2026-08-13: going under the sea: scary monsters, and breathing like in vacuum
+- line 2279: 2026-08-13: the ship hides under water or in the permanently dark terrain
+- line 2287: 2026-08-13: The ship has its own inherited laser technology.
+- line 2293: 2026-08-11: the ship gives Jawas production; droids are repaired, never built (REPLACED)
+- line 2305: 2026-08-11: Jawas start with makeshift weapons and earn better ones
+- line 2313: 2026-08-10: the Helixian geyser is a find, not an infinite source
+- line 2321: 2026-08-08: the derelict parts of the ship are settled as we go
+- line 2329: 2026-08-08: the ship-voice speaks of the health conditions of the colony
+- line 2337: 2026-08-08: trader ships land, on a repurposed Jawa landing pad
+- line 2345: 2026-08-07: Each faction holds particular technologies.
+- line 2351: 2026-08-06: shuttle bay at the ends of the arms, ring centre empty
+- line 2359: 2026-08-06: a ring ship with embedded circles and one long Falcon-like arm
+- line 2367: 2026-08-06: merge the central spine ship with a squared Derelict Halo
+- line 2375: 2026-08-06: ship and factory technology comes through quests and trade, not research
+- line 2381: date not recorded: a shield that takes in heat and holds severe cold off
+- line 2389: date not recorded: when the Cathedral falls something wondrous is gone and the ship mourns
+- line 2397: date not recorded: The fog clears properly on landing, even with buildings
+- line 2405: date not recorded: Fixed hoists come with sites; players do not build them
+- line 2411: date not recorded: Some ship vermin live inside, some outside in vacuum
+- line 2419: date not recorded: the bolts stay on the ship almost like outer hull pets
+- line 2427: date not recorded: slow pressing things pass all shields, so none holds out water
+- line 2433: date not recorded: He favoured the ship awning if it was feasible.
+- line 2441: date not recorded: ship vermin are a nuisance unless there are many
+- line 2449: date not recorded: the ship looks old, rusty brown and terrible
+- line 2457: date not recorded: Ship substructure can serve as decoration.
+- line 2463: date not recorded: nomad beliefs could mistake each landing for a new base
+- line 2471: date not recorded: the ship knows where things are, the Jawa rarely do
+- line 2479: date not recorded: The Jawa gravship looks old and terrible.
+- line 2485: date not recorded: woken Rakata are brutal and claim the ship as theirs
+- line 2491: date not recorded: finding a gizka aboard is an event, cute then a problem
+- line 2499: date not recorded: the ship is restored, never scaled beyond the ship
 
 ### 2026-12-31: what the ship is: a very large, very heavy terraformer, not made on this world; the mold in the Forge goes; the great things
 
@@ -2065,6 +2065,8 @@ About: His note on the proposal: a shield against heat.
 as a design page recorded it, 2026-09-02, 1:00 PM PST, `doc:design/Jawa/proposals/ship_shields_deep_design.md:40.w1`; also in `technology_and_arms.md`
 
 ### 2026-09-02: no extra fire on the way home; long hoses run from ship to lake
+
+**REPLACED (the clan may carry and sell the Chill's fuel in drums, and a drum on the deck does add fire; the pipes stay the way the ship itself is filled)** by his words of 2027-01-01, 12:47 AM PST, "the clan may sell the fuel of the Chill in drums, and it is risky cargo".
 
 About: His note on the proposal: trade with propane by ship.
 

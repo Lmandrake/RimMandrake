@@ -1,48 +1,59 @@
 # His own words: The Wastes
 
-37 messages and card answers of the user, letter for letter, the newest first. `../biome_wastes.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+38 messages and card answers of the user, letter for letter, the newest first. `../biome_wastes.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 47: 2026-12-28: the rad-storm: radioactive dust, Cherenkov-blue lightning that lingers, radiation burns
-- line 57: 2026-12-28: the Wastes are made by drying; the dark ones become icier; the water moves back to the night side
-- line 67: 2026-12-28: what poisons each of the four places; the Wastes own radiation and heavy metals; the Anvil was a nuclear detonation
-- line 77: 2026-12-28: Which place owns radioactivity, chemical toxicity, metals and strange nanotech.
-- line 83: 2026-12-28: The ash Wastes stand wrongly on the night side of the storm map.
-- line 89: 2026-12-23: Wastes: the cinderwire storm may come anywhere
-- line 99: 2026-12-23: Wastes: ash storms bury your crew's goods; dig them up
-- line 109: 2026-12-22: the Wastes rites go; in the Abyss the unseen visitors go and the junk sorter beast stays
-- line 117: 2026-12-22: Wastes: no glow halo that comes with counter clicks
-- line 127: 2026-11-10: keep a habitable refuge; rough danger readings; waste contracts end
-- line 133: 2026-11-10: Wastes danger is read from landscape and inspection, no new UI
-- line 141: 2026-11-10: a waste contract's liability ends at its stated term
-- line 147: 2026-11-10: in the Wastes, keeping a habitable refuge leads daily life
-- line 153: 2026-11-10: the look of the land roughly tells safer ground from worse
-- line 161: 2026-10-20: the Wastes: rivers die here, nothing leaves, and the land is the monster
-- line 167: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
-- line 173: 2026-10-16: three more realistic versions, twice as large
-- line 181: 2026-10-16: very realistic, in vivid odd glowing colors
-- line 189: 2026-10-12: four working names of the Wastes stay
-- line 197: 2026-10-10: the brine creature is an alien rubbery disc with disturbing appendages
-- line 205: 2026-10-10: the name Isi Isi
-- line 213: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
-- line 221: 2026-10-09: two kinds of Junkers in warcaskets, unwilling scavengers and elite
-- line 227: 2026-10-09: the kroffa was never a Star Wars creature
-- line 235: 2026-10-09: the frethik gets a new name and text, not Star Wars
-- line 243: 2026-09-30: four ideas for the Wastes are refused
-- line 251: 2026-09-30: the Middenshell can make something 20 wide
-- line 259: 2026-09-29: many Earth animals leave the Wastes, more diverse palette
-- line 267: 2026-09-29: the Gripper steals and always carries something
-- line 273: 2026-09-28: warcaskets: alternative to space suits, but slow, bulky, prone to failure
-- line 281: 2026-09-28: the Wastes' poison is radiation and pollution, on the Biotech mechanism
-- line 287: 2026-09-28: ugly warty animals tough enough to live on waste
-- line 293: 2026-09-28: the warcasket is a primitive tank around a person
-- line 301: 2026-09-20: the thin Wastes map uses existing terrain features, turned up
-- line 309: 2026-09-11: The flora assignment sheet records his Wastes notes.
-- line 326: 2026-09-10: The fauna assignment sheet records his Wastes notes.
-- line 344: date not recorded: a creature with a shell of waste, twenty cells wide
+- line 48: 2027-01-01: the Stenchlands are the foul land and the Gaping Doom is the throat in the middle: one place
+- line 58: 2026-12-28: the rad-storm: radioactive dust, Cherenkov-blue lightning that lingers, radiation burns
+- line 68: 2026-12-28: the Wastes are made by drying; the dark ones become icier; the water moves back to the night side
+- line 78: 2026-12-28: what poisons each of the four places; the Wastes own radiation and heavy metals; the Anvil was a nuclear detonation
+- line 88: 2026-12-28: Which place owns radioactivity, chemical toxicity, metals and strange nanotech.
+- line 94: 2026-12-28: The ash Wastes stand wrongly on the night side of the storm map.
+- line 100: 2026-12-23: Wastes: the cinderwire storm may come anywhere
+- line 110: 2026-12-23: Wastes: ash storms bury your crew's goods; dig them up
+- line 120: 2026-12-22: the Wastes rites go; in the Abyss the unseen visitors go and the junk sorter beast stays
+- line 128: 2026-12-22: Wastes: no glow halo that comes with counter clicks
+- line 138: 2026-11-10: keep a habitable refuge; rough danger readings; waste contracts end
+- line 144: 2026-11-10: Wastes danger is read from landscape and inspection, no new UI
+- line 152: 2026-11-10: a waste contract's liability ends at its stated term
+- line 158: 2026-11-10: in the Wastes, keeping a habitable refuge leads daily life
+- line 164: 2026-11-10: the look of the land roughly tells safer ground from worse
+- line 172: 2026-10-20: the Wastes: rivers die here, nothing leaves, and the land is the monster
+- line 178: 2026-10-16: no snow or rain in Sump, Wasteland and Flooded Canyon
+- line 184: 2026-10-16: three more realistic versions, twice as large
+- line 192: 2026-10-16: very realistic, in vivid odd glowing colors
+- line 200: 2026-10-12: four working names of the Wastes stay
+- line 208: 2026-10-10: the brine creature is an alien rubbery disc with disturbing appendages
+- line 216: 2026-10-10: the name Isi Isi
+- line 224: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
+- line 232: 2026-10-09: two kinds of Junkers in warcaskets, unwilling scavengers and elite
+- line 238: 2026-10-09: the kroffa was never a Star Wars creature
+- line 246: 2026-10-09: the frethik gets a new name and text, not Star Wars
+- line 254: 2026-09-30: four ideas for the Wastes are refused
+- line 262: 2026-09-30: the Middenshell can make something 20 wide
+- line 270: 2026-09-29: many Earth animals leave the Wastes, more diverse palette
+- line 278: 2026-09-29: the Gripper steals and always carries something
+- line 284: 2026-09-28: warcaskets: alternative to space suits, but slow, bulky, prone to failure
+- line 292: 2026-09-28: the Wastes' poison is radiation and pollution, on the Biotech mechanism
+- line 298: 2026-09-28: ugly warty animals tough enough to live on waste
+- line 304: 2026-09-28: the warcasket is a primitive tank around a person
+- line 312: 2026-09-20: the thin Wastes map uses existing terrain features, turned up
+- line 320: 2026-09-11: The flora assignment sheet records his Wastes notes.
+- line 337: 2026-09-10: The fauna assignment sheet records his Wastes notes.
+- line 355: date not recorded: a creature with a shell of waste, twenty cells wide
+
+### 2027-01-01: the Stenchlands are the foul land and the Gaping Doom is the throat in the middle: one place
+
+Asked: The Junkers dump deadly waste into a dead sarlacc and sell others the right to dump there. We have it under two names from you: the Gaping Doom (Sep 8) and the Stenchlands (Sep 29). Are they the same place?
+
+> He picked: One place, two names
+
+The option "One place, two names" said: Keeps one unforgettable spot. The Stenchlands are the foul land, and the Gaping Doom is the throat in the middle. You get: both names and one strong place. You pay: only one such dump on the planet. Why I pick it: both of your descriptions tell the same story.
+
+a card answer, 2027-01-01, 12:47 AM PST, `toolu_01Jub4qhxmW2tRAyELq8xDnN#3`; also in `factions.md`
 
 ### 2026-12-28: the rad-storm: radioactive dust, Cherenkov-blue lightning that lingers, radiation burns
 

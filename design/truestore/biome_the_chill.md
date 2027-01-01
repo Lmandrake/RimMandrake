@@ -58,7 +58,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 ## The beach and the pump
 
-- The ship stands away from the water, and long flexible pipes run from it to the lake, "because of your thrusters" (his ruling of 2026-09-02). There are no tanker runs. [GAS:35] [DESIGN:281-283]
+- The ship stands away from the water, and long flexible pipes run from it to the lake, "because of your thrusters" (his ruling of 2026-09-02). The ship fills its own tanks through the pipes, with no tanker runs; drums to sell are another matter since his card of 2027-01-01. [GAS:35] [DESIGN:281-283] [HISWORDS:4531]
 - The creature of the lake attacks people and pipe that it sees. It is not the reason for the lake: the creatures "just dwell within it" (his ruling of 2026-09-02). [GAS:36]
 - Every catch of the shore burns and none is food; it renders to fuel, a second source beside the pipe (his card of 2026-09-24). A rare line brings up a sac of frozen fuel. [DESIGN:227-230]
 - It rains propane on the beach, which is as good as chemfuel, and the rain gathers in pools (his words of 2026-10-19). [DESIGN:290-291]
@@ -68,7 +68,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - The pipelines of the factions have valves that a person can shut. To break one and leave it so costs much goodwill, or earns it when that was the mission (his ruling of 2026-09-02). [GAS:33]
 - Gunfire in the gas makes a fireball at the shooter, so raiders who come to fight in it carry sonic weapons, javelins, catapults or vibro-blades, and nothing that burns, heats or explodes (his ruling of 2026-09-02). [GAS:38] [DESIGN:361-363]
 - DELEGATED (2027-01-01; the user may change it): no living people live on the shore of the Chill, because it is too cold for them. The scrapers, their shacks and their trade are out. His words are a doubt and not a firm ruling: "Ik not really sure they should be here. It’s too cold." The oddu, its jelly and its shells stay as things of the lake. [HISWORDS:4528]
-- OPEN: whether a crew may carry drums of fuel away as cargo. [DESIGN:300-302]
+- A crew may carry the fuel of the Chill away in drums and sell it, and it is risky cargo: "Drums can leak, burn or blow up if a fight reaches them." It is a rich trade late in the game, and it must not become easy money (his card of 2027-01-01; the words are the card's). He passed over a trade in gas ice only, and fuel for the ship only. [HISWORDS:4531]
 
 ## What a crew takes away
 
