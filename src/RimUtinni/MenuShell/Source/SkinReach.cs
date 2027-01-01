@@ -2,20 +2,21 @@
 // windows, and with them every window of every mod that draws with the game's own widgets.
 // Page: design/specs/2026-12-31-jawa-interface/one_skin.md.
 //
-// Two acts, both switched by one Mod Setting and both undone at once when it goes off:
-//   1. Every line of the home's <game> list names a static field of the game (a Color or a Texture2D). The reach
-//      keeps the game's own value, then sets the skin's. This is the method of the deleted RustChrome mod, made to
-//      read its fields and values from the home; the game reads these fields at each draw, so nothing is patched.
-//   2. One Harmony prefix on DefaultWindowDrawing.DoWindowBackground, the one call through which every Window of
-//      the game and of every mod draws its ground (Verse/Window.cs: windowDrawing.DoWindowBackground). It draws
-//      the skin's tiled face and its 9-slice frame in place of the game's flat colour and one-pixel box.
-//      A window whose own margin is under the frame's band (the inspect pane, the architect tab, a pawn table)
-//      lays its content out to its edge, so it gets the face and a thin line, never the frame over its content.
+// Three acts, all switched by one Mod Setting and all undone at once when it goes off:
+//   1. Every line of the home's <game> list names a static field of the game (a Color, a Texture2D, or one place of a
+//      Texture2D array). The reach keeps the game's own value, then sets the skin's. The game reads these fields at each
+//      draw, so nothing is patched.
+//   2. The text styles and the scrollbars of the game's GUI skin take the home's ink and pictures (SkinStyles.cs).
+//   3. A few Harmony patches draw what no field holds (SkinPatches.cs): the glass and line of each window, the sunk pane,
+//      the lit key of an open tab, the words of a key. The housing stands outside the window (SkinHousing.cs).
+//      A window whose own margin is under the frame's depth (the inspect pane, the architect tab, a pawn table) lays its
+//      content out to its edge, so it gets the thin line at the edge, never the line and its light over its content.
 // What this cannot reach is stated on the page: a window that draws its own pictures or its own colours.
 using System;
 using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
+using LudeonTK;
 using RimMandrake.Shared;
 using UnityEngine;
 using Verse;
@@ -29,44 +30,65 @@ namespace RimUtinni.MenuShell
 
 		private sealed class Held
 		{
-			public string name;
 			public FieldInfo field;
-			public object own;   // the game's own value, kept before the first set
-			public object skin;  // the value of the home
+			public int index = -1;  // a place of an array; -1: the field itself
+			public object own;      // the game's own value, kept before the first set
+			public object skin;     // the value of the home
+
+			public object Value
+			{
+				get
+				{
+					object v = field.GetValue(null);
+					return index < 0 ? v : ((Array)v).GetValue(index);
+				}
+				set
+				{
+					if (index < 0) field.SetValue(null, value);
+					else ((Array)field.GetValue(null)).SetValue(value, index);
+				}
+			}
 		}
 
 		private static readonly List<Held> held = new List<Held>();
 		private static readonly List<string> skipped = new List<string>();
 		private static bool built;
 
-		private static Texture2D frame;
-		private static Texture2D face;
+		private static Texture2D corners, edgeH, edgeV, thin, face, shade, ruler;
 		private static Color faceTint = Color.white;
-		private static Color lineTint = Color.white;
-		private static float faceInset;
-		private static float frameMinSide;
-		private static float frameMinMargin;
+		private static float corner, depth, faceInset, frameMinSide, frameMinMargin, rulerMinSide;
+		private static AccessTools.FieldRef<Window, IWindowDrawing> drawingOf;  // the developer's windows draw their own ground
 		private static Func<Window, float> marginOf;  // Window.Margin is protected; null when the game renamed it
 
-		/// <summary>True while the skin is on the game's fields and the window prefix draws.</summary>
+		/// <summary>True while the skin is on the game's fields and the patches draw.</summary>
 		public static bool Active { get; private set; }
 
-		/// <summary>Windows whose ground the reach drew since the game started (repaint events).</summary>
+		/// <summary>Windows whose ground the reach drew since the game started (repaint events), and of those the windows
+		/// that got the frame and the windows with a tight margin that got the thin one.</summary>
 		public static long WindowsDrawn { get; private set; }
-
-		/// <summary>Of those, the windows that got the frame, and the windows with a tight margin that got the thin line.</summary>
 		public static long WindowsFramed { get; private set; }
 		public static long WindowsLined { get; private set; }
 
-		/// <summary>Tiles of the face in the window drawn last, and the largest picture coordinate any tile asked for.
-		/// A coordinate over 1 draws the edge pixels of the picture as streaks (see DrawFace).</summary>
-		public static int FaceTilesLastWindow { get; private set; }
+		/// <summary>The largest picture coordinate that the glass asked for. A coordinate over 1 draws the edge pixels of
+		/// the picture as streaks, though the picture is set to repeat (measured live, 2026-12-31).</summary>
 		public static float FaceCoordMax { get; private set; }
 
 		static SkinReach()
 		{
 			Apply(MenuShellMod.settings == null || MenuShellMod.settings.skinEnabled);
 		}
+
+		private static float WantedGlow
+		{
+			get
+			{
+				float own = MenuShellMod.settings == null ? -1f : MenuShellMod.settings.glow;
+				return own >= 0f ? own : ShippedGlow;
+			}
+		}
+
+		/// <summary>The strength of the light that the home ships, 0 to 1.</summary>
+		public static float ShippedGlow => Mathf.Clamp01(SkinHome.Number("glow", 0.6f));
 
 		private static void Build()
 		{
@@ -79,70 +101,100 @@ namespace RimUtinni.MenuShell
 			{
 				return;
 			}
+			SkinLight.SetGlow(WantedGlow);
 			foreach (SkinFieldSet set in SkinHome.Game)
 			{
-				int dot = set.field.LastIndexOf('.');
-				Type type = dot > 0 ? GenTypes.GetTypeInAnyAssembly(set.field.Substring(0, dot)) : null;
-				FieldInfo field = type == null ? null
-					: type.GetField(set.field.Substring(dot + 1), BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-				object value = null;
-				string why = null;
-				if (field == null)
-				{
-					why = "the game has no such field";
-				}
-				else if (set.colour != null)
-				{
-					Color c;
-					SkinHome.TryColour(set.colour, out c);
-					value = c;
-					if (field.FieldType != typeof(Color)) why = "the field is not a Color";
-				}
-				else
-				{
-					if (field.FieldType != typeof(Texture2D))
-					{
-						why = "the field is not a Texture2D";
-					}
-					else if (set.solid != null)
-					{
-						Color c;
-						SkinHome.TryColour(set.solid, out c);
-						value = SolidColorMaterials.NewSolidColorTexture(new Color(c.r, c.g, c.b, 1f));
-					}
-					else
-					{
-						value = SkinHome.Texture(set.texture);
-						if (value == null) why = "no running mod carries the picture " + SkinHome.TexturePath(set.texture);
-					}
-				}
+				string why = Hold(set);
 				if (why != null)
 				{
 					skipped.Add(set.field + " (" + why + ")");
-					continue;
 				}
-				held.Add(new Held { name = set.field, field = field, own = field.GetValue(null), skin = value });
 			}
-			frame = SkinHome.Texture("windowFrame");
-			face = SkinHome.Texture("windowFace");
-			Color ground;
-			if (SkinHome.TryColour("face", out ground))
-			{
-				faceTint = face != null ? new Color(1f, 1f, 1f, ground.a) : ground;
-			}
-			lineTint = SkinHome.Colour("line", Color.grey);
+			corners = SkinLight.Texture("windowCorners");
+			edgeH = SkinLight.Texture("windowEdgeH");
+			edgeV = SkinLight.Texture("windowEdgeV");
+			thin = SkinLight.Texture("windowThin");
+			face = SkinLight.Texture("windowFace");
+			shade = SkinLight.Texture("windowShade");
+			ruler = SkinLight.Texture("ruler");
+			SkinHousing.Build();
+			faceTint = SkinHome.Colour("face", Color.black);
+			corner = SkinHome.Number("windowFrameCorner", 32f);
+			depth = SkinHome.Number("windowFrameDepth", 18f);
 			faceInset = SkinHome.Number("windowFaceInset", 0f);
 			frameMinSide = SkinHome.Number("windowFrameMinSide", 96f);
 			frameMinMargin = SkinHome.Number("windowFrameMinMargin", 18f);
+			rulerMinSide = SkinHome.Number("rulerMinSide", 420f);
+			if (AccessTools.Field(typeof(Window), "windowDrawing") != null)
+			{
+				drawingOf = AccessTools.FieldRefAccess<Window, IWindowDrawing>("windowDrawing");
+			}
 			MethodInfo margin = AccessTools.PropertyGetter(typeof(Window), "Margin");
 			if (margin == null)
 			{
-				skipped.Add("Verse.Window.Margin (the game has no such property: every window gets the frame)");
+				skipped.Add("Verse.Window.Margin (the game has no such property: every window gets the thick frame)");
 			}
 			else
 			{
 				marginOf = AccessTools.MethodDelegate<Func<Window, float>>(margin);
 			}
+		}
+
+		/// <summary>Keeps the game's own value of one line of the home and the skin's value for it; why not, or null.</summary>
+		private static string Hold(SkinFieldSet set)
+		{
+			string path = set.field;
+			int index = -1;
+			int open = path.IndexOf('[');
+			if (open > 0)
+			{
+				if (!path.EndsWith("]") || !int.TryParse(path.Substring(open + 1, path.Length - open - 2), out index))
+				{
+					return "the place in the array is not a number";
+				}
+				path = path.Substring(0, open);
+			}
+			int dot = path.LastIndexOf('.');
+			Type type = dot > 0 ? GenTypes.GetTypeInAnyAssembly(path.Substring(0, dot)) : null;
+			FieldInfo field = type == null ? null
+				: type.GetField(path.Substring(dot + 1), BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+			if (field == null)
+			{
+				return "the game has no such field";
+			}
+			Type want = set.colour != null ? typeof(Color) : typeof(Texture2D);
+			if (field.FieldType != (index < 0 ? want : want.MakeArrayType()))
+			{
+				return "the field is a " + field.FieldType.Name + ", not a " + want.Name + (index < 0 ? "" : "[]");
+			}
+			if (index >= 0 && ((Array)field.GetValue(null)).Length <= index)
+			{
+				return "the array has no such place";
+			}
+			object value;
+			Color c;
+			if (set.colour != null)
+			{
+				SkinHome.TryColour(set.colour, out c);
+				value = c;
+			}
+			else if (set.solid != null)
+			{
+				SkinHome.TryColour(set.solid, out c);
+				value = SolidColorMaterials.NewSolidColorTexture(c);
+			}
+			else
+			{
+				value = SkinLight.Texture(set.texture);
+				if (value == null)
+				{
+					return "no running mod carries the picture " + SkinHome.TexturePath(set.texture);
+				}
+			}
+			var h = new Held { field = field, index = index, skin = value };
+			h.own = h.Value;
+			held.Add(h);
+			return null;
 		}
 
 		/// <summary>Puts the skin on the game's fields (true) or the game's own values back (false). Safe to call again,
@@ -152,9 +204,10 @@ namespace RimUtinni.MenuShell
 			Build();
 			foreach (Held h in held)
 			{
-				h.field.SetValue(null, on ? h.skin : h.own);
+				h.Value = on ? h.skin : h.own;
 			}
 			Active = on && SkinHome.Present;
+			SkinStyles.Ask(Active);
 			if (SkinHome.Source == null)
 			{
 				Log.Warning(Tag + "no running mod carries " + SkinHome.RelPath + ": the game keeps its own look.");
@@ -162,7 +215,7 @@ namespace RimUtinni.MenuShell
 			else if (SkinHome.Problem == null)
 			{
 				string line = Tag + "skin '" + SkinHome.Name + "' " + (Active ? "on" : "off") + ": " + held.Count + " game fields "
-					+ (Active ? "set" : "given back") + ", window frame " + (frame != null ? "drawn" : "not named") + ".";
+					+ (Active ? "set" : "given back") + ", window frame " + (HasFrame ? "drawn" : "not named") + ", glow " + SkinLight.Glow.ToString("0.00") + ".";
 				if (skipped.Count > 0)
 				{
 					Log.Warning(line + " Skipped " + skipped.Count + ": " + string.Join("; ", skipped.ToArray()) + ".");
@@ -174,10 +227,21 @@ namespace RimUtinni.MenuShell
 			}
 		}
 
+		/// <summary>Mixes the pictures again when the player's glow differs from the one they hold.</summary>
+		public static void ApplyGlow()
+		{
+			if (SkinHome.Present && !Mathf.Approximately(WantedGlow, SkinLight.Glow))
+			{
+				SkinLight.SetGlow(WantedGlow);
+			}
+		}
+
+		private static bool HasFrame => corners != null && edgeH != null && edgeV != null;
+
 		/// <summary>True when the reach drew the ground of a window, so the game's own draw is skipped.</summary>
 		internal static bool DrawWindow(Rect rect)
 		{
-			if (!Active || frame == null || rect.width < frameMinSide || rect.height < frameMinSide)
+			if (!Active || !HasFrame || rect.width < frameMinSide || rect.height < frameMinSide)
 			{
 				return false;
 			}
@@ -189,71 +253,157 @@ namespace RimUtinni.MenuShell
 			// another mod; it gets the frame, as a window with the game's usual margin does.
 			Window window = Find.WindowStack == null ? null : Find.WindowStack.currentlyDrawnWindow;
 			bool framed = window == null || marginOf == null || marginOf(window) >= frameMinMargin;
-			Rect inner = framed ? rect.ContractedBy(faceInset) : rect;
-			GUI.color = faceTint;
-			if (face != null)
-			{
-				DrawFace(inner);
-			}
-			else
-			{
-				GUI.DrawTexture(inner, BaseContent.WhiteTex);
-			}
+			rect = UIScaling.AdjustRectToUIScaling(rect);
+			DrawGlass(framed ? rect.ContractedBy(faceInset) : rect);
 			if (framed)
 			{
-				GUI.color = Color.white;
-				Widgets.DrawAtlas(rect, frame);
+				DrawFrame(rect);
+				if (window == null || window.windowRect.y > 2f)
+				{
+					DrawRuler(rect);  // not on a line that lies against the screen's upper edge
+				}
 				WindowsFramed++;
 			}
 			else
 			{
-				GUI.color = lineTint;
-				Widgets.DrawBox(rect);
-				GUI.color = Color.white;
+				DrawThin(rect);
 				WindowsLined++;
 			}
 			WindowsDrawn++;
 			return true;
 		}
 
-		/// <summary>Draws the face as whole tiles, each with picture coordinates inside 0..1. One draw of the whole
-		/// window with coordinates over 1 does not repeat the picture here, though the picture is set to repeat: it
-		/// drew the edge pixels as streaks over the window (measured live, 2026-12-31, wrapMode read Repeat).</summary>
-		private static void DrawFace(Rect inner)
+		/// <summary>The dark glass, one draw with coordinates inside 0..1: a window larger than the picture shows it larger.</summary>
+		private static void DrawGlass(Rect r)
 		{
-			int tiles = 0;
-			float tw = face.width, th = face.height;
-			for (float y = inner.y; y < inner.yMax; y += th)
+			GUI.color = face != null ? Color.white : faceTint;
+			if (face != null)
 			{
-				float h = Mathf.Min(th, inner.yMax - y);
-				for (float x = inner.x; x < inner.xMax; x += tw)
-				{
-					float w = Mathf.Min(tw, inner.xMax - x);
-					Rect part = new Rect(0f, 1f - h / th, w / tw, h / th);
-					GUI.DrawTextureWithTexCoords(new Rect(x, y, w, h), face, part);
-					FaceCoordMax = Mathf.Max(FaceCoordMax, Mathf.Max(part.xMax, part.yMax));
-					tiles++;
-				}
+				float k = Mathf.Max(1f, r.width / face.width, r.height / face.height);
+				var part = new Rect(0f, 0f, r.width / (face.width * k), r.height / (face.height * k));
+				GUI.DrawTextureWithTexCoords(r, face, part);
+				FaceCoordMax = Mathf.Max(FaceCoordMax, part.xMax, part.yMax);
 			}
-			FaceTilesLastWindow = tiles;
+			else
+			{
+				GUI.DrawTexture(r, BaseContent.WhiteTex);
+			}
+			GUI.color = Color.white;
+			if (shade != null)
+			{
+				GUI.DrawTexture(r, shade);
+			}
+		}
+
+		/// <summary>The longest length up to `v` that is a whole number of the screen's pixels at his interface scale. The engine puts
+		/// each piece of a frame on whole pixels by itself: pieces of other lengths would let the line jump at a joint.</summary>
+		internal static float WholePixels(float v) => Mathf.Floor(v * Prefs.UIScale + 0.001f) / Prefs.UIScale;
+
+		private static void DrawFrame(Rect r)
+		{
+			float c = WholePixels(Mathf.Min(corner, r.width / 2f, r.height / 2f)), d = WholePixels(depth);
+			float part = c / corner * 0.5f, deep = d / depth * 0.5f;
+			Widgets.DrawTexturePart(new Rect(r.x, r.y, c, c), new Rect(0f, 0f, part, part), corners);
+			Widgets.DrawTexturePart(new Rect(r.xMax - c, r.y, c, c), new Rect(1f - part, 0f, part, part), corners);
+			Widgets.DrawTexturePart(new Rect(r.x, r.yMax - c, c, c), new Rect(0f, 1f - part, part, part), corners);
+			Widgets.DrawTexturePart(new Rect(r.xMax - c, r.yMax - c, c, c), new Rect(1f - part, 1f - part, part, part), corners);
+			float run = edgeH.width / 2f;
+			for (float x = r.x + c; x < r.xMax - c - 0.01f; x += run)
+			{
+				float w = Mathf.Min(run, r.xMax - c - x);
+				Widgets.DrawTexturePart(new Rect(x, r.y, w, d), new Rect(0f, 0f, w / run, deep), edgeH);
+				Widgets.DrawTexturePart(new Rect(x, r.yMax - d, w, d), new Rect(0f, 1f - deep, w / run, deep), edgeH);
+			}
+			run = edgeV.height / 2f;
+			for (float y = r.y + c; y < r.yMax - c - 0.01f; y += run)
+			{
+				float h = Mathf.Min(run, r.yMax - c - y);
+				Widgets.DrawTexturePart(new Rect(r.x, y, d, h), new Rect(0f, 0f, deep, h / run), edgeV);
+				Widgets.DrawTexturePart(new Rect(r.xMax - d, y, d, h), new Rect(1f - deep, 0f, deep, h / run), edgeV);
+			}
+		}
+
+		/// <summary>The ticks and dashes on the upper line of a wide window.</summary>
+		private static void DrawRuler(Rect r)
+		{
+			if (ruler != null && r.width >= rulerMinSide)
+			{
+				float w = ruler.width / 2f;
+				GUI.DrawTexture(new Rect(r.xMax - w - 46f, r.y, w, ruler.height / 2f), ruler);
+			}
+		}
+
+		private static void DrawThin(Rect r)
+		{
+			GUI.color = Color.white;
+			if (thin != null)
+			{
+				Widgets.DrawAtlas(r, thin);
+				return;
+			}
+			GUI.color = SkinHome.Colour("line", Color.grey);
+			Widgets.DrawBox(r);
+			GUI.color = Color.white;
+		}
+
+		/// <summary>A small readout that draws a window's ground without being a window (a gizmo with a bar, the text of an
+		/// alert, a box of the main menu): the flat glass and the thin frame.</summary>
+		internal static bool DrawReadout(Rect rect)
+		{
+			if (!Active || thin == null)
+			{
+				return false;
+			}
+			if (Event.current.type == EventType.Repaint)
+			{
+				GUI.color = faceTint;
+				GUI.DrawTexture(rect, BaseContent.WhiteTex);
+				DrawThin(rect);
+			}
+			GUI.color = Color.white;
+			return true;
+		}
+
+		/// <summary>A window whose ground the reach draws: it is large enough, and it does not bring a ground of its own.</summary>
+		internal static bool TakesSkin(Window w)
+		{
+			return w.windowRect.width >= frameMinSide && w.windowRect.height >= frameMinSide && (drawingOf == null || drawingOf(w) is DefaultWindowDrawing);
 		}
 
 		/// <summary>Live proof (jawa/static_call): what the home gave, what each game field holds now, and whether the
-		/// window prefix draws. With "toggle" it also switches the skin off and on through the shipped Apply and reads
-		/// the fields after each, then puts the player's setting back.</summary>
+		/// window patch draws. With "toggle" it also switches the skin off and on through the shipped Apply and reads
+		/// the fields after each, then puts the player's setting back. "off" and "on" switch the picture for a reading
+		/// beside the plain game and leave the player's setting alone; "glow=0.3" mixes the pictures for a picture; "click" does what the
+		/// engine does before it gives a click to a window, so "cleared" counts the housings that were in the way.</summary>
 		public static string Proof(string args)
 		{
+			args = args ?? "";
 			bool was = MenuShellMod.settings == null || MenuShellMod.settings.skinEnabled;
+			bool toggle = args.Contains("toggle");
 			try
 			{
-				string s = "source=" + (SkinHome.Source ?? "NONE") + " problem=" + (SkinHome.Problem ?? "none") + " name=" + (SkinHome.Name ?? "-")
+				if (args == "off" || args == "on")
+				{
+					Apply(args == "on");
+				}
+				if (args.StartsWith("glow="))
+				{
+					SkinLight.SetGlow(Mathf.Clamp01(float.Parse(args.Substring(5), System.Globalization.CultureInfo.InvariantCulture)));
+				}
+				if (args == "click")
+				{
+					SkinHousing.GetOutOfTheWay();
+				}
+				string s = "source=" + (SkinHome.Source ?? "NONE").Replace(' ', '_') + " problem=" + (SkinHome.Problem ?? "none") + " name=" + (SkinHome.Name ?? "-").Replace(' ', '_')
 					+ " active=" + Active + " fields=" + held.Count + " skipped=" + skipped.Count
-					+ " frame=" + (frame == null ? "-" : frame.width + "x" + frame.height)
+					+ " frame=" + (HasFrame ? corners.width + "x" + corners.height : "-")
 					+ " face=" + (face == null ? "-" : face.width + "x" + face.height)
 					+ " patched=" + PatchApplier.Patched + " patch_failures=" + PatchApplier.Failures.Count
 					+ " windows_drawn=" + WindowsDrawn + " framed=" + WindowsFramed + " lined=" + WindowsLined + " now_skin=" + CountHolding(true) + " now_own=" + CountHolding(false)
-					+ " face_tiles=" + FaceTilesLastWindow + " face_coord_max=" + FaceCoordMax.ToString("0.###");
-				if (args != null && args.Contains("toggle"))
+					+ " face_coord_max=" + FaceCoordMax.ToString("0.###") + (SkinOnWaylith.Here ? " engine=waylith bars=" + SkinOnWaylith.Bars + " text_fields=" + SkinOnWaylith.Fields : " engine=unity styles=" + SkinStyles.Set + " styles_on=" + SkinStyles.On)
+					+ " housings=" + SkinHousing.Drawn + " layered=" + SkinHousing.Layered + " cleared=" + SkinHousing.Cleared
+					+ " glow=" + SkinLight.Glow.ToString("0.00") + " mixed=" + SkinLight.Mixed + " unmixed=" + SkinLight.Unmixed;
+				if (toggle)
 				{
 					Apply(false);
 					s += " off_own=" + CountHolding(false) + " off_active=" + Active;
@@ -272,7 +422,7 @@ namespace RimUtinni.MenuShell
 			}
 			finally
 			{
-				if (args != null && args.Contains("toggle"))
+				if (toggle)
 				{
 					Apply(was);
 				}
@@ -284,21 +434,12 @@ namespace RimUtinni.MenuShell
 			int n = 0;
 			foreach (Held h in held)
 			{
-				if (Equals(h.field.GetValue(null), skin ? h.skin : h.own))
+				if (Equals(h.Value, skin ? h.skin : h.own))
 				{
 					n++;
 				}
 			}
 			return n;
-		}
-	}
-
-	[HarmonyPatch(typeof(DefaultWindowDrawing), nameof(DefaultWindowDrawing.DoWindowBackground))]
-	internal static class Patch_DefaultWindowDrawing_DoWindowBackground
-	{
-		private static bool Prefix(Rect rect)
-		{
-			return !SkinReach.DrawWindow(rect);
 		}
 	}
 }

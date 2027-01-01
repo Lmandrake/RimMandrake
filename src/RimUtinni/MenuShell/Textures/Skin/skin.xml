@@ -2,67 +2,257 @@
 <!--
   THE ONE HOME of the interface skin. Every colour and every texture of the interface is named here once.
   A change here changes all: the game's own windows (the Menu Shell's reach sets the fields of <game> at start),
-  every window of ours that asks RimMandrake.Shared.SkinHome by name, and the RimThemes theme beside it
-  (skin_home.py writes its meta.xml colours from this file; selftest_menushell.py fails when they differ).
+  every window of ours that asks RimMandrake.Shared.SkinHome by name, the pictures (_artsrc/gen_skin.py paints them
+  with these colours), and the RimThemes theme beside it (skin_home.py sync writes its colours and pictures).
   How it reaches everything: design/specs/2026-12-31-jawa-interface/one_skin.md.
 
-  The values are the helm look that ships today (the user, 2026-09-05: old and worn, not brown rusted).
-  The user picks the final look on the page of 2026-12-31; then the values and pictures change here only.
+  The look is C, the old scope (the user, 2026-12-31: "jawa interface, option (C) all the way!"): an amber screen in
+  a grimy housing, lines of light on dark glass.
+  Three strengths of amber: `accent` marks what matters (chosen, lit, under the mouse), `line` and `quiet` rest, and
+  `ink`, the colour of long text, is nearly white. Keep this order, or the one colour tires the eye.
+  Enforced by: skin_home.py check (the contrast of each text colour on each ground).
   A colour is r,g,b or r,g,b,a, each 0 to 255.
 -->
 <Skin>
-  <name>Helm of the Utinni</name>
+  <name>The old scope</name>
 
   <colours>
     <!-- grounds -->
-    <face>18,21,26,255</face>            <!-- the ground of a window -->
-    <plate>30,35,33,235</plate>          <!-- a sunk pane inside a window; an unchosen row -->
-    <plateChosen>64,71,68,235</plateChosen>  <!-- a chosen row -->
-    <line>150,160,175</line>             <!-- the thin line around a window and a pane -->
+    <face>19,15,8,255</face>                 <!-- the dark glass of a window; opaque: no scene shows through -->
+    <plate>25,17,7,235</plate>               <!-- a sunk pane inside a window; an unchosen row -->
+    <plateChosen>86,56,15,240</plateChosen>  <!-- a chosen row -->
+    <!-- lines -->
+    <line>158,106,36</line>                  <!-- the resting line around a pane, a button, a tab -->
+    <lineDim>88,62,28</lineDim>              <!-- a divider between rows, the line of an unchosen row -->
     <!-- words -->
-    <ink>237,235,226</ink>               <!-- text -->
-    <quiet>170,176,179</quiet>           <!-- quiet facts: grey, never small -->
+    <ink>255,245,218</ink>                   <!-- text -->
+    <heading>255,208,112</heading>           <!-- a title: the game's large letter -->
+    <key>255,196,92</key>                    <!-- the words of a key -->
+    <quiet>214,178,106</quiet>               <!-- quiet facts -->
+    <inkOnLit>26,16,2</inkOnLit>             <!-- text on a lit key -->
+    <link>255,206,122</link>                 <!-- words that are a button without a plate -->
+    <linkOver>255,240,176</linkOver>         <!-- the same under the mouse -->
     <!-- signals; each one also has a second sign (a word, a mark) where a window uses it -->
-    <accent>241,197,109</accent>         <!-- amber: waiting, chosen, new; the glow of a lamp -->
-    <bad>255,160,148</bad>
-    <good>191,227,176</good>
-    <hover>150,104,44</hover>            <!-- the tint under the mouse -->
-    <menuRow>24,28,32,215</menuRow>      <!-- a row of a right-click menu -->
-    <menuRowHover>92,82,52,225</menuRowHover>
+    <accent>255,171,43</accent>              <!-- amber at full strength: chosen, lit, new -->
+    <litTop>255,191,77</litTop>              <!-- a lit key, its upper edge -->
+    <litBottom>255,157,20</litBottom>        <!-- a lit key, its lower edge -->
+    <bad>255,143,122</bad>
+    <good>200,236,140</good>
+    <hover>255,200,110</hover>               <!-- the tint on a picture button under the mouse -->
+    <highlight>255,171,43,34</highlight>     <!-- the wash over a row under the mouse -->
+    <highlightChosen>255,183,66,62</highlightChosen>
+    <rowTint>255,190,90,13</rowTint>         <!-- every second row of a list -->
+    <menuRow>20,14,6,245</menuRow>           <!-- a row of a right-click menu -->
+    <menuRowHover>92,60,16,245</menuRowHover>
+    <menuRowOff>32,27,20,245</menuRowOff>
+    <bar>226,150,38</bar>                    <!-- the fill of a bar that has no colour of its own -->
+    <barBack>6,4,2</barBack>
+    <barCalm>98,58,4</barCalm>             <!-- the fill of a bar with words on it: health, mood, a schedule with no colour of its own -->
+    <clockPlate>14,10,5,175</clockPlate>     <!-- behind the clock, the weather and the small switches -->
+    <labelPlate>8,6,3,185</labelPlate>       <!-- behind a word that stands on the map or on a picture -->
+    <moodWash>226,150,38,70</moodWash>       <!-- how high the mood stands in a portrait at the top of the screen -->
+    <off>255,255,255,130</off>               <!-- an architect category with nothing to build in it yet; the game's own 26 is lost on dark glass -->
+    <progressOnKey>255,171,43,70</progressOnKey> <!-- research progress on its key of the bottom bar -->
+    <!-- the research tree: a finished project is filled, one under work is brighter still; a missing one keeps the game's red -->
+    <researchDone>102,60,4</researchDone>
+    <researchReady>36,25,10</researchReady>
+    <researchNow>140,84,6</researchNow>
+    <researchLocked>22,17,11</researchLocked>
+    <researchLockedInk>172,148,106</researchLockedInk>
+    <!-- the cards of an ideoligion's precepts: the more a precept weighs, the lighter its card -->
+    <cardLow>28,20,10</cardLow>
+    <cardMedium>46,32,13</cardMedium>
+    <cardHigh>72,49,16</cardHigh>
   </colours>
 
+  <!-- `glow` names the same picture with its light at full strength; the Mod Setting mixes the two. -->
   <textures>
-    <button>UI/RUT_Skin/Button</button>
-    <buttonOver>UI/RUT_Skin/ButtonOver</buttonOver>
-    <buttonClick>UI/RUT_Skin/ButtonClick</buttonClick>
-    <command>UI/RUT_Skin/Command</command>
-    <windowFrame>UI/RUT_Skin/WindowFrame</windowFrame>   <!-- a 9-slice atlas with a clear middle; a corner is a quarter of its width -->
-    <windowFace>UI/RUT_Skin/WindowFace</windowFace>     <!-- tiled under the frame -->
+    <button glow="UI/RUT_Skin/Glow/Button">UI/RUT_Skin/Button</button>
+    <buttonOver glow="UI/RUT_Skin/Glow/ButtonOver">UI/RUT_Skin/ButtonOver</buttonOver>
+    <buttonClick glow="UI/RUT_Skin/Glow/ButtonClick">UI/RUT_Skin/ButtonClick</buttonClick>
+    <buttonLit glow="UI/RUT_Skin/Glow/ButtonLit">UI/RUT_Skin/ButtonLit</buttonLit>             <!-- the main key of a window of ours -->
+    <buttonQuiet glow="UI/RUT_Skin/Glow/ButtonQuiet">UI/RUT_Skin/ButtonQuiet</buttonQuiet>     <!-- the bottom bar, the architect's categories -->
+    <buttonQuietLit glow="UI/RUT_Skin/Glow/ButtonQuietLit">UI/RUT_Skin/ButtonQuietLit</buttonQuietLit> <!-- the open tab of the bottom bar -->
+    <tab glow="UI/RUT_Skin/Glow/Tab">UI/RUT_Skin/Tab</tab>
+    <tabLit glow="UI/RUT_Skin/Glow/TabLit">UI/RUT_Skin/TabLit</tabLit>
+    <tabLitOver glow="UI/RUT_Skin/Glow/TabLitOver">UI/RUT_Skin/TabLitOver</tabLitOver>         <!-- the open tab under the mouse: the game writes yellow there -->
+    <checkOn glow="UI/RUT_Skin/Glow/CheckOn">UI/RUT_Skin/CheckOn</checkOn>
+    <checkOff>UI/RUT_Skin/CheckOff</checkOff>
+    <checkPartial glow="UI/RUT_Skin/Glow/CheckPartial">UI/RUT_Skin/CheckPartial</checkPartial>
+    <radioOn glow="UI/RUT_Skin/Glow/RadioOn">UI/RUT_Skin/RadioOn</radioOn>
+    <radioOff>UI/RUT_Skin/RadioOff</radioOff>
+    <tooltip glow="UI/RUT_Skin/Glow/Tooltip">UI/RUT_Skin/Tooltip</tooltip>
+    <sliderRail>UI/RUT_Skin/SliderRail</sliderRail>
+    <sliderHandle glow="UI/RUT_Skin/Glow/SliderHandle">UI/RUT_Skin/SliderHandle</sliderHandle>
+    <rangeHandle glow="UI/RUT_Skin/Glow/RangeHandle">UI/RUT_Skin/RangeHandle</rangeHandle>
+    <scrollTrack>UI/RUT_Skin/ScrollTrack</scrollTrack>
+    <scrollThumb>UI/RUT_Skin/ScrollThumb</scrollThumb>
+    <textField>UI/RUT_Skin/TextField</textField>
+    <menuRowFrame>UI/RUT_Skin/MenuRowFrame</menuRowFrame>
+    <command glow="UI/RUT_Skin/Glow/Command">UI/RUT_Skin/Command</command>
+    <portrait glow="UI/RUT_Skin/Glow/Portrait">UI/RUT_Skin/Portrait</portrait>
+    <pane glow="UI/RUT_Skin/Glow/Pane">UI/RUT_Skin/Pane</pane>                                 <!-- a sunk pane -->
+    <closeX glow="UI/RUT_Skin/Glow/CloseX">UI/RUT_Skin/CloseX</closeX>
+    <windowCorners glow="UI/RUT_Skin/Glow/WindowCorners">UI/RUT_Skin/WindowCorners</windowCorners>   <!-- four corners, two picture pixels for one of the interface -->
+    <windowEdgeH glow="UI/RUT_Skin/Glow/WindowEdgeH">UI/RUT_Skin/WindowEdgeH</windowEdgeH>     <!-- the upper edge above the lower edge; repeats sideways -->
+    <windowEdgeV glow="UI/RUT_Skin/Glow/WindowEdgeV">UI/RUT_Skin/WindowEdgeV</windowEdgeV>     <!-- the left edge beside the right edge; repeats downwards -->
+    <housingCorners>UI/RUT_Skin/HousingCorners</housingCorners>                                <!-- the housing outside a window: four corners with screws -->
+    <housingEdgeH>UI/RUT_Skin/HousingEdgeH</housingEdgeH>                                      <!-- its upper edge above its lower edge; repeats sideways -->
+    <housingEdgeV>UI/RUT_Skin/HousingEdgeV</housingEdgeV>                                      <!-- its left edge beside its right edge; repeats downwards -->
+    <ruler glow="UI/RUT_Skin/Glow/Ruler">UI/RUT_Skin/Ruler</ruler>                             <!-- ticks and dashes on the upper line of a wide window -->
+    <barLip>UI/RUT_Skin/BarLip</barLip>                                                        <!-- the metal above the keys of the bottom bar -->
+    <signUp glow="UI/RUT_Skin/Glow/SignUp">UI/RUT_Skin/SignUp</signUp>
+    <signDown glow="UI/RUT_Skin/Glow/SignDown">UI/RUT_Skin/SignDown</signDown>
+    <signPlus glow="UI/RUT_Skin/Glow/SignPlus">UI/RUT_Skin/SignPlus</signPlus>
+    <signMinus glow="UI/RUT_Skin/Glow/SignMinus">UI/RUT_Skin/SignMinus</signMinus>
+    <signPause glow="UI/RUT_Skin/Glow/SignPause">UI/RUT_Skin/SignPause</signPause>
+    <signCopy glow="UI/RUT_Skin/Glow/SignCopy">UI/RUT_Skin/SignCopy</signCopy>
+    <signPaste glow="UI/RUT_Skin/Glow/SignPaste">UI/RUT_Skin/SignPaste</signPaste>
+    <signBin glow="UI/RUT_Skin/Glow/SignBin">UI/RUT_Skin/SignBin</signBin>
+    <signInfo glow="UI/RUT_Skin/Glow/SignInfo">UI/RUT_Skin/SignInfo</signInfo>
+    <signSearch glow="UI/RUT_Skin/Glow/SignSearch">UI/RUT_Skin/SignSearch</signSearch>
+    <signRename glow="UI/RUT_Skin/Glow/SignRename">UI/RUT_Skin/SignRename</signRename>
+    <signDrop glow="UI/RUT_Skin/Glow/SignDrop">UI/RUT_Skin/SignDrop</signDrop>
+    <workAwful>UI/RUT_Skin/WorkAwful</workAwful>                                              <!-- the boxes of the Work tab: the better the skill, the brighter the line -->
+    <workBad>UI/RUT_Skin/WorkBad</workBad>
+    <workMid>UI/RUT_Skin/WorkMid</workMid>
+    <workExcellent>UI/RUT_Skin/WorkExcellent</workExcellent>
+    <workCheck glow="UI/RUT_Skin/Glow/WorkCheck">UI/RUT_Skin/WorkCheck</workCheck>
+    <barFill>UI/RUT_Skin/BarFill</barFill>                                                     <!-- a bar with words on it: lit along both edges, calm where the words stand -->
+    <passionMinor>UI/RUT_Skin/PassionMinor</passionMinor>                                     <!-- what a colonist loves to do -->
+    <passionMajor>UI/RUT_Skin/PassionMajor</passionMajor>
+    <windowThin glow="UI/RUT_Skin/Glow/WindowThin">UI/RUT_Skin/WindowThin</windowThin>         <!-- a 9-slice frame for a window that lays content to its edge -->
+    <windowFace>UI/RUT_Skin/WindowFace</windowFace>                                            <!-- the dark glass -->
+    <windowShade>UI/RUT_Skin/WindowShade</windowShade>                                         <!-- darker rims, stretched over the glass -->
+    <wires>UI/RUT_Skin/Wires</wires>                                                           <!-- loose wires that lie on the housing and hang over its upper right corner -->
+    <speedPause glow="UI/RUT_Skin/Glow/SpeedPause">UI/RUT_Skin/SpeedPause</speedPause>
+    <speedNormal glow="UI/RUT_Skin/Glow/SpeedNormal">UI/RUT_Skin/SpeedNormal</speedNormal>
+    <speedFast glow="UI/RUT_Skin/Glow/SpeedFast">UI/RUT_Skin/SpeedFast</speedFast>
+    <speedSuperfast glow="UI/RUT_Skin/Glow/SpeedSuperfast">UI/RUT_Skin/SpeedSuperfast</speedSuperfast>
+    <title glow="UI/RUT_Skin/Glow/Title">UI/RUT_Skin/Title</title>                             <!-- the name of the game on the main menu -->
   </textures>
 
   <numbers>
-    <windowFaceInset>8</windowFaceInset>   <!-- the face starts this far inside the window's edge, under the frame's band -->
+    <glow>0.6</glow>                            <!-- how strong the light is at first, 0 to 1; the player's Mod Setting replaces it -->
+    <windowFrameCorner>32</windowFrameCorner>   <!-- a corner of the frame, in pixels of the interface -->
+    <windowFrameDepth>18</windowFrameDepth>     <!-- how deep the frame reaches into a window: groove, line and light; never more than Window.Margin -->
+    <windowFaceInset>1</windowFaceInset>        <!-- the glass starts this far inside the window's edge, under the dark groove -->
     <windowFrameMinSide>96</windowFrameMinSide> <!-- a window with a shorter side keeps the plain ground and line -->
-    <windowFrameMinMargin>18</windowFrameMinMargin> <!-- a window whose own margin is under this lays content to its edge: it gets the face and a thin line, not the frame -->
+    <windowFrameMinMargin>18</windowFrameMinMargin> <!-- a window whose own margin is under this lays content to its edge: it gets the thin frame -->
+    <housingDepth>20</housingDepth>             <!-- how far the housing stands outside a window -->
+    <housingFade>12</housingFade>               <!-- the metal of a corner fades over this length into the edge beside it -->
+    <rulerMinSide>420</rulerMinSide>            <!-- a narrower window has no ticks -->
+    <wiresMinSide>380</wiresMinSide>            <!-- a narrower window hangs no wires -->
+    <wiresRight>11</wiresRight>                 <!-- the wires lie on the upper edge of the housing and hang down over its right side: this far past it to the right -->
+    <wiresUp>22</wiresUp>                       <!-- and their picture starts this far above the window's own edge -->
+    <ordersRight>10</ordersRight>               <!-- the orders beside the inspect pane start this much further right, clear of the housing -->
+    <clockPlateWidth>158</clockPlateWidth>
   </numbers>
 
   <!-- The game's own static fields. The reach sets each one at start and puts the game's own value back when the
-       skin is switched off. A field that a game update removed is skipped with one warning; the others are set. -->
+       skin is switched off. A field that a game update removed is skipped with one warning; the others are set.
+       [n] at the end of a field name is one place of an array. -->
   <game>
     <li><field>Verse.Widgets.WindowBGFillColor</field><colour>face</colour></li>
     <li><field>Verse.Widgets.WindowBGBorderColor</field><colour>line</colour></li>
     <li><field>Verse.Widgets.MenuSectionBGFillColor</field><colour>plate</colour></li>
     <li><field>Verse.Widgets.MenuSectionBGBorderColor</field><colour>line</colour></li>
     <li><field>Verse.Widgets.OptionUnselectedBGFillColor</field><colour>plate</colour></li>
+    <li><field>Verse.Widgets.OptionUnselectedBGBorderColor</field><colour>lineDim</colour></li>
     <li><field>Verse.Widgets.OptionSelectedBGFillColor</field><colour>plateChosen</colour></li>
+    <li><field>Verse.Widgets.OptionSelectedBGBorderColor</field><colour>accent</colour></li>
+    <li><field>Verse.Widgets.NormalOptionColor</field><colour>link</colour></li>
+    <li><field>Verse.Widgets.MouseoverOptionColor</field><colour>linkOver</colour></li>
+    <li><field>Verse.Widgets.SeparatorLabelColor</field><colour>quiet</colour></li>
+    <li><field>Verse.Widgets.SeparatorLineColor</field><colour>lineDim</colour></li>
+    <li><field>Verse.Widgets.RangeControlTextColor</field><colour>quiet</colour></li>
     <li><field>Verse.GenUI.MouseoverColor</field><colour>hover</colour></li>
     <li><field>Verse.FloatMenuOption.ColorBGActive</field><colour>menuRow</colour></li>
     <li><field>Verse.FloatMenuOption.ColorBGActiveMouseover</field><colour>menuRowHover</colour></li>
+    <li><field>Verse.FloatMenuOption.ColorBGDisabled</field><colour>menuRowOff</colour></li>
+    <li><field>Verse.TexUI.AvailResearchColor</field><colour>researchReady</colour></li>
+    <li><field>Verse.TexUI.ActiveResearchColor</field><colour>researchNow</colour></li>
+    <li><field>Verse.TexUI.LockedResearchColor</field><colour>researchLocked</colour></li>
+    <li><field>Verse.TexUI.HiddenResearchColor</field><colour>researchLocked</colour></li>
+    <li><field>Verse.TexUI.FinishedResearchColor</field><colour>researchDone</colour></li>
+    <li><field>Verse.TexUI.HighlightLineResearchColor</field><colour>accent</colour></li>
+    <li><field>RimWorld.MainTabWindow_Research.ResearchBarFillTex</field><texture>barFill</texture></li>
+    <li><field>RimWorld.InspectPaneFiller.HealthTex</field><texture>barFill</texture></li>
+    <li><field>RimWorld.InspectPaneFiller.MoodTex</field><texture>barFill</texture></li>
+    <li><field>RimWorld.InspectPaneFiller.EnergyTex</field><texture>barFill</texture></li>
+    <li><field>RimWorld.InspectPaneFiller.HungerTex</field><texture>barFill</texture></li>
+    <li><field>RimWorld.InspectPaneFiller.BarBGTex</field><solid>barBack</solid></li>
+    <li><field>Verse.TexButton.ReorderUp</field><texture>signUp</texture></li>
+    <li><field>Verse.TexButton.ReorderDown</field><texture>signDown</texture></li>
+    <li><field>Verse.TexButton.Plus</field><texture>signPlus</texture></li>
+    <li><field>Verse.TexButton.Minus</field><texture>signMinus</texture></li>
+    <li><field>Verse.TexButton.Suspend</field><texture>signPause</texture></li>
+    <li><field>Verse.TexButton.Copy</field><texture>signCopy</texture></li>
+    <li><field>Verse.TexButton.Paste</field><texture>signPaste</texture></li>
+    <li><field>Verse.TexButton.Delete</field><texture>signBin</texture></li>
+    <li><field>Verse.TexButton.Info</field><texture>signInfo</texture></li>
+    <li><field>Verse.TexButton.Search</field><texture>signSearch</texture></li>
+    <li><field>Verse.TexButton.Rename</field><texture>signRename</texture></li>
+    <li><field>Verse.TexButton.Drop</field><texture>signDrop</texture></li>
+    <li><field>RimWorld.WidgetsWork.WorkBoxBGTex_Awful</field><texture>workAwful</texture></li>
+    <li><field>RimWorld.WidgetsWork.WorkBoxBGTex_Bad</field><texture>workBad</texture></li>
+    <li><field>RimWorld.WidgetsWork.WorkBoxBGTex_Mid</field><texture>workMid</texture></li>
+    <li><field>RimWorld.WidgetsWork.WorkBoxBGTex_Excellent</field><texture>workExcellent</texture></li>
+    <li><field>RimWorld.WidgetsWork.WorkBoxCheckTex</field><texture>workCheck</texture></li>
+    <li><field>RimWorld.WidgetsWork.PassionWorkboxMinorIcon</field><texture>passionMinor</texture></li>
+    <li><field>RimWorld.WidgetsWork.PassionWorkboxMajorIcon</field><texture>passionMajor</texture></li>
+    <li><field>Verse.TexUI.GrayTextBG</field><solid>labelPlate</solid></li>
+    <li><field>RimWorld.ColonistBarColonistDrawer.MoodBGTex</field><solid>moodWash</solid></li>
+    <li><field>RimWorld.MainTabWindow_Research.ProjectWithMissingPrerequisiteLabelColor</field><colour>researchLockedInk</colour></li>
+    <li><field>RimWorld.MainTabWindow_Research.HiddenProjectLabelColor</field><colour>researchLockedInk</colour></li>
+    <li><field>RimWorld.MainTabWindow_Research.ResearchBarBGTex</field><solid>barBack</solid></li>
+    <li><field>Verse.TexUI.BorderResearchingColor</field><colour>accent</colour></li>
+    <li><field>Verse.TexUI.DefaultBorderResearchColor</field><colour>line</colour></li>
+    <li><field>Verse.TexUI.DefaultLineResearchColor</field><colour>lineDim</colour></li>
+    <li><field>RimWorld.PawnTable.BorderColor</field><colour>lineDim</colour></li>
+    <li><field>RimWorld.Page_ModsConfig.RequirementBoxOutlineColor</field><colour>lineDim</colour></li>
+    <li><field>RimWorld.Page_ModsConfig.RequirementRowColor</field><colour>plate</colour></li>
+    <li><field>RimWorld.MainTabWindow_Quests.acceptanceRequirementsBoxBgColor</field><colour>plate</colour></li>
+    <li><field>RimWorld.MainTabWindow_Quests.IdeoCharityBoxBackgroundColor</field><colour>plate</colour></li>
+    <li><field>Verse.ModSummaryWindow.ModInfoListBackground</field><colour>plate</colour></li>
+    <li><field>Verse.ModSummaryWindow.ModInfoListItemBackground</field><colour>cardMedium</colour></li>
+    <li><field>Verse.ModSummaryWindow.ModInfoListItemBackgroundDisabled</field><colour>researchLocked</colour></li>
+    <li><field>RimWorld.MainTabWindow_Architect.InactiveColor</field><colour>off</colour></li>
     <li><field>RimWorld.InspectPaneUtility.InspectTabButtonFillTex</field><solid>face</solid></li>
+    <li><field>Verse.Widgets.BarFullTexHor</field><solid>bar</solid></li>
+    <li><field>Verse.Widgets.DefaultBarBgTex</field><solid>barBack</solid></li>
+    <li><field>Verse.Widgets.ButtonBarTex</field><solid>progressOnKey</solid></li>
+    <li><field>Verse.Widgets.LightHighlight</field><solid>rowTint</solid></li>
+    <li><field>Verse.Widgets.AltTexture</field><solid>rowTint</solid></li>
+    <li><field>Verse.TexUI.HighlightTex</field><solid>highlight</solid></li>
+    <li><field>Verse.TexUI.HighlightSelectedTex</field><solid>highlightChosen</solid></li>
+    <li><field>Verse.TexUI.TitleBGTex</field><solid>rowTint</solid></li>
+    <li><field>Verse.TexUI.FloatMenuOptionBG</field><texture>menuRowFrame</texture></li>
     <li><field>Verse.Widgets.ButtonBGAtlas</field><texture>button</texture></li>
     <li><field>Verse.Widgets.ButtonBGAtlasMouseover</field><texture>buttonOver</texture></li>
     <li><field>Verse.Widgets.ButtonBGAtlasClick</field><texture>buttonClick</texture></li>
+    <li><field>Verse.Widgets.ButtonSubtleAtlas</field><texture>buttonQuiet</texture></li>
+    <li><field>Verse.TabRecord.TabAtlas</field><texture>tab</texture></li>
+    <li><field>Verse.Widgets.CheckboxOnTex</field><texture>checkOn</texture></li>
+    <li><field>Verse.Widgets.CheckboxOffTex</field><texture>checkOff</texture></li>
+    <li><field>Verse.Widgets.CheckboxPartialTex</field><texture>checkPartial</texture></li>
+    <li><field>Verse.Widgets.RadioButOnTex</field><texture>radioOn</texture></li>
+    <li><field>Verse.Widgets.RadioButOffTex</field><texture>radioOff</texture></li>
+    <li><field>Verse.ActiveTip.TooltipBGAtlas</field><texture>tooltip</texture></li>
+    <li><field>Verse.Widgets.SliderRailAtlas</field><texture>sliderRail</texture></li>
+    <li><field>Verse.Widgets.SliderHandle</field><texture>sliderHandle</texture></li>
+    <li><field>Verse.Widgets.FloatRangeSliderTex</field><texture>rangeHandle</texture></li>
+    <li><field>Verse.TexButton.CloseXSmall</field><texture>closeX</texture></li>
+    <li><field>Verse.TexButton.CloseXBig</field><texture>closeX</texture></li>
+    <li><field>Verse.TexButton.SpeedButtonTextures[0]</field><texture>speedPause</texture></li>
+    <li><field>Verse.TexButton.SpeedButtonTextures[1]</field><texture>speedNormal</texture></li>
+    <li><field>Verse.TexButton.SpeedButtonTextures[2]</field><texture>speedFast</texture></li>
+    <li><field>Verse.TexButton.SpeedButtonTextures[3]</field><texture>speedSuperfast</texture></li>
     <li><field>Verse.Command.BGTex</field><texture>command</texture></li>
     <li><field>Verse.Command.BGTexShrunk</field><texture>command</texture></li>
+    <li><field>RimWorld.Command_Ability.BGTex</field><texture>command</texture></li>
+    <li><field>RimWorld.Command_Ability.BGTexShrunk</field><texture>command</texture></li>
+    <li><field>RimWorld.ColonistBar.BGTex</field><texture>portrait</texture></li>
+    <li><field>RimWorld.MainMenuDrawer.TexTitle</field><texture>title</texture></li>
   </game>
 </Skin>

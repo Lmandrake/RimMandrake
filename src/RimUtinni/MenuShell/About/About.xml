@@ -27,15 +27,17 @@ dependency on VBE.
 one-line jokes), read automatically by GameplayTipWindow alongside vanilla's own tips
 during the long cold load.
 
-(3) The interface skin. One file, Textures/Skin/skin.xml, names every colour and texture of the interface once.
-A small assembly sets the game's own colour and texture fields from it and draws the ground of every
-window (the game's and every mod's) with the skin's frame. One Mod Setting switches it off and gives
-the game's own look back at once. RimThemes is not needed for this; a RimThemes theme with the same
-colours still ships beside it for the loading picture and the moving menu background.
+(3) The interface skin, the old scope: lines of amber light on dark glass, in a grimy housing with loose wires.
+One file, Textures/Skin/skin.xml, names every colour and texture of the interface once. A small assembly sets the
+game's own colour and texture fields from it and draws the windows, buttons, tabs, check boxes, sliders, scroll bars,
+text fields and tooltips with it: the game's windows and those of every mod. Danger stays red, good stays green, and
+the colours of quality stay. Two Mod Settings: a switch that gives the game's own look back at once, and how strong
+the glow is. RimThemes is not needed for this; a RimThemes theme with the same colours still ships beside it for the
+loading picture and the moving menu background.
 
-Not built here (see the spec and UI_APPEARANCE_BUILD_1's filing note): the temple-ship
-hero render (Image A - needs a commissioned piece), the desert-vista second image, and
-the title wordmark (a taste ruling for the owner, carded, not decided).
+(4) The title of the main menu, drawn as light on the glass.
+
+Not built here: the temple-ship hero render (a commissioned piece) and the desert-vista second image.
 
 Absorbed RimUtinni: Shell (mandrake.rut.menushell).</description>
   <modDependencies>

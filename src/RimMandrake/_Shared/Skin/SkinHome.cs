@@ -45,6 +45,7 @@ namespace RimMandrake.Shared
 		private static string name;
 		private static readonly Dictionary<string, Color> colours = new Dictionary<string, Color>();
 		private static readonly Dictionary<string, string> texturePaths = new Dictionary<string, string>();
+		private static readonly Dictionary<string, string> glowPaths = new Dictionary<string, string>();
 		private static readonly Dictionary<string, float> numbers = new Dictionary<string, float>();
 		private static readonly Dictionary<string, Texture2D> textureCache = new Dictionary<string, Texture2D>();
 		private static readonly List<SkinFieldSet> game = new List<SkinFieldSet>();
@@ -124,6 +125,14 @@ namespace RimMandrake.Shared
 			Load();
 			string p;
 			return texturePaths.TryGetValue(name, out p) ? p : null;
+		}
+
+		/// <summary>The content path of the same picture with its light at full strength; null when the home names none.</summary>
+		public static string GlowPath(string name)
+		{
+			Load();
+			string p;
+			return glowPaths.TryGetValue(name, out p) ? p : null;
 		}
 
 		/// <summary>The named texture; null when the home does not name it or no running mod carries the picture.
@@ -219,6 +228,7 @@ namespace RimMandrake.Shared
 			name = null;
 			colours.Clear();
 			texturePaths.Clear();
+			glowPaths.Clear();
 			numbers.Clear();
 			game.Clear();
 		}
@@ -268,6 +278,11 @@ namespace RimMandrake.Shared
 							if (t.NodeType == XmlNodeType.Element)
 							{
 								texturePaths[t.Name] = t.InnerText.Trim();
+								XmlNode glow = t.Attributes.GetNamedItem("glow");
+								if (glow != null)
+								{
+									glowPaths[t.Name] = glow.Value.Trim();
+								}
 							}
 						}
 						break;

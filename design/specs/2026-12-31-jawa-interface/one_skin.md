@@ -1,7 +1,7 @@
 # One skin for the whole interface: how it reaches everything
 
-Line: RIMMANDRAKE_ONE_JAWA_AND_STAR_WARS_LOOK_FOR_THE_WHOLE. Design Version: Jawa interface 0.1.0 (before his pick of
-the look; the pick opens 0.2.0).
+Lines: RIMMANDRAKE_ONE_JAWA_AND_STAR_WARS_LOOK_FOR_THE_WHOLE (0.1.0, the reach, before his pick) and
+RIMMANDRAKE_PAINT_THE_JAWA_INTERFACE_AS_THE_OLD_SCOPE (0.2.0, his pick painted). Design Version: Jawa interface 0.2.0.
 
 The user, 12:44 PM PST Dec 31 2026: "Yes, the interface should be quite Jawa and Star Wars from the get-go. That
 actually does open up making the whole interface of such a kind together... deeply atmospheric and Jawa/Star Wars
@@ -29,12 +29,12 @@ page, button, tab, bar, picker and settings screen of ours takes this look.
 - This law wins over an older house look, for example the one in HanSolo `concepts/MenuCraft/DESIGN.md`. That page still holds for layout and for how a window behaves.
 
 Pictures of the look: `D:\ClaudeWork\rimmandrake\art\jawa-interface-2026-12-31\C_scope_droids.png`, `C_scope_bills.png` and `C_scope_bar.png`.
-Enforcement: none yet, no program reads a window's code for a colour of its own; the run RIMMANDRAKE_PAINT_THE_JAWA_INTERFACE_AS_THE_OLD_SCOPE writes that check.
+Enforced by: `src/RimMandrake/Utils/interface_colour_check.py` (red when a C# file of ours that draws an interface gets a colour of its own; `./publish` runs the check on the changed files). A colour that must stay carries `// SKIN_COLOUR_WHY: <reason>` on its line. The lines from before the law stand on `own_colours_owed.md` beside this page, and each one goes when its file is next touched.
 
 ## What this version is for the player
 
-1. From the first screen on, each window of the game looks like a panel at the helm of the Utinni: worn ship metal, thin
-   white lines, an amber glow. Nothing looks like a desktop program.
+1. From the first screen on, each window of the game looks like an old scope of the Utinni: lines of amber light on dark glass, in a
+   grimy housing with loose wires. Nothing looks like a desktop program, and nothing is brown and rusted.
 2. The look is the same in the game's own windows, in the windows of our mods, and in the windows of other mods.
 3. Text stays as easy to read as in the plain game. Aurebesh is ornament only, never interface text.
 4. One switch gives the plain game look back at once.
@@ -42,9 +42,14 @@ Enforcement: none yet, no program reads a window's code for a colour of its own;
 
 Bars of 0.1.0 (the part that all three looks share): the home is one file with a check; the game's fields hold the
 home's values in a running game; each window of the game draws the skin's frame; the switch gives the game's own values
-back; RustChrome is gone. The bars of the look itself (his pick, the final pictures, the font) belong to 0.2.0.
+back; RustChrome is gone.
 
-## The pictures he picks from
+Bars of 0.2.0 (his pick, look C): each part of the interface that the game draws by itself wears the old scope (list in the
+section "How the skin reaches everything"); text has a contrast of 4.5 to 1 or more at each size; danger is red and good is
+green on the glass; no flicker and no scan line over text; one setting for how strong the glow is; no frame costs more than
+the scatter of the machine.
+
+## The pictures he picked from (his pick: C)
 
 Three looks of the same three screens (the Droids page, a plain window with a list and buttons, the bottom bar over a
 real map) are on one page: `D:\ClaudeWork\rimmandrake\art\jawa-interface-2026-12-31\look.html` (on Archmagi and on
@@ -54,10 +59,10 @@ Guardian). The generator of the pictures is in `mocks/` beside this page. Its se
 | look | what it is | from which reference pictures |
 |---|---|---|
 | A, the wall | a worn red crawler wall, sunk dark plates, chalk outlines, square lamps | 1 and 2 |
-| B, the helm panel (our pick) | a dark slate face in a thick grey-green frame with two cut corners, thin white lines, hex and square lamps, a lit white key as the main button, a small teal chart screen | 2 and 4 |
+| B, the helm panel (our pick then) | a dark slate face in a thick grey-green frame with two cut corners, thin white lines, hex and square lamps, a lit white key as the main button, a small teal chart screen | 2 and 4 |
 | C, the scope | an amber screen in a grimy housing with loose wires | 3 and the cockpit screen |
 
-Our pick is B, because his words of Sep 5 2026 name it: the helm, old and worn, not brown rusted. A fresh picture
+Before he chose, our pick was B, because his words of Sep 5 2026 name it: the helm, old and worn, not brown rusted. A fresh picture
 judge chose B in two passes. A is the look that his words of Sep 5 turned down (the rusty scavenger look). C's amber
 screen is good for a machine's own screen (a droid that is not built yet, a scanner) inside look B.
 
@@ -100,7 +105,7 @@ screen is good for a machine's own screen (a droid that is not built yet, a scan
 
 `src/RimUtinni/MenuShell/Textures/Skin/skin.xml` is the one home. The home sits under `Textures/` because each deploy tool of ours carries that folder (the script `~/hansolo/harness/run_tools/deploy.sh` copies only the game's own folder names), and the game's texture loader reads only picture files there. The home names each colour once (`face`, `plate`, `plateChosen`,
 `line`, `ink`, `quiet`, `accent`, `bad`, `good`, `hover`, ...) and each texture once (`button`, `command`,
-`windowFrame`, `windowFace`, ...), and it lists the game's static fields with the named colour or texture that goes into
+`windowFace`, ...), and it lists the game's static fields with the named colour or texture that goes into
 each. Three readers take from it, and nothing else holds a colour of the interface:
 
 | reader | what it does with the home |
@@ -113,45 +118,88 @@ The RimThemes theme folder still holds copies of nine colours and four pictures,
 files. `skin_home.py check` fails when a copy differs from the home.
 Enforced by: `src/RimUtinni/MenuShell/selftest_menushell.py` (five planted faults of the home, each one caught).
 
-The values in the home today are the helm look that already ships. Two values changed in this line: the sunk pane and
+The values of 0.1.0 were the helm look. Two values changed in this line: the sunk pane and
 the chosen row were brown (38,28,24 and 74,44,30) and are now gunmetal (30,35,33 and 64,71,68), by his words "not brown
-rusted". His pick changes the values and the pictures in the home, and nothing else.
+rusted". The values of 0.2.0 are the old scope.
 
 ## How the skin reaches everything
 
-| what | how the skin reaches it | state |
-|---|---|---|
-| the ground and frame of each window of the game | one Harmony prefix on `DefaultWindowDrawing.DoWindowBackground` draws the home's tiled face and its 9-slice frame (two cut corners; the close button's corner stays square). A window whose own margin is under 18 px (the inspect pane, the architect tab, a pawn table) lays its content to its edge, so it gets the face and a thin line, not the frame. A window with a side under 96 px keeps the plain ground and line. | built; measured live (section "Measured in a running game") |
-| the windows of other mods | the same prefix: a mod's `Window` goes through the same call. Its buttons, tabs, check boxes and panes are the game's widgets, so they take the home's pictures and colours. | built; measured live on the settings windows of Character Editor and of RimThemes |
-| buttons, command squares, the inspect tab fill, the six window colours, the hover tint, right-click menu rows | each is a line of the home's `<game>` list: the reach keeps the game's own value and sets the home's. This is RustChrome's method, with the fields and values read from the home. | built: 15 fields; measured live, 15 of 15 set and 15 of 15 given back by the switch |
-| tabs, check boxes, radio buttons, the quiet button, the ability square, tooltips, slider rail and handle, work boxes | one more line in `<game>` and one picture for each. No code changes. | not drawn yet: the pictures belong to the look he picks |
-| sunk panes (`DrawMenuSection`) and the small readouts that call `DrawWindowBackground` | colours today (they are set). A thin plate picture for the pane is one more prefix of the same kind. | colours built; the plate waits for the pick |
-| the gizmo grid, the inspect pane's tab buttons | they are the game's command squares and buttons, so they take the home's pictures. | built with the buttons; seen live |
-| the main bar at the bottom, the architect's category buttons, the left column of the options window | they draw with the game's quiet button (`Widgets.ButtonSubtleAtlas`), which is not in the home's list yet. Seen live: they keep the game's blue-grey look. | one line in `<game>` and one picture; waits for the pick |
-| the main menu: background, title | the Menu Shell already overrides the planet picture by texture path (`Textures/UI/HeroArt/BGPlanet.png`). The title picture is one more texture path. | background built earlier; title waits for the pick |
-| the windows of our mods | they draw with the game's widgets: of 3,628 C# files of ours, 180 draw interface, and only 20 of those hold a colour of their own (72 lines). So the game-level reach already covers them. What the look adds (lamps, leader lines, the lit key, plates with a title) comes from the MenuCraft kit, and the kit asks `SkinHome` for each colour and picture by name. | the reader is built; the kit is a design |
-| the Droids window that is being built | its run has the colours of look B and the names of the home (three files in its inbox). It draws with the tech panel button already. | told |
+The home's `<game>` list sets 101 static fields of the game (colours, pictures, one-colour textures). What no field reaches is
+one of 27 small Harmony patches in `Source/SkinPatches.cs`, `Source/SkinHousing.cs` and `Source/SkinOnWaylith.cs`. Each patch does nothing while the
+switch is off. Everything in this table is built and was seen live.
+
+| what | how the skin reaches it |
+|---|---|
+| the glass and the line of each window of the game and of each mod | the prefix on `DefaultWindowDrawing.DoWindowBackground`: one draw of the dark glass, a shade at its rims, and the amber line with its light, 18 px deep at most, so it stays in the window's own margin. A window whose own margin is under 18 px (the inspect pane, the architect tab, a pawn table) gets a line of 2 px, for it lays its content to its edge. A window with a side under 96 px keeps the plain ground and line. A window over 420 px wide has ticks and three dashes on its upper line. |
+| the grimy housing with its screws | `SkinHousing.cs`: 20 px of cast metal OUTSIDE the window, so it takes no room from the content. The engine cuts each window off at its own rectangle, so the housing is a layer of its own that goes to the engine just before its window. It is taken out again before the engine looks for the window under the mouse, so it takes no click (row `housings_are_drawn_and_take_no_click`). The housing of the inspect pane is drawn before the tabs that stand on it, and each housing ends where the bottom bar begins. |
+| loose wires | a part of the same layer: they lie on the upper edge of the housing and hang over its right side. Only on a window over 380 px wide that leaves room above and at its right |
+| the words of a key, the main key | a key is black glass with a line of light and amber words; the one key that carries a window's act (Accept, Add bill, OK) is lit, with dark words. An answer under a letter is a key too, where the game has bare text. |
+| titles | amber, where the game sets its large letter |
+| small signs (copy, paste, bin, search, info, arrows, plus, minus, pause), the boxes, ticks and flames of the Work tab | fields, and one patch for the strength of the flames |
+| bars with words on them | a calm amber that is lit along both edges. A schedule or an area with a colour of its own keeps it. |
+| the clock, the letters, names on the map | dark plates behind the words |
+| the bottom bar | a lip of metal above it, amber words and signs |
+| buttons, command squares, check boxes, radio buttons, tooltips, sliders, the speed keys, the close X, the portraits of the colonist bar, the title of the main menu | one line of the `<game>` list and one picture each |
+| tabs of a window, keys of the bottom bar | the resting ones by a field; the open one is a lit key with dark words, by a patch |
+| sunk panes | `Widgets.DrawMenuSection`: a plate with a rounded line |
+| the research tree | fields: a finished project is filled amber, the one under work brighter, a locked one dim; a missing part keeps the game's red. Its boxes are whole pixels of the screen, because under an interface scale of 1 the game's own lines vanish on some sides. |
+| the cards of an ideoligion's precepts, the ground, lines and numbers of the history graph | two patches, for the game writes these colours in its code |
+| text | the ink, by `GUI.contentColor` (next section) |
+| scroll bars and text fields | two patches on the engine's own drawing (next section) |
+| the windows of our mods | they draw with the game's widgets, so they wear the look with no work. What the look adds (lamps, leader lines, the lit key) a window takes from `SkinHome` by name. |
 
 What the skin cannot reach, and what to do about each:
 
-- A window that draws its own pictures or its own colours (20 files of ours; parts of other mods such as RimHUD or
-  Character Editor's own art). Ours: replace the 72 lines with `SkinHome.Colour(...)` when the file is next touched.
-  Others: leave them; a patch for each mod is a cost with no end.
-- A window with a tight margin (0 px: the inspect pane, the architect tab, the info card, the caravan windows; 6 px:
-  each pawn table) draws its content up to its edge. The frame's band with its inner line reaches 13 px from the edge (17 px at a cut corner), and a window's usual margin is 18 px.
-  Seen live before the repair: the band lay under portraits, first letters and buttons of such windows. So the reach
-  reads the margin of the window that is drawn (`Window.Margin`) and gives a tight window the face and a thin line.
-  A thin frame picture for tight windows waits for the pick.
-  Enforced by: `skin_home.py check` (a band over 18 px is a fault) and the row
-  `windows_with_room_get_the_frame_and_tight_windows_get_the_line` of `prove_skin_live.py`.
+- A window that draws its own pictures or its own colours. Ours: `own_colours_owed.md` lists 76 lines in 22 files; each one
+  takes its colour from `SkinHome.Colour(...)` when its file is next touched. Parts of other mods (RimHUD, Character Editor's own
+  art): leave them; a patch for each mod is a cost with no end.
+- The Droids window of Droidworks 0.2.0 draws the earlier helm look by itself. Its run knows the pick and the home.
 - A window of the game's developer tools (the debug log, the debug menus) passes its own drawing (`DevWindowDrawing`),
   so it keeps the game's look. No player sees these windows in play.
-- The close X of a window sits on the frame's top right band (grey on grey-green: weak). A brighter X picture, or a
-  move of the X, waits for the pick.
 - The font. The game's font stays: it is easy to read, and a font needs a Unity asset bundle that we cannot build
   today (see RimThemes below).
-- The layout of a window. A skin changes the surface. A window of the game that must look like a panel of the look
-  (the trade window, the bills window) keeps the game's layout.
+- The pictures on orders and the signs of xenotypes, ideoligions and medicine are content of the game with a meaning in their
+  colours. They keep their colours.
+- The layout of a window. A skin changes the surface. The trade window and the bills window keep the game's layout.
+
+## RimWorld 1.7 does not run on Unity: what its interface ignores
+
+RimWorld 1.7 carries an engine of its own (Waylith). Its copy of Unity's `GUI` class is in `UnityStubs.dll` in the game's root
+folder. Read there on 2026-12-31 in 1.7.5041, and seen live:
+
+- A label is drawn with `GUI.contentColor` alone. The text colour of a `GUIStyle` is never read. The engine sets the content
+  colour back to white for each event and for each window, so the ink is set at both places.
+- A scroll bar and a text field are fixed grey rectangles (`GUI.HandleScrollbars`, `GUI.DrawTextFieldChrome`). The pictures of a
+  `GUIStyle` are never read, so the skin draws over them.
+- A field that "holds" a skinned style therefore proves nothing. The proof counts the bars and text fields that were drawn
+  (row `scrollbars_and_text_fields_are_drawn`).
+- `GUI.Window` only puts a window in a line. The engine draws the line in order, each window cut off at its rectangle, and gives
+  a click to the last one under the mouse. That is how the housing can stand between a window and the one behind it.
+- The engine puts each picture on whole pixels of the screen. Pieces of a frame must be whole pixels long at the player's
+  interface scale, or the line jumps at each joint (`SkinReach.WholePixels`).
+- A picture that is drawn at half its size loses the colour of its thin parts. The wires have one picture pixel for one of the interface.
+- `Source/SkinStyles.cs` does the same work through styles for RimWorld 1.6, which runs on Unity. It was not run on 1.6.
+
+## One colour of light, and the eye
+
+The danger of this look: "One colour of light for every line can tire the eye over a whole game." What guards against it:
+
+- Three strengths: `accent` marks what matters, `line` and `quiet` rest, and `ink`, the colour of long text, is nearly white.
+- Nothing flickers, and no scan line crosses text. The glass is flat and dark behind words. (The drawing that he picked shows scan lines over the whole glass. They stay out on purpose.)
+- The Mod Setting "Glow of the lines" goes from 0 to full; it ships at 60%. The switch "Jawa interface" gives the game's own look back.
+- Meaning keeps its own colours: danger red, good green, the colours of quality.
+
+| text on ground | contrast (WCAG 2; 4.5 is the bar for text, 7 the strict bar for small text) |
+|---|---|
+| long text on glass, on a sunk pane, on a chosen row | 17.6, 17.2, 10.2 |
+| quiet facts on the same three | 9.5, 9.3, 5.5 |
+| danger on glass and on a sunk pane | 8.6, 8.4 |
+| good on the same two | 14.4, 14.1 |
+| a title on glass, the words of a key | 13.2, 11.9 |
+| dark words on a lit key, at its upper and its lower edge | 11.4, 9.0 |
+| words on a calm bar, on a finished project, on the project under work, on a locked project | 9.1, 8.7, 5.7, 6.4 |
+
+Enforced by: `skin_home.py check` (the least contrast of each pair, the order of the strengths, and the brightest place of the glass).
 
 ## RimThemes: what it gives, what it cannot, and whether we own the skin
 
@@ -168,7 +216,7 @@ a `1.7/Assemblies` folder with `RimThemes.dll` (3.0 MB) and `LibAPNG.dll`, licen
 | a switch back to the plain look | its own settings page | one Mod Setting of ours |
 | fonts | yes (a font as a Unity asset bundle in the theme) | no (we have no Unity editor in the build today) |
 | loading screen picture and bar, moving main menu background, cursor, music, sounds | yes | no; the still menu background is ours by texture path |
-| size and weight | 3 MB of code, patches on `Widgets.DrawWindowBackground`, `Window.WindowOnGUI`, `WindowStack.Add`, `Window.Close`, the main menu and the mods page | 1 prefix and 15 field sets, a DLL of 28 KB |
+| size and weight | 3 MB of code, patches on `Widgets.DrawWindowBackground`, `Window.WindowOnGUI`, `WindowStack.Add`, `Window.Close`, the main menu and the mods page | 27 small patches and 101 field sets, a DLL of 54 KB |
 | at the first start | a window of its own opens over the main menu ("Dialog_Update", its news), and its own picture replaces the main menu background (measured live) | nothing opens |
 | the switch back to the plain look beside the other | not measured for its own switch | with RimThemes loaded, our switch gives the 15 fields back (15 of 15 read) but the buttons keep our plates in the picture: RimThemes draws buttons from a copy it took at its start [cause: guess ~70%]. Without RimThemes the switch gives the plain look back. |
 | known faults with our list | with a theme on, the main menu background of Vanilla Backgrounds Expanded is black (found Sep 5 2026, mended by a second copy of the picture inside the theme) | three faults seen live on Dec 31 2026 and repaired in this line (next section); open: the weak close X, the quiet button |
@@ -182,48 +230,56 @@ from the home.
 
 ## Measured in a running game
 
-Measured on Dec 31 2026 between 3:50 PM and 6:08 PM PST on the game Steve2 of Guardian, with RimWorld 1.7.
-The mod list was small: Harmony, Core, the five expansions, the bridge, advanced zoom, Character Editor, South Draws
-Front and the Menu Shell. The proof is `src/RimUtinni/MenuShell/prove_skin_live.py`. Run the proof while the run holds
-the lock of one game (`python3 src/RimMandrake/rimflow/game_lock.py wait --any --for "<purpose>"`). The proof reads
-`SkinReach.Proof`, opens windows and takes pictures.
+`prove_skin_live.py` (what is set, patched and drawn) and `prove_skin_windows.py` (a picture of each window, and the time of a
+frame) run in a game that the run holds. Readings of 0.2.0 on Dec 31 2026, 10:40 PM PST, game Steve1 of Guardian, RimWorld 1.7.5041,
+31 mods, window 1516 x 920:
 
 | question | reading |
 |---|---|
-| does the Menu Shell load clean | yes: 0 error lines in `Player.log` on each of five loads; `Harmony: patched 1, missing 0`; `skin 'Helm of the Utinni' on: 15 game fields set, window frame drawn.` |
-| does the reach set each field, and does the switch give them back | yes: 15 of 15 hold the skin; off, 15 of 15 hold the game's own value; on again, 15 of 15 |
-| does each window draw the frame and the face | yes, on the options window, the mods page, our settings window, Character Editor's settings window, RimThemes' own windows, the research, assign, work and history tabs and the inspect pane (the reach drew 404, 665 and 1,050 window grounds in three runs of the proof) |
-| do the windows of another mod take the skin | yes: Character Editor's settings window has the frame, the face and the plate buttons with no line of code for it |
-| what does the load cost | not separable from the machine's load: the bridge answered after 118 s, 42 s, 45 s and 48 s on four loads of nearly the same list (the 42 s load had RimThemes as well), and a fifth start took 104 s in all. The Menu Shell's own start is two log lines inside one second. |
-| RimThemes 1.7 beside the Menu Shell | it loads with 0 error lines. It opens its news window at the start and replaces the main menu background. Its theme in use was its own "Vanilla" (`curTheme` = "-1§Vanilla"): it does not turn our "Utinni Shell" theme on by itself. Our frame and face draw on its windows too. |
-| RimThemes with our theme chosen | UNMEASURED. Cause: the theme is chosen in RimThemes' own list by hand or by a call that this run did not find in the time given; not a fault of the theme. |
+| is each field and each patch in place, and does the switch give the game's own values back | 101 of 101 fields hold the skin; off, 101 of 101 the game's own; on again, 101 of 101; 27 of 27 patches; each glow picture mixed; 9 of 9 rows pass |
+| which windows were looked at | options, our Mod Settings, map, inspect pane, gear, architect, work, assign, research, bills, trade, alert letter, a menu of orders, Droids, ideoligions, history: each at his interface scale 0.75, at scale 1, and with the skin off |
+| time of a frame on the map, skin on and off | 16.7 and 16.7 ms; 12 pairs, median difference 0.0 ms, middle half -0.2 to 0.2 |
+| processor work of a frame on the map | 5.4 and 5.0 ms; median difference 0.1 ms, middle half -0.6 to 0.6 |
+| the same with the research window open | frame 16.7 and 16.7 ms, median difference -0.1; processor work 6.0 and 7.4 ms, median difference -0.8 |
 
-Three faults that only the running game showed, each repaired in this line and proved again live:
+So the skin costs no frame time that this machine can show. Other games ran on the machine at the time.
+The full mod list: not run yet; the run waits for ArchBig, for Guardian holds only a part of those 316 mods.
+
+Fresh judges that saw only the pictures, four rounds (`scratch/old-scope/judge/` of agent storage on Guardian). Legibility: long text
+"reads calmly and sharply"; "the amber does not tire the eye, because long text stays off-white". Look, beside the three pictures
+of C: 4 of 10 for the first build, 6 of 10 for each later one. The first mark moved the housing out of the window and gave it weight,
+screws, black keys, amber words and the calm bars. What the last judge still misses: scan lines (out on purpose), a wider and rougher
+housing, and the blue, green and white signs of the game's own orders and lists.
+
+Faults that only the running game showed, in 0.1.0 and 0.2.0, each repaired:
 
 | fault seen in the pictures | cause | repair |
 |---|---|---|
-| a window let the scene behind it show through | the face colour of the home had alpha 235 of 255 | the home's `face` is opaque (255) |
-| long streaks and one mottled square on each large window | one draw of the face with picture coordinates over 1 does not repeat the picture, though the picture was set to repeat (read live: `wrapMode` = Repeat) | the reach draws the face tile by tile with coordinates inside 0 to 1; row `the_face_is_drawn_as_tiles_inside_the_picture` |
-| the frame's band under the content of tight windows (inspect pane, work and assign tabs, architect tab) | those windows have a margin of 0 px or 6 px, under the 13 px that the band and its inner line take | the reach reads the window's margin; a tight window gets the face and a thin line; row `windows_with_room_get_the_frame_and_tight_windows_get_the_line` (read live at 6:07 PM PST: the options window drew 585 frames and 0 lines; the inspect pane, the architect, work and assign tabs drew 0 frames and 148, 222, 139 and 159 lines) |
+| a window let the scene behind it show through | the face colour had alpha 235 of 255 | the home's `face` is opaque |
+| long streaks on each large window | a draw with picture coordinates over 1 does not repeat the picture on this engine | every draw stays inside 0 to 1 (row `the_face_is_drawn_inside_the_picture`) |
+| the frame's band under the content of tight windows | those windows have a margin of 0 px or 6 px | the reach reads the window's margin; a tight window gets the thin frame (row `windows_with_room_get_the_frame_and_tight_windows_get_the_line`) |
+| white text and grey scroll bars, though each style held the skin | the engine reads no style (section above) | `SkinOnWaylith.cs` |
+| a slider with no rail | `Widgets.DrawAtlas` shows only the upper and the lower quarter of a 32 px picture at 8 px height | the rail is painted in those quarters |
+| a category of the architect with nothing to build in it was lost in the dark | the game draws it at alpha 26 of 255 | the home's `off` is 130 |
+| the amber line jumped one pixel beside a corner | pieces that were not whole pixels long at scale 0.75 | `WholePixels` |
+| the housing of the inspect pane covered the first order and the top of the bottom bar | 20 px of metal where the game leaves 14, and a bar that was drawn before | the orders start 10 px further right; the housing ends at the bar |
+| the plate behind the clock was not drawn | its height was forgotten in the engine's layout pass | the height stands until the next one |
+| the history graph stayed grey-blue | the patch sat on a call that the history tab does not make | the patch sits on `DrawCurveMeasures` |
 
-The pictures are in `D:\ClaudeWork\rimmandrake\art\jawa-interface-2026-12-31\live\` on Guardian and on Archmagi, with
-the readings of judges that did not make them (`judge_live.md` on the pictures before the tight-window repair,
-`judge_live_tight_windows.md` on the four tight windows after it: no fault of the skin). The judges' open points are in
-the list "What the skin cannot reach" above: the quiet button, the close X, the developer windows, and dim grey text
-of the game itself (a category that the game greys out, such as "Ship").
+Pictures: `D:\ClaudeWork\rimmandrake\art\jawa-interface-2026-12-31\final\look.html` on Guardian and on Archmagi, before and after.
+The pictures of 0.1.0 are in the folder `live` beside it.
 
-Not measured: a fractional interface scale (a seam between face tiles is possible there); the bills window and the
-trade window; a game with the full mod list.
+## Where he meets the look
 
-## What is built in this line, and what waits for his pick
+The Menu Shell is in each list of a game that he walks, with no staging. HanSolo's `harness/menu_shell.sh` puts main's build into the
+game and names it in the list, at each deploy of a run and at the start of each walk; a headless game gets nothing. The list step is
+`every_list_mods.py walk`. Off: `RM_MENU_SHELL=0`. Tests: `harness/selftest_menu_shell.py` and `selftest_every_list_mods.py`.
 
-Built (the part that all three looks share): the home, its C# reader and its Python reader with checks, the reach (15
-game fields, the window frame prefix with the tight-window rule, one Mod Setting), a first frame and face in the helm
-material, the live proof with pictures, the deletion of RustChrome.
+## The paintings
 
-Waits for his pick: the final frame, face, plate and lamp pictures; the pictures for the quiet button (`Widgets.ButtonSubtleAtlas`), tabs, check
-boxes, radio buttons, tooltips and sliders; a thin frame for tight windows; a brighter close X; the values of the home; the parts of the MenuCraft kit (our design `~/hansolo/concepts/MenuCraft/DESIGN.md`) that draw the look's own shapes; the main menu
-title; whether a font is worth a Unity build.
+Codex painted the materials: the metal of the housing (taken from the picture that he picked), the dark glass, the key, the screws
+and the loose wires. `_artsrc/cut_old_scope.py` cuts them to `_artsrc/old_scope/`; `_artsrc/gen_skin.py` makes each picture from them
+with the colours of the home. After a change of a colour run `gen_skin.py`, then `skin_home.py sync`, then `skin_home.py check`.
 
 ## The deleted RustChrome
 

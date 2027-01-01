@@ -170,6 +170,30 @@ def biome_lists():
           E.holds_biome(os.path.join(REPO, "src", "RimMandrake", "Greentide")) and not E.holds_biome(src))
 
 
+def walk_lists():
+    """The look of the interface is in each list that he walks, in front of our mods, and in no other list."""
+    skin = "mandrake.rut.menushell"
+    with tempfile.TemporaryDirectory() as d:
+        game, cfg = os.path.join(d, "game"), os.path.join(d, "ModsConfig.xml")
+        walk = ["brrainz.harmony", "ludeon.rimworld", "ludeon.rimworld.odyssey", "mandrake.rm.flowworks", "mandrake.rm.greentide"]
+        listing(cfg, walk)
+        ok, said = E.ensure_walk(cfg, game)
+        check("a game without the Menu Shell: the list stays, and the line says what he misses",
+              not ok and "plain windows" in said and active(cfg) == walk, (ok, said, active(cfg)))
+        mod(os.path.join(game, "Mods"), "MenuShell", skin)
+        r = subprocess.run([sys.executable, os.path.join(HERE, "every_list_mods.py"), "walk", cfg, game], capture_output=True, text=True)
+        check("a walk's list gets the look in front of our first mod", r.returncode == 0 and active(cfg) == walk[:3] + [skin] + walk[3:],
+              (r.stdout + r.stderr, active(cfg)))
+        before = os.stat(cfg).st_mtime_ns
+        check("...and a second start writes nothing", E.ensure_walk(cfg, game) == (True, "") and os.stat(cfg).st_mtime_ns == before)
+        listing(cfg, ["ludeon.rimworld"])
+        ok, said = E.ensure_walk(cfg, game)
+        check("a list without Harmony stays", ok and active(cfg) == ["ludeon.rimworld"], said)
+        listing(cfg, walk)
+        E.ensure(cfg, game)
+        check("a list that is not a walk does not get the look", skin not in active(cfg), active(cfg))
+
+
 def main():
     south = E.SOUTH
     # the mod itself
@@ -282,6 +306,7 @@ def main():
         check("modcheck compose_test_list drops retired mods to match launch",
               "nals.facialanimation" not in active(cfg) and south in active(cfg) and toy in active(cfg), active(cfg))
     biome_lists()
+    walk_lists()
     launch = open(os.path.join(HERE, "game_instance.py"), encoding="utf-8").read()
     body = launch[launch.index("\ndef launch("):launch.index("\ndef launch_stamp(")]
     check("each start of game_instance.launch (ArchBig, a named game, a game on another machine) passes that step",

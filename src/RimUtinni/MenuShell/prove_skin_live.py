@@ -22,6 +22,7 @@ import time
 sys.path.insert(0, os.path.join("..", "..", "RimMandrake", "Utils"))
 
 ROWS = []
+PATCHES = 27       # the patch classes of Source/SkinPatches.cs and Source/SkinOnWaylith.cs
 
 
 def row(row_name, result, **ev):
@@ -88,8 +89,10 @@ def main():
     else:
         ok = kv.get("problem") == "none" and kv.get("source") != "NONE" and kv.get("skipped") == "0" and kv.get("now_skin") == kv.get("fields") != "0"
         row("home_read_and_every_field_holds_the_skin", "PASS" if ok else "FAIL", **kv)
-        row("window_prefix_patched", "PASS" if kv.get("patched") == "1" and kv.get("patch_failures") == "0" and kv.get("frame") != "-" else "FAIL",
-            patched=kv.get("patched"), frame=kv.get("frame"))
+        row("every_window_patch_is_on", "PASS" if int(kv.get("patched", "0")) >= PATCHES and kv.get("patch_failures") == "0" and kv.get("frame") != "-" else "FAIL",
+            patched=kv.get("patched"), wanted=PATCHES, frame=kv.get("frame"))
+        row("every_glow_picture_is_mixed", "PASS" if int(kv.get("mixed", "0")) > 0 and kv.get("unmixed") == "0" else "FAIL",
+            mixed=kv.get("mixed"), unmixed=kv.get("unmixed"), glow=kv.get("glow"))
     shot("menu")
     before = int(kv.get("windows_drawn", "0")) if kv else 0
     roomy_deltas = {}
@@ -99,7 +102,7 @@ def main():
         p0, t0 = proof("read") if name == "options" else (None, "")
         w = call("rimworld/open_window_by_type", windowType=wtype)
         shot(name)
-        p1, t1 = proof("read") if name == "options" else (None, "")
+        p1, t1 = proof("click") if name == "options" else (None, "")      # the window is open: its housing is in the list
         call("rimworld/close_window", windowType=wtype)
         if not (isinstance(w, dict) and w.get("success")):
             row("open_" + name, "UNMEASURED", cause=str(w)[:200])
@@ -109,7 +112,10 @@ def main():
     for mod in a.settings:
         w = call("rimworld/open_mod_settings", modId=mod)
         shot("settings_" + re.sub(r"\W+", "_", mod))
-        call("jawa/window_list_close", action="close", closeAll=True)
+        for o in call("jawa/window_list_close", action="list").get("windows") or []:    # a mod may open a window of its own class
+            kind = str(o.get("type") or o.get("typeName") or "").split(".")[-1]
+            if kind and "Immediate" not in kind and "MainTab" not in kind and "EditWindow" not in kind:
+                call("jawa/window_list_close", action="close", typeName=kind, closeAll=True)
         if not (isinstance(w, dict) and w.get("success")):
             row("open_settings_" + mod, "UNMEASURED", cause=str(w)[:200])
     kv2, text2 = proof("read")
@@ -117,12 +123,22 @@ def main():
         drawn = int(kv2.get("windows_drawn", "0")) - before
         row("the_prefix_drew_the_ground_of_open_windows", "PASS" if drawn > 0 else "FAIL", windows_drawn_since_start_of_run=drawn)
         # Danger guarded: a face drawn with a picture coordinate over 1 shows its edge pixels as streaks over each
-        # window (seen 2026-12-31). The reach draws whole tiles, so no coordinate may pass 1.
-        tiles, top = int(kv2.get("face_tiles", "0")), float(kv2.get("face_coord_max", "9"))
-        row("the_face_is_drawn_as_tiles_inside_the_picture", "PASS" if tiles >= 1 and top <= 1.0005 else "FAIL", face_tiles=tiles, face_coord_max=top)
+        # window (seen 2026-12-31). 0 means that no face was drawn.
+        top = float(kv2.get("face_coord_max", "9"))
+        # Danger guarded: RimWorld 1.7 draws scrollbars and text fields as grey boxes and never reads a GUI style, so a
+        # style that "holds" the skin shows nothing (seen 2026-12-31). These count bars and fields that were drawn.
+        if kv2.get("engine") == "waylith":
+            bars, fields = int(kv2.get("bars", "0")), int(kv2.get("text_fields", "0"))
+            row("scrollbars_and_text_fields_are_drawn", "PASS" if bars > 0 and fields > 0 else "FAIL", bars=bars, text_fields=fields)
+        # Danger guarded: the housing outside a window is a layer of the engine's window list; a layer that stays in that list
+        # takes the clicks meant for what lies under it. "cleared" counts the layers that the click step took out.
+        if kv2.get("engine") == "waylith":
+            row("housings_are_drawn_and_take_no_click", "PASS" if int(kv2.get("housings", "0")) > 0 and kv2.get("layered") == "True"
+                and int(kv2.get("cleared", "0")) > 0 else "FAIL", housings=kv2.get("housings"), layered=kv2.get("layered"), cleared=kv2.get("cleared"))
+        row("the_face_is_drawn_inside_the_picture", "PASS" if 0 < top <= 1.0005 else "FAIL", face_coord_max=top)
     else:
         missing_proof("the_prefix_drew_the_ground_of_open_windows", text2)
-        missing_proof("the_face_is_drawn_as_tiles_inside_the_picture", text2)
+        missing_proof("the_face_is_drawn_inside_the_picture", text2)
     if not a.no_map:
         g = call("rimworld/start_debug_game_ready", readiness="visual", timeoutMs=300000)
         if not (isinstance(g, dict) and g.get("success")):

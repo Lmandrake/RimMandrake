@@ -278,7 +278,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 ### Every interface is of one cloth: the old scope
 
 - Give every window, page, button and settings screen of ours the look "the old scope" (amber lines of light on dark glass, in a grimy housing), and take each colour and picture from the one skin file. Full text: `design/specs/2026-12-31-jawa-interface/one_skin.md` §The law for every window of the whole game.
-- Enforcement: none yet, the run RIMMANDRAKE_PAINT_THE_JAWA_INTERFACE_AS_THE_OLD_SCOPE writes the check.
+- Enforced by: `src/RimMandrake/Utils/interface_colour_check.py` (run by `./publish` on the changed files).
 
 ### If it flies in the fiction, it flies in the game
 

@@ -9,28 +9,28 @@
   Aurebesh is unreadable as UI). Vertical-slice key set only (spec §2).
 -->
 <RimThemes>
-  <description>The helm of the Utinni: worn grey-green ship metal, thin white lines and an amber glow over a dark ground. Old and worn, not rusted.</description>
+  <description>The old scope of the Utinni: lines of amber light on dark glass, in a grimy housing with loose wires. Old and worn, not rusted.</description>
   <category>future</category>
   <menuAlignment>right</menuAlignment>
   <windowsShadow>false</windowsShadow>
 
   <!-- grounds -->
-  <Widgets.WindowBGFillColor>(18,21,26,255)</Widgets.WindowBGFillColor>
-  <Widgets.WindowBGBorderColor>(150,160,175)</Widgets.WindowBGBorderColor>
+  <Widgets.WindowBGFillColor>(19,15,8,255)</Widgets.WindowBGFillColor>
+  <Widgets.WindowBGBorderColor>(158,106,36)</Widgets.WindowBGBorderColor>
 
   <!-- menu section panels -->
-  <Widgets.MenuSectionBGFillColor>(30,35,33,235)</Widgets.MenuSectionBGFillColor>
-  <Widgets.MenuSectionBGBorderColor>(150,160,175)</Widgets.MenuSectionBGBorderColor>
+  <Widgets.MenuSectionBGFillColor>(25,17,7,235)</Widgets.MenuSectionBGFillColor>
+  <Widgets.MenuSectionBGBorderColor>(158,106,36)</Widgets.MenuSectionBGBorderColor>
 
   <!-- selectable options -->
-  <Widgets.OptionUnselectedBGFillColor>(30,35,33,235)</Widgets.OptionUnselectedBGFillColor>
-  <Widgets.OptionSelectedBGFillColor>(64,71,68,235)</Widgets.OptionSelectedBGFillColor>
+  <Widgets.OptionUnselectedBGFillColor>(25,17,7,235)</Widgets.OptionUnselectedBGFillColor>
+  <Widgets.OptionSelectedBGFillColor>(86,56,15,240)</Widgets.OptionSelectedBGFillColor>
   <Widgets.optionTextActiveColor>(222,214,200)</Widgets.optionTextActiveColor>
 
   <!-- mouseover / active accent (brass) -->
-  <GenUI.MouseoverColor>(150,104,44)</GenUI.MouseoverColor>
-  <FloatMenuOption.ColorBGActive>(24,28,32,215)</FloatMenuOption.ColorBGActive>
-  <FloatMenuOption.ColorBGActiveMouseover>(92,82,52,225)</FloatMenuOption.ColorBGActiveMouseover>
+  <GenUI.MouseoverColor>(255,200,110)</GenUI.MouseoverColor>
+  <FloatMenuOption.ColorBGActive>(20,14,6,245)</FloatMenuOption.ColorBGActive>
+  <FloatMenuOption.ColorBGActiveMouseover>(92,60,16,245)</FloatMenuOption.ColorBGActiveMouseover>
 
   <!-- default text (bone) -->
   <textColorGray>(0.87,0.84,0.78)</textColorGray>

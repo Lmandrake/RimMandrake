@@ -1,0 +1,1 @@
+A proof that changes the interface scale inside a running game makes false faults: the game keeps the sizes it measured for the column heads of the Work tab, so their last letters are cut until a restart. Two picture judges called that a must-fix of the skin. Take the pictures of each scale in a game that started at that scale, or tell the judge.

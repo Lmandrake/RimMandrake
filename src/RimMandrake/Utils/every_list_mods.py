@@ -20,8 +20,13 @@ EVERY is the one list. Who reads it, so that a new list has it with nothing to r
 User card, 2026-12-23, on when the ten old face mods leave: "Now". A list that a run copies from a savegame or from an old
 backup still names them, so the launch is where they are kept out. A save that names an absent mod only warns at load.
 
+The user, 2026-12-31, on the look of the interface: "we need to capture this for all other UI's we're developing in the game, for the
+whole game, so it's all of one cloth." WALK is the mod that brings that look. A list of a game that he walks gets it at the run's
+deploy and at the start of the walk (HanSolo harness/menu_shell.sh, which brings main's build with it); no other list does.
+
     python3 src/RimMandrake/Utils/every_list_mods.py ensure <ModsConfig.xml> <game folder>    exit 0 it is there or was added,
                                                                                             1 it could not be added
+    python3 src/RimMandrake/Utils/every_list_mods.py walk <ModsConfig.xml> <game folder>      the same for the WALK mods
 """
 import functools
 import glob
@@ -36,6 +41,7 @@ SOUTH = "mandrake.rm.southdrawsfront"
 EVERY = {SOUTH: "SouthDrawsFront"}          # packageId -> its folder in the game's Mods
 HUGE = "mandrake.rm.hugethings"
 BIOME = {HUGE: "HugeThings"}                # the same, for a list that loads a biome of ours
+WALK = {"mandrake.rut.menushell": "MenuShell"}      # the same, for a list of a game that he walks
 ADDED = {**EVERY, **BIOME}                  # what the launch may add: a list or a save from before it came still stands
 HARMONY = "brrainz.harmony"                 # each of them patches with Harmony
 OURS = "mandrake."
@@ -255,13 +261,47 @@ def _add_missing(config, install_dir, books=None, source=None):
         return False, "; the mods of every list COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)
 
 
+def ensure_walk(config, install_dir, books=None):
+    """Name each WALK mod in the list, in front of our first mod -> (ok, text); text is "" when nothing changed. A list without
+    Harmony and a mod that is not in the game change nothing. Never raises: no walk waits for a look."""
+    try:
+        with open(config, "rb") as f:
+            raw = f.read()
+        text = raw.decode("utf-8-sig")
+        block = re.search(r"<activeMods>(.*?)</activeMods>", text, re.S)
+        if not block:
+            return False, "; the look of the interface COULD NOT LOOK (%s has no activeMods)" % config
+        body, said = block.group(1), ""
+        for pid, folder in WALK.items():
+            spots = [m for m in re.finditer(r"<!--.*?-->|<li>\s*([^<\s]+)\s*</li>", body, re.S) if m.group(1)]
+            active = [m.group(1) for m in spots]
+            if pid in map(_norm, active):
+                continue
+            if HARMONY not in map(_norm, active):
+                return True, "; %s not added: the list has no Harmony" % pid
+            if _package_id(os.path.join(install_dir, "Mods", folder)) != pid:
+                return False, "; %s NOT INSTALLED in %s, so he sees the plain windows of the game" % (pid, os.path.join(install_dir, "Mods"))
+            at = spots[_place(active, pid) - 1].end()
+            body = body[:at] + "\n    <li>%s</li>" % pid + body[at:]
+            said += "; added %s to the list" % pid
+        if said:
+            _write(config, raw, text[:block.start(1)] + body + text[block.end(1):], books)
+        return True, said
+    except Exception as e:      # noqa: BLE001
+        return False, "; the look of the interface COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("act", choices=["ensure"])
+    ap.add_argument("act", choices=["ensure", "walk"])
     ap.add_argument("config", help="the ModsConfig.xml of the coming load")
     ap.add_argument("game", help="that game's folder (holds Mods)")
     a = ap.parse_args()
+    if a.act == "walk":
+        ok, said = ensure_walk(a.config, a.game)
+        print("list: " + (said[2:] if said else "holds %s" % ", ".join(WALK)))
+        return 0 if ok else 1
     ok, said = ensure(a.config, a.game)
     print("list: " + (said[2:] if said else "holds %s, and Huge Things when it holds a biome" % ", ".join(EVERY)))
     return 0 if ok else 1

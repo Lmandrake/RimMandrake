@@ -35,6 +35,14 @@ THEME_TEXTURE_FILES = {
     "Verse.Widgets.ButtonBGAtlasClick": "Widgets.ButtonBGAtlasClick.png",
     "Verse.Command.BGTex": "Command.BGTex.png",
 }
+# The pairs of text colour and ground that a window shows, and the least contrast of each (WCAG 2: 7 is the strict bar
+# for small text, 4.5 the bar for text). Danger guarded: amber on dark glass that reads well in a picture and tires the
+# eye over a whole game.
+CONTRAST = [(text, ground, 7.0) for text in ("ink", "quiet", "link", "linkOver", "bad", "good") for ground in ("face", "plate", "menuRow")]
+CONTRAST += [("ink", "plateChosen", 7.0), ("ink", "menuRowHover", 7.0), ("quiet", "plateChosen", 3.5), ("inkOnLit", "litTop", 7.0), ("inkOnLit", "litBottom", 7.0)]
+CONTRAST += [("heading", "face", 7.0), ("key", "plate", 7.0), ("researchLockedInk", "researchLocked", 5.5), ("quiet", "labelPlate", 5.5)] + [("ink", bar, 5.5) for bar in ("barCalm", "researchDone", "researchNow")]
+# strong to weak: long text, then what matters, then what rests
+STRENGTHS = ("ink", "accent", "line", "lineDim")
 
 
 class SkinError(Exception):
@@ -54,6 +62,23 @@ def parse_colour(text):
     return tuple(int(n) if n == int(n) else n for n in nums)
 
 
+def luminance(c):
+    f = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in (x / 255.0 for x in c[:3])]
+    return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]
+
+
+def contrast(a, b):
+    """The WCAG 2 contrast of two colours, 1 to 21."""
+    hi, lo = sorted((luminance(a), luminance(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def over(top, under):
+    """`top` with its own alpha, laid over the opaque colour `under`."""
+    a = (top[3] if len(top) == 4 else 255) / 255.0
+    return tuple(t * a + u * (1 - a) for t, u in zip(top[:3], under[:3]))
+
+
 def read(mod_dir=HERE):
     """{'name', 'colours': {name: (r,g,b[,a])}, 'textures': {name: path}, 'numbers': {name: float},
     'game': [{'field', 'colour'|'texture'|'solid'}]}. Raises SkinError on a file that the game would refuse."""
@@ -66,7 +91,7 @@ def read(mod_dir=HERE):
         raise SkinError("%s is not XML: %s" % (path, e))
     if root.tag != "Skin":
         raise SkinError("the root element is %r, not Skin" % root.tag)
-    home = {"name": (root.findtext("name") or "").strip(), "colours": {}, "textures": {}, "numbers": {}, "game": []}
+    home = {"name": (root.findtext("name") or "").strip(), "colours": {}, "textures": {}, "glows": {}, "numbers": {}, "game": []}
     for el in root.find("colours") if root.find("colours") is not None else []:
         try:
             home["colours"][el.tag] = parse_colour(el.text)
@@ -74,6 +99,8 @@ def read(mod_dir=HERE):
             raise SkinError("colour <%s>: %s" % (el.tag, e))
     for el in root.find("textures") if root.find("textures") is not None else []:
         home["textures"][el.tag] = (el.text or "").strip()
+        if el.get("glow"):
+            home["glows"][el.tag] = el.get("glow").strip()
     for el in root.find("numbers") if root.find("numbers") is not None else []:
         try:
             home["numbers"][el.tag] = float(el.text)
@@ -99,6 +126,76 @@ def _texture_file(mod_dir, content_path):
     return os.path.join(mod_dir, "Textures", *content_path.split("/")) + ".png"
 
 
+def check_colours(colours):
+    """Faults of legibility: a text colour too near its ground, or the strengths of amber out of their order."""
+    bad = []
+    ground = colours.get("face")
+    for text, under, least in CONTRAST:
+        if text not in colours or under not in colours or ground is None:
+            bad.append("contrast of %s on %s: the home does not name both" % (text, under))
+            continue
+        got = contrast(colours[text], over(colours[under], ground))
+        if got < least:
+            bad.append("contrast of %s on %s is %.1f, under %.1f: the text is hard to read" % (text, under, got, least))
+    light = [(n, luminance(colours[n])) for n in STRENGTHS if n in colours]
+    for (a, la), (b, lb) in zip(light, light[1:]):
+        if la <= lb:
+            bad.append("the light of %s is not stronger than that of %s: what rests would outshine what matters" % (a, b))
+    if ground is not None and len(ground) == 4 and ground[3] != 255:
+        bad.append("face is not opaque: the scene would show through each window")
+    return bad
+
+
+def check_pictures(mod_dir, home):
+    """Faults of the pictures: one is missing, a glow twin has another size, or the frame does not fit a window."""
+    from PIL import Image
+    bad, size = [], {}
+    for name, content_path in sorted(home["textures"].items()):
+        p = _texture_file(mod_dir, content_path)
+        if not os.path.isfile(p):
+            bad.append("texture %s: no picture at Textures/%s.png" % (name, content_path))
+            continue
+        with Image.open(p) as im:
+            size[name] = im.size
+        glow = home["glows"].get(name)
+        if glow and not os.path.isfile(_texture_file(mod_dir, glow)):
+            bad.append("texture %s: no glow picture at Textures/%s.png" % (name, glow))
+        elif glow:
+            with Image.open(_texture_file(mod_dir, glow)) as im:
+                if im.size != size[name]:
+                    bad.append("texture %s is %dx%d and its glow picture %dx%d: the two cannot be mixed" % ((name,) + size[name] + im.size))
+    num = home["numbers"]
+    corner, depth = num.get("windowFrameCorner", 0), num.get("windowFrameDepth", 0)
+    if depth > 18 or depth > corner:
+        bad.append("windowFrameDepth is %g: over 18 px (Window.Margin) or over the corner, the frame covers a window's content" % depth)
+    if "windowCorners" in size:
+        for p in [_texture_file(mod_dir, home["textures"]["windowCorners"])] + (
+                [_texture_file(mod_dir, home["glows"]["windowCorners"])] if "windowCorners" in home["glows"] else []):
+            if not os.path.isfile(p):
+                continue
+            im = Image.open(p).convert("RGBA")
+            if im.size != (corner * 4, corner * 4):
+                bad.append("windowCorners is %dx%d: four corners of %g px at two picture pixels each are %gx%g" % (im.size + (corner, corner * 4, corner * 4)))
+                continue
+            alpha = im.getchannel("A")
+            inside = alpha.crop((int(depth * 2), int(depth * 2), int(corner * 4 - depth * 2), int(corner * 4 - depth * 2)))
+            if inside.getextrema()[1] >= 128:
+                bad.append("windowCorners paints over the content area of a window (inside %g px)" % depth)
+            band = next((i for i in range(im.width) if alpha.getpixel((i, im.height // 2)) < 200), im.width) / 2.0
+            if num.get("windowFaceInset", 0) >= band:
+                bad.append("windowFaceInset %g is not under the frame's %g px band: the map would show between them" % (num.get("windowFaceInset", 0), band))
+    for name, flat in (("windowEdgeH", 1), ("windowEdgeV", 0)):
+        if name in size and size[name][flat] != depth * 4:
+            bad.append("%s is %dx%d: its two edges side by side are %g px deep" % ((name,) + size[name] + (depth * 4,)))
+    if "windowFace" in size and "quiet" in home["colours"]:
+        im = Image.open(_texture_file(mod_dir, home["textures"]["windowFace"])).convert("RGB")
+        top = tuple(e[1] for e in im.getextrema())
+        got = contrast(home["colours"]["quiet"], top)
+        if got < 7.0:
+            bad.append("the brightest place of the glass leaves quiet text a contrast of %.1f, under 7" % got)
+    return bad
+
+
 def check(mod_dir=HERE):
     """A list of faults; empty when the home is whole and the RimThemes copies match it."""
     try:
@@ -108,28 +205,7 @@ def check(mod_dir=HERE):
     bad = []
     if not home["game"]:
         bad.append("the home's <game> list is empty: the skin would reach nothing")
-    from PIL import Image
-    for name, content_path in sorted(home["textures"].items()):
-        p = _texture_file(mod_dir, content_path)
-        if not os.path.isfile(p):
-            bad.append("texture %s: no picture at Textures/%s.png" % (name, content_path))
-    frame = home["textures"].get("windowFrame")
-    if frame and os.path.isfile(_texture_file(mod_dir, frame)):
-        im = Image.open(_texture_file(mod_dir, frame)).convert("RGBA")
-        if im.width != im.height or im.width % 4:
-            bad.append("windowFrame is %dx%d: a 9-slice atlas is square, its side a multiple of 4" % im.size)
-        elif im.getpixel((im.width // 2, im.height // 2))[3] != 0:
-            bad.append("windowFrame has no clear middle: it would cover the window's face")
-        else:
-            # the solid band, counted from the left edge at mid height (the thin line inside it is not band)
-            band = next(i for i in range(im.width // 2 + 1) if im.getpixel((i, im.height // 2))[3] < 200)
-            if home["numbers"].get("windowFaceInset", 0) >= band:
-                bad.append("windowFaceInset %g is not under the frame's %d px band: the map would show between them"
-                           % (home["numbers"].get("windowFaceInset", 0), band))
-            if band > 18:
-                bad.append("the frame's band is %d px: over 18 px it covers a window's content (Window.Margin)" % band)
-            elif im.width > 36 and im.crop((18, 18, im.width - 18, im.height - 18)).getchannel("A").getextrema()[1] >= 200:
-                bad.append("windowFrame paints opaque pixels inside the 18 px Window.Margin content area")
+    bad += check_colours(home["colours"]) + check_pictures(mod_dir, home)
     meta_path = os.path.join(mod_dir, THEME, "meta.xml")
     if os.path.isfile(meta_path):
         meta = ET.parse(meta_path).getroot()

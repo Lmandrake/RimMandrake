@@ -1,7 +1,7 @@
 """validation.py -- modcheck suite for RimUtinni Menu Shell (mandrake.rut.menushell).
 
-Since 2026-12-31 the mod has one assembly, the reach of the interface skin (`Source/SkinReach.cs`), with one
-Mod Setting, `skinEnabled`. The home of the skin is `Textures/Skin/skin.xml`; `skin_home.py check` is its offline check
+Since 2026-12-31 the mod has one assembly, the reach of the interface skin (`Source/Skin*.cs`), with two
+Mod Settings: `skinEnabled` and how strong the glow is. The home of the skin is `Textures/Skin/skin.xml`; `skin_home.py check` is its offline check
 and the chain `skin_reach_live` its live proof (`SkinReach.Proof` through jawa/static_call).
 
 Read whole before writing this: `About/About.xml`, both `Defs/*.xml` files,
@@ -240,8 +240,10 @@ def skin_reach_live(t):
                 raise ExpectationFailed("the home was not read: %s" % text[:300])
             if kv.get("skipped") != "0" or kv.get("fields") in (None, "0") or kv.get("now_skin") != kv.get("fields"):
                 raise ExpectationFailed("not every game field holds the skin's value: %s" % text[:400])
-            if kv.get("patched") != "1" or kv.get("patch_failures") != "0" or kv.get("frame") == "-":
-                raise ExpectationFailed("the window prefix is not in place or the frame is missing: %s" % text[:300])
+            if int(kv.get("patched") or 0) < 1 or kv.get("patch_failures") != "0" or kv.get("frame") == "-":
+                raise ExpectationFailed("a patch of the skin is not in place or the frame is missing: %s" % text[:300])
+            if kv.get("unmixed") != "0" or int(kv.get("mixed") or 0) < 1:
+                raise ExpectationFailed("a picture of the skin was not mixed with its glow: %s" % text[:300])
     with t.component("the_window_prefix_draws_a_window", beyond_toggle=True):
         t.bridge_call("rimworld/open_window_by_type", windowType="RimWorld.Dialog_Options")
         kv, text = _skin_kv(t, "read")
