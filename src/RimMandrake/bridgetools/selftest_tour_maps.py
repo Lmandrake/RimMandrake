@@ -123,7 +123,7 @@ class Tour:
         elif m == 2:
             ways.append(("Back: S2", 1, 2))
         else:
-            ways.append(("Pass this mod, go to: TWO", 2, 0))
+            ways.append(("Skip this mod, go to: TWO", 2, 0))
         self.posts = ways
         return [{"from": self.at, "text": t, "px": n, "py": 1} for n, (t, _, _) in enumerate(ways)]
 

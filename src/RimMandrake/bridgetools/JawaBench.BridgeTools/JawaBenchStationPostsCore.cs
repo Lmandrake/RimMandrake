@@ -169,7 +169,7 @@ namespace JawaBench.BridgeTools
 
         /// <summary>Where "pass this mod" goes from the board of a tour's map: to the next map. Null at every other stop, and on the last map.</summary>
         internal static Way PassWay(IList<Leg> tour, int at, int i) =>
-            i != 0 || at + 1 >= tour.Count ? null : To(tour[at + 1], tour[at + 1].Stops[0], Board(tour[at + 1], "Pass this mod, go to"));
+            i != 0 || at + 1 >= tour.Count ? null : To(tour[at + 1], tour[at + 1].Stops[0], Board(tour[at + 1], "Skip this mod, go to"));
 
         // ------------------------------------------------------------------------------------------ the signs of a save, on paper
 

@@ -3,7 +3,7 @@
 
   signs-of-every-map     labels put on two maps come back on both after a save and a plain load of it.
   the-tour-is-one-round  the posts know every map: "Next" at the last station of a map leads to the first stop of the next map, the post
-                         "Pass this mod" of a board leads there too, and "Back" from there leads to the last station of the map before.
+                         "Skip this mod" of a board leads there too, and "Back" from there leads to the last station of the map before.
   a-click-changes-map    each of these three by a mouse click, and the camera stands at the sign. Needs a game that draws (--no-clicks: left out
                          and said to be UNMEASURED).
   the-others-wait        jawa/map_rest on: while the map in view runs, every creature of another map stays as it was (place, job, hunger), also
@@ -117,7 +117,7 @@ def main():
                     p = label("list")["posts"]
                     return g.call("jawa/map_info")["mapId"], p["at"]
 
-                for promise, start, text, where in (("the last station leads on", "2", "Next mod", (two, 0)), ("the board can be passed", "", "Pass this mod", (two, 0)),
+                for promise, start, text, where in (("the last station leads on", "2", "Next mod", (two, 0)), ("the board can be passed", "", "Skip this mod", (two, 0)),
                                                     ("the way back", "3", "Back", (two, 0)),
                                                     ("back over to the map before", None, "Back", (one, 2)), ("the end leads to the start", "3", "first mod", (one, 0))):
                     got = click(start, text)

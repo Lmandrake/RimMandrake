@@ -96,7 +96,7 @@ namespace JawaBench.BridgeTools
                 Is(Way(C.BackWay(tour, 1, 0)) + " " + Way(C.BackWay(tour, 1, 1)) + " " + Way(C.BackWay(tour, 0, 0)), "0:S3 'Back: S3' 1:the board 'Back: the board' none"));
             U("tour_a_board_passes_its_mod", () =>
                 Is(Way(C.PassWay(tour, 0, 0)) + " " + Way(C.PassWay(tour, 0, 1)) + " " + Way(C.PassWay(tour, 2, 0)),
-                   "1:the board 'Pass this mod, go to: GRAFFITI' none none"));
+                   "1:the board 'Skip this mod, go to: GRAFFITI' none none"));
             U("one_walk_goes_as_it_always_did", () =>
             {
                 var one = C.Tour(new[] { Leg(4, "X 1.0: THIS WALK", 1, 2) });

@@ -19,7 +19,7 @@ Offline tests: `selftest_tour_maps.py` (each promise by its name), `selftest_sta
 
 ## DOES NOT SURVIVE (not promised)
 
-- **two-mods-on-one-map.** A map has one board. A second walk on the same map gets no board and no "Pass this mod".
+- **two-mods-on-one-map.** A map has one board. A second walk on the same map gets no board and no "Skip this mod".
 - **time-limits-of-resting-people.** The clock goes on while a map rests, so a person whose job had a time limit takes a new job
   when that map comes into view.
 - **a-mod-that-acts-on-all-maps-from-the-game-itself.** A game component or a world component that changes things on a map that is not
@@ -28,7 +28,7 @@ Offline tests: `selftest_tour_maps.py` (each promise by its name), `selftest_sta
 ## PROMISES
 
 - **next-leads-from-the-last-station-of-a-mod-to-the-board-of-the-next.** Across maps; after the last mod, to the first.
-- **a-board-offers-the-next-mod.** "Pass this mod, go to: X".
+- **a-board-offers-the-next-mod.** "Skip this mod, go to: X".
 - **back-leads-the-same-way-back.**
 - **one-map-works-as-before.** A walk of one map gets the two posts that it always had.
 - **the-signs-of-every-map-come-back-with-the-save.** A file that an older companion wrote for one map is read as before.
@@ -40,5 +40,6 @@ Offline tests: `selftest_tour_maps.py` (each promise by its name), `selftest_sta
 
 ## Live reading
 
-NomadH3, 2026-12-31, 9:58 PM PST, a merged save of three walks (One Light, Jawa people, Windswept): signs, the round and the rest PASS, with
-the control (rest off: the other map changes in the same seconds). The clicks need a game that draws; read on ArchSmall with the tour.
+ArchSmall, 2027-01-01, 12:09 AM PST, `prove_tour_maps.py` on a copy of the first tour (One Light, Jawa people, Windswept): 11 readings, all PASS,
+the mouse clicks with them. The named scenes: a picture after each jump of the 14 stations showed each scene whole with its sign.
+NomadH3 (draws no picture), 2026-12-31, 9:58 PM PST: signs, the round and the rest PASS; clicks unmeasured there.
