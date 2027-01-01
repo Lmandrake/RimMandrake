@@ -38,6 +38,8 @@ namespace RimMandrake.CreatureBehaviors
         private int lastBreachTick = -99999;
         private IntVec3 lastCell = IntVec3.Invalid;
         private Sustainer rumble;
+        private int lastTravelTick = -9999;
+        private const int RumbleAfterTravel = 120;      // ticks: one cell of a slow swimmer takes less
         private float rumbleVolumeSetting = -1f;
 
         private RM_SandSwimExtension extCached;
@@ -308,6 +310,7 @@ namespace RimMandrake.CreatureBehaviors
             if (pawn.Position != lastCell)
             {
                 RecordWakeTrough(pawn, lastCell);
+                lastTravelTick = Find.TickManager.TicksGame;
             }
             lastCell = pawn.Position;
 
@@ -506,6 +509,7 @@ namespace RimMandrake.CreatureBehaviors
         private void MaintainRumble(Pawn pawn)
         {
             if (Ext.rumbleSound == null || RM_CreatureBehaviorsSettings.sandSwimRumbleVolume <= 0f
+                || Find.TickManager.TicksGame - lastTravelTick > RumbleAfterTravel      // it is the sound of sand pushed aside: a swimmer at rest makes none
                 || (RM_WeatherSenseExtension.On(pawn.Map)?.drownsRumble ?? false))
             {
                 EndRumble();

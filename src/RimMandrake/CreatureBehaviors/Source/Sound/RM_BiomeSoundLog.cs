@@ -108,6 +108,16 @@ namespace RimMandrake.CreatureBehaviors
                 + "\",\"loudness\":" + N(loudness) + ",\"wind\":" + N(wind) + ",\"nearness\":" + N(nearness) + ",\"tones\":" + N(lowPass) + "}");
         }
 
+        /// <summary>A loop that has a place on the map (a swimmer under the sand), a few times a second.</summary>
+        internal static void Moving(SoundDef def, AudioSource s, float near, float tones, float ring)
+        {
+            if (!on || lines.Count >= AtMost || !s.isPlaying) return;
+            Vector3 at = s.transform.position, ear = Find.Camera.transform.position;
+            lines.Add("{\"t\":" + N(Time.realtimeSinceStartup) + ",\"tick\":" + Find.TickManager.TicksGame + ",\"kind\":\"moving\",\"def\":\"" + def.defName + "\",\"voice\":" + s.GetInstanceID()
+                + ",\"clip\":\"" + (s.clip == null ? "" : s.clip.name.Replace("\\", "/")) + "\",\"x\":" + N(at.x) + ",\"z\":" + N(at.z) + ",\"camx\":" + N(ear.x) + ",\"camy\":" + N(ear.y) + ",\"camz\":" + N(ear.z)
+                + ",\"near\":" + N(near) + ",\"volume\":" + N(s.volume) + ",\"pitch\":" + N(s.pitch) + ",\"tones\":" + N(tones) + ",\"ring\":" + N(ring) + "}");
+        }
+
         internal static void Note(string what, string text)
         {
             if (on && lines.Count < AtMost)

@@ -27,7 +27,7 @@ namespace RimMandrake.CreatureBehaviors
             public ThingDef def;
             public RM_VoiceExtension voice;
             public readonly List<Pawn> beasts = new List<Pawn>();
-            public float next = -1f;
+            public float wait;               // parts of the mean time between two calls, which shortens as beasts come
         }
 
         private class Answer { public float at; public Kind kind; public Pawn to; public float chance; }
@@ -56,7 +56,7 @@ namespace RimMandrake.CreatureBehaviors
         private readonly List<Pawn> some = new List<Pawn>();
         private readonly List<float> someOutside = new List<float>();
         private RM_CallPace pace;
-        private float nextKinds, nextBeasts, nextGround, nextFollow, last = -1f;
+        private float lastBeasts, nextKinds, nextBeasts, nextGround, nextFollow, last = -1f;
         private bool sounding, wasHushed;
 
         // for the settings page, the log and the tests
@@ -130,7 +130,9 @@ namespace RimMandrake.CreatureBehaviors
 
         private void Beasts(float now, bool hushed)
         {
-            if (now >= nextKinds) { nextKinds = now + KindsEvery; WhoIsHere(now); }
+            float passed = Mathf.Clamp(now - lastBeasts, 0f, 1f);
+            lastBeasts = now;
+            if (now >= nextKinds) { nextKinds = now + KindsEvery; WhoIsHere(); }
             if (hushed)
             {
                 if (!wasHushed) { LastCry(); RM_BiomeSoundLog.Note("hush", ""); }
@@ -157,18 +159,20 @@ namespace RimMandrake.CreatureBehaviors
             for (int i = 0; i < kindList.Count; i++)
             {
                 Kind k = kindList[i];
-                if (k.voice.meanSeconds <= 0f || now < k.next) continue;
+                if (k.voice.meanSeconds <= 0f) continue;
                 float every = RM_BiomeSoundKernel.KindInterval(k.voice.meanSeconds, k.beasts.Count, k.voice.HourWeight(hour));
-                if (float.IsInfinity(every)) { k.next = now + 10f; continue; }
+                if (float.IsInfinity(every)) continue;
+                k.wait -= passed / every;
+                if (k.wait > 0f) continue;
                 Pawn beast = ChooseCaller(k, null);
-                if (beast == null) { k.next = now + every * 0.25f; continue; }
-                if (!pace.Take(now, false)) { k.next = now + 0.5f + 2f * (float)random.NextDouble(); continue; }
-                k.next = now + every * (0.5f + (float)random.NextDouble());
+                if (beast == null) { k.wait = 0.25f; continue; }
+                if (!pace.Take(now, false)) { k.wait = (0.5f + 2f * (float)random.NextDouble()) / every; continue; }
+                k.wait = 0.5f + (float)random.NextDouble();
                 if (Call(beast, k.voice, k.voice.call, "call")) AskForAnswer(k, beast, k.voice.answerChance, now);
             }
         }
 
-        private void WhoIsHere(float now)
+        private void WhoIsHere()
         {
             foreach (Kind k in kindList) k.beasts.Clear();
             IReadOnlyList<Pawn> all = map.mapPawns.AllPawnsSpawned;
@@ -179,7 +183,7 @@ namespace RimMandrake.CreatureBehaviors
                 if (!kinds.TryGetValue(p.def, out Kind k))
                 {
                     k = new Kind { def = p.def, voice = RM_VoiceExtension.Of(p.def) };
-                    k.next = now + (float)random.NextDouble() * Mathf.Max(5f, k.voice.meanSeconds) * 0.6f;
+                    k.wait = (float)random.NextDouble() * 0.6f;
                     kinds[p.def] = k;
                     kindList.Add(k);
                 }

@@ -313,7 +313,7 @@
           </li>
         </unseen>
         <carried>
-          <li><sound>RM_SandSwimRumble</sound><carry>4</carry></li>
+          <li><sound>RM_SandSwimRumble</sound><carry>0.6</carry></li>   <!-- it grows as the swimmer comes: that is the warning -->
           <li><sound>RM_SandSwimBreach</sound><carry>3</carry></li>
           <li><sound>RM_DrumLureBeat</sound><carry>4</carry></li>
           <li><sound>RM_DrumMaskBeat</sound><carry>1</carry></li>

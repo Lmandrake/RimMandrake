@@ -135,8 +135,8 @@
         <li>
           <def>AnimalAdult</def>
           <minAge>0.6</minAge>
-          <soundWounded>Pawn_Chicken_Wounded</soundWounded>
-          <soundDeath>Pawn_Chicken_Death</soundDeath>
+          <soundWounded>RM_Soorrak_Angry</soundWounded>
+          <soundDeath>RM_Soorrak_Angry</soundDeath>
           <soundCall>RM_Soorrak_Call</soundCall>
           <soundAngry>RM_Soorrak_Angry</soundAngry>
         </li>

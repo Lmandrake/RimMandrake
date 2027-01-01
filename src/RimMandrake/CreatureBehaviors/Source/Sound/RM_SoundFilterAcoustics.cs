@@ -136,7 +136,8 @@ namespace RimMandrake.CreatureBehaviors
             float tones = Mathf.Min(l.ownTones, form.lowPass);
             if (Mathf.Abs(l.tones.cutoffFrequency - tones) > 1f) l.tones.cutoffFrequency = tones;
             if (carry <= 0f) return;
-            Carry(l.source, form.gain);
+            float near = Carry(l.source, form.gain);
+            RM_BiomeSoundLog.Moving(l.def, l.source, near, tones, form.ring);
             if (l.ring != null) l.ring.room = RoomFor(form.ring);
         }
 

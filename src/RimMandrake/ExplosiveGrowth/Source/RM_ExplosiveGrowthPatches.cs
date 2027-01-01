@@ -256,7 +256,8 @@ namespace RimMandrake.ExplosiveGrowth
             if (!cache.TryGetValue(key, out Graphic tinted))
             {
                 Color tint = Color.Lerp(Color.white, rupture ? RuptureHue : WrongHue, h);
-                tinted = __result.GetColoredVersion(__result.Shader, __result.color * tint, __result.colorTwo * tint);
+                tinted = __result.GetColoredVersion(__result.Shader, __result.color * tint,
+                    __result is Graphic_Random ? Color.white : __result.colorTwo * tint);      // it takes no second colour, and says so in the log
                 cache[key] = tinted;
             }
             __result = tinted;

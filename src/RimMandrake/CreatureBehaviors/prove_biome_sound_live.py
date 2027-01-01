@@ -25,11 +25,11 @@ from rimbridge_client import RimBridge, RimBridgeError, resolve_endpoint  # noqa
 
 NS = "RimMandrake.CreatureBehaviors."
 SETTINGS = NS + "RM_CreatureBehaviorsSettings"
-BRIGHT = "RM_Skellick"     # a voice with high tones, which a far place takes away. The same beast in each place: what differs is the place
+BRIGHT = "RM_Kasselith"    # a voice with high tones, which a far place takes away. The same beast in each place: what differs is the place
 # a beast that the biome holds, and the ground that its liquid voice is made of
 PLACES = {
     "RM_FeverWood": dict(temp=30, rate=(3, 45), most=50, beast="RM_Chellow", sentinel="RM_Ollareth", liquid="RM_FeverWood_PoolStir", pool="RM_FeverWoodMirrorPool", limb="RM_Sekkulaath_Sentinel", wind=None),
-    "RM_Stillsand": dict(temp=45, rate=(0.5, 20), most=20, beast="RM_Soorrak", sentinel=None, liquid=None, pool=None, wind="RM_Stillsand_Wind_Open"),
+    "RM_Stillsand": dict(temp=45, rate=(0.5, 20), most=20, beast="RM_Soorrak", sentinel=None, cast=(("RM_Vekka", 1), ("RM_Qorrax", 1)), liquid=None, pool=None, wind="RM_Stillsand_Wind_Open"),
 }
 
 
@@ -106,6 +106,8 @@ def started(g):
 
 
 def new_map(g, biome, temp, size):
+    for _ in range(int(g.do("jawa/read_paths", reads='[{"of": "game", "path": "maps.Count"}]')["values"][0]["v"]) - 1):        # each map takes memory: only the first one stays
+        g.do("jawa/map_drop", mapIndex=1, notifyPlayer=False)
     home = g.do("jawa/map_info")["tile"]
     for tile in range(home + 40, home + 8000, 37):
         row = (g.do("jawa/world_tile_get", tiles=str(tile)).get("tiles") or [{}])[0]
@@ -131,12 +133,15 @@ def number(pawn):
 def hour(g, want):
     """the clock of the map jumps on to this hour of the day"""
     now = g.do("jawa/time_clock")["ticksGame"]
-    g.do("jawa/time_set_ticks", ticks=int(now + (want - g.state()["hour"]) % 24 * 2500))
+    g.do("jawa/time_set_ticks", ticks=int(now + (want - g.state()["hour"]) % 24 * 2500), timeException=True)     # a test map: nobody lives on it
+    if abs((g.state()["hour"] - want + 12) % 24 - 12) > 0.3:
+        raise RimBridgeError("the clock did not move: %s" % g.state()["hour"])
 
 
 def for_the_ear(g, biome, place, mid, out):
     """A stretch for a recording: the morning, the camera still, normal speed, nothing touched but this: in the Fever Wood a pool
-    lies beside the camera, one ollareth is added, and the sentinel rises after 32 s and is gone after 48 s."""
+    lies beside the camera, one ollareth is added, and the sentinel rises after 32 s and is gone after 48 s; in the Stillsand, where a map
+    of this size often holds only a handful of beasts, its most common swimmers are added (PLACES, cast)."""
     hour(g, 6.5)
     g.look(mid, mid)
     kept = []
@@ -152,22 +157,28 @@ def for_the_ear(g, biome, place, mid, out):
         g.do("jawa/destroy_batch", rects="%d,%d,7,7" % (mid + 11, mid - 18), categories="Building")
         g.listen(40, keep=kept)
     else:
+        for kind, n in place["cast"]:
+            pawns_of(g, kind, mid + 25, mid + 10, n)
         g.listen(8)
         g.heard()
-        g.listen(420, keep=kept)
+        g.listen(300, keep=kept)
     path = os.path.join(out, biome + ".ear.jsonl")
     with open(path, "w") as f:
         f.writelines(json.dumps(x) + "\n" for x in kept)
     print("for the ear: %s, %d lines; beasts on the map: %s" % (path, len(kept), json.dumps(g.kinds())), flush=True)
 
 
-def one_voice(g, beast, camx, camz):
-    """{clip: (loudest in dB, middle of the tones in Hz, cells off screen)} of calls of this beast, heard from there: what the engine
+def one_voice(g, mid, camx, camz):
+    """{clip: (loudest in dB, middle of the tones in Hz, cells off screen)} of calls of a beast in the middle, heard from there: what the engine
     itself gives out, read from the voice after its filters (the loss by distance comes later and is not in it)"""
-    mine, out = "#%d" % number(beast), {}
+    out = {}
     g.look(max(camx, 10), camz)
     g.listen(1.2)
     for _ in range(6):
+        beast = (pawns_of(g, BRIGHT, mid, mid) or [None])[0]       # a new one each time: it would walk away
+        if beast is None:
+            break
+        mine = "#%d" % number(beast)
         g.heard()
         if g.ask("RM_MapComponent_BiomeSound", "CallNow", number(beast), "call") != "called":
             break
@@ -180,6 +191,40 @@ def one_voice(g, beast, camx, camz):
 
 def ground(state, sound):
     return next((x for x in state["grounds"] if x["sound"] == sound), None)
+
+
+def rumbles_at_rest(lines, rest=4.0):
+    """(seconds that loops with a place sounded, seconds of them after the swimmer had stood still for so long)"""
+    total = still = 0.0
+    last = {}
+    for x in lines:
+        if x["kind"] != "moving":
+            continue
+        t, px, pz, since = last.get(x["voice"], (x["t"], x["x"], x["z"], x["t"]))
+        step = x["t"] - t
+        if step > 1 or abs(x["x"] - px) + abs(x["z"] - pz) > 0.05:
+            since = x["t"]
+        if 0 < step <= 1:
+            total += step
+            still += step * (x["t"] - since > rest)
+        last[x["voice"]] = (x["t"], x["x"], x["z"], since)
+    return total, still
+
+
+def swimmers(g, row, mid):
+    """a swimmer under the sand is heard while it travels, and not when it lies still"""
+    g.do("jawa/weather_set", weather="Clear", lockWeather=True)       # a gale drowns the rumble
+    g.speed("Superfast")
+    time.sleep(6)                  # wait-for: the gale has gone
+    for kind in ("RM_Vekka", "RM_Qorrax"):
+        pawns_of(g, kind, mid + 15, mid + 15, 3)
+    g.look(mid, mid)
+    g.listen(5)
+    g.heard()
+    total, still = rumbles_at_rest(g.listen(90))
+    row("only-a-moving-swimmer", "the rumble of 6 more swimmers sounded for %.0f s in 90 s; %.0f s of it from one that lay still" % (total, still),
+        None if total < 1 else still < 0.05 * total)
+    g.do("jawa/weather_set", unlock=True)
 
 
 def winds(g, row, mid):
@@ -285,9 +330,10 @@ def switches_and_crowd(g, row, place, mid):
         g.heard()
         off = [x for x in g.listen(25) if x["kind"] in ("call", "answer", "alarm")]
         g.setting("biomeAcousticsEnabled", "false")
-        plain = one_call(g, herd[-1], mid - 110, mid)
+        g.do("jawa/set_terrain", x=mid - 12, z=mid - 12, width=25, height=25, terrainDef="Soil")      # no hunter comes up through it
+        plain = one_call(g, mid, mid - 110)
         g.setting("biomeAcousticsEnabled", "true")
-        placed = one_call(g, herd[-1], mid - 110, mid)
+        placed = one_call(g, mid, mid - 110)
     finally:
         g.setting("biomeCreaturesEnabled", "true")
         g.setting("biomeAcousticsEnabled", "true")
@@ -296,13 +342,21 @@ def switches_and_crowd(g, row, place, mid):
         None if not plain or not placed else not off and plain["tones"] > 19999 and plain["ring"] == 0 and placed["tones"] < 5000 and placed["ring"] > 0.1)
 
 
-def one_call(g, beast, camx, camz):
-    mine = "#%d" % number(beast)
-    g.look(max(camx, 10), camz)
+def one_call(g, mid, camx):
+    """the record of one call of a new beast in the middle, heard from there; None when no beast would call"""
+    g.look(max(camx, 10), mid)
     g.listen(1.2)
-    g.heard()
-    g.ask("RM_MapComponent_BiomeSound", "CallNow", number(beast), "call")
-    return next((x for x in g.listen(1.5) if x["kind"] == "call" and x["who"].endswith(mine)), None)
+    for _ in range(4):
+        beast = (pawns_of(g, BRIGHT, mid, mid) or [None])[0]       # a new one each time: the herd fights, flees and is eaten
+        if beast is None:
+            return None
+        mine = "#%d" % number(beast)
+        g.heard()
+        if g.ask("RM_MapComponent_BiomeSound", "CallNow", number(beast), "call") == "called":
+            got = next((x for x in g.listen(1.5) if x["kind"] == "call" and x["who"].endswith(mine)), None)
+            if got:
+                return got
+    return None
 
 
 def main():
@@ -364,11 +418,11 @@ def main():
         row("cost-is-small", "%.4f ms a frame in the mean, %d frames" % (after["msPerFrame"], after["frames"]), after["msPerFrame"] < 0.1)
 
         # ---- one beast, near and far: what the engine itself gives out ----
+        hour(g, 9)             # a beast that sleeps does not call
         g.do("jawa/set_terrain", x=mid - 12, z=mid - 12, width=25, height=25, terrainDef="Soil")      # no hunter comes up through it
-        bright = (pawns_of(g, BRIGHT, mid, mid) or [None])[0]
-        if bright:
-            near, far = one_voice(g, bright, mid, mid), one_voice(g, bright, mid - 110, mid)
-            pairs = [(n, f) for clip, n in near.items() for c, f in far.items() if c == clip]
+        near, far = one_voice(g, mid, mid, mid), one_voice(g, mid, mid - 110, mid)
+        if near:
+            pairs = [(n, f) for clip, n in near.items() for c, f in far.items() if c == clip and f[2] > 45]
             if pairs:
                 n, f = pairs[0]
                 row("the-engine-obeys", "%s, one clip: near %.1f dB, middle of the tones %.0f Hz; %.0f cells off screen %.1f dB, %.0f Hz" % (
@@ -376,7 +430,7 @@ def main():
             else:
                 row("the-engine-obeys", "no clip was heard both near and far: near %s, far %s" % (near, far), None)
         else:
-            row("the-engine-obeys", "no %s could be put on the map" % BRIGHT, None)
+            row("the-engine-obeys", "no %s could be heard on the map" % BRIGHT, None)
         beast = (pawns_of(g, place["beast"], mid, mid) or [None])[0]
         if beast:
             # ---- the caller is gone: its voice goes with it ----
@@ -393,6 +447,7 @@ def main():
             row("a-dead-caller-is-silent", "no %s could be put on the map" % place["beast"], None)
         if place["wind"]:
             winds(g, row, mid)
+            swimmers(g, row, mid)
         else:
             g.look(mid, mid)
             g.listen(2)

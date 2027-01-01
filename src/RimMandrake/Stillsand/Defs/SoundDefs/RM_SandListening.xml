@@ -29,13 +29,14 @@
     <defName>RM_SandSwimRumble</defName>
     <context>MapOnly</context>
     <sustain>True</sustain>
+    <sustainFadeoutTime>1</sustainFadeoutTime>
     <maxVoices>3</maxVoices>
     <priorityMode>PrioritizeNearest</priorityMode>
     <subSounds>
       <li>
         <muteWhenPaused>True</muteWhenPaused>
         <grains><li Class="AudioGrain_Clip"><clipPath>Electricity/GeothermalPlant/Run/GeothermalPlantRun_Loop1a</clipPath></li></grains>
-        <volumeRange>60</volumeRange>
+        <volumeRange>34</volumeRange>   <!-- under the cries of the beasts: at 60, three swimmers in view were louder than everything else (read in a game 2026-12-31) -->
         <pitchRange>0.9~1.05</pitchRange>
         <distRange>15~80</distRange>   <!-- 0.1.3: the listener is the camera, up to 60 cells above the sand; at 45 the landing's pass was all but silent -->
         <sustainLoop>True</sustainLoop>

@@ -177,6 +177,20 @@ def beds(log, start, seconds, loops, bed):
     return out
 
 
+def moving(log, start, seconds):
+    """{voice and pass: its lines}: one pass ends where a voice says nothing for a second"""
+    out, last = {}, {}
+    for x in log:
+        if x["kind"] != "moving" or not start <= x["t"] < start + seconds:
+            continue
+        key = (x["voice"], x["def"])
+        if key not in last or x["t"] - last[key][1] > 1.0:
+            last[key] = [x["t"], x["t"]]
+        last[key][1] = x["t"]
+        out.setdefault("%s %s %.2f" % (x["def"], x["voice"], last[key][0]), []).append(x)
+    return out
+
+
 def render(log, start, seconds, clips, loops, bed, place, engine, np):
     out, lines = np.zeros((int(seconds * RATE), 2), np.float32), []
     for name, points in sorted(beds(log, start, seconds, loops, bed).items()):
@@ -189,6 +203,17 @@ def render(log, start, seconds, clips, loops, bed, place, engine, np):
         x = read_clip(path, np, mono=False)
         out += np.resize(x, out.shape) * loud[:, None]
         lines.append("  all the time  ground: %s, loudness %.2f to %.2f" % (name, loud.min(), loud.max()))
+    for name, track in sorted(moving(log, start, seconds).items()):
+        clip = track[0]["clip"].split("/")[-1]
+        if clip not in clips:
+            lines.append("%6.2f s  NOT IN THE RECORDING, its clip is not ours: %s" % (track[0]["t"] - start, track[0]["def"]))
+            continue
+        x = read_clip(clips[clip], np)
+        x = x[(np.arange(int(len(x) / track[0]["pitch"])) * track[0]["pitch"]).astype(int)]
+        for side in (0, 1):
+            points = [(track[0]["t"] - 0.3, 0.0)] + [(p["t"], sides(p)[side]) for p in track] + [(track[-1]["t"] + 0.5, 0.0)]
+            out[:, side] += np.resize(x, len(out)) * envelope(points, start, seconds, RATE, np)
+        lines.append("%6.2f s  %s, a loop that moves, for %.0f s; its ring is not in the recording" % (max(0, track[0]["t"] - start), track[0]["def"], track[-1]["t"] - track[0]["t"]))
     for v in log:
         if v["kind"] not in VOICES or not start <= v["t"] < start + seconds or "clip" not in v:
             continue
