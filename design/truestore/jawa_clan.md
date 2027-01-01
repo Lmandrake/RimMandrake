@@ -36,6 +36,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - By nature every Jawa likes a small, cramped room with bed, food, work and goods in reach, and a big empty hall is daunting. A belief makes this stronger and spreads it to other races. (his card of 2026-12-25) [HISWORDS:4264]
 - They repair and maintain droids at a low level. The body of the basic repair droid they can build themselves; its brain is imported (his card of 2026-12-01). To build any droid above it is a reward from a faction. [LEDGER:4292] [HISWORDS:3446]
 - A crawl space never wears on a Jawa, however often he uses it. A duct carries air and temperature between places and is an emergency escape, not a regular way: crawled "many, many times a day" it wears on him. The small doors of both come in four kinds, Open, Flap, Hatch and Armored, each in the four looks Scrapper, Industrial, Modern and Futuristic, and are drawn in the perspective of the base game's own doors, only smaller. (2026-12-29) [SAID:2886] [SAID:2884]
+- A Jawa is ultra-prepared: it wears a utility frame, a worn frame of pipes, hooks and straps for tools, rope and loads. The frame is equipment that works; a Jawa shows no equipment that is not real. [SAID:3854]
 
 ## The society
 
