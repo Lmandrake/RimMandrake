@@ -1,0 +1,3 @@
+Graffiti's wall paint (filth marks printed on a wall face) is invisible in a game whose Mods folder has South Draws Front 0.2.2, because that version lifts the walls over the marks and only the luminous glints stay drawn; South Draws Front 0.3.0 from main draws all marks on the same save (both measured on Steve2, Dec 31 2026). The launcher adds South Draws Front to every list, so check the installed version before you judge missing paint as a fault of the painting mod. To switch a mod's setting off for clean pictures, write its file in Config and restart: the bridge call jawa/mod_settings_field draws an 'OVERLAY settings' label into every real screenshot.
+item: NONE
+home: rimworld-live-review
