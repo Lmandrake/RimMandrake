@@ -28,8 +28,8 @@ SETTINGS = NS + "RM_CreatureBehaviorsSettings"
 BRIGHT = "RM_Kasselith"    # a voice with high tones, which a far place takes away. The same beast in each place: what differs is the place
 # a beast that the biome holds, and the ground that its liquid voice is made of
 PLACES = {
-    "RM_FeverWood": dict(temp=30, rate=(3, 45), most=50, beast="RM_Chellow", sentinel="RM_Ollareth", liquid="RM_FeverWood_PoolStir", pool="RM_FeverWoodMirrorPool", limb="RM_Sekkulaath_Sentinel", wind=None),
-    "RM_Stillsand": dict(temp=45, rate=(0.5, 20), most=20, beast="RM_Soorrak", sentinel=None, cast=(("RM_Vekka", 1), ("RM_Qorrax", 1)), liquid=None, pool=None, wind="RM_Stillsand_Wind_Open"),
+    "RM_FeverWood": dict(temp=30, rate=(3, 45), most=50, beast="RM_Chellow", sentinel="RM_Ollareth", liquid="RM_FeverWood_PoolStir", pool="RM_FeverWoodMirrorPool", limb="RM_Sekkulaath_Sentinel", wind=None, giant=None),
+    "RM_Stillsand": dict(temp=45, rate=(0.5, 20), most=20, beast="RM_Soorrak", sentinel=None, cast=(("RM_Vekka", 1), ("RM_Qorrax", 1)), liquid=None, pool=None, wind="RM_Stillsand_Wind_Open", giant="RM_Muurrok"),
 }
 
 
@@ -257,6 +257,22 @@ def swimmers(g, row, mid):
     g.do("jawa/weather_set", unlock=True)
 
 
+def giant(g, row, kind, mid):
+    """a voice that carries from under the sand (fromUnderSand) is heard while its beast is down there and cannot be seen"""
+    beast = (pawns_of(g, kind, mid + 50, mid) or [None])[0]
+    if beast is None:
+        return row("heard-from-under-the-sand", "no %s could be put on the map" % kind, None)
+    g.listen(12)
+    g.heard()
+    mine = "#%d" % number(beast)
+    said = g.ask("RM_MapComponent_BiomeSound", "CallNow", number(beast), "call")
+    got = g.listen(3)
+    call = next((x for x in got if x["kind"] == "call" and x["who"].endswith(mine)), None)
+    swims = any(x["kind"] == "moving" and "Rumble" in x["def"] for x in got)
+    row("heard-from-under-the-sand", "%s, %s: %s, %s; a rumble under the sand at that moment: %s" % (
+        kind, said, (call or {}).get("def"), "%.0f cells off screen" % call["outside"] if call else "no call", swims), None if not swims else bool(call))
+
+
 def winds(g, row, mid):
     """the loops follow the wind speed, and each has the voice of what the wind meets"""
     g.look(mid, mid)
@@ -277,6 +293,8 @@ def winds(g, row, mid):
     row("wind-follows-the-wind", "wind %.2f: open %.2f, sand %.2f; wind %.2f: open %.2f, sand %.2f" % (
         mean(low, 0), mean(low, 1), mean(low, 2), mean(high, 0), mean(high, 1), mean(high, 2)),
         None if mean(high, 0) < 1.5 * mean(low, 0) else mean(high, 1) > mean(low, 1) + 0.1 and mean(high, 2) > mean(low, 2) + 0.1)
+    g.do("jawa/destroy_batch", rects="%d,%d,90,90" % (mid - 45, mid - 45), categories="Building")       # a ruin of the map has walls too
+    g.listen(5)
     bare = ground(g.state(), "RM_Stillsand_Wind_Cloth")["nearness"]
     g.do("jawa/build_batch", ops=";".join("Wall:%d,%d" % (mid - 8 + i, z) for i in range(0, 17) for z in (mid - 6, mid, mid + 6)), stuff="WoodLog", faction="player")
     g.listen(3)
@@ -504,6 +522,8 @@ def main():
         if place["sentinel"]:
             hush(g, row, place, mid)
         switches_and_crowd(g, row, place, mid)
+        if place["giant"]:
+            giant(g, row, place["giant"], mid)
         errors = [m for m in g.do("jawa/drain_log", limit=400, errorsOnly=True).get("messages") or [] if "RimMandrake" in json.dumps(m) and "Sound" in json.dumps(m)]
         row("no-error-of-ours", "%d errors or warnings that name our sound code%s" % (len(errors), ": " + json.dumps(errors[0])[:300] if errors else ""), not errors)
     return 1 if "FAIL" in rows else 2 if "UNMEASURED" in rows else 0

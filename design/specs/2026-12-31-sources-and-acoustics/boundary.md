@@ -70,6 +70,8 @@ These need a map. `prove_biome_sound_live.py` prints a row for each (the row in 
   (`a-beast-warns-of-it`)
 - **a-swimmer-is-heard-in-travel.** A beast under the sand rumbles while it moves and for 2 seconds after, and not while it lies still.
   (`only-a-moving-swimmer`)
+- **heard-from-under-the-sand.** A voice with `fromUnderSand` is heard while its beast swims under the sand and cannot be seen: the muurrok.
+  (`heard-from-under-the-sand`)
 - **costs-little.** The work is in the frame, not in the tick, on the map in view only, and it looks at the animals and at the
   ground a few times a second. (`cost-is-small`, `a-crowd-is-bearable`)
 - **each-part-has-its-switch.** Mod Settings hold a switch and a volume for creatures, wind, liquids and the acoustics, and a
