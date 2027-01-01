@@ -4,7 +4,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 
 ## What the ship is
 
-- The Utinni is a factory ship and a wreck. The clan restores it by "finding the wrecked machine factory pieces to restore the factory ship utinni". [OWNER:13403]
+- The Utinni is a terraformer: a very large and very heavy ship of the Rakata, designed to seed worlds with life far from civilization. It was not made on this world. It is also a factory ship and now a wreck, and the clan restores it by "finding the wrecked machine factory pieces to restore the factory ship utinni". (His words of 2026-12-31 for what it is.) [HISWORDS:4518]
 - "the Utinni is NOT a Jawa ship on day 1, but it can slowly grow that way by building its large spaces into smaller ones." (Card of 2026-12-25) [HISWORDS:4266]
 - The ship is Rakatan technology, the same culture and technology as the Rust Cathedral, and it looks it: ancient corroded bronze. [OWNER:13403] [SAID:1260] [CANON:1993-2002]
 - Perhaps the clan also adds "some extra ancient guns and shields and other systems that may not have originally been there". [OWNER:13403]
@@ -15,7 +15,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - The woken war children come back at last to take the Utinni "as a vestige of their former power in this new world", with the Helix as temporary allies. It is a four-way conflict, and it comes after the Rust Cathedral has learned to talk through the Utinni. `deep_history.md`, "The Reclamation", has the whole. [SAID:1638] [SAID:1640] [SAID:1642]
 - In that battle "The ship & Archon are essentially "on the same side"". The two allies fall out over the truth that Archon tells, and that "saves the ship and gives it a chance to escape properly". (Card of 2026-12-26) [RECL:7]
 - Its first life: it is older than the asteroid that made the Scald and older than the great factories. It was "part of an earlier fleet of terraforming projects early in the Infinite Empire's expansion, sent to seed the worlds" (2026-12-28). `deep_history.md` has the order of the works. [HISWORDS:4470]
-- He also called it a "factory ship" and one of the "ancient colonizer ships" (2026-12-24). No words of his say that this ship made this world, so no page and no build says it. [OWNER:13403] [SAID:1636]
+- He also called it a "factory ship" and one of the "ancient colonizer ships" (2026-12-24). It was built to seed worlds and it "definitely was not made here" (2026-12-31). No words of his say that this ship made this world, so no page and no build says it. [HISWORDS:4518]
 - BUILT: in play the ship's name is The Utinni. The Narrator's lines still say Kolyska, and the clan's creed still says the Cradle. [SHIP:11-14]
 - PROPOSED: the Jawa name it The Utinni the moment they take it, the cry raised when salvage is found, and the Narrator is the one voice aboard that still says Kolyska. [SHIP:7-14]
 - BUILT: the ship is 92 cells by 86: a ring of deck, a hub in the middle and one spoke that joins them. Its deck is 3,275 cells. The ring closes in 2,527 cells of open ground, almost all of it one court, and the largest clear square in the court is 18 by 18. [RESTO:62-66] [CANON:112]

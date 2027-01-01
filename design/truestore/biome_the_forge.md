@@ -30,7 +30,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - Walls stop the front of the steam. A roof alone gives little shelter from steam that moves sideways. [WORDS:22-23]
 - The boiling rain is "survivable once... never instant death from one burst" (2026-09-12). [HISWORDS:1117]
 - The old works shape ordinary journeys across the land. [WORDS:21]
-- One place holds shapes that the machines were making. Two are familiar: the frame of the Rust Cathedral's keepers, and a curve that fits the hull of the ship. So the Forge hints that all of them were made here, "with no word said" (2026-12-23). [HISWORDS:4028] [FANSWERS:28]
+- One place holds a shape that the machines were making: the frame of the Rust Cathedral's keepers. So the Forge hints that the keepers were made here, "with no word said" (2026-12-23). Nothing in the Forge points to the ship, because the ship was not made on this world (his words of 2026-12-31; they replace the curve that fits the hull). [HISWORDS:4518]
 - To land the ship on lava is the worst case: severe damage at once. [WORDS:24-25]
 - Power from a vent is an option here, as in the ordinary game. [WORDS:26-27]
 - Its steam geysers are the densest on the planet, and no green gas vent stands here. `geysers_and_vents.md` has the rule. [DESIGN:227-229] [OWNER:11034]
@@ -71,7 +71,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - PROPOSED (the same design): a map lies at one of three heights. High up is the most fire and the richest place for doonium; the flows are the ordinary map; the skirts have much ash and little fire, for a first landing. [DEEPPASS:55-62]
 - PROPOSED (the same design): at the melt the part in the lake works: it stands in the fire with light in its grooves for 6 to 10 hours (a guess), the crust melts back from it outward, and it sinks in the first hours of the still heat. All the machinery on land is dead and will never move again. [DEEPPASS:29-31] [DEEPPASS:127-129]
 - PROPOSED (the same design): horns, black spines of one height, stand at the banks of the lava, and their tips show the hour: dark in the still heat, and glowing at the hiss. [DEEPPASS:122-123] [DEEPPASS:133-135]
-- PROPOSED (the same design): each map has one field of cradles: hollows in rows, each as big as one worker, most of them full of ash. On about one map in three (a guess) a broken worker sits in one, in rock to its middle: a low body of plates with many short legs and no hands. On one tile, placed by hand, two of the hollows are the frame of a keeper of the Rust Cathedral and the curve that fits the hull of the ship. [DEEPPASS:98-106]
+- PROPOSED (the same design): each map has one field of cradles: hollows in rows, each as big as one worker, most of them full of ash. On about one map in three (a guess) a broken worker sits in one, in rock to its middle: a low body of plates with many short legs and no hands. On one tile, placed by hand, one of the hollows is the frame of a keeper of the Rust Cathedral. [HISWORDS:4518]
 - PROPOSED (the same design): a player learns four things to read, and no text states them. Red moves, black glaze burns, white stands wet, and the one pale field is safe. One shape many times goes on under the cliff where it stops. What is clean still moves. Only the Spire has straight edges. [DEEPPASS:138-143]
 
 ## His later answers (2026-12-22 to 2026-12-29, and older rulings found by the comb of 2026-12-24)

@@ -335,18 +335,12 @@
    }
   },
   {
-   "statement": "One place holds shapes that the machines were making. Two are familiar: the frame of the Rust Cathedral's keepers, and a curve that fits the hull of the ship. So the Forge hints that all of them were made here, \"with no word said\" (2026-12-23). [HISWORDS:4028] [FANSWERS:28]",
+   "statement": "One place holds a shape that the machines were making: the frame of the Rust Cathedral's keepers. So the Forge hints that the keepers were made here, \"with no word said\" (2026-12-23). Nothing in the Forge points to the ship, because the ship was not made on this world (his words of 2026-12-31; they replace the curve that fits the hull). [HISWORDS:4518]",
    "sources": {
-    "HISWORDS:4028": {
+    "HISWORDS:4518": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "{\"id\": \"toolu_01WRw62heuSPurtzPT3oimPY#2\", \"at\": \"2026-12-24T05:46:37Z\", \"kind\": \"card\", \"words\": \"Yes, with no word said (Recommended)\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"biome_rust_cathedral\", \"the_ship\"], \"about\": \"the Forge hints silently that it made the Cathedral's keepers and ship\", \"question\": \"THE FORGE. This is the mountain that the gods used as a foundry. One special place there has rows of giant casting patterns. Two of the shapes would be familiar: the four-legged frame of the Rust Cathedral's keepers, and a curve that fits your own ship's hull. Nothing in the game would comment on it. May the Forge hint that all of them were made here?\", \"picked\": [[\"Yes, with no word said (Recommended)\", \"Why: a crew that knows the Cathedral stops and stares. It ties three great mysteries together for players who look. Cost: it commits your story to one maker for the city, the Forge and the ship. My pick because your older notes already tie the Forge to the Cathedral.\"]], \"options\": [[\"Yes, with no word said (Recommended)\", \"Why: a crew that knows the Cathedral stops and stares. It ties three great mysteries together for players who look. Cost: it commits your story to one maker for the city, the Forge and the ship. My pick because your older notes already tie the Forge to the Cathedral.\"], [\"The Cathedral only, not the ship\", \"Why: it keeps the older tie between the Forge and the Cathedral but leaves your ship's origin open for later. Cost: it loses the more personal shock, that your own home was cast here.\"], [\"No, the Forge stands alone\", \"Why: other makers and another mystery, so the world feels larger and less neatly explained. Cost: the pattern rows show only shapes that mean nothing to the player yet.\"]]}"
-     ]
-    },
-    "FANSWERS:28": {
-     "file": "/home/mandrake/hansolo/concepts/TheForge/ANSWERS.md",
-     "text": [
-      "1. Asked how many of the gods' giant tools a player should see: \"Wait.. have you confused this with a place where literal giants forged things in viking style? NO. This is where the Rakatan's planetary machines were building themselves, preparing to turn this planet and its astroids in orbit into a massive production facility. That is why it was called the Forge and why its scale is so huge, not because literal giants were walking around... there should be giant tools around yes, and they would be vast machines and manipulators the size of buildings and hills.\""
+      "{\"id\": \"S20270101T053942Z-5bdf\", \"at\": \"2027-01-01T05:39:42Z\", \"kind\": \"typed\", \"words\": \"So that was an ok description of the ship. It was never well described: it is very large, very heavy, and was a terraformer designed to seed worlds with life far from civilization. It definitely was not made here so drop the reference of the mold on this world for it. There had been much more written about the great things than you have recorded.\", \"subjects\": [\"the_ship\", \"biome_the_forge\"], \"about\": \"what the ship is: a very large, very heavy terraformer, not made on this world; the mold in the Forge goes; the great things\"}"
      ]
     }
    }
@@ -864,20 +858,12 @@
    }
   },
   {
-   "statement": "PROPOSED (the same design): each map has one field of cradles: hollows in rows, each as big as one worker, most of them full of ash. On about one map in three (a guess) a broken worker sits in one, in rock to its middle: a low body of plates with many short legs and no hands. On one tile, placed by hand, two of the hollows are the frame of a keeper of the Rust Cathedral and the curve that fits the hull of the ship. [DEEPPASS:98-106]",
+   "statement": "PROPOSED (the same design): each map has one field of cradles: hollows in rows, each as big as one worker, most of them full of ash. On about one map in three (a guess) a broken worker sits in one, in rock to its middle: a low body of plates with many short legs and no hands. On one tile, placed by hand, one of the hollows is the frame of a keeper of the Rust Cathedral. [HISWORDS:4518]",
    "sources": {
-    "DEEPPASS:98-106": {
-     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS_3.md",
+    "HISWORDS:4518": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "**The workers are gone.** Your card: \"empty racks and cradles by the hundred, and now and then one broken worker\". Each",
-      "map has one **field of cradles**: hollows in rows, each as big as one worker, most of them full of ash, part of the",
-      "field under a cliff. The generated maps have 91 to 294 cradles, about 200 [counted]. On one map in three",
-      "[guessed] a broken worker sits in a cradle, in rock to its middle: a low body of plates with many short legs and no",
-      "hands. A crew cuts it out and carries it home. (Map 1 is drawn with one.)",
-      "",
-      "**The shapes that the machines were making** (Truestore, your card of Dec 23): on one tile, placed by hand, two",
-      "hollows of the cradle field are not for workers. One fits the frame of a keeper of the Rust Cathedral. One is a curve",
-      "that fits the hull of the ship. No word says it."
+      "{\"id\": \"S20270101T053942Z-5bdf\", \"at\": \"2027-01-01T05:39:42Z\", \"kind\": \"typed\", \"words\": \"So that was an ok description of the ship. It was never well described: it is very large, very heavy, and was a terraformer designed to seed worlds with life far from civilization. It definitely was not made here so drop the reference of the mold on this world for it. There had been much more written about the great things than you have recorded.\", \"subjects\": [\"the_ship\", \"biome_the_forge\"], \"about\": \"what the ship is: a very large, very heavy terraformer, not made on this world; the mold in the Forge goes; the great things\"}"
      ]
     }
    }
