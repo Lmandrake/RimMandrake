@@ -100,7 +100,7 @@
    }
   },
   {
-   "statement": "The planet is one hand-made map of 21,872 tiles, frozen as a savegame. Its shape, its share of water, its count of seas and its temperature curve are accepted and are not reopened. [CANON:71] [CANON:151] [WORLD:132-133]",
+   "statement": "The planet is one hand-made map of 21,872 tiles, frozen as a savegame. Its shape, its share of water, its count of seas and its temperature curve are accepted and are not reopened. [CANON:71] [CANON:156] [WORLD:132-133]",
    "sources": {
     "CANON:71": {
      "file": "infrastructure/state/canon.yml",
@@ -108,7 +108,7 @@
       "  status: frozen"
      ]
     },
-    "CANON:151": {
+    "CANON:156": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "  tiles: 21872"
@@ -124,9 +124,9 @@
    }
   },
   {
-   "statement": "Water covers 6.62% of the tiles, and 13.51% when the Sleeping Ice is counted. [CANON:174-175]",
+   "statement": "Water covers 6.62% of the tiles, and 13.51% when the Sleeping Ice is counted. [CANON:179-180]",
    "sources": {
-    "CANON:174-175": {
+    "CANON:179-180": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "  water_pct: 6.62",
@@ -174,9 +174,9 @@
    }
   },
   {
-   "statement": "The ruled temperatures are +70 °C under the sun, +14 °C at the terminator and −80 °C in the deep night, less 5.5 °C for each kilometre of height. [CANON:196-197]",
+   "statement": "The ruled temperatures are +70 °C under the sun, +14 °C at the terminator and −80 °C in the deep night, less 5.5 °C for each kilometre of height. [CANON:201-202]",
    "sources": {
-    "CANON:196-197": {
+    "CANON:201-202": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    reads \"Owner's ruled endpoints: +70 C at the substellar point, +14 C at the",
@@ -1899,18 +1899,12 @@
    }
   },
   {
-   "statement": "The opening map is the Hutt scrap yard where the ship lies. From there the player flies to a place that the player chooses, as far as the first flight reaches (`the_game.md`). [OWNER:13244] [OWNER:13246]",
+   "statement": "The opening map is the Hutt scrap yard where the ship lies. From there the ship flees by itself and picks the first landing place; nobody chooses it (his words of 2026-12-29; `the_story.md`). [HISWORDS:4397]",
    "sources": {
-    "OWNER:13244": {
-     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+    "HISWORDS:4397": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"His card answers of 2026-12-20 12:35 AM PST on the FirstLanding opening: six founders; tile 17011 with firm camp ground; week one: the Jawa launch the ship at once to steal it and pick any tile, with an alarm that forces the launch if they stay a few hours.\",\"byCard\":\"How many Jawa does the opening start with? → Six founders; Which tile, and what ground, for the landing? → 17011, firm camp ground; What do the Jawa live on in week one? → They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"card\":{\"answered\":\"2026-12-20T08:36:17Z\",\"session\":\"fb1e1d02-c041-4bbf-8600-a7c945eb5a17\",\"key\":\"toolu_01PoKFFmKN8rvd8NuPfBNxra\",\"questions\":[{\"question\":\"WholeGame's first-week test: on the whole 318-mod list, every Jawa died before day 7. In a second start copy with fixes, all twelve lived to day 7. Its start save holds the 6 founders plus 6 more generated Jawa 80 cells away. The landing walk shows the 6. (Hard to read? Type STE, Binding or Both for a rewrite.) How many Jawa does the opening start with?\",\"header\":\"Jawa count\",\"answer\":\"Six founders (Recommended)\",\"picked\":[{\"label\":\"Six founders (Recommended)\",\"description\":\"Why: keeps your scenario spec as written. Remove the 6 extra Jawa. Smaller, tighter opening. Cost: less labour in week one, so food and the first camp are harder. Recommended: this matches your spec, and the extra six look like a save accident.\"}],\"his_words\":\"\",\"others\":[\"Twelve Jawa\",\"Six now, six arrive later\"]},{\"question\":\"The save stands on world tile 17011 (the Stillsand). Your card of 9-08 named tile 17007 (Zeddo's Yard). FirstLanding found the yard is a pond under the sand: it dries into a pit in two days and drowns anyone standing in it. That is a FlowWorks pond. Which tile, and what ground, for the landing?\",\"header\":\"Landing\",\"answer\":\"17011, firm camp ground (Recommended)\",\"picked\":[{\"label\":\"17011, firm camp ground (Recommended)\",\"description\":\"Why: it is the tested save, and it survives week one. Keep tile 17011 with the camp ground made firm (the current default). Cost: not the tile your 9-08 card named. Recommended: the twelve-alive result was measured on this setup.\"}],\"his_words\":\"\",\"others\":[\"17007 Zeddo's Yard, firm\",\"Ship sunk in drowning sand\"]},{\"question\":\"Your scenario spec gives 30 packaged meals for six Jawa, no water, a cook with nothing to cook, and no sowing. The map has nothing to hunt or gather. The second start's default adds 60 meals, 900 tubers and 200 water, and those run out on day 7. A cook also cannot cook at the campfire, because the Ignition mod walks the cook out of the smoke (FirstLanding has a stopgap). What do the Jawa live on in week one?\",\"header\":\"Week 1 food\",\"answer\":\"They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"picked\":[],\"his_words\":\"They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"others\":[\"Stock plus a food source (Recommended)\",\"Stock only, as now\",\"Spec stock, hard mode\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T08:36:40Z\",\"tsn\":1797755800678569688}"
-     ]
-    },
-    "OWNER:13246": {
-     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
-     "text": [
-      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"Card answers 1:27 AM PST relayed to WholeGame, FirstLanding, WreckedMachines inboxes (*_owner_ship_and_wreck_card.md)\",\"byCard\":\"Ship: ancient vessel rusting in a Hutt scrap yard, stolen with a mind-imprinted core; grab fuel from nearby husks, fix wiring, launch before discovered; alarm already running from the start, a few hours to grab and go. Lore accuracy for the initial map is critical. First bed: leave the mod as it is. First wreck: Smelter already aboard. Later landings: Nope. They will come from utinni dungeon maps.\",\"card\":{\"answered\":\"2026-12-20T09:28:18Z\",\"session\":\"65411f3a-f1c1-4864-b3d0-34f9a57d9e76\",\"key\":\"toolu_017Z27AHXRdxkHDo14uT8H8c\",\"questions\":[{\"question\":\"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \\\"land, camp, scavenge\\\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\",\"header\":\"Later wrecks\",\"answer\":\"Nope. They will come from utinni dungeon maps.\",\"picked\":[],\"his_words\":\"Nope. They will come from utinni dungeon maps.\",\"others\":[\"Often, not always (Recommended)\",\"Every landing\",\"One in five, as now\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T09:28:57Z\",\"tsn\":1797758937122144329}"
+      "{\"id\": \"toolu_01M49qrL2zM5gFBvreNyQxJk#4\", \"at\": \"2026-12-27T06:40:42Z\", \"kind\": \"card\", \"words\": \"No, the ship woke by itself\", \"question\": \"THE THEFT. In October you said it was meant to be a quiet heist, and the ship was never supposed to power up and fly everyone away. On December 20 you said the Jawa were supposed to launch it at once to steal it, and an alarm forces them. The player launches within hours either way. Did the clan mean to fly the ship away?\", \"picked\": [[\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"]], \"options\": [[\"The story leaves it unsaid (Recommended)\", \"Why: both your statements stay true. The Narrator tells the shock and the wonder and never says what the plan was. Gives: nothing to change. Costs: the first lines are a little vague. Recommended because it is what your pages say today and it contradicts neither.\"], [\"No, the ship woke by itself\", \"Why: disaster with a silver lining is funny and full of awe. They came to strip it, it powered up, and now the alarm is ringing. Gives: a strong first beat. Costs: the player presses the launch, so the story must say why.\"], [\"Yes, flying it out was the plan\", \"Why: thieves stealing a whole ship is bold and very Jawa. The shock is only how old and alive it is. Gives: a clear goal in the first minute. Costs: less of the helpless wonder you described.\"]], \"subjects\": [\"the_story\", \"the_ship\", \"jawa_clan\", \"the_game\"], \"about\": \"the clan did not mean to fly the ship away: it woke by itself\"}"
      ]
     }
    }

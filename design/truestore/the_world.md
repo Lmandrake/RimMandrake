@@ -8,14 +8,14 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - The world does not spin. It has no day, no season and no gradient by latitude. Everything is measured by arc from the point under the sun. [WORLD:4-6]
 - There is no morning, no evening and no night time: "There is no morning and night on this world" (2026-12-22). No event and no text may wait for a morning or say that a thing rises in the dark (2026-12-24). [HISWORDS:3882]
 - The name is true three ways: the world split by the lock, the world broken by the unfinished work of the Forsaken, and the people sundered by the war. [WORLD:12-13]
-- The planet is one hand-made map of 21,872 tiles, frozen as a savegame. Its shape, its share of water, its count of seas and its temperature curve are accepted and are not reopened. [CANON:71] [CANON:151] [WORLD:132-133]
-- Water covers 6.62% of the tiles, and 13.51% when the Sleeping Ice is counted. [CANON:174-175]
+- The planet is one hand-made map of 21,872 tiles, frozen as a savegame. Its shape, its share of water, its count of seas and its temperature curve are accepted and are not reopened. [CANON:71] [CANON:156] [WORLD:132-133]
+- Water covers 6.62% of the tiles, and 13.51% when the Sleeping Ice is counted. [CANON:179-180]
 - Rings of war debris stand in orbit round the planet, and the finished game shows them (his card of 2026-10-21). They are one tilted ring, and it has one cause: "The result of something truly titanic exploding gathered into a tidy ring over thousands of years." (2026-12-30) [HISWORDS:2411] [PHYSAUD:137-141] [SAID:3104]
 - The asteroids in orbit were all brought here by art, and they "were being lined up for use". They stand in a line round the terminator, so that each has a fixed day side and a fixed night side, "just like the planet"; a few are out of that line (2026-12-30). [SAID:3101]
 
 ## Heat, cold and the sun
 
-- The ruled temperatures are +70 °C under the sun, +14 °C at the terminator and −80 °C in the deep night, less 5.5 °C for each kilometre of height. [CANON:196-197]
+- The ruled temperatures are +70 °C under the sun, +14 °C at the terminator and −80 °C in the deep night, less 5.5 °C for each kilometre of height. [CANON:201-202]
 - Direct Sun is one heat load for the whole planet. The height of the sun comes only from where the tile is on the planet. No biome has a sun, a heat number or a shade rule of its own. [RULINGS:74-75]
 - A low sun is weaker and throws long shadows. A high sun is stronger and throws short ones. A roof is a lid raised on 3 m walls: a low sun shines in under its open side, its shade falls on the ground beside it, and a wall on the sun side gives the shade back; the heat follows the shade (his cards of 2026-12-27). A parasol shades its carrier at every height of the sun, and trees give shade too. [RULINGS:74] [RULINGS:77] [LIGHT:11-14] [LIGHT:22] [BIOMES:148]
 - Mountains cast shadows "much larger than short walls would", by the sun's angle (2026-11-27). They are drawn as a soft dark band on the ground, and to plan for unwanted mountain shade is a major concern of the player (2026-11-28). [HISWORDS:3326]
@@ -138,7 +138,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 
 ## The start
 
-- The opening map is the Hutt scrap yard where the ship lies. From there the player flies to a place that the player chooses, as far as the first flight reaches (`the_game.md`). [OWNER:13244] [OWNER:13246]
+- The opening map is the Hutt scrap yard where the ship lies. From there the ship flees by itself and picks the first landing place; nobody chooses it (his words of 2026-12-29; `the_story.md`). [HISWORDS:4397]
 - The opening map must be accurate to the lore. [OWNER:13246]
 - The world saved on 2026-10-20 is the canonical start (his card of 2026-10-25). The starting map is 325 by 325 (his card of 2026-10-20). [HISWORDS:2645]
 Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.md`, "The start site"): the yard is Zeddo's Yard on tile 17007, and the game has no fixed first landing.
