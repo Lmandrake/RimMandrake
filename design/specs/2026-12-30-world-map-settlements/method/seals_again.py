@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""seals_again.py - the five seals that showed a thing from Earth, painted again: the words for the picture model, and the cut.
+"""seals_again.py - the seals of the Deepwater and the Helix, painted again: the words for the picture model, and the cut.
 
-  python3 seals_again.py words <sheet>              the words for one sheet of four candidates (draw: see below)
+  python3 seals_again.py words <deep|helix>         the words for one sheet of four candidates (draw: see below)
   python3 seals_again.py style OUT.png              the picture that goes with the words: four seals of the set that stay
-  python3 seals_again.py cut <folder of the sheets>  writes ../assets/seals/<People>.webp for the six that were chosen
+  python3 seals_again.py cut <folder of the sheets>  writes ../assets/seals/<People>.webp for the two that were chosen
 
 One sheet is one call:  codex_image.py edit --image style.png --prompt "$(python3 seals_again.py words deep)" --out cand_deep.png
 Then src/RimUtinni/UtinniPatches/bake_settlement_art.py makes the seal, the sign of the hologram and the icon of the faction from the asset.
 
-The user, 2026-12-31, of the signs of the world map: "please don't use terrestrial plants, animals, or vessels in these images". Until then the five showed a swordfish
-(Deepwater), three leaves (Wildsteam), a human skull with spanners (Junkers), a honeycomb (Hive) and the ladder of DNA (Helix). The other seven are signs of Star Wars itself and stay.
-Clan is the sign of the player's own clan: until then its settlement had the plain house of the game.
+The user, 2026-12-31, of the seals painted again: "I like your new ascendant helix and deepwater compact. the others should be restored to the older coins." So the coins of
+Hive, Wildsteam and Junkers are the older ones (words: prompts.py), and the player's clan has the icon of the game. No other people is painted again here without his word.
 Needs numpy, scipy and Pillow.
 """
 import os
@@ -20,8 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SEALS = os.path.join(HERE, "..", "assets", "seals")
 STAY = "Empire Tusken Moot Blackstar".split()
 CORNERS = ("Top left", "Top right", "Bottom left", "Bottom right")
-CHOSEN = dict(Deepwater=("deep", 0), Wildsteam=("wild", 1), Junkers=("junk", 1), Hive=("hive", 0), Helix=("helix", 1),
-              Clan=("clan", 1))      # which candidate of which sheet. The judge that chose had not made them
+CHOSEN = dict(Deepwater=("deep", 0), Helix=("helix", 1))      # which candidate of which sheet. The judge that chose had not made them
 
 HEAD = """Square sheet with four separate round medals in a 2 by 2 grid, one centred in each quarter, all exactly the same size, with a wide empty transparent gap between them. Fully transparent background with real alpha.
 Image 1 shows four other medals of the same set: match their metal, their rim, their size of relief, their light and their wear exactly, but copy none of their emblems.
@@ -36,35 +34,11 @@ SHEETS = dict(
         "a deep cistern seen in section: three nested arches of an alien vault, smooth and stretched to one side, over one large drop of water that hangs in the middle, and under it three level lines of water",
         "one great round water gate of an alien lock: a thick ring of six curved overlapping iris blades nearly closed, with one big drop of water in the small opening in its middle",
     ]),
-    wild=("bright moss-green enamel field, clearly green, with the emblem in pale worn bronze", [
-        "a bowcaster of a far world, lying diagonally as a bold sign: one long thick straight gun body with a shoulder stock at the lower left, a round sight on top and a wide muzzle at the upper right; across it near the muzzle a short thick bow, curved backward, with one big round metal ball on each bow tip and a taut double cord from tip to tip",
-        "a bowcaster of a far world, seen from straight above, pointing up, as a bold sign: a long thick gun body from the lower rim to the upper rim, near its top a wide shallow bow that sweeps downward at both sides, one big round metal ball on each bow tip, and a taut cord from each ball back to the gun body, so that bow and cord make a wide arrowhead",
-        "the face of a kind shaggy giant of the forest seen exactly from the front as a bold sign: a broad round head covered in long hair that falls in seven thick locks from the crown to below the chin, a flat broad ape-less nose, two deep round eyes, a wide closed mouth with two short lower teeth, and across the chest under it one thick strap with four square blocks",
-        "two huge open shaggy arms seen from the front that bend round and hold one round house pod with one round lit door between them, the whole a closed circle",
-    ]),
-    junk=("burnt orange-brown rusty iron with a dark soot-black field, the emblem in bright worn iron", [
-        "a heavy welded armour helmet of an industrial spacer, seen from the front: a wide squat dome of thick riveted plates, one narrow dark slit for the eyes, a big round grille of four bars where the mouth is, two short exhaust pipes at the sides; behind it two crossed hydraulic claws, each with two thick pincer jaws",
-        "a heavy welded armour helmet of an industrial spacer, seen from the front, shaped like a broad brute face: two uneven round lens eyes, one large and one small, thick weld seams, a jaw of five square steel blocks; behind it two crossed cutting torches of a far world with round nozzles",
-        "one great mechanical claw of a scrap walker seen from the front: three thick jointed pincers that close on a torn hull plate",
-        "a torn hull plate with a ragged lower edge, and standing out on it a brute welded helmet with one wide dark eye slit and square steel teeth",
-    ]),
-    hive=("red clay-coloured copper with a dark red-brown field, the emblem in bright copper", [
-        "the head of a Geonosian of Star Wars seen exactly from the front as a bold sign: a long narrow skull that rises to a tall blunt crest, two bulging oval eyes set far apart, flat ridged cheeks that flare out like shields, a small narrow mouth",
-        "a foundry tower of a far world: five tall uneven tapering spires of chewed rock grown together, the middle one highest, each with a few dark round holes, and under them one bright open forge mouth",
-        "seven chambers of very different size and uneven rounded shape grown together in a loose curl round one large round forge hole, like cells of chewed clay; no regular hexagon, no honeycomb",
-        "two narrow ribbed alien wings that point down at both sides of one tall blunt spire with a round forge hole in its middle",
-    ]),
     helix=("pale lilac silver with a dark violet field, the emblem in bright silver", [
         "a rising stair of eight thick wedge-shaped steps that turn round one thin upright needle, wide at the foot and small at the top, seen from the front, and over the top step one bright faceted crystal; no second strand, no rungs, no ladder",
         "three thick smooth bands that rise side by side from one point at the bottom, twist once round each other and open wide at the top round one round bright pearl; no rungs between them, not a double helix",
         "the outline of a tall slender alien body with its arms at its sides, drawn as three nested outlines, each one larger and cleaner than the one inside it, in the innermost one small bright ball",
         "one tall smooth narrow oval pod standing upright, held between two unequal curved prongs of a machine, and in the pod one thin rising spiral line",
-    ]),
-    clan=("dark blue-green enamel field with the emblem in pale worn steel", [
-        "a sandcrawler of Star Wars seen from the side as a bold solid sign: one huge slab of a hull whose high front slopes forward over the ground like a wedge, the back end lower and straight, two thick plain tracks under it with a gap between them, one row of three small dark ports high on the hull; no wheels, no chimney, no house, no train",
-        "a sandcrawler of Star Wars seen exactly from the front as a bold solid sign: a tall slab of a hull that is wide at the top and narrow at the foot, a great dark loading mouth with its ramp let down in the middle, two bright eye lamps high up, a thick track at each side",
-        "two small hooded figures of Jawas of Star Wars seen from the front as a bold sign, side by side, with round glowing eyes and no face, who hold one big round machine part high over their heads between them",
-        "one open three-fingered gloved hand seen from the front, and over its palm a droid's round eye with one ring round it",
     ]))
 
 
@@ -82,8 +56,8 @@ def style(out):
 
 
 # {people: (how much of its own colour the enamel of the field takes, the colour of a middle light, how much brighter the metal of the emblem is)}. A dark field lost its colour at
-# 30 pixels, and three of the five are faces
-ENAMEL = dict(Deepwater=(0.75, (12, 70, 68), 1.12), Wildsteam=(0.75, (46, 62, 20), 1.10), Junkers=(0.35, (44, 24, 16), 1.42), Hive=(0.0, None, 1.12), Helix=(0.35, (70, 42, 88), 1.05), Clan=(0.0, None, 1.1))
+# 30 pixels
+ENAMEL = dict(Deepwater=(0.75, (12, 70, 68), 1.12), Helix=(0.35, (70, 42, 88), 1.05))
 
 
 def cut(folder):

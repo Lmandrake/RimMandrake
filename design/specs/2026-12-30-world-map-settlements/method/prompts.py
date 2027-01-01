@@ -57,7 +57,7 @@ def ground(i):
     "Each picture is a patch of ground worn by people, seen from straight overhead from high in the air: only flat ground, the place where a town will be set later, empty of buildings. "
     "The rim of each patch is ragged and thins out softly to nothing, like dust and wear fading into wild land.\n"
     + "\n".join(f"{p.capitalize()}: {G[k]}." for p,k in zip(P4,n)) + "\nLight: sun from the top left. Muted earthy colour, each patch clearly paler or darker than normal desert ground.")
-# The signs of Junkers, Hive, Wildsteam, Deepwater and Helix in S and S2 are out of use since 2026-12-31: each showed a thing from Earth. Their words stand in seals_again.py.
+# The signs of Deepwater and Helix in S are out of use since 2026-12-31: the user took new ones, whose words stand in seals_again.py. The words of the other ten made the coins that are in use.
 S = dict(Hutts=("old brass gold","the Hutt clan sign"),Junkers=("burnt orange-brown iron","the torn hide with a skull"),Tusken=("sand-worn ochre bronze","the Tusken mask"),Moot=("dark rusty copper","the hooded Jawa face with two bright amber eyes"),
 Empire=("cold pale steel grey","the six-spoked Imperial cog"),Hive=("red clay-coloured copper","the seven-cell honeycomb"),Homestead=("whitened violet-blue enamel on steel","the domed hut with an arched door"),Blackstar=("deep crimson enamel on dark iron","the horned skull"),
 Wildsteam=("mossy green bronze","the three leaves"),Deepwater=("teal verdigris bronze","the long-nosed fish"),Helix=("pale lilac silver","the double spiral ladder"),FreeDroids=("blue-grey steel","the dome-headed droid"))

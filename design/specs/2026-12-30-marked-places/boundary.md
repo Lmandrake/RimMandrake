@@ -55,6 +55,7 @@ The user, 2026-12-31, of the flat icons that stood here before: "They now seem q
 **Nothing on a sign comes from Earth.** No plant, animal, vessel, building or machine that a person knows from Earth, and each made thing carries a part that is plainly not of
 our world. A large broken shape is good; a crane, a mast or a hull that a person can name is not. `method/prompts.py` puts these words (`STRANGE`) into each order for a
 sheet. Enforcement: none, a program cannot see what a picture shows; a judge is asked of each new sign "does anything here come from Earth?".
+The rule is about the signs of marked places. It does not reach the town seals, which are kept art (`../2026-12-30-world-map-settlements/boundary.md`, "The coins are kept art").
 
 The user, 2026-12-31: "Worldmap: Oh no, you made images of terrestrial boats in 'where the water was,' please don't use terrestrial plants, animals, or vessels in these images.
 Some kind of large wrecked shape is ok, but remove the recognizable crane and masts and add something sci-fi to all such shapes, not just this one."

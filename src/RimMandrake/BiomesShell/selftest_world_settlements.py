@@ -566,7 +566,17 @@ def t_bench_usage(f):
     return ["the bench offers %s and refuses it" % o for o in sorted(set(re.findall(r"--[\w-]+", usage)) - takes)]
 
 
-REPAINTED_SEALS = ("Deepwater", "Wildsteam", "Junkers", "Hive", "Helix")
+REPAINTED_SEALS = ("Deepwater", "Helix")
+# The user, 2026-12-31, of the town seals: "I like your new ascendant helix and deepwater compact. the others should be restored to the older coins."
+# {people: (the drawing of the seal, a hash of its file; then the seal, the sign of the hologram and the icon of the faction, each a hash of its pixels)}.
+# Another picture here needs his word; then its row changes with it.
+KEPT_COINS = {
+    "Hive": ("0ca376ac1f5a1541", "5c537f95a29cab45", "1e646319e1136c59", "8c8cee164452bac0"),
+    "Wildsteam": ("838d587b9885f2fb", "25d9a2597295f5f2", "b4cdb83ca4437a63", "f4331510fa727540"),
+    "Junkers": ("18316584510ebcbf", "8e724821d6874226", "1106f5256f7a643b", "d0c643242f86a8e6"),
+    "Deepwater": ("86e700ee57603ce2", "8cc78a97af7ca8f0", "fc5a921f80fbdfac", "01f9190c74c64e14"),
+    "Helix": ("c2ffeb640f7b8bbc", "093d77593a8acd59", "8b510846e4d74a9a", "a3550067379c865c"),
+}
 
 
 def signs_apart(one, other):
@@ -600,38 +610,78 @@ def seal_emblem(path, params):
     return np.asarray(opened) > 127
 
 
-def t_one_people_one_sign(swap=None, patch=None, seal_swap=None, from_seal_drop=None):
-    """The five peoples whose seal was painted again show the same sign in the hologram and as the icon of the faction, and no other people's; and the
-    player's own clan has its own sign, not the house of the game."""
+def settlement_art():
+    """(the mod of the peoples, {name: value} of the top of bake_settlement_art.py, {people: its icon})"""
     import ast
-    import numpy as np
-    from PIL import Image
     mod = os.path.join(ROOT, "src", "RimUtinni", "UtinniPatches")
     tree = ast.parse(read(os.path.join(mod, "bake_settlement_art.py")))
     value = {n.targets[0].id: n.value for n in tree.body if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name)}
-    icons = {k.arg: k.value.value for k in value["ICONS"].keywords}
-    from_seal = {k.arg: tuple(ast.literal_eval(e) for e in k.value.elts) for k in value["FROM_SEAL"].keywords if k.arg not in (from_seal_drop or ())}
-    five = [k for k in from_seal if k in icons]
+    return mod, value, {k.arg: k.value.value for k in value["ICONS"].keywords}
+
+
+def t_kept_coins(swap=None):
+    """The five coins that the user ruled on are the pictures that he kept: the drawing, the seal, the sign of the hologram and the icon of the faction."""
+    import io
+    from PIL import Image
+    mod, _, icons = settlement_art()
+    world, bad, absent = os.path.join(mod, "Textures", "World"), [], []
+    for k, want in KEPT_COINS.items():
+        p = (swap or {}).get(k, k)
+        paths = (os.path.join(ROOT, "design", "specs", "2026-12-30-world-map-settlements", "assets", "seals", p + ".webp"), os.path.join(world, "RUT_Settlements", "Seals", p + ".png"),
+                 os.path.join(world, "RUT_Settlements", "Signs", p + ".png"), os.path.join(world, "JawaFactions", icons[p] + ".png"))
+        for path, kept in zip(paths, want):
+            if not os.path.exists(path):
+                absent.append(os.path.relpath(path, ROOT))
+                continue
+            with open(path, "rb") as fh:
+                data = fh.read()
+            if path.endswith(".png"):
+                im = Image.open(io.BytesIO(data)).convert("RGBA")
+                data = repr(im.size).encode() + im.tobytes()
+            if hashlib.sha256(data).hexdigest()[:16] != kept:
+                bad.append("%s is not the picture that the user kept on 2026-12-31: put it back from git (KEPT_COINS)" % os.path.relpath(path, ROOT))
+    if absent and not bad:
+        return ["UNMEASURED: %d picture(s) not on disk, the first is %s (a slim clone: scratch_clone.py shape . --media src/RimUtinni/UtinniPatches/Textures/World design/specs/2026-12-30-world-map-settlements)"
+                % (len(absent), absent[0])]
+    return bad
+
+
+def t_the_clan_keeps_the_icon_of_the_game(patches=None, files=None):
+    """The user, 2026-12-31: the clan of the player has no sign of ours. No patch of the mod of the peoples gives a player's faction an icon, and no such picture is there."""
+    mod = settlement_art()[0]
+    if patches is None:
+        patches = [read(os.path.join(at, n)) for at, _, names in os.walk(os.path.join(mod, "Patches")) for n in names if n.endswith(".xml")]
+    bad = ["a patch of UtinniPatches gives the faction of the player an icon" for x in patches if re.search(r"<xpath>[^<]*isPlayer[^<]*factionIconPath", x)]
+    gone = (os.path.join(mod, "Textures", "World", "JawaFactions", "UtinniClan.png"), os.path.join(ROOT, "design", "specs", "2026-12-30-world-map-settlements", "assets", "seals", "Clan.webp"))
+    return bad + ["%s is back: the user put the clan back to the icon of the game" % os.path.relpath(p, ROOT) for p in gone if (p in files if files is not None else os.path.exists(p))]
+
+
+def t_one_people_one_sign(swap=None, seal_swap=None, from_seal=None, chosen=None):
+    """The two peoples whose seal was painted again show the same sign in the hologram and as the icon of the faction, and the bake and the cut write no icon or seal of another people."""
+    import ast
+    import numpy as np
+    from PIL import Image
+    mod, value, icons = settlement_art()
+    params = {k.arg: ast.literal_eval(k.value) for k in value["FROM_SEAL"].keywords}
+    method = ast.parse(read(os.path.join(ROOT, "design", "specs", "2026-12-30-world-map-settlements", "method", "seals_again.py")))
+    cut = next(n.value for n in method.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "CHOSEN")
     bad = []
-    missing = [k for k in REPAINTED_SEALS if k not in five]
-    if missing:
-        bad.append("FROM_SEAL in bake_settlement_art.py is missing repainted peoples: %s" % ", ".join(missing))
+    for what, have in (("FROM_SEAL in bake_settlement_art.py", from_seal or params), ("CHOSEN in seals_again.py", chosen or [k.arg for k in cut.keywords])):
+        if sorted(have) != sorted(REPAINTED_SEALS):
+            bad.append("%s names %s; the user took the new sign of %s alone" % (what, ", ".join(sorted(have)), " and ".join(REPAINTED_SEALS)))
+    new = [k for k in REPAINTED_SEALS if k in params]
     world = os.path.join(mod, "Textures", "World")
     if not os.path.exists(os.path.join(world, "JawaFactions")):
         return ["UNMEASURED: no picture on disk (a slim clone: scratch_clone.py shape . --media src/RimUtinni/UtinniPatches/Textures/World)"]
-    sign = {k: np.asarray(Image.open(os.path.join(world, "RUT_Settlements", "Signs", k + ".png")).convert("RGBA"))[..., 3] > 60 for k in five}
-    patch = read(os.path.join(mod, "Patches", "UtinniClanIcon.xml")) if patch is None else patch
-    if '/Defs/FactionDef[isPlayer="true"]/factionIconPath</xpath>' not in patch or "<factionIconPath>World/JawaFactions/UtinniClan</factionIconPath>" not in patch or not os.path.exists(
-            os.path.join(world, "JawaFactions", "UtinniClan.png")):
-        bad.append("the settlement of the player's clan has no sign of its own: the game shows a house of Earth")
-    for k in five:
+    sign = {k: np.asarray(Image.open(os.path.join(world, "RUT_Settlements", "Signs", k + ".png")).convert("RGBA"))[..., 3] > 60 for k in new}
+    for k in new:
         a = np.asarray(Image.open(os.path.join(world, "JawaFactions", icons[(swap or {}).get(k, k)] + ".png")).convert("RGBA")).astype(int)
         icon = (a[..., :3].mean(-1) > 50) & (a[..., 3] > 60)
-        far = {o: signs_apart(icon, sign[o]) for o in five}
+        far = {o: signs_apart(icon, sign[o]) for o in new}
         if min(far, key=far.get) != k or far[k] > 0.25:
             bad.append("the icon %s is not the sign of the seal of %s (%.2f unlike): run bake_settlement_art.py" % (icons[k], k, far[k]))
-        seal = seal_emblem(os.path.join(world, "RUT_Settlements", "Seals", (seal_swap or {}).get(k, k) + ".png"), from_seal[k])
-        far_seal = {o: signs_apart(seal, sign[o]) for o in five}
+        seal = seal_emblem(os.path.join(world, "RUT_Settlements", "Seals", (seal_swap or {}).get(k, k) + ".png"), params[k])
+        far_seal = {o: signs_apart(seal, sign[o]) for o in new}
         if min(far_seal, key=far_seal.get) != k or far_seal[k] > 0.25:
             bad.append("the hologram sign of %s does not match its seal %s.png (%.2f unlike): run bake_settlement_art.py" % (k, k, far_seal[k]))
     return bad
@@ -787,19 +837,20 @@ def main():
               t_the_hide_button_places_again, t_live_zoom_row, t_bench_usage)
     k = run(f, dotnet, where)
     bad = [(c.__name__, w) for c in on_kernel for w in c(k)] + [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
-    signs = t_one_people_one_sign()
-    if signs and signs[0].startswith("UNMEASURED"):
-        print("t_one_people_one_sign: " + signs[0])
-    else:
-        bad += [("t_one_people_one_sign", w) for w in signs]
-        if not signs and not t_one_people_one_sign(patch=""):
-            bad.append(("mutants", "t_one_people_one_sign stays green with no sign for the player's clan"))
-        if not signs and not t_one_people_one_sign({"Junkers": "Empire"}):
-            bad.append(("mutants", "t_one_people_one_sign stays green with the icon of another people"))
-        if not signs and not t_one_people_one_sign(seal_swap={"Junkers": "Empire"}):
-            bad.append(("mutants", "t_one_people_one_sign stays green when the seal disagrees with the hologram and icon"))
-        if not signs and not t_one_people_one_sign(from_seal_drop=("Deepwater",)):
-            bad.append(("mutants", "t_one_people_one_sign stays green when a repainted people is dropped from FROM_SEAL"))
+    clan = ("<xpath>/Defs/FactionDef[isPlayer=\"true\"]/factionIconPath</xpath>",)
+    for check, faults in (
+            (t_kept_coins, (("the drawings of two peoples changed places", dict(swap={"Hive": "Junkers"})),)),
+            (t_the_clan_keeps_the_icon_of_the_game, (("a patch that gives the clan an icon", dict(patches=clan, files=())),
+                                                     ("the picture of the clan", dict(patches=(), files=(os.path.join(settlement_art()[0], "Textures", "World", "JawaFactions", "UtinniClan.png"),))))),
+            (t_one_people_one_sign, (("the icon of another people", dict(swap={"Helix": "Empire"})), ("the seal of another people", dict(seal_swap={"Helix": "Empire"})),
+                                     ("a bake that leaves the Deepwater out", dict(from_seal=("Helix",))), ("a bake that makes the icon of the Junkers", dict(from_seal=("Helix", "Deepwater", "Junkers"))),
+                                     ("a cut that writes the seal of the Hive", dict(chosen=("Helix", "Deepwater", "Hive")))))):
+        said = check()
+        if said and said[0].startswith("UNMEASURED"):
+            print("%s: %s" % (check.__name__, said[0]))
+            continue
+        bad += [(check.__name__, w) for w in said]
+        bad += [("mutants", "%s stays green with %s" % (check.__name__, what)) for what, fault in faults if not said and not check(**fault)]
     if not bad:
         for check, name, old, new in KERNEL_MUTANTS:
             if old not in f[name]:
@@ -813,7 +864,7 @@ def main():
                 bad.append(("mutants", "%s stays green with a fault in %s (%r)" % (check.__name__, name, old)))
     for n, w in bad:
         print("FAIL %s: %s" % (n, w))
-    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(checks) + len(on_kernel) + 1, len(MUTANTS) + len(KERNEL_MUTANTS)))
+    print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(checks) + len(on_kernel) + 4, len(MUTANTS) + len(KERNEL_MUTANTS)))
     return 1 if bad else 0
 
 

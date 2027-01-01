@@ -27,12 +27,13 @@ this. Then they all vanish at once. Zooming in, you have to zoom in quite far be
 - The way in shows the same things as the way out, at the same heights.
 - Under the mouse, at every height where settlements show: a hologram with the sign and the name, on a soft dark backing; each letter and each line of the sign has a dark edge of its own. It stands on the town, or on the seal while the seal is seen, or on the bare place of a settlement whose seal is left out; a seal behind the sign, the name or the beam leaves while it is there.
 - The player's own settlement, and one whose map is open, has a ring of green light. The player's own seal never fades, also in the view from orbit.
-- Nothing on a seal comes from Earth. No seal shows a plant, animal, vessel or symbol that a person knows from Earth; the signs of Star Wars itself stay. The user,
-  2026-12-31: "please don't use terrestrial plants, animals, or vessels in these images". Until then five did: a swordfish (Deepwater), leaves (Wildsteam), a human
-  skull (Junkers), a honeycomb (Hive) and the ladder of DNA (Helix). `method/seals_again.py` holds the words of the new five: webbed hands that hold a ball of water, a
-  bowcaster, a welded brute helmet, the head of a Geonosian, and three bands round a pearl. The settlement of the player's own clan has the front of a
-  sandcrawler with its ramp down (`Patches/UtinniClanIcon.xml` of UtinniPatches): every player faction of the game carries the icon of an Earth house.
-  Enforcement: none, a program cannot see what a picture shows; a judge that did not make it is asked of each new seal "does it show a thing from Earth?".
+- **The coins are kept art.** The user, 2026-12-31, of the town seals: "I like your new ascendant helix and deepwater compact. the others should be restored to the older coins."
+  The sign of each of the five peoples: the Hive a honeycomb of seven cells, the Wildsteam three leaves, the Junkers a skull with crossed wrenches, all three older coins;
+  the Deepwater webbed hands that hold a ball of water, the Helix three bands round a pearl, both new (`method/seals_again.py`). The settlement of the player's own clan
+  carries the icon that the game gives a player's faction, on the blank seal; no sign of ours.
+  The rule "Nothing on a sign comes from Earth" is about the signs of marked places (`../2026-12-30-marked-places/boundary.md`). It does not reach the town seals: no judge
+  refuses a coin for a leaf, a honeycomb, a skull or the house of the clan, and no run paints one again without a new word of the user.
+  Enforced by: `t_kept_coins` and `t_the_clan_keeps_the_icon_of_the_game` of the selftest, and the user's keep of each picture in the art ledger.
 
 ## How it works
 
@@ -112,8 +113,12 @@ an object in orbit is chosen or a target is being picked, or when the player has
   cover, and from afar it leaves (promise few-from-afar of that page). It is not drawn where the seals leave no room: closer, it is there.
   It lies on the ground under all of ours. A hologram stands over it close by; from afar the sign leaves it free.
 - **others-stay.** Sites, caravans and settlements of other layers are not touched.
-- **one-people-one-sign.** The hologram and the icon of the faction in the lists of the game show the sign of the seal. For the five painted again,
-  `bake_settlement_art.py` makes both from the seal (`FROM_SEAL`); for the other seven the hologram comes from the icon. Test: `t_one_people_one_sign`.
+- **one-people-one-sign.** The hologram and the icon of the faction in the lists of the game show the sign of the seal. For the Deepwater and the Helix
+  `bake_settlement_art.py` makes both from the seal (`FROM_SEAL`). The icon of each other people is a drawing that the bake reads and never writes; the hologram
+  comes from it, and that of the Junkers from the seal, for the skull of the icon is too small. Test, for the two: `t_one_people_one_sign`.
+- **kept-coins.** The drawing, the seal, the hologram sign and the icon of the Hive, the Wildsteam, the Junkers, the Deepwater and the Helix are the pictures that the user
+  kept. Test: `t_kept_coins`.
+- **the-clan-keeps-the-icon-of-the-game.** No patch of UtinniPatches gives a player's faction an icon. Test: `t_the_clan_keeps_the_icon_of_the_game`.
 - **a-row-is-whole.** Each row names a faction, a town, a ground, a seal, a lamp picture and a sign that exist.
 - **ships-on-and-switches.** On by default, saved, reset, applied at once.
 - **dll-built-from-source.** The committed DLL is built from these sources.
@@ -126,7 +131,7 @@ Measured on 2026-12-30 on Guardian (game Steve3, RimWorld 1.7, a window of 1028x
 the whole planet in view with 96 settlements, five pairs of 6 seconds, off and on in turn. Last build, beside the
 signs of marked places, on game Steve1 in a window of 1024x728: 3.76 ms for a frame without, 3.77 ms with. Over ten visits the difference lay between -0.63 and
 +0.24 ms, on both sides of zero: no cost can be seen. Our own drawing takes 0.02 to 0.04 ms of the processor. What StepAside adds to the interface is not measured alone.
-With the seals painted again on 2026-12-31 (Steve3, 3032x1581, 13 seals in view): 17.61 ms for a frame without, 18.09 ms with, 0.025 ms of our own drawing; 19 readings, all PASS.
+With five seals painted again on 2026-12-31, two of which stayed (Steve3, 3032x1581, 13 seals in view): 17.61 ms for a frame without, 18.09 ms with, 0.025 ms of our own drawing; 19 readings, all PASS.
 Not measured: a window of 4K, and the graphics card alone.
 
 ## MEASURED: THE ZOOM

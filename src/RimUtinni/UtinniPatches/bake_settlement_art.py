@@ -4,8 +4,7 @@ Page: design/specs/2026-12-30-world-map-settlements/boundary.md. Needs numpy, cv
 
   in   design/specs/2026-12-30-world-map-settlements/assets/{towns,ground,seals}/<People>.webp and the faction icons of this mod
   out  Textures/World/RUT_Settlements/{Towns,Ground,Seals,Lamps,Signs}/<People>.png of this mod
-       Textures/World/JawaFactions/<Faction>.png for the five peoples of FROM_SEAL: one people has one sign on its seal, in its hologram and in the lists of the game;
-       and UtinniClan.png, the sign of the player's own clan
+       Textures/World/JawaFactions/<Faction>.png for the two peoples of FROM_SEAL alone; the icon of every other people is a drawing that this script reads and never writes
        src/RimMandrake/TerminalBiomes/Textures/World/RM_Settlements/Blank.png (the seal of a faction with no picture)
 
 Lamps: red = the windows, green = their glow on the ground, blue = where the sun sparks on a roof.
@@ -27,10 +26,10 @@ BLANK = os.path.join(ROOT, "src/RimMandrake/TerminalBiomes/Textures/World/RM_Set
 ICONS = dict(Hutts="HuttCartel", Junkers="Junkers", Tusken="DeepDesertTribes", Moot="JawaTradeMoot", Empire="GalacticEmpire", Hive="GeonosianHive",
              Homestead="HomesteadLeague", Blackstar="BlackstarCompany", Wildsteam="WildsteamClan", Deepwater="DeepwaterCompact",
              Helix="AscendantHelix", FreeDroids="FreeDroidEnclaves")
-# the five peoples whose sign was painted again on 2026-12-31, for the old one showed a thing from Earth (method/seals_again.py): the seal is the drawing, and the
-# hologram and the icon of the faction come from it. The light where the metal of the sign begins and where it is whole; how much of its red over blue, and of its colour, counts as light
+# the two peoples whose sign was painted again on 2026-12-31 and taken by the user (method/seals_again.py): the seal is the drawing, and the hologram and the icon of
+# the faction come from it. No other people belongs here: the user put the coins of Hive, Wildsteam and Junkers back (boundary.md, "The coins are kept art"). The light where the metal of the sign begins and where it is whole; how much of its red over blue, and of its colour, counts as light
 # (the shaded side of the metal is as dark as the enamel, and not of its colour)
-FROM_SEAL = dict(Deepwater=(.30, .40, 1.0, 0), Wildsteam=(.36, .46, 0, 0), Junkers=(.24, .34, .5, 0), Hive=(.30, .42, 0, 0), Helix=(.10, .22, 0, -1.0), Clan=(.28, .40, .4, 0))
+FROM_SEAL = dict(Deepwater=(.30, .40, 1.0, 0), Helix=(.10, .22, 0, -1.0))
 REACH = .432                                                                   # how far from the middle of the seal a sign reaches
 WINDOWS = dict(Hutts=70, Junkers=26, Tusken=5, Moot=95, Empire=60, Hive=24, Homestead=40, Blackstar=14, Wildsteam=45, Deepwater=45, Helix=30, FreeDroids=16)
 FIRES, GREEN = ("Hive", "Junkers", "Moot", "Tusken", "Wildsteam"), ("Deepwater", "FreeDroids")      # where the light of a town comes from: warm paint, or cold glass
@@ -142,10 +141,20 @@ def sign(k):
     if k in FROM_SEAL:
         m, l = emblem(k, n)
         m = m * (.45 + .55 * smooth(l, .5 * np.quantile(l[m > .8], .8), np.quantile(l[m > .8], .8)))
+    elif k == "Junkers":                                                       # the skull of its icon is too small to read: the sign of its seal
+        a = read(f"{IN}/seals/{k}.webp", n)
+        y, x = (np.mgrid[0:n, 0:n].astype(np.float32) + .5) / n - .5
+        r = np.hypot(x, y)
+        l = blur(lum(a), .8)
+        m = smooth(l + .6 * (a[..., 0] - a[..., 2]), .30, .52) * (1 - smooth(r, .395, .405))
+        q = m[int(n * .10):int(n * .90), int(n * .10):int(n * .90)]
+        _, part, stat, _ = cv2.connectedComponentsWithStats((q > .3).astype(np.uint8))
+        q = q * (stat[part, cv2.CC_STAT_AREA] > n * n * .004)                   # flecks of rust round the skull are no part of the sign
+        m = cv2.resize(q.astype(np.float32), (n, n), interpolation=cv2.INTER_CUBIC)
     else:
         a = np.asarray(Image.open(f"{ICON_DIR}/{ICONS[k]}.png").convert("RGBA").resize((512, 512), Image.LANCZOS), np.float32)
         l = blur(a[..., :3].mean(-1) * a[..., 3] / 255, 2)
-        dim, lo, hi = (.42, 90, 230) if k in ("FreeDroids", "Homestead", "Moot", "Tusken") else (.16, 120, 230)
+        dim, lo, hi = (.42, 90, 230) if k in ("FreeDroids", "Homestead", "Wildsteam", "Moot", "Tusken") else (.16, 120, 230)
         m = cv2.resize(np.clip((l - 50) / 50, 0, 1) * (dim + (1 - dim) * np.clip((l - lo) / (hi - lo), 0, 1)), (n, n), interpolation=cv2.INTER_AREA)
     return np.dstack([np.ones((n, n, 3), np.float32), np.clip(m, 0, 1)])
 
@@ -183,7 +192,6 @@ def main():
         if k in FROM_SEAL:
             write(f"{ICON_DIR}/{ICONS[k]}.png", icon(k))
         print(k, "chimneys", " ".join("(%.2f, %.2f)" % tuple(p) for p in lee[::max(1, len(lee) // 4)][:4]))
-    write(f"{ICON_DIR}/UtinniClan.png", icon("Clan"))                         # the player's own clan: its settlement has no town of ours, so the game lays this icon on the blank seal
     write(BLANK, blank())
 
 
