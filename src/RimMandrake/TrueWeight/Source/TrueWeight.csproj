@@ -21,8 +21,16 @@
     <HarmonyDll>C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\Current\Assemblies\0Harmony.dll</HarmonyDll>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="*.cs" />
-    <Compile Include="Kernel\*.cs" />
+    <Compile Include="RM_Bodies.cs" />
+    <Compile Include="RM_Crafts.cs" />
+    <Compile Include="RM_Defs.cs" />
+    <Compile Include="RM_Masses.cs" />
+    <Compile Include="RM_TrueWeightMod.cs" />
+    <Compile Include="RM_Wagons.cs" />
+    <Compile Include="RM_WeightProof.cs" />
+    <Compile Include="Kernel\RM_MassKernel.cs" />
+    <Compile Include="Kernel\RM_RoomKernel.cs" />
+    <Compile Include="Kernel\RM_StrengthKernel.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitCore.cs" Link="Shared\SettingsKitCore.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitDrawer.cs" Link="Shared\SettingsKitDrawer.cs" />
   </ItemGroup>
