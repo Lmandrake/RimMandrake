@@ -18799,3 +18799,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2027-01-01T01:40:58Z","tsn":1798767658592617515}
 {"seat":"RUNNER","event":"live","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2027-01-01T01:41:08Z","tsn":1798767668855278140}
 {"seat":"RUNNER","event":"note","id":"OPS_STEVE_WORK_DISK_DRAIN_IKOP","text":"ops_watch: cleared at 2027-01-01T01:43:48Z (steve.work_disk_free_gb now 32.4)","ts":"2027-01-01T01:44:19Z","tsn":1798767859041145892}
+{"seat":"RUNNER","event":"live","id":"LIVE_RESTORE_RM_POOL_ROOM","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2027-01-01T01:49:44Z","tsn":1798768184795055199}
