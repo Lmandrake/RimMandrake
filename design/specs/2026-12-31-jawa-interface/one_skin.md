@@ -243,7 +243,9 @@ frame) run in a game that the run holds. Readings of 0.2.0 on Dec 31 2026, 10:40
 | the same with the research window open | frame 16.7 and 16.7 ms, median difference -0.1; processor work 6.0 and 7.4 ms, median difference -0.8 |
 
 So the skin costs no frame time that this machine can show. Other games ran on the machine at the time.
-The full mod list: not run yet; the run waits for ArchBig, for Guardian holds only a part of those 316 mods.
+The full mod list, once, on ArchBig (2027-01-01, 311 mods loaded, interface scale 1.5): 101 of 101 fields, 27 of 27 patches, 9 of 9
+rows; 14 of 16 windows read. Not read: Droids (the full list holds no Droids tab) and ideoligions (the game did not open the tab).
+Windows of other mods (the research page, the policy columns, the trade buttons) take the skin.
 
 Fresh judges that saw only the pictures, four rounds (`scratch/old-scope/judge/` of agent storage on Guardian). Legibility: long text
 "reads calmly and sharply"; "the amber does not tire the eye, because long text stays off-white". Look, beside the three pictures

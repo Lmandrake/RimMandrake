@@ -15,6 +15,7 @@ using Verse;
 
 namespace RimUtinni.MenuShell
 {
+	[StaticConstructorOnStartup]
 	internal static class SkinHousing
 	{
 		private const int FirstId = 1555000000;

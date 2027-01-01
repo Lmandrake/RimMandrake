@@ -4,6 +4,7 @@
 import importlib.util
 import multiprocessing
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -134,7 +135,45 @@ def _test_sync_repairs_meta():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+ASSET_FIELD = re.compile(r"\bstatic (?:readonly )?(?:Texture2D|Texture|Material|Shader|Graphic|GameObject|MaterialPropertyBlock)(?:\[\])? \w+\s*[,;=]")
+CLASS_LINE = re.compile(r"^\s*(?:(?:public|internal|private|static|sealed|abstract|partial) )*class (\w+)")
+
+
+def asset_classes_without_attribute(text):
+    """Classes that hold a picture in a static field and do not carry [StaticConstructorOnStartup]: the game writes a warning
+    for each at every start (Verse.StaticConstructorOnStartupUtility.ReportProbablyMissingAttributes)."""
+    bad, owners, attributes = [], {}, ""     # owners: indent of a class line -> (its name, carries the attribute)
+    for line in text.splitlines():
+        if line.strip().startswith("["):
+            attributes += line
+            continue
+        indent = len(line) - len(line.lstrip("\t"))
+        m = CLASS_LINE.match(line)
+        if m:
+            owners[indent] = (m.group(1), "StaticConstructorOnStartup" in attributes)
+        elif ASSET_FIELD.search(line):
+            name, marked = owners[indent - 1]
+            if not marked and name not in bad:
+                bad.append(name)
+        attributes = ""
+    return bad
+
+
+def _test_no_start_warning():
+    bad = []
+    for name in sorted(os.listdir(os.path.join(HERE, "Source"))):
+        if name.endswith(".cs"):
+            with open(os.path.join(HERE, "Source", name), encoding="utf-8-sig") as f:
+                bad += asset_classes_without_attribute(f.read())
+    check("no class of ours draws the game's warning for a picture held without the startup attribute", bad == [], bad)
+    plain = "internal static class A\n{\n\tprivate sealed class B\n\t{\n\t}\n\tprivate static Texture2D calm;\n}\n"
+    check("the reader of the source sees a class without the attribute and passes one with it",
+          asset_classes_without_attribute(plain) == ["A"]
+          and asset_classes_without_attribute("[StaticConstructorOnStartup]\n" + plain) == [])
+
+
 def main():
+    _test_no_start_warning()
     shipped = run(HERE)
     check("shipped: every component PASS", shipped == ["PASS", "PASS", "PASS"], shipped)
     bg = "Defs/BackgroundImageDefs.xml"

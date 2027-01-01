@@ -1,0 +1,2 @@
+A detached job that claims a game must start its clean-up trap with cd to the whole tools clone, and must run its proof from that whole clone, not from a copied part. On 2026-12-31 a job on ArchBig failed twice: the copied proof lacked src/RimMandrake/rimflow/test_process.py, and the trap ran from another folder, so the stop failed and a game with 311 mods stayed up under the next run's hold.
+item: RIMMANDRAKE_PAINT_THE_JAWA_INTERFACE_AS_THE_OLD_SCOPE

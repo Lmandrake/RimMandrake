@@ -279,6 +279,7 @@ namespace RimUtinni.MenuShell
 	/// <summary>The bars of the inspect pane. The game fills a bar that means nothing special (no schedule, no area) with a
 	/// light grey under white words; it gets the calm amber. An area or a schedule with a colour of its own keeps it.</summary>
 	[HarmonyPatch(typeof(WidgetRow), nameof(WidgetRow.FillableBar))]
+	[StaticConstructorOnStartup]
 	internal static class Patch_WidgetRow_FillableBar
 	{
 		private static Texture2D calm;
