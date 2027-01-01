@@ -35,6 +35,8 @@ for _p in (HERE, os.path.join(HERE, "maptable")):
 PID = "mandrake.rm.paintedplanet"
 WHOLE = "mandrake.rm.biomes"                # Baroque Biomes draws the planet by itself
 FOLDER = "PaintedPlanet"
+# danger: a git or a copy that hangs holds the game of a run for ever. The longest copy measured took under 10 s.
+HANGS_S = 1800
 RM, UTINNI, SW = "src/RimMandrake/", "src/RimUtinni/UtinniPatches/", "src/RimStarWars/SWBestiary/"
 SHELL, SEAS, ICONS = RM + "BiomesShell/", RM + "TerminalBiomes/", "src/RimUtinni/AshkarrLandmarkArt/"
 CANON = "infrastructure/state/canon.yml"
@@ -82,9 +84,9 @@ class Main(object):
                 self.blob[path] = head.split()[2]
 
     def _git(self, *a):
-        r = subprocess.run(["git", "-C", self.repo, *a], capture_output=True)
+        r = subprocess.run(["git", "-C", self.repo, *a], capture_output=True, timeout=HANGS_S)
         if r.returncode:
-            raise Refused("git %s in %s: %s" % (a[0], self.repo, r.stderr.decode("utf-8", "replace").strip()[:300]))
+            raise Refused("git %s in %s: %s" % (a[0], self.repo, r.stderr.decode("utf-8", "replace").strip()))
         return r.stdout
 
     def read(self, path):
@@ -441,9 +443,9 @@ def put(home, mods):
     if os.path.isfile(os.path.join(to, "kit.json")):
         os.remove(os.path.join(to, "kit.json"))         # a copy that breaks off half way is not taken for a whole one
     for extra in (["--exclude=/kit.json"], []):         # by content, and no times: an unchanged file keeps its time
-        r = subprocess.run(["rsync", "-r", "--checksum", "--delete", *extra, home + "/", to + "/"], capture_output=True, text=True)
+        r = subprocess.run(["rsync", "-r", "--checksum", "--delete", *extra, home + "/", to + "/"], capture_output=True, text=True, timeout=HANGS_S)
         if r.returncode:
-            raise Refused("the painted planet was not copied whole into %s: %s" % (to, r.stderr.strip()[-300:]))
+            raise Refused("the painted planet was not copied whole into %s: %s" % (to, r.stderr.strip()))
     return True
 
 
@@ -527,7 +529,7 @@ def main(argv=None):
                 print("painted planet: the list does not name it, nothing to do")
                 return 0
         return 0 if install(Main(a.repo, a.ref), mods, config) else 1
-    except (Refused, OSError, SystemExit, KeyError, ValueError) as e:
+    except (Refused, OSError, SystemExit, KeyError, ValueError, subprocess.TimeoutExpired) as e:
         if isinstance(e, SystemExit) and not isinstance(e.code, str):
             raise
         print("painted planet: %s: %s" % ("COULD NOT LOOK" if a.act == "check" else "NOT PUT IN", e), file=sys.stderr)
