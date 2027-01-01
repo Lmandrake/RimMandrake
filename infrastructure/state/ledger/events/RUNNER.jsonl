@@ -18823,3 +18823,4 @@
 {"seat":"RUNNER","event":"note","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_C17EA340","text":"ops_watch: cleared at 2027-01-01T07:14:39+00:00: src/RimMandrake/rimflow/tests_name_their_part.py read green on the tip check at origin/main 29b7df56dce4","ts":"2027-01-01T07:14:42Z","tsn":1798787682972081367}
 {"seat":"RUNNER","event":"note","id":"OPS_PROMISE_BROKEN_REPAIR_DSBQ","text":"ops_watch: cleared at 2027-01-01T07:16:00Z (timers.promises_broken now 0)","ts":"2027-01-01T07:16:11Z","tsn":1798787771826263841}
 {"seat":"RUNNER","event":"note","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","text":"ops_watch: cleared at 2027-01-01T07:25:15Z (disk.rimworld_version_off now 0)","ts":"2027-01-01T07:25:30Z","tsn":1798788330832896372}
+{"seat":"RUNNER","event":"live","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2027-01-01T07:33:34Z","tsn":1798788814265939603}
