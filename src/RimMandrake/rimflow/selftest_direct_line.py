@@ -393,6 +393,16 @@ def t_a_later_read_of_the_current_content_clears_an_earlier_commit_and_the_other
             % owed)
         full, owed = DL.read_owed(repo, shas["quoted"])
         chk(lambda: owed == ["café.py"], "a file nobody read stays owed (%s)" % owed)
+        # a sealed read of OLDER content is no read of what stands now
+        with open(os.path.join(repo, "tool.py"), "w") as f:
+            f.write("print(4)\n")
+        _git(repo, "commit", "-q", "-am", "edit tool after its read")
+        unread = _git(repo, "rev-parse", "HEAD")
+        _git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+        full, owed = DL.read_owed(repo, unread)
+        chk(lambda: owed == ["tool.py"], "a commit whose tool.py differs from the read content owes it (%s)" % owed)
+        full, owed = DL.read_owed(repo, shas["code"])
+        chk(lambda: owed == ["tool.py"], "a read of older content clears no earlier commit (%s)" % owed)
 
         def asked(reply):
             seen = []
