@@ -60,6 +60,33 @@ def t_a_missing_mod_is_named():
     check("tier_refusal_stops", not want and bad == ["tier t is refused: x"], str(bad))
 
 
+def t_a_missing_mod_stops_the_command_before_the_game_lock():
+    import modset_builder
+    import small_list
+    with tempfile.TemporaryDirectory() as d:
+        config, spec = os.path.join(d, "walk_stage.json"), os.path.join(d, "small_list.json")
+        with open(config, "w", encoding="utf-8") as f:
+            json.dump({"save": "WALK", "stations": [{"name": "a", "rect": [1, 1, 1, 1]}]}, f)
+        with open(spec, "w", encoding="utf-8") as f:
+            json.dump({"tier": "t", "requires": []}, f)
+        env = {k: v for k, v in os.environ.items() if k not in (W.HELD_ENV, W.LIST_ENV)}
+        env.update({"RM_HOST": "archmagi", W.AIMED_ENV: "a"})
+        out = io.StringIO()
+        with (patch.dict(os.environ, env, clear=True),
+              patch.object(small_list, "scan", return_value={}),
+              patch.object(modset_builder, "tier_def", return_value={}),
+              patch.object(modset_builder, "resolve_tier", return_value=(LIST, ["mandrake.rm.gone"], [])),
+              patch("game_lock.run", return_value=W.EX_OK) as lock,
+              patch.object(W.os, "execve", side_effect=AssertionError("offline test must not re-exec")),
+              contextlib.redirect_stdout(out)):
+            rc = W.main(["M", "--game", "ArchBig", "--config", config, "--spec", spec,
+                         "--out", os.path.join(d, "out")])
+        last = (out.getvalue().splitlines() or [""])[-1]
+        check("a_missing_mod_stops_before_the_game_lock",
+              rc == W.EX_FAULT and not lock.called and last.startswith("NOT READY M on ArchBig:")
+              and "mandrake.rm.gone" in last, "rc=%s lock=%s out=%r" % (rc, lock.call_count, out.getvalue()))
+
+
 def t_the_save_is_loaded_only_on_the_list():
     d = tempfile.mkdtemp()
     try:
@@ -398,6 +425,8 @@ def t_a_station_wider_than_the_view_is_shot_zoomed_out():
     got = shoot(call, 16, 124, 600, 14, "s") if shoot else None
     shots = [kw.get("rootSize") for t, kw in calls if t == "rimworld/screenshot_cell_rect"]
     check("never_fits_ends_at_camera_max_with_refusal", shoot and got == refused and shots[-1] == 60 and len(shots) < 12, str(shots))
+    check("zoom_put_back_after_a_rect_that_never_fits",
+          shoot and calls[-1] == ("rimworld/set_camera_zoom", {"rootSize": 20.0}), str(calls[-1:]))
 
 
 def t_a_composed_mod_deploys_through_its_compose():
@@ -1814,7 +1843,8 @@ def t_a_rebuild_failure_shows_the_refusal_not_telemetry():
 
 def main():
     for t in (t_a_dated_walk_is_loaded_without_rebuilding, t_a_stored_walk_is_loaded_without_rebuilding,
-              t_a_walk_restart_does_not_wait_for_a_graceful_close, t_a_missing_mod_is_named, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
+              t_a_walk_restart_does_not_wait_for_a_graceful_close, t_a_missing_mod_is_named,
+              t_a_missing_mod_stops_the_command_before_the_game_lock, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
               t_a_bad_config_is_refused_by_name, t_an_explicit_station_number_stays_in_the_grid_key,
               t_a_logged_exception_is_found, t_a_save_comes_with_its_labels,
               t_the_model_watch_can_see, t_the_model_watch_can_read_processes_without_proc,

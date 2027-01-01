@@ -7,6 +7,7 @@ is Guardian for this test, whose third game (Steve3, port 5176) is no game of th
 import atexit
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -118,6 +119,19 @@ def t_a_hold_that_named_no_time_says_so():
     out = gl("query", "Steve3", pid=someone())[1]
     check("no time named" in out and "left" not in out and "over" not in out, "query says no time named", out)
     check("YOUR HOLD IS" not in gl("query", "Steve3", pid=pid)[2], "and its holder is told nothing")
+    other = someone()
+    views = {"query": out, "query all": gl("query", "all", pid=other)[1],
+             "a refused claim": gl("claim", "Steve3", "--for", "x", pid=other)[1]}
+    p, said = waiter()
+    p.terminate()
+    p.wait()
+    with open(said, encoding="utf-8") as f:
+        views["the view of the queue"] = f.read()
+    for name, text in views.items():
+        rows = [ln.strip() for ln in text.splitlines() if "bars 1 to 13" in ln]
+        check(bool(rows) and all("no time named" in ln for ln in rows), name + " says no time named", text)
+        check(bool(rows) and not any(re.search(r"\b(left|over|on time|within)\b", ln, re.I) for ln in rows),
+              name + " does not say that the hold is on time or over it", text)
 
 
 def t_the_holder_is_told_at_its_next_use_of_the_lock_and_of_the_bridge():
