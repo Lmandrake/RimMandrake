@@ -846,3 +846,11 @@ The user, in the Monolith session, about 4:15 PM PST: "Finish your work here. Co
 - From Dec 30 2:20 AM to Dec 31 4:07 PM every session of the loop was refused by the API at once (429, the account's budget spent) [measured, `metrics/session-*.jsonl` of the job]. The session of 4:07 PM runs.
 - The five pages Archmagi freed (The Rot, Webwork, Warscar, The Buried, Kept) stand; their line numbers are pinned to today's Truestore (HanSolo 9d353fe44b). A second note this session sent to those five builders was taken back the same minute.
 - Running now: six Opus readers on the 11 mods without a page, and two fresh Opus attackers on the 69 faults of weight 3 or more already published. Next: their pages, the repairs, the ten worst on `INDEX.md`, and the end milestone.
+
+## CREATURE_SCALE_MENDS: the five Problems repaired, law v0.3, 2026-12-31 4:40 PM PST
+- HanSolo main `ca8db3166`: `tools/mends.py` v0.3 repairs all five Problems of `ATTACK_1_RECOVERED.md`; the answers are appended to it. Table, food file, patches and `look.html` made again [measured: the tools rerun; the rows of every creature the attack named read by hand].
+- **His sizes** now come from all his words (`tools/his_cells.py`, 24 adults with a cell count of his). The dianoga keeps its 6 cells (body 4 -> 8.17); the blarth keeps 1 cell; the gromma is drawn at his "8 squares". A quote that stands only in a card's question is not his.
+- **The young crimson opee** takes no words about the adult: body 2.45, the adult 11.78.
+- **Follow-through grew two numbers:** each kind's threat price (`combatPower`, the base game's own line over 51 animals, R² 0.81), and herd migration switched off for 53 small races whose new body would make a migration of more than 20 animals. Pack animals with no word keep their body and load (kell dragon, mechahorse 140 kg).
+- `tables/food_per_day.csv` is remade with the repaired mends: **all its columns are now safe for the biome work**, `body_size_after` and `food_per_day_after` included.
+- Checked offline: `check_patches.py` PASS, 7 of 7 planted faults caught. Still running: `validate_patch.py` on the new patches (4 of 7 files 0 errors so far) and one fresh Opus attack. The hold on loading the branch stands until the end milestone.
