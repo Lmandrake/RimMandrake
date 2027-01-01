@@ -215,11 +215,6 @@ def connect(host, port):
         # the words of ssh's own failure, which callers look for (machine_route.check_route)
         print("rm-home-path: connect to host %s port %d: Connection timed out or refused (%s)" % (host, port, e), file=sys.stderr)
         return 1
-    with socket.socket(fileno=os.dup(1)) as to_ssh:
-        socket.send_fds(to_ssh, [b"\0"], [s.fileno()])
-    s.close()
-    if proc:
-        end_with_ssh(proc)
     say = os.environ.get("RM_HOME_PATH_SAY")
     if say:
         way = way.split()[0]
@@ -229,7 +224,12 @@ def connect(host, port):
             except Exception as e:  # noqa: BLE001 - the connection stands; only this line lacks the second reading
                 way = "home unread"
                 print("rm-home-path: Windows' own path was not read: %s: %s" % (type(e).__name__, e), file=sys.stderr)
-        print("rm-home-path: %s by %s copy=%s" % (host, way, copy_mark()), file=sys.stderr)
+        print("rm-home-path: %s by %s copy=%s" % (host, way, copy_mark()), file=sys.stderr, flush=True)
+    with socket.socket(fileno=os.dup(1)) as to_ssh:
+        socket.send_fds(to_ssh, [b"\0"], [s.fileno()])
+    s.close()
+    if proc:
+        end_with_ssh(proc)
     return 0
 
 

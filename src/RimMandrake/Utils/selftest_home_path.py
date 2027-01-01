@@ -7,6 +7,7 @@ tailscale.exe and a config of its own; no Tailscale, no Windows, no real ~/.ssh.
 import json
 import os
 import re
+import select
 import socket
 import subprocess
 import sys
@@ -68,6 +69,8 @@ def fake_exe(body):
 
 WORKS = """
 if sys.argv[1] == "status":
+    if os.environ.get("FAKE_STATUS_SLEEP"):
+        time.sleep(float(os.environ["FAKE_STATUS_SLEEP"]))
     print('{"Peer": {"k": {"DNSName": "127.x.", "TailscaleIPs": ["127.0.0.1"], "CurAddr": "%s"}}}' % os.environ.get("FAKE_CUR", "lan:1"))
     sys.exit()
 c = socket.create_connection(("127.0.0.1", HOME_PORT))
@@ -115,6 +118,21 @@ def t_home_answers_first():
     check(got == b"SSH-2.0-HOME\r\n" and rc == 0 and "by home direct" in err, "home-answers-first", repr((got, rc, err)))
     _, _, err, _ = dial(fake_exe(WORKS), RELAY_PORT, {"RM_HOME_PATH_SAY": "path", "FAKE_CUR": ""})
     check("by home relayed" in err, "home-answers-first", "a Windows that is relayed itself is said: " + err.strip())
+    ours, theirs = socket.socketpair()
+    p = subprocess.Popen([sys.executable, "-c", DRIVER % (str(HERE), fake_exe(WORKS)), str(RELAY_PORT)],
+                         stdout=theirs, stderr=subprocess.PIPE, text=True,
+                         env=dict(os.environ, RM_HOME_PATH_SAY="path", FAKE_STATUS_SLEEP="0.5"))
+    theirs.close()
+    ours.settimeout(SLOW_S * 2)
+    _, fds, _, _ = socket.recv_fds(ours, 1, 1)
+    ready = bool(select.select([p.stderr], [], [], 0)[0])
+    line = p.stderr.readline() if ready else ""
+    if fds:
+        os.close(fds[0])
+    ours.close()
+    p.communicate(timeout=SLOW_S * 2)
+    check(ready and "by home direct" in line, "home-answers-first",
+          "RM_HOME_PATH_SAY=path reaches stderr before send_fds hands the socket to ssh: " + repr((ready, line)))
 
 
 def t_a_killed_ssh_leaves_no_process():
