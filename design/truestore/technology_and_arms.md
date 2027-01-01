@@ -165,6 +165,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - The Mind Pillar stands in "An old prison of the Rakata", a dungeon built all around it, and not in the Spire. It is "the culmination of its own dungeon TBD later": the prison itself is not designed yet. (2026-12-31) [HISWORDS:4517] [HISWORDS:4518]
 - To sell a Mind Pillar, a LifeTithe or Reaping Tanks is politics: "trading it to factions strengthens the factions and angers others". No text aboard speaks of the Force for any of the three: "Let it be an ancient mystery for the lorehounds." (2026-12-31) [HISWORDS:4521]
 - The Reaping Tanks are the Rakata's machine that feeds on life: "A dreadful technology that keeps them semi-conscious". A living person, the "donor", is secured in a glowing tank, and "each of the tanks" then serves "as a power cube" for the machines of the makers. Each needs a kyber crystal to build, and the clan learns the technology from a dungeon. (2026-12-31) [HISWORDS:4519] [HISWORDS:4521]
+- Almost nobody has a shuttle on this world, so one that flies the air feels "VERY powerful". A shuttle that reaches orbit is rarer still, and for it weight is no longer an issue, only room. (2027-01-01) [MONOLITHR:946]
 
 ## Materials
 
@@ -243,3 +244,4 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 | LEVERANDG | `/home/mandrake/hansolo/concepts/FlowWorks/LEVER_AND_GLASS.md` |
 | STEAM | `/home/mandrake/hansolo/concepts/FlowWorks/STEAM.md` |
 | SUNMACHIN | `/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md` |
+| MONOLITHR | `infrastructure/agents/MONOLITH_REPORT.md` |

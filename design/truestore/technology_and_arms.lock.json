@@ -2113,6 +2113,17 @@
    }
   },
   {
+   "statement": "Almost nobody has a shuttle on this world, so one that flies the air feels \"VERY powerful\". A shuttle that reaches orbit is rarer still, and for it weight is no longer an issue, only room. (2027-01-01) [MONOLITHR:946]",
+   "sources": {
+    "MONOLITHR:946": {
+     "file": "infrastructure/agents/MONOLITH_REPORT.md",
+     "text": [
+      "11. The shuttle's hold, after the cargo research (HanSolo `concepts/WholeGame/mass_and_strength/CARGO.md`, b27683dea; def capture: passenger shuttle massCapacity 500, imperial shuttle 2000, both 5x3): by card, Jan 1 ~10:10 AM PST, his words whole: \"(1) for atmospheric shuttles and almost nobody HAS a shuttle on this world, so it should feel VERY powerful. (4) for full orbital shuttles, even rarer, and yes it makes weight no longer an issue, only volume.\" ((1) was \"About 20 t\"; (4) \"About 100 t\".) So an atmospheric shuttle holds about 20 t; a full orbital shuttle about 100 t, where the limit is volume, not weight. Which of the game's craft is atmospheric and which orbital is for the designer."
+     ]
+    }
+   }
+  },
+  {
    "statement": "Materials serve \"recovery, refiting, repair, and occasionally hacking together something that requires some of these rare materials\". The planet does not hold every mineral: \"a planet mining out every possible interesting mineral makes no sense\". Some materials come only by trade, which \"connects you to the greater Star Wars universe\". (2026-10-09) [HISWORDS:1897]",
    "sources": {
     "HISWORDS:1897": {

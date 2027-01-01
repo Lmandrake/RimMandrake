@@ -165,6 +165,7 @@
 {"id": "technology_and_arms:mind-pillar-stands-old-prison-rakata", "mark": "RULED", "says": "The Mind Pillar stands in \"An old prison of the Rakata\", a dungeon built all around it, and not in the Spire. It is \"the culmination of its own dungeon TBD later\": the prison itself is not designed yet. (2026-12-31) [HISWORDS:4517] [HISWORDS:4518]", "about": ["the Rakata", "the Spire"], "date": "2026-12-31", "his": ["S20261231T221013Z-2d00", "S20261231T221519Z-2b9f"]}
 {"id": "technology_and_arms:sell-mind-pillar-lifetithe-reaping-tanks", "mark": "RULED", "says": "To sell a Mind Pillar, a LifeTithe or Reaping Tanks is politics: \"trading it to factions strengthens the factions and angers others\". No text aboard speaks of the Force for any of the three: \"Let it be an ancient mystery for the lorehounds.\" (2026-12-31) [HISWORDS:4521]", "about": ["the Force"], "date": "2026-12-31", "his": ["S20261231T223420Z-7f55"]}
 {"id": "technology_and_arms:reaping-tanks-rakata-machine-feeds-life", "mark": "RULED", "says": "The Reaping Tanks are the Rakata's machine that feeds on life: \"A dreadful technology that keeps them semi-conscious\". A living person, the \"donor\", is secured in a glowing tank, and \"each of the tanks\" then serves \"as a power cube\" for the machines of the makers. Each needs a kyber crystal to build, and the clan learns the technology from a dungeon. (2026-12-31) [HISWORDS:4519] [HISWORDS:4521]", "about": ["the Rakata"], "date": "2026-12-31", "his": ["S20261231T222113Z-b64a", "S20261231T223420Z-7f55"]}
+{"id": "technology_and_arms:almost-nobody-shuttle-world-flies-air", "mark": "RULED", "says": "Almost nobody has a shuttle on this world, so one that flies the air feels \"VERY powerful\". A shuttle that reaches orbit is rarer still, and for it weight is no longer an issue, only room. (2027-01-01) [MONOLITHR:946]", "about": [], "date": "", "his": []}
 {"line": ""}
 {"line": "## Materials"}
 {"line": ""}
@@ -243,3 +244,4 @@
 {"key": "LEVERANDG", "file": "/home/mandrake/hansolo/concepts/FlowWorks/LEVER_AND_GLASS.md"}
 {"key": "STEAM", "file": "/home/mandrake/hansolo/concepts/FlowWorks/STEAM.md"}
 {"key": "SUNMACHIN", "file": "/home/mandrake/hansolo/concepts/Stillsand/SUN_MACHINES.md"}
+{"key": "MONOLITHR", "file": "infrastructure/agents/MONOLITH_REPORT.md"}
