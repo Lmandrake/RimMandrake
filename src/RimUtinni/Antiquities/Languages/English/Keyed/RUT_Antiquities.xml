@@ -10,4 +10,6 @@
   <!-- {0} stages read, {1} stages in all, {2} points a day, {3} the same as a number of Jawa -->
   <RUT_ShipResearch_Why>The ship works on this project beside the clan, day and night. With {0} of {1} stages of the antiquities read, it adds {2} points a day, about the work of {3} Jawa. Each stage read makes the ship faster.</RUT_ShipResearch_Why>
   <RUT_ShipResearch_StageLine>The ship remembers more, and it now researches beside the clan: +{0} points a day to the active project.</RUT_ShipResearch_StageLine>
+  <!-- {0} all pieces, {1} ruins, {2} vaults, {3} bought, {4} other, {5} places -->
+  <RUT_Antiquity_SoFar>So far in this world: {0} pieces ({1} in ruins, {2} in vaults, {3} bought, {4} from elsewhere) at {5} places.</RUT_Antiquity_SoFar>
 </LanguageData>

@@ -6,16 +6,9 @@
 
   - RUT_AntiquityReadingStation is the REAL, player-buildable furniture the
     reading job (Source/WorkGiver_ExamineAntiquity.cs,
-    JobDriver_ExamineAntiquity.cs) targets. 🖼 PLACEHOLDER ART — reuses the
-    same AIPersonaCore stand-in texture as the item defs (already proven
-    safe elsewhere in this repo, unlike a first attempt reusing vanilla's
-    "ResearchBenchSimple" texPath under Graphic_Single: that path is only
-    ever loaded as a Graphic_Multi's directional-suffix prefix, so a
-    Graphic_Single load against it hits "Could not load Texture2D at
-    ... in any active mod or in base resources" every time — live-verified
-    2026-09-04). Design doc section 4.2's authored-art-plus-animation
-    "turning cradle" object is slice 8; this is the functional placeholder
-    that makes the mechanism real without waiting on it.
+    JobDriver_ExamineAntiquity.cs) targets. One picture, drawn and judged in run
+    ShipStory; it does not turn with the building, and the cradle does not
+    move.
 
   - RUT_AntiquityCipherBench is NOT a real building. It exists only so
     every RUT_Antiq_* ResearchProjectDef can point requiredResearchBuilding
@@ -68,7 +61,7 @@
       <Mass>15</Mass>
     </statBases>
     <graphicData>
-      <texPath>Things/Item/Special/AIPersonaCore</texPath>
+      <texPath>Things/RUT_AntiquityReadingStation</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>

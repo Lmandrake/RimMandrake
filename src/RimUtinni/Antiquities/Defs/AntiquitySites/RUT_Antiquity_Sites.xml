@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Where the pieces come from: the one list of places for the whole mod (Source/AntiquityPlacer.cs, Source/AntiquityTrade.cs).
+  A new map is read once, when the game has made it. Names of other mods' defs are plain text, so a mod that is absent costs nothing.
+  Another mod that builds a ruin adds its own mark here by a patch. A place that lays pieces of its own keeps them, and they count.
+  The numbers that a player can change stand in the Mod Settings; the rest of them stand here.
+-->
+<Defs>
+
+  <RimMandrake.Utinni.Antiquities.AntiquitySitesDef>
+    <defName>RUT_AntiquitySites</defName>
+    <!-- a structure whose LayoutDef starts with one of these is a ruin of the makers: Odyssey's marked ruins (garrison, warehouse,
+         launch site), Ideology's and Biotech's ancient complexes, Odyssey's stockpiles -->
+    <ruinLayoutPrefixes>
+      <li>Ancient</li>
+    </ruinLayoutPrefixes>
+    <!-- a map with one of these buildings holds a sealed place of the makers -->
+    <ruinMarks>
+      <li>AncientCryptosleepCasket</li>
+    </ruinMarks>
+    <!-- a site whose part carries one of these tags is a vault (the vault quests, and Forsaken Vaults, which draws on the same parts) -->
+    <vaultSiteTags>
+      <li>RUT_Vault</li>
+    </vaultSiteTags>
+    <ruinPieces>1~3</ruinPieces>
+    <vaultPieces>8~15</vaultPieces>
+    <vaultsInWorld>6</vaultsInWorld>
+    <tradePiecesMax>6</tradePiecesMax>
+    <!-- weights of the three kinds: a vault's hoard leans to the steles, which speak of places -->
+    <ruinKinds><RUT_Antiquity_Urn>70</RUT_Antiquity_Urn><RUT_Antiquity_Stele>15</RUT_Antiquity_Stele><RUT_Antiquity_Gravegood>15</RUT_Antiquity_Gravegood></ruinKinds>
+    <vaultKinds><RUT_Antiquity_Urn>60</RUT_Antiquity_Urn><RUT_Antiquity_Stele>30</RUT_Antiquity_Stele><RUT_Antiquity_Gravegood>10</RUT_Antiquity_Gravegood></vaultKinds>
+    <!-- the broken ones on the floor of each place, in heaps -->
+    <shards>RUT_AntiquityShards</shards>
+    <shardHeaps>1~3</shardHeaps>
+    <!-- the Helix buys every piece and never sells one; the Empire destroys them -->
+    <neverSell>
+      <li>RUT_Jawa_AscendantHelix</li>
+      <li>Empire</li>
+      <li>OuterRim_GalacticEmpire</li>
+    </neverSell>
+    <!-- once the clan reads (LANGUAGE), the Trade Moot looks for pieces on its behalf -->
+    <finders>
+      <li>RUT_Jawa_IndigenousTribes</li>
+    </finders>
+    <finderFactor>3</finderFactor>
+    <!-- a town holds one this much more often than a caravan or a ship -->
+    <townFactor>2</townFactor>
+  </RimMandrake.Utinni.Antiquities.AntiquitySitesDef>
+
+</Defs>

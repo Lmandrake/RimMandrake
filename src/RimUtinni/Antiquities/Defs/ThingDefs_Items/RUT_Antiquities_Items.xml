@@ -14,6 +14,9 @@
   design doc section 4.3) is slice 2 and is not built here — CompAntiquity
   intentionally carries no per-instance text field yet.
 
+  Where the pieces come from: Defs/AntiquitySites/RUT_Antiquity_Sites.xml. Each def stays Sellable, so that no random
+  reward or stock of the game makes one past the world's count.
+
   Non-destructive by design (section 4.2: "spent for knowledge, intact
   for silver") — reading sets CompAntiquity.catalogued and nothing
   destroys the item.
@@ -44,6 +47,7 @@
       <li>Manufactured</li>
     </thingCategories>
     <comps>
+      <li Class="CompProperties_Forbiddable" />
       <li Class="RimMandrake.Utinni.Antiquities.CompProperties_Antiquity" />
     </comps>
   </ThingDef>
@@ -51,7 +55,7 @@
   <ThingDef ParentName="RUT_AntiquityBase">
     <defName>RUT_Antiquity_Urn</defName>
     <label>ancient urn</label>
-    <description>A glazed vessel, dense with pattern. Every ancient site on Ash'karr has these by the dozen — the ubiquitous form of a civilization that encoded everything that mattered into art the Assailant could never parse.</description>
+    <description>A glazed vessel, dense with pattern. The makers had them everywhere and put everything that mattered into the pattern, as art that the Assailant could never parse. Most are shards now; a ruin that still holds a whole one is worth the walk.</description>
     <graphicData>
       <texPath>Things/RUT_Antiquity_Urn</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -89,6 +93,19 @@
       <MarketValue>180</MarketValue>
       <Mass>1.5</Mass>
     </statBases>
+  </ThingDef>
+
+  <!-- the ones that broke: the reading station takes no shard, and a broom takes them away. Each picture is cut from our own urn. -->
+  <ThingDef ParentName="BaseFilth">
+    <defName>RUT_AntiquityShards</defName>
+    <label>urn shards</label>
+    <graphicData>
+      <texPath>Things/RUT_AntiquityShards</texPath>
+    </graphicData>
+    <filth>
+      <cleaningWorkToReduceThickness>35</cleaningWorkToReduceThickness>
+      <canFilthAttach>false</canFilthAttach>
+    </filth>
   </ThingDef>
 
 </Defs>

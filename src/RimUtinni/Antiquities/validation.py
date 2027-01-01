@@ -61,6 +61,12 @@ not an oversight):
       ("one negative is not a mechanism" / Pits' own struggle-clock note)
       is that asserting on one roll's outcome proves nothing either way.
 
+WHERE THE PIECES COME FROM (Source/PieceSupply.cs, AntiquitySites.cs, AntiquityPlacer.cs, AntiquityTrade.cs; the one list of
+places is Defs/AntiquitySites) is not covered by this suite: it needs ruins on twenty tiles and real vault sites. The count of a
+whole world and the pace are the offline test src/RimMandrake/Utils/selftest_urn_supply.py; the live proof was a script of its
+own (20 ruins, 3 vaults, a second visit, a read, a trade; 2027-01-01). Its five settings (ruinsHoldPieces, vaultsHoldPieces,
+worldPieces, tradersHoldPieces, traderChance) are UNCOVERED here for the same reason.
+
 Still not proven / likely first-live-run corrections:
   1. `wait_ticks(95000)` in `reading_completes_and_advances_research` is far
      larger than any wait_ticks call measured so far in this suite family

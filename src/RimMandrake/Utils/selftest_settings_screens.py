@@ -707,6 +707,8 @@ MODS = {
         "Reading the antiquities": "Now",
         "Key text bonus": "Now",
         "The ship's own research": "Now",   # ShipResearch.Pulse reads each of them every 250 ticks
+        "Pieces in ruins and vaults": "NewMapsOnly",   # AntiquityPlacer.MapMade runs once, when a map is made
+        "Pieces at traders": "NextPulse",   # Patch_TraderStock_Piece rolls when a trader's stock is made
     }, ()),
     "CathedralPass": ("CathedralPassMod.cs", "RimMandrake.Utinni.CathedralPass.csproj", {
         "Cathedral mechanoid pass": "Now",

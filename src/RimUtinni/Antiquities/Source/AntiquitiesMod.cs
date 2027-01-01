@@ -27,6 +27,12 @@ namespace RimMandrake.Utinni.Antiquities
         public static float shipResearchSpeed = 2f;
         public static float shipResearchCap = 1.5f;
         public static float shipResearchPointsPerDay = 280f;
+        // Where the pieces come from (PieceSupply.cs, AntiquityPlacer.cs, AntiquityTrade.cs).
+        public static bool ruinsHoldPieces = true;
+        public static bool vaultsHoldPieces = true;
+        public static int worldPieces = 86;
+        public static bool tradersHoldPieces = true;
+        public static float traderChance = 0.05f;
 
         public override void ExposeData()
         {
@@ -39,6 +45,11 @@ namespace RimMandrake.Utinni.Antiquities
             Scribe_Values.Look(ref shipResearchSpeed, "shipResearchSpeed", 2f);
             Scribe_Values.Look(ref shipResearchCap, "shipResearchCap", 1.5f);
             Scribe_Values.Look(ref shipResearchPointsPerDay, "shipResearchPointsPerDay", 280f);
+            Scribe_Values.Look(ref ruinsHoldPieces, "ruinsHoldPieces", true);
+            Scribe_Values.Look(ref vaultsHoldPieces, "vaultsHoldPieces", true);
+            Scribe_Values.Look(ref worldPieces, "worldPieces", 86);
+            Scribe_Values.Look(ref tradersHoldPieces, "tradersHoldPieces", true);
+            Scribe_Values.Look(ref traderChance, "traderChance", 0.05f);
         }
 
         // MOD_OPTIONS_RETROFIT_1: shipped value of every public static bool/float/int setting, read from the field initialisers.
@@ -155,6 +166,32 @@ namespace RimMandrake.Utinni.Antiquities
                 list.Label("A full day's work: " + shipResearchPointsPerDay.ToString("F0") + " research points (two Jawa make about 280)");
                 shipResearchPointsPerDay = list.Slider(shipResearchPointsPerDay, 20f, 1000f);
                 list.Label("Points a day after each stage: " + ShipCurve());
+                list.GapLine();
+            }
+
+            if (Group(list, "Pieces in ruins and vaults", RimMandrake.Shared.SettingScope.NewMapsOnly,
+                new[] { "ruinsHoldPieces", "vaultsHoldPieces", "worldPieces" }))
+            {
+                list.CheckboxLabeled("Ancient ruins hold pieces", ref ruinsHoldPieces,
+                    "On: an ancient ruin holds one to three urns, steles or grave-goods the first time that you go there. Off: new "
+                  + "ruins hold none.");
+                list.CheckboxLabeled("Vaults hold pieces", ref vaultsHoldPieces,
+                    "On: a vault holds eight to fifteen pieces. Off: the game adds none to a vault.");
+                list.Label("Pieces in the whole world: " + worldPieces + " (the ship needs 48 to remember everything)");
+                worldPieces = Mathf.RoundToInt(list.Slider(worldPieces, 50f, 200f));
+                list.Label("A place gives its pieces once. Pieces that you leave there unread still lie there when you come back.");
+                string soFar = Current.Game == null ? "" : AntiquityLedger.Line();
+                if (soFar != "") list.Label(soFar);
+                list.GapLine();
+            }
+
+            if (Group(list, "Pieces at traders", RimMandrake.Shared.SettingScope.NextPulse, new[] { "tradersHoldPieces", "traderChance" }))
+            {
+                list.CheckboxLabeled("Traders deal in pieces", ref tradersHoldPieces,
+                    "On: each trader buys the pieces, and now and then a town, a caravan or a ship has one to sell that somebody else "
+                  + "dug up. Off: no trader has one, and only a trader that asks for them buys them.");
+                list.Label("Chance that a caravan or a ship has one: " + traderChance.ToStringPercent() + " (a town: twice that)");
+                traderChance = list.Slider(traderChance, 0f, 0.5f);
                 list.GapLine();
             }
 

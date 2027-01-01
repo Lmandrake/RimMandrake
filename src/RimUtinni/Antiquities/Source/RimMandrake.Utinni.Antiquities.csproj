@@ -4,7 +4,8 @@
     ANTIQUITIES_TREE_BUILD_1 slice 1: the reading loop's C# (a WorkGiver, a
     JobDriver, a ThingComp, a DefModExtension, three [DefOf] classes) and the
     ship's own research (ShipResearch.cs). Harmony draws one line on the
-    research screen (Patch_ResearchScreen.cs); the "never by lab-hours alone" gate is a plain
+    research screen (Patch_ResearchScreen.cs) and lays the pieces on new maps
+    and in traders' stock (AntiquityPlacer.cs, AntiquityTrade.cs); the "never by lab-hours alone" gate is a plain
     requiredResearchBuilding pointed at an unbuildable bench def
     (RUT_Antiquities_Research.xml has the full reasoning). Mirrors
     src/RimUtinni/ShipMemory/Source/RimMandrake.Utinni.ShipMemory.csproj.
@@ -53,6 +54,10 @@
     <Compile Include="ShipResearchKernel.cs" />
     <Compile Include="ShipResearch.cs" />
     <Compile Include="Patch_ResearchScreen.cs" />
+    <Compile Include="PieceSupply.cs" />
+    <Compile Include="AntiquitySites.cs" />
+    <Compile Include="AntiquityPlacer.cs" />
+    <Compile Include="AntiquityTrade.cs" />
     <Compile Include="..\..\..\RimMandrake\_Shared\HarmonyResilience\PatchApplier.cs" Link="Shared\PatchApplier.cs" />
     <Compile Include="..\..\..\RimMandrake\_Shared\SettingsKit\SettingsKitCore.cs" Link="Shared\SettingsKitCore.cs" />
     <Compile Include="..\..\..\RimMandrake\_Shared\SettingsKit\SettingsKitDrawer.cs" Link="Shared\SettingsKitDrawer.cs" />
