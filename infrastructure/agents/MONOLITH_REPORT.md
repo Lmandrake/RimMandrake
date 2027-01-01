@@ -928,3 +928,12 @@ Asked by `MONOLITH_JOB_9.md` §Report at job 9's first graph page. Read with `ac
 - Worth your look [measured]: 461 built things weigh over 2x off their recipe; 281 get a mend by a rule of their class, 180 fit no rule and are listed for a designer (`partB/tables/recipe_disagree.csv`; the twenty worst are picture 6).
 - Still not known: no game has loaded `MassRules.xml` and no C# reads it yet; a mechanoid beast under MASSES.md's peoples rule weighs less than its flesh beast (a mechathrumbo at size 10 weighs 1,796 kg, a thrumbo at size 4 weighs 3,840), listed for the Conductor as MAS_NOTE_MECH_BEASTS_ON_PEOPLES_RULE; many real strength points rest on a guessed body mass (marked on each row).
 - No questions for you: nothing here needs your ruling before a build.
+
+## The user's answers on job 9 (MASS_AND_STRENGTH), Monolith session, Jan 1 2027 ~7:45 AM PST
+
+Asked by question card after the job 9 look page was opened for him on Nomad. His words, whole:
+
+1. The wagon's 1,500 kg cap against a beast's pull: "Do some real research on what wooden wagons could carry, and then what modern cars of a similar size can carry, to help normalize us. Most likely we will be letting the beast's pull set the limit. But we know roughly how it would go: wagons should be loadable such that a team of terrestrial animals are needed to pull them, because that's what people actually do. We shouldn't get in the way of that." A Monolith Opus helper does the research now; it writes `/Users/mandrake/ClaudeWork/rimmandrake/wagon-research-2027-01-01/WAGONS.md` (outside git) and its findings come to this page.
+2. Canon masses against job 7's sizes (varactyl, rancor, kaadu): by card, "Keep the sizes". Body size stands; the canon mass gives way.
+3. Mass as a creature's one true number: by card, yes, "plus what "kind" of creature it is: droid, terrestrial, flier (tend to be much less dense), sea creature, floater. With those two parameters, we should be able to calculate the rest."
+4. The trader's purse cap on a day's work (alignment question 2): "Need more information. What precisely are these more profitable trader methods of profit you are comparing salvage to?" Answered in the session from HanSolo `concepts/WholeGame/alignment/tables/ratios/exchange.csv`; still open.
