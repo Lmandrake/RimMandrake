@@ -18871,3 +18871,4 @@
 {"seat":"RUNNER","event":"note","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_1D830D71","text":"ops_watch: cleared at 2027-01-01T17:03:35+00:00: src/RimMandrake/Utils/art/selftest_flier_coats.py read green on the tip check at origin/main 0f3438651f22","ts":"2027-01-01T17:03:38Z","tsn":1798823018773231449}
 {"seat":"RUNNER","event":"note","id":"OPS_STEVE_WORK_DISK_DRAIN_IKOP","text":"ops_watch: cleared at 2027-01-01T17:10:38Z (steve.work_disk_free_gb now 34.7)","ts":"2027-01-01T17:10:46Z","tsn":1798823446230280860}
 {"seat":"RUNNER","event":"live","id":"LIVE_RESTORE_RM_POOL_ROOM","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2027-01-01T17:33:27Z","tsn":1798824807268988045}
+{"seat":"RUNNER","event":"note","id":"OPS_PROMISE_BROKEN_REPAIR_DSBQ","text":"ops_watch: cleared at 2027-01-01T18:02:57Z (timers.promises_broken now 0)","ts":"2027-01-01T18:03:24Z","tsn":1798826604510480127}
