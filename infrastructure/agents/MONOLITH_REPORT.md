@@ -903,3 +903,15 @@ The plan of the masses stands: HanSolo concepts/GimmeAHand/MASSES.md at b1027657
 - Finding [measured]: canon masses disagree with job 7's sizes by more than 2x for the varactyl (1,150 kg canon against 18,870 kg at body size 6.8), the rancor (1,650 against 12,960) and the kaadu (35 against 202). The body size decides; these need a mend of job 7's kind.
 - Part B (the Conductor's line of 6:33 PM): `partB/tables/all_masses.csv` gives the mass today and after, and the rule used, for all 16,197 ThingDefs. MASSES.md's 36 examples reproduce [measured]. 545 built things are off their recipe by over 2x; 202 of them name no rule that fixes them and are listed for the designer.
 - Next: part B's effects on play, and its rules-and-exceptions data file on branch `mass-and-strength`. Then a fresh Opus attacks the result.
+
+## Monolith: account left, Dec 31 2026, 8:47 PM PST
+
+Asked by `MONOLITH_JOB_9.md` §Report at job 9's first graph page. Read with `accounts.py` at 8:47 PM PST; what is left, each account on this machine [measured unless marked]:
+- genai GovCloud (active; the Monolith loops run on it): 97% left. It refused every session from Dec 30 2:24 AM to Dec 31 ~4 PM, and came back refilled; its next reset is read as Jan 31, 4:00 PM PST [guess ~85%].
+- genai Commercial: 100% left.
+- claude system: 77% left (Fable 97%); resets Wed Jan 6, 12:00 PM.
+- claude lukas: 69% left (Fable 87%); resets Wed Jan 6, 3:00 PM.
+- claude steven: 54% left (Fable 73%); resets Wed Jan 6, 2:00 PM.
+- codex: 100% left; resets Thu Jan 7, 5:13 PM.
+- agy gemini: weekly 23% left (resets Sat Jan 2, 5:23 PM), 5-hour 87% left.
+- agy claude+gpt: weekly 100%, 5-hour 100% left.
