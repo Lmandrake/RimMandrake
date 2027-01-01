@@ -66,7 +66,7 @@
     <receivesSignals>true</receivesSignals>
     <race>
       <body>BeetleLike</body>
-      <baseBodySize>5.0</baseBodySize>
+      <baseBodySize>4.277</baseBodySize>
       <baseHealthScale>5.0</baseHealthScale>
       <baseHungerRate>1.0</baseHungerRate>
       <foodType>VegetarianRoughAnimal, DendrovoreAnimal, AnimalProduct</foodType>

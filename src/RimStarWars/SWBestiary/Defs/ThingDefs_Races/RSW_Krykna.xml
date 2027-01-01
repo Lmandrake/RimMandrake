@@ -105,7 +105,7 @@
     <race>
       <body>RSW_Krykna</body>
       <baseHungerRate>0.25</baseHungerRate>
-      <baseBodySize>0.8</baseBodySize>
+      <baseBodySize>2.096</baseBodySize>
       <baseHealthScale>1.7</baseHealthScale>
       <leatherDef>RSW_Leather_Insectine</leatherDef>
       <useMeatFrom>Megaspider</useMeatFrom>
@@ -174,27 +174,27 @@
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Krykna/Krykna</texPath>
-          <drawSize>1</drawSize>
+          <drawSize>1.19</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Krykna/Krykna_Dessicated</texPath>
-          <drawSize>1</drawSize>
+          <drawSize>1.19</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Krykna/Krykna</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>1.786</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Krykna/Krykna_Dessicated</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>1.786</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Krykna/Krykna</texPath>
-          <drawSize>2.5</drawSize>
+          <drawSize>2.976</drawSize>
           <shadowData>
             <volume>(0.4, 0.5, 0.37)</volume>
             <offset>(0,0,0.0)</offset>
@@ -202,7 +202,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Krykna/Krykna_Dessicated</texPath>
-          <drawSize>2.5</drawSize>
+          <drawSize>2.976</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

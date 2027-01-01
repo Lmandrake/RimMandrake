@@ -77,7 +77,7 @@
     <race>
       <body>RSW_CanCell</body>
       <herdAnimal>true</herdAnimal>
-      <baseBodySize>1.45</baseBodySize>
+      <baseBodySize>1.137</baseBodySize>
       <baseHealthScale>1.45</baseHealthScale>
       <baseHungerRate>0.30</baseHungerRate>
       <foodType>OmnivoreRoughAnimal, OvivoreAnimal, AnimalProduct</foodType>
@@ -150,29 +150,29 @@
       <li>
         <bodyGraphicData>
           <texPath>swanimals/CanCell/CanCell</texPath>
-          <drawSize>1.25</drawSize>
+          <drawSize>1.515</drawSize>
           <color>(255,255,255)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/CanCell/CanCell_Dessicated</texPath>
-          <drawSize>1.25</drawSize>
+          <drawSize>1.515</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/CanCell/CanCell</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>1.818</drawSize>
           <color>(254,254,254)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/CanCell/CanCell_Dessicated</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>1.818</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/CanCell/CanCell</texPath>
-          <drawSize>1.9</drawSize>
+          <drawSize>2.303</drawSize>
           <color>(253,253,253)</color>
           <shadowData>
             <volume>(0.2, 0.3, 0.2)</volume>
@@ -181,7 +181,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/CanCell/CanCell_Dessicated</texPath>
-          <drawSize>1.9</drawSize>
+          <drawSize>2.303</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

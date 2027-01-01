@@ -122,7 +122,7 @@
     </comps>
     <race>
       <body>RSW_LavaFlea</body>
-      <baseBodySize>2.4</baseBodySize>
+      <baseBodySize>3.334</baseBodySize>
       <baseHealthScale>1.75</baseHealthScale>
       <baseHungerRate>0.5</baseHungerRate>
       <foodType>VegetarianRoughAnimal</foodType>

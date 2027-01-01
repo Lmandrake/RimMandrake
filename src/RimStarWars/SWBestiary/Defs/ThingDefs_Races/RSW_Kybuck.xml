@@ -100,7 +100,7 @@
     </tools>
     <race>
       <body>RSW_Kybuck</body>
-      <baseBodySize>1.00</baseBodySize>
+      <baseBodySize>1.466</baseBodySize>
       <baseHungerRate>0.2</baseHungerRate>
       <baseHealthScale>0.85</baseHealthScale>
       <foodType>VegetarianRoughAnimal</foodType>

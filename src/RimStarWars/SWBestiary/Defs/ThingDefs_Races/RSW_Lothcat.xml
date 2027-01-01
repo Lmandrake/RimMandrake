@@ -129,7 +129,7 @@
     <race>
       <body>QuadrupedAnimalWithPawsAndTail</body>
       <predator>true</predator>
-      <baseBodySize>0.35</baseBodySize>
+      <baseBodySize>0.63</baseBodySize>
       <maxPreyBodySize>0.3</maxPreyBodySize>
       <baseHungerRate>0.15</baseHungerRate>
       <baseHealthScale>0.45</baseHealthScale>

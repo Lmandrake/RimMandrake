@@ -88,7 +88,7 @@
     </tools>
     <race>
       <body>RSW_Scurrier</body>
-      <baseBodySize>0.2</baseBodySize>
+      <baseBodySize>0.312</baseBodySize>
       <baseHungerRate>0.1</baseHungerRate>
       <baseHealthScale>0.29</baseHealthScale>
       <foodType>OmnivoreRoughAnimal, OvivoreAnimal, AnimalProduct</foodType>

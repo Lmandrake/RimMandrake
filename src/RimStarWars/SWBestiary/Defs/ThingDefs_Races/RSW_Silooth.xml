@@ -120,7 +120,7 @@
       <body>RSW_Silooth</body>
       <predator>true</predator>
       <maxPreyBodySize>4.0</maxPreyBodySize>
-      <baseBodySize>3.0</baseBodySize>
+      <baseBodySize>7.015</baseBodySize>
       <baseHealthScale>4.0</baseHealthScale>
       <baseHungerRate>0.5</baseHungerRate>
       <foodType>OmnivoreRoughAnimal, DendrovoreAnimal, AnimalProduct</foodType>
@@ -200,7 +200,7 @@
         <labelPlural>silooth larvae</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/Silooth/Silooth_j</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.8736</drawSize>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -208,13 +208,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Silooth/Silooth_j_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.8736</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Silooth/Silooth</texPath>
-          <drawSize>5.0</drawSize>
+          <drawSize>4.368</drawSize>
           <shadowData>
             <volume>(1.7, 1.4, 0.9)</volume>
             <offset>(0,0,0.0)</offset>
@@ -222,13 +222,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Silooth/Silooth_Dessicated</texPath>
-          <drawSize>5.0</drawSize>
+          <drawSize>4.368</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Silooth/Silooth</texPath>
-          <drawSize>8.0</drawSize>
+          <drawSize>6.989</drawSize>
           <shadowData>
             <volume>(2.6, 1.6, 1.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -236,7 +236,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Silooth/Silooth_Dessicated</texPath>
-          <drawSize>8.0</drawSize>
+          <drawSize>6.989</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

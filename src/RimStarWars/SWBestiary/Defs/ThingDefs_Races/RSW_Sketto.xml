@@ -103,7 +103,7 @@
       <body>RSW_Bogwing</body>
       <predator>true</predator>
       <herdAnimal>true</herdAnimal>
-      <baseBodySize>0.4</baseBodySize>
+      <baseBodySize>0.5206</baseBodySize>
       <maxPreyBodySize>0.4</maxPreyBodySize>
       <baseHungerRate>0.12</baseHungerRate>
       <baseHealthScale>0.85</baseHealthScale>

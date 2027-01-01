@@ -93,7 +93,7 @@
       <body>RSW_MastiffPhalone</body>
       <herdAnimal>true</herdAnimal>
       <predator>true</predator>
-      <baseBodySize>2.0</baseBodySize>
+      <baseBodySize>1.647</baseBodySize>
       <baseHungerRate>0.18</baseHungerRate>
       <baseHealthScale>2.0</baseHealthScale>
       <maxPreyBodySize>4.0</maxPreyBodySize>
@@ -173,17 +173,17 @@
         <labelPlural>mastiff phalone chick</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/MastiffPhalone/MastiffPhalone</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.8107</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/MastiffPhalone/MastiffPhalone_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.8107</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/MastiffPhalone/MastiffPhalone</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.621</drawSize>
           <shadowData>
             <volume>(0.25, 0.3, 0.25)</volume>
             <offset>(0,0,0.0)</offset>
@@ -191,13 +191,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/MastiffPhalone/MastiffPhalone_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.621</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/MastiffPhalone/MastiffPhalone</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>2.432</drawSize>
           <shadowData>
             <volume>(0.3, 0.4, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -205,7 +205,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/MastiffPhalone/MastiffPhalone_Dessicated</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>2.432</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

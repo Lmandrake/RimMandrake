@@ -116,7 +116,7 @@
     <race>
       <body>RSW_Rancor</body>
       <predator>true</predator>
-      <baseBodySize>6.0</baseBodySize>
+      <baseBodySize>8.44</baseBodySize>
       <baseHungerRate>0.55</baseHungerRate>
       <baseHealthScale>7</baseHealthScale>
       <foodType>CarnivoreAnimal, OvivoreAnimal, AnimalProduct</foodType>
@@ -206,7 +206,7 @@
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Rancor/Rancor</texPath>
-          <drawSize>1.3</drawSize>
+          <drawSize>1.679</drawSize>
           <shadowData>
             <volume>(0.8, 0.6, 0.6)</volume>
             <offset>(0,0,-0.2)</offset>
@@ -214,7 +214,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Rancor/Rancor</texPath>
-          <drawSize>1.1</drawSize>
+          <drawSize>1.421</drawSize>
           <shadowData>
             <volume>(0.8, 0.6, 0.6)</volume>
             <offset>(0,0,-0.2)</offset>
@@ -222,13 +222,13 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Rancor/Rancor_Dessicated</texPath>
-          <drawSize>1.1</drawSize>
+          <drawSize>1.421</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Rancor/Rancor</texPath>
-          <drawSize>3.3</drawSize>
+          <drawSize>4.263</drawSize>
           <shadowData>
             <volume>(1.2, 1, 1)</volume>
             <offset>(0,0,-0.3)</offset>
@@ -236,7 +236,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Rancor/Rancor</texPath>
-          <drawSize>3.1</drawSize>
+          <drawSize>4.005</drawSize>
           <shadowData>
             <volume>(1.2, 1, 1)</volume>
             <offset>(0,0,-0.3)</offset>
@@ -244,13 +244,13 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Rancor/Rancor_Dessicated</texPath>
-          <drawSize>3.1</drawSize>
+          <drawSize>4.005</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Rancor/Rancor</texPath>
-          <drawSize>5.3</drawSize>
+          <drawSize>6.847</drawSize>
           <shadowData>
             <volume>(1.2, 1, 1)</volume>
             <offset>(0,0,-0.3)</offset>
@@ -258,7 +258,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Rancor/Rancor</texPath>
-          <drawSize>5.1</drawSize>
+          <drawSize>6.589</drawSize>
           <shadowData>
             <volume>(1.2, 1, 1)</volume>
             <offset>(0,0,-0.3)</offset>
@@ -266,7 +266,7 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Rancor/Rancor_Dessicated</texPath>
-          <drawSize>5.1</drawSize>
+          <drawSize>6.589</drawSize>
         </dessicatedBodyGraphicData>
         <butcherBodyPart>
           <bodyPartGroup>HeadAttackTool</bodyPartGroup>

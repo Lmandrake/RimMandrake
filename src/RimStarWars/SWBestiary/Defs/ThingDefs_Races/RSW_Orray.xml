@@ -113,7 +113,7 @@
       <predator>true</predator>
       <packAnimal>true</packAnimal>
       <maxPreyBodySize>1.5</maxPreyBodySize>
-      <baseBodySize>2.0</baseBodySize>
+      <baseBodySize>2.497</baseBodySize>
       <baseHungerRate>0.2</baseHungerRate>
       <baseHealthScale>2.5</baseHealthScale>
       <foodType>CarnivoreAnimal, OvivoreAnimal, AnimalProduct</foodType>
@@ -196,17 +196,17 @@
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Orray/Orray</texPath>
-          <drawSize>1.1</drawSize>
+          <drawSize>0.996</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Orray/Orray_Dessicated</texPath>
-          <drawSize>1.1</drawSize>
+          <drawSize>0.996</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Orray/Orray</texPath>
-          <drawSize>1.75</drawSize>
+          <drawSize>1.585</drawSize>
           <shadowData>
             <volume>(0.3, 0.3, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -214,13 +214,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Orray/Orray_Dessicated</texPath>
-          <drawSize>1.75</drawSize>
+          <drawSize>1.585</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Orray/Orray</texPath>
-          <drawSize>2.75</drawSize>
+          <drawSize>2.49</drawSize>
           <shadowData>
             <volume>(0.4, 0.4, 0.4)</volume>
             <offset>(0,0,0.0)</offset>
@@ -228,7 +228,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Orray/Orray_Dessicated</texPath>
-          <drawSize>2.75</drawSize>
+          <drawSize>2.49</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

@@ -170,7 +170,7 @@
       <predator>true</predator>
       <maxPreyBodySize>2.0</maxPreyBodySize>
       <herdAnimal>false</herdAnimal>
-      <baseBodySize>2.6</baseBodySize>
+      <baseBodySize>2.096</baseBodySize>
       <baseHealthScale>2.2</baseHealthScale>
       <baseHungerRate>0.4</baseHungerRate>
       <foodType>CarnivoreAnimal</foodType>
@@ -248,21 +248,21 @@
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/RM_Ollathrix/RM_Ollathrix</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>3.2</drawSize>
+          <drawSize>2.243</drawSize>
         </bodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/RM_Ollathrix/RM_Ollathrix</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>4.2</drawSize>
+          <drawSize>2.944</drawSize>
         </bodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/RM_Ollathrix/RM_Ollathrix</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>5.2</drawSize>
+          <drawSize>3.645</drawSize>
         </bodyGraphicData>
       </li>
     </lifeStages>

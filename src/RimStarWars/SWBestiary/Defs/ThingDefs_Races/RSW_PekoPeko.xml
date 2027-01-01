@@ -128,7 +128,7 @@
     <race>
       <body>RSW_FlyingAvian</body>
       <predator>true</predator>
-      <baseBodySize>2.5</baseBodySize>
+      <baseBodySize>0.9015</baseBodySize>
       <maxPreyBodySize>0.95</maxPreyBodySize>
       <baseHungerRate>0.6</baseHungerRate>
       <baseHealthScale>2.5</baseHealthScale>
@@ -217,23 +217,23 @@
         <labelPlural>peko-peko hatchlings</labelPlural>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/PekoPeko/PekoPeko_m</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.7114</drawSize>
           <color>(255,255,255)</color>
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>RimStarWars/SWBestiary/PekoPeko/PekoPeko_f</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.7114</drawSize>
           <color>(255,255,255)</color>
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/PekoPeko/PekoPeko_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.7114</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/PekoPeko/PekoPeko_m</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.423</drawSize>
           <color>(254,254,254)</color>
           <shadowData>
             <volume>(0.3, 0.3, 0.3)</volume>
@@ -242,7 +242,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>RimStarWars/SWBestiary/PekoPeko/PekoPeko_f</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.423</drawSize>
           <color>(254,254,254)</color>
           <shadowData>
             <volume>(0.3, 0.3, 0.3)</volume>
@@ -251,13 +251,13 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/PekoPeko/PekoPeko_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.423</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/PekoPeko/PekoPeko_m</texPath>
-          <drawSize>3.5</drawSize>
+          <drawSize>2.49</drawSize>
           <color>(253,253,253)</color>
           <shadowData>
             <volume>(0.4, 0.4, 0.4)</volume>
@@ -266,7 +266,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>RimStarWars/SWBestiary/PekoPeko/PekoPeko_f</texPath>
-          <drawSize>3.5</drawSize>
+          <drawSize>2.49</drawSize>
           <color>(253,253,253)</color>
           <shadowData>
             <volume>(0.4, 0.4, 0.4)</volume>
@@ -275,7 +275,7 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/PekoPeko/PekoPeko_Dessicated</texPath>
-          <drawSize>3.5</drawSize>
+          <drawSize>2.49</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>
@@ -308,23 +308,23 @@
         <labelPlural>peko-peko hatchlings</labelPlural>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/PekoPeko/PekoPeko_fB</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.7114</drawSize>
           <color>(255,255,255)</color>
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>RimStarWars/SWBestiary/PekoPeko/PekoPeko_fB</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.7114</drawSize>
           <color>(255,255,255)</color>
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/PekoPeko/PekoPeko_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.7114</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/PekoPeko/PekoPeko_fB</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.423</drawSize>
           <color>(254,254,254)</color>
           <shadowData>
             <volume>(0.3, 0.3, 0.3)</volume>
@@ -333,7 +333,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>RimStarWars/SWBestiary/PekoPeko/PekoPeko_fB</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.423</drawSize>
           <color>(254,254,254)</color>
           <shadowData>
             <volume>(0.3, 0.3, 0.3)</volume>
@@ -342,13 +342,13 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/PekoPeko/PekoPeko_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.423</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/PekoPeko/PekoPeko_fB</texPath>
-          <drawSize>3.5</drawSize>
+          <drawSize>2.49</drawSize>
           <color>(253,253,253)</color>
           <shadowData>
             <volume>(0.4, 0.4, 0.4)</volume>
@@ -357,7 +357,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>RimStarWars/SWBestiary/PekoPeko/PekoPeko_fB</texPath>
-          <drawSize>3.5</drawSize>
+          <drawSize>2.49</drawSize>
           <color>(253,253,253)</color>
           <shadowData>
             <volume>(0.4, 0.4, 0.4)</volume>
@@ -366,7 +366,7 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/PekoPeko/PekoPeko_Dessicated</texPath>
-          <drawSize>3.5</drawSize>
+          <drawSize>2.49</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

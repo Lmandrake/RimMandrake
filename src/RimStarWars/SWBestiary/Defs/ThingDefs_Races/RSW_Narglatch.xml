@@ -85,7 +85,7 @@
       <predator>true</predator>
       <packAnimal>true</packAnimal>
       <maxPreyBodySize>3.0</maxPreyBodySize>
-      <baseBodySize>4.0</baseBodySize>
+      <baseBodySize>3.421</baseBodySize>
       <baseHungerRate>0.2</baseHungerRate>
       <baseHealthScale>2.5</baseHealthScale>
       <foodType>CarnivoreAnimal, OvivoreAnimal, AnimalProduct</foodType>
@@ -160,25 +160,25 @@
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Narglatch/Narglatch_m</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>1.204</drawSize>
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Narglatch/Narglatch_f</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>1.204</drawSize>
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Narglatch/Narglatch_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>1.204</drawSize>
         </dessicatedBodyGraphicData>
         <femaleDessicatedBodyGraphicData>
           <texPath>swanimals/Narglatch/Narglatch_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>1.204</drawSize>
         </femaleDessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Narglatch/Narglatch_m</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>2.407</drawSize>
           <shadowData>
             <volume>(0.3, 0.3, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -186,7 +186,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Narglatch/Narglatch_f</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>2.407</drawSize>
           <shadowData>
             <volume>(0.3, 0.3, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -194,17 +194,17 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Narglatch/Narglatch_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>2.407</drawSize>
         </dessicatedBodyGraphicData>
         <femaleDessicatedBodyGraphicData>
           <texPath>swanimals/Narglatch/Narglatch_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>2.407</drawSize>
         </femaleDessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Narglatch/Narglatch_m</texPath>
-          <drawSize>3.5</drawSize>
+          <drawSize>4.213</drawSize>
           <shadowData>
             <volume>(0.4, 0.4, 0.4)</volume>
             <offset>(0,0,0.0)</offset>
@@ -212,7 +212,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Narglatch/Narglatch_f</texPath>
-          <drawSize>3.5</drawSize>
+          <drawSize>4.213</drawSize>
           <shadowData>
             <volume>(0.4, 0.4, 0.4)</volume>
             <offset>(0,0,0.0)</offset>
@@ -220,11 +220,11 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Narglatch/Narglatch_Dessicated</texPath>
-          <drawSize>3.5</drawSize>
+          <drawSize>4.213</drawSize>
         </dessicatedBodyGraphicData>
         <femaleDessicatedBodyGraphicData>
           <texPath>swanimals/Narglatch/Narglatch_Dessicated</texPath>
-          <drawSize>3.5</drawSize>
+          <drawSize>4.213</drawSize>
         </femaleDessicatedBodyGraphicData>
       </li>
     </lifeStages>

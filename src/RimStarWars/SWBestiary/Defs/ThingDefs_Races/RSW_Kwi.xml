@@ -160,7 +160,7 @@
     </comps>
     <race>
       <body>RSW_Kwi</body>
-      <baseBodySize>3.0</baseBodySize>
+      <baseBodySize>2.252</baseBodySize>
       <baseHealthScale>4.0</baseHealthScale>
       <baseHungerRate>0.50</baseHungerRate>
       <foodType>VegetarianRoughAnimal, AnimalProduct</foodType>
@@ -236,27 +236,27 @@
         <labelPlural>kwi hatchlings</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/Kwi/Kwi</texPath>
-          <drawSize>0.75</drawSize>
+          <drawSize>0.9485</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Kwi/Kwi_Dessicated</texPath>
-          <drawSize>0.75</drawSize>
+          <drawSize>0.9485</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Kwi/Kwi</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>2.529</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Kwi/Kwi_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>2.529</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Kwi/Kwi</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>3.794</drawSize>
           <shadowData>
             <volume>(0.4, 0.4, 0.4)</volume>
             <offset>(0,0,0.0)</offset>
@@ -264,7 +264,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Kwi/Kwi_Dessicated</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>3.794</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

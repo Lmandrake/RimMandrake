@@ -94,7 +94,7 @@
       <body>RSW_Manka</body>
       <herdAnimal>true</herdAnimal>
       <predator>true</predator>
-      <baseBodySize>3.0</baseBodySize>
+      <baseBodySize>1.647</baseBodySize>
       <baseHungerRate>0.3</baseHungerRate>
       <baseHealthScale>3</baseHealthScale>
       <maxPreyBodySize>3.0</maxPreyBodySize>
@@ -175,17 +175,17 @@
         <labelPlural>manka cubs</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/Manka/Manka</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.819</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Manka/Manka_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.819</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Manka/Manka</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.638</drawSize>
           <shadowData>
             <volume>(0.25, 0.3, 0.25)</volume>
             <offset>(0,0,0.0)</offset>
@@ -193,13 +193,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Manka/Manka_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.638</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Manka/Manka</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>2.457</drawSize>
           <shadowData>
             <volume>(0.3, 0.4, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -207,7 +207,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Manka/Manka_Dessicated</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>2.457</drawSize>
         </dessicatedBodyGraphicData>
         <butcherBodyPart>
           <bodyPartGroup>TuskAttackTool</bodyPartGroup>

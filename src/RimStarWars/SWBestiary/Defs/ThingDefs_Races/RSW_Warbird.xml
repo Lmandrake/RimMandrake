@@ -172,7 +172,7 @@
         <labelPlural>warbird chicks</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/Warbird/Warbird</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>1.973</drawSize>
           <shadowData>
             <volume>(0.475, 0.2, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -180,13 +180,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Warbird/Warbird_Dessicated</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>1.973</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Warbird/Warbird</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>3.945</drawSize>
           <shadowData>
             <volume>(0.72, 0.3, 0.45)</volume>
             <offset>(0,0,0.0)</offset>
@@ -194,13 +194,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Warbird/Warbird_Dessicated</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>3.945</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Warbird/Warbird</texPath>
-          <drawSize>5.0</drawSize>
+          <drawSize>6.575</drawSize>
           <shadowData>
             <volume>(0.95, 0.4, 0.6)</volume>
             <offset>(0,0,0.0)</offset>
@@ -208,7 +208,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Warbird/Warbird_Dessicated</texPath>
-          <drawSize>5.0</drawSize>
+          <drawSize>6.575</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

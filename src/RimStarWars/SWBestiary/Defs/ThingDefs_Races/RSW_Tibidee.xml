@@ -104,7 +104,7 @@
     </tools>
     <race>
       <body>RSW_Tibidee</body>
-      <baseBodySize>12.0</baseBodySize>
+      <baseBodySize>6.619</baseBodySize>
       <baseHealthScale>10.0</baseHealthScale>
       <baseHungerRate>0.75</baseHungerRate>
       <herdAnimal>true</herdAnimal>
@@ -198,7 +198,7 @@
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Tibidee/Tibidee</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>2.735</drawSize>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
             <offset>(0,0,-0.2)</offset>
@@ -206,13 +206,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Tibidee/Tibidee_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>2.735</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Tibidee/Tibidee</texPath>
-          <drawSize>6.0</drawSize>
+          <drawSize>8.205</drawSize>
           <shadowData>
             <volume>(0.6, 0.45, 0.45)</volume>
             <offset>(0,0,-0.25)</offset>
@@ -220,13 +220,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Tibidee/Tibidee_Dessicated</texPath>
-          <drawSize>6.0</drawSize>
+          <drawSize>8.205</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Tibidee/Tibidee</texPath>
-          <drawSize>8.0</drawSize>
+          <drawSize>10.94</drawSize>
           <shadowData>
             <volume>(0.8, 0.6, 0.6)</volume>
             <offset>(0,0,-0.3)</offset>
@@ -234,7 +234,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Tibidee/Tibidee_Dessicated</texPath>
-          <drawSize>8.0</drawSize>
+          <drawSize>10.94</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

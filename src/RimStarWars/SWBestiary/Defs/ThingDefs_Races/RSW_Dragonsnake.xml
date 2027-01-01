@@ -113,7 +113,7 @@
       <predator>true</predator>
       <maxPreyBodySize>4.0</maxPreyBodySize>
       <baseHungerRate>0.5</baseHungerRate>
-      <baseBodySize>4.0</baseBodySize>
+      <baseBodySize>3.167</baseBodySize>
       <baseHealthScale>4.0</baseHealthScale>
       <foodType>CarnivoreAnimal</foodType>
       <leatherDef>RSW_Leather_Saurian</leatherDef>
@@ -214,7 +214,7 @@
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.0</drawSize>
+          <drawSize>1.208</drawSize>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -223,18 +223,18 @@
         <swimmingGraphicData>
           <texPath>RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A_Swim</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.0</drawSize>
+          <drawSize>1.208</drawSize>
         </swimmingGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Dragonsnake/Dragonsnake_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>1.208</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.0</drawSize>
+          <drawSize>2.417</drawSize>
           <shadowData>
             <volume>(0.6, 0.45, 0.45)</volume>
             <offset>(0,0,0.0)</offset>
@@ -243,18 +243,18 @@
         <swimmingGraphicData>
           <texPath>RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A_Swim</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.0</drawSize>
+          <drawSize>2.417</drawSize>
         </swimmingGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Dragonsnake/Dragonsnake_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>2.417</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>4.0</drawSize>
+          <drawSize>4.833</drawSize>
           <shadowData>
             <volume>(0.8, 0.6, 0.6)</volume>
             <offset>(0,0,0.0)</offset>
@@ -263,11 +263,11 @@
         <swimmingGraphicData>
           <texPath>RimStarWars/SWBestiary/DragonsnakeCanon/Dragonsnake_A_Swim</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>4.0</drawSize>
+          <drawSize>4.833</drawSize>
         </swimmingGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Dragonsnake/Dragonsnake_Dessicated</texPath>
-          <drawSize>4.0</drawSize>
+          <drawSize>4.833</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

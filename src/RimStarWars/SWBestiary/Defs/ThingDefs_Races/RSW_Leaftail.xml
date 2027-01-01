@@ -57,7 +57,7 @@
     </tools>
     <race>
       <body>QuadrupedAnimalWithPawsAndTail</body>
-      <baseBodySize>0.2</baseBodySize>
+      <baseBodySize>0.275</baseBodySize>
       <baseHealthScale>0.25</baseHealthScale>
       <baseHungerRate>0.1</baseHungerRate>
       <foodType>OmnivoreRoughAnimal</foodType>

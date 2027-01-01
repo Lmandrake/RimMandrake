@@ -83,7 +83,7 @@
     </tools>
     <race>
       <body>QuadrupedAnimalWithHoovesAndHump</body>
-      <baseBodySize>1.9</baseBodySize>
+      <baseBodySize>2.217</baseBodySize>
       <baseHealthScale>2.0</baseHealthScale>
       <baseHungerRate>0.18</baseHungerRate>
       <foodType>VegetarianRoughAnimal</foodType>

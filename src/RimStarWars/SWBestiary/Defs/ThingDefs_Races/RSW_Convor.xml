@@ -105,7 +105,7 @@
       <body>RSW_FlyingAvian</body>
       <predator>true</predator>
       <herdAnimal>true</herdAnimal>
-      <baseBodySize>0.4</baseBodySize>
+      <baseBodySize>0.3218</baseBodySize>
       <maxPreyBodySize>0.4</maxPreyBodySize>
       <baseHungerRate>0.3</baseHungerRate>
       <baseHealthScale>0.85</baseHealthScale>
@@ -198,27 +198,27 @@
         <labelPlural>convor chicks</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/Convor/Convor</texPath>
-          <drawSize>0.50</drawSize>
+          <drawSize>0.3505</drawSize>
           <color>(255,255,255)</color>
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Convor/Convor_f</texPath>
-          <drawSize>0.5</drawSize>
+          <drawSize>0.3505</drawSize>
           <color>(255,255,255)</color>
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Convor/Convor_Dessicated</texPath>
-          <drawSize>0.50</drawSize>
+          <drawSize>0.3505</drawSize>
         </dessicatedBodyGraphicData>
         <femaleDessicatedBodyGraphicData>
           <texPath>swanimals/Convor/Convor_Dessicated</texPath>
-          <drawSize>0.5</drawSize>
+          <drawSize>0.3505</drawSize>
         </femaleDessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Convor/Convor</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.701</drawSize>
           <color>(254,254,254)</color>
           <shadowData>
             <volume>(0.2, 0.2, 0.2)</volume>
@@ -227,7 +227,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Convor/Convor_f</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.701</drawSize>
           <color>(254,254,254)</color>
           <shadowData>
             <volume>(0.2, 0.2, 0.2)</volume>
@@ -236,17 +236,17 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Convor/Convor_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.701</drawSize>
         </dessicatedBodyGraphicData>
         <femaleDessicatedBodyGraphicData>
           <texPath>swanimals/Convor/Convor_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.701</drawSize>
         </femaleDessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Convor/Convor</texPath>
-          <drawSize>1.25</drawSize>
+          <drawSize>0.8763</drawSize>
           <color>(253,253,253)</color>
           <shadowData>
             <volume>(0.3, 0.3, 0.3)</volume>
@@ -255,7 +255,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Convor/Convor_f</texPath>
-          <drawSize>1.25</drawSize>
+          <drawSize>0.8763</drawSize>
           <color>(253,253,253)</color>
           <shadowData>
             <volume>(0.3, 0.3, 0.3)</volume>
@@ -264,11 +264,11 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Convor/Convor_Dessicated</texPath>
-          <drawSize>1.25</drawSize>
+          <drawSize>0.8763</drawSize>
         </dessicatedBodyGraphicData>
         <femaleDessicatedBodyGraphicData>
           <texPath>swanimals/Convor/Convor_Dessicated</texPath>
-          <drawSize>1.25</drawSize>
+          <drawSize>0.8763</drawSize>
         </femaleDessicatedBodyGraphicData>
       </li>
     </lifeStages>

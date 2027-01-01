@@ -86,7 +86,7 @@
       <flightStartChanceOnJobStart>0.05</flightStartChanceOnJobStart>
       <flightSpeedFactor>2.5</flightSpeedFactor>
       <canFlyIntoMap>true</canFlyIntoMap>
-      <baseBodySize>0.12</baseBodySize>
+      <baseBodySize>0.5109</baseBodySize>
       <baseHealthScale>0.25</baseHealthScale>
       <baseHungerRate>0.2</baseHungerRate>
       <foodType>OmnivoreAnimal</foodType>

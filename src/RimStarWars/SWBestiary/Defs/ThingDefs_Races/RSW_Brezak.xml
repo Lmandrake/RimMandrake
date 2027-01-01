@@ -75,7 +75,7 @@
     <race>
       <body>RSW_Brezak</body>
       <predator>true</predator>
-      <baseBodySize>3.0</baseBodySize>
+      <baseBodySize>4.423</baseBodySize>
       <maxPreyBodySize>2.5</maxPreyBodySize>
       <baseHungerRate>0.8</baseHungerRate>
       <baseHealthScale>3.0</baseHealthScale>
@@ -152,7 +152,7 @@
         <labelPlural>brezak hatchlings</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/Brezak/Brezak</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>2.028</drawSize>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
             <offset>(0,0,-0.2)</offset>
@@ -160,13 +160,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Brezak/Brezak_Dessicated</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>2.028</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Brezak/Brezak</texPath>
-          <drawSize>3</drawSize>
+          <drawSize>4.056</drawSize>
           <shadowData>
             <volume>(0.6, 0.45, 0.45)</volume>
             <offset>(0,0,-0.25)</offset>
@@ -174,13 +174,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Brezak/Brezak_Dessicated</texPath>
-          <drawSize>3</drawSize>
+          <drawSize>4.056</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Brezak/Brezak</texPath>
-          <drawSize>5</drawSize>
+          <drawSize>6.76</drawSize>
           <shadowData>
             <volume>(0.8, 0.6, 0.6)</volume>
             <offset>(0,0,-0.3)</offset>
@@ -188,7 +188,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Brezak/Brezak_Dessicated</texPath>
-          <drawSize>5</drawSize>
+          <drawSize>6.76</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

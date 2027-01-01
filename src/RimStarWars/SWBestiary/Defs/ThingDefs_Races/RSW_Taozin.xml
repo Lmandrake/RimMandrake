@@ -151,7 +151,7 @@
       <predator>true</predator>
       <maxPreyBodySize>6.0</maxPreyBodySize>
       <baseHungerRate>1.0</baseHungerRate>
-      <baseBodySize>8.0</baseBodySize>
+      <baseBodySize>13.7</baseBodySize>
       <baseHealthScale>6</baseHealthScale>
       <foodType>CarnivoreAnimal, OvivoreAnimal, AnimalProduct</foodType>
       <lifeExpectancy>250</lifeExpectancy>

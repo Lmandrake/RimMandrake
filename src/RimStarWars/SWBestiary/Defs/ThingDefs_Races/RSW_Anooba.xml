@@ -116,7 +116,7 @@
       <body>RSW_Anooba</body>
       <predator>true</predator>
       <maxPreyBodySize>2.0</maxPreyBodySize>
-      <baseBodySize>0.95</baseBodySize>
+      <baseBodySize>1.402</baseBodySize>
       <baseHungerRate>0.12</baseHungerRate>
       <baseHealthScale>1.00</baseHealthScale>
       <foodType>CarnivoreAnimal, OvivoreAnimal, AnimalProduct</foodType>
@@ -201,21 +201,21 @@
         <labelPlural>anoobas pups</labelPlural>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Anooba/Anooba_f</texPath>
-          <drawSize>0.75</drawSize>
+          <drawSize>0.8985</drawSize>
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>RimStarWars/SWBestiary/Anooba/Anooba_f</texPath>
-          <drawSize>0.75</drawSize>
+          <drawSize>0.8985</drawSize>
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Anooba/Anooba_Dessicated</texPath>
-          <drawSize>0.75</drawSize>
+          <drawSize>0.8985</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Anooba/Anooba_f</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>1.198</drawSize>
           <shadowData>
             <volume>(0.25, 0.3, 0.25)</volume>
             <offset>(0,0,0.0)</offset>
@@ -223,7 +223,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>RimStarWars/SWBestiary/Anooba/Anooba_f</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>1.198</drawSize>
           <shadowData>
             <volume>(0.25, 0.3, 0.25)</volume>
             <offset>(0,0,0.0)</offset>
@@ -231,13 +231,13 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Anooba/Anooba_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>1.198</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Anooba/Anooba_f</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>1.797</drawSize>
           <shadowData>
             <volume>(0.3, 0.4, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -245,7 +245,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>RimStarWars/SWBestiary/Anooba/Anooba_f</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>1.797</drawSize>
           <shadowData>
             <volume>(0.3, 0.4, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -253,7 +253,7 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Anooba/Anooba_Dessicated</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>1.797</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

@@ -84,7 +84,7 @@
     </comps>
     <race>
       <body>RSW_Behemoth</body>
-      <baseBodySize>6.0</baseBodySize>
+      <baseBodySize>13.7</baseBodySize>
       <baseHungerRate>1.75</baseHungerRate>
       <baseHealthScale>8.0</baseHealthScale>
       <foodType>OmnivoreRoughAnimal, VegetarianRoughAnimal, AnimalProduct, DendrovoreAnimal</foodType>
@@ -175,25 +175,25 @@
         <labelPlural>behemoth calves</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/Behemoth/JawaBehemoth_m</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>4</drawSize>
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Behemoth/JawaBehemoth_f</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>4</drawSize>
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Behemoth/JawaBehemoth_m_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>4</drawSize>
         </dessicatedBodyGraphicData>
         <femaleDessicatedBodyGraphicData>
           <texPath>swanimals/Behemoth/JawaBehemoth_f_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>4</drawSize>
         </femaleDessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Behemoth/JawaBehemoth_m</texPath>
-          <drawSize>5.0</drawSize>
+          <drawSize>10</drawSize>
           <shadowData>
             <volume>(0.7, 0.6, 0.4)</volume>
             <offset>(0,0,0.0)</offset>
@@ -201,7 +201,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Behemoth/JawaBehemoth_f</texPath>
-          <drawSize>5.0</drawSize>
+          <drawSize>10</drawSize>
           <shadowData>
             <volume>(0.7, 0.6, 0.4)</volume>
             <offset>(0,0,0.0)</offset>
@@ -209,17 +209,17 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Behemoth/JawaBehemoth_m_Dessicated</texPath>
-          <drawSize>5.0</drawSize>
+          <drawSize>10</drawSize>
         </dessicatedBodyGraphicData>
         <femaleDessicatedBodyGraphicData>
           <texPath>swanimals/Behemoth/JawaBehemoth_f_Dessicated</texPath>
-          <drawSize>5.0</drawSize>
+          <drawSize>10</drawSize>
         </femaleDessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Behemoth/JawaBehemoth_m</texPath>
-          <drawSize>8.0</drawSize>
+          <drawSize>16</drawSize>
           <shadowData>
             <volume>(1, 0.8, 0.5)</volume>
             <offset>(0,0,0.0)</offset>
@@ -227,7 +227,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Behemoth/JawaBehemoth_f</texPath>
-          <drawSize>8.0</drawSize>
+          <drawSize>16</drawSize>
           <shadowData>
             <volume>(1, 0.8, 0.5)</volume>
             <offset>(0,0,0.0)</offset>
@@ -235,11 +235,11 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Behemoth/JawaBehemoth_m_Dessicated</texPath>
-          <drawSize>8.0</drawSize>
+          <drawSize>16</drawSize>
         </dessicatedBodyGraphicData>
         <femaleDessicatedBodyGraphicData>
           <texPath>swanimals/Behemoth/JawaBehemoth_f_Dessicated</texPath>
-          <drawSize>8.0</drawSize>
+          <drawSize>16</drawSize>
         </femaleDessicatedBodyGraphicData>
         <butcherBodyPart>
           <bodyPartGroup>HeadAttackTool</bodyPartGroup>

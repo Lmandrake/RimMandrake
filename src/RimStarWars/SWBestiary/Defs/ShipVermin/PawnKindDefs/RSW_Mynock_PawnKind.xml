@@ -34,7 +34,7 @@
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/ShipVermin/Mynock/Mynock</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>0.35</drawSize>
+          <drawSize>0.812</drawSize>
           <color>(255,255,255)</color>
         </bodyGraphicData>
       </li>
@@ -42,7 +42,7 @@
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/ShipVermin/Mynock/Mynock</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>0.5</drawSize>
+          <drawSize>1.16</drawSize>
           <color>(254,254,254)</color>
         </bodyGraphicData>
       </li>
@@ -50,7 +50,7 @@
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/ShipVermin/Mynock/Mynock</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>0.6</drawSize>
+          <drawSize>1.392</drawSize>
           <color>(253,253,253)</color>
         </bodyGraphicData>
       </li>

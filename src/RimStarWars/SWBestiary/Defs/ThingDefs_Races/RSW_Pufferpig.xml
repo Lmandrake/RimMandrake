@@ -85,7 +85,7 @@
     <race>
       <body>QuadrupedAnimalWithHoovesAndTusks</body>
       <baseHungerRate>1.0</baseHungerRate>
-      <baseBodySize>0.5</baseBodySize>
+      <baseBodySize>0.9252</baseBodySize>
       <baseHealthScale>1.5</baseHealthScale>
       <foodType>VegetarianRoughAnimal, AnimalProduct</foodType>
       <trainability>None</trainability>
@@ -164,35 +164,35 @@
         <label>puffer piglet</label>
         <bodyGraphicData>
           <texPath>swanimals/Pufferpig/PufferpigYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
-          <drawSize>0.5</drawSize>
+          <drawSize>0.425</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Pufferpig/Pufferpig_Dessicated</texPath>
-          <drawSize>0.5</drawSize>
+          <drawSize>0.425</drawSize>
         </dessicatedBodyGraphicData>
         <corpseGraphicData>
           <texPath>swanimals/Pufferpig/Pufferpig_i</texPath>
-          <drawSize>0.5</drawSize>
+          <drawSize>0.425</drawSize>
         </corpseGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Pufferpig/PufferpigYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
-          <drawSize>0.75</drawSize>
+          <drawSize>0.6375</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Pufferpig/Pufferpig_Dessicated</texPath>
-          <drawSize>0.75</drawSize>
+          <drawSize>0.6375</drawSize>
         </dessicatedBodyGraphicData>
         <corpseGraphicData>
           <texPath>swanimals/Pufferpig/Pufferpig_i</texPath>
-          <drawSize>0.75</drawSize>
+          <drawSize>0.6375</drawSize>
         </corpseGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Pufferpig/Pufferpig</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>1.275</drawSize>
           <shadowData>
             <volume>(0.3, 0.4, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -200,11 +200,11 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Pufferpig/Pufferpig_Dessicated</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>1.275</drawSize>
         </dessicatedBodyGraphicData>
         <corpseGraphicData>
           <texPath>swanimals/Pufferpig/Pufferpig_i</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>1.275</drawSize>
         </corpseGraphicData>
       </li>
     </lifeStages>

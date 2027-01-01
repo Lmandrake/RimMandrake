@@ -133,7 +133,7 @@
     <race>
       <body>RSW_Wampa</body>
       <predator>true</predator>
-      <baseBodySize>6</baseBodySize>
+      <baseBodySize>2.325</baseBodySize>
       <baseHungerRate>0.55</baseHungerRate>
       <baseHealthScale>7</baseHealthScale>
       <foodType>CarnivoreAnimal</foodType>
@@ -205,7 +205,7 @@
         <labelPlural>wampa cubs</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/Wampa/Wampa</texPath>  <!-- owner 2026-10-17: "Don't need a baby version." cubs draw the adult picture, smaller -->
-          <drawSize>1.0</drawSize>
+          <drawSize>0.8593</drawSize>
           <shadowData>
             <volume>(0.8, 0.6, 0.6)</volume>
             <offset>(0,0,-0.2)</offset>
@@ -213,13 +213,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Wampa/Wampa_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.8593</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Wampa/Wampa</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.719</drawSize>
           <shadowData>
             <volume>(1.2, 1, 1)</volume>
             <offset>(0,0,-0.3)</offset>
@@ -227,13 +227,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Wampa/Wampa_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.719</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Wampa/Wampa</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>2.578</drawSize>
           <shadowData>
             <volume>(1.2, 1, 1)</volume>
             <offset>(0,0,-0.3)</offset>
@@ -241,7 +241,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Wampa/Wampa_Dessicated</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>2.578</drawSize>
         </dessicatedBodyGraphicData>
         <butcherBodyPart>
           <bodyPartGroup>HeadAttackTool</bodyPartGroup>

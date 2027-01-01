@@ -112,7 +112,7 @@
     <race>
       <body>QuadrupedAnimalWithHoovesAndHorn</body>
       <herdAnimal>true</herdAnimal>
-      <baseBodySize>1.0</baseBodySize>
+      <baseBodySize>1.106</baseBodySize>
       <baseHealthScale>2.0</baseHealthScale>
       <baseHungerRate>0.3</baseHungerRate>
       <foodType>VegetarianRoughAnimal</foodType>

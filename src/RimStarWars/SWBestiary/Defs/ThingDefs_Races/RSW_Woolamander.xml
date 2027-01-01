@@ -70,7 +70,7 @@
     </tools>
     <race>
       <body>Monkey</body>
-      <baseBodySize>0.75</baseBodySize>
+      <baseBodySize>1.019</baseBodySize>
       <baseHealthScale>1.5</baseHealthScale>
       <baseHungerRate>0.3</baseHungerRate>
       <foodType>VegetarianRoughAnimal</foodType>

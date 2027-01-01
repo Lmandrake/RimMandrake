@@ -230,7 +230,7 @@
       <predator>true</predator>
       <maxPreyBodySize>4.0</maxPreyBodySize>
       <baseHungerRate>0.55</baseHungerRate>
-      <baseBodySize>5.0</baseBodySize>
+      <baseBodySize>3.959</baseBodySize>
       <baseHealthScale>4.5</baseHealthScale>
       <foodType>CarnivoreAnimal</foodType>
       <leatherDef>RSW_Leather_Saurian</leatherDef>
@@ -301,7 +301,7 @@
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/DragonsnakeAlbino/DragonsnakeAlbino</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.25</drawSize>
+          <drawSize>1.51</drawSize>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -310,18 +310,18 @@
         <swimmingGraphicData>
           <texPath>RimStarWars/SWBestiary/DragonsnakeAlbino/DragonsnakeAlbino_Swimming</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.25</drawSize>
+          <drawSize>1.51</drawSize>
         </swimmingGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Dragonsnake/Dragonsnake_Dessicated</texPath>
-          <drawSize>1.25</drawSize>
+          <drawSize>1.51</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/DragonsnakeAlbino/DragonsnakeAlbino</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.5</drawSize>
+          <drawSize>3.021</drawSize>
           <shadowData>
             <volume>(0.6, 0.45, 0.45)</volume>
             <offset>(0,0,0.0)</offset>
@@ -330,18 +330,18 @@
         <swimmingGraphicData>
           <texPath>RimStarWars/SWBestiary/DragonsnakeAlbino/DragonsnakeAlbino_Swimming</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.5</drawSize>
+          <drawSize>3.021</drawSize>
         </swimmingGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Dragonsnake/Dragonsnake_Dessicated</texPath>
-          <drawSize>2.5</drawSize>
+          <drawSize>3.021</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/DragonsnakeAlbino/DragonsnakeAlbino</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>5.0</drawSize>
+          <drawSize>6.041</drawSize>
           <shadowData>
             <volume>(0.8, 0.6, 0.6)</volume>
             <offset>(0,0,0.0)</offset>
@@ -350,11 +350,11 @@
         <swimmingGraphicData>
           <texPath>RimStarWars/SWBestiary/DragonsnakeAlbino/DragonsnakeAlbino_Swimming</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>5.0</drawSize>
+          <drawSize>6.041</drawSize>
         </swimmingGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Dragonsnake/Dragonsnake_Dessicated</texPath>
-          <drawSize>5.0</drawSize>
+          <drawSize>6.041</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

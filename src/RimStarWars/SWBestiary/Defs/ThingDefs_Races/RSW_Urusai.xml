@@ -96,7 +96,7 @@
       <herdAnimal>true</herdAnimal>
       <predator>true</predator>
       <maxPreyBodySize>0.7</maxPreyBodySize>
-      <baseBodySize>0.75</baseBodySize>
+      <baseBodySize>0.8949</baseBodySize>
       <baseHungerRate>0.2</baseHungerRate>
       <baseHealthScale>1.0</baseHealthScale>
       <foodType>CarnivoreAnimal</foodType>
@@ -187,18 +187,18 @@
         <labelPlural>urusai chicks</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/Urusai/Urusai</texPath>
-          <drawSize>0.50</drawSize>
+          <drawSize>0.4</drawSize>
           <color>(255,255,255)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Urusai/Urusai_Dessicated</texPath>
-          <drawSize>0.50</drawSize>
+          <drawSize>0.4</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Urusai/Urusai</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.8</drawSize>
           <color>(254,254,254)</color>
           <shadowData>
             <volume>(0.2, 0.2, 0.2)</volume>
@@ -207,13 +207,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Urusai/Urusai_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.8</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Urusai/Urusai</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.6</drawSize>
           <color>(253,253,253)</color>
           <shadowData>
             <volume>(0.3, 0.3, 0.3)</volume>
@@ -222,7 +222,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Urusai/Urusai_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.6</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

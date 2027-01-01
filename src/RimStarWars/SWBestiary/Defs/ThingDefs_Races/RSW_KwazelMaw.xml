@@ -65,7 +65,7 @@
       <predator>true</predator>
       <maxPreyBodySize>4.0</maxPreyBodySize>
       <baseHungerRate>1.0</baseHungerRate>
-      <baseBodySize>4.0</baseBodySize>
+      <baseBodySize>13.7</baseBodySize>
       <baseHealthScale>3.5</baseHealthScale>
       <foodType>CarnivoreAnimal</foodType>
       <leatherDef>Leather_Light</leatherDef>
@@ -139,7 +139,7 @@
         <labelPlural>kwazel maw neonates</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/KwazelMaw/KwazelMaw</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>5.46</drawSize>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -148,17 +148,17 @@
         <swimmingGraphicData>
           <texPath>swanimals/KwazelMaw/KwazelMaw_Swimming</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.0</drawSize>
+          <drawSize>5.46</drawSize>
         </swimmingGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/KwazelMaw/KwazelMaw_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>5.46</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/KwazelMaw/KwazelMaw</texPath>
-          <drawSize>4.0</drawSize>
+          <drawSize>10.92</drawSize>
           <shadowData>
             <volume>(0.6, 0.45, 0.45)</volume>
             <offset>(0,0,0.0)</offset>
@@ -167,17 +167,17 @@
         <swimmingGraphicData>
           <texPath>swanimals/KwazelMaw/KwazelMaw_Swimming</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>4.0</drawSize>
+          <drawSize>10.92</drawSize>
         </swimmingGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/KwazelMaw/KwazelMaw_Dessicated</texPath>
-          <drawSize>4.0</drawSize>
+          <drawSize>10.92</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/KwazelMaw/KwazelMaw</texPath>
-          <drawSize>6.0</drawSize>
+          <drawSize>16.38</drawSize>
           <shadowData>
             <volume>(0.8, 0.6, 0.6)</volume>
             <offset>(0,0,0.0)</offset>
@@ -186,11 +186,11 @@
         <swimmingGraphicData>
           <texPath>swanimals/KwazelMaw/KwazelMaw_Swimming</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>6.0</drawSize>
+          <drawSize>16.38</drawSize>
         </swimmingGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/KwazelMaw/KwazelMaw_Dessicated</texPath>
-          <drawSize>6.0</drawSize>
+          <drawSize>16.38</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

@@ -158,37 +158,37 @@
         <labelPlural>kaadu chicks</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/Kaadu/Kaadu_m</texPath>
-          <drawSize>0.75</drawSize>
+          <drawSize>0.6</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>swanimals/Kaadu/Kaadu_m_Swimming</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>0.75</drawSize>
+          <drawSize>0.6</drawSize>
         </swimmingGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Kaadu/Kaadu_Dessicated</texPath>
-          <drawSize>0.75</drawSize>
+          <drawSize>0.6</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Kaadu/Kaadu_m</texPath>
-          <drawSize>1.50</drawSize>
+          <drawSize>1.2</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>swanimals/Kaadu/Kaadu_m_Swimming</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.5</drawSize>
+          <drawSize>1.2</drawSize>
         </swimmingGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Kaadu/Kaadu_Dessicated</texPath>
-          <drawSize>1.50</drawSize>
+          <drawSize>1.2</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Kaadu/Kaadu_m</texPath>
-          <drawSize>2.50</drawSize>
+          <drawSize>2</drawSize>
           <shadowData>
             <volume>(0.4, 0.4, 0.4)</volume>
             <offset>(0,0,0.0)</offset>
@@ -197,11 +197,11 @@
         <swimmingGraphicData>
           <texPath>swanimals/Kaadu/Kaadu_m_Swimming</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.50</drawSize>
+          <drawSize>2</drawSize>
         </swimmingGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Kaadu/Kaadu_f</texPath>
-          <drawSize>2.50</drawSize>
+          <drawSize>2</drawSize>
           <shadowData>
             <volume>(0.4, 0.4, 0.4)</volume>
             <offset>(0,0,0.0)</offset>
@@ -210,15 +210,15 @@
         <femaleSwimmingGraphicData>
           <texPath>swanimals/Kaadu/Kaadu_f_Swimming</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.50</drawSize>
+          <drawSize>2</drawSize>
         </femaleSwimmingGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Kaadu/Kaadu_Dessicated</texPath>
-          <drawSize>2.50</drawSize>
+          <drawSize>2</drawSize>
         </dessicatedBodyGraphicData>
         <femaleDessicatedBodyGraphicData>
           <texPath>swanimals/Kaadu/Kaadu_Dessicated</texPath>
-          <drawSize>2.50</drawSize>
+          <drawSize>2</drawSize>
         </femaleDessicatedBodyGraphicData>
       </li>
     </lifeStages>

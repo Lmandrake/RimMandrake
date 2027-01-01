@@ -59,7 +59,7 @@
     <race>
       <body>RSW_Tauntaun</body>
       <baseHungerRate>0.45</baseHungerRate>
-      <baseBodySize>1.0</baseBodySize>
+      <baseBodySize>1.685</baseBodySize>
       <baseHealthScale>1.0</baseHealthScale>
       <foodType>OmnivoreRoughAnimal</foodType>
       <gestationPeriodDays>25</gestationPeriodDays>

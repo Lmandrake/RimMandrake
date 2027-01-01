@@ -60,7 +60,7 @@
     </comps>
     <race>
       <body>RSW_Dewback</body>
-      <baseBodySize>3.0</baseBodySize>
+      <baseBodySize>3.903</baseBodySize>
       <baseHungerRate>1.8</baseHungerRate>
       <baseHealthScale>2.75</baseHealthScale>
       <foodType>OmnivoreRoughAnimal</foodType>
@@ -159,7 +159,7 @@
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Dewback/Dewback</texPath>
-          <drawSize>1.33</drawSize>
+          <drawSize>1.948</drawSize>
           <shaderType>CutoutComplex</shaderType>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
@@ -168,13 +168,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Dewback/Dewback_Dessicated</texPath>
-          <drawSize>1.33</drawSize>
+          <drawSize>1.948</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Dewback/Dewback</texPath>
-          <drawSize>2.67</drawSize>
+          <drawSize>3.911</drawSize>
           <shaderType>CutoutComplex</shaderType>
           <shadowData>
             <volume>(0.6, 0.45, 0.45)</volume>
@@ -183,13 +183,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Dewback/Dewback_Dessicated</texPath>
-          <drawSize>2.67</drawSize>
+          <drawSize>3.911</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Dewback/Dewback</texPath>
-          <drawSize>4.0</drawSize>
+          <drawSize>5.859</drawSize>
           <shaderType>CutoutComplex</shaderType>
           <shadowData>
             <volume>(0.8, 0.6, 0.6)</volume>
@@ -198,7 +198,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Dewback/Dewback_Dessicated</texPath>
-          <drawSize>4.0</drawSize>
+          <drawSize>5.859</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

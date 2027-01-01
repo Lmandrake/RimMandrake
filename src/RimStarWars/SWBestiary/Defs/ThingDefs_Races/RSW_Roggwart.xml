@@ -88,7 +88,7 @@
     <race>
       <body>RSW_Roggwart</body>
       <predator>true</predator>
-      <baseBodySize>5.0</baseBodySize>
+      <baseBodySize>4.22</baseBodySize>
       <baseHungerRate>1.0</baseHungerRate>
       <baseHealthScale>5.0</baseHealthScale>
       <foodType>CarnivoreAnimal</foodType>

@@ -101,7 +101,7 @@
     </comps>
     <race>
       <body>RSW_Gelagrub</body>
-      <baseBodySize>2.4</baseBodySize>
+      <baseBodySize>3.064</baseBodySize>
       <baseHealthScale>1.75</baseHealthScale>
       <baseHungerRate>0.5</baseHungerRate>
       <foodType>VegetarianRoughAnimal, DendrovoreAnimal</foodType>
@@ -182,7 +182,7 @@
         <labelPlural>gelagrub larvae</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/Gelagrub/GelagrubYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
-          <drawSize>1.5</drawSize>
+          <drawSize>1.248</drawSize>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -190,13 +190,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Gelagrub/Gelagrub_Dessicated</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>1.248</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Gelagrub/GelagrubYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
-          <drawSize>3.0</drawSize>
+          <drawSize>2.495</drawSize>
           <shadowData>
             <volume>(0.6, 0.45, 0.45)</volume>
             <offset>(0,0,0.0)</offset>
@@ -204,13 +204,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Gelagrub/Gelagrub_Dessicated</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>2.495</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Gelagrub/Gelagrub</texPath>
-          <drawSize>4.0</drawSize>
+          <drawSize>3.327</drawSize>
           <shadowData>
             <volume>(0.8, 0.6, 0.6)</volume>
             <offset>(0,0,0.0)</offset>
@@ -218,7 +218,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Gelagrub/Gelagrub_Dessicated</texPath>
-          <drawSize>4.0</drawSize>
+          <drawSize>3.327</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

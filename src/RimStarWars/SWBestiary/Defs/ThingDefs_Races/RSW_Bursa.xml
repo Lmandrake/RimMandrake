@@ -84,7 +84,7 @@
       <body>QuadrupedAnimalWithPaws</body>
       <predator>true</predator>
       <herdAnimal>true</herdAnimal>
-      <baseBodySize>2.5</baseBodySize>
+      <baseBodySize>3.566</baseBodySize>
       <maxPreyBodySize>3.0</maxPreyBodySize>
       <baseHealthScale>2.5</baseHealthScale>
       <baseHungerRate>0.35</baseHungerRate>

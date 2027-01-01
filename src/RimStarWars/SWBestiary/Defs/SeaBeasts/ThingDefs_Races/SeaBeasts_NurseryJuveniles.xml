@@ -370,13 +370,14 @@
   <!-- The nursery-guard: not a fry like the rest, R11's "sub-adult lingering
        at the crèche mouths" (the_miasma.md §4). Still capped at the mechanism
        level (never reaches AnimalAdult minAge 0.3333), which lands it at
-       drawSize 1.80 forever: a real threat, visibly short of the full
-       2.25 adult that owns the open Grey Sea. -->
+       drawSize 2.406 forever: a real threat, visibly short of the full
+       13-square adult that owns the open Grey Sea. -->
   <ThingDef ParentName="RSW_OpeeSeaKiller">
     <defName>RSW_OpeeSeaKillerJuv</defName>
     <label>sub-adult opee sea killer</label>
     <description>An opee sea killer not yet grown to its full twenty-metre patience, lingering at the crèche mouths where it hatched rather than claiming a stretch of the open sea. Still armored, still fast on the tongue -- "don't kill what's small here" was written for beasts exactly this size.</description>
     <race>
+      <baseBodySize>4.12</baseBodySize>
       <lifeStageAges Inherit="False">
         <li>
           <def>AnimalBaby</def>
@@ -399,24 +400,24 @@
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/OpeeSeaKiller/OpeeSeaKiller</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.24</drawSize>
+          <drawSize>1.657</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/OpeeSeaKiller/OpeeSeaKiller</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.24</drawSize>
+          <drawSize>1.657</drawSize>
         </swimmingGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/OpeeSeaKiller/OpeeSeaKiller</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.80</drawSize>
+          <drawSize>2.406</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/OpeeSeaKiller/OpeeSeaKiller</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.80</drawSize>
+          <drawSize>2.406</drawSize>
         </swimmingGraphicData>
       </li>
     </lifeStages>

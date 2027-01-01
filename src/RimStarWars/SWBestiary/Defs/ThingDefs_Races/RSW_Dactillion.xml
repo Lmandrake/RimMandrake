@@ -107,7 +107,7 @@
       <body>RSW_Bogwing</body>
       <predator>true</predator>
       <maxPreyBodySize>2.5</maxPreyBodySize>
-      <baseBodySize>3.0</baseBodySize>
+      <baseBodySize>3.678</baseBodySize>
       <baseHungerRate>1.0</baseHungerRate>
       <baseHealthScale>2.5</baseHealthScale>
       <foodType>CarnivoreAnimal, OvivoreAnimal, AnimalProduct</foodType>
@@ -195,7 +195,7 @@
         <labelPlural>dactillion chicks</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/Dactillion/Dactillion</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>1.939</drawSize>
           <color>(255,255,255)</color>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
@@ -204,13 +204,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Dactillion/Dactillion_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>1.939</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Dactillion/Dactillion</texPath>
-          <drawSize>2</drawSize>
+          <drawSize>3.877</drawSize>
           <color>(254,254,254)</color>
           <shadowData>
             <volume>(0.6, 0.45, 0.45)</volume>
@@ -219,13 +219,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Dactillion/Dactillion_Dessicated</texPath>
-          <drawSize>2</drawSize>
+          <drawSize>3.877</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Dactillion/Dactillion</texPath>
-          <drawSize>3.5</drawSize>
+          <drawSize>6.785</drawSize>
           <color>(253,253,253)</color>
           <shadowData>
             <volume>(0.8, 0.6, 0.6)</volume>
@@ -234,7 +234,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Dactillion/Dactillion_Dessicated</texPath>
-          <drawSize>3.5</drawSize>
+          <drawSize>6.785</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

@@ -59,7 +59,7 @@
       <body>RSW_Veermok</body>
       <predator>true</predator>
       <maxPreyBodySize>2.5</maxPreyBodySize>
-      <baseBodySize>2.0</baseBodySize>
+      <baseBodySize>3.038</baseBodySize>
       <baseHealthScale>2.0</baseHealthScale>
       <baseHungerRate>0.4</baseHungerRate>
       <foodType>CarnivoreAnimal, OvivoreAnimal, AnimalProduct</foodType>

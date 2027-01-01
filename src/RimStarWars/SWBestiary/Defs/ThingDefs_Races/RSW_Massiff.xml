@@ -131,7 +131,7 @@
     <race>
       <body>RSW_Massiff</body>
       <predator>true</predator>
-      <baseBodySize>0.85</baseBodySize>
+      <baseBodySize>1.5</baseBodySize>
       <maxPreyBodySize>2.3</maxPreyBodySize>
       <baseHealthScale>1.00</baseHealthScale>
       <baseHungerRate>0.10</baseHungerRate>

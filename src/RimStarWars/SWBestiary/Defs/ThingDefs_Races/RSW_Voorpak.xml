@@ -79,7 +79,7 @@
       <body>RSW_Voorpak</body>
       <predator>true</predator>
       <maxPreyBodySize>0.5</maxPreyBodySize>
-      <baseBodySize>0.35</baseBodySize>
+      <baseBodySize>0.5864</baseBodySize>
       <baseHealthScale>0.5</baseHealthScale>
       <baseHungerRate>0.125</baseHungerRate>
       <foodType>CarnivoreAnimal, OvivoreAnimal, AnimalProduct</foodType>

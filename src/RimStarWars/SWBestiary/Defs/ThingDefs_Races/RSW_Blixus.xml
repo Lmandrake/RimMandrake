@@ -89,7 +89,7 @@
       <body>RSW_Blixus</body>
       <predator>true</predator>
       <maxPreyBodySize>4.0</maxPreyBodySize>
-      <baseBodySize>4.0</baseBodySize>
+      <baseBodySize>5.989</baseBodySize>
       <baseHungerRate>1.0</baseHungerRate>
       <baseHealthScale>4.0</baseHealthScale>
       <foodType>CarnivoreAnimal, OvivoreAnimal, AnimalProduct</foodType>
@@ -165,7 +165,7 @@
         <labelPlural>blixus zoeas</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/Blixus/Blixus</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>3.208</drawSize>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -174,17 +174,17 @@
         <swimmingGraphicData>
           <texPath>swanimals/Blixus/Blixus_Swimming</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.0</drawSize>
+          <drawSize>3.208</drawSize>
         </swimmingGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Blixus/Blixus_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>3.208</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Blixus/Blixus</texPath>
-          <drawSize>4.0</drawSize>
+          <drawSize>6.416</drawSize>
           <shadowData>
             <volume>(0.6, 0.45, 0.45)</volume>
             <offset>(0,0,0.0)</offset>
@@ -193,17 +193,17 @@
         <swimmingGraphicData>
           <texPath>swanimals/Blixus/Blixus_Swimming</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>4.0</drawSize>
+          <drawSize>6.416</drawSize>
         </swimmingGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Blixus/Blixus_Dessicated</texPath>
-          <drawSize>4.0</drawSize>
+          <drawSize>6.416</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Blixus/Blixus</texPath>
-          <drawSize>6.0</drawSize>
+          <drawSize>9.624</drawSize>
           <shadowData>
             <volume>(0.8, 0.6, 0.6)</volume>
             <offset>(0,0,0.0)</offset>
@@ -212,11 +212,11 @@
         <swimmingGraphicData>
           <texPath>swanimals/Blixus/Blixus_Swimming</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>6.0</drawSize>
+          <drawSize>9.624</drawSize>
         </swimmingGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Blixus/Blixus_Dessicated</texPath>
-          <drawSize>6.0</drawSize>
+          <drawSize>9.624</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

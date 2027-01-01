@@ -108,7 +108,7 @@
     <race>
       <body>RSW_Skalder</body>
       <baseHungerRate>1.5</baseHungerRate>
-      <baseBodySize>4.0</baseBodySize>
+      <baseBodySize>5.077</baseBodySize>
       <baseHealthScale>3.6</baseHealthScale>
       <foodType>VegetarianRoughAnimal, DendrovoreAnimal</foodType>
       <leatherDef>Leather_Elephant</leatherDef>
@@ -188,7 +188,7 @@
         <label>skalder calf</label>
         <bodyGraphicData>
           <texPath>swanimals/Skalder/SkalderYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
-          <drawSize>1.8</drawSize>
+          <drawSize>2.197</drawSize>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -197,17 +197,17 @@
         <swimmingGraphicData>
           <texPath>swanimals/Skalder/Skalder_Swimming</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.8</drawSize>
+          <drawSize>2.197</drawSize>
         </swimmingGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Skalder/Skalder_Dessicated</texPath>
-          <drawSize>1.8</drawSize>
+          <drawSize>2.197</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Skalder/SkalderYoung</texPath>   <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned young look -->
-          <drawSize>2.6</drawSize>
+          <drawSize>3.174</drawSize>
           <shadowData>
             <volume>(0.6, 0.45, 0.45)</volume>
             <offset>(0,0,0.0)</offset>
@@ -216,17 +216,17 @@
         <swimmingGraphicData>
           <texPath>swanimals/Skalder/Skalder_Swimming</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.6</drawSize>
+          <drawSize>3.174</drawSize>
         </swimmingGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Skalder/Skalder_Dessicated</texPath>
-          <drawSize>2.6</drawSize>
+          <drawSize>3.174</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Skalder/Skalder</texPath>
-          <drawSize>3.8</drawSize>
+          <drawSize>4.639</drawSize>
           <shadowData>
             <volume>(0.8, 0.6, 0.6)</volume>
             <offset>(0,0,0.0)</offset>
@@ -235,11 +235,11 @@
         <swimmingGraphicData>
           <texPath>swanimals/Skalder/Skalder_Swimming</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>3.8</drawSize>
+          <drawSize>4.639</drawSize>
         </swimmingGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Skalder/Skalder_Dessicated</texPath>
-          <drawSize>3.8</drawSize>
+          <drawSize>4.639</drawSize>
         </dessicatedBodyGraphicData>
         <butcherBodyPart>
           <bodyPartGroup>TuskAttackTool</bodyPartGroup>

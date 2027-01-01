@@ -85,7 +85,7 @@
     <race>
       <body>RSW_Gornt</body>
       <herdAnimal>true</herdAnimal>
-      <baseBodySize>0.85</baseBodySize>
+      <baseBodySize>1.028</baseBodySize>
       <baseHealthScale>0.7</baseHealthScale>
       <baseHungerRate>0.40</baseHungerRate>
       <foodType>OmnivoreRoughAnimal, OvivoreAnimal, AnimalProduct</foodType>

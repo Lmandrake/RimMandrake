@@ -181,7 +181,7 @@
         <labelPlural>drexl larvae</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/Drexl/Drexl_j</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>2.932</drawSize>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
             <offset>(0,0,-0.2)</offset>
@@ -189,13 +189,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Drexl/Drexl_j_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>2.932</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Drexl/Drexl</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>4.397</drawSize>
           <shadowData>
             <volume>(0.6, 0.45, 0.45)</volume>
             <offset>(0,0,-0.25)</offset>
@@ -203,13 +203,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Drexl/Drexl_Dessicated</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>4.397</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Drexl/Drexl</texPath>
-          <drawSize>5.0</drawSize>
+          <drawSize>7.329</drawSize>
           <shadowData>
             <volume>(0.8, 0.6, 0.6)</volume>
             <offset>(0,0,-0.3)</offset>
@@ -217,7 +217,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Drexl/Drexl_Dessicated</texPath>
-          <drawSize>5.0</drawSize>
+          <drawSize>7.329</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

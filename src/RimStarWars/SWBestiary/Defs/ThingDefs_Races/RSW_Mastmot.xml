@@ -64,7 +64,7 @@
     <race>
       <body>RSW_Mastmot</body>
       <herdAnimal>true</herdAnimal>
-      <baseBodySize>6</baseBodySize>
+      <baseBodySize>12.53</baseBodySize>
       <baseHungerRate>1.75</baseHungerRate>
       <baseHealthScale>8.0</baseHealthScale>
       <foodType>VegetarianRoughAnimal, DendrovoreAnimal</foodType>
@@ -152,7 +152,7 @@
         <labelPlural>mastmot calves</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/Mastmot/Mastmot_j</texPath>
-          <drawSize>2</drawSize>
+          <drawSize>4.203</drawSize>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -160,13 +160,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Mastmot/Mastmot_j_Dessicated</texPath>
-          <drawSize>2</drawSize>
+          <drawSize>4.203</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Mastmot/Mastmot_m</texPath>
-          <drawSize>3.5</drawSize>
+          <drawSize>7.354</drawSize>
           <shadowData>
             <volume>(0.7, 0.6, 0.4)</volume>
             <offset>(0,0,0.0)</offset>
@@ -174,7 +174,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Mastmot/Mastmot_f</texPath>
-          <drawSize>3.5</drawSize>
+          <drawSize>7.354</drawSize>
           <shadowData>
             <volume>(0.7, 0.6, 0.4)</volume>
             <offset>(0,0,0.0)</offset>
@@ -182,17 +182,17 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Mastmot/Mastmot_m_Dessicated</texPath>
-          <drawSize>3.5</drawSize>
+          <drawSize>7.354</drawSize>
         </dessicatedBodyGraphicData>
         <femaleDessicatedBodyGraphicData>
           <texPath>swanimals/Mastmot/Mastmot_f_Dessicated</texPath>
-          <drawSize>3.5</drawSize>
+          <drawSize>7.354</drawSize>
         </femaleDessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Mastmot/Mastmot_m</texPath>
-          <drawSize>4.75</drawSize>
+          <drawSize>9.981</drawSize>
           <shadowData>
             <volume>(1, 0.8, 0.5)</volume>
             <offset>(0,0,0.0)</offset>
@@ -200,7 +200,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Mastmot/Mastmot_f</texPath>
-          <drawSize>4.75</drawSize>
+          <drawSize>9.981</drawSize>
           <shadowData>
             <volume>(1, 0.8, 0.5)</volume>
             <offset>(0,0,0.0)</offset>
@@ -208,11 +208,11 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Mastmot/Mastmot_m_Dessicated</texPath>
-          <drawSize>4.75</drawSize>
+          <drawSize>9.981</drawSize>
         </dessicatedBodyGraphicData>
         <femaleDessicatedBodyGraphicData>
           <texPath>swanimals/Mastmot/Mastmot_f_Dessicated</texPath>
-          <drawSize>4.75</drawSize>
+          <drawSize>9.981</drawSize>
         </femaleDessicatedBodyGraphicData>
         <butcherBodyPart>
           <bodyPartGroup>TuskAttackTool</bodyPartGroup>

@@ -128,36 +128,36 @@
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/SandoAquaMonster/SandoAquaMonster</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>3.91</drawSize>
+          <drawSize>7.551</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/SandoAquaMonster/SandoAquaMonster</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>3.91</drawSize>
+          <drawSize>7.551</drawSize>
         </swimmingGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/SandoAquaMonster/SandoAquaMonster</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>5.69</drawSize>
+          <drawSize>10.99</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/SandoAquaMonster/SandoAquaMonster</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>5.69</drawSize>
+          <drawSize>10.99</drawSize>
         </swimmingGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/SandoAquaMonster/SandoAquaMonster</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>7.11</drawSize>
+          <drawSize>13.73</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/SandoAquaMonster/SandoAquaMonster</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>7.11</drawSize>
+          <drawSize>13.73</drawSize>
         </swimmingGraphicData>
       </li>
     </lifeStages>
@@ -273,36 +273,36 @@
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/ElderSando/ElderSando</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>4.68</drawSize>
+          <drawSize>9.041</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/ElderSando/ElderSando</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>4.68</drawSize>
+          <drawSize>9.041</drawSize>
         </swimmingGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/ElderSando/ElderSando</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>6.80</drawSize>
+          <drawSize>13.14</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/ElderSando/ElderSando</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>6.80</drawSize>
+          <drawSize>13.14</drawSize>
         </swimmingGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/ElderSando/ElderSando</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>8.50</drawSize>
+          <drawSize>16.42</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/ElderSando/ElderSando</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>8.50</drawSize>
+          <drawSize>16.42</drawSize>
         </swimmingGraphicData>
       </li>
     </lifeStages>
@@ -417,36 +417,36 @@
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/StormSando/StormSando</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>3.62</drawSize>
+          <drawSize>6.992</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/StormSando/StormSando</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>3.62</drawSize>
+          <drawSize>6.992</drawSize>
         </swimmingGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/StormSando/StormSando</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>5.26</drawSize>
+          <drawSize>10.16</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/StormSando/StormSando</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>5.26</drawSize>
+          <drawSize>10.16</drawSize>
         </swimmingGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/StormSando/StormSando</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>6.58</drawSize>
+          <drawSize>12.71</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/StormSando/StormSando</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>6.58</drawSize>
+          <drawSize>12.71</drawSize>
         </swimmingGraphicData>
       </li>
     </lifeStages>

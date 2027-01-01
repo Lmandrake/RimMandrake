@@ -128,7 +128,7 @@
       <predator>true</predator>
       <herdAnimal>true</herdAnimal>
       <maxPreyBodySize>2.0</maxPreyBodySize>
-      <baseBodySize>2.0</baseBodySize>
+      <baseBodySize>1.231</baseBodySize>
       <baseHungerRate>0.25</baseHungerRate>
       <baseHealthScale>2.0</baseHealthScale>
       <foodType>CarnivoreAnimal, AnimalProduct</foodType>
@@ -215,17 +215,17 @@
         <labelPlural>vornskyr pups</labelPlural>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Vornskyr/Vornskyr</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.7203</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Vornskyr/Vornskyr_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.7203</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Vornskyr/Vornskyr</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.441</drawSize>
           <shadowData>
             <volume>(0.25, 0.3, 0.25)</volume>
             <offset>(0,0,0.0)</offset>
@@ -233,13 +233,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Vornskyr/Vornskyr_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.441</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Vornskyr/Vornskyr</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>2.161</drawSize>
           <shadowData>
             <volume>(0.3, 0.4, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -247,7 +247,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>RimStarWars/SWBestiary/Vornskyr/Vornskyr</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>2.161</drawSize>
           <shadowData>
             <volume>(0.3, 0.4, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -255,7 +255,7 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Vornskyr/Vornskyr_Dessicated</texPath>
-          <drawSize>3</drawSize>
+          <drawSize>2.161</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

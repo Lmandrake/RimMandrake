@@ -96,7 +96,7 @@
       <body>RSW_Borcatu</body>
       <predator>true</predator>
       <maxPreyBodySize>0.4</maxPreyBodySize>
-      <baseBodySize>0.4</baseBodySize>
+      <baseBodySize>0.4584</baseBodySize>
       <baseHealthScale>0.4</baseHealthScale>
       <baseHungerRate>0.1</baseHungerRate>
       <foodType>OmnivoreRoughAnimal, OvivoreAnimal, AnimalProduct</foodType>

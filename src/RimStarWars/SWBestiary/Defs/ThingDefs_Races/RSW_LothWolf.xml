@@ -84,7 +84,7 @@
     <race>
       <body>QuadrupedAnimalWithPawsAndTail</body>
       <predator>true</predator>
-      <baseBodySize>3.5</baseBodySize>
+      <baseBodySize>2.958</baseBodySize>
       <maxPreyBodySize>3.0</maxPreyBodySize>
       <baseHungerRate>0.18</baseHungerRate>
       <baseHealthScale>5.0</baseHealthScale>
@@ -164,55 +164,55 @@
         <labelPlural>loth-wolf puppies</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/LothWolf/LothWolf_m</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>1.277</drawSize>
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/LothWolf/LothWolf_f</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>1.277</drawSize>
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/LothWolf/LothWolf_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>1.277</drawSize>
         </dessicatedBodyGraphicData>
         <femaleDessicatedBodyGraphicData>
           <texPath>swanimals/LothWolf/LothWolf_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>1.277</drawSize>
         </femaleDessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/LothWolf/LothWolf_m</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>2.554</drawSize>
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/LothWolf/LothWolf_f</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>2.554</drawSize>
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/LothWolf/LothWolf_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>2.554</drawSize>
         </dessicatedBodyGraphicData>
         <femaleDessicatedBodyGraphicData>
           <texPath>swanimals/LothWolf/LothWolf_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>2.554</drawSize>
         </femaleDessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/LothWolf/LothWolf_m</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>3.831</drawSize>
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/LothWolf/LothWolf_f</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>3.831</drawSize>
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/LothWolf/LothWolf_Dessicated</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>3.831</drawSize>
         </dessicatedBodyGraphicData>
         <femaleDessicatedBodyGraphicData>
           <texPath>swanimals/LothWolf/LothWolf_Dessicated</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>3.831</drawSize>
         </femaleDessicatedBodyGraphicData>
       </li>
     </lifeStages>

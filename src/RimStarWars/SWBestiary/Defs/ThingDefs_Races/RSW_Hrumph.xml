@@ -92,7 +92,7 @@
     <race>
       <body>QuadrupedAnimalWithHooves</body>
       <herdAnimal>true</herdAnimal>
-      <baseBodySize>2.5</baseBodySize>
+      <baseBodySize>5.42</baseBodySize>
       <baseHungerRate>0.45</baseHungerRate>
       <baseHealthScale>1.5</baseHealthScale>
       <foodType>VegetarianRoughAnimal</foodType>
@@ -164,17 +164,17 @@
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Hrumph/Hrumph_j</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>1.473</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Hrumph/Hrumph_j_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>1.473</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Hrumph/Hrumph</texPath>
-          <drawSize>2.25</drawSize>
+          <drawSize>3.315</drawSize>
           <shadowData>
             <volume>(0.3, 0.3, 0.3)</volume>
             <offset>(0,0,0.0)</offset>
@@ -182,13 +182,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Hrumph/Hrumph_Dessicated</texPath>
-          <drawSize>2.25</drawSize>
+          <drawSize>3.315</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Hrumph/Hrumph</texPath>
-          <drawSize>3.5</drawSize>
+          <drawSize>5.156</drawSize>
           <shadowData>
             <volume>(0.4, 0.4, 0.4)</volume>
             <offset>(0,0,0.0)</offset>
@@ -196,7 +196,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Hrumph/Hrumph_Dessicated</texPath>
-          <drawSize>3.5</drawSize>
+          <drawSize>5.156</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

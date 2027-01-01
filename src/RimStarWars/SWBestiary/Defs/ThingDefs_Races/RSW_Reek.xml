@@ -93,7 +93,7 @@
       <body>RSW_Reek</body>
       <herdAnimal>true</herdAnimal>
       <baseHungerRate>1.5</baseHungerRate>
-      <baseBodySize>3.0</baseBodySize>
+      <baseBodySize>3.45</baseBodySize>
       <baseHealthScale>3.5</baseHealthScale>
       <foodType>OmnivoreRoughAnimal, OvivoreAnimal, AnimalProduct</foodType>
       <gestationPeriodDays>30</gestationPeriodDays>

@@ -69,7 +69,7 @@
     <race>
       <body>Bird</body>
       <baseHungerRate>0.35</baseHungerRate>
-      <baseBodySize>0.18</baseBodySize>
+      <baseBodySize>0.2027</baseBodySize>
       <baseHealthScale>0.35</baseHealthScale>
       <foodType>CarnivoreAnimal, OvivoreAnimal, AnimalProduct</foodType>
       <herdAnimal>true</herdAnimal>
@@ -162,39 +162,39 @@
         <labelPlural>porglets</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/Porg/Porg_j</texPath>
-          <drawSize>0.5</drawSize>
+          <drawSize>0.3917</drawSize>
           <color>(255,255,255)</color>
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Porg/Porg_j</texPath>
-          <drawSize>0.5</drawSize>
+          <drawSize>0.3917</drawSize>
           <color>(255,255,255)</color>
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Porg/Porg_j_Dessicated</texPath>
-          <drawSize>0.5</drawSize>
+          <drawSize>0.3917</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Porg/Porg</texPath>
-          <drawSize>0.75</drawSize>
+          <drawSize>0.5876</drawSize>
           <color>(254,254,254)</color>
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Porg/Porg_f</texPath>
-          <drawSize>0.75</drawSize>
+          <drawSize>0.5876</drawSize>
           <color>(254,254,254)</color>
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Porg/Porg_Dessicated</texPath>
-          <drawSize>0.75</drawSize>
+          <drawSize>0.5876</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Porg/Porg</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.7835</drawSize>
           <color>(253,253,253)</color>
           <shadowData>
             <volume>(0.25, 0.3, 0.25)</volume>
@@ -203,12 +203,12 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>swanimals/Porg/Porg_f</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.7835</drawSize>
           <color>(253,253,253)</color>
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Porg/Porg_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.7835</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

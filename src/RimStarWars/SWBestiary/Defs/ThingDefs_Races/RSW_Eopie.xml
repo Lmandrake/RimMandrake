@@ -98,7 +98,7 @@
     </comps>
     <race>
       <body>RSW_Eopie</body>
-      <baseBodySize>1.4</baseBodySize>
+      <baseBodySize>1.648</baseBodySize>
       <baseHealthScale>1.45</baseHealthScale>
       <baseHungerRate>0.325</baseHungerRate>
       <foodType>VegetarianRoughAnimal</foodType>

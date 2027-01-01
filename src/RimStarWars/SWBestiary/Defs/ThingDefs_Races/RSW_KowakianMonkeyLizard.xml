@@ -96,7 +96,7 @@
       <body>RSW_KowakianMonkeyLizard</body>
       <petness>0.50</petness>
       <herdAnimal>true</herdAnimal>
-      <baseBodySize>0.35</baseBodySize>
+      <baseBodySize>0.5848</baseBodySize>
       <baseHungerRate>0.125</baseHungerRate>
       <baseHealthScale>0.45</baseHealthScale>
       <foodType>OmnivoreRoughAnimal, OvivoreAnimal, AnimalProduct</foodType>

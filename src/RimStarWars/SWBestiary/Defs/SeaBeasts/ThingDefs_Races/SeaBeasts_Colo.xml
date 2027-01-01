@@ -75,7 +75,7 @@
       <body>QuadrupedAnimalWithClawsTailAndJowl</body>
       <predator>true</predator>
       <maxPreyBodySize>2.0</maxPreyBodySize>
-      <baseBodySize>3.0</baseBodySize>
+      <baseBodySize>11.12</baseBodySize>
       <baseHealthScale>3.0</baseHealthScale>
       <baseHungerRate>0.45</baseHungerRate>
       <foodType>CarnivoreAnimal</foodType>
@@ -128,36 +128,36 @@
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/ColoClawFish/ColoClawFish</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.81</drawSize>
+          <drawSize>8.94</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/ColoClawFish/ColoClawFish</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.81</drawSize>
+          <drawSize>8.94</drawSize>
         </swimmingGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/ColoClawFish/ColoClawFish</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.63</drawSize>
+          <drawSize>12.99</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/ColoClawFish/ColoClawFish</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.63</drawSize>
+          <drawSize>12.99</drawSize>
         </swimmingGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/ColoClawFish/ColoClawFish</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>3.29</drawSize>
+          <drawSize>16.25</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/ColoClawFish/ColoClawFish</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>3.29</drawSize>
+          <drawSize>16.25</drawSize>
         </swimmingGraphicData>
       </li>
     </lifeStages>
@@ -222,7 +222,7 @@
       <body>QuadrupedAnimalWithClawsTailAndJowl</body>
       <predator>true</predator>
       <maxPreyBodySize>2.4</maxPreyBodySize>
-      <baseBodySize>3.6</baseBodySize>
+      <baseBodySize>13.34</baseBodySize>
       <baseHealthScale>3.4</baseHealthScale>
       <baseHungerRate>0.50</baseHungerRate>
       <foodType>CarnivoreAnimal</foodType>
@@ -269,36 +269,36 @@
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.98</drawSize>
+          <drawSize>8.937</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.98</drawSize>
+          <drawSize>8.937</drawSize>
         </swimmingGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.88</drawSize>
+          <drawSize>13</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.88</drawSize>
+          <drawSize>13</drawSize>
         </swimmingGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>3.60</drawSize>
+          <drawSize>16.25</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>3.60</drawSize>
+          <drawSize>16.25</drawSize>
         </swimmingGraphicData>
       </li>
     </lifeStages>
@@ -362,7 +362,7 @@
       <body>QuadrupedAnimalWithClawsTailAndJowl</body>
       <predator>true</predator>
       <maxPreyBodySize>1.8</maxPreyBodySize>
-      <baseBodySize>2.6</baseBodySize>
+      <baseBodySize>9.64</baseBodySize>
       <baseHealthScale>2.6</baseHealthScale>
       <baseHungerRate>0.42</baseHungerRate>
       <foodType>CarnivoreAnimal</foodType>
@@ -409,36 +409,36 @@
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/ThornbackColo/ThornbackColo</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.68</drawSize>
+          <drawSize>8.296</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/ThornbackColo/ThornbackColo</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.68</drawSize>
+          <drawSize>8.296</drawSize>
         </swimmingGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/ThornbackColo/ThornbackColo</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.45</drawSize>
+          <drawSize>12.1</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/ThornbackColo/ThornbackColo</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.45</drawSize>
+          <drawSize>12.1</drawSize>
         </swimmingGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/ThornbackColo/ThornbackColo</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>3.06</drawSize>
+          <drawSize>15.11</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/ThornbackColo/ThornbackColo</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>3.06</drawSize>
+          <drawSize>15.11</drawSize>
         </swimmingGraphicData>
       </li>
     </lifeStages>

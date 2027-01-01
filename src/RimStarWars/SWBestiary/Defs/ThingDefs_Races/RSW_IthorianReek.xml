@@ -90,7 +90,7 @@
       <body>RSW_Reek</body>
       <herdAnimal>true</herdAnimal>
       <baseHungerRate>1.5</baseHungerRate>
-      <baseBodySize>4.5</baseBodySize>
+      <baseBodySize>5.175</baseBodySize>
       <baseHealthScale>4.0</baseHealthScale>
       <foodType>DendrovoreAnimal, VegetarianRoughAnimal</foodType>
       <willNeverEat>

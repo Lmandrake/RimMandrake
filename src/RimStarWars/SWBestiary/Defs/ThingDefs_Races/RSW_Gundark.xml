@@ -84,7 +84,7 @@
     <race>
       <body>RSW_Gundark</body>
       <predator>true</predator>
-      <baseBodySize>3.0</baseBodySize>
+      <baseBodySize>2.11</baseBodySize>
       <baseHungerRate>1.0</baseHungerRate>
       <baseHealthScale>5.0</baseHealthScale>
       <foodType>CarnivoreAnimal</foodType>
@@ -163,7 +163,7 @@
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Gundark/Gundark</texPath>
-          <drawSize>1</drawSize>
+          <drawSize>0.696</drawSize>
           <shadowData>
             <volume>(0.8, 0.6, 0.6)</volume>
             <offset>(0,0,0.0)</offset>
@@ -171,13 +171,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Gundark/Gundark_Dessicated</texPath>
-          <drawSize>1</drawSize>
+          <drawSize>0.696</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Gundark/Gundark</texPath>
-          <drawSize>2</drawSize>
+          <drawSize>1.392</drawSize>
           <shadowData>
             <volume>(1.2, 1, 1)</volume>
             <offset>(0,0,0.0)</offset>
@@ -185,13 +185,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Gundark/Gundark_Dessicated</texPath>
-          <drawSize>2</drawSize>
+          <drawSize>1.392</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Gundark/Gundark</texPath>
-          <drawSize>3</drawSize>
+          <drawSize>2.088</drawSize>
           <shadowData>
             <volume>(1.2, 1, 1)</volume>
             <offset>(0,0,0.0)</offset>
@@ -199,7 +199,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Gundark/Gundark_Dessicated</texPath>
-          <drawSize>3</drawSize>
+          <drawSize>2.088</drawSize>
         </dessicatedBodyGraphicData>
         <butcherBodyPart>
           <bodyPartGroup>HeadAttackTool</bodyPartGroup>

@@ -129,7 +129,7 @@
     </comps>
     <race>
       <body>QuadrupedAnimalWithClawsTailAndJowl</body>
-      <baseBodySize>0.4</baseBodySize>
+      <baseBodySize>0.4584</baseBodySize>
       <baseHealthScale>0.5</baseHealthScale>
       <baseHungerRate>0.2</baseHungerRate>
       <foodType>OmnivoreRoughAnimal</foodType>

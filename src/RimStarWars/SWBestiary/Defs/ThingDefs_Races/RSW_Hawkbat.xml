@@ -120,7 +120,7 @@
       <predator>true</predator>
       <maxPreyBodySize>2.0</maxPreyBodySize>
       <baseHungerRate>0.75</baseHungerRate>
-      <baseBodySize>2.0</baseBodySize>
+      <baseBodySize>0.5206</baseBodySize>
       <baseHealthScale>0.50</baseHealthScale>
       <foodType>CarnivoreAnimal, OvivoreAnimal, AnimalProduct</foodType>
       <leatherDef>RSW_Leather_Reptavian</leatherDef>
@@ -198,35 +198,35 @@
         <labelPlural>hawk-bat chicks</labelPlural>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Hawkbat/Hawkbat</texPath>
-          <drawSize>1.25</drawSize>
+          <drawSize>0.9106</drawSize>
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>RimStarWars/SWBestiary/Hawkbat/Hawkbat_j</texPath>
-          <drawSize>1.25</drawSize>
+          <drawSize>0.9106</drawSize>
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Hawkbat/Hawkbat_Dessicated</texPath>
-          <drawSize>1.25</drawSize>
+          <drawSize>0.9106</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Hawkbat/Hawkbat_j</texPath>
-          <drawSize>1.75</drawSize>
+          <drawSize>1.275</drawSize>
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>RimStarWars/SWBestiary/Hawkbat/Hawkbat_j</texPath>
-          <drawSize>1.75</drawSize>
+          <drawSize>1.275</drawSize>
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Hawkbat/Hawkbat_Dessicated</texPath>
-          <drawSize>1.75</drawSize>
+          <drawSize>1.275</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Hawkbat/Hawkbat</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.457</drawSize>
           <shadowData>
             <volume>(0.4, 0.4, 0.4)</volume>
             <offset>(0,0,0.0)</offset>
@@ -234,7 +234,7 @@
         </bodyGraphicData>
         <femaleGraphicData>
           <texPath>RimStarWars/SWBestiary/Hawkbat/Hawkbat_j</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.457</drawSize>
           <shadowData>
             <volume>(0.4, 0.4, 0.4)</volume>
             <offset>(0,0,0.0)</offset>
@@ -242,7 +242,7 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Hawkbat/Hawkbat_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.457</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

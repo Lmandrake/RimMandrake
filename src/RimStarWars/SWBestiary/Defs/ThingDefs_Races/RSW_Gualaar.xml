@@ -69,7 +69,7 @@
     </comps>
     <race>
       <body>QuadrupedAnimalWithHoovesAndHorn</body>
-      <baseBodySize>3.0</baseBodySize>
+      <baseBodySize>2.551</baseBodySize>
       <baseHealthScale>4.0</baseHealthScale>
       <baseHungerRate>1.2</baseHungerRate>
       <foodType>VegetarianRoughAnimal, DendrovoreAnimal</foodType>
@@ -146,7 +146,7 @@
         <labelPlural>gualaar calves</labelPlural>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Gualaar/Gualaar</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.8073</drawSize>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
             <offset>(0,0,-0.2)</offset>
@@ -154,13 +154,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Gualaar/Gualaar_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.8073</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Gualaar/Gualaar</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.615</drawSize>
           <shadowData>
             <volume>(0.7, 0.6, 0.4)</volume>
             <offset>(0,0,-0.25)</offset>
@@ -168,13 +168,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Gualaar/Gualaar_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.615</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>RimStarWars/SWBestiary/Gualaar/Gualaar</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>2.422</drawSize>
           <shadowData>
             <volume>(1, 0.8, 0.5)</volume>
             <offset>(0,0,-0.5)</offset>
@@ -182,7 +182,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Gualaar/Gualaar_Dessicated</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>2.422</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

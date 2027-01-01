@@ -146,7 +146,7 @@
     <race>
       <body>RSW_Klorslug</body>
       <baseHungerRate>0.50</baseHungerRate>
-      <baseBodySize>1.5</baseBodySize>
+      <baseBodySize>2.361</baseBodySize>
       <baseHealthScale>2.5</baseHealthScale>
       <herdAnimal>true</herdAnimal>
       <predator>true</predator>

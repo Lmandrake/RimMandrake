@@ -83,7 +83,7 @@
       <body>Crab</body>
       <predator>true</predator>
       <maxPreyBodySize>1.2</maxPreyBodySize>
-      <baseBodySize>1.4</baseBodySize>
+      <baseBodySize>11.46</baseBodySize>
       <baseHealthScale>1.4</baseHealthScale>
       <baseHungerRate>0.25</baseHungerRate>
       <foodType>CarnivoreAnimal</foodType>
@@ -125,41 +125,41 @@
         <value>2.0</value>
       </li>
     </moveSpeedFactorByTerrainTag>
-    <lifeStages>  <!-- owner 2026-10-17 facing_regen_needs_eyes sheet: "It should be 10 cells wide. SEE CANON." (adult drawSize 2.25 -> 10, younger stages in proportion) -->
+    <lifeStages>  <!-- owner 2026-10-17 facing_regen_needs_eyes sheet: "It should be 10 cells wide. SEE CANON." (adult drawSize 2.25 -> 10, younger stages in proportion); owner 2026-12-31: "13 squares." (canon 20 m; adult drawSize 13.37, body 11.46) -->
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/OpeeSeaKiller/OpeeSeaKiller</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>5.511</drawSize>
+          <drawSize>7.368</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/OpeeSeaKiller/OpeeSeaKiller</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>5.511</drawSize>
+          <drawSize>7.368</drawSize>
         </swimmingGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/OpeeSeaKiller/OpeeSeaKiller</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>8</drawSize>
+          <drawSize>10.7</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/OpeeSeaKiller/OpeeSeaKiller</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>8</drawSize>
+          <drawSize>10.7</drawSize>
         </swimmingGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/OpeeSeaKiller/OpeeSeaKiller</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>10</drawSize>
+          <drawSize>13.37</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
           <texPath>Things/Pawn/Animal/SeaBeasts/OpeeSeaKiller/OpeeSeaKiller</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>10</drawSize>
+          <drawSize>13.37</drawSize>
         </swimmingGraphicData>
       </li>
     </lifeStages>
@@ -235,7 +235,7 @@
       <body>Crab</body>
       <predator>true</predator>
       <maxPreyBodySize>1.4</maxPreyBodySize>
-      <baseBodySize>1.7</baseBodySize>
+      <baseBodySize>7.93</baseBodySize>
       <baseHealthScale>1.5</baseHealthScale>
       <baseHungerRate>0.28</baseHungerRate>
       <foodType>CarnivoreAnimal</foodType>

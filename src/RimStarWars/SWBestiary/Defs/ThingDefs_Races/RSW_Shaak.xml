@@ -89,7 +89,7 @@
       <body>RSW_Shaak</body>
       <herdAnimal>true</herdAnimal>
       <packAnimal>true</packAnimal>
-      <baseBodySize>3</baseBodySize>
+      <baseBodySize>3.493</baseBodySize>
       <baseHealthScale>1.0</baseHealthScale>
       <baseHungerRate>0.5</baseHungerRate>
       <foodType>VegetarianRoughAnimal</foodType>

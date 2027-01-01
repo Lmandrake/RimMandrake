@@ -55,7 +55,7 @@
     <race>
       <body>QuadrupedAnimalWithPawsAndTail</body>
       <herdAnimal>true</herdAnimal>
-      <baseBodySize>0.3</baseBodySize>
+      <baseBodySize>0.4368</baseBodySize>
       <baseHealthScale>1.0</baseHealthScale>
       <baseHungerRate>0.4</baseHungerRate>
       <foodType>VegetarianRoughAnimal</foodType>
@@ -155,29 +155,29 @@
         <bodyGraphicData>
           <texPath>swanimals/Squall/Squall</texPath>
           <color>(255,255,255)</color>
-          <drawSize>0.5</drawSize>
+          <drawSize>0.369</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Squall/Squall_Dessicated</texPath>
-          <drawSize>0.5</drawSize>
+          <drawSize>0.369</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Squall/Squall</texPath>
           <color>(255,255,255)</color>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.738</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Squall/Squall_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.738</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Squall/Squall</texPath>
           <color>(255,255,255)</color>
-          <drawSize>1.5</drawSize>
+          <drawSize>1.107</drawSize>
           <shadowData>
             <volume>(0.32, 0.35, 0.32)</volume>
             <offset>(0,0,0)</offset>
@@ -185,7 +185,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Squall/Squall_Dessicated</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>1.107</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

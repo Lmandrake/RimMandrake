@@ -101,7 +101,7 @@
     <race>
       <body>RSW_Qormot</body>
       <herdAnimal>true</herdAnimal>
-      <baseBodySize>1.0</baseBodySize>
+      <baseBodySize>1.256</baseBodySize>
       <baseHealthScale>0.7</baseHealthScale>
       <baseHungerRate>0.30</baseHungerRate>
       <foodType>OmnivoreRoughAnimal, OvivoreAnimal, AnimalProduct</foodType>

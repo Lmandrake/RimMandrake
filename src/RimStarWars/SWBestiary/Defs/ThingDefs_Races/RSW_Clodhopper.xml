@@ -93,7 +93,7 @@
     </comps>
     <race>
       <body>RSW_Clodhopper</body>
-      <baseBodySize>0.5</baseBodySize>
+      <baseBodySize>0.704</baseBodySize>
       <baseHealthScale>0.5</baseHealthScale>
       <baseHungerRate>0.25</baseHungerRate>
       <foodType>OmnivoreRoughAnimal, OvivoreAnimal, AnimalProduct</foodType>

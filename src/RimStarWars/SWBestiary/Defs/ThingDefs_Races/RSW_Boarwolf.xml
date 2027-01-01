@@ -89,7 +89,7 @@
       <body>QuadrupedAnimalWithPawsAndTail</body>
       <predator>true</predator>
       <maxPreyBodySize>2.5</maxPreyBodySize>
-      <baseBodySize>2.0</baseBodySize>
+      <baseBodySize>3.324</baseBodySize>
       <baseHungerRate>0.18</baseHungerRate>
       <baseHealthScale>3.5</baseHealthScale>
       <foodType>CarnivoreAnimal, OvivoreAnimal, AnimalProduct</foodType>
@@ -166,17 +166,17 @@
         <labelPlural>boar-wolf pups</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/Boarwolf/Boarwolf_j</texPath>
-          <drawSize>0.75</drawSize>
+          <drawSize>1.293</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Boarwolf/Boarwolf_Dessicated</texPath>
-          <drawSize>0.75</drawSize>
+          <drawSize>1.293</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Boarwolf/Boarwolf</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>2.587</drawSize>
           <shadowData>
             <volume>(0.72, 0.3, 0.45)</volume>
             <offset>(0,0,0.0)</offset>
@@ -184,13 +184,13 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Boarwolf/Boarwolf_Dessicated</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>2.587</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Boarwolf/Boarwolf</texPath>
-          <drawSize>2.5</drawSize>
+          <drawSize>4.311</drawSize>
           <shadowData>
             <volume>(0.95, 0.4, 0.6)</volume>
             <offset>(0,0,0.0)</offset>
@@ -198,7 +198,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Boarwolf/Boarwolf_Dessicated</texPath>
-          <drawSize>2.5</drawSize>
+          <drawSize>4.311</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

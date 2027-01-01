@@ -104,7 +104,7 @@
     <race>
       <body>QuadrupedAnimalWithPaws</body>
       <herdAnimal>true</herdAnimal>
-      <baseBodySize>0.75</baseBodySize>
+      <baseBodySize>1.849</baseBodySize>
       <baseHungerRate>0.225</baseHungerRate>
       <baseHealthScale>0.7</baseHealthScale>
       <foodType>VegetarianRoughAnimal</foodType>

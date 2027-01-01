@@ -104,7 +104,7 @@
     <race>
       <body>RSW_Gorg</body>
       <baseHungerRate>0.10</baseHungerRate>
-      <baseBodySize>0.21</baseBodySize>
+      <baseBodySize>0.344</baseBodySize>
       <baseHealthScale>0.35</baseHealthScale>
       <foodType>OmnivoreRoughAnimal, OvivoreAnimal, AnimalProduct</foodType>
       <trainability>None</trainability>

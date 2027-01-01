@@ -181,7 +181,7 @@
         <bodyGraphicData>
           <texPath>swanimals/Bantha/BanthaW_j</texPath>
           <shaderType>CutoutComplex</shaderType>
-          <drawSize>1.5</drawSize>
+          <drawSize>2.109</drawSize>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
             <offset>(0,0,-0.2)</offset>
@@ -190,7 +190,7 @@
         <femaleGraphicData>
           <texPath>swanimals/Bantha/BanthaW_j</texPath>
           <shaderType>CutoutComplex</shaderType>
-          <drawSize>1.3</drawSize>
+          <drawSize>1.828</drawSize>
           <shadowData>
             <volume>(0.4, 0.3, 0.3)</volume>
             <offset>(0,0,-0.2)</offset>
@@ -198,14 +198,14 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Bantha/Bantha_j_Dessicated</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>2.109</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Bantha/BanthaR</texPath>
           <shaderType>Cutout</shaderType>
-          <drawSize>2</drawSize>
+          <drawSize>2.812</drawSize>
           <shadowData>
             <volume>(0.6, 0.45, 0.45)</volume>
             <offset>(0,0,-0.25)</offset>
@@ -214,7 +214,7 @@
         <femaleGraphicData>
           <texPath>swanimals/Bantha/BanthaR</texPath>
           <shaderType>Cutout</shaderType>
-          <drawSize>1.8</drawSize>
+          <drawSize>2.531</drawSize>
           <shadowData>
             <volume>(0.6, 0.45, 0.45)</volume>
             <offset>(0,0,-0.25)</offset>
@@ -222,14 +222,14 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Bantha/Bantha_Dessicated</texPath>
-          <drawSize>2</drawSize>
+          <drawSize>2.812</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Bantha/BanthaR</texPath>
           <shaderType>Cutout</shaderType>
-          <drawSize>3.0</drawSize>
+          <drawSize>4.218</drawSize>
           <shadowData>
             <volume>(0.8, 0.6, 0.6)</volume>
             <offset>(0,0,-0.3)</offset>
@@ -238,7 +238,7 @@
         <femaleGraphicData>
           <texPath>swanimals/Bantha/BanthaR</texPath>
           <shaderType>Cutout</shaderType>
-          <drawSize>2.7</drawSize>
+          <drawSize>3.796</drawSize>
           <shadowData>
             <volume>(0.8, 0.6, 0.6)</volume>
             <offset>(0,0,-0.3)</offset>
@@ -246,7 +246,7 @@
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Bantha/Bantha_Dessicated</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>4.218</drawSize>
         </dessicatedBodyGraphicData>
         <butcherBodyPart>
           <bodyPartGroup>HornAttackTool</bodyPartGroup>

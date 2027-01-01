@@ -90,7 +90,7 @@
       <maxPreyBodySize>2.0</maxPreyBodySize>
       <body>RSW_Nexu</body>
       <baseHungerRate>0.25</baseHungerRate>
-      <baseBodySize>2.5</baseBodySize>
+      <baseBodySize>1.969</baseBodySize>
       <baseHealthScale>2.0</baseHealthScale>
       <foodType>CarnivoreAnimal, AnimalProduct</foodType>
       <gestationPeriodDays>22</gestationPeriodDays>
@@ -195,7 +195,7 @@
           <texPath>swanimals/Nexu/Nexu_j</texPath>
           <shaderType>CutoutComplex</shaderType>
           <color>(255,255,255)</color>
-          <drawSize>1.2</drawSize>
+          <drawSize>1.989</drawSize>
           <shadowData>
             <volume>(0.25, 0.3, 0.25)</volume>
             <offset>(0,0,-0.15)</offset>
@@ -203,7 +203,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Nexu/Nexu_j_Dessicated</texPath>
-          <drawSize>1.2</drawSize>
+          <drawSize>1.989</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
@@ -211,7 +211,7 @@
           <texPath>swanimals/Nexu/NexuW</texPath>
           <shaderType>CutoutComplex</shaderType>
           <color>(236,143,67)</color>
-          <drawSize>1.5</drawSize>
+          <drawSize>2.486</drawSize>
           <shadowData>
             <volume>(0.25, 0.3, 0.25)</volume>
             <offset>(0,0,-0.15)</offset>
@@ -219,7 +219,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Nexu/Nexu_Dessicated</texPath>
-          <drawSize>1.5</drawSize>
+          <drawSize>2.486</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
@@ -227,7 +227,7 @@
           <texPath>swanimals/Nexu/NexuW</texPath>
           <shaderType>CutoutComplex</shaderType>
           <color>(236,143,67)</color>
-          <drawSize>1.8</drawSize>
+          <drawSize>2.983</drawSize>
           <shadowData>
             <volume>(0.3, 0.4, 0.3)</volume>
             <offset>(0,0,-0.15)</offset>
@@ -235,7 +235,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Nexu/Nexu_Dessicated</texPath>
-          <drawSize>1.8</drawSize>
+          <drawSize>2.983</drawSize>
         </dessicatedBodyGraphicData>
         <butcherBodyPart>
           <bodyPartGroup>Teeth</bodyPartGroup>

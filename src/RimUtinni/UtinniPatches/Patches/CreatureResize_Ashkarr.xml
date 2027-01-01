@@ -32,6 +32,7 @@
   inside <bodyGraphicData>.
   ============================================================================
 --><!-- Donor SWAC retired: targets are the RSW_ ports. Dropped: AA_Behemoth (promotion to 18 cells, bodySize 32, melee x2) and AA_Atispec - Alpha Animals is retired and neither has a port. -->
+<!-- Dec 31 2026: RSW_KwazelMaw, RSW_Dactillion and RSW_Ronto left this file; their canon size stands in their own defs. -->
 <Patch>
 
   <Operation Class="PatchOperationSequence">
@@ -58,30 +59,6 @@
             <xpath>Defs/ThingDef[defName="RSW_Zakkeg"]/race</xpath>
             <value><baseBodySize>8.2</baseBodySize></value>
           </nomatch>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>Defs/PawnKindDef[defName="RSW_KwazelMaw"]/lifeStages/li[1]/bodyGraphicData/drawSize</xpath>
-          <value><drawSize>1.34</drawSize></value>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>Defs/PawnKindDef[defName="RSW_KwazelMaw"]/lifeStages/li[2]/bodyGraphicData/drawSize</xpath>
-          <value><drawSize>2.68</drawSize></value>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>Defs/PawnKindDef[defName="RSW_KwazelMaw"]/lifeStages/li[3]/bodyGraphicData/drawSize</xpath>
-          <value><drawSize>4.02</drawSize></value>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>Defs/PawnKindDef[defName="RSW_Ronto"]/lifeStages/li[1]/bodyGraphicData/drawSize</xpath>
-          <value><drawSize>1.42</drawSize></value>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>Defs/PawnKindDef[defName="RSW_Ronto"]/lifeStages/li[2]/bodyGraphicData/drawSize</xpath>
-          <value><drawSize>2.84</drawSize></value>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>Defs/PawnKindDef[defName="RSW_Ronto"]/lifeStages/li[3]/bodyGraphicData/drawSize</xpath>
-          <value><drawSize>4.97</drawSize></value>
         </li>
         <li Class="PatchOperationConditional">
           <xpath>Defs/PawnKindDef[defName="GR_Thrumbalope"]</xpath>
@@ -229,18 +206,6 @@
         <li Class="PatchOperationReplace">
           <xpath>Defs/PawnKindDef[defName="RSW_Torton"]/lifeStages/li[3]/bodyGraphicData/drawSize</xpath>
           <value><drawSize>5.60</drawSize></value>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>Defs/PawnKindDef[defName="RSW_Dactillion"]/lifeStages/li[1]/bodyGraphicData/drawSize</xpath>
-          <value><drawSize>0.85</drawSize></value>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>Defs/PawnKindDef[defName="RSW_Dactillion"]/lifeStages/li[2]/bodyGraphicData/drawSize</xpath>
-          <value><drawSize>1.70</drawSize></value>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>Defs/PawnKindDef[defName="RSW_Dactillion"]/lifeStages/li[3]/bodyGraphicData/drawSize</xpath>
-          <value><drawSize>2.98</drawSize></value>
         </li>
         <li Class="PatchOperationConditional">
           <xpath>Defs/PawnKindDef[defName="VAEWaste_Pestigator"]/lifeStages/li[1]/bodyGraphicData/drawSize</xpath>

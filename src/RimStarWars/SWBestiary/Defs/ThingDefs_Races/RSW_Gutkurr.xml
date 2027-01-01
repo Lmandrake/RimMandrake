@@ -139,7 +139,7 @@
       <predator>true</predator>
       <maxPreyBodySize>3.0</maxPreyBodySize>
       <herdAnimal>true</herdAnimal>
-      <baseBodySize>2.0</baseBodySize>
+      <baseBodySize>1.688</baseBodySize>
       <baseHealthScale>3.5</baseHealthScale>
       <baseHungerRate>0.35</baseHungerRate>
       <foodType>CarnivoreAnimal, OvivoreAnimal, AnimalProduct</foodType>
@@ -209,27 +209,27 @@
         <labelPlural>gutkurr chicks</labelPlural>
         <bodyGraphicData>
           <texPath>swanimals/Gutkurr/Gutkurr</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.677</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Gutkurr/Gutkurr_Dessicated</texPath>
-          <drawSize>1.0</drawSize>
+          <drawSize>0.677</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Gutkurr/Gutkurr</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.354</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Gutkurr/Gutkurr_Dessicated</texPath>
-          <drawSize>2.0</drawSize>
+          <drawSize>1.354</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>swanimals/Gutkurr/Gutkurr</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>2.031</drawSize>
           <shadowData>
             <volume>(0.2, 0.3, 0.2)</volume>
             <offset>(0,0,-0.3)</offset>
@@ -237,7 +237,7 @@
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Gutkurr/Gutkurr_Dessicated</texPath>
-          <drawSize>3.0</drawSize>
+          <drawSize>2.031</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>
