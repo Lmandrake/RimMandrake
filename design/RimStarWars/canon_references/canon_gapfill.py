@@ -16,6 +16,8 @@ For each base creature (juvenile / larva / pupa / spawned variants fold into the
      a skeleton description.md (sourced lead text + Source URLs + Candidate images with page,
      URL and caption). Visual brief / Must show are left OWED: no agent has viewed the images.
 Existing entries are only ever APPENDED to (images + a Candidate images block), never rewritten.
+A lookup that fails (outage, rate limit) is reported as "lookup failed", never as a miss, and is not stored as done:
+the next run retries it, and this run exits 4.
 
 Resumable: state in /tmp (a program reads it); report rows appended to the --report file.
 Polite: ~1 s between API calls. Sanity probe: bantha must resolve with images, or the run stops.
@@ -133,10 +135,7 @@ def base_creatures(rows: list[dict]) -> list[dict]:
 # ─────────────────────────────────────────────────────────── wiki ──
 
 def wikitext(title: str) -> tuple[str, str] | None:
-    try:
-        d = api(action="parse", page=title, prop="wikitext", redirects=1)
-    except Exception:  # noqa: BLE001
-        return None
+    d = api(action="parse", page=title, prop="wikitext", redirects=1)  # a failed request raises: not a missing page
     if "parse" not in d:
         return None
     return d["parse"]["title"], d["parse"]["wikitext"]["*"]
@@ -158,10 +157,7 @@ def resolve(names: list[str]) -> dict:
     tried, found = [], {"canon": None, "legends": None}
     for n in dict.fromkeys(x for x in names if x):
         tried.append(n)
-        try:
-            hits = [h["title"] for h in api(action="query", list="search", srsearch=n, srlimit=10)["query"]["search"]]
-        except Exception:  # noqa: BLE001
-            continue
+        hits = [h["title"] for h in api(action="query", list="search", srsearch=n, srlimit=10)["query"]["search"]]
         want = norm(n)
         for t in hits:
             if norm(t) != want:
@@ -272,14 +268,15 @@ def fetch_images(found: dict, d: Path, max_img: int) -> list[dict]:
                 order.append(p[i])
         i += 1
     order.sort(key=lambda c: c["rank"])
-    got, seen_urls = [], set()
+    got, seen_urls, failed = [], set(), []
     existing = {p.name for p in d.iterdir()} if d.exists() else set()
     for c in order:
         if len(got) >= max_img:
             break
         try:
             url = image_url(c["file"])
-        except Exception:  # noqa: BLE001
+        except Exception as e:  # noqa: BLE001 - one bad image must not lose the others
+            failed.append(e)
             continue
         if not url or url in seen_urls:
             continue
@@ -291,7 +288,8 @@ def fetch_images(found: dict, d: Path, max_img: int) -> list[dict]:
             n += 1
         try:
             b = _get({}, raw_url=url)
-        except Exception:  # noqa: BLE001
+        except Exception as e:  # noqa: BLE001
+            failed.append(e)
             continue
         if len(b) < 2000:
             continue
@@ -302,6 +300,8 @@ def fetch_images(found: dict, d: Path, max_img: int) -> list[dict]:
         (d / fname).write_bytes(b)
         existing.add(fname)
         got.append({**c, "url": url, "saved": fname})
+    if failed and not got:
+        raise RuntimeError(f"{len(failed)} image request(s) failed and none was saved; last: {failed[-1]}")
     return got
 
 
@@ -380,15 +380,19 @@ def process(cr: dict, max_img: int, force_slug: str | None = None) -> dict:
     if not (found["canon"] or found["legends"]):
         rec.update(status="no title match", img_after=cr["nimg"])
         return rec
-    slug = cr["entry"] or force_slug or slug_for(cr["label"])
+    # a def with no <label> of its own has no label slug: never let it resolve to canon_references/ itself
+    slug = cr["entry"] or force_slug or slug_for(cr["label"]) or slug_for(camel_words(cr["defName"]))
     d = HERE / slug
     got = fetch_images(found, d, max_img)
-    if cr["entry"]:
+    status = "filled" if got else "page found, no usable image"
+    if cr["entry"] or (d / "description.md").exists():  # an existing entry is appended to, never rewritten
         if got:
             append_existing(d, got)
+        if not cr["entry"]:
+            status = "appended to an existing entry" if got else "entry already exists, left untouched"
     else:
         write_new_entry(cr, d, found, got)
-    rec.update(status="filled" if got else "page found, no usable image", slug=slug,
+    rec.update(status=status, slug=slug,
                img_after=cr["nimg"] + len(got), slots=sorted({g["slot"] for g in got}))
     return rec
 
@@ -421,7 +425,11 @@ def main() -> int:
         return 0
     st = json.loads(STATE.read_text()) if STATE.exists() else {"done": {}}
     if "probe" not in st:  # sanity probe: an instrument that finds nothing must first prove it can find something
-        pr = resolve(["bantha"])
+        try:
+            pr = resolve(["bantha"])
+        except Exception as e:  # noqa: BLE001
+            print(f"PROBE FAILED — could not look: {e}; stopping", flush=True)
+            return 2
         n = len(images_in(pr["canon"][1])) if pr["canon"] else 0
         print(f"SANITY PROBE bantha: canon={pr['canon'][0] if pr['canon'] else None} "
               f"legends={pr['legends'][0] if pr['legends'] else None} candidate images={n}", flush=True)
@@ -434,6 +442,7 @@ def main() -> int:
         want = {x.strip() for x in a.only.split(",")}
         todo = [c for c in todo if c["defName"] in want or c["label"] in want]
     t0 = time.time()
+    failed = 0
     for c in todo:
         if c["defName"] in st["done"]:
             continue
@@ -441,16 +450,24 @@ def main() -> int:
             print("BUDGET REACHED", flush=True)
             STATE.write_text(json.dumps(st))
             return 3
-        r = process(c, a.max_img)
-        st["done"][c["defName"]] = r
+        try:
+            r = process(c, a.max_img)
+        except Exception as e:  # noqa: BLE001 - report it and leave it out of "done", so the next run retries it
+            failed += 1
+            r = {"defName": c["defName"], "label": c["label"], "entry_before": c["entry"], "img_before": c["nimg"],
+                 "img_after": c["nimg"], "canon": None, "legends": None,
+                 "status": f"lookup failed ({type(e).__name__}: {e})".replace("|", "/").replace("\n", " ")}
+        else:
+            st["done"][c["defName"]] = r
         STATE.write_text(json.dumps(st))
         with open(a.report, "a") as fh:
             fh.write(report_row(r))
         print(f"{r['status']:>28}  {c['defName']}  {r['img_before']}->{r['img_after']}  "
               f"canon={r['canon']} legends={r['legends']}", flush=True)
     left = [c["defName"] for c in todo if c["defName"] not in st["done"]]
-    print(f"DONE {len(todo) - len(left)}/{len(todo)}  (probe bantha candidate images={st['probe']})", flush=True)
-    return 0
+    print(f"DONE {len(todo) - len(left)}/{len(todo)}  lookup failed={failed}  "
+          f"(probe bantha candidate images={st['probe']})", flush=True)
+    return 4 if failed else 0
 
 
 if __name__ == "__main__":
