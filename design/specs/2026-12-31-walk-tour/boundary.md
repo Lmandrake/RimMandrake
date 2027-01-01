@@ -5,7 +5,7 @@ Line: `RIMMANDRAKE_THE_FIRST_TOUR_SEVERAL_MODS_WALKS_IN_ONE_GAME`, written 2026-
 The danger: each walk of the user costs a set-up of 30 to 49 minutes before the first look, so most finished mods never get
 one. A tour puts the walks of several mods into one loaded game, which stands ready before he asks: one wait, then mod after mod.
 
-Code here, in the bridge companion: `JawaBenchStationPosts.cs` and `JawaBenchStationPostsCore.cs` (the way through several maps),
+Code: in the bridge companion, `src/RimMandrake/bridgetools/JawaBench.BridgeTools/`: `JawaBenchStationPosts.cs` and `JawaBenchStationPostsCore.cs` (the way through several maps),
 the signs of several maps in `JawaBenchReviewLabels.cs`, and `JawaBenchMapRest.cs`. The program that builds and holds a tour lives in the
 HanSolo repository (`harness/tour.py`, `harness/tour_merge.py`, `harness/walk.py`; its rules: `field_guide/walks.md`).
 Offline tests: `selftest_tour_maps.py` (each promise by its name), `selftest_station_posts.py` (its planted faults), `selftest_bridge_hooks.py`. Live: `prove_tour_maps.py`, `prove_station_posts.py`.
