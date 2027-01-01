@@ -18861,3 +18861,5 @@
 {"seat":"RUNNER","event":"note","id":"OPS_STEVE_WORK_DISK_DRAIN_IKOP","text":"ops_watch: cleared at 2027-01-01T14:24:54Z (steve.work_disk_free_gb now 26.6)","ts":"2027-01-01T14:25:01Z","tsn":1798813501852018602}
 {"seat":"RUNNER","event":"live","id":"LIVE_RESTORE_RM_POOL_ROOM","result":"broken","detail":"reading /home/mandrake/.local/state/rm-ssd/pool_room_ok.json is 11455 s old (max 10800)","by":"sweep","ts":"2027-01-01T14:48:36Z","tsn":1798814916981015108}
 {"seat":"RUNNER","event":"raise","id":"LIVE_RESTORE_RM_POOL_ROOM","reason":"alarm: first in the BENCH queue","ts":"2027-01-01T14:48:45Z","tsn":1798814925797026863}
+{"seat":"RUNNER","event":"live","id":"OPS_STEVE_WORK_DISK_DRAIN_IKOP","result":"broken","detail":"Ops alarm STEVE_WORK_DISK: Guardian's work disk ~/rmbig has 18.0 GB free -- steve.work_disk_free_gb = 18.0 GB free on Guardian's ~/rmbig (MEASURED), line < 25","ts":"2027-01-01T14:57:50Z","tsn":1798815470110563062}
+{"seat":"RUNNER","event":"raise","id":"OPS_STEVE_WORK_DISK_DRAIN_IKOP","reason":"alarm: first in the BENCH queue","ts":"2027-01-01T14:57:58Z","tsn":1798815478639438567}
