@@ -58,7 +58,7 @@ SITES = [
 ENDS = [
     ("JobDriver_PaintGraffiti.cs", "if (told != null) GraffitiSocial.Tell(told", r"TryRemoveDesignation\(cell, ", 8),
     ("GraffitiSocial.cs", "RaiderLure.BloodGone(m);", r"m\.Destroy\(\);", 3),
-    ("MapComponent_GraffitiOrders.cs", "FacelessWithdrawn++;", r"TellWithdrawn\(", 4),
+    ("MapComponent_GraffitiOrders.cs", "map.designationManager.TryRemoveDesignation(cell, RMGraffitiDefOf.RM_PaintGraffitiHere);", r"TellWithdrawn\(", 5),
 ]
 # the clocks of the periodic gates: (file, method, the comparison its body must hold)
 CLOCKS = [
@@ -157,6 +157,10 @@ def plants(sources):
     s = dict(sources)
     s["RM_GraffitiDream.cs"] = s["RM_GraffitiDream.cs"].replace("mem.goneSince = now;", "", 1)
     out.append(("the end of an insult never recorded", s))
+    s = dict(sources)
+    s["MapComponent_GraffitiOrders.cs"] = s["MapComponent_GraffitiOrders.cs"].replace(
+        "map.designationManager.TryRemoveDesignation(cell, RMGraffitiDefOf.RM_PaintGraffitiHere);", "", 1)
+    out.append(("a faceless order told and not removed", s))
     s = dict(sources)
     f = "RaidExitTagger.cs"
     if f in s:

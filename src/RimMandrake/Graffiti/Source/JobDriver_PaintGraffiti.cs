@@ -281,7 +281,7 @@ namespace RimMandrake.Graffiti
             {
                 offsets.Add(System.Math.Abs(m.Position.x - cell.x) + System.Math.Abs(m.Position.z - cell.z));
                 widths.Add(m.Width);
-                lures.Add(RaiderLure.IsLure(m));
+                lures.Add(m.LureShown);
                 crossed.Add(m.defaced);
             }
             int k = RM_GraffitiKernel.CrossOutStrikes(offsets, widths, lures, crossed);
@@ -327,7 +327,7 @@ namespace RimMandrake.Graffiti
                 // only when the order's cell lies outside the struck mark's span; a lure struck from beside is named too.
                 bool already = struck.defaced;
                 int apart = System.Math.Abs(struck.Position.x - cell.x) + System.Math.Abs(struck.Position.z - cell.z);
-                string told = RM_GraffitiKernel.CrossOutOrderText(pawn.LabelShort, already, RM_GraffitiKernel.CrossOutWentBeside(apart, struck.Width), RaiderLure.IsLure(struck));
+                string told = RM_GraffitiKernel.CrossOutOrderText(pawn.LabelShort, already, RM_GraffitiKernel.CrossOutWentBeside(apart, struck.Width), struck.LureShown);
                 if (!already)
                 {
                     struck.CrossOut(pawn);
