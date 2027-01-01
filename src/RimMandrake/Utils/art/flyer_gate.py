@@ -76,7 +76,7 @@ WHOLE_BODY = {"RM_Skinflap": ("RIMMANDRAKE_REDRAW_SKINFLAP_FLUTTER_BUTTERFLY_NOT
 # glider: the membrane gliders' plan in WING_DESIGNS (RSW_Strill); a wing-layer row naming it must be fileable
 PLANS = ("bird", "bat", "insect", "ray", "floater", "swarm", "large", "glider")
 TIERS = {
-    1: "RSW_Hawkbat RSW_PekoPeko RSW_Beldon RSW_Convor RSW_Bogwing RSW_ScrapNestBird RM_Murrelith RM_Pirrik RM_Grimewing "
+    1: "RSW_Hawkbat RSW_PekoPeko RSW_Beldon RSW_Convor RSW_Bogwing RSW_ScrapNestBird RM_Pirrik RM_Grimewing "
        "RM_BloodropMoth RSW_CanCell RSW_Dactillion RSW_Neebray".split(),
     2: "RSW_Shyrack RSW_Uvak RSW_Whisperbird RSW_Sketto RM_Soorrak RM_Sivvern RM_Sparkleech RM_Dustflutter RM_Vrisk "
        "RSW_Strill RM_FireHawk RM_Zellik RSW_Urusai".split(),
@@ -307,7 +307,9 @@ def audit(strict: bool) -> int:
         if not it:
             bad.append(f"{d}: not locked and no item owns it")
             continue
-        st = states.setdefault(it, item_state(it))
+        if it not in states:             # one read of the ledger takes seconds, and one ticket owns many rows
+            states[it] = item_state(it)
+        st = states[it]
         if st not in ITEM_LIVE:
             bad.append(f"{d}: owned by {it}, which is {st}")
     bad += wing_design_gaps()

@@ -303,8 +303,8 @@
    "frames": ""
   },
   "RM_Murrelith": {
-   "tier": 1,
-   "item": "MURRELITH_FLIGHT_DECIDE_SIX_COATS_ONE_WING",
+   "tier": 4,
+   "item": "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING",
    "flipbook": "none",
    "sets": [],
    "tex": "Things/Pawn/Animal/RM_FeverWoodBirds/RM_Murrelith",
@@ -456,11 +456,13 @@
    "item": "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING",
    "flipbook": "none",
    "sets": [],
-   "tex": "Things/Pawn/Animal/Sparrow/Sparrow",
-   "static": null,
-   "static_fails": [
-    "G? static UNMEASURED"
-   ],
+   "tex": "Things/Pawn/Animal/RM_Skivvik/RM_Skivvik",
+   "static": {
+    "g1": 0.911,
+    "g2": 0.958,
+    "g4": 0.676
+   },
+   "static_fails": [],
    "provenance": "no flip-book",
    "frames": ""
   },
@@ -700,7 +702,8 @@
    "item": "",
    "flipbook": "locked",
    "sets": [
-    "CanCell"
+    "CanCell",
+    "CanCellVariant"
    ],
    "tex": "swanimals/CanCell/CanCell",
    "static": {
@@ -717,7 +720,7 @@
   },
   "RSW_Convor": {
    "tier": 1,
-   "item": "RIMMANDRAKE_ASK_KEPT_FLIGHT_FRAMES_REPLACE_BY_BODY_LOCK",
+   "item": "",
    "flipbook": "unannotated",
    "sets": [],
    "tex": "swanimals/Convor/Convor",
@@ -816,7 +819,7 @@
   },
   "RSW_Neebray": {
    "tier": 1,
-   "item": "RIMMANDRAKE_ASK_KEPT_FLIGHT_FRAMES_REPLACE_BY_BODY_LOCK",
+   "item": "",
    "flipbook": "unannotated",
    "sets": [],
    "tex": "swanimals/Neebray/Neebray",
@@ -833,7 +836,7 @@
   },
   "RSW_PekoPeko": {
    "tier": 1,
-   "item": "RIMMANDRAKE_ASK_KEPT_FLIGHT_FRAMES_REPLACE_BY_BODY_LOCK",
+   "item": "",
    "flipbook": "gate_fails",
    "sets": [
     "PekoPeko_f",
@@ -869,7 +872,7 @@
   "RSW_Sacapillar": {
    "tier": 4,
    "item": "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING",
-   "flipbook": "unannotated",
+   "flipbook": "none",
    "sets": [],
    "tex": "swanimals/BiomesTeam/BMT_PollutedLands/Things/Animal/SacaPillar/SacaPillar",
    "static": {
@@ -878,8 +881,8 @@
     "g4": 0.578
    },
    "static_fails": [],
-   "provenance": "donor-copy (cartoon)",
-   "frames": "1"
+   "provenance": "no flip-book",
+   "frames": ""
   },
   "RSW_ScrapNestBird": {
    "tier": 0,
