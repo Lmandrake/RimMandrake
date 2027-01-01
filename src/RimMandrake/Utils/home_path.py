@@ -38,11 +38,12 @@ PEERS = {"archmagi": "stevedesktop-wsl", "stevedesktop": "archmagi-wsl"}     # t
 # budget: danger=a silent home way holds back each connection; longest=0.95 s to the greeting of the last of 30 at once
 # budget: (2026-12-31); ends no work
 AGAIN_S, HEAD_START_S = 0.7, 1.5
-# budget: danger=neither way answers and the ssh hangs for ever; evidence=ssh's own TCP connect gives up after about 130 s.
-# budget: The caller's -o ConnectTimeout is used when it gave one: ssh does not apply it to a ProxyUseFdpass helper.
+# The caller's -o ConnectTimeout is used when it gave one: ssh does not apply it to a ProxyUseFdpass helper.
+# budget: danger=neither way answers and the ssh hangs for ever; evidence=ssh's own TCP connect gives up after about 130 s, as before
 LIMIT_S = 130
 READY_UNIT = "rm-ssh-ready.service"     # infrastructure/stevedesktop/ssh_ready/
-RELAY_MAX_S = 3600      # the relay for longer than this is a fault (the order on the item)
+# budget: danger=each ssh is slow and nobody is told; evidence=the order on the item: red after more than an hour; ends no work
+RELAY_MAX_S = 3600
 BEGIN = "# BEGIN rm-home-path (RimMandrake src/RimMandrake/Utils/home_path.py install; remove: home_path.py remove)"
 END = "# END rm-home-path"
 SAID = re.compile(r"^rm-home-path: \S+ by (home direct|home relayed|home unread|home|relay) copy=(\w+)", re.M)
@@ -267,6 +268,7 @@ def _replace(path, data, mode):
 
 def _names(peer):
     """The peer's ssh name and its Tailscale address (read now, never kept in the repo), so `ssh <address>` takes the way too."""
+    # budget: danger=a hung tailscaled holds the install; longest=0.1 s (one run, 2026-12-31)
     r = subprocess.run(["tailscale", "ip", "-4", peer], capture_output=True, text=True, timeout=30)
     return [peer] + r.stdout.split()
 
