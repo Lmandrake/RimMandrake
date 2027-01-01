@@ -90,7 +90,8 @@ def coats(src: Path | None = None) -> list[Coat]:
 def tracked(src: Path) -> set[str]:
     """Texture paths without .png. From git too: a slim clone holds no pictures, and that is no finding."""
     names = {str(p) for p in src.rglob("*.png")}
-    r = subprocess.run(["git", "-C", str(src), "ls-files", "--full-name", "*.png"], capture_output=True, text=True)
+    r = subprocess.run(["git", "-C", str(src), "ls-files", "--full-name", "*.png"], capture_output=True, text=True,
+                       timeout=600)     # hang guard: the list of a full clone comes in about a second
     if r.returncode == 0:
         names |= set(r.stdout.split("\n"))
     return {re.sub(r"^.*/Textures/", "", n)[:-4] for n in names if "/Textures/" in n and n.endswith(".png")}
