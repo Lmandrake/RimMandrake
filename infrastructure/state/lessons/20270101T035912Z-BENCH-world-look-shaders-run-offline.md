@@ -1,0 +1,2 @@
+The shaders of a BiomesShell world look run offline: moderngl on the software renderer (EGL, llvmpipe) draws the GLSL of src/RimMandrake/TerminalBiomes/1.7/Shaders from the planet dump, and the result matches the live globe (mean difference 12 of 255 before a colour fit). So a proposal for the globe needs no game. The rows of a mod .dds are stored bottom first: flip the picture on load, or the drawing comes out mirrored.
+home: skills/rimworld-modding
