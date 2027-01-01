@@ -45,6 +45,8 @@
     <Compile Include="RM_WorldTerrainShader.cs" />
     <Compile Include="RM_WorldLook.cs" />
     <Compile Include="RM_WorldLookLists.cs" />
+    <Compile Include="RM_WorldLookRuins.cs" />
+    <Compile Include="RM_CityRuins.cs" />
     <Compile Include="RM_WorldSeaLooks.cs" />
     <Compile Include="RM_WorldEffects.cs" />
     <Compile Include="RM_KnownPlacesKernel.cs" />

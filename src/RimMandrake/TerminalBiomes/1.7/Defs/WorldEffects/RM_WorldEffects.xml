@@ -121,18 +121,6 @@
   </RimMandrake.Biomes.RM_WorldEffectDef>
 
   <RimMandrake.Biomes.RM_WorldEffectDef>
-    <defName>RM_FxGlint</defName>
-    <label>glints on the Rust Cathedral</label>
-    <description>On the world map, bare metal of the Rust Cathedral catches the sun: now here, now there, a spark swells and fades.</description>
-    <order>10</order>
-    <shape>Ground</shape>
-    <biomes><li>RM_RustCathedral</li></biomes>
-    <reach>0</reach>
-    <shader>RM_WorldFxGlint</shader>
-    <queue>3511</queue>
-  </RimMandrake.Biomes.RM_WorldEffectDef>
-
-  <RimMandrake.Biomes.RM_WorldEffectDef>
     <defName>RM_FxClouds</defName>
     <label>our own clouds</label>
     <description>From far away, white streams rise off the Scald and fan out toward the edge of night, and the Stormwall stands there as a dark churning ring with lightning in it. The sun desert and the night are clear. Off: the clouds of the game.</description>

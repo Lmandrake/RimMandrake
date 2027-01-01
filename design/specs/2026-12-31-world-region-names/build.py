@@ -509,11 +509,11 @@ def marked_tiles(p, folder):
 
 
 def mount_tiles(land):
-    """The tiles under the great mount of the city that covers a land (<city> of looks.xml): the mount is pale, and no name can be read on it. The hub is found
+    """The tiles under the great mount of the city that covers a land (<ruins> of looks.xml): it is the one mark of the middle, and no name hides it. The hub is found
     as the game finds it (RM_WheelHub): the deepest tile of the largest patch, the lowest number of equals."""
     import xml.etree.ElementTree as ET
     out = set()
-    for biome in {c.get("biome") for c in ET.parse(os.path.join(os.path.dirname(os.path.dirname(LETTERS)), "WorldLooks", "looks.xml")).getroot().iter("city")}:
+    for biome in {c.get("biome") for c in ET.parse(os.path.join(os.path.dirname(os.path.dirname(LETTERS)), "WorldLooks", "looks.xml")).getroot().iter("ruins")}:
         tiles = {t for t in land.ids if land.p.tiles[t].biome == biome}
         if tiles:
             depth = depth_of(land, parts_of(land, tiles)[0])

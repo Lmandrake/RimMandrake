@@ -138,21 +138,6 @@
   </ShaderDef>
 
   <ShaderDef>
-    <defName>RM_WorldFxGlint</defName>
-    <shaderProgram>
-      <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>
-      <fragmentShaderFileName>RM_WorldFxGlint.frag.glsl</fragmentShaderFileName>
-      <useTexture>false</useTexture>
-      <transparent>true</transparent>
-      <blendMode>Custom</blendMode>
-      <blendSrcFactor>One</blendSrcFactor>
-      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
-      <cullMode>None</cullMode>
-      <depthWrite>false</depthWrite>
-    </shaderProgram>
-  </ShaderDef>
-
-  <ShaderDef>
     <defName>RM_WorldFxClouds</defName>
     <shaderProgram>
       <vertexShaderFileName>RM_WorldFx.vert.glsl</vertexShaderFileName>

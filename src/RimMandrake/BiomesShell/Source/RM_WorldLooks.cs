@@ -28,7 +28,7 @@ namespace RimMandrake.Biomes
     // Looks only: tiles, links, landmarks and saved games are read and never written. RimWorld 1.6 cannot compile the shaders and keeps
     // the look of today.
     [StaticConstructorOnStartup]   // it holds Materials
-    public static class RM_WorldLooks
+    public static partial class RM_WorldLooks      // the looted city of the Rust Cathedral: RM_WorldLookRuins.cs
     {
         public const string Today = "Today";
         public static float lift = 0.02f;            // a flat triangle between tile centres dips 0.012 under the sphere; this keeps it clear
@@ -37,7 +37,6 @@ namespace RimMandrake.Biomes
         public static int seaQueue = 3503;           // where the sea films of today draw; under the boil, the milk and the glass of the seas
         public static int groundQueue = 3508;        // over the glass (3506), so that no sea look lies on the ragged coast
         public static int steamQueue = 3509;         // the steam of the Scald drifts over the coast
-        public static int cityQueue = 3511;          // on its ground, under the landforms, the rivers and the roads that cross it
         public static int formQueue = 3512;
         public static int summitQueue = 3543;        // over the rivers (3520, 3521) and the roads (3540, 3541): both go behind the mountain
         public static int paperQueue = 3546;         // over the roads, under the marks of settlements and the names
@@ -444,7 +443,7 @@ namespace RimMandrake.Biomes
             foreach (Sheet sh in sheets.Values) sh.Close();
 
             string sea = BuildSea(g, look, charts, tris, mine);
-            string forms = BuildCity(g, look, tris, mine) + BuildForms(g, look, grounds, high, hills, mountains, mine) + BuildSummits(g, look, mine);
+            string forms = BuildRuins(g, look, grounds, tris, mine) + BuildForms(g, look, grounds, high, hills, mountains, mine) + BuildSummits(g, look, mine);
             string paths = RM_WorldLookPaths.Build(g, mine);
             string paper = BuildPaper(g, look, charts, tris, mine), names = RM_WorldLookNames.Read(g);
             drawnSignature = Signature(layer.planetLayer);
@@ -669,9 +668,9 @@ namespace RimMandrake.Biomes
                 if (kv.Key.Layer != g.layer || kv.Value?.def == null) continue;
                 if (RM_KnownPlaces.Marks(kv.Value.def) && RM_PlaceSigns.Paints(kv.Key)) { signs++; continue; }      // its painted sign lies there
                 int t = kv.Key.tileId;
+                if (ruinsOn != null && ruinsOn[t] && !RM_KnownPlaces.Marks(kv.Value.def)) continue;      // the looted structures say what this tile holds
                 if (!Table.forms.TryGetValue(kv.Value.def.defName, out List<RM_WorldLookTable.Form> list)) { without++; continue; }
                 RM_WorldLookTable.Form form = list[t % list.Count];
-                if (form.land && (g.at[t] - (Vector3)mountAt).sqrMagnitude < mountAt.w * mountAt.w) continue;      // no crater in the side of the great mount
                 if (g.sea[t] && !form.coast) continue;           // an island or a dune field in open water has no ground to lie on
                 Picture p = Get(look.key, "Landforms/" + form.sheet, grid);
                 if (p == null) { without++; continue; }
@@ -724,64 +723,6 @@ namespace RimMandrake.Biomes
             }
             foreach (Sheet sh in sheets.Values) sh.Close();
             return n + " landforms and " + signs + " left to the signs of marked places" + (without > 0 ? " and " + without + " without a picture" : "");
-        }
-
-        // ---------------------------------------------------------------- the one city that covers a land
-        // The land of <city biome> is one city, laid out as a wheel. Its ground picture shows streets and says nothing from afar, so from orbit the plan of the whole city
-        // lies over that ground: `size` tiles from side to side, round the hub, inside the border of its biome and nowhere else. Near by the plan fades and the streets
-        // show; the great mount in the middle, `mount` tiles wide, is a picture of its own and stays at every height. Both keep their size on the planet.
-        static Vector4 mountAt;                      // the way to the middle of the great mount, w = how far its foot reaches on a planet of radius 1; 0 = there is none
-
-        static string BuildCity(Globe g, RM_WorldLookTable.Look look, List<Triangle> tris, List<LayerSubMesh> mine)
-        {
-            mountAt = Vector4.zero;
-            if (!look.Has("city")) return "";
-            RM_WorldLookTable.Node f = look["city"];
-            string def = f.Text("biome");
-            var city = new bool[g.n];
-            for (int i = 0; i < g.n; i++) city[i] = g.biome[i]?.defName == def;
-            int hub = RM_WheelHub.Find(g.near, city, out int[] depth);
-            if (hub < 0) return "no city, ";
-            Picture plan = Get(look.key, "City"), mount = Get(look.key, "CityMount");
-            if (plan == null || mount == null) return "a city without a picture, ";
-            float size = f.Num("size"), wide = f.Num("mount"), strength = f.Num("strength");
-            Material m = NewMaterial("RM_WorldLookCity", cityQueue);
-            m.SetTexture("_MainTex", plan.tex);
-            m.SetTexture("_Mount", mount.tex);
-            m.SetVector("_Edge", new Vector4(f.Num("edge"), f.Num("edgeWidth"), f.Num("edgeRagged"), f.Num("gain")));
-            m.SetVector("_Dust", V(f.Colour("dust"), f.Num("drift")));
-            m.SetVector("_Far", new Vector4(g.tile * g.radius, f.Num("nearGone"), f.Num("farWhole"), size / wide));
-            Grade(m, look);
-            // the share of the city at each tile, smoothed over its neighbours: the border runs round the corners of the hexes
-            float Share(int t)
-            {
-                float s = 0f;
-                foreach (int o in g.near[t]) if (depth[o] > 0) s += 1f;
-                return 0.5f * (depth[t] > 0 ? 1f : 0f) + 0.5f * s / Mathf.Max(1, g.near[t].Length);
-            }
-            g.Frame(g.at[hub], out Vector3 east, out Vector3 north);
-            mountAt = new Vector4(g.at[hub].x, g.at[hub].y, g.at[hub].z, (0.25f * wide + 0.5f) * g.tile);      // the foot is half as wide as the picture (the rest is its shadow), and a form reaches half a tile
-            var sh = new Sheet(m, mine);
-            foreach (Triangle t in tris)
-            {
-                float a = Share(t.a), b = Share(t.b), c = Share(t.c);
-                if (a + b + c <= 0f) continue;
-                if (sh.Full) sh.Close();
-                for (int i = 0; i < 3; i++)
-                {
-                    Corner q = i == 0 ? t.x : i == 1 ? t.y : t.z;
-                    // the place on the plan: the way and the distance from the hub, so that rings stay round on the round ground
-                    float e = Vector3.Dot(q.p, east), n = Vector3.Dot(q.p, north), flat = Mathf.Sqrt(e * e + n * n);
-                    float far = flat < 1e-6f ? 1f : Mathf.Atan2(flat, Vector3.Dot(q.p, g.at[hub])) / flat;
-                    sh.t.Add(sh.v.Count);
-                    sh.v.Add(q.p * (g.radius + formLift));
-                    sh.c.Add(Color.white);
-                    sh.a.Add(new Vector4(0.5f + e * far / (g.tile * size), 0.5f - n * far / (g.tile * size), a * q.s0 + b * q.s1 + c * q.s2, strength));   // the top row of a picture stands at v = 0
-                    sh.b.Add(Vector4.zero);
-                }
-            }
-            sh.Close();
-            return "a city round tile " + hub + ", ";
         }
 
         // ---------------------------------------------------------------- the one tallest mountain

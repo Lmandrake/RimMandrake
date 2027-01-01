@@ -112,8 +112,8 @@ namespace RimMandrake.Biomes
     }
 
     /// <summary>The hub of a city that covers many tiles: in its largest patch of touching tiles, the tile that lies deepest inside, counted from the edge of the
-    /// patch; of equals the lowest number. The map of the Rust Cathedral itself finds its hub by the same rule (RM_CityWorld.FindHub), so the wheel that is
-    /// painted on the planet turns round the tile on which the great mount stands. PURE.</summary>
+    /// patch; of equals the lowest number. The map of the Rust Cathedral itself finds its hub by the same rule (RM_CityWorld.FindHub), so the great mount is
+    /// painted on the tile on which it stands. PURE.</summary>
     public static class RM_WheelHub
     {
         /// <summary>depth: 0 outside the largest patch, 1 at its edge, more inside. Gives back the hub, or -1 when no tile is of the city.</summary>

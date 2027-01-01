@@ -1,6 +1,7 @@
 # Boundary for the looks of the world map: today's look and four painted ones, one choice in Mod Settings
 
-Code: `src/RimMandrake/BiomesShell/Source/RM_WorldLooks.cs`, `RM_WorldLookTable.cs`, `RM_WorldLookPaths.cs` and `RM_WorldLookNames.cs` beside it,
+Code: `src/RimMandrake/BiomesShell/Source/RM_WorldLooks.cs`, `RM_WorldLookTable.cs`, `RM_WorldLookPaths.cs`, `RM_WorldLookNames.cs`,
+`RM_WorldLookRuins.cs` and `RM_CityRuins.cs` beside it,
 `src/RimMandrake/BiomesShell/WorldLooks/looks.xml`, `src/RimMandrake/TerminalBiomes/1.7/Shaders/RM_WorldLook*.glsl`,
 `src/RimMandrake/TerminalBiomes/1.7/Defs/ShaderDefs/RM_WorldLooks.xml`, `ship_world_looks` in `src/RimMandrake/Utils/biomes_compose.py`,
 `src/RimMandrake/BiomesShell/prove_world_map_looks_live.py`, `src/RimMandrake/BiomesShell/world_look_colours.py`.
@@ -31,12 +32,17 @@ decide now? They're absolutely breathtaking and I would love to see you try."
 - The tallest mountain (`BuildSummits`, `<summit>`) is found by its height and not by a landmark: a landform is 0.78 tiles wide and fades out from orbit,
   and this mountain must be a visible point on the whole globe. It lies over the rivers and the roads, so both go behind it. `atX`, `atY`
   say where its tile stands on the picture. A look with no `<summit>` draws none.
-- One city covers the whole land of the Rust Cathedral, laid out as a wheel (`design/truestore/biome_rust_cathedral.md`). Its ground picture shows streets, and from
-  orbit it was a flat brown patch. So from orbit `BuildCity` (`<city>` of `looks.xml`) lays the plan of the city over that land, `size` tiles wide round its hub: rings,
-  spokes, districts, the black halls. The plan follows the border of the biome, sinks into the land there, and is gone near by, where the streets show. The pale gold
-  mount in the middle is a picture of its own and stays at every height. Rivers, roads, landforms, names and seals lie over the city. A look with no `<city>` draws none.
+- The land of the Rust Cathedral (`RM_RustCathedral`) is rusty land with about 700 small structures, whole and in ruins (`<ruins>` of `looks.xml`, `BuildRuins` in
+  `RM_WorldLookRuins.cs`, the layout in `RM_CityRuins.cs`). It looks looted, poor and dull, and it must stay so. The user, 2026-12-31: "there needs to be a reason the empire
+  hasn't messed with it. The place must look like it is thoroughly looted already with pointless sentries defending nothing at all. That's why. It's expensive and
+  fruitless. And it must remain looking like that." So nothing on that land shines: no glint, no gold, and the one great mount at the hub is dull old bronze.
+- What a tile shows is what the map builder deals to that tile. `RM_CityDeal` asks the map builder by name (`RimMandrake.RustCathedral.City.RM_CityWorld.Dealt`) and, when the mod of
+  the Rust Cathedral is not on the list, deals with the same rules from the world seed and the number of the tile. `Info()` says which of the two spoke.
 - The hub is the tile that lies deepest in the largest patch of the biome (`RM_WheelHub`), the rule by which the mod of the Rust Cathedral finds the tile of its great
-  mount (`RM_CityWorld.FindHub`). On the planet of 2026-12-31 it is tile 1216. Paint the biome again and the wheel moves with it.
+  mount (`RM_CityWorld.FindHub`). On the planet of 2026-12-31 it is tile 1216. Paint the biome again and the structures are dealt again round the new hub.
+- Order of drawing there: rust ground (3509), broken avenues (3510), structures (3511), the great mount (3512), then rivers, roads, seals and names. Of two structures the
+  more southern one lies in front. No crater and no dune is drawn on that land; a marked place keeps its sign. A look with no `<ruins>` draws none of it.
+- The numbers of the accepted pictures stand in `accepted_layout.json` (236 tiles, 713 pictures), and the selftest holds the C# to them.
 - Roads and rivers have a least width in pixels, so they stay readable, and thin, when the whole globe is seen.
 - From orbit (from about 290 of camera distance on a screen 1840 pixels high, whole at 480) a picture of the ground is so small that a hundred repeats
   of it are in view. There each stretch of land takes another part of its picture, the drawing of flat ground fades by `orbitCalm`, its light and dark
@@ -69,8 +75,9 @@ decide now? They're absolutely breathtaking and I would love to see you try."
   before 4.7, 5.7, 7.2 % at about 1.0 GHz, after 4.6 to 5.2, 5.6, 7.4 % at about 0.6 GHz. It is no dearer: the sea floor is no longer drawn there.
 - With the card at full speed on ArchSmall, the day before: Today 0.54 to 0.63 ms, From orbit 1.07, 1.04, 0.92 ms.
 - The game takes video memory in blocks of 64 MB and more, so the pictures of From orbit fitted in room that it had.
-- On 2026-12-31 (Guardian, game Steve3, 3032x1581, the same save) From orbit held 34 pictures, 110.7 MB; two of them, 8.4 MB, are the plan and the mount of the city.
-  A redraw took 321 ms with the pictures loaded. GPU time with the city was not taken. Live proof of that day: `prove_world_map_looks_live.py --looks Orbit`, 11 readings, all PASS.
+- On 2026-12-31 (Guardian, game Steve3, 3032x1581, the same planet) From orbit held 32 pictures, 98.7 MB; three of them, 12.1 MB, are the structures, the mount and the avenue of
+  the Rust Cathedral. A redraw took 298 ms with the pictures loaded. GPU time with the structures was not taken. Live proof of that day:
+  `prove_world_map_looks_live.py --looks Orbit --views fever,scald,globe,cathedral_far,cathedral_near`, 15 readings, all PASS.
 - Only the chosen look has its pictures in memory; the choice Today keeps none.
 
 ## ACCEPTS
@@ -110,9 +117,15 @@ decide now? They're absolutely breathtaking and I would love to see you try."
 - **the-mountain-keeps-its-size.** The great mountain has one place and one size on the planet at every height of the camera, so from afar it is as small as
   the land round it. The user, 2026-12-31: "At maximum zoomout, the huge mountain you created Cloudthief becomes a significant fraction of the planet. That's
   not a good look. It should remain at regular scale with the planet and shrink like the settlements do."
-- **the-city-is-a-wheel-from-orbit.** The shipped look lays the plan of the city over the land of the Rust Cathedral and nowhere else: whole from the height 480 on, gone
-  at 160, with the mount at every height. No crater, dune or other form of the land is drawn over the foot of the mount. Its size is one number of the look and never the camera's.
-- **the-wheel-turns-round-its-hub.** The hub is the deepest tile of the largest patch, the lowest number of equals; a planet without the biome has no city.
+- **no-wheel-lies-on-the-planet.** No plan of one huge structure lies on the Rust Cathedral, in no look: no picture, shader, code or number of it is left.
+- **the-cathedral-is-looted-land.** The shipped look lays rust ground, broken avenues, small structures and one great mount on the land of the Rust Cathedral and nowhere else, at
+  every height of the camera. No crater, dune or other form of the land lies there.
+- **the-ruins-are-the-accepted-ones.** On the planet that the user saw, each of the 713 small pictures has the place, the size, the turn, the drawing and the tone of the
+  picture that the user accepted.
+- **the-map-builder-says-what-a-tile-holds.** With the map builder on the list its deal is drawn; without it the same rules deal from the world seed and the tile number, and
+  the two agree. A map builder that throws costs one warning and no picture.
+- **the-mount-stands-on-the-hub.** The hub is the deepest tile of the largest patch, the lowest number of equals; a planet without the biome has no city.
+- **nothing-on-the-cathedral-shines.** No picture of that land holds shining gold or a light spot, and no world effect lies on that biome.
 - **no-flat-icon-on-a-look.** Each kind of landmark that one of our mods or the game can put on the planet has a painted form in every look, so the flat icons of
   the game show in Today only. Peninsula, CoastalAtoll and Iceberg have none: they shape the coast and the game draws no icon for them.
 - **no-icon-under-a-form.** A landmark that has a form does not also show its icon, whatever other landmark shares that icon. The icon is left out by landmark

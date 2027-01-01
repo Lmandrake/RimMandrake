@@ -32,7 +32,7 @@ bring back the rings. We had a mod that added beautiful rings."
 - A vertex is a tile centre. Its four channels (place, share, tiles inward, wind, way along a stream, mirror, colour) stand in
   `RM_WorldFx.vert.glsl`. A place is told in tile widths on a flat frame round the middle of its patch.
 - The clock is `RM_WorldSeaLooks.Now`: the real clock, so the effects move while the game is paused.
-- Order of drawing: lava, fire, glow and glints lie on the ground under landforms (3512), rivers and roads (3540); ash, sand, storm and
+- Order of drawing: lava, fire and glow lie on the ground under landforms (3512), rivers and roads (3540); ash, sand, storm and
   steam lie under roads; the lights of towns (3541), the aurora, the clouds, the shadow of the rings and the rings (3545) lie over roads. Settlement marks (3550) and names (3610) lie over all.
 
 ## ACCEPTS
@@ -59,6 +59,8 @@ bring back the rings. We had a mod that added beautiful rings."
 - **the-clock-and-strength-reach-each-shader.** Each shader reads the clock (but for the shadow of the rings, which stands still), and its output goes through `fxOut`, which holds the strength.
 - **marks-and-names-stay-on-top.** No row is drawn at 3546 or later, and no shader writes depth.
 - **no-undefined-ramps.** No `smoothstep` of an effect runs downward: OpenGL and Vulkan leave that undefined.
+- **no-effect-on-the-rust-cathedral.** No effect lies on the biome `RM_RustCathedral`: that land must look looted and worthless (the user's words: `design/specs/2026-12-29-world-map-look/boundary.md`).
+  The glints of metal that lay there went on 2026-12-31. Test: `t_nothing_on_the_cathedral_shines` of `selftest_world_map_looks.py`.
 - **night-only.** The aurora, the glowing life and the lights of towns multiply by `fxNight`.
 - **no-window-over-water.** The lights of a town go out where the tile is water.
 - **one-sky.** Our clouds and the clouds of the game are never drawn together, ours thin away when the camera comes down, and their picture is in
@@ -91,7 +93,7 @@ Each one alone, in a bench outside the game (the real shaders and meshes, OpenGL
 | whole globe, night side, 700 | 0.36 ms | clouds 0.22, glow 0.07, lightning 0.04, rings 0.04, aurora 0.04, shadow of the rings 0.02 |
 | middle: Umbra | 0.34 ms | aurora 0.34 |
 | middle: Abyss | 0.30 ms | lightning 0.34, glow 0.29 |
-| middle: Scald, Stillsand | 0.22, 0.27 ms | steam 0.24, sand 0.21, glints 0.17 |
+| middle: Scald, Stillsand | 0.22, 0.27 ms | steam 0.24, sand 0.21 |
 | closest: Umbra, Forge | 0.48, 0.45 ms | aurora 0.48; lava 0.45, steam 0.39 |
 
 The belt of rubble round the terminator (`design/specs/2026-12-30-asteroid-line/belt.md`) adds 0.16 to 0.19 ms on the whole globe and about 0.1 ms close by, in the same

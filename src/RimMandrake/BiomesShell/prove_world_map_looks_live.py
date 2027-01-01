@@ -31,7 +31,8 @@ sys.path[:0] = [os.path.join(UTILS, "maptable"), UTILS, HERE]
 from prove_world_sea_looks_live import MOVED, STILL, RedrawUnmeasured, change  # noqa: E402
 
 LOOKS, WORLD, EFFECTS = ("RimMandrake.Biomes." + n for n in ("RM_WorldLooks", "RM_WorldLook", "RM_WorldEffects"))
-VIEWS = {"fever": ((11922, 200), "RM_FeverWood"), "scald": ((4380, 200), "RM_TheScald"), "globe": ((4380, 480), None)}   # (tile, altitude), a biome that must be near
+VIEWS = {"fever": ((11922, 200), "RM_FeverWood"), "scald": ((4380, 200), "RM_TheScald"), "globe": ((4380, 480), None),
+         "cathedral_far": ((1216, 480), "RM_RustCathedral"), "cathedral_near": ((1216, 260), "RM_RustCathedral")}   # (tile, altitude), a biome that must be near
 ORBIT = (("sun", "-20,10,1000"), ("cold", "130,10,1000"))      # longitude, latitude, distance: from about 425 on the game views the orbit layer
 WEAVE, NO_WEAVE = 0.27, 0.22    # the median repeat of the hot side, 0 to 1: 0.30 to 0.45 in four looks with the floor printed through, 0.00 to 0.18
                                 # without it (2026-12-30). Between the two the answer is UNMEASURED.
@@ -114,7 +115,7 @@ def main():
     a.add_argument("--game", required=True)
     a.add_argument("--pictures", required=True)
     a.add_argument("--looks", default="Orbit,LowSun,Relief,Chart")
-    a.add_argument("--views", default="fever,scald,globe")
+    a.add_argument("--views", default="fever,scald,globe", help="of " + ",".join(VIEWS) + "; the two of the Cathedral are the cameras of the pictures that the user accepted")
     a.add_argument("--stay", action="store_true", help="only the pictures of the looks named, no proof; the last look stays chosen")
     a.add_argument("--borders", help="only pictures of these borders, separated by ;")
     a.add_argument("--reread", action="store_true", help="first read looks.xml and the pictures again, and compile the shaders again")

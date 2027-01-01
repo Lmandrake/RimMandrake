@@ -1,13 +1,15 @@
-# The Rust Cathedral from orbit as rusty land with many small structures: a proposal, not built
+# The Rust Cathedral from orbit as rusty land with many small structures
 
-**State:** a proposal for the user's judgement. No mod holds it. The page with the pictures is `D:\ClaudeWork\rimmandrake\art\rust-cathedral-from-orbit-2026-12-31\look.html`, and the scripts that drew the pictures are in `work\` beside that page.
+**State:** built (`BiomesShell`, `<ruins>` of `looks.xml`; what it promises: `boundary.md`). The user accepted the pictures on Dec 31 2026: "Ok. Now I have seen. I accept." One thing differs from those pictures by the user's order of the same day ("The place must look like it is thoroughly looted already"): the great mount is dull, stripped, rust-stained old bronze and not gold, and no glint lies on the land. The accepted pictures are on `D:\ClaudeWork\rimmandrake\art\rust-cathedral-from-orbit-2026-12-31\look.html`, the pictures of the game in `built\` beside that page.
 
 **The user's order (Dec 31 2026):** "please go and find a happy medium. I understand you didn't like the old rusty brown patch... so add structure to it to pull out structures LIKE this through that rusty brown, at the appropriate scales of drawing, don't make the whole thing into one huge structure please."
 
 ## The drawings (`assets/city_small/`)
 
 - `whole.webp` and `ruined.webp`: the same 16 structures, 4 by 4. Row by row from the top left: stepped mount, spiral mount, gun battery, stepwell; sump baths, muster court, port pads, roundhouse; black halls, ribbed halls of the metal works, cell racks, reservoir; breaker cradles, chimneys, maze, stalls.
-- `hub.webp`: the one great gold mount in its ring of black halls, for the hub tile only.
+- `hub.webp`: the one great mount in its ring of black halls, for the hub tile only, as the user saw it: of gold. It does not ship; `method/ruins.py` takes its outline.
+- `mount_looted.webp`: the same mount after the looting. This one ships.
+- `avenue.webp`: one piece of avenue.
 
 ## The layout
 
@@ -18,15 +20,14 @@
 - The ground is the plain rust ground, darker near the hub and more orange at the border.
 - The wheel is only a hint: short broken avenue pieces that point to the hub along 14 rays.
 
-## How the game would draw the layout
+## How the game draws the layout
 
-- `BiomesShell` already lays flat pictures on the globe from a sheet of 4 by 4 (`RM_WorldLooks.BuildForms`). The structures use the same way: one flat picture for each structure, about 700 for the 236 tiles of the present planet, built once for each redraw of the globe.
-- The tile's deal comes from `RM_CityWorld.Dealt` (world seed and tile number). The planet of Dec 31 2026 carries no dealt mutators until a map is made, so the globe must ask the deal and must not read the mutators. On Dec 31 2026 `RM_CityWorld` is only in the HanSolo run folder `~/hansolo/runs/RustCathedral-20261222T175928Z` (mod version 0.3.6) and not on main, so that mod lands first.
-- Picture memory `[calculated from the sizes of the present files]`: two sheets of 2048 in DXT5 with mips 10.7 MB, the hub at 1024 1.3 MB. `City.dds` and `CityMount.dds` (8.0 MB) go. The net is about 4 MB more.
-- Without the Rust Cathedral mod: the biome `RM_RustCathedral` is in that mod, so the planet has no such tile and nothing is drawn. `BiomesShell` must reach the deal by name, so that `BiomesShell` loads without the mod.
+- `RM_CityRuins.Lay` lays one flat picture for each structure, 713 for the 236 tiles of the planet of Dec 31 2026, once for each redraw of the globe.
+- The tile's deal comes from `RM_CityWorld.Dealt` of the mod of the Rust Cathedral (world seed and tile number), asked by name. Without that class `RM_CityDeal.Draw` deals by the same rules.
+  The globe never reads the mutators of a tile: a tile carries none until a map is made.
 
 ## What was checked
 
-- The offline globe is drawn with the look's own shaders. Against the live picture of the same camera, the mean difference was 12 of 255 before the colour fit.
-- A separate judge passed the far view and the near view on all 8 points, and passed the match of four tiles with their maps.
-- Not seen: the layout in the game.
+- Each of the 713 pictures has the place, size, turn, drawing and tone of the accepted still (`accepted_layout.json`, `selftest_world_map_looks.py`).
+- In the game (Steve3, Dec 31 2026) a separate judge compared the far view and the near view with the accepted stills: MATCH in both, 7 points of 7.
+- Not seen in the game: the deal spoken by the mod of the Rust Cathedral itself, which was not on the list of that game. A test runs that case with a stand-in of the class.

@@ -6,6 +6,7 @@ What it cannot see: whether the game compiles the GLSL, and how it looks. prove_
 
     python3 src/RimMandrake/BiomesShell/selftest_world_map_looks.py
 """
+import concurrent.futures
 import contextlib
 import glob
 import hashlib
@@ -34,9 +35,10 @@ import world_look_colours as colours  # noqa: E402
 SRC = os.path.join(HERE, "Source")
 PART = os.path.join(RM, "TerminalBiomes", "1.7")
 PICS = os.path.join(HERE, "Textures", "World", "Looks")
-SHEETS = os.path.join(ROOT, "design", "specs", "2026-12-29-world-map-look", "landform_sheets.json")
+SPEC = os.path.join(ROOT, "design", "specs", "2026-12-29-world-map-look")
+SHEETS = os.path.join(SPEC, "landform_sheets.json")
 DLL = os.path.join(HERE, "Assemblies", "RimMandrake.Biomes.dll")
-LOOKS, TABLE, PATHS, MOD, LOOK, SEAS, NAMES = "RM_WorldLooks.cs", "RM_WorldLookTable.cs", "RM_WorldLookPaths.cs", "RM_BiomesMod.cs", "RM_WorldLook.cs", "RM_WorldSeaLooks.cs", "RM_WorldLookNames.cs"
+LOOKS, TABLE, PATHS, MOD, LOOK, SEAS, NAMES, RUINLAY, RUINS = "RM_WorldLooks.cs", "RM_WorldLookTable.cs", "RM_WorldLookPaths.cs", "RM_BiomesMod.cs", "RM_WorldLook.cs", "RM_WorldSeaLooks.cs", "RM_WorldLookNames.cs", "RM_WorldLookRuins.cs", "RM_CityRuins.cs"
 
 
 def read(p):
@@ -45,9 +47,10 @@ def read(p):
 
 
 def load():
-    f = {n: read(os.path.join(SRC, n)) for n in (LOOKS, TABLE, PATHS, MOD, LOOK, SEAS, NAMES)}
+    f = {n: read(os.path.join(SRC, n)) for n in (LOOKS, TABLE, PATHS, MOD, LOOK, SEAS, NAMES, RUINLAY, RUINS)}
     f.update({os.path.basename(p): read(p) for p in glob.glob(os.path.join(PART, "Shaders", "RM_World*.glsl"))})
     f["defs"] = read(os.path.join(PART, "Defs", "ShaderDefs", "RM_WorldLooks.xml"))
+    f["effects"] = read(os.path.join(PART, "Defs", "WorldEffects", "RM_WorldEffects.xml"))
     f["looks"] = read(os.path.join(HERE, "WorldLooks", "looks.xml"))
     f["sheets"] = read(SHEETS)
     f["touch"] = read(colours.TOUCH)
@@ -90,7 +93,7 @@ def t_one_choice_of_five(f):
 
 def t_a_look_is_data(f):
     keys = [k.get("key") for k in looks(f)]
-    bad = ["%s names the look %s in its code" % (n, k) for n in (LOOKS, TABLE, PATHS, LOOK, MOD, SEAS, NAMES) for k in keys
+    bad = ["%s names the look %s in its code" % (n, k) for n in (LOOKS, TABLE, PATHS, LOOK, MOD, SEAS, NAMES, RUINLAY, RUINS) for k in keys
            if '"%s"' % k in re.sub(r"DefaultMapLook = [^;]*;", "", bare(f[n]))]
     default = re.search(r'const string DefaultMapLook = (?:RM_WorldLooks\.(Today)|"(\w+)");', f[MOD])
     if not default or not (default.group(1) or default.group(2) in keys):
@@ -101,11 +104,13 @@ def t_a_look_is_data(f):
 def needs(f):
     """(part of a look, number or colour) -> 'Num'|'Colour'|'Triple' that the C# reads with no value to fall back on."""
     out = {}
-    for n in (LOOKS, PATHS):
+    for n in (LOOKS, PATHS, RUINLAY):
         for body in re.split(r"\n        (?=(?:public |internal |private )?static )", bare(f[n])):
             part = {v: p for v, p in re.findall(r'(\w+) = (?:g\.)?look\["(\w+)"\]', body)}
             if "RM_WorldLookTable.Node n, bool bank" in body or "RM_WorldLookTable.Node node, bool river" in body:
                 part.update({"n": "rivers", "node": "rivers"})
+            if "RM_WorldLookTable.Node f, Ground ground" in body or "RM_WorldLookTable.Node f, Texture2D tex" in body:
+                part["f"] = "ruins"
             for v, kind, key in re.findall(r'\b(\w+)\.(Num|Colour|Triple)\("(\w+)"\)', body):
                 if v in part:
                     out.setdefault((part[v], key), kind)
@@ -145,7 +150,7 @@ def t_every_number_is_there(f):
         for (part, key), kind in sorted(want.items()):
             node = look.find(part)
             if node is None:
-                if part in ("paper", "dust", "summit", "city"):
+                if part in ("paper", "dust", "summit", "ruins"):
                     continue
                 bad.append("%s has no <%s>" % (look.get("key"), part))
             elif node.get(key) is None and not (key in ("lines", "glint") and node.get(key + "Strength") is None):
@@ -179,7 +184,7 @@ def t_every_number_is_there(f):
 
 
 def t_every_shader_gets_its_numbers(f):
-    bad, cs = [], bare(f[LOOKS] + f[PATHS])
+    bad, cs = [], bare(f[LOOKS] + f[PATHS] + f[RUINLAY])
     defs = {d.findtext("defName"): d.find("shaderProgram") for d in ET.fromstring(f["defs"].encode()).findall("ShaderDef")}
     asked = set(re.findall(r'NewMaterial\("(\w+)"', cs))
     if asked != set(defs):
@@ -278,46 +283,145 @@ def t_the_mountain_keeps_its_size(f):
     return bad
 
 
-def t_the_city_is_a_wheel_from_orbit(f):
-    """From orbit the shipped look draws the plan of the one city over the land of its biome, with the mount in the middle; near by the streets show and the mount stays."""
-    bad, cs = [], bare(f[LOOKS])
+def t_no_wheel_lies_on_the_planet(f):
+    """The wheel of 2026-12-31 is gone: its element, its code, its shader and its pictures. The user took the small looted structures instead."""
+    bad = ["%s still holds the wheel: %s" % (n, w) for n in (LOOKS, RUINLAY, "looks", "defs") for w in ("<city ", "BuildCity", "CityMount", "RM_WorldLookCity") if w in f[n]]
+    bad += ["the picture %s still ships" % p for p in tracked_pictures() if os.path.basename(p) in ("City.dds", "CityMount.dds") and os.path.exists(os.path.join(PICS, p))]
+    return bad + (["the shader of the wheel still ships"] if "RM_WorldLookCity.frag.glsl" in f else [])
+
+
+LAYOUT = r"""using System; using System.Collections.Generic; using System.Globalization; using System.IO; using System.Linq; using RimMandrake.Biomes;
+class P { static void Main() {
+    CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+    string[] l = File.ReadAllLines("tiles.txt"), h = l[0].Split(' ');
+    int world = int.Parse(h[0]); double wide = double.Parse(h[1]);
+    var all = new List<RM_CityRuins.Tile>();
+    foreach (string row in l.Skip(1)) { string[] w = row.Split(' ');
+        var t = new RM_CityRuins.Tile { id = int.Parse(w[0]), x = double.Parse(w[1]), y = double.Parse(w[2]), z = double.Parse(w[3]), belt = w[4], hub = double.Parse(w[5]) };
+        t.holds = RM_CityDeal.Of(RM_CityDeal.Ask(typeof(string)), "a planet", t.id, world, t.belt);
+        Console.WriteLine("deal " + t.id + " " + RM_CityRuins.Belt(t.hub, t.belt == "rim") + " " + string.Join(" ", t.holds.OrderBy(k => k, StringComparer.Ordinal)));
+        all.Add(t); }
+    foreach (RM_CityRuins.Stamp s in RM_CityRuins.Lay(all, double.Parse(h[2]), double.Parse(h[3]), double.Parse(h[4]), wide))
+        Console.WriteLine(string.Join(" ", new object[] { "stamp", s.tile, s.cell, s.ruined ? 1 : 0, s.x, s.y, s.z, s.wide, s.high, s.turn, s.alpha, s.r, s.g, s.b }));
+} }"""
+
+
+def accepted():
+    """(the layout of the stills that the user accepted, what the real C# is told of its tiles)"""
+    with open(os.path.join(SPEC, "accepted_layout.json"), encoding="utf-8") as fh:
+        a = json.load(fh)
+    hub = [float(x) for x in a["hub_at"]]
+    rows = ["%d %r %r %r %r" % (a["world"], a["tile"], *hub)] + ["%d %r %r %r %s %r" % tuple(t[:6]) for t in a["tiles"] if t[0] != a["hub"]]
+    return a, "\n".join(rows)
+
+
+def laid(f, more=""):
+    a, text = accepted()
+    said = run_pure(f, LAYOUT + more, "world_map_ruins_", extra={"tiles.txt": text, RUINS: f[RUINS]})
+    return a, said
+
+
+def t_the_ruins_are_the_accepted_ones(f):
+    """On the planet of the accepted stills the real C# draws the cards of the map builder and lays each avenue and each structure where the still has it."""
+    a, said = laid(f)
+    if said is None:
+        return []
+    if said.startswith("failed"):
+        return [said]
+    bad, rows = [], [x.split() for x in said.split("\n")]
+    deal = {int(r[1]): (r[2], set(r[3:])) for r in rows if r[0] == "deal"}
+    for t in a["tiles"]:
+        if t[0] != a["hub"] and deal.get(t[0]) != (t[4], set(t[6].split())):
+            bad.append("tile %d holds %s, and the map builder deals it %s" % (t[0], deal.get(t[0]), (t[4], t[6])))
+    got = [[float(x) for x in r[1:]] for r in rows if r[0] == "stamp"]
+    if len(got) != len(a["stamps"]):
+        bad.append("%d pictures are laid, the still has %d" % (len(got), len(a["stamps"])))
+    for one, want in zip(got, a["stamps"]):
+        if one[:3] != want[:3] or max(abs(x - y) for x, y in zip(one[3:6], want[3:6])) > 1e-4 or max(abs(x - y) for x, y in zip(one[6:], want[6:])) > 0.01:
+            bad.append("a picture lies otherwise than on the still: %s, not %s" % (one, want))
+    return bad[:4]
+
+
+BUILDER = r"""
+namespace RimMandrake.RustCathedral.City { public static class RM_CityWorld { public static System.Collections.Generic.HashSet<string> Dealt(string layer, int tile)
+    => new System.Collections.Generic.HashSet<string> { "sector:plain", "quarter:port", "piece:" + (layer == "a planet" && tile % 2 == 0 ? "spiral" : "stepwell") }; } }"""
+
+
+def t_the_map_builder_says_what_a_tile_holds(f):
+    """With the map builder on the list its word is the picture, for each tile; the test above runs without it."""
+    a, said = laid(f, BUILDER)
+    if said is None:
+        return []
+    if said.startswith("failed"):
+        return [said]
+    rows = [x.split() for x in said.split("\n")]
+    bad = [r for r in rows if r[0] == "deal" and set(r[3:]) != {"sector:plain", "quarter:port", "piece:" + ("stepwell" if int(r[1]) % 2 else "spiral")}]
+    bad = ["the map builder is on the list and tile %s holds other things than it says" % r[1] for r in bad[:2]]
+    cells = {int(r[2]) for r in rows if r[0] == "stamp" and float(r[7]) > 0.38 and int(r[2]) >= 0}
+    if not {1, 3, 6} <= cells or cells - {1, 3, 6}:
+        bad.append("the pictures are not what the map builder says: cells %s" % sorted(cells))
+    return bad
+
+
+def t_the_cathedral_is_looted_land(f):
+    """The shipped look lays the small structures over the land of the city, in its own sheet, from every height, with nothing that shines."""
+    bad, cs = [], bare(f[LOOKS] + f[RUINLAY])
     default = re.search(r'const string DefaultMapLook = "(\w+)";', f[MOD])
     look = [k for k in looks(f) if default and k.get("key") == default.group(1)]
-    c = look[0].find("city") if look else None
+    c = look[0].find("ruins") if look else None
     if c is None:
-        return ["the shipped look has no <city>"]
+        return ["the shipped look has no <ruins>"]
     if c.get("biome") not in {b.get("def") for b in look[0].findall("biome")}:
-        bad.append("the city lies on %s, which is no biome of the look" % c.get("biome"))
-    for name in ("City", "CityMount"):
+        bad.append("the ruins lie on %s, which is no biome of the look" % c.get("biome"))
+    for name in ("Ruins", "RuinsMount", "RuinsAvenue"):
         if "%s/%s.dds" % (look[0].get("key"), name) not in tracked_pictures():
             bad.append("the shipped look has no picture %s.dds" % name)
-    gone, whole = float(c.get("nearGone")), float(c.get("farWhole"))
-    # a picture 1840 pixels high sees 20 degrees from 100 above the ground less the radius: tile widths in one pixel
-    seen = lambda height, high=1840: 2 * math.tan(math.radians(10)) * (height - 100) / high / 2.59
-    if not (seen(160) < gone < whole < seen(480)):
-        bad.append("the plan is not whole on the whole globe (%.4f), or it hides the streets near by (%.4f)" % (seen(480), seen(160)))
-    if not (2 < float(c.get("mount")) < float(c.get("size")) / 2):
-        bad.append("the mount is not a part of the middle of the plan")
-    body = cs.split("static string BuildCity(")[-1].split("\n        }\n")[0]
-    if "= BuildCity(g, look, tris, mine) + BuildForms(" not in cs:
-        bad.append("the city is not drawn, or not before the landforms that keep off its mount")
+    if not 0.9 < float(c.get("mount")) < 1.3:
+        bad.append("the great mount does not lie on one tile")
+    if "= BuildRuins(g, look, grounds, tris, mine) + BuildForms(" not in cs:
+        bad.append("the ruins are not laid, or not before the landforms that keep off them")
     forms = cs.split("static string BuildForms(")[-1].split("\n        }\n")[0]
-    if "if (form.land && (g.at[t] - (Vector3)mountAt).sqrMagnitude < mountAt.w * mountAt.w) continue;" not in forms or "mountAt = Vector4.zero;" not in body or "(0.25f * wide + 0.5f) * g.tile)" not in body:
-        bad.append("a crater or a dune of the land is drawn over the mount")
-    if "RM_WheelHub.Find(g.near, city, out int[] depth)" not in body or "g.Frame(g.at[hub]" not in body:
-        bad.append("the wheel does not turn round the hub of the city")
-    if "if (a + b + c <= 0f) continue;" not in body or "depth[o] > 0" not in body:
-        bad.append("the plan is drawn outside the land of the city")
-    if re.search(r"altitude|WorldCamera", body):
-        bad.append("the camera decides the size of the city")
+    if "if (ruinsOn != null && ruinsOn[t] && !RM_KnownPlaces.Marks(kv.Value.def)) continue;" not in forms:
+        bad.append("a crater or a dune of the land is drawn among the ruins")
+    body = cs.split("static string BuildRuins(")[-1].split("\n        }\n")[0]
+    if "RM_WheelHub.Find(g.near, city, out int[] depth)" not in body:
+        bad.append("the great mount does not stand on the hub of the city")
+    if 'SetVector("_Cut", new Vector4(0f, 1f, f.Num("gain"), 0f))' not in cs.split("Material RuinMaterial(")[-1]:
+        bad.append("the structures fade out from orbit")
+    if re.search(r"altitude|WorldCamera", f[RUINLAY] + f[RUINS]):
+        bad.append("the camera decides the size of the ruins")
     q = {k: int(v) for k, v in re.findall(r"public static int (\w+Queue) = (\d+)", cs)}
-    if not q.get("groundQueue", 9999) < q.get("cityQueue", 0) < q.get("formQueue", 0):
-        bad.append("the city does not lie between the ground and the landforms")
-    frag = bare(f.get("RM_WorldLookCity.frag.glsl", ""))
-    if "* smoothstep(uMaterial._Far.y, uMaterial._Far.z, px)" not in frag.split("float m =")[0]:
-        bad.append("the plan does not fade near by")
-    if not re.search(r"a = max\(a, m \* smoothstep\([0-9., ]+vPlace\.z\)\) \* vPlace\.w;", frag):
-        bad.append("the mount fades with the plan")
+    if not q.get("groundQueue", 9999) < q.get("rustQueue", 0) < q.get("avenueQueue", 0) < q.get("ruinQueue", 0) < q.get("mountQueue", 0) <= q.get("formQueue", 0):
+        bad.append("the rust, the avenues, the structures and the mount do not lie over each other in this order, under the rivers and roads")
+    for name in ("RM_WorldFxGlint.frag.glsl", ):
+        if name in f or "RM_WorldFxGlint" in f["effects"]:
+            bad.append("sparks still glint on the looted city")
+    for row in ET.fromstring(f["effects"].encode()):
+        if c.get("biome") in [b.text for b in row.iterfind("biomes/li")]:
+            bad.append("%s lights the looted city" % row.findtext("defName"))
+    return bad
+
+
+def t_nothing_on_the_cathedral_shines():
+    """No picture of the ruins holds a patch of gold or of bright metal. The user: it must look thoroughly looted, and must remain looking like that."""
+    try:
+        import numpy as np
+        from PIL import Image
+    except ImportError as e:
+        return ["UNMEASURED: %s" % e]
+    bad = []
+    for name in ("Ruins", "RuinsMount", "RuinsAvenue"):
+        p = os.path.join(PICS, "Orbit", name + ".dds")
+        if not os.path.exists(p):
+            return ["UNMEASURED: %s is not on disk (a slim clone)" % name]
+        im = Image.open(p).convert("RGBA")
+        a = np.asarray(im.resize((im.width // 8, im.height // 8), Image.BOX), float) / 255      # a patch of 8 pixels: what the eye finds
+        seen = a[..., 3] > 0.8
+        light, gold = a[..., :3].mean(-1), a[..., :2].min(-1) - a[..., 2]                       # gold: red and green high, blue low
+        if (light[seen] > 0.60).any():
+            bad.append("%s holds a bright patch (%.2f)" % (name, light[seen].max()))
+        if (gold[seen & (light > 0.38)] > 0.24).any():
+            bad.append("%s holds a patch of shining gold (%.2f)" % (name, gold[seen & (light > 0.38)].max()))
     return bad
 
 
@@ -333,7 +437,7 @@ class P { static void Main() {
 } }"""
 
 
-def t_the_wheel_turns_round_its_hub(f):
+def t_the_mount_stands_on_the_hub(f):
     """The hub is the deepest tile of the largest patch, the lowest number of equals, and -1 with no city."""
     def strip(city, links=()):
         n = len(city)
@@ -869,7 +973,7 @@ class P {
         foreach (var l in t.looks) {
             if (t.Find(l.key) != l) throw new Exception("Find failed for " + l.key);
             foreach (var n in needs) {
-                if (!l.Has(n.part)) { if (n.part == "paper" || n.part == "dust" || n.part == "summit" || n.part == "city") continue; throw new Exception(l.key + " missing " + n.part); }
+                if (!l.Has(n.part)) { if (n.part == "paper" || n.part == "dust" || n.part == "summit" || n.part == "ruins") continue; throw new Exception(l.key + " missing " + n.part); }
                 var node = l[n.part];
                 if (n.kind == "Num") CheckNum(node.Num(n.key), l.key + "/" + n.part + "/" + n.key);
                 else if (n.kind == "Triple") {
@@ -1069,19 +1173,23 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_one_mountain_stands_over_all, LOOKS, " + BuildSummits(g, look, mine);", ";"),
     (t_one_mountain_stands_over_all, LOOKS, "summitQueue = 3543", "summitQueue = 3530"),
     (t_one_mountain_stands_over_all, LOOKS, "SummitCells = 8", "SummitCells = 2"),
-    (t_the_city_is_a_wheel_from_orbit, "looks", re.compile(r" *<city [^/]*/>\n"), ""),
-    (t_the_city_is_a_wheel_from_orbit, "looks", 'farWhole="0.0145"', 'farWhole="0.05"'),
-    (t_the_city_is_a_wheel_from_orbit, "looks", 'nearGone="0.0075"', 'nearGone="0.001"'),
-    (t_the_city_is_a_wheel_from_orbit, LOOKS, "BuildCity(g, look, tris, mine) + ", ""),
-    (t_the_city_is_a_wheel_from_orbit, LOOKS, "if (a + b + c <= 0f) continue;", ""),
-    (t_the_city_is_a_wheel_from_orbit, LOOKS, "if (form.land && (g.at[t]", "if (false && (g.at[t]"),
-    (t_the_city_is_a_wheel_from_orbit, LOOKS, "cityQueue = 3511", "cityQueue = 3507"),
-    (t_the_city_is_a_wheel_from_orbit, "RM_WorldLookCity.frag.glsl", "* smoothstep(uMaterial._Far.y, uMaterial._Far.z, px)", ""),
-    (t_the_city_is_a_wheel_from_orbit, "RM_WorldLookCity.frag.glsl", "a = max(a, m * smoothstep(0.35, 0.6, vPlace.z)) * vPlace.w;", "a = a * vPlace.w;"),
-    (t_every_number_is_there, "looks", ' farWhole="', ' farHalf="'),
-    (t_every_shader_gets_its_numbers, LOOKS, 'm.SetTexture("_Mount", mount.tex);', ""),
-    (t_the_wheel_turns_round_its_hub, TABLE, "if (row.Count > most)", "if (row.Count > 0)"),
-    (t_the_wheel_turns_round_its_hub, TABLE, "depth[t] == depth[hub] && t < hub", "depth[t] == depth[hub]"),
+    (t_no_wheel_lies_on_the_planet, "looks", "<summit ", '<city biome="RM_RustCathedral"/><summit '),
+    (t_the_cathedral_is_looted_land, "looks", re.compile(r" *<ruins [^/]*/>\n"), ""),
+    (t_the_cathedral_is_looted_land, "looks", ' mount="1.1"', ' mount="7.1"'),
+    (t_the_cathedral_is_looted_land, LOOKS, "BuildRuins(g, look, grounds, tris, mine) + ", ""),
+    (t_the_cathedral_is_looted_land, LOOKS, "if (ruinsOn != null && ruinsOn[t]", "if (false && ruinsOn[t]"),
+    (t_the_cathedral_is_looted_land, RUINLAY, "ruinQueue = 3511", "ruinQueue = 3507"),
+    (t_the_cathedral_is_looted_land, RUINLAY, "new Vector4(0f, 1f, f.Num(\"gain\"), 0f)", "new Vector4(0f, 1f, f.Num(\"gain\"), g.tile * g.radius)"),
+    (t_the_cathedral_is_looted_land, "effects", "<li>RM_TheForge</li>", "<li>RM_TheForge</li><li>RM_RustCathedral</li>"),
+    (t_the_ruins_are_the_accepted_ones, RUINS, 'C("piece", "spiral", 3f)', 'C("piece", "spiral", 2f)'),
+    (t_the_ruins_are_the_accepted_ones, RUINS, "0.42, 1.04)", "0.42, 2.04)"),
+    (t_the_ruins_are_the_accepted_ones, RUINS, "s[b].Key.CompareTo(s[a].Key)", "s[a].Key.CompareTo(s[b].Key)"),
+    (t_the_map_builder_says_what_a_tile_holds, RUINS, "=> ask != null ?", "=> ask == null && layer == null ?"),
+    (t_the_map_builder_says_what_a_tile_holds, RUINS, "RimMandrake.RustCathedral.City.RM_CityWorld", "RimMandrake.RustCathedral.City.RM_CityWorlds"),
+    (t_every_number_is_there, "looks", ' calm="', ' calmed="'),
+    (t_every_shader_gets_its_numbers, RUINLAY, 'm.SetVector("_Iron"', 'm.SetVector("_Irons"'),
+    (t_the_mount_stands_on_the_hub, TABLE, "if (row.Count > most)", "if (row.Count > 0)"),
+    (t_the_mount_stands_on_the_hub, TABLE, "depth[t] == depth[hub] && t < hub", "depth[t] == depth[hub]"),
     (t_the_mountain_keeps_its_size, "looks", 'size="4.4" atX', 'size="9" atX'),
     (t_the_mountain_keeps_its_size, "looks", 'gain="1"/>', 'gain="1" growMost="3.5"/>'),
     (t_the_mountain_keeps_its_size, LOOKS, 'size = f.Num("size") * g.tile, strength', 'size = f.Num("size") * g.tile * Find.WorldCameraDriver.altitude / 300f, strength'),
@@ -1294,7 +1402,7 @@ def t_live_proof_exits_unmeasured():
 def main():
     f = load()
     checks = (t_one_choice_of_five, t_a_look_is_data, t_every_number_is_there, t_table_reads_the_shipped_files, t_every_shader_gets_its_numbers, t_every_ground_has_a_colour,
-              t_the_colours_follow_the_game, t_only_the_chosen_look_is_loaded, t_a_held_look_stays_held, t_landforms_are_the_sheets, t_no_flat_icon_on_a_look, t_no_icon_under_a_form, t_a_form_takes_the_colour_of_its_land, t_one_mountain_stands_over_all, t_the_mountain_keeps_its_size, t_the_city_is_a_wheel_from_orbit, t_the_wheel_turns_round_its_hub, t_coastal_landform_tangent_frame, t_pictures_stand_upright, t_no_look_no_hole)
+              t_the_colours_follow_the_game, t_only_the_chosen_look_is_loaded, t_a_held_look_stays_held, t_landforms_are_the_sheets, t_no_flat_icon_on_a_look, t_no_icon_under_a_form, t_a_form_takes_the_colour_of_its_land, t_one_mountain_stands_over_all, t_the_mountain_keeps_its_size, t_no_wheel_lies_on_the_planet, t_the_cathedral_is_looted_land, t_the_ruins_are_the_accepted_ones, t_the_map_builder_says_what_a_tile_holds, t_the_mount_stands_on_the_hub, t_coastal_landform_tangent_frame, t_pictures_stand_upright, t_no_look_no_hole)
     bad = ([(c.__name__, w) for c in checks for w in c(f)]
            + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
            + [("t_weave_is_seen", w) for w in t_weave_is_seen()]
@@ -1304,18 +1412,20 @@ def main():
         bad += [("t_two_biomes_that_touch_are_told_apart", w) for w in said] + ([("t_look_alikes_are_seen", w) for w in t_look_alikes_are_seen(f)] if not said else [])
     else:
         print("t_two_biomes_that_touch_are_told_apart: UNMEASURED: no picture on disk (a slim clone: scratch_clone.py shape . --media src/RimMandrake/BiomesShell)")
-    said = t_pictures_can_be_read()
+    said = t_pictures_can_be_read() + t_nothing_on_the_cathedral_shines()
     bad += [("t_pictures_can_be_read", w) for w in said if not w.startswith("UNMEASURED")]
     for w in said:
         if w.startswith("UNMEASURED"):
             print("t_pictures_can_be_read: " + w)
     if not bad:
-        for check, name, old, new in MUTANTS:
+        def planted(fault):
+            check, name, old, new = fault
             mutated = old.sub(new, f[name]) if isinstance(old, re.Pattern) else f[name].replace(old, new)
             if mutated == f[name]:
-                bad.append(("mutants", "%s: %r is not in the file: update the fault" % (name, old)))
-            elif not check(dict(f, **{name: mutated})):
-                bad.append(("mutants", "%s stays green with a fault in %s (%r)" % (check.__name__, name, old)))
+                return "%s: %r is not in the file: update the fault" % (name, old)
+            return None if check(dict(f, **{name: mutated})) else "%s stays green with a fault in %s (%r)" % (check.__name__, name, old)
+        with concurrent.futures.ThreadPoolExecutor(4) as pool:          # the faults that compile C# wait for the compiler most of the time
+            bad += [("mutants", w) for w in pool.map(planted, MUTANTS) if w]
     for n, w in bad:
         print("FAIL %s: %s" % (n, w))
     print("RESULT: %s (%d checks, %d planted faults)" % ("FAIL" if bad else "PASS", len(checks) + 6, len(MUTANTS) + len(APART)))

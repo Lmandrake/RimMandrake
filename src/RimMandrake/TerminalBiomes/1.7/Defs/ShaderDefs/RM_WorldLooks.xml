@@ -65,23 +65,14 @@
   </ShaderDef>
 
   <ShaderDef>
-    <defName>RM_WorldLookCity</defName>
+    <defName>RM_WorldLookRust</defName>
     <shaderProgram>
       <vertexShaderFileName>RM_WorldLookOnGround.vert.glsl</vertexShaderFileName>
-      <fragmentShaderFileName>RM_WorldLookCity.frag.glsl</fragmentShaderFileName>
+      <fragmentShaderFileName>RM_WorldLookRust.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
       <transparent>true</transparent>
       <depthWrite>false</depthWrite>
       <cullMode>None</cullMode>
-      <textureWrapOverrides>
-        <li>
-          <key>_MainTex</key>
-          <value>Clamp</value>
-        </li>
-        <li>
-          <key>_Mount</key>
-          <value>Clamp</value>
-        </li>
-      </textureWrapOverrides>
     </shaderProgram>
   </ShaderDef>
 
