@@ -1,0 +1,32 @@
+{
+ "cands": [
+  "8dfcb8a7e8a385c9076f21428e267a72c0e23a21e42e352b615c42fb4f7e5b14",
+  "a7b220da1b60458c94b95b72849f49af94fb8743d4ac0c89716fe36e46058af2",
+  "cd7124e9e91917d3c60fd2511225765a49493d1435ba4311c1f5b8e818c0156b"
+ ],
+ "desc": "The chellow whistles through its lip flap: a falling double call.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Chellow_Call",
+ "kind": "oneshot",
+ "lock": [
+  "8dfcb8a7e8a385c9076f21428e267a72c0e23a21e42e352b615c42fb4f7e5b14",
+  "a7b220da1b60458c94b95b72849f49af94fb8743d4ac0c89716fe36e46058af2",
+  "cd7124e9e91917d3c60fd2511225765a49493d1435ba4311c1f5b8e818c0156b"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:56:44-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/FeverWood",
+ "params": {
+  "distRange": "25~70",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "38~46"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

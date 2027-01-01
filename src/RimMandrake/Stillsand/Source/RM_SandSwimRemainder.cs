@@ -120,17 +120,14 @@ namespace RimMandrake.Stillsand
     }
 
     // ── §7 the Listening ──────────────────────────────────────────────
-    // Wind hiss and saltation: two camera-attached sustainers whose "Wind" external parameter is the map's
-    // WindManager speed (the SoundDef curves do the scaling); only on the map in view, only on a Stillsand
-    // map. Deviation from the spec's "ride RM_MapComponent_ProximitySoundscape": that component is driven
-    // by tagged Things near the listener and cannot scale on wind, so the bed is its own small component.
+    // The wind and the sand are voices of the biome (RM_BiomeSoundExtension on RM_Stillsand, played by CreatureBehaviors'
+    // RM_MapComponent_BiomeSound by the real wind). This component tells it how sheltered the camera is: the opened cave takes the
+    // wind away, and the Wind and sand switch of this mod takes it away everywhere. It plays the drip of the cave itself.
     // Singing dunes: a listener on MovingDunes' RM_DuneEvents.SandMoved notes each slab shed
     // from a cell (a slip face); a sampled one plays the song, and the first one near a player building
     // posts a one-line warning (scribed, once per map).
     public class RM_MapComponent_SandListening : MapComponent
     {
-        private Sustainer hiss;
-        private Sustainer saltation;
         private bool warned;
         private int lastSongTick = -99999;
         public int songsPlayed;
@@ -144,17 +141,18 @@ namespace RimMandrake.Stillsand
 
         public override void MapComponentTick()
         {
-            if (!RM_SandSwimRemSettings.listeningHissEnabled || Find.CurrentMap != map || !IsStillsandMap(map))
+            if (Find.CurrentMap != map || !IsStillsandMap(map)) return;
+            RM_MapComponent_BiomeSound place = map.GetComponent<RM_MapComponent_BiomeSound>();
+            if (!RM_SandSwimRemSettings.listeningHissEnabled)
             {
-                End();
+                hush = hushTarget = 0f;
+                if (place != null) place.shelter = 1f;
                 return;
             }
-            float wind = map.windManager.WindSpeed;
             // the hush at the cave's mouth: looked at from close by, the cave takes the wind away and leaves a drip in the dark
             if (Find.TickManager.TicksGame % 15 == 0) hushTarget = HushAtCamera();
             hush = Mathf.MoveTowards(hush, hushTarget, 0.012f);
-            Maintain(ref hiss, RM_StillsandListeningDefOf.RM_SandHiss, wind);
-            Maintain(ref saltation, RM_StillsandListeningDefOf.RM_SandSaltation, wind);
+            if (place != null) place.shelter = 0.88f * hush;
             if (hush > 0.5f && Find.TickManager.TicksGame >= nextDripTick)
             {
                 if (nextDripTick >= 0) { RM_StillsandListeningDefOf.RM_CaveDrip?.PlayOneShot(SoundInfo.InMap(new TargetInfo(Find.CameraDriver.MapPosition, map))); drips++; }
@@ -187,25 +185,6 @@ namespace RimMandrake.Stillsand
             }
             return best == int.MaxValue ? 0f : close * Mathf.InverseLerp(8f, 2f, Mathf.Sqrt(best));
         }
-
-        private void Maintain(ref Sustainer s, SoundDef def, float wind)
-        {
-            if (def == null) return;
-            if (s == null || s.Ended) s = def.TrySpawnSustainer(SoundInfo.OnCamera(MaintenanceType.PerTick));
-            if (s == null) return;
-            s.Maintain();
-            s.externalParams["Wind"] = wind;
-            s.externalParams["Hush"] = hush;
-        }
-
-        public void End()
-        {
-            if (hiss != null && !hiss.Ended) hiss.End();
-            if (saltation != null && !saltation.Ended) saltation.End();
-            hiss = null; saltation = null;
-        }
-
-        public override void MapRemoved() { End(); base.MapRemoved(); }
 
         // A slab was shed from this cell by the dune engine.
         public void NoteSlipFace(IntVec3 cell)
@@ -246,8 +225,6 @@ namespace RimMandrake.Stillsand
     [DefOf]
     public static class RM_StillsandListeningDefOf
     {
-        public static SoundDef RM_SandHiss;
-        public static SoundDef RM_SandSaltation;
         public static SoundDef RM_DuneSong;
         [MayRequireAnomaly] public static SoundDef RM_CaveDrip;   // its clips are Anomaly's; null without it (played with ?.)
         public static SoundDef RM_SandSwimRumble;

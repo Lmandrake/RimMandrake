@@ -131,8 +131,8 @@
           <minAge>8</minAge>
           <soundWounded>Pawn_Thrumbo_Pain</soundWounded>
           <soundDeath>Pawn_Thrumbo_Death</soundDeath>
-          <soundCall>Pawn_Thrumbo_Call</soundCall>
-          <soundAngry>Pawn_Thrumbo_Angry</soundAngry>
+          <soundCall>RM_Muurrok_Call</soundCall>
+          <soundAngry>RM_Muurrok_Call</soundAngry>
         </li>
       </lifeStageAges>
       <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
@@ -143,6 +143,12 @@
       <RM_CrestPlate>6</RM_CrestPlate>
     </butcherProducts>
     <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
+        <!-- it hums under the sand, and the sand carries it -->
+        <meanSeconds>90</meanSeconds>
+        <fromUnderSand>true</fromUnderSand>
+        <carry>5</carry>
+      </li>
       <li Class="RimMandrake.CreatureBehaviors.RM_SandSwimExtension">
         <submergedHediff>RM_SandSubmerged</submergedHediff>
         <swimmerMarkerHediff>RM_SandSwimmer</swimmerMarkerHediff>

@@ -1,0 +1,32 @@
+{
+ "cands": [
+  "60d6660b9b589d9d2262e28257ef53b02d2b15588f07b63111391b7bd15f8e05",
+  "d2143f58b0dc10c0ac6c2b9424b42cc44a0064cd3db38d6df1a1e28d35b862db",
+  "f3d35c0fc90fcc8d2ec2a0fd5b885ff459989096508e1b203db3342ee5633fdc"
+ ],
+ "desc": "The aurrok, a sail-backed grazer: a heavy grunting low.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Aurrok_Call",
+ "kind": "oneshot",
+ "lock": [
+  "60d6660b9b589d9d2262e28257ef53b02d2b15588f07b63111391b7bd15f8e05",
+  "d2143f58b0dc10c0ac6c2b9424b42cc44a0064cd3db38d6df1a1e28d35b862db",
+  "f3d35c0fc90fcc8d2ec2a0fd5b885ff459989096508e1b203db3342ee5633fdc"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:20-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "params": {
+  "distRange": "35~100",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "44~52"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -154,6 +154,10 @@
       </li>
     </comps>
     <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
+        <!-- its drum is its voice (RM_CompSandDrum) -->
+        <meanSeconds>0</meanSeconds>
+      </li>
       <!-- SAND_SWIMMING (0.2.0): it lies under the sand, drops a funnel under whoever steps to it, comes up in the
            middle and fights waist-deep from its pit; it never follows. No swell and no V: it does not swim to you. -->
       <li Class="RimMandrake.CreatureBehaviors.RM_SandSwimExtension">
@@ -214,6 +218,7 @@
         <li>
           <def>AnimalAdult</def>
           <minAge>0.5</minAge>
+          <soundAngry>RM_Drazzik_Angry</soundAngry>
         </li>
       </lifeStageAges>
       <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>

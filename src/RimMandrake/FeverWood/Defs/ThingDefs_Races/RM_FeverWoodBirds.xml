@@ -153,7 +153,25 @@
       <baseHealthScale>0.4</baseHealthScale>
       <trainability>Intermediate</trainability>
       <lifeExpectancy>7</lifeExpectancy>
+      <lifeStageAges Inherit="False">
+        <li><def>AnimalBabyTiny</def><minAge>0</minAge></li>
+        <li><def>AnimalJuvenile</def><minAge>0.12</minAge></li>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0.25</minAge>
+          <soundCall>RM_Chellow_Call</soundCall>
+          <soundAngry>RM_Chellow_Angry</soundAngry>
+        </li>
+      </lifeStageAges>
     </race>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
+        <meanSeconds>45</meanSeconds>
+        <hours><points><li>(0, 0.1)</li><li>(4, 0.1)</li><li>(6, 1)</li><li>(10, 0.8)</li><li>(16, 0.8)</li><li>(19, 1)</li><li>(21, 0.2)</li><li>(24, 0.1)</li></points></hours>
+        <answerChance>0.6</answerChance>
+        <carry>1.3</carry>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -208,6 +226,16 @@
       <baseHealthScale>0.4</baseHealthScale>
       <trainability>Intermediate</trainability>
       <lifeExpectancy>6</lifeExpectancy>
+      <lifeStageAges Inherit="False">
+        <li><def>AnimalBabyTiny</def><minAge>0</minAge></li>
+        <li><def>AnimalJuvenile</def><minAge>0.12</minAge></li>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0.25</minAge>
+          <soundCall>RM_Murrelith_Call</soundCall>
+          <soundAngry>RM_Murrelith_Angry</soundAngry>
+        </li>
+      </lifeStageAges>
     </race>
     <comps>
       <li Class="CompProperties_Shearable">
@@ -216,6 +244,15 @@
         <woolAmount>6</woolAmount>
       </li>
     </comps>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
+        <meanSeconds>55</meanSeconds>
+        <hours><points><li>(0, 0.5)</li><li>(4, 0.6)</li><li>(7, 1)</li><li>(11, 0.4)</li><li>(16, 0.4)</li><li>(20, 1)</li><li>(24, 0.5)</li></points></hours>
+        <answerChance>0.55</answerChance>
+        <answerSeconds>1.5~4.5</answerSeconds>
+        <carry>1.4</carry>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -293,7 +330,24 @@
       <baseHealthScale>0.3</baseHealthScale>
       <trainability>None</trainability>
       <lifeExpectancy>5</lifeExpectancy>
+      <lifeStageAges Inherit="False">
+        <li><def>AnimalBabyTiny</def><minAge>0</minAge></li>
+        <li><def>AnimalJuvenile</def><minAge>0.12</minAge></li>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0.25</minAge>
+          <soundCall>RM_Skellick_Call</soundCall>
+          <soundAngry>RM_Skellick_Angry</soundAngry>
+        </li>
+      </lifeStageAges>
     </race>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
+        <meanSeconds>80</meanSeconds>
+        <hours><points><li>(0, 0.1)</li><li>(4, 0.1)</li><li>(6, 1)</li><li>(10, 0.8)</li><li>(16, 0.8)</li><li>(19, 1)</li><li>(21, 0.2)</li><li>(24, 0.1)</li></points></hours>
+        <answerChance>0.25</answerChance>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">

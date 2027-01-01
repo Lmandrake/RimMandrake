@@ -1,0 +1,27 @@
+{
+ "cands": [
+  "1097b0eeea355bb40d04003d9f24346c23cb89507776f1502d55ee3e60d0fec2",
+  "7817dac218e22f58ec2ad7f5bc4a474aa986c2215f4cb78e4714cf125fb89797",
+  "ec3e0aa8e4ae850b88decf6c4035b4e843f0dcecf685bc41e09caf282c2fb62b"
+ ],
+ "desc": "The drazzik drums from one still spot, two beats and a rest.",
+ "family": "creature",
+ "home": "hand",
+ "id": "RM_DrumLureBeat",
+ "kind": "oneshot",
+ "lock": [
+  "1097b0eeea355bb40d04003d9f24346c23cb89507776f1502d55ee3e60d0fec2",
+  "7817dac218e22f58ec2ad7f5bc4a474aa986c2215f4cb78e4714cf125fb89797",
+  "ec3e0aa8e4ae850b88decf6c4035b4e843f0dcecf685bc41e09caf282c2fb62b"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:30-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "noise": "sand",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

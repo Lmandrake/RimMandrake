@@ -87,7 +87,7 @@
           <minAge>0.4</minAge>
           <soundWounded>Pawn_Megascarab_Wounded</soundWounded>
           <soundDeath>Pawn_Megascarab_Death</soundDeath>
-          <soundCall>Pawn_Megascarab_Call</soundCall>
+          <soundCall>RM_Kasselith_Call</soundCall>
           <soundAngry>Pawn_Megascarab_Angry</soundAngry>
         </li>
       </lifeStageAges>
@@ -100,6 +100,13 @@
         <li MayRequire="Ludeon.RimWorld.Ideology">InsectMeat</li>
       </mergeCompatibilityTags>
     </ingredient>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
+        <meanSeconds>70</meanSeconds>
+        <answerChance>0.3</answerChance>
+        <carry>0.7</carry>
+      </li>
+    </modExtensions>
   </ThingDef>
   <PawnKindDef ParentName="AnimalKindBase">
     <defName>RM_Kasselith</defName>

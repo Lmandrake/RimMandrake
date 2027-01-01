@@ -1,0 +1,1821 @@
+{
+ "about": "The stand-in clips of the sources of two biomes. Read by src/RimMandrake/Utils/sound/voices.py. No sound file stands in git beside this list except the cut clips that the roster publishes into the mods.",
+ "sources": {
+  "elk2": {
+   "file": "/mnt/d/ClaudeWork/scratch/sound-score-2026-12-31/dl/yell-ElkBugle2.mp3",
+   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-ElkBugle2.mp3",
+   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")"
+  },
+  "bison4": {
+   "file": "/mnt/d/ClaudeWork/scratch/sound-score-2026-12-31/dl/yell-YELLMM8K2005914Bison.mp3",
+   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLMM8K2005914Bison.mp3",
+   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")"
+  },
+  "bison8": {
+   "file": "/mnt/d/ClaudeWork/scratch/sound-score-2026-12-31/dl/yell-YELLMM8K2005918Bison.mp3",
+   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLMM8K2005918Bison.mp3",
+   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")"
+  },
+  "kindling": {
+   "file": "/mnt/d/ClaudeWork/scratch/sound-score-2026-12-31/dl/yell-YELLChopKindling20160913T0011.mp3",
+   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLChopKindling20160913T0011.mp3",
+   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")"
+  },
+  "cabin wind": {
+   "file": "/mnt/d/ClaudeWork/scratch/sound-score-2026-12-31/dl/yell-YELLCabinSoundsWind20160912T032.mp3",
+   "url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/yell-YELLCabinSoundsWind20160912T032.mp3",
+   "rights": "public domain: the US National Park Service, Yellowstone Sound Library (\"may be downloaded and used without limitation\")"
+  },
+  "flute1": {
+   "file": "/mnt/d/Luke/sounds/baldur_rip/animals, bird, water.wav",
+   "url": "D:\\Luke\\sounds\\baldur_rip\\animals, bird, water.wav",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "flute2": {
+   "file": "/mnt/d/Luke/sounds/baldur_rip/animals, bird, water2.wav",
+   "url": "D:\\Luke\\sounds\\baldur_rip\\animals, bird, water2.wav",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "flute3": {
+   "file": "/mnt/d/Luke/sounds/baldur_rip/animals, bird, water3.wav",
+   "url": "D:\\Luke\\sounds\\baldur_rip\\animals, bird, water3.wav",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "flute4": {
+   "file": "/mnt/d/Luke/sounds/baldur_rip/animals, bird, water4.wav",
+   "url": "D:\\Luke\\sounds\\baldur_rip\\animals, bird, water4.wav",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "flute5": {
+   "file": "/mnt/d/Luke/sounds/baldur_rip/animals, bird, water5.wav",
+   "url": "D:\\Luke\\sounds\\baldur_rip\\animals, bird, water5.wav",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "crow": {
+   "file": "/mnt/d/Luke/sounds/baldur_rip/animals, crow.wav",
+   "url": "D:\\Luke\\sounds\\baldur_rip\\animals, crow.wav",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "owl": {
+   "file": "/mnt/d/Luke/sounds/ambient/animal_ambient/animal, owl, hooting.mp3",
+   "url": "D:\\Luke\\sounds\\ambient\\animal_ambient\\animal, owl, hooting.mp3",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "shrill owl": {
+   "file": "/mnt/d/Luke/sounds/ambient/animal_ambient/animal, owl, shrill hooting.mp3",
+   "url": "D:\\Luke\\sounds\\ambient\\animal_ambient\\animal, owl, shrill hooting.mp3",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "cricket": {
+   "file": "/mnt/d/Luke/sounds/ambient/animal_ambient/animal, cricket, single.mp3",
+   "url": "D:\\Luke\\sounds\\ambient\\animal_ambient\\animal, cricket, single.mp3",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "chitter3": {
+   "file": "/mnt/d/Luke/sounds/baldur_rip/animals, monster, chittering beast3.wav",
+   "url": "D:\\Luke\\sounds\\baldur_rip\\animals, monster, chittering beast3.wav",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "bullfrog": {
+   "file": "/mnt/d/Luke/sounds/ambient/animal_ambient/animal, bullfrog.mp3",
+   "url": "D:\\Luke\\sounds\\ambient\\animal_ambient\\animal, bullfrog.mp3",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "pudding3": {
+   "file": "/mnt/d/Luke/sounds/baldur_rip/animals, monster, pudding3.wav",
+   "url": "D:\\Luke\\sounds\\baldur_rip\\animals, monster, pudding3.wav",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "jelly2": {
+   "file": "/mnt/d/Luke/sounds/baldur_rip/animals, monster, jelly2.wav",
+   "url": "D:\\Luke\\sounds\\baldur_rip\\animals, monster, jelly2.wav",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "plop": {
+   "file": "/mnt/d/Luke/sounds/avp_rips/Events/waterplop1.WAV",
+   "url": "D:\\Luke\\sounds\\avp_rips\\Events\\waterplop1.WAV",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "frogs": {
+   "file": "/mnt/d/Luke/sounds/ambient/wild night - swamp insects & pig frogs.mp3",
+   "url": "D:\\Luke\\sounds\\ambient\\wild night - swamp insects & pig frogs.mp3",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "wildcat": {
+   "file": "/mnt/d/Luke/sounds/ambient/animal_ambient/animal, wildcat, snarling.mp3",
+   "url": "D:\\Luke\\sounds\\ambient\\animal_ambient\\animal, wildcat, snarling.mp3",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "tiger": {
+   "file": "/mnt/d/Luke/sounds/ambient/animal_ambient/animal, tiger, angry.mp3",
+   "url": "D:\\Luke\\sounds\\ambient\\animal_ambient\\animal, tiger, angry.mp3",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "reptile3": {
+   "file": "/mnt/d/Luke/sounds/baldur_rip/animals, monster, huge reptile3.wav",
+   "url": "D:\\Luke\\sounds\\baldur_rip\\animals, monster, huge reptile3.wav",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "reptile6": {
+   "file": "/mnt/d/Luke/sounds/baldur_rip/animals, monster, huge reptile6.wav",
+   "url": "D:\\Luke\\sounds\\baldur_rip\\animals, monster, huge reptile6.wav",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "monster growl": {
+   "file": "/mnt/d/Luke/sounds/ambient/animal_ambient/animal, monster, growl.mp3",
+   "url": "D:\\Luke\\sounds\\ambient\\animal_ambient\\animal, monster, growl.mp3",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "bear20": {
+   "file": "/mnt/d/Luke/sounds/baldur_rip/animals, monster, bear20.wav",
+   "url": "D:\\Luke\\sounds\\baldur_rip\\animals, monster, bear20.wav",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "bear12": {
+   "file": "/mnt/d/Luke/sounds/baldur_rip/animals, monster, bear12.wav",
+   "url": "D:\\Luke\\sounds\\baldur_rip\\animals, monster, bear12.wav",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "deep wind": {
+   "file": "/mnt/d/Luke/sounds/ambient/wind, gentle, deep.mp3",
+   "url": "D:\\Luke\\sounds\\ambient\\wind, gentle, deep.mp3",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "sandy wind": {
+   "file": "/mnt/d/Luke/sounds/ambient/wind, sandy.mp3",
+   "url": "D:\\Luke\\sounds\\ambient\\wind, sandy.mp3",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "flapping": {
+   "file": "/mnt/d/Luke/sounds/ambient/animal_ambient/animal, bird, flapping.mp3",
+   "url": "D:\\Luke\\sounds\\ambient\\animal_ambient\\animal, bird, flapping.mp3",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "grit1": {
+   "file": "/mnt/d/Luke/sounds/avp_rips/Events/pebblefall_1.WAV",
+   "url": "D:\\Luke\\sounds\\avp_rips\\Events\\pebblefall_1.WAV",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "grit2": {
+   "file": "/mnt/d/Luke/sounds/avp_rips/Events/pebblefall_2.WAV",
+   "url": "D:\\Luke\\sounds\\avp_rips\\Events\\pebblefall_2.WAV",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "thud": {
+   "file": "/mnt/d/Luke/sounds/effect/boom (distant thud).mp3",
+   "url": "D:\\Luke\\sounds\\effect\\boom (distant thud).mp3",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  },
+  "quake": {
+   "file": "/mnt/d/Luke/sounds/avp_rips/Events/PreEarthquake.WAV",
+   "url": "D:\\Luke\\sounds\\avp_rips\\Events\\PreEarthquake.WAV",
+   "rights": "licence not checked: the user's own sound archive, he said \"draw from freely\" (2026-12-17); private use in this private repo only"
+  }
+ },
+ "voices": {
+  "RM_Chellow_Call": {
+   "mod": "src/RimMandrake/FeverWood",
+   "owner": "chellow (roster)",
+   "kind": "oneshot",
+   "desc": "The chellow whistles through its lip flap: a falling double call.",
+   "score": "fluting bird, a falling double call; a short call far off",
+   "params": {
+    "volumeRange": "38~46",
+    "pitchRange": "0.95~1.05",
+    "distRange": "25~70",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "flute4",
+     "at": [
+      0,
+      2.9
+     ],
+     "highpass": 300,
+     "fade": [
+      0.02,
+      0.5
+     ]
+    },
+    {
+     "source": "flute1",
+     "at": [
+      0,
+      1.95
+     ],
+     "highpass": 300,
+     "fade": [
+      0.02,
+      0.4
+     ]
+    },
+    {
+     "source": "flute4",
+     "at": [
+      0,
+      2.9
+     ],
+     "speed": 1.12,
+     "highpass": 300,
+     "fade": [
+      0.02,
+      0.5
+     ]
+    }
+   ]
+  },
+  "RM_Chellow_Angry": {
+   "mod": "src/RimMandrake/FeverWood",
+   "owner": "chellow (roster)",
+   "kind": "oneshot",
+   "desc": "The chellow in alarm: the whistle, high and short.",
+   "params": {
+    "volumeRange": "38~46",
+    "pitchRange": "0.95~1.05",
+    "distRange": "25~70",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "flute3",
+     "at": [
+      0,
+      1.5
+     ],
+     "speed": 1.35,
+     "highpass": 350,
+     "fade": [
+      0.02,
+      0.3
+     ]
+    },
+    {
+     "source": "flute3",
+     "at": [
+      0,
+      1.5
+     ],
+     "speed": 1.5,
+     "highpass": 350,
+     "fade": [
+      0.02,
+      0.3
+     ]
+    }
+   ]
+  },
+  "RM_Murrelith_Call": {
+   "mod": "src/RimMandrake/FeverWood",
+   "owner": "murrelith (roster)",
+   "kind": "oneshot",
+   "desc": "The murrelith, long and fluting: the answer from the next trunk.",
+   "score": "fluting bird, the answer",
+   "params": {
+    "volumeRange": "38~46",
+    "pitchRange": "0.95~1.05",
+    "distRange": "25~70",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "flute5",
+     "at": [
+      0,
+      2.7
+     ],
+     "highpass": 300,
+     "fade": [
+      0.02,
+      0.5
+     ]
+    },
+    {
+     "source": "shrill owl",
+     "at": [
+      4.0,
+      5.45
+     ],
+     "speed": 0.9,
+     "highpass": 300,
+     "fade": [
+      0.02,
+      0.3
+     ]
+    },
+    {
+     "source": "flute2",
+     "at": [
+      0,
+      1.6
+     ],
+     "speed": 0.92,
+     "highpass": 300,
+     "fade": [
+      0.02,
+      0.4
+     ]
+    }
+   ]
+  },
+  "RM_Murrelith_Angry": {
+   "mod": "src/RimMandrake/FeverWood",
+   "owner": "murrelith (roster)",
+   "kind": "oneshot",
+   "desc": "The murrelith in alarm: a shrill shake.",
+   "params": {
+    "volumeRange": "38~46",
+    "pitchRange": "0.95~1.05",
+    "distRange": "25~70",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "shrill owl",
+     "at": [
+      4.0,
+      5.45
+     ],
+     "speed": 1.3,
+     "highpass": 350,
+     "fade": [
+      0.01,
+      0.2
+     ]
+    },
+    {
+     "source": "shrill owl",
+     "at": [
+      0.4,
+      1.4
+     ],
+     "speed": 1.35,
+     "highpass": 350,
+     "fade": [
+      0.01,
+      0.2
+     ]
+    }
+   ]
+  },
+  "RM_Skellick_Call": {
+   "mod": "src/RimMandrake/FeverWood",
+   "owner": "skellick (roster)",
+   "kind": "oneshot",
+   "desc": "The skellick, a small thief with a rough voice.",
+   "params": {
+    "volumeRange": "38~46",
+    "pitchRange": "0.95~1.05",
+    "distRange": "25~70",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "crow",
+     "at": [
+      0.2,
+      0.75
+     ],
+     "speed": 1.3,
+     "highpass": 400,
+     "fade": [
+      0.01,
+      0.12
+     ]
+    },
+    {
+     "source": "crow",
+     "at": [
+      1.5,
+      2.15
+     ],
+     "speed": 1.38,
+     "highpass": 400,
+     "fade": [
+      0.01,
+      0.15
+     ]
+    },
+    {
+     "source": "crow",
+     "at": [
+      0.2,
+      0.75
+     ],
+     "speed": 1.5,
+     "highpass": 400,
+     "fade": [
+      0.01,
+      0.12
+     ]
+    }
+   ]
+  },
+  "RM_Skellick_Angry": {
+   "mod": "src/RimMandrake/FeverWood",
+   "owner": "skellick (roster)",
+   "kind": "oneshot",
+   "desc": "The skellick in alarm: both rough calls, fast.",
+   "params": {
+    "volumeRange": "38~46",
+    "pitchRange": "0.95~1.05",
+    "distRange": "25~70",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "crow",
+     "at": [
+      0.2,
+      2.2
+     ],
+     "speed": 1.6,
+     "highpass": 400,
+     "fade": [
+      0.01,
+      0.12
+     ]
+    }
+   ]
+  },
+  "RM_Ollareth_Scream": {
+   "mod": "src/RimMandrake/FeverWood",
+   "owner": "ollareth (roster)",
+   "kind": "oneshot",
+   "desc": "The ollareth screams an alarm. It has no other voice.",
+   "score": "the alarm: one scream from the crown",
+   "params": {
+    "volumeRange": "50~58",
+    "pitchRange": "0.95~1.05",
+    "distRange": "35~90",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "elk2",
+     "at": [
+      12.6,
+      17.2
+     ],
+     "speed": 1.06,
+     "highpass": 300,
+     "lowpass": 7000,
+     "fade": [
+      0.1,
+      0.5
+     ]
+    },
+    {
+     "source": "elk2",
+     "at": [
+      12.6,
+      17.2
+     ],
+     "speed": 1.18,
+     "highpass": 300,
+     "lowpass": 7000,
+     "fade": [
+      0.1,
+      0.5
+     ]
+    }
+   ]
+  },
+  "RM_Drommath_Call": {
+   "mod": "src/RimMandrake/FeverWood",
+   "owner": "drommath (roster)",
+   "kind": "oneshot",
+   "desc": "The drommath, a swollen sap drinker: one deep croak.",
+   "params": {
+    "volumeRange": "38~46",
+    "pitchRange": "0.95~1.05",
+    "distRange": "25~70",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "bullfrog",
+     "at": [
+      0.1,
+      0.62
+     ],
+     "speed": 0.8,
+     "highpass": 70,
+     "fade": [
+      0.01,
+      0.1
+     ]
+    },
+    {
+     "source": "bullfrog",
+     "at": [
+      2.0,
+      2.56
+     ],
+     "speed": 0.76,
+     "highpass": 70,
+     "fade": [
+      0.01,
+      0.1
+     ]
+    },
+    {
+     "source": "bullfrog",
+     "at": [
+      3.62,
+      4.6
+     ],
+     "speed": 0.78,
+     "highpass": 70,
+     "fade": [
+      0.01,
+      0.1
+     ]
+    }
+   ]
+  },
+  "RM_Thornbug_Call": {
+   "mod": "src/RimMandrake/FeverWood",
+   "owner": "thornbug (roster)",
+   "kind": "oneshot",
+   "desc": "A thornbug rasps on the bark, a few slow chirps.",
+   "params": {
+    "volumeRange": "20~26",
+    "pitchRange": "0.95~1.05",
+    "distRange": "15~45",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "cricket",
+     "at": [
+      31.9,
+      34.95
+     ],
+     "speed": 0.8,
+     "highpass": 1500,
+     "clean": 0.8,
+     "fade": [
+      0.02,
+      0.05
+     ]
+    },
+    {
+     "source": "cricket",
+     "at": [
+      40.8,
+      42.0
+     ],
+     "speed": 0.72,
+     "highpass": 1500,
+     "clean": 0.8,
+     "fade": [
+      0.02,
+      0.05
+     ]
+    }
+   ]
+  },
+  "RM_Kasselith_Call": {
+   "mod": "src/RimMandrake/FeverWood",
+   "owner": "kasselith (roster)",
+   "kind": "oneshot",
+   "desc": "A kasselith clicks its cutting jaws.",
+   "params": {
+    "volumeRange": "22~28",
+    "pitchRange": "0.95~1.05",
+    "distRange": "15~45",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "chitter3",
+     "at": [
+      0.05,
+      1.5
+     ],
+     "speed": 1.12,
+     "highpass": 500,
+     "fade": [
+      0.01,
+      0.2
+     ]
+    },
+    {
+     "source": "chitter3",
+     "at": [
+      0.05,
+      1.0
+     ],
+     "speed": 1.25,
+     "highpass": 500,
+     "fade": [
+      0.01,
+      0.15
+     ]
+    }
+   ]
+  },
+  "RM_Brathek_Call": {
+   "mod": "src/RimMandrake/FeverWood",
+   "owner": "brathek (roster)",
+   "kind": "oneshot",
+   "desc": "A brathek grinds into living wood.",
+   "params": {
+    "volumeRange": "22~28",
+    "pitchRange": "0.95~1.05",
+    "distRange": "15~45",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "kindling",
+     "at": [
+      22.8,
+      23.0
+     ],
+     "speed": 0.32,
+     "highpass": 120,
+     "lowpass": 5000,
+     "fade": [
+      0.01,
+      0.25
+     ],
+     "again": [
+      0.62,
+      1.3
+     ]
+    },
+    {
+     "source": "kindling",
+     "at": [
+      28.6,
+      28.8
+     ],
+     "speed": 0.3,
+     "highpass": 120,
+     "lowpass": 5000,
+     "fade": [
+      0.01,
+      0.25
+     ],
+     "again": [
+      0.7
+     ]
+    },
+    {
+     "source": "kindling",
+     "at": [
+      11.6,
+      11.8
+     ],
+     "speed": 0.34,
+     "highpass": 120,
+     "lowpass": 5000,
+     "fade": [
+      0.01,
+      0.25
+     ],
+     "again": [
+      0.55,
+      1.05,
+      1.7
+     ]
+    }
+   ]
+  },
+  "RM_Grolth_Call": {
+   "mod": "src/RimMandrake/FeverWood",
+   "owner": "grolth (roster)",
+   "kind": "oneshot",
+   "desc": "The grolth gurgles in its folds as it creeps.",
+   "params": {
+    "volumeRange": "30~36",
+    "pitchRange": "0.95~1.05",
+    "distRange": "15~50",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "pudding3",
+     "at": [
+      0.1,
+      0.93
+     ],
+     "speed": 0.7,
+     "highpass": 70,
+     "lowpass": 5000,
+     "fade": [
+      0.05,
+      0.2
+     ]
+    },
+    {
+     "source": "jelly2",
+     "at": [
+      0.05,
+      1.2
+     ],
+     "speed": 0.66,
+     "highpass": 70,
+     "lowpass": 5000,
+     "fade": [
+      0.05,
+      0.3
+     ]
+    }
+   ]
+  },
+  "RM_FeverWood_PoolStir": {
+   "mod": "src/RimMandrake/FeverWood",
+   "owner": "the black pools (liquid)",
+   "kind": "oneshot",
+   "desc": "The still black pool: one small sound in a long quiet.",
+   "score": "the black pool: a small sound in the silence",
+   "params": {
+    "volumeRange": "16~24",
+    "pitchRange": "0.95~1.05",
+    "distRange": "20~60",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "plop",
+     "at": [
+      0,
+      1.5
+     ],
+     "speed": 1.1,
+     "highpass": 80,
+     "fade": [
+      0.02,
+      0.4
+     ]
+    },
+    {
+     "source": "plop",
+     "at": [
+      0,
+      1.5
+     ],
+     "speed": 1.35,
+     "highpass": 100,
+     "fade": [
+      0.02,
+      0.3
+     ]
+    },
+    {
+     "source": "plop",
+     "at": [
+      0,
+      1.5
+     ],
+     "speed": 1.6,
+     "highpass": 120,
+     "fade": [
+      0.02,
+      0.3
+     ]
+    }
+   ],
+   "noise": "water",
+   "family": "ambience"
+  },
+  "RM_FeverWood_PoolUnder": {
+   "mod": "src/RimMandrake/FeverWood",
+   "owner": "the sekkulaath: a limb of it goes back under",
+   "kind": "oneshot",
+   "desc": "Something large goes under in a black pool.",
+   "score": "the black pool: something large goes under",
+   "params": {
+    "volumeRange": "42~50",
+    "pitchRange": "0.95~1.02",
+    "distRange": "30~90",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "plop",
+     "at": [
+      0,
+      1.5
+     ],
+     "speed": 0.78,
+     "highpass": 50,
+     "fade": [
+      0.02,
+      0.5
+     ]
+    },
+    {
+     "source": "plop",
+     "at": [
+      0,
+      1.5
+     ],
+     "speed": 0.66,
+     "highpass": 45,
+     "fade": [
+      0.02,
+      0.6
+     ]
+    }
+   ],
+   "noise": "water",
+   "family": "ambience"
+  },
+  "RM_FeverWood_CrownHum": {
+   "mod": "src/RimMandrake/FeverWood",
+   "owner": "unseen: frogs and insects of the wet floor, far below",
+   "family": "ambience",
+   "kind": "loop",
+   "desc": "Far below on the wet floor: a few frogs and insects, very quiet. The bed of the Fever Wood.",
+   "score": "the wet floor far below, a few frogs",
+   "noise": "water",
+   "cuts": [
+    {
+     "source": "frogs",
+     "at": [
+      30,
+      88
+     ],
+     "highpass": 180,
+     "lowpass": 4000,
+     "loop": 4,
+     "wide": true,
+     "rate": 24000,
+     "level": -22
+    }
+   ],
+   "home": "hand"
+  },
+  "RM_Soorrak_Call": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "soorrak (roster)",
+   "kind": "oneshot",
+   "desc": "The soorrak cries from high rock: one long call that breaks upward.",
+   "score": "soorrak, one far cry from high rock",
+   "params": {
+    "volumeRange": "50~58",
+    "pitchRange": "0.95~1.05",
+    "distRange": "40~120",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "elk2",
+     "at": [
+      1.75,
+      6.2
+     ],
+     "speed": 0.86,
+     "highpass": 220,
+     "lowpass": 7000,
+     "fade": [
+      0.2,
+      0.6
+     ]
+    },
+    {
+     "source": "elk2",
+     "at": [
+      1.75,
+      6.2
+     ],
+     "speed": 0.78,
+     "highpass": 200,
+     "lowpass": 7000,
+     "fade": [
+      0.2,
+      0.6
+     ]
+    }
+   ]
+  },
+  "RM_Soorrak_Angry": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "soorrak (roster)",
+   "kind": "oneshot",
+   "desc": "The soorrak defends its nest.",
+   "params": {
+    "volumeRange": "55~62",
+    "pitchRange": "0.95~1.05",
+    "distRange": "40~120",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "elk2",
+     "at": [
+      12.6,
+      17.2
+     ],
+     "speed": 0.8,
+     "highpass": 200,
+     "lowpass": 7000,
+     "fade": [
+      0.05,
+      0.5
+     ]
+    },
+    {
+     "source": "elk2",
+     "at": [
+      12.6,
+      17.2
+     ],
+     "speed": 0.72,
+     "highpass": 180,
+     "lowpass": 7000,
+     "fade": [
+      0.05,
+      0.5
+     ]
+    }
+   ]
+  },
+  "RM_Vekka_Call": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "vekka (roster)",
+   "kind": "oneshot",
+   "desc": "A vekka, the heavy desert cat: a low sure growl.",
+   "params": {
+    "volumeRange": "36~42",
+    "pitchRange": "0.95~1.05",
+    "distRange": "25~70",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "wildcat",
+     "at": [
+      10.3,
+      12.02
+     ],
+     "speed": 0.8,
+     "highpass": 70,
+     "fade": [
+      0.05,
+      0.25
+     ]
+    },
+    {
+     "source": "tiger",
+     "at": [
+      7.6,
+      9.7
+     ],
+     "speed": 0.85,
+     "highpass": 70,
+     "fade": [
+      0.05,
+      0.25
+     ]
+    }
+   ]
+  },
+  "RM_Vekka_Angry": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "vekka (roster)",
+   "kind": "oneshot",
+   "desc": "A vekka snarls.",
+   "params": {
+    "volumeRange": "42~50",
+    "pitchRange": "0.95~1.05",
+    "distRange": "25~70",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "wildcat",
+     "at": [
+      38.1,
+      39.5
+     ],
+     "speed": 0.84,
+     "highpass": 80,
+     "fade": [
+      0.01,
+      0.2
+     ]
+    },
+    {
+     "source": "bear20",
+     "at": [
+      0.05,
+      0.75
+     ],
+     "speed": 0.8,
+     "highpass": 80,
+     "fade": [
+      0.01,
+      0.15
+     ]
+    }
+   ]
+  },
+  "RM_Qorrax_Call": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "qorrax (roster)",
+   "kind": "oneshot",
+   "desc": "A qorrax clicks its beak.",
+   "params": {
+    "volumeRange": "28~34",
+    "pitchRange": "0.95~1.05",
+    "distRange": "25~70",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "kindling",
+     "at": [
+      6.35,
+      6.55
+     ],
+     "speed": 1.5,
+     "highpass": 500,
+     "fade": [
+      0.003,
+      0.05
+     ],
+     "again": [
+      0.11,
+      0.2,
+      0.27,
+      0.33
+     ]
+    },
+    {
+     "source": "kindling",
+     "at": [
+      14.93,
+      15.13
+     ],
+     "speed": 1.4,
+     "highpass": 500,
+     "fade": [
+      0.003,
+      0.05
+     ],
+     "again": [
+      0.16,
+      0.3
+     ]
+    },
+    {
+     "source": "kindling",
+     "at": [
+      28.6,
+      28.8
+     ],
+     "speed": 1.6,
+     "highpass": 500,
+     "fade": [
+      0.003,
+      0.05
+     ],
+     "again": [
+      0.09,
+      0.17,
+      0.24,
+      0.3,
+      0.35,
+      0.4
+     ]
+    }
+   ]
+  },
+  "RM_Qorrax_Angry": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "qorrax (roster)",
+   "kind": "oneshot",
+   "desc": "A qorrax opens its beak wide.",
+   "params": {
+    "volumeRange": "42~50",
+    "pitchRange": "0.95~1.05",
+    "distRange": "25~70",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "reptile6",
+     "at": [
+      0.02,
+      0.85
+     ],
+     "speed": 1.1,
+     "highpass": 200,
+     "fade": [
+      0.01,
+      0.12
+     ]
+    },
+    {
+     "source": "reptile3",
+     "at": [
+      0.1,
+      1.1
+     ],
+     "speed": 1.15,
+     "highpass": 200,
+     "fade": [
+      0.01,
+      0.15
+     ]
+    }
+   ]
+  },
+  "RM_Gaanok_Call": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "gaanok (roster)",
+   "kind": "oneshot",
+   "desc": "The gaanok: one hollow note with no feeling in it.",
+   "params": {
+    "volumeRange": "40~46",
+    "pitchRange": "0.95~1.05",
+    "distRange": "40~120",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "owl",
+     "at": [
+      12.4,
+      13.2
+     ],
+     "speed": 0.42,
+     "highpass": 60,
+     "lowpass": 2500,
+     "clean": 0.6,
+     "fade": [
+      0.08,
+      0.5
+     ]
+    },
+    {
+     "source": "owl",
+     "at": [
+      14.5,
+      15.4
+     ],
+     "speed": 0.4,
+     "highpass": 60,
+     "lowpass": 2500,
+     "clean": 0.6,
+     "fade": [
+      0.08,
+      0.5
+     ]
+    },
+    {
+     "source": "owl",
+     "at": [
+      2.2,
+      3.0
+     ],
+     "speed": 0.44,
+     "highpass": 60,
+     "lowpass": 2500,
+     "clean": 0.6,
+     "fade": [
+      0.08,
+      0.5
+     ]
+    }
+   ]
+  },
+  "RM_Aurrok_Call": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "aurrok (roster)",
+   "kind": "oneshot",
+   "desc": "The aurrok, a sail-backed grazer: a heavy grunting low.",
+   "params": {
+    "volumeRange": "44~52",
+    "pitchRange": "0.95~1.05",
+    "distRange": "35~100",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "bison4",
+     "at": [
+      1.0,
+      3.05
+     ],
+     "speed": 0.78,
+     "highpass": 45,
+     "clean": 0.5,
+     "fade": [
+      0.06,
+      0.3
+     ]
+    },
+    {
+     "source": "bison4",
+     "at": [
+      4.8,
+      6.45
+     ],
+     "speed": 0.76,
+     "highpass": 45,
+     "clean": 0.5,
+     "fade": [
+      0.06,
+      0.3
+     ]
+    },
+    {
+     "source": "bison4",
+     "at": [
+      8.5,
+      10.05
+     ],
+     "speed": 0.8,
+     "highpass": 45,
+     "clean": 0.5,
+     "fade": [
+      0.06,
+      0.3
+     ]
+    }
+   ]
+  },
+  "RM_Vaalok_Call": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "vaalok (pack animal)",
+   "kind": "oneshot",
+   "desc": "The vaalok, a walking cistern: a slow deep groan.",
+   "params": {
+    "volumeRange": "44~52",
+    "pitchRange": "0.95~1.05",
+    "distRange": "35~100",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "bison8",
+     "at": [
+      6.0,
+      7.4
+     ],
+     "speed": 0.6,
+     "highpass": 40,
+     "clean": 0.5,
+     "fade": [
+      0.08,
+      0.4
+     ]
+    },
+    {
+     "source": "bison8",
+     "at": [
+      26.1,
+      28.2
+     ],
+     "speed": 0.62,
+     "highpass": 40,
+     "clean": 0.5,
+     "fade": [
+      0.08,
+      0.4
+     ]
+    }
+   ]
+  },
+  "RM_Oommok_Call": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "oommok (roster, stands on few maps)",
+   "kind": "oneshot",
+   "desc": "The oommok, the mirror giant: a groan from the bottom of a mountain.",
+   "params": {
+    "volumeRange": "55~62",
+    "pitchRange": "0.95~1.02",
+    "distRange": "60~160",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "bison8",
+     "at": [
+      26.1,
+      28.2
+     ],
+     "speed": 0.4,
+     "highpass": 28,
+     "clean": 0.5,
+     "fade": [
+      0.4,
+      1.2
+     ]
+    },
+    {
+     "source": "bison8",
+     "at": [
+      6.0,
+      7.4
+     ],
+     "speed": 0.36,
+     "highpass": 28,
+     "clean": 0.5,
+     "fade": [
+      0.4,
+      1.0
+     ]
+    }
+   ]
+  },
+  "RM_Muurrok_Call": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "muurrok, the great swimmer",
+   "kind": "oneshot",
+   "desc": "The muurrok hums under the sand: a very low note that swells and sinks.",
+   "params": {
+    "volumeRange": "55~62",
+    "pitchRange": "0.95~1.02",
+    "distRange": "60~160",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "monster growl",
+     "at": [
+      5.6,
+      11.6
+     ],
+     "speed": 0.55,
+     "highpass": 30,
+     "lowpass": 1200,
+     "fade": [
+      2.0,
+      3.0
+     ]
+    },
+    {
+     "source": "monster growl",
+     "at": [
+      0.2,
+      5.2
+     ],
+     "speed": 0.5,
+     "highpass": 30,
+     "lowpass": 1200,
+     "fade": [
+      2.0,
+      3.0
+     ]
+    }
+   ]
+  },
+  "RM_Drazzik_Angry": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "drazzik (roster)",
+   "kind": "oneshot",
+   "desc": "The drazzik comes up out of its pit.",
+   "params": {
+    "volumeRange": "46~54",
+    "pitchRange": "0.95~1.05",
+    "distRange": "25~70",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "reptile6",
+     "at": [
+      0.02,
+      0.85
+     ],
+     "speed": 0.72,
+     "highpass": 60,
+     "fade": [
+      0.01,
+      0.2
+     ]
+    },
+    {
+     "source": "bear12",
+     "at": [
+      0.05,
+      0.65
+     ],
+     "speed": 0.62,
+     "highpass": 60,
+     "fade": [
+      0.01,
+      0.15
+     ]
+    }
+   ]
+  },
+  "RM_DrumMaskBeat": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "duumma (roster)",
+   "kind": "oneshot",
+   "desc": "The duumma ticks like an empty husk while it stands still.",
+   "score": "duumma, ticking like an empty husk",
+   "cuts": [
+    {
+     "source": "kindling",
+     "at": [
+      28.63,
+      28.79
+     ],
+     "speed": 2.2,
+     "highpass": 1000,
+     "lowpass": 8000,
+     "fade": [
+      0.002,
+      0.03
+     ],
+     "level": -20
+    },
+    {
+     "source": "kindling",
+     "at": [
+      22.83,
+      22.99
+     ],
+     "speed": 2.2,
+     "highpass": 1000,
+     "lowpass": 8000,
+     "fade": [
+      0.002,
+      0.03
+     ],
+     "level": -20
+    },
+    {
+     "source": "kindling",
+     "at": [
+      6.37,
+      6.53
+     ],
+     "speed": 2.2,
+     "highpass": 1000,
+     "lowpass": 8000,
+     "fade": [
+      0.002,
+      0.03
+     ],
+     "level": -20
+    },
+    {
+     "source": "kindling",
+     "at": [
+      11.63,
+      11.79
+     ],
+     "speed": 2.2,
+     "highpass": 1000,
+     "lowpass": 8000,
+     "fade": [
+      0.002,
+      0.03
+     ],
+     "level": -20
+    },
+    {
+     "source": "kindling",
+     "at": [
+      14.95,
+      15.11
+     ],
+     "speed": 2.2,
+     "highpass": 1000,
+     "lowpass": 8000,
+     "fade": [
+      0.002,
+      0.03
+     ],
+     "level": -20
+    }
+   ],
+   "home": "hand"
+  },
+  "RM_DrumLureBeat": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "drazzik (roster)",
+   "kind": "oneshot",
+   "desc": "The drazzik drums from one still spot, two beats and a rest.",
+   "score": "drazzik, a drum under the sand: two beats and a rest",
+   "cuts": [
+    {
+     "source": "thud",
+     "at": [
+      0,
+      0.5
+     ],
+     "speed": 0.8,
+     "highpass": 45,
+     "lowpass": 1000,
+     "fade": [
+      0.004,
+      0.12
+     ]
+    },
+    {
+     "source": "thud",
+     "at": [
+      0,
+      0.5
+     ],
+     "speed": 0.86,
+     "highpass": 45,
+     "lowpass": 1000,
+     "fade": [
+      0.004,
+      0.12
+     ]
+    },
+    {
+     "source": "thud",
+     "at": [
+      0,
+      0.5
+     ],
+     "speed": 0.92,
+     "highpass": 45,
+     "lowpass": 1000,
+     "fade": [
+      0.004,
+      0.12
+     ]
+    }
+   ],
+   "home": "hand",
+   "noise": "sand"
+  },
+  "RM_SandSwimRumble": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "each sand swimmer (vekka, qorrax, muurrok, drazzik) while it cruises",
+   "home": "hand",
+   "family": "stillsand",
+   "kind": "loop",
+   "noise": "sand",
+   "score": "a swimmer comes under the sand; the swimmer passes",
+   "desc": "A swimmer cruises under the sand.",
+   "cuts": [
+    {
+     "source": "quake",
+     "at": [
+      1.4,
+      9.6
+     ],
+     "speed": 0.9,
+     "highpass": 40,
+     "lowpass": 650,
+     "loop": 2.5
+    }
+   ]
+  },
+  "RM_SandSwimBreach": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "each sand swimmer when it breaks the sand",
+   "kind": "oneshot",
+   "desc": "A swimmer breaks the sand, and sand pours off its back.",
+   "score": "the sand pours off its back",
+   "cuts": [
+    {
+     "source": "grit1",
+     "at": [
+      0,
+      2.6
+     ],
+     "speed": 0.8,
+     "highpass": 150,
+     "lowpass": 7000,
+     "fade": [
+      0.02,
+      0.8
+     ]
+    },
+    {
+     "source": "grit2",
+     "at": [
+      0,
+      2.3
+     ],
+     "speed": 0.75,
+     "highpass": 150,
+     "lowpass": 7000,
+     "fade": [
+      0.02,
+      0.8
+     ]
+    }
+   ],
+   "home": "hand",
+   "noise": "sand",
+   "family": "stillsand"
+  },
+  "RM_Stillsand_Wind_Open": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "the wind over open sand",
+   "family": "ambience",
+   "kind": "loop",
+   "desc": "The wind of the Stillsand over open dunes.",
+   "score": "wind over open dunes; the two gusts",
+   "noise": "wind",
+   "params": {
+    "onCamera": "true",
+    "volumeRange": "46",
+    "randomStartPoint": "true",
+    "muteWhenPaused": "true",
+    "sustainFadeoutTime": "2",
+    "maxSimultaneous": "1"
+   },
+   "cuts": [
+    {
+     "source": "cabin wind",
+     "at": [
+      1,
+      25
+     ],
+     "highpass": 110,
+     "lowpass": 3000,
+     "loop": 4,
+     "wide": true,
+     "rate": 24000,
+     "level": -20
+    }
+   ]
+  },
+  "RM_Stillsand_Wind_Rock": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "the wind where bare rock stands",
+   "family": "ambience",
+   "kind": "loop",
+   "desc": "The wind of the Stillsand around bare rock: a hollow moan.",
+   "score": "the wind moans in far rock",
+   "noise": "wind",
+   "params": {
+    "onCamera": "true",
+    "volumeRange": "50",
+    "randomStartPoint": "true",
+    "muteWhenPaused": "true",
+    "sustainFadeoutTime": "2",
+    "maxSimultaneous": "1"
+   },
+   "cuts": [
+    {
+     "source": "deep wind",
+     "at": [
+      25,
+      72
+     ],
+     "highpass": 160,
+     "lowpass": 5000,
+     "loop": 5,
+     "wide": true,
+     "rate": 24000,
+     "level": -20
+    }
+   ]
+  },
+  "RM_Stillsand_Wind_Sand": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "the wind where sand lies loose",
+   "family": "ambience",
+   "kind": "loop",
+   "desc": "Loose sand shifts before the wind.",
+   "noise": "sand",
+   "params": {
+    "onCamera": "true",
+    "volumeRange": "34",
+    "randomStartPoint": "true",
+    "muteWhenPaused": "true",
+    "sustainFadeoutTime": "2",
+    "maxSimultaneous": "1"
+   },
+   "cuts": [
+    {
+     "source": "sandy wind",
+     "at": [
+      1,
+      19
+     ],
+     "speed": 1.15,
+     "highpass": 900,
+     "lowpass": 8000,
+     "loop": 3,
+     "wide": true,
+     "rate": 32000,
+     "level": -24
+    }
+   ]
+  },
+  "RM_Stillsand_Wind_Cloth": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "the wind where a settlement stands",
+   "family": "ambience",
+   "kind": "loop",
+   "desc": "Cloth and loose sheets flap in the wind of a settlement.",
+   "noise": "wind",
+   "params": {
+    "onCamera": "true",
+    "volumeRange": "30",
+    "randomStartPoint": "true",
+    "muteWhenPaused": "true",
+    "sustainFadeoutTime": "2",
+    "maxSimultaneous": "1"
+   },
+   "cuts": [
+    {
+     "source": "flapping",
+     "at": [
+      0.08,
+      1.95
+     ],
+     "speed": 0.55,
+     "highpass": 70,
+     "lowpass": 4500,
+     "loop": 0.35,
+     "rate": 32000,
+     "level": -20
+    }
+   ]
+  },
+  "RM_Stillsand_SandFall": {
+   "mod": "src/RimMandrake/Stillsand",
+   "owner": "unseen: sand running off a crest in the wind",
+   "kind": "oneshot",
+   "desc": "Sand runs off a dune crest.",
+   "score": "sand running off a dune crest; sand falls back into the wake",
+   "params": {
+    "volumeRange": "18~26",
+    "pitchRange": "0.95~1.05",
+    "distRange": "25~70",
+    "maxSimultaneous": "3",
+    "muteWhenPaused": "true"
+   },
+   "cuts": [
+    {
+     "source": "grit2",
+     "at": [
+      0,
+      2.3
+     ],
+     "highpass": 500,
+     "fade": [
+      0.3,
+      0.8
+     ]
+    },
+    {
+     "source": "grit1",
+     "at": [
+      0,
+      2.6
+     ],
+     "speed": 1.05,
+     "highpass": 500,
+     "fade": [
+      0.3,
+      0.8
+     ]
+    },
+    {
+     "source": "grit2",
+     "at": [
+      0,
+      2.3
+     ],
+     "speed": 0.86,
+     "highpass": 450,
+     "fade": [
+      0.3,
+      0.8
+     ]
+    }
+   ],
+   "noise": "sand",
+   "family": "ambience"
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "cands": [
+  "4af22642ce3ff1508cdb3dcd3311159c8198a14fc16f74794a62207c543d9290",
+  "548726b6d51aee7211f1eb6ed2986b75e014ab3d6aa569832e48d9fb46dc006a",
+  "87540bea5687ebd4ad76d5b437ab2b4d7a3e552e897d213749ea5215f1e64e1e"
+ ],
+ "desc": "The gaanok: one hollow note with no feeling in it.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Gaanok_Call",
+ "kind": "oneshot",
+ "lock": [
+  "4af22642ce3ff1508cdb3dcd3311159c8198a14fc16f74794a62207c543d9290",
+  "548726b6d51aee7211f1eb6ed2986b75e014ab3d6aa569832e48d9fb46dc006a",
+  "87540bea5687ebd4ad76d5b437ab2b4d7a3e552e897d213749ea5215f1e64e1e"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:19-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "params": {
+  "distRange": "40~120",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "40~46"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

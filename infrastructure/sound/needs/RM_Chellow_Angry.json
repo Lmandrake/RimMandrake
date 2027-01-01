@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "61d5d2023d735ec04711968084443a2d4dda863a3ac59b60ccbd76aaa287e7ef",
+  "f0043dd7451a6b00eed205de193895c9faae43b63823520b281deab2701cf112"
+ ],
+ "desc": "The chellow in alarm: the whistle, high and short.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Chellow_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "61d5d2023d735ec04711968084443a2d4dda863a3ac59b60ccbd76aaa287e7ef",
+  "f0043dd7451a6b00eed205de193895c9faae43b63823520b281deab2701cf112"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:56:46-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/FeverWood",
+ "params": {
+  "distRange": "25~70",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "38~46"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

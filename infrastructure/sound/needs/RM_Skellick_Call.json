@@ -1,0 +1,32 @@
+{
+ "cands": [
+  "6057f4584072cd39527caba9fb54da5d5e6ebb8cb2046ea3f2b4bcc60704947d",
+  "e4dcb7ae696caa40f67a1968fc757c14534ba1c5a2213d18f55bfc9056ac2bfd",
+  "e78829300240ccfbb4e793867c8352f77f0c7011b08be7c1d3175eec766c559e"
+ ],
+ "desc": "The skellick, a small thief with a rough voice.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Skellick_Call",
+ "kind": "oneshot",
+ "lock": [
+  "6057f4584072cd39527caba9fb54da5d5e6ebb8cb2046ea3f2b4bcc60704947d",
+  "e4dcb7ae696caa40f67a1968fc757c14534ba1c5a2213d18f55bfc9056ac2bfd",
+  "e78829300240ccfbb4e793867c8352f77f0c7011b08be7c1d3175eec766c559e"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:56:51-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/FeverWood",
+ "params": {
+  "distRange": "25~70",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "38~46"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

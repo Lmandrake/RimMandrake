@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "a2309f42f7c2048e5db107c3632527dc5c1bc747b204f92388e577a4cf576289"
+ ],
+ "desc": "Loose sand shifts before the wind.",
+ "family": "ambience",
+ "home": "roster",
+ "id": "RM_Stillsand_Wind_Sand",
+ "kind": "loop",
+ "lock": [
+  "a2309f42f7c2048e5db107c3632527dc5c1bc747b204f92388e577a4cf576289"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:37-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "noise": "sand",
+ "params": {
+  "maxSimultaneous": "1",
+  "muteWhenPaused": "true",
+  "onCamera": "true",
+  "randomStartPoint": "true",
+  "sustainFadeoutTime": "2",
+  "volumeRange": "34"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

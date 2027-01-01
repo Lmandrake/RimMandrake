@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "12320fe67c8031e05fd2ed7783a123f4e4b74a3b90283c26a398f423a628c8e8",
+  "f61ab311d39e5ecf62bcccb3be85c21d26674f819b99b8d3c7fc4c7546712009"
+ ],
+ "desc": "The ollareth screams an alarm. It has no other voice.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Ollareth_Scream",
+ "kind": "oneshot",
+ "lock": [
+  "12320fe67c8031e05fd2ed7783a123f4e4b74a3b90283c26a398f423a628c8e8",
+  "f61ab311d39e5ecf62bcccb3be85c21d26674f819b99b8d3c7fc4c7546712009"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:56:53-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/FeverWood",
+ "params": {
+  "distRange": "35~90",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "50~58"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

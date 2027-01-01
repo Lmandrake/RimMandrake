@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "88698482bad378a8e382574a0535f419649a4ce7238b00d1d40d55c9600ff1aa",
+  "ef2a3114285d8980cfb58abac6fd34fd77aa0007492e11e92de9c2d560e609f8"
+ ],
+ "desc": "The vaalok, a walking cistern: a slow deep groan.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Vaalok_Call",
+ "kind": "oneshot",
+ "lock": [
+  "88698482bad378a8e382574a0535f419649a4ce7238b00d1d40d55c9600ff1aa",
+  "ef2a3114285d8980cfb58abac6fd34fd77aa0007492e11e92de9c2d560e609f8"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:21-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "params": {
+  "distRange": "35~100",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "44~52"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

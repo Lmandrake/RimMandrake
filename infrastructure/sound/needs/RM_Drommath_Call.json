@@ -1,0 +1,32 @@
+{
+ "cands": [
+  "570b0b3e2a956f083df986ca7cafa0229bcc8bdc4b881449adecd952c7997024",
+  "dd6b5ed3a4bd218b151c36dd85af4d99f4cb1fe8ae3b904b6b9d067b542d740e",
+  "e49dd850f4189ae7bbed3946900b8ee461725bf461878ee168dcd43239333128"
+ ],
+ "desc": "The drommath, a swollen sap drinker: one deep croak.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Drommath_Call",
+ "kind": "oneshot",
+ "lock": [
+  "570b0b3e2a956f083df986ca7cafa0229bcc8bdc4b881449adecd952c7997024",
+  "dd6b5ed3a4bd218b151c36dd85af4d99f4cb1fe8ae3b904b6b9d067b542d740e",
+  "e49dd850f4189ae7bbed3946900b8ee461725bf461878ee168dcd43239333128"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:56:55-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/FeverWood",
+ "params": {
+  "distRange": "25~70",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "38~46"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

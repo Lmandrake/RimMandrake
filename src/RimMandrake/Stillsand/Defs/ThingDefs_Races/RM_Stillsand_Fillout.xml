@@ -86,6 +86,12 @@
       <li Class="RimMandrake.CreatureBehaviors.RM_CompProperties_ParentalEnrage" />
     </comps>
     <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
+        <meanSeconds>110</meanSeconds>
+        <answerSeconds>4~9</answerSeconds>
+        <answerReach>200</answerReach>
+        <carry>4</carry>
+      </li>
       <li Class="RimMandrake.CreatureBehaviors.RM_ParentalEnrageExtension">
         <enrageState>RM_ParentalEnrage</enrageState>
         <triggerRadius>6</triggerRadius>
@@ -131,8 +137,8 @@
           <minAge>0.6</minAge>
           <soundWounded>Pawn_Chicken_Wounded</soundWounded>
           <soundDeath>Pawn_Chicken_Death</soundDeath>
-          <soundCall>Pawn_Chicken_Call</soundCall>
-          <soundAngry>Pawn_Chicken_Angry</soundAngry>
+          <soundCall>RM_Soorrak_Call</soundCall>
+          <soundAngry>RM_Soorrak_Angry</soundAngry>
         </li>
       </lifeStageAges>
       <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
@@ -350,7 +356,7 @@
       <lifeStageAges>
         <li><def>AnimalBaby</def><minAge>0</minAge></li>
         <li><def>AnimalJuvenile</def><minAge>0.4</minAge></li>
-        <li><def>AnimalAdult</def><minAge>1.0</minAge></li>
+        <li><def>AnimalAdult</def><minAge>1.0</minAge><soundCall>RM_Gaanok_Call</soundCall></li>
       </lifeStageAges>
       <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
       <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
@@ -359,6 +365,15 @@
     <tradeTags>
       <li>AnimalExotic</li>
     </tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
+        <meanSeconds>100</meanSeconds>
+        <answerChance>0.2</answerChance>
+        <answerSeconds>4~9</answerSeconds>
+        <answerReach>200</answerReach>
+        <carry>3</carry>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">

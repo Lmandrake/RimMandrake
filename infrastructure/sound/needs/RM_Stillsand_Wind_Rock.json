@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "26044701dc28372378a11ee556b5bdb26641604b7dd0b21fabf2540330f1966d"
+ ],
+ "desc": "The wind of the Stillsand around bare rock: a hollow moan.",
+ "family": "ambience",
+ "home": "roster",
+ "id": "RM_Stillsand_Wind_Rock",
+ "kind": "loop",
+ "lock": [
+  "26044701dc28372378a11ee556b5bdb26641604b7dd0b21fabf2540330f1966d"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:35-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "noise": "wind",
+ "params": {
+  "maxSimultaneous": "1",
+  "muteWhenPaused": "true",
+  "onCamera": "true",
+  "randomStartPoint": "true",
+  "sustainFadeoutTime": "2",
+  "volumeRange": "50"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

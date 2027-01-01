@@ -1,0 +1,28 @@
+{
+ "cands": [
+  "9e5ea39e5b322877ec172c4e8bccedf3ef160b13076f7329cd52948bb13af32c"
+ ],
+ "desc": "The skellick in alarm: both rough calls, fast.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Skellick_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "9e5ea39e5b322877ec172c4e8bccedf3ef160b13076f7329cd52948bb13af32c"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:56:52-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/FeverWood",
+ "params": {
+  "distRange": "25~70",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "38~46"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

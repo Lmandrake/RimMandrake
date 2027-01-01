@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "16ae20bee0767e72a7e80210458afe3bb771de11a03c375bdd5e9de2af1f8868",
+  "c8554746519ed25b66de6428a65c568bc99167d62ed3ac2b2d45f292e321f7dd"
+ ],
+ "desc": "The soorrak cries from high rock: one long call that breaks upward.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Soorrak_Call",
+ "kind": "oneshot",
+ "lock": [
+  "16ae20bee0767e72a7e80210458afe3bb771de11a03c375bdd5e9de2af1f8868",
+  "c8554746519ed25b66de6428a65c568bc99167d62ed3ac2b2d45f292e321f7dd"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:09-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "params": {
+  "distRange": "40~120",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "50~58"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

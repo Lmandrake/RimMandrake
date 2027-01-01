@@ -62,6 +62,7 @@
     <!-- allowRoads true: owner 2026-10-20, "For now just replicate where we had roads before."
          SurfaceTile.Roads returns null when this is false, so the record's 196 road links across
          the Stillsand were stored but never drawn. Replaces the ExtremeDesert deep-dune ban. -->
+    <noAmbientWind>true</noAmbientWind>
     <allowRoads>true</allowRoads>
     <allowRivers>false</allowRivers>
     <allowFarmingCamps>false</allowFarmingCamps>
@@ -251,6 +252,73 @@
       <!-- STILLSAND_SUN_FROM_LATITUDE_1 §1-2: the pinned sky. Ends the day-night cycle. Elevation from the
            tile (same geometry as above), clamp lifted to 85 so near the substellar point shadows shrink to
            almost nothing. Bleached-white sky, black shadow. glow 1 = solar panels at full output. -->
+      <!-- The sound of the place (design/specs/2026-12-31-sources-and-acoustics/boundary.md). The beasts call for themselves. Open
+           sand keeps nothing: a far call loses its high tones slowly, comes back once from a dune face, and hardly rings. -->
+      <li Class="RimMandrake.CreatureBehaviors.RM_BiomeSoundExtension">
+        <acoustics>
+          <farDistance>90</farDistance>
+          <farLowPass>900</farLowPass>
+          <lossPerDoubling>4</lossPerDoubling>
+          <lossStart>18</lossStart>
+          <echo>0.35</echo>
+          <echoSeconds>0.62</echoSeconds>
+          <echoDecay>0.35</echoDecay>
+          <ring>0.3</ring>
+          <ringSeconds>2.2</ringSeconds>
+          <ringBright>0.25</ringBright>
+        </acoustics>
+        <callsPerMinute>14</callsPerMinute>
+        <mutedWeatherSounds>
+          <li>Ambient_Wind_Clear</li>
+          <li>Ambient_Wind_Fog</li>
+          <li>Ambient_Wind_Storm</li>
+        </mutedWeatherSounds>
+        <groundVoices>
+          <li>
+            <sound>RM_Stillsand_Wind_Open</sound>
+            <wind>true</wind>
+          </li>
+          <li>
+            <sound>RM_Stillsand_Wind_Sand</sound>
+            <wind>true</wind>
+            <!-- loose sand moves only from a good wind on -->
+            <byWind><points><li>(0.6, 0)</li><li>(1, 0.2)</li><li>(1.6, 0.7)</li><li>(2.4, 1)</li></points></byWind>
+            <terrains>
+              <li>Sand</li>
+              <li>SoftSand</li>
+              <li>RM_DeepSand</li>
+            </terrains>
+          </li>
+          <li>
+            <sound>RM_Stillsand_Wind_Rock</sound>
+            <wind>true</wind>
+            <byWind><points><li>(0.2, 0)</li><li>(0.7, 0.35)</li><li>(1.2, 0.8)</li><li>(2, 1)</li></points></byWind>
+            <rock>true</rock>
+          </li>
+          <li>
+            <sound>RM_Stillsand_Wind_Cloth</sound>
+            <wind>true</wind>
+            <byWind><points><li>(0.4, 0)</li><li>(0.8, 0.4)</li><li>(1.5, 1)</li></points></byWind>
+            <reach>28</reach>
+            <buildings>true</buildings>
+          </li>
+        </groundVoices>
+        <unseen>
+          <li>
+            <sound>RM_Stillsand_SandFall</sound>
+            <meanSeconds>22</meanSeconds>
+            <living>false</living>
+            <outside>-8~25</outside>
+            <wind>0.35~99</wind>
+          </li>
+        </unseen>
+        <carried>
+          <li><sound>RM_SandSwimRumble</sound><carry>4</carry></li>
+          <li><sound>RM_SandSwimBreach</sound><carry>3</carry></li>
+          <li><sound>RM_DrumLureBeat</sound><carry>4</carry></li>
+          <li><sound>RM_DrumMaskBeat</sound><carry>1</carry></li>
+        </carried>
+      </li>
       <li Class="RimMandrake.CreatureBehaviors.RM_PinnedSunExtension">
         <minElevationDegrees>2</minElevationDegrees>
         <maxElevationDegrees>85</maxElevationDegrees>

@@ -57,7 +57,7 @@ namespace RimMandrake.CreatureBehaviors
         private readonly List<float> someOutside = new List<float>();
         private RM_CallPace pace;
         private float nextKinds, nextBeasts, nextGround, nextFollow, last = -1f;
-        private bool sounding;
+        private bool sounding, wasHushed;
 
         // for the settings page, the log and the tests
         public int calls, farCalls, alarms, answersGiven, stoppedDead;
@@ -130,7 +130,14 @@ namespace RimMandrake.CreatureBehaviors
         private void Beasts(float now, bool hushed)
         {
             if (now >= nextKinds) { nextKinds = now + KindsEvery; WhoIsHere(now); }
-            if (hushed) { answers.Clear(); return; }
+            if (hushed)
+            {
+                if (!wasHushed) LastCry();
+                wasHushed = true;
+                answers.Clear();
+                return;
+            }
+            wasHushed = false;
             Alarms(now);
             for (int i = answers.Count - 1; i >= 0; i--)
             {
@@ -187,7 +194,7 @@ namespace RimMandrake.CreatureBehaviors
             for (int i = 0; i < k.beasts.Count; i++)
             {
                 Pawn p = k.beasts[i];
-                if (p == not || !MayCall(p) || p.Map != map) continue;
+                if (p == not || !MayCall(p) || p.Map != map || !k.voice.fromUnderSand && p.TryGetComp<RM_CompSandSwim>()?.Submerged == true) continue;
                 if (not != null && not.Spawned && !p.Position.InHorDistOf(not.Position, k.voice.answerReach)) continue;
                 float outside = RM_Acoustics.OutsideBy(p.DrawPos);
                 if (RM_BiomeSoundKernel.TooSoft(RM_Acoustics.FormAt(place, outside, k.voice.CarryOf(p)).gain)) continue;
@@ -196,6 +203,29 @@ namespace RimMandrake.CreatureBehaviors
             }
             int n = RM_BiomeSoundKernel.Choose(someOutside, random.NextDouble());
             return n < 0 ? null : some[n];
+        }
+
+        private void LastCry()
+        {
+            foreach (Kind k in kindList)
+            {
+                if (!k.voice.criesBeforeHush) continue;
+                Pawn beast = ChooseCaller(k, null);
+                if (beast != null && Call(beast, k.voice, k.voice.alarm, "alarm")) { alarms++; return; }
+            }
+        }
+
+        /// <summary>This beast gives its alarm now, for a mechanic in which it warns or calls for help. On a map with no data it
+        /// is the angry call of the base game.</summary>
+        public static void CryAlarm(Pawn beast)
+        {
+            if (beast == null || !beast.Spawned || beast.Dead) return;
+            RM_MapComponent_BiomeSound here = beast.Map.GetComponent<RM_MapComponent_BiomeSound>();
+            if (here?.place == null || !CreaturesOn) { LifeStageUtility.PlayNearestLifestageSound(beast, s => s.soundAngry, null, null); return; }
+            if (Find.CurrentMap != beast.Map || here.alarmed.TryGetValue(beast.thingIDNumber, out float again) && Time.realtimeSinceStartup < again) return;
+            here.alarmed[beast.thingIDNumber] = Time.realtimeSinceStartup + AlarmAgain;
+            RM_VoiceExtension voice = RM_VoiceExtension.Of(beast.def);
+            if (here.Call(beast, voice, voice.alarm, "alarm")) here.alarms++;
         }
 
         private void AskForAnswer(Kind k, Pawn beast, float chance, float now)
@@ -392,7 +422,7 @@ namespace RimMandrake.CreatureBehaviors
                 RM_UnseenVoice v = place.unseen[i];
                 if (v.living ? !CreaturesOn || hushed : !RM_CreatureBehaviorsSettings.biomeWindEnabled) continue;
                 float weight = v.hours == null ? 1f : v.hours.Evaluate(GenLocalDate.DayPercent(map) * 24f);
-                if (weight <= 0f || !v.wind.Includes(map.windManager.WindSpeed)) continue;
+                if (weight <= 0f || !v.wind.Includes(map.windManager.WindSpeed) || !v.living && shelter > 0.5f) continue;
                 unseenWait[i] -= dt * weight;
                 if (unseenWait[i] > 0f) continue;
                 unseenWait[i] = v.meanSeconds * (0.5f + (float)random.NextDouble());

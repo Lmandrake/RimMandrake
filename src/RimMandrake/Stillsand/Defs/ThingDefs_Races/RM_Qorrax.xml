@@ -318,23 +318,23 @@
           <def>AnimalBaby</def>
           <minAge>0</minAge>
           <soundDeath>Pawn_Cobra_Death</soundDeath>
-          <soundCall>Pawn_Cobra_Call</soundCall>
-          <soundAngry>Pawn_Cobra_Angry</soundAngry>
+          <soundCall>RM_Qorrax_Call</soundCall>
+          <soundAngry>RM_Qorrax_Angry</soundAngry>
         </li>
         <li>
           <def>AnimalJuvenile</def>
           <minAge>0.1</minAge>
           <soundDeath>Pawn_Cobra_Death</soundDeath>
-          <soundCall>Pawn_Cobra_Call</soundCall>
-          <soundAngry>Pawn_Cobra_Angry</soundAngry>
+          <soundCall>RM_Qorrax_Call</soundCall>
+          <soundAngry>RM_Qorrax_Angry</soundAngry>
         </li>
         <li>
           <def>AnimalAdult</def>
           <minAge>0.2</minAge>
           <soundWounded>Pawn_Cobra_Wounded</soundWounded>
           <soundDeath>Pawn_Cobra_Death</soundDeath>
-          <soundCall>Pawn_Cobra_Call</soundCall>
-          <soundAngry>Pawn_Cobra_Angry</soundAngry>
+          <soundCall>RM_Qorrax_Call</soundCall>
+          <soundAngry>RM_Qorrax_Angry</soundAngry>
         </li>
       </lifeStageAges>
       <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
@@ -349,6 +349,10 @@
          (RM_CompDrumLure) and RSW_SarlaccSwimmer (CompSarlaccSwimmer) own their own submersion and carry no
          extension; the duumma is never hidden (RM_SandBuriedGraphicExtension shows its still dome). -->
     <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
+        <meanSeconds>85</meanSeconds>
+        <answerChance>0.3</answerChance>
+      </li>
       <li Class="RimMandrake.CreatureBehaviors.RM_SandSwimExtension">
         <submergedHediff>RM_SandSubmerged</submergedHediff>
         <swimmerMarkerHediff>RM_SandSwimmer</swimmerMarkerHediff>

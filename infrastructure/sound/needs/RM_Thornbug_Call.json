@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "b3f7e61e101b0a9238a72da4f71262dc1cf362fc99f75cda881c3608c6dd284e",
+  "d05ebc90c26890b7b2e074eea23b10f07b744d9025fdde23e4f306bbedca32b8"
+ ],
+ "desc": "A thornbug rasps on the bark, a few slow chirps.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Thornbug_Call",
+ "kind": "oneshot",
+ "lock": [
+  "b3f7e61e101b0a9238a72da4f71262dc1cf362fc99f75cda881c3608c6dd284e",
+  "d05ebc90c26890b7b2e074eea23b10f07b744d9025fdde23e4f306bbedca32b8"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:56:56-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/FeverWood",
+ "params": {
+  "distRange": "15~45",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "20~26"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

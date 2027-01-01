@@ -127,6 +127,8 @@
         <li>
           <def>AnimalAdult</def>
           <minAge>0.5</minAge>
+          <soundCall>RM_Vekka_Call</soundCall>
+          <soundAngry>RM_Vekka_Angry</soundAngry>
         </li>
       </lifeStageAges>
       <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
@@ -139,6 +141,11 @@
     <!-- STILLSAND_SAND_SWIM_KIT_1: swims under loose sand (submerge, wake, rumble, breach,
          take funnel + letter). The kit adds its own comp; this extension is the whole wiring. -->
     <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
+        <meanSeconds>90</meanSeconds>
+        <answerChance>0.5</answerChance>
+        <carry>1.6</carry>
+      </li>
       <li Class="RimMandrake.CreatureBehaviors.RM_SandSwimExtension">
         <submergedHediff>RM_SandSubmerged</submergedHediff>
         <swimmerMarkerHediff>RM_SandSwimmer</swimmerMarkerHediff>

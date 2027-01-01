@@ -1,0 +1,33 @@
+{
+ "cands": [
+  "03da541ca16125478fe936f303ebe71ee8652b89f33ac281a7816a1f227c2e66",
+  "90e86982a78f043b54a3e5bc77e9e4927a75572a9145f598d81a86da5dd264ec",
+  "cd9efc17d019a82f38264bcaf73ff0abde596422328bf5cdc626e4a342375aa4"
+ ],
+ "desc": "Sand runs off a dune crest.",
+ "family": "ambience",
+ "home": "roster",
+ "id": "RM_Stillsand_SandFall",
+ "kind": "oneshot",
+ "lock": [
+  "03da541ca16125478fe936f303ebe71ee8652b89f33ac281a7816a1f227c2e66",
+  "90e86982a78f043b54a3e5bc77e9e4927a75572a9145f598d81a86da5dd264ec",
+  "cd9efc17d019a82f38264bcaf73ff0abde596422328bf5cdc626e4a342375aa4"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:40-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "noise": "sand",
+ "params": {
+  "distRange": "25~70",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "18~26"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

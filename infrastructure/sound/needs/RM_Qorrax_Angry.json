@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "29ac391207a8ac90aa55de5f8980d4f1d0c3bc53fc49eee7266426fd304ddf59",
+  "62af2b4862bc193af5ecc055f741777cb2bbcd25c0be2df79df74a7a5c414cb1"
+ ],
+ "desc": "A qorrax opens its beak wide.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Qorrax_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "29ac391207a8ac90aa55de5f8980d4f1d0c3bc53fc49eee7266426fd304ddf59",
+  "62af2b4862bc193af5ecc055f741777cb2bbcd25c0be2df79df74a7a5c414cb1"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:17-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "params": {
+  "distRange": "25~70",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "42~50"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

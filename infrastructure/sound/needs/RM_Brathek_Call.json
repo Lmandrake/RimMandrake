@@ -1,0 +1,32 @@
+{
+ "cands": [
+  "1b185a71ee8310944fc499357e29112c46e41a169234081d98c1c7ff48bf5508",
+  "75cb0e0540ee9f3719a445ef7bfea1a8715643b64a496bc24416fba79ff18eef",
+  "82dcee42fbcd773c80c2f5305b74b7dd9b25cdcb4c7ba123377439bed8df593b"
+ ],
+ "desc": "A brathek grinds into living wood.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Brathek_Call",
+ "kind": "oneshot",
+ "lock": [
+  "1b185a71ee8310944fc499357e29112c46e41a169234081d98c1c7ff48bf5508",
+  "75cb0e0540ee9f3719a445ef7bfea1a8715643b64a496bc24416fba79ff18eef",
+  "82dcee42fbcd773c80c2f5305b74b7dd9b25cdcb4c7ba123377439bed8df593b"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:56:59-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/FeverWood",
+ "params": {
+  "distRange": "15~45",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "22~28"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

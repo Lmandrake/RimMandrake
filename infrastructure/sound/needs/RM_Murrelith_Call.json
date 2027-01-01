@@ -1,0 +1,32 @@
+{
+ "cands": [
+  "0b02ad6be3d932762f6fc2662f05d2360c02c87a2e3c5c007959c08eef389790",
+  "5a561ef1194bb9623bdc6960463b1310455691d1fb695e1beb84cfe9fedd754f",
+  "edcff930e1679fb72885f7c49914cdce30282da7b048e320e8a683fad96ae075"
+ ],
+ "desc": "The murrelith, long and fluting: the answer from the next trunk.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Murrelith_Call",
+ "kind": "oneshot",
+ "lock": [
+  "0b02ad6be3d932762f6fc2662f05d2360c02c87a2e3c5c007959c08eef389790",
+  "5a561ef1194bb9623bdc6960463b1310455691d1fb695e1beb84cfe9fedd754f",
+  "edcff930e1679fb72885f7c49914cdce30282da7b048e320e8a683fad96ae075"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:56:47-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/FeverWood",
+ "params": {
+  "distRange": "25~70",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "38~46"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

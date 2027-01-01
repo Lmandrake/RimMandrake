@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "b77045a8f12a4ee3e2e6f7d29cdd8f6cdf99dbfc9960c836324ad8cf894ddcbd"
+ ],
+ "desc": "Cloth and loose sheets flap in the wind of a settlement.",
+ "family": "ambience",
+ "home": "roster",
+ "id": "RM_Stillsand_Wind_Cloth",
+ "kind": "loop",
+ "lock": [
+  "b77045a8f12a4ee3e2e6f7d29cdd8f6cdf99dbfc9960c836324ad8cf894ddcbd"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:38-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "noise": "wind",
+ "params": {
+  "maxSimultaneous": "1",
+  "muteWhenPaused": "true",
+  "onCamera": "true",
+  "randomStartPoint": "true",
+  "sustainFadeoutTime": "2",
+  "volumeRange": "30"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

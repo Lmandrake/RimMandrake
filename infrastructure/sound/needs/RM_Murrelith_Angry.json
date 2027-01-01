@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "153185e76ab109ffe4223bc148956ae03540aba7788217b98d756d8c7832469c",
+  "8195eac9b259e01c74fa668f9f590d1ca54f4e12ab70a7196b29532491e4338a"
+ ],
+ "desc": "The murrelith in alarm: a shrill shake.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Murrelith_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "153185e76ab109ffe4223bc148956ae03540aba7788217b98d756d8c7832469c",
+  "8195eac9b259e01c74fa668f9f590d1ca54f4e12ab70a7196b29532491e4338a"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:56:49-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/FeverWood",
+ "params": {
+  "distRange": "25~70",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "38~46"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

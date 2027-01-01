@@ -16,9 +16,7 @@
     <accuracyMultiplier>0.85</accuracyMultiplier>
     <perceivePriority>1</perceivePriority>
     <repeatable>false</repeatable>
-    <ambientSounds>
-      <li>Ambient_Wind_Fog</li>
-    </ambientSounds>
+    <!-- no ambient sound: no wind blows in the Fever Wood, and least of all on the still days when the oil lifts -->
     <overlayClasses>
       <li>RimMandrake.FeverWood.RM_WeatherOverlay_OilBoilHaze</li>
     </overlayClasses>

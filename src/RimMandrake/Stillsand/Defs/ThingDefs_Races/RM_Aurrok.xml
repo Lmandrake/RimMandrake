@@ -119,8 +119,8 @@
           <minAge>0.3333</minAge>
           <soundWounded>Pawn_Muffalo_Wounded</soundWounded>
           <soundDeath>Pawn_Muffalo_Death</soundDeath>
-          <soundCall>Pawn_Muffalo_Call</soundCall>
-          <soundAngry>Pawn_Muffalo_Angry</soundAngry>
+          <soundCall>RM_Aurrok_Call</soundCall>
+          <soundAngry>RM_Aurrok_Call</soundAngry>
         </li>
       </lifeStageAges>
       <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
@@ -131,6 +131,12 @@
       <li>AnimalCommon</li>
       <li>AnimalFarm</li>
     </tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
+        <meanSeconds>75</meanSeconds>
+        <carry>2.5</carry>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">

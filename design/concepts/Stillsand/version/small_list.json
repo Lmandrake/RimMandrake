@@ -1,0 +1,10 @@
+{
+  "mod": "Stillsand",
+  "tier": "joint__builds_biomes__mods__dubwise_dubsbadhygiene_lite__mandrake_rut_longhunger__void_charactereditor",
+  "why": "Stillsand ships inside the composed Baroque Biomes, with Creature Behaviors and Environmental Hazards. The tier adds the bridge and the tier resolver adds all five expansions, Harmony, the advanced zoom, Cherry Picker, South Draws Front and Huge Things. The Star Wars animals of the campaign roster stay off: this list shows the biome's own animals.",
+  "character_editor": "void.charactereditor",
+  "also": {
+    "dubwise.dubsbadhygiene.lite": "The water skins and the guzzka carry its thirst data.",
+    "mandrake.rut.longhunger": "Its groundcaller is a patch on the thumper."
+  }
+}

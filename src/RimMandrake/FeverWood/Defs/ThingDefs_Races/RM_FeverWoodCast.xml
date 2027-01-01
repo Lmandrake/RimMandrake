@@ -80,6 +80,7 @@
           <minAge>0.8</minAge>
           <soundWounded>Pawn_BigInsect_Pain</soundWounded>
           <soundDeath>Pawn_BigInsect_Death</soundDeath>
+          <soundCall>RM_Grolth_Call</soundCall>
         </li>
       </lifeStageAges>
       <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
@@ -89,6 +90,12 @@
     <tradeTags>
       <li>AnimalUncommon</li>
     </tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
+        <meanSeconds>100</meanSeconds>
+        <answerChance>0</answerChance>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -189,7 +196,7 @@
           <minAge>0.4</minAge>
           <soundWounded>Pawn_BigInsect_Pain</soundWounded>
           <soundDeath>Pawn_BigInsect_Death</soundDeath>
-          <soundCall>Pawn_BigInsect_Call</soundCall>
+          <soundCall>RM_Brathek_Call</soundCall>
         </li>
       </lifeStageAges>
       <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
@@ -199,6 +206,14 @@
     <tradeTags>
       <li>AnimalUncommon</li>
     </tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
+        <!-- it grinds into the wood; the noise is its work, not a word to its kind -->
+        <meanSeconds>75</meanSeconds>
+        <answerChance>0.1</answerChance>
+        <carry>0.7</carry>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -326,6 +341,10 @@
       <li>AnimalUncommon</li>
     </tradeTags>
     <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
+        <!-- it waits on a trunk and gives itself away to nobody -->
+        <meanSeconds>0</meanSeconds>
+      </li>
       <li Class="RimMandrake.CreatureBehaviors.RM_AlarmResponderExtension">
         <tag>FeverWoodCrown</tag>
       </li>

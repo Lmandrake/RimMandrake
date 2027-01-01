@@ -154,12 +154,30 @@
     <race>
       <!-- RACES_AUDIT_INHERITED_40_NO_LEATHERDEF 2026-10-26: inherited vanilla LeatherAmount 40 with no leatherDef, so it butchered to nothing (Pawn.ButcherProducts reads only race.leatherDef). One chitin ladder (canon_materials_design 3.10): brittle chitin, the rung 0.25-0.9 bodied bugs of ours take (RM_Grellik, RSW_FungalWeevil: LeatherAmount 25). -->
       <leatherDef>RM_WeakChitin</leatherDef>
+      <lifeStageAges Inherit="False">
+        <li><def>AnimalBaby</def><minAge>0</minAge></li>
+        <li><def>AnimalJuvenile</def><minAge>0.2</minAge></li>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0.4</minAge>
+          <soundWounded>Pawn_Megascarab_Wounded</soundWounded>
+          <soundDeath>Pawn_Megascarab_Death</soundDeath>
+          <soundCall>RM_Thornbug_Call</soundCall>
+        </li>
+      </lifeStageAges>
     </race>
     <comps>
       <li Class="RimMandrake.EnvironmentalHazards.CompProperties_GatherableCalmGated">
         <gatherDef>RM_ThornbugNectar</gatherDef>
       </li>
     </comps>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
+        <meanSeconds>60</meanSeconds>
+        <hours><points><li>(0, 1)</li><li>(5, 1)</li><li>(8, 0.3)</li><li>(17, 0.3)</li><li>(20, 1)</li><li>(24, 1)</li></points></hours>
+        <carry>0.6</carry>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -276,6 +294,27 @@
            which never sees a failed tame on its own (not damage). -->
       <li Class="RimMandrake.FeverWood.RM_CompProperties_SapSuckerRefusal" />
     </comps>
+    <race>
+      <lifeStageAges Inherit="False">
+        <li><def>AnimalBaby</def><minAge>0</minAge></li>
+        <li><def>AnimalJuvenile</def><minAge>0.2</minAge></li>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0.4</minAge>
+          <soundWounded>Pawn_Megascarab_Wounded</soundWounded>
+          <soundDeath>Pawn_Megascarab_Death</soundDeath>
+          <soundAngry>RM_Ollareth_Scream</soundAngry>
+        </li>
+      </lifeStageAges>
+    </race>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
+        <!-- silent until something is wrong; then the whole crown hears it -->
+        <meanSeconds>0</meanSeconds>
+        <criesBeforeHush>true</criesBeforeHush>
+        <carry>2.5</carry>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -352,6 +391,26 @@
         <refusalHediff>RM_Hediff_Swollen</refusalHediff>
       </li>
     </comps>
+    <race>
+      <lifeStageAges Inherit="False">
+        <li><def>AnimalBaby</def><minAge>0</minAge></li>
+        <li><def>AnimalJuvenile</def><minAge>0.2</minAge></li>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0.4</minAge>
+          <soundWounded>Pawn_Megascarab_Wounded</soundWounded>
+          <soundDeath>Pawn_Megascarab_Death</soundDeath>
+          <soundCall>RM_Drommath_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
+        <meanSeconds>65</meanSeconds>
+        <hours><points><li>(0, 1)</li><li>(5, 1)</li><li>(8, 0.3)</li><li>(17, 0.3)</li><li>(20, 1)</li><li>(24, 1)</li></points></hours>
+        <answerChance>0.4</answerChance>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">

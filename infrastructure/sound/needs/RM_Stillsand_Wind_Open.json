@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "4669aae4142c2f89b74f5d655f6230a652cbc2d16bcc92982ff6bc764dd14446"
+ ],
+ "desc": "The wind of the Stillsand over open dunes.",
+ "family": "ambience",
+ "home": "roster",
+ "id": "RM_Stillsand_Wind_Open",
+ "kind": "loop",
+ "lock": [
+  "4669aae4142c2f89b74f5d655f6230a652cbc2d16bcc92982ff6bc764dd14446"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:33-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "noise": "wind",
+ "params": {
+  "maxSimultaneous": "1",
+  "muteWhenPaused": "true",
+  "onCamera": "true",
+  "randomStartPoint": "true",
+  "sustainFadeoutTime": "2",
+  "volumeRange": "46"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

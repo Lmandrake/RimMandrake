@@ -1,0 +1,31 @@
+{
+ "cands": [
+  "58859dc3b0536c39cd92572e15d7ca836afedb4885df8fb9ef88811f51d08585",
+  "f6c0eb0c4c202aa56229bbb7d192671ef463d0bf7b2acad364de3838d1cdc615"
+ ],
+ "desc": "Something large goes under in a black pool.",
+ "family": "ambience",
+ "home": "roster",
+ "id": "RM_FeverWood_PoolUnder",
+ "kind": "oneshot",
+ "lock": [
+  "58859dc3b0536c39cd92572e15d7ca836afedb4885df8fb9ef88811f51d08585",
+  "f6c0eb0c4c202aa56229bbb7d192671ef463d0bf7b2acad364de3838d1cdc615"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:05-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/FeverWood",
+ "noise": "water",
+ "params": {
+  "distRange": "30~90",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.02",
+  "volumeRange": "42~50"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

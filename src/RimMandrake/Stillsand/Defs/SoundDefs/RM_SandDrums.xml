@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Bar 7, the ground lies: one beat of each sand drum (RM_CompSandDrum, one-shot per beat, so nothing keeps
-  playing when a drum falls silent or the Drums switch is off). Stand-ins from core clips, pitched down and
-  muffled until the drums get their own recordings (needs sound):
-  - RM_DrumLureBeat: the drazzik's "fat and wounded" drum, a soft fleshy thud pitched very low.
+  playing when a drum falls silent or the Drums switch is off). The clips of the two beats come from the sound roster
+  (Patches/SoundRoster/*), so their pitch and loudness here are those of a recording at its own speed:
+  - RM_DrumLureBeat: the drazzik's "fat and wounded" drum, a soft fleshy thud, very low.
   - RM_DrumMaskBeat: the duumma's husk note, a faint dry tick while it stands still (0.2.1: was a loud knock).
   - RM_DuummaSlosh: the duumma's step, a soft, full slosh, only while it walks.
 -->
@@ -18,8 +18,8 @@
       <li>
         <muteWhenPaused>True</muteWhenPaused>
         <grains><li Class="AudioGrain_Folder"><clipFolderPath>Impact/PunchHitPawn</clipFolderPath></li></grains>
-        <volumeRange>30~36</volumeRange>
-        <pitchRange>0.32~0.4</pitchRange>
+        <volumeRange>48~56</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
         <distRange>12~60</distRange>
       </li>
     </subSounds>
@@ -34,8 +34,8 @@
       <li>
         <muteWhenPaused>True</muteWhenPaused>
         <grains><li Class="AudioGrain_Folder"><clipFolderPath>Impact/PunchHitBuilding/Wood</clipFolderPath></li></grains>
-        <volumeRange>5~7</volumeRange>
-        <pitchRange>1.5~1.8</pitchRange>
+        <volumeRange>26~36</volumeRange>
+        <pitchRange>0.92~1.1</pitchRange>
         <distRange>4~22</distRange>
       </li>
     </subSounds>

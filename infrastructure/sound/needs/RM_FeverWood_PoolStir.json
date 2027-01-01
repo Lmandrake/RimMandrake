@@ -1,0 +1,33 @@
+{
+ "cands": [
+  "5fcf13b411932ecfe07952595b0e41ff4ee131df60cdca29a84bc9691d7a4680",
+  "a35669d83f6937f90c99df268e79ba2ff39253bd3beb55636384fca3587eb989",
+  "abaf983f3490f4d6ecf1c70fd5347fbf820aa1797326029f636cb3d07caa55b1"
+ ],
+ "desc": "The still black pool: one small sound in a long quiet.",
+ "family": "ambience",
+ "home": "roster",
+ "id": "RM_FeverWood_PoolStir",
+ "kind": "oneshot",
+ "lock": [
+  "5fcf13b411932ecfe07952595b0e41ff4ee131df60cdca29a84bc9691d7a4680",
+  "a35669d83f6937f90c99df268e79ba2ff39253bd3beb55636384fca3587eb989",
+  "abaf983f3490f4d6ecf1c70fd5347fbf820aa1797326029f636cb3d07caa55b1"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:03-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/FeverWood",
+ "noise": "water",
+ "params": {
+  "distRange": "20~60",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "16~24"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

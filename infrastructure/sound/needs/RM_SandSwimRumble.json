@@ -1,20 +1,22 @@
 {
  "cands": [
+  "f4945f10c1f278f50f902b84c10c281117cbac883375d4affe52da17bd62de29",
   "vanilla:clip:Electricity/GeothermalPlant/Run/GeothermalPlantRun_Loop1a"
  ],
- "desc": "",
+ "desc": "A swimmer cruises under the sand.",
  "family": "stillsand",
  "home": "hand",
  "id": "RM_SandSwimRumble",
  "kind": "loop",
  "lock": [
-  "vanilla:clip:Electricity/GeothermalPlant/Run/GeothermalPlantRun_Loop1a"
+  "f4945f10c1f278f50f902b84c10c281117cbac883375d4affe52da17bd62de29"
  ],
  "lock_by": {
-  "at": "2026-12-19T13:47:20-0800",
-  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_SandListening.xml plays these"
+  "at": "2026-12-31T15:57:31-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
  },
  "mod": "src/RimMandrake/Stillsand",
+ "noise": "sand",
  "params": {},
  "ref": "",
  "schema": 1,

@@ -1,22 +1,23 @@
 {
  "cands": [
+  "3a9be80f00c5b1bea5c78cc7564dfa0cd2c2852714d8ba7677adefb0ec8f4210",
   "vanilla:clip:Ambience/Jungle Ambience Night B",
   "vanilla:clip:Ambience/JungleInsects_Day_1a"
  ],
- "desc": "",
+ "desc": "Far below on the wet floor: a few frogs and insects, very quiet. The bed of the Fever Wood.",
  "family": "feverwood",
  "home": "hand",
  "id": "RM_FeverWood_CrownHum",
  "kind": "loop",
  "lock": [
-  "vanilla:clip:Ambience/Jungle Ambience Night B",
-  "vanilla:clip:Ambience/JungleInsects_Day_1a"
+  "3a9be80f00c5b1bea5c78cc7564dfa0cd2c2852714d8ba7677adefb0ec8f4210"
  ],
  "lock_by": {
-  "at": "2026-12-19T13:47:20-0800",
-  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_FeverWoodSoundscape.xml plays these"
+  "at": "2026-12-31T15:57:08-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
  },
  "mod": "src/RimMandrake/FeverWood",
+ "noise": "water",
  "params": {},
  "ref": "",
  "schema": 1,

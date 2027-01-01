@@ -1,0 +1,32 @@
+{
+ "cands": [
+  "69e4c5c46179b768e338719fd77c4a2e04f97a07864a67617930a74fb34aa69c",
+  "b31713e6e07911543220e665983bfef86a3ad37e57e08e75be34ad197efeff93",
+  "d73136b7c06239ff0db886bd97434b52b55365658e8995e3863c9b17dc47357e"
+ ],
+ "desc": "A qorrax clicks its beak.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Qorrax_Call",
+ "kind": "oneshot",
+ "lock": [
+  "69e4c5c46179b768e338719fd77c4a2e04f97a07864a67617930a74fb34aa69c",
+  "b31713e6e07911543220e665983bfef86a3ad37e57e08e75be34ad197efeff93",
+  "d73136b7c06239ff0db886bd97434b52b55365658e8995e3863c9b17dc47357e"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:16-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "params": {
+  "distRange": "25~70",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "28~34"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

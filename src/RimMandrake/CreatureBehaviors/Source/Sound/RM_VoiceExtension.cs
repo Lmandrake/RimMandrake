@@ -21,6 +21,10 @@ namespace RimMandrake.CreatureBehaviors
         /// <summary>How far the voice carries. Not written: by body size.</summary>
         public float carry = -1f;
         public float volume = 1f;
+        /// <summary>When the map falls silent (RM_MapComponent_SilenceCue), one such beast cries its alarm first.</summary>
+        public bool criesBeforeHush;
+        /// <summary>It calls also while it swims under the sand. Not set: under the sand it is silent.</summary>
+        public bool fromUnderSand;
 
         public static readonly RM_VoiceExtension Common = new RM_VoiceExtension();
 

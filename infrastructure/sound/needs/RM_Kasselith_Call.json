@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "f0366224334b8cc12481ba0d7b120943512be80836e4798f3690859ead467811",
+  "fd8922ed90ef2abe7d53ff6a6d4ae8bdc8edb3a259b9cff0bb49251e9a748b50"
+ ],
+ "desc": "A kasselith clicks its cutting jaws.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Kasselith_Call",
+ "kind": "oneshot",
+ "lock": [
+  "f0366224334b8cc12481ba0d7b120943512be80836e4798f3690859ead467811",
+  "fd8922ed90ef2abe7d53ff6a6d4ae8bdc8edb3a259b9cff0bb49251e9a748b50"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:56:57-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/FeverWood",
+ "params": {
+  "distRange": "15~45",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "22~28"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

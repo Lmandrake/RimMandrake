@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "53d8d79209bb67af014deabed513cf47b8dc28bedf679b6ee1f714e3a0c933bb",
+  "b98806b3b5f4d7ad5fea3afe855e222d6ca87277d1252c641f2348d29410f336"
+ ],
+ "desc": "The drazzik comes up out of its pit.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Drazzik_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "53d8d79209bb67af014deabed513cf47b8dc28bedf679b6ee1f714e3a0c933bb",
+  "b98806b3b5f4d7ad5fea3afe855e222d6ca87277d1252c641f2348d29410f336"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:26-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "params": {
+  "distRange": "25~70",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "46~54"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "11486e89671433e29a04e1db50382e4886290e0735d21f37febe04c34558d155",
+  "1d639e181c98cd667eedc56977dfbe807743b5faa3cc2bdb173d9b28ac0fa12d"
+ ],
+ "desc": "A vekka snarls.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Vekka_Angry",
+ "kind": "oneshot",
+ "lock": [
+  "11486e89671433e29a04e1db50382e4886290e0735d21f37febe04c34558d155",
+  "1d639e181c98cd667eedc56977dfbe807743b5faa3cc2bdb173d9b28ac0fa12d"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:14-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "params": {
+  "distRange": "25~70",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "42~50"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

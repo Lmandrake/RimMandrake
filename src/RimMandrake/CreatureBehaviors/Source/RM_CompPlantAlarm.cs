@@ -65,6 +65,7 @@ namespace RimMandrake.CreatureBehaviors
                 return;
             }
             lastTriggerTick = now;
+            RM_MapComponent_BiomeSound.CryAlarm(parent as Pawn);     // an animal that rings the alarm is heard doing it
 
             // REACTION_MECHANISM_GENERALISE_1 step 4: the same behaviour, now
             // on the general path — one event (propagation none), one

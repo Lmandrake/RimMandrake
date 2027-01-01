@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "0d42319b4b51f333e6a088e701f8f562a1fbd58523233cf0fb38807216df2ee1",
+  "1b422f1f2b86a0a825b00ad4c814b3e345f42edd8758340b625bcb156f4ac14d",
+  "82660f5c15aac1564b267b1bad0bd3779d665a53c9d881571ba9b801ddf8ab0c",
+  "88753635d5f1e728fd24e3b8359fa67ef052a7869d4cf9cb8230d1f58f4df37f",
+  "ec972a6874d2e56dd185695c9ead7569c3de9c65ad2594b43411e376052ac2d6"
+ ],
+ "desc": "The duumma ticks like an empty husk while it stands still.",
+ "family": "creature",
+ "home": "hand",
+ "id": "RM_DrumMaskBeat",
+ "kind": "oneshot",
+ "lock": [
+  "0d42319b4b51f333e6a088e701f8f562a1fbd58523233cf0fb38807216df2ee1",
+  "1b422f1f2b86a0a825b00ad4c814b3e345f42edd8758340b625bcb156f4ac14d",
+  "82660f5c15aac1564b267b1bad0bd3779d665a53c9d881571ba9b801ddf8ab0c",
+  "88753635d5f1e728fd24e3b8359fa67ef052a7869d4cf9cb8230d1f58f4df37f",
+  "ec972a6874d2e56dd185695c9ead7569c3de9c65ad2594b43411e376052ac2d6"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:29-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "params": {},
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

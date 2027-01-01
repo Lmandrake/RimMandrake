@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "c2459ec362d0bd310044b51a9a39d4fe411ae65ecbc88a88ea9078557bb70c39",
+  "e66354e52ceb31bcdc8c739b2cb27f50dd57152496ad63498c1919fb23224561"
+ ],
+ "desc": "The muurrok hums under the sand: a very low note that swells and sinks.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Muurrok_Call",
+ "kind": "oneshot",
+ "lock": [
+  "c2459ec362d0bd310044b51a9a39d4fe411ae65ecbc88a88ea9078557bb70c39",
+  "e66354e52ceb31bcdc8c739b2cb27f50dd57152496ad63498c1919fb23224561"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:24-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "params": {
+  "distRange": "60~160",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.02",
+  "volumeRange": "55~62"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

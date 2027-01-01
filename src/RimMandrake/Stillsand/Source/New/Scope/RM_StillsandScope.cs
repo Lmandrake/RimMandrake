@@ -190,7 +190,7 @@ namespace RimMandrake.Stillsand
                 "The flying soorrak nest on the rock island. Off: they do not nest.",
                 () => soorrakNest, v => soorrakNest = v, () => SoorrakNest),
             R("WindAndSand", "Sound", "Wind and sand",
-                "The hiss of blown sand, rising with the wind, and the hush and drip at an opened cave. Off: neither.",
+                "The voices of the wind over sand, rock and cloth, rising with the wind, and the hush and drip at an opened cave. Off: neither. Their loudness is in the settings of Creature Behaviors.",
                 () => windAndSand, v => windAndSand = v, () => WindAndSand),
             R("Rumble", "Sound", "The rumble",
                 "The low rumble of a swimmer passing under the sand. Off: swimmers move silently.",
@@ -421,8 +421,6 @@ namespace RimMandrake.Stillsand
                 RM_MapComponent_PinnedSun pin = RM_MapComponent_PinnedSun.For(map);
                 if (pin != null) pinEnsure?.Invoke(pin, null);
                 RM_MapComponent_ShadeGrid.For(map)?.Recompute();
-
-                if (!WindAndSand) map.GetComponent<RM_MapComponent_SandListening>()?.End();
             }
 
             // A held cave lets go of what it froze (rot resumes) the moment its switch is off.
@@ -447,9 +445,12 @@ namespace RimMandrake.Stillsand
             if (def == null || !Ours(def)) return null;
             switch (def.defName)
             {
-                case "RM_SandHiss":
                 case "RM_CaveDrip":
-                case "RM_SandSaltation": return WindAndSand;
+                case "RM_Stillsand_Wind_Open":
+                case "RM_Stillsand_Wind_Rock":
+                case "RM_Stillsand_Wind_Sand":
+                case "RM_Stillsand_Wind_Cloth":
+                case "RM_Stillsand_SandFall": return WindAndSand;
                 case "RM_SandSwimRumble": return Rumble && Swimmers;
                 case "RM_BoneHarp": return BoneHarp;
                 case "RM_DuneSong": return SingingDunes && Master;

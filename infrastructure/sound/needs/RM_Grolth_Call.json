@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "3e07d015bb01e52529ffbdced6e0dd4273e4d8630a238051c672629cbeb957f1",
+  "57cd0b4fe12efaee6b10fa4d0c149d0db538e487ed2a158f7220e05bb9e50d80"
+ ],
+ "desc": "The grolth gurgles in its folds as it creeps.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Grolth_Call",
+ "kind": "oneshot",
+ "lock": [
+  "3e07d015bb01e52529ffbdced6e0dd4273e4d8630a238051c672629cbeb957f1",
+  "57cd0b4fe12efaee6b10fa4d0c149d0db538e487ed2a158f7220e05bb9e50d80"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:01-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/FeverWood",
+ "params": {
+  "distRange": "15~50",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "30~36"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

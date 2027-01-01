@@ -1,0 +1,30 @@
+{
+ "cands": [
+  "25e1ff836e6327bf8fad2a61bdb8225611b245b7ca824f1e9c40ee0314017293",
+  "3d058dcfe24a8fd997c1ac35b8bebc81f98d197590c6b5e20e3a3a4ab98311fc"
+ ],
+ "desc": "A vekka, the heavy desert cat: a low sure growl.",
+ "family": "creature",
+ "home": "roster",
+ "id": "RM_Vekka_Call",
+ "kind": "oneshot",
+ "lock": [
+  "25e1ff836e6327bf8fad2a61bdb8225611b245b7ca824f1e9c40ee0314017293",
+  "3d058dcfe24a8fd997c1ac35b8bebc81f98d197590c6b5e20e3a3a4ab98311fc"
+ ],
+ "lock_by": {
+  "at": "2026-12-31T15:57:12-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
+ },
+ "mod": "src/RimMandrake/Stillsand",
+ "params": {
+  "distRange": "25~70",
+  "maxSimultaneous": "3",
+  "muteWhenPaused": "true",
+  "pitchRange": "0.95~1.05",
+  "volumeRange": "36~42"
+ },
+ "ref": "",
+ "schema": 1,
+ "was": []
+}

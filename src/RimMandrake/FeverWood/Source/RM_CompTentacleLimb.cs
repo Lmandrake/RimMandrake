@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.Sound;
 using RimMandrake.EnvironmentalHazards;
 
 namespace RimMandrake.FeverWood
@@ -94,6 +95,11 @@ namespace RimMandrake.FeverWood
             {
                 map.GetComponent<RM_MapComponent_TentacleWatch>()?.Notify_SentinelDown();
                 sentinelRegistered = false;
+            }
+            // every way that a limb goes back under is heard; one that is cut through falls on the bank instead
+            if (mode == DestroyMode.Vanish && Current.ProgramState == ProgramState.Playing && Find.CurrentMap == map)
+            {
+                DefDatabase<SoundDef>.GetNamedSilentFail("RM_FeverWood_PoolUnder")?.PlayOneShot(new TargetInfo(parent.Position, map));
             }
             base.PostDeSpawn(map, mode);
         }

@@ -59,6 +59,7 @@
     <animalDensity>2.3</animalDensity>
     <!-- FEVERWOOD_CROWN_SOUND_HEAT_1: the crown's working hum; RM_MapComponent_SilenceCue hushes it while a
          sentinel is up (section 6k), so the silence cuts something real. -->
+    <noAmbientWind>true</noAmbientWind>
     <soundsAmbient>
       <li>RM_FeverWood_CrownHum</li>
     </soundsAmbient>
@@ -180,6 +181,42 @@
       <!-- BIOME_ARRIVAL_LETTERS_ALL_1 (DESIGN_PASS X-6/FV-5): PLACEHOLDER text drafted by an agent from this biome's
            own description, always-true list and shipped mechanics, flagged for the owner's review
            (infrastructure/state/items/BIOME_ARRIVAL_LETTERS_ALL_1.md). RM tier: plain reads, no narrator. Heat line follows heatKind. -->
+      <!-- The sound of the place (design/specs/2026-12-31-sources-and-acoustics/boundary.md). The noise of the crown is the sum of
+           its animals, so the beasts make it. No wind blows here. Between the great trunks a far call comes back and rings long. -->
+      <li Class="RimMandrake.CreatureBehaviors.RM_BiomeSoundExtension">
+        <acoustics>
+          <farDistance>55</farDistance>
+          <farLowPass>1500</farLowPass>
+          <lossPerDoubling>5</lossPerDoubling>
+          <lossStart>12</lossStart>
+          <echo>0.25</echo>
+          <echoSeconds>0.27</echoSeconds>
+          <echoDecay>0.45</echoDecay>
+          <ring>0.6</ring>
+          <ringSeconds>3.2</ringSeconds>
+          <ringBright>0.5</ringBright>
+        </acoustics>
+        <stillAir>true</stillAir>
+        <callsPerMinute>38</callsPerMinute>
+        <mutedWeatherSounds>
+          <li>Ambient_Wind_Clear</li>
+          <li>Ambient_Wind_Fog</li>
+          <li>Ambient_Wind_Storm</li>
+        </mutedWeatherSounds>
+        <groundVoices>
+          <!-- black water that never ripples: one small sound in a long quiet, and no brook -->
+          <li>
+            <sound>RM_FeverWood_PoolStir</sound>
+            <meanSeconds>18</meanSeconds>
+            <terrains>
+              <li>RM_FeverWoodMirrorPool</li>
+            </terrains>
+          </li>
+        </groundVoices>
+        <carried>
+          <li><sound>RM_FeverWood_PoolUnder</sound><carry>2.5</carry></li>
+        </carried>
+      </li>
       <li Class="RimMandrake.EnvironmentalHazards.RM_BiomeArrivalLetterExtension" MayRequire="mandrake.rm.biomes">
         <letterLabel>The Fever Wood</letterLabel>
         <letterText>Read the water before you read anything else. The still black pools are one creature, not many: whatever rises from one has come from all of them. A tentacle that sets down a gift and goes is no danger until you hit it; hit it and the pools remember. When the oil-boil haze hangs over the water, one spark flashes it. The heat here is in the wet air itself: shade does nothing, so dress against it or stay in a closed room.</letterText>

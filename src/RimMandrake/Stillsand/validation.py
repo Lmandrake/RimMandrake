@@ -128,7 +128,7 @@ def _read_defs():
     {shortTypeName: [defName]} for this mod's own Def subclasses (tag carries a namespace), both
     parsed per top-level element with ElementTree (comments dropped, never a fixed line number)."""
     std, custom, plants = {}, {}, []
-    for path in sorted(glob.glob(os.path.join(HERE, "Defs", "*", "*.xml"))):
+    for path in sorted(glob.glob(os.path.join(HERE, "Defs", "**", "*.xml"), recursive=True)):
         for e in ET.parse(path).getroot():
             if not isinstance(e.tag, str) or str(e.get("Abstract", "")).lower() == "true":
                 continue
@@ -748,7 +748,7 @@ def defs_chain(t):
         # Listening are all wired to the kit's own query/hooks, not private copies; art and sounds exist.
         # The catch and the wake trough record are live arms of the sandswim chain (stillsand_catch,
         # vekka_wake_trough_record); a charged thumper calling a swimmer and the singing warning are not claimed here.
-        for need in ("ThingDef/RM_Thumper", "SoundDef/RM_SandHiss", "SoundDef/RM_SandSaltation", "SoundDef/RM_DuneSong",
+        for need in ("ThingDef/RM_Thumper", "SoundDef/RM_Stillsand_Wind_Open", "SoundDef/RM_Stillsand_Wind_Sand", "SoundDef/RM_DuneSong",
                      "SoundDef/RM_SandSwimRumble", "SoundDef/RM_SandSwimBreach", "BiomeDef/RM_Stillsand"):
             if need not in SHIPPED:
                 _fail("%s is not parsed from this mod's Defs/" % need)

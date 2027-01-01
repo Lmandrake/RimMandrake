@@ -1,20 +1,24 @@
 {
  "cands": [
+  "4af56fbc7bd9c60d6f82039061a9e2e366ffa03a1d93d70bfd6111b588ec27c7",
+  "809b271e8845a22298484ea0063555a8a5b6f9f926aebd8ebb87e25b9d94f2b5",
   "vanilla:clip:Misc/RockCollapse"
  ],
- "desc": "",
+ "desc": "A swimmer breaks the sand, and sand pours off its back.",
  "family": "stillsand",
  "home": "hand",
  "id": "RM_SandSwimBreach",
  "kind": "oneshot",
  "lock": [
-  "vanilla:clip:Misc/RockCollapse"
+  "4af56fbc7bd9c60d6f82039061a9e2e366ffa03a1d93d70bfd6111b588ec27c7",
+  "809b271e8845a22298484ea0063555a8a5b6f9f926aebd8ebb87e25b9d94f2b5"
  ],
  "lock_by": {
-  "at": "2026-12-19T13:47:20-0800",
-  "why": "scan-defs: the hand-written def in Defs/SoundDefs/RM_SandListening.xml plays these"
+  "at": "2026-12-31T15:57:32-0800",
+  "why": "a stand-in cut by voices.py, until the user records or picks another"
  },
  "mod": "src/RimMandrake/Stillsand",
+ "noise": "sand",
  "params": {},
  "ref": "",
  "schema": 1,

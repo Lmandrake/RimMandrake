@@ -163,6 +163,8 @@
         <li>
           <def>AnimalAdult</def>
           <minAge>5</minAge>
+          <soundCall>RM_Oommok_Call</soundCall>
+          <soundAngry>RM_Oommok_Call</soundAngry>
         </li>
       </lifeStageAges>
       <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
@@ -173,6 +175,14 @@
     <tradeTags>
       <li>AnimalExotic</li>
     </tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
+        <meanSeconds>130</meanSeconds>
+        <answerSeconds>8~16</answerSeconds>
+        <answerReach>300</answerReach>
+        <carry>6</carry>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
