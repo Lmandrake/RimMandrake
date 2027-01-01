@@ -36,7 +36,9 @@ def thickest(at, size, w, h):
     def shown(cx, cz):
         return sum((1 + min(body, 2)) * (1 - max(abs(x - cx) / float(w), abs(z - cz) / float(h)))
                    for _, x, z, body in at if abs(x - cx) < w // 2 and abs(z - cz) < h // 2)
-    return max((shown(cx, cz), cx, cz) for cx in range(w // 2 + 3, size - w // 2 - 2, 3) for cz in range(h // 2 + 3, size - h // 2 - 2, 3))[1:]
+    xs = range(w // 2 + 3, size - w // 2 - 2, 3) or [size // 2]
+    zs = range(h // 2 + 3, size - h // 2 - 2, 3) or [size // 2]
+    return max((shown(cx, cz), cx, cz) for cx in xs for cz in zs)[1:]
 
 
 def shoot(rb, name, x, z, root):
