@@ -34,7 +34,8 @@ namespace RimMandrake.Utinni.BeskarArmorer
             if (Current.ProgramState != ProgramState.Playing) return "a save is still loading";
             Map m = C.map ?? Home;
             List<Pawn> here = C.group.Where(p => p != null && p.Spawned).ToList();
-            return Say("phase", C.phase, "tick", Find.TickManager.TicksGame, "group", C.group.Count, "standing", here.Count(p => !p.Downed), "ready", C.ready.ToString("0.00"),
+            return Say("phase", C.phase, "tick", Find.TickManager.TicksGame, "group", C.group.Count, "standing", here.Count(p => !p.Downed), "fallen", string.Join("; ", Find.Maps.SelectMany(x => x.listerThings.ThingsInGroup(ThingRequestGroup.Corpse)).OfType<Corpse>()
+                .Where(x => x.InnerPawn.Faction?.def == ClaimDefOf.RUT_BeskarClaimants).Select(x => x.InnerPawn.LabelShort + " " + x.InnerPawn.health.hediffSet.hediffs.Where(d => d.Visible).Select(d => d.Label).FirstOrDefault())), "ready", C.ready.ToString("0.00"),
                 "full", RM_BeskarClaim.Full(), "towns", RM_BeskarClaim.Towns(), "daysToReturn", ((C.notBefore - Find.TickManager.TicksGame) / 60000f).ToString("0.00"),
                 "ticksLeft", C.TicksLeft, "asked", C.asked, "held", ClaimPieces.Names(C.held), "laid", ClaimPieces.Names(C.laid),
                 "withGroup", C.group.Where(p => p?.inventory != null).Sum(p => p.inventory.innerContainer.Where(BeskarUtil.Carries).Where(t => C.Took(t)).Sum(BeskarUtil.Mass)),

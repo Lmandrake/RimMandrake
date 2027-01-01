@@ -127,7 +127,7 @@ def hand_over(h, name, s):
     s, ok = h.until(lambda s: s["phase"] in ("Leaving", "Quiet", "Attacking"), 60, 120)
     row(name + ".they_take_it_and_it_is_even", ok and s["phase"] != "Attacking" and s["claimants"] == "Neutral" and s["clanStanding"] == clan, brief(s))
     s, ok = h.until(lambda s: s["phase"] == "Quiet", 60, 500)
-    row(name + ".they_leave", ok and s["held"] == "" and float(s["ready"]) >= int(n), brief(s))
+    row(name + ".they_leave", ok and s["held"] == "" and float(s["ready"]) + len([f for f in s["fallen"].split("; ") if f]) >= int(n), dict(brief(s), fallen=s["fallen"]))      # one who dies on the way out is no longer theirs to send
 
 
 def sc_hand_over(h):

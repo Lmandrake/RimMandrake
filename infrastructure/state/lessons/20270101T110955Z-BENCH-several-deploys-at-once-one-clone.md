@@ -1,0 +1,1 @@
+Several deploy_custom_mods.py runs at the same time in one slim clone collide on .git/index.lock (each one widens and narrows the sparse checkout), and the run that loses prints no reading, which looks like '0 differ'. Give one run several --mod flags.

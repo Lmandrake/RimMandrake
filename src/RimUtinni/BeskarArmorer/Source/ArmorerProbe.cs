@@ -378,6 +378,9 @@ namespace RimMandrake.Utinni.BeskarArmorer
         private static void Launch(PlanetTile target)
         {
             Building_GravEngine engine = Find.Maps.SelectMany(m => m.listerThings.AllThings.OfType<Building_GravEngine>()).First();
+            Pawn col = Colonist(engine.Map);      // one who strolled off the deck since the ship was built would stay behind
+            col.Position = engine.Position + new IntVec3(-3, 0, -3);
+            col.Notify_Teleported();
             engine.launchInfo = new LaunchInfo { quality = 1f, doNegativeOutcome = false };
             Find.World.renderer.wantedMode = WorldRenderMode.None;
             Find.GravshipController.InitiateTakeoff(engine, target);
