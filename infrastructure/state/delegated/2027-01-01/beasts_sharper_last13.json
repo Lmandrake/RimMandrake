@@ -6,389 +6,390 @@
  "verdicts": [
   {
    "picture": "src/RimMandrake/LanternDeeps/Textures/RM_LanternDeeps/Fauna/Hydrocarbon/Galuush/Galuush_east.png",
-   "sha256": "34937424e3bce6a5b61ce565681cdbb8531a200dcd67a01acb63bd247f453d79",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same drawing, finer flame and membrane. The black outline of OLD east is now a soft blue membrane rim, so the three facings fit better."
+   "notes": "Same drawing, finer flame and membrane. The black outline of OLD east is now a soft blue membrane rim, so the three facings fit better.",
+   "picture_sha256": "34937424e3bce6a5b61ce565681cdbb8531a200dcd67a01acb63bd247f453d79"
   },
   {
    "picture": "src/RimMandrake/LanternDeeps/Textures/RM_LanternDeeps/Fauna/Hydrocarbon/Galuush/Galuush_north.png",
-   "sha256": "42d38ef1b4f9c7d06c88651ee9fd3eee0c3ab9182fc3ebf0ec408803f0a0d962",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same drawing, finer flame and membrane. The black outline of OLD east is now a soft blue membrane rim, so the three facings fit better."
+   "notes": "Same drawing, finer flame and membrane. The black outline of OLD east is now a soft blue membrane rim, so the three facings fit better.",
+   "picture_sha256": "42d38ef1b4f9c7d06c88651ee9fd3eee0c3ab9182fc3ebf0ec408803f0a0d962"
   },
   {
    "picture": "src/RimMandrake/LanternDeeps/Textures/RM_LanternDeeps/Fauna/Hydrocarbon/Galuush/Galuush_south.png",
-   "sha256": "6d50fb576a2aadbcf16db8671f022d05894e2d0dd48246270eca9fca1b156fa3",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same drawing, finer flame and membrane. The black outline of OLD east is now a soft blue membrane rim, so the three facings fit better."
+   "notes": "Same drawing, finer flame and membrane. The black outline of OLD east is now a soft blue membrane rim, so the three facings fit better.",
+   "picture_sha256": "6d50fb576a2aadbcf16db8671f022d05894e2d0dd48246270eca9fca1b156fa3"
   },
   {
    "picture": "src/RimMandrake/Stillsand/Textures/Things/Pawn/Animal/RM_Gaanok/RM_Gaanok_east.png",
-   "sha256": "34db6f41b553ccd1b043c1d87f8c41be2038c9cb554236f0f3b2d96750393489",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same pose and proportions; black outline gone, hide, ribs and hooves sharp. The blunt flat muzzle end is in OLD too; NEW keeps it a little cleaner cut. Note: a touch less contrast at play zoom without the outline, still clear."
+   "notes": "Same pose and proportions; black outline gone, hide, ribs and hooves sharp. The blunt flat muzzle end is in OLD too; NEW keeps it a little cleaner cut. Note: a touch less contrast at play zoom without the outline, still clear.",
+   "picture_sha256": "34db6f41b553ccd1b043c1d87f8c41be2038c9cb554236f0f3b2d96750393489"
   },
   {
    "picture": "src/RimMandrake/Stillsand/Textures/Things/Pawn/Animal/RM_Gaanok/RM_Gaanok_north.png",
-   "sha256": "88ce8478dd9a69bca32249814f5553a0cffe72d25b315f673c07f37fce6c316e",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same pose and proportions; black outline gone, hide, ribs and hooves sharp. The blunt flat muzzle end is in OLD too; NEW keeps it a little cleaner cut. Note: a touch less contrast at play zoom without the outline, still clear."
+   "notes": "Same pose and proportions; black outline gone, hide, ribs and hooves sharp. The blunt flat muzzle end is in OLD too; NEW keeps it a little cleaner cut. Note: a touch less contrast at play zoom without the outline, still clear.",
+   "picture_sha256": "88ce8478dd9a69bca32249814f5553a0cffe72d25b315f673c07f37fce6c316e"
   },
   {
    "picture": "src/RimMandrake/Stillsand/Textures/Things/Pawn/Animal/RM_Gaanok/RM_Gaanok_south.png",
-   "sha256": "d012160c9a9d5279acabb63bca451c5168b2c3ac89c4276c7c923a3230bdca13",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same pose and proportions; black outline gone, hide, ribs and hooves sharp. The blunt flat muzzle end is in OLD too; NEW keeps it a little cleaner cut. Note: a touch less contrast at play zoom without the outline, still clear."
+   "notes": "Same pose and proportions; black outline gone, hide, ribs and hooves sharp. The blunt flat muzzle end is in OLD too; NEW keeps it a little cleaner cut. Note: a touch less contrast at play zoom without the outline, still clear.",
+   "picture_sha256": "d012160c9a9d5279acabb63bca451c5168b2c3ac89c4276c7c923a3230bdca13"
   },
   {
    "picture": "src/RimMandrake/TheRot/Textures/RM_TheRot/Fauna/Redrawn/Brullith/Brullith_east.png",
-   "sha256": "6324c8c5860012142a8a9a014dd94d19d31f3a6b8f49d528208967a01f8ef683",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same drawing; the dark outline is gone, fungus brackets, moss and skin are sharp. Facings fit."
+   "notes": "Same drawing; the dark outline is gone, fungus brackets, moss and skin are sharp. Facings fit.",
+   "picture_sha256": "6324c8c5860012142a8a9a014dd94d19d31f3a6b8f49d528208967a01f8ef683"
   },
   {
    "picture": "src/RimMandrake/TheRot/Textures/RM_TheRot/Fauna/Redrawn/Brullith/Brullith_north.png",
-   "sha256": "cfb3c599359412f3c5c800ef71a3b757218a42f96cb292cda1fe706be5685671",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same drawing; the dark outline is gone, fungus brackets, moss and skin are sharp. Facings fit."
+   "notes": "Same drawing; the dark outline is gone, fungus brackets, moss and skin are sharp. Facings fit.",
+   "picture_sha256": "cfb3c599359412f3c5c800ef71a3b757218a42f96cb292cda1fe706be5685671"
   },
   {
    "picture": "src/RimMandrake/TheRot/Textures/RM_TheRot/Fauna/Redrawn/Brullith/Brullith_south.png",
-   "sha256": "a3ff5418074471ded58a299f8d06ed1db31ad064be3797b48d73a1b927b23e5e",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same drawing; the dark outline is gone, fungus brackets, moss and skin are sharp. Facings fit."
+   "notes": "Same drawing; the dark outline is gone, fungus brackets, moss and skin are sharp. Facings fit.",
+   "picture_sha256": "a3ff5418074471ded58a299f8d06ed1db31ad064be3797b48d73a1b927b23e5e"
   },
   {
    "picture": "src/RimMandrake/TheSump/Textures/Things/Pawn/Animal/RM_TarBeast/RM_TarBeast_east.png",
-   "sha256": "bed8401058baca96b2c49e5ebfed874f4f3f7c94b64d4c1258b5c458a796f1f7",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same body, girder, drum and bones; tar gloss and bones much crisper. North has no mouth. Note: junk set in the body is the design of OLD."
+   "notes": "Same body, girder, drum and bones; tar gloss and bones much crisper. North has no mouth. Note: junk set in the body is the design of OLD.",
+   "picture_sha256": "bed8401058baca96b2c49e5ebfed874f4f3f7c94b64d4c1258b5c458a796f1f7"
   },
   {
    "picture": "src/RimMandrake/TheSump/Textures/Things/Pawn/Animal/RM_TarBeast/RM_TarBeast_north.png",
-   "sha256": "09ccf936efd9ecd48e4d63baa9b091324b178b43c168d07ef58bc91a1566a5b3",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same body, girder, drum and bones; tar gloss and bones much crisper. North has no mouth. Note: junk set in the body is the design of OLD."
+   "notes": "Same body, girder, drum and bones; tar gloss and bones much crisper. North has no mouth. Note: junk set in the body is the design of OLD.",
+   "picture_sha256": "09ccf936efd9ecd48e4d63baa9b091324b178b43c168d07ef58bc91a1566a5b3"
   },
   {
    "picture": "src/RimMandrake/TheSump/Textures/Things/Pawn/Animal/RM_TarBeast/RM_TarBeast_south.png",
-   "sha256": "f5627bc807bf33d088867119f0f9ca9c8214ca1c97217b80d52c1f765cd146db",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same body, girder, drum and bones; tar gloss and bones much crisper. North has no mouth. Note: junk set in the body is the design of OLD."
+   "notes": "Same body, girder, drum and bones; tar gloss and bones much crisper. North has no mouth. Note: junk set in the body is the design of OLD.",
+   "picture_sha256": "f5627bc807bf33d088867119f0f9ca9c8214ca1c97217b80d52c1f765cd146db"
   },
   {
    "picture": "src/RimMandrake/WeepingStones/Textures/Things/Pawn/Animal/RM_Gorrask/RM_Gorrask_east.png",
-   "sha256": "12fb6a2e7cbdbddb8cda2cb3d5f823c93dba6a0351b0a3e2cba8d7470fdc385c",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Outline gone, real stone and moss texture, same claws, legs and head. North has no eyes."
+   "notes": "Outline gone, real stone and moss texture, same claws, legs and head. North has no eyes.",
+   "picture_sha256": "12fb6a2e7cbdbddb8cda2cb3d5f823c93dba6a0351b0a3e2cba8d7470fdc385c"
   },
   {
    "picture": "src/RimMandrake/WeepingStones/Textures/Things/Pawn/Animal/RM_Gorrask/RM_Gorrask_north.png",
-   "sha256": "376158d5f929a36b7f06cf8b94199644d5883b001c75d74bf7372047fd575278",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Outline gone, real stone and moss texture, same claws, legs and head. North has no eyes."
+   "notes": "Outline gone, real stone and moss texture, same claws, legs and head. North has no eyes.",
+   "picture_sha256": "376158d5f929a36b7f06cf8b94199644d5883b001c75d74bf7372047fd575278"
   },
   {
    "picture": "src/RimMandrake/WeepingStones/Textures/Things/Pawn/Animal/RM_Gorrask/RM_Gorrask_south.png",
-   "sha256": "e14ae478a544747ed30656df73fdea8751967561cf8c07d04eb1f2eccfc75af5",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Outline gone, real stone and moss texture, same claws, legs and head. North has no eyes."
+   "notes": "Outline gone, real stone and moss texture, same claws, legs and head. North has no eyes.",
+   "picture_sha256": "e14ae478a544747ed30656df73fdea8751967561cf8c07d04eb1f2eccfc75af5"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Zakkeg/Zakkeg_east.png",
-   "sha256": "df43cfa93cbdc303d7262fe4b9f21f7bf0388c453389cc335512dae1105727d9",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same pose and footprint; scales, claws, ridge and fangs are sharp where OLD was a blur. Scales are more regular than the knobbed canon hide, still rough. North has no face."
+   "notes": "Same pose and footprint; scales, claws, ridge and fangs are sharp where OLD was a blur. Scales are more regular than the knobbed canon hide, still rough. North has no face.",
+   "picture_sha256": "df43cfa93cbdc303d7262fe4b9f21f7bf0388c453389cc335512dae1105727d9"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Zakkeg/Zakkeg_north.png",
-   "sha256": "c0e55d78ea616c44c76f4e0343acb5e3ba37101b0b9ab476027eb9d494af28a2",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same pose and footprint; scales, claws, ridge and fangs are sharp where OLD was a blur. Scales are more regular than the knobbed canon hide, still rough. North has no face."
+   "notes": "Same pose and footprint; scales, claws, ridge and fangs are sharp where OLD was a blur. Scales are more regular than the knobbed canon hide, still rough. North has no face.",
+   "picture_sha256": "c0e55d78ea616c44c76f4e0343acb5e3ba37101b0b9ab476027eb9d494af28a2"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Zakkeg/Zakkeg_south.png",
-   "sha256": "56567a5fdf32e54b8f22d5b0860a0b1c8e61c2738c0fe0578ddaa8cd63f17143",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same pose and footprint; scales, claws, ridge and fangs are sharp where OLD was a blur. Scales are more regular than the knobbed canon hide, still rough. North has no face."
+   "notes": "Same pose and footprint; scales, claws, ridge and fangs are sharp where OLD was a blur. Scales are more regular than the knobbed canon hide, still rough. North has no face.",
+   "picture_sha256": "56567a5fdf32e54b8f22d5b0860a0b1c8e61c2738c0fe0578ddaa8cd63f17143"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/RSW_Taozin/RSW_Taozin_east.png",
-   "sha256": "2ff5e6b2ac42a602563fbdc1dee3747c25a52396bc89a9fc21007ce0b41f87b9",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same drawing; pits, plate rims and leg rings are finer. Gain modest at play zoom, plain close up. North has no eyes. Note: 102 px a square at 10 squares."
+   "notes": "Same drawing; pits, plate rims and leg rings are finer. Gain modest at play zoom, plain close up. North has no eyes. Note: 102 px a square at 10 squares.",
+   "picture_sha256": "2ff5e6b2ac42a602563fbdc1dee3747c25a52396bc89a9fc21007ce0b41f87b9"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/RSW_Taozin/RSW_Taozin_north.png",
-   "sha256": "ece448807850cd364b47110797e72ad5372c19cabf043002fa091fe8308d2326",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same drawing; pits, plate rims and leg rings are finer. Gain modest at play zoom, plain close up. North has no eyes. Note: 102 px a square at 10 squares."
+   "notes": "Same drawing; pits, plate rims and leg rings are finer. Gain modest at play zoom, plain close up. North has no eyes. Note: 102 px a square at 10 squares.",
+   "picture_sha256": "ece448807850cd364b47110797e72ad5372c19cabf043002fa091fe8308d2326"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/RSW_Taozin/RSW_Taozin_south.png",
-   "sha256": "87d6b6236b6e8f99adc4049f6ec44a2e463f4074f3dea27c82938a10f4be4ff7",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same drawing; pits, plate rims and leg rings are finer. Gain modest at play zoom, plain close up. North has no eyes. Note: 102 px a square at 10 squares."
+   "notes": "Same drawing; pits, plate rims and leg rings are finer. Gain modest at play zoom, plain close up. North has no eyes. Note: 102 px a square at 10 squares.",
+   "picture_sha256": "87d6b6236b6e8f99adc4049f6ec44a2e463f4074f3dea27c82938a10f4be4ff7"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/RSW_CrimsonOpee/RSW_CrimsonOpee_east.png",
-   "sha256": "e3d3b9ba52d165dc995d376c7da0bb29fa29535630fe3b5cd60d198027be03a7",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Finer original of the same drawing; clean edges where OLD is stepped. The gain is the smallest of the group and modest at play zoom. Notes: a thin dark drawn edge is in OLD too; west is east mirrored with a 3 px offset (0.03 of a square), not visible."
+   "notes": "Finer original of the same drawing; clean edges where OLD is stepped. The gain is the smallest of the group and modest at play zoom. Notes: a thin dark drawn edge is in OLD too; west is east mirrored with a 3 px offset (0.03 of a square), not visible.",
+   "picture_sha256": "e3d3b9ba52d165dc995d376c7da0bb29fa29535630fe3b5cd60d198027be03a7"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/RSW_CrimsonOpee/RSW_CrimsonOpee_north.png",
-   "sha256": "e95dc5c8ff81074b043a3e3e8f844efcc6d0809008eae12047eb2e6077ad94dd",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Finer original of the same drawing; clean edges where OLD is stepped. The gain is the smallest of the group and modest at play zoom. Notes: a thin dark drawn edge is in OLD too; west is east mirrored with a 3 px offset (0.03 of a square), not visible."
+   "notes": "Finer original of the same drawing; clean edges where OLD is stepped. The gain is the smallest of the group and modest at play zoom. Notes: a thin dark drawn edge is in OLD too; west is east mirrored with a 3 px offset (0.03 of a square), not visible.",
+   "picture_sha256": "e95dc5c8ff81074b043a3e3e8f844efcc6d0809008eae12047eb2e6077ad94dd"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/RSW_CrimsonOpee/RSW_CrimsonOpee_south.png",
-   "sha256": "b4a20635b612eac18a1ee3bad1246a037b05e05b47f747e4ab62c92a6ff219fe",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Finer original of the same drawing; clean edges where OLD is stepped. The gain is the smallest of the group and modest at play zoom. Notes: a thin dark drawn edge is in OLD too; west is east mirrored with a 3 px offset (0.03 of a square), not visible."
+   "notes": "Finer original of the same drawing; clean edges where OLD is stepped. The gain is the smallest of the group and modest at play zoom. Notes: a thin dark drawn edge is in OLD too; west is east mirrored with a 3 px offset (0.03 of a square), not visible.",
+   "picture_sha256": "b4a20635b612eac18a1ee3bad1246a037b05e05b47f747e4ab62c92a6ff219fe"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/RSW_CrimsonOpee/RSW_CrimsonOpee_west.png",
-   "sha256": "eb357936c93309fbaf362e4d7ac2a67ba7c0e2cea857a7d39da4f0d5251648b3",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Finer original of the same drawing; clean edges where OLD is stepped. The gain is the smallest of the group and modest at play zoom. Notes: a thin dark drawn edge is in OLD too; west is east mirrored with a 3 px offset (0.03 of a square), not visible."
+   "notes": "Finer original of the same drawing; clean edges where OLD is stepped. The gain is the smallest of the group and modest at play zoom. Notes: a thin dark drawn edge is in OLD too; west is east mirrored with a 3 px offset (0.03 of a square), not visible.",
+   "picture_sha256": "eb357936c93309fbaf362e4d7ac2a67ba7c0e2cea857a7d39da4f0d5251648b3"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dianoga/Dianoga_Swimming_east.png",
-   "sha256": "f6a435001cbf393f7a88d78204671cc321fa31bfd431c04d93445d11a3a118b4",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same animal as the standing Dianoga in colour and skin; sharper suckers and mouth. North shows only the back of the eyestalk, as OLD."
+   "notes": "Same animal as the standing Dianoga in colour and skin; sharper suckers and mouth. North shows only the back of the eyestalk, as OLD.",
+   "picture_sha256": "f6a435001cbf393f7a88d78204671cc321fa31bfd431c04d93445d11a3a118b4"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dianoga/Dianoga_Swimming_north.png",
-   "sha256": "db9d2e532c4fccb6d6a724c47711cdc2376975aa1260248321834284bf2a9ae2",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same animal as the standing Dianoga in colour and skin; sharper suckers and mouth. North shows only the back of the eyestalk, as OLD."
+   "notes": "Same animal as the standing Dianoga in colour and skin; sharper suckers and mouth. North shows only the back of the eyestalk, as OLD.",
+   "picture_sha256": "db9d2e532c4fccb6d6a724c47711cdc2376975aa1260248321834284bf2a9ae2"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dianoga/Dianoga_Swimming_south.png",
-   "sha256": "eab472723bcd6d1b5c3e170ada150f90c8131120536c7a0a8d12bd6d01748839",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same animal as the standing Dianoga in colour and skin; sharper suckers and mouth. North shows only the back of the eyestalk, as OLD."
+   "notes": "Same animal as the standing Dianoga in colour and skin; sharper suckers and mouth. North shows only the back of the eyestalk, as OLD.",
+   "picture_sha256": "eab472723bcd6d1b5c3e170ada150f90c8131120536c7a0a8d12bd6d01748839"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dianoga/Dianoga_east.png",
-   "sha256": "c1cc4fbbea335e90bf2a1e09dbf1b8d2ce90b41200dcf61c8b1881c71b92a907",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same layout; suckers, skin rings and teeth now read. Tentacles slightly fuller. North has no eye and no mouth."
+   "notes": "Same layout; suckers, skin rings and teeth now read. Tentacles slightly fuller. North has no eye and no mouth.",
+   "picture_sha256": "c1cc4fbbea335e90bf2a1e09dbf1b8d2ce90b41200dcf61c8b1881c71b92a907"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dianoga/Dianoga_north.png",
-   "sha256": "e7658a47748f3b1c697b8ae6e27f087ac79d615b61c519e8ed80bf155754990f",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same layout; suckers, skin rings and teeth now read. Tentacles slightly fuller. North has no eye and no mouth."
+   "notes": "Same layout; suckers, skin rings and teeth now read. Tentacles slightly fuller. North has no eye and no mouth.",
+   "picture_sha256": "e7658a47748f3b1c697b8ae6e27f087ac79d615b61c519e8ed80bf155754990f"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dianoga/Dianoga_south.png",
-   "sha256": "dcb9c04b83ea6bbac32e075da23e4e9041175d042ae02f6874db61ce8fca3531",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same layout; suckers, skin rings and teeth now read. Tentacles slightly fuller. North has no eye and no mouth."
+   "notes": "Same layout; suckers, skin rings and teeth now read. Tentacles slightly fuller. North has no eye and no mouth.",
+   "picture_sha256": "dcb9c04b83ea6bbac32e075da23e4e9041175d042ae02f6874db61ce8fca3531"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/JungleRancor/BullRancor_east.png",
-   "sha256": "f0da3bd365391ffbd2f94d3394b223f96992fdc2597217fdce2c1b60ef6abdbf",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same pose and footprint as OLD; plates, spikes and wrinkled skin far crisper. North is a closed rear with no face. Fits JungleRancor."
+   "notes": "Same pose and footprint as OLD; plates, spikes and wrinkled skin far crisper. North is a closed rear with no face. Fits JungleRancor.",
+   "picture_sha256": "f0da3bd365391ffbd2f94d3394b223f96992fdc2597217fdce2c1b60ef6abdbf"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/JungleRancor/BullRancor_north.png",
-   "sha256": "152b7c75871927018af26f75918ec0f17e1a2a8a5146873dce279fb50abbc433",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same pose and footprint as OLD; plates, spikes and wrinkled skin far crisper. North is a closed rear with no face. Fits JungleRancor."
+   "notes": "Same pose and footprint as OLD; plates, spikes and wrinkled skin far crisper. North is a closed rear with no face. Fits JungleRancor.",
+   "picture_sha256": "152b7c75871927018af26f75918ec0f17e1a2a8a5146873dce279fb50abbc433"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/JungleRancor/BullRancor_south.png",
-   "sha256": "5f12b2cb62851b6aca341c7e3e408131420f6e9557b4ffb0f91be63f41d04033",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same pose and footprint as OLD; plates, spikes and wrinkled skin far crisper. North is a closed rear with no face. Fits JungleRancor."
+   "notes": "Same pose and footprint as OLD; plates, spikes and wrinkled skin far crisper. North is a closed rear with no face. Fits JungleRancor.",
+   "picture_sha256": "5f12b2cb62851b6aca341c7e3e408131420f6e9557b4ffb0f91be63f41d04033"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/JungleRancor/JungleRancor_east.png",
-   "sha256": "08ba3d139881d3548e9bd4c0a9085ec0a5322ad2321eb1fe7870a59b08daf0d5",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same design and footprint; bands, spikes and throat folds are sharp where OLD was soft. North has no face."
+   "notes": "Same design and footprint; bands, spikes and throat folds are sharp where OLD was soft. North has no face.",
+   "picture_sha256": "08ba3d139881d3548e9bd4c0a9085ec0a5322ad2321eb1fe7870a59b08daf0d5"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/JungleRancor/JungleRancor_north.png",
-   "sha256": "08cbdf9c8d1eb183c9c2744c3c040b155e8aaa02cea4330a74ec4766f6b0fa9a",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same design and footprint; bands, spikes and throat folds are sharp where OLD was soft. North has no face."
+   "notes": "Same design and footprint; bands, spikes and throat folds are sharp where OLD was soft. North has no face.",
+   "picture_sha256": "08cbdf9c8d1eb183c9c2744c3c040b155e8aaa02cea4330a74ec4766f6b0fa9a"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/JungleRancor/JungleRancor_south.png",
-   "sha256": "1ce0e06ec1ac052070efd031ea85156f6fc08bd4434b5bd8cf49f6171f3e06a4",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same design and footprint; bands, spikes and throat folds are sharp where OLD was soft. North has no face."
+   "notes": "Same design and footprint; bands, spikes and throat folds are sharp where OLD was soft. North has no face.",
+   "picture_sha256": "1ce0e06ec1ac052070efd031ea85156f6fc08bd4434b5bd8cf49f6171f3e06a4"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Thranta/Thranta_Flying_1_east.png",
-   "sha256": "f20a2adde43a3c98438b4d83e56b6679b37266897915f4c9710a71e6de375177",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills."
+   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills.",
+   "picture_sha256": "f20a2adde43a3c98438b4d83e56b6679b37266897915f4c9710a71e6de375177"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Thranta/Thranta_Flying_1_north.png",
-   "sha256": "ac9a91ffffa8054548a3d31fa4844627637fb3cacadfe6dd8eceddef10c8483a",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills."
+   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills.",
+   "picture_sha256": "ac9a91ffffa8054548a3d31fa4844627637fb3cacadfe6dd8eceddef10c8483a"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Thranta/Thranta_Flying_1_south.png",
-   "sha256": "145a2239bb971b2ec7361aa2ee8ba398837bff679ae35cf635d21743fb5212e8",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills."
+   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills.",
+   "picture_sha256": "145a2239bb971b2ec7361aa2ee8ba398837bff679ae35cf635d21743fb5212e8"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Thranta/Thranta_Flying_2_east.png",
-   "sha256": "8465b6c90224876de2a032e2600f4fee3f4874180b355cbcafc018f823f4bdad",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills."
+   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills.",
+   "picture_sha256": "8465b6c90224876de2a032e2600f4fee3f4874180b355cbcafc018f823f4bdad"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Thranta/Thranta_Flying_2_north.png",
-   "sha256": "c12bca946ed58ae3f182532416eac111e9d97f9652eef23c66e916528ccb9975",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills."
+   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills.",
+   "picture_sha256": "c12bca946ed58ae3f182532416eac111e9d97f9652eef23c66e916528ccb9975"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Thranta/Thranta_Flying_2_south.png",
-   "sha256": "c78853c8c620538eb33adcfd0da2324c46e1a2a76c3db82c625e289b56afb729",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills."
+   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills.",
+   "picture_sha256": "c78853c8c620538eb33adcfd0da2324c46e1a2a76c3db82c625e289b56afb729"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Thranta/Thranta_Flying_3_east.png",
-   "sha256": "1e35d9676860945a168685b88cdce2f329362dff84c6be3e26243b5c320dac11",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills."
+   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills.",
+   "picture_sha256": "1e35d9676860945a168685b88cdce2f329362dff84c6be3e26243b5c320dac11"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Thranta/Thranta_Flying_3_north.png",
-   "sha256": "48122023fd84aef32da36350efd1d7425cee6a5276f6c7be9bfd68594addffc8",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills."
+   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills.",
+   "picture_sha256": "48122023fd84aef32da36350efd1d7425cee6a5276f6c7be9bfd68594addffc8"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Thranta/Thranta_Flying_3_south.png",
-   "sha256": "3714b708d0ab2fe5ba3bd92e9981fc1aefe645877ae179d663615ba255afef7d",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills."
+   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills.",
+   "picture_sha256": "3714b708d0ab2fe5ba3bd92e9981fc1aefe645877ae179d663615ba255afef7d"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Thranta/Thranta_Flying_4_east.png",
-   "sha256": "8465b6c90224876de2a032e2600f4fee3f4874180b355cbcafc018f823f4bdad",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills."
+   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills.",
+   "picture_sha256": "8465b6c90224876de2a032e2600f4fee3f4874180b355cbcafc018f823f4bdad"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Thranta/Thranta_Flying_4_north.png",
-   "sha256": "c12bca946ed58ae3f182532416eac111e9d97f9652eef23c66e916528ccb9975",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills."
+   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills.",
+   "picture_sha256": "c12bca946ed58ae3f182532416eac111e9d97f9652eef23c66e916528ccb9975"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Thranta/Thranta_Flying_4_south.png",
-   "sha256": "c78853c8c620538eb33adcfd0da2324c46e1a2a76c3db82c625e289b56afb729",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills."
+   "notes": "The flyer is now the grounded animal in place of an outlined donor cartoon. Frames looked at one at a time and measured: head and body pixels stay still, no wing lies on the body, wing roots are closed, no specks; frames 2 and 4 are equal by design. Note: the beat is moderate (south wings stay above the body). Smoothness in motion could not be seen from stills.",
+   "picture_sha256": "c78853c8c620538eb33adcfd0da2324c46e1a2a76c3db82c625e289b56afb729"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Thranta/Thranta_east.png",
-   "sha256": "f6eb9e07294538a7fdd390c859a3b26b5238cae392b1472682782b6bf28d2c52",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same animal; scale pattern and wing folds are clear, dark outline softened to a thin rim. North has no face."
+   "notes": "Same animal; scale pattern and wing folds are clear, dark outline softened to a thin rim. North has no face.",
+   "picture_sha256": "f6eb9e07294538a7fdd390c859a3b26b5238cae392b1472682782b6bf28d2c52"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Thranta/Thranta_north.png",
-   "sha256": "bc49241d58f4d83807e46b3402d6d1990fa975ba3ea1664ae9ed65dc350d059a",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same animal; scale pattern and wing folds are clear, dark outline softened to a thin rim. North has no face."
+   "notes": "Same animal; scale pattern and wing folds are clear, dark outline softened to a thin rim. North has no face.",
+   "picture_sha256": "bc49241d58f4d83807e46b3402d6d1990fa975ba3ea1664ae9ed65dc350d059a"
   },
   {
    "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Thranta/Thranta_south.png",
-   "sha256": "c764d5b992ca2dfc2c1c2b4a613200f4fbe2295304d42ddcd3a969645ab0f366",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Same animal; scale pattern and wing folds are clear, dark outline softened to a thin rim. North has no face."
+   "notes": "Same animal; scale pattern and wing folds are clear, dark outline softened to a thin rim. North has no face.",
+   "picture_sha256": "c764d5b992ca2dfc2c1c2b4a613200f4fbe2295304d42ddcd3a969645ab0f366"
   },
   {
    "picture": "src/RimUtinni/UtinniPatches/Textures/RimUtinni/UtinniPatches/NightHorrors/Bulwark/Bulwark_east.png",
-   "sha256": "96fffdcb98bf8dd3148adb98f3d9da94b45b762d96994902d663d3168b99b0d2",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Painterly grey stone-hide in place of a flat cartoon with thick black outlines; same legs, tail, head plate and round toothed mouth, natural proportions, same ground row. North has no mouth. Note: it stands shorter than the stretched OLD; 1024 px is 102 px a square at 10 squares (D2 wants 128). I did not see it tinted in game."
+   "notes": "Painterly grey stone-hide in place of a flat cartoon with thick black outlines; same legs, tail, head plate and round toothed mouth, natural proportions, same ground row. North has no mouth. Note: it stands shorter than the stretched OLD; 1024 px is 102 px a square at 10 squares (D2 wants 128). I did not see it tinted in game.",
+   "picture_sha256": "96fffdcb98bf8dd3148adb98f3d9da94b45b762d96994902d663d3168b99b0d2"
   },
   {
    "picture": "src/RimUtinni/UtinniPatches/Textures/RimUtinni/UtinniPatches/NightHorrors/Bulwark/Bulwark_north.png",
-   "sha256": "c4f2ac71489d83d29f653969f4a4f01deb5ea82815ada0847b00a46e3b727120",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Painterly grey stone-hide in place of a flat cartoon with thick black outlines; same legs, tail, head plate and round toothed mouth, natural proportions, same ground row. North has no mouth. Note: it stands shorter than the stretched OLD; 1024 px is 102 px a square at 10 squares (D2 wants 128). I did not see it tinted in game."
+   "notes": "Painterly grey stone-hide in place of a flat cartoon with thick black outlines; same legs, tail, head plate and round toothed mouth, natural proportions, same ground row. North has no mouth. Note: it stands shorter than the stretched OLD; 1024 px is 102 px a square at 10 squares (D2 wants 128). I did not see it tinted in game.",
+   "picture_sha256": "c4f2ac71489d83d29f653969f4a4f01deb5ea82815ada0847b00a46e3b727120"
   },
   {
    "picture": "src/RimUtinni/UtinniPatches/Textures/RimUtinni/UtinniPatches/NightHorrors/Bulwark/Bulwark_south.png",
-   "sha256": "b0447be8df8fd341937208477cebf7730420ae97e7bdef3eab44cac158fd3d34",
    "verdict": "KEEP",
    "plainly_better": true,
-   "notes": "Painterly grey stone-hide in place of a flat cartoon with thick black outlines; same legs, tail, head plate and round toothed mouth, natural proportions, same ground row. North has no mouth. Note: it stands shorter than the stretched OLD; 1024 px is 102 px a square at 10 squares (D2 wants 128). I did not see it tinted in game."
+   "notes": "Painterly grey stone-hide in place of a flat cartoon with thick black outlines; same legs, tail, head plate and round toothed mouth, natural proportions, same ground row. North has no mouth. Note: it stands shorter than the stretched OLD; 1024 px is 102 px a square at 10 squares (D2 wants 128). I did not see it tinted in game.",
+   "picture_sha256": "b0447be8df8fd341937208477cebf7730420ae97e7bdef3eab44cac158fd3d34"
   }
  ],
- "proposals": []
+ "proposals": [],
+ "judge": "claude-opus-5-6"
 }
