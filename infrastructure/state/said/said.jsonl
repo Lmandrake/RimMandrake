@@ -3845,3 +3845,4 @@
 {"at": "2027-01-01T16:47:36Z", "by": "BENCH", "eid": "S20270101T164730Z-d9bb-a", "ev": "answered", "key": "S20270101T164730Z-d9bb", "why": ""}
 {"at": "2027-01-01T16:59:44Z", "eid": "S20270101T165944Z-19fd", "ev": "said", "host": "Archmagi", "key": "S20270101T165944Z-19fd", "session": "b6faa18a-22de-4a58-a8f2-8818f4fecd71", "source": "typed", "words": "Please reload this walk for me, I accidentally moved time and now the Jawa I need to look at are gone at station S7"}
 {"at": "2027-01-01T17:00:50Z", "by": "BENCH", "eid": "S20270101T165944Z-19fd-a", "ev": "answered", "key": "S20270101T165944Z-19fd", "why": ""}
+{"at": "2027-01-01T17:04:17Z", "eid": "S20270101T170417Z-a3fa", "ev": "said", "host": "Archmagi", "key": "S20270101T170417Z-a3fa", "session": "b6faa18a-22de-4a58-a8f2-8818f4fecd71", "source": "typed", "words": "[Image #1] There are shading issues with the Jawa. There's a square component that shows on the sunlit side beneath the Jawa."}
