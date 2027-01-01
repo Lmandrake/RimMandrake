@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""selftest_painted_planet.py - a walk list that lacks the planet is red, and the program that puts it there leaves every other list alone. Offline: the
+mod is built once from HEAD of this clone into a folder of this test; the lists and the game folder are made up. Each check names what he would see."""
+import contextlib
+import gzip
+import io
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+sys.path[:0] = [HERE, os.path.join(HERE, "maptable")]
+import painted_planet as PP  # noqa: E402
+import worldgeom  # noqa: E402
+
+WALK = ["brrainz.harmony", "ludeon.rimworld", "ludeon.rimworld.odyssey", "brrainz.rimbridgeserver", "mandrake.rm.flowworks", "mandrake.rm.bluedesert"]
+fails = []
+
+
+def check(name, ok, detail=""):
+    print(("ok   " if ok else "FAIL ") + name + ("" if ok else "  %s" % (detail,)))
+    if not ok:
+        fails.append(name)
+
+
+def listing(path, ids):
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("<ModsConfigData>\n  <version>1.7</version>\n  <activeMods>%s\n  </activeMods>\n  <knownExpansions>\n    <li>ludeon.rimworld.odyssey</li>\n"
+                "  </knownExpansions>\n</ModsConfigData>\n" % "".join("\n    <li>%s</li>" % i for i in ids))
+    return path
+
+
+def run(*args, **env):
+    """-> (exit, all that it said)"""
+    out, was = io.StringIO(), dict(os.environ)
+    os.environ.pop("RM_PAINTED_PLANET", None)
+    os.environ.update(env)
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            rc = PP.main([*args, "--repo", REPO, "--ref", "HEAD"])
+    finally:
+        os.environ.clear()
+        os.environ.update(was)
+    return rc, out.getvalue()
+
+
+def raw(path):
+    with open(path, "rb") as f:
+        return f.read()
+
+
+def times(folder):
+    return {os.path.join(d, f): os.stat(os.path.join(d, f)).st_mtime_ns for d, _, fs in os.walk(folder) for f in fs}
+
+
+def lists(t):
+    mods = os.path.join(t, "Mods")
+    os.makedirs(mods)
+    cfg = listing(os.path.join(t, "walk.xml"), WALK)
+    rc, said = run("check", cfg)
+    check("a walk list with no planet is red: he would see a planet with other names", rc == 1, (rc, said))
+    rc, said = run("install", mods, cfg)
+    ids = PP.active(cfg)[2]
+    check("the install names the planet in the walk list", rc == 0 and ids.count(PP.PID) == 1, (rc, said, ids))
+    check("the walk list is then green", run("check", cfg)[0] == 0)
+    check("the planet stands behind the game and in front of our first mod, so the run's own biome wins",
+          [i for i in ids if i != PP.PID] == WALK and ids.index(PP.PID) == WALK.index("mandrake.rm.flowworks"), ids)
+    home = os.path.join(mods, PP.FOLDER)
+    check("the game folder holds the mod", all(os.path.isfile(os.path.join(home, *p)) for p in (("About", "About.xml"), ("Planet", "planet.txt"), ("kit.json",))), said)
+    was, text = times(home), raw(cfg)
+    rc, said = run("install", mods, cfg)
+    check("with nothing new a second start copies nothing and writes no list", rc == 0 and times(home) == was and raw(cfg) == text, said)
+    os.remove(os.path.join(home, "Planet", "planet.txt"))
+    with open(os.path.join(home, "kit.json"), "w", encoding="utf-8") as f:
+        f.write("{}")                       # as an older build of main left it
+    check("the start of a walk whose list names the planet brings an older one up to date",
+          run("refresh", mods, cfg)[0] == 0 and raw(cfg) == text and os.path.isfile(os.path.join(home, "Planet", "planet.txt")))
+
+    other = os.path.join(t, "Other")
+    os.makedirs(other)
+    old = listing(os.path.join(t, "old.xml"), WALK)
+    text = raw(old)
+    check("the start of an old walk leaves its list and its game alone", run("refresh", other, old)[0] == 0 and raw(old) == text and not os.listdir(other))
+    check("RM_PAINTED_PLANET=0 leaves the list alone", run("install", other, old, RM_PAINTED_PLANET="0")[0] == 0 and raw(old) == text and not os.listdir(other))
+    whole = listing(os.path.join(t, "whole.xml"), WALK[:4] + [PP.WHOLE])
+    text = raw(whole)
+    check("a list with Baroque Biomes shows the planet and is left alone", run("install", other, whole)[0] == 0 and raw(whole) == text and not os.listdir(other) and run("check", whole)[0] == 0)
+    bare = listing(os.path.join(t, "bare.xml"), WALK[1:])
+    text = raw(bare)
+    rc, said = run("install", other, bare)
+    check("a list that cannot hold the planet stays as it was, and the reason is said", rc == 3 and raw(bare) == text and "Harmony" in said, (rc, said))
+    rc, said = run("check", os.path.join(t, "none.xml"))
+    check("a list that cannot be read is no finding about the list", rc == 3 and "COULD NOT LOOK" in said, (rc, said))
+    return home
+
+
+def made(home):
+    with open(os.path.join(home, "Planet", "planet.txt"), encoding="utf-8") as f:
+        rows = [line.rstrip("\n").split("|") for line in f]
+    tiles = [r for r in rows if r[0] == "tile"]
+    check("the planet has every tile once, in order", [int(r[1]) for r in tiles] == list(range(21872)), len(tiles))
+    check("it has lands, towns, peoples and asteroids", {"region", "town", "people", "rock"} <= {r[0] for r in rows})
+    defs = [e for d, _, fs in os.walk(os.path.join(home, "Defs")) for f in fs if f.endswith(".xml") for e in ET.parse(os.path.join(d, f)).getroot()]
+    have = {(e.tag, e.findtext("defName")) for e in defs}
+    stands = {("BiomeDef", r[2]) for r in tiles} | {("TileMutatorDef", m) for r in tiles for m in r[12].split(";") if m} | {("LandmarkDef", r[13].split(":")[0]) for r in tiles if r[13]}
+    stands |= {("FactionDef", r[1]) for r in rows if r[0] == "people"}
+    lost = sorted(s for s in stands if PP.OURS.match(s[1]) and s not in have)
+    check("each def of ours that stands on the planet comes with the mod", not lost, lost[:5])
+    foreign = {c for e in defs if (e.tag, e.findtext("defName")) in stands for x in e.iter() for c in [x.get("Class"), x.text if re.search("Class$", x.tag) else None]
+               if c and "." in c.strip() and not c.startswith("RimMandrake.Biomes.")}
+    check("no def asks for the code of a mod that is not in the list", not foreign, foreign)
+    folk = [e for e in defs if e.tag == "FactionDef"]
+    check("each people has a leader to choose and sends no raid", folk and all(e.find("fixedLeaderKinds/li") is not None and e.findtext("canStageAttacks") == "false"
+                                                                            and {k.text for k in e.iter("kindDef")} == {"Settlement"} for e in folk))
+
+
+def strange():
+    """A planet painted with a biome that no dump names: a refusal, and never a map with desert in its place."""
+    main = PP.Main(REPO, "HEAD")
+    text = main.read(PP.planet_save(main)).decode("utf-8")
+    names = {"biomes": set(), "rivers": set(), "roads": set(), "mutators": set()}
+    for p in main.blob:
+        if re.match(r"^world/map_table/[^/]+/states\.txt\.gz$", p):
+            for k, v in PP.names_of(gzip.decompress(main.read(p)).decode("utf-8").splitlines()).items():
+                names.setdefault(k, set()).update(v)
+    names["biomes"] -= {"RM_Stillsand"}
+    geom = worldgeom.Geometry(21872)
+    try:
+        PP.planet_lines(text, names, lambda t: [int(x) for x in geom.neighbours(t)])
+        check("a biome of the planet that no dump names is refused", False, "no refusal")
+    except PP.Refused as e:
+        check("a biome of the planet that no dump names is refused", "no list of its tiles names" in str(e), e)
+
+
+def newest():
+    """The save that he sees is the newest world save of this repo. On 2026-12-31 a newer one lay beside it for three hours, and canon.yml named the older."""
+    r = subprocess.run(["git", "-C", REPO, "log", "--diff-filter=A", "--format=", "--name-only", "--", "world/ASHKARR_*.rws"], capture_output=True, text=True)
+    saves = [x for x in r.stdout.split("\n") if x and "_SMALL" not in x and os.path.exists(os.path.join(REPO, x))]
+    if r.returncode or not saves:
+        print("UNMEASURED: git names no world save of this clone: %s" % r.stderr.strip()[-200:])
+        return
+    named = PP.planet_save(PP.Main(REPO, "HEAD"))
+    check("canon.yml (planet.start_savegame) names the newest world save", named == saves[0], "it names %s, the newest is %s: name it, or keep the new file out of world/" % (named, saves[0]))
+
+
+def main():
+    with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR")) as t:
+        os.environ["RM_PAINTED_PLANET_STORE"] = os.path.join(t, "store")
+        made(lists(t))
+    strange()
+    newest()
+    print("%d failed" % len(fails) if fails else "all passed")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

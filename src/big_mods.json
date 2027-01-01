@@ -314,6 +314,7 @@
     {"folder": "RimMandrake/NullTexTrace", "name": "Null texture trace"},
     {"folder": "RimMandrake/RimDefDump", "name": "Def dump"},
     {"folder": "RimMandrake/PlanetPresetPrime", "name": "Planet Preset Prime"},
+    {"folder": "RimMandrake/PaintedPlanet", "name": "Painted Planet"},
     {"folder": "RimUtinni/BirthHatchDemo", "name": "Birth and hatch demo"}
   ]
 }

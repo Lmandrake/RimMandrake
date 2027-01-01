@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Painted Planet (local)</name>
+  <packageId>mandrake.rm.paintedplanet</packageId>
+  <author>mandrake</author>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>For development only. It never ships.
+
+A game that starts as a debug colony stands on a random planet. With this mod it stands on Ash'karr: each tile, road, river, landmark, name, settlement and asteroid of the planet on main, drawn as Baroque Biomes draws it. A small mod list shows the world map of the campaign with this mod, without the biomes themselves.
+
+The folder is built by a program (src/RimMandrake/Utils/painted_planet.py) from the planet and the world map code on origin/main. It loads before our other mods, so that a biome in the list keeps its own build.</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld</li>
+    <li>Ludeon.RimWorld.Royalty</li>
+    <li>Ludeon.RimWorld.Ideology</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+    <li>Ludeon.RimWorld.Anomaly</li>
+    <li>Ludeon.RimWorld.Odyssey</li>
+  </loadAfter>
+  <incompatibleWith>
+    <li>mandrake.rm.biomes</li>
+  </incompatibleWith>
+</ModMetaData>

@@ -51,7 +51,7 @@ import record as R                                                              
 REPO = os.path.abspath(os.path.join(P.UTILS, "..", "..", ".."))
 LISTS = os.path.join(REPO, "world", "map_table")
 TOUR = os.path.join(REPO, "design", "specs", "2026-12-28-map-table", "tour.json")
-WORLD_SAVE = "ASHKARR_NAMES_SMALL_2026-12-31"
+WORLD_SAVE = "ASHKARR_KILN_SMALL_2026-12-31"
 NEAR, GLOBE = 200, 1100
 SHOWN = 12                                       # faults and tiles printed before "and N more"
 LAND_S = 3600                                    # danger: a push that hangs holds the sitting. A landing of a data file takes under 5 min

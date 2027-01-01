@@ -1,7 +1,7 @@
 # The canonical savegames
 
 **The canonical start, what tools load by default:
-`ASHKARR_NAMES_2026-12-31.rws`**, the value of `planet.start_savegame` in
+`ASHKARR_KILN_2026-12-31.rws`**, the value of `planet.start_savegame` in
 `infrastructure/state/canon.yml` (since 2026-11-26: R3 with its biome layer re-stamped, `BIG_REPAINT_FINISH_ONCE_AND_FOR_ALL`;
 R3 itself was the start by owner card 2026-10-25, last section below). This doc's frozen
 block is the owner's 09-12 record, a different file, which is no longer `planet.start_savegame`.
@@ -15,6 +15,8 @@ When a new save becomes canonical, add its name here and run `python3 src/RimMan
 Do not write the `.rws` name of a test save in this document. Rules: `design/specs/2026-11-23-canonical-save-guard/boundary.md`.
 
 ```guard
+ASHKARR_KILN_2026-12-31
+ASHKARR_KILN_SMALL_2026-12-31
 ASHKARR_NAMES_2026-12-31
 ASHKARR_NAMES_SMALL_2026-12-31
 ASHKARR_DEV_START_2026-10-21_REPAINT
@@ -72,9 +74,11 @@ in `Saves/_cleanup_archive_2026-09-14/` (measured 2026-10-15), never loaded as c
 
 ## Which save is current — the repaint, 2026-11-26
 
-**Current world save: `Saves\ASHKARR_NAMES_2026-12-31.rws`** (13,165,519 bytes, sha256 `8720a64e7558ea0b…`, written 2026-12-31 12:54 PST; repo copy in `world/`; small-list twin `ASHKARR_NAMES_SMALL_2026-12-31.rws`). His word, 2026-12-31: "Please modify the map directly, right now, save it, and push."
+**Current world save: `Saves\ASHKARR_KILN_2026-12-31.rws`** (13,165,293 bytes, sha256 `1616ba354fbbf7ee…`; repo copy in `world/`; small-list twin `ASHKARR_KILN_SMALL_2026-12-31.rws`): the save before it with the Kiln and its sign. `infrastructure/state/canon.yml` names it, and each new debug colony of a walk gets this planet from there (`design/specs/2026-12-31-planet-in-every-walk/boundary.md`).
 
-**The save before it: `Saves\ASHKARR_DEV_START_2026-10-21_REPAINT.rws`** (13,496,280 bytes, sha256 `b0c4267321fc42c3…`,
+**The save before it: `Saves\ASHKARR_NAMES_2026-12-31.rws`** (13,165,519 bytes, sha256 `8720a64e7558ea0b…`, written 2026-12-31 12:54 PST; repo copy in `world/`; small-list twin `ASHKARR_NAMES_SMALL_2026-12-31.rws`). His word, 2026-12-31: "Please modify the map directly, right now, save it, and push."
+
+**The save before those: `Saves\ASHKARR_DEV_START_2026-10-21_REPAINT.rws`** (13,496,280 bytes, sha256 `b0c4267321fc42c3…`,
 written 2026-12-05 22:45 PST on ArchBig; repo copy `world/ASHKARR_DEV_START_2026-10-21_REPAINT.rws`, byte-identical).
 On 2026-12-05 the one empty `<li Class="VREArchon.GameComponent_TranscendentPawns">` game component (9 lines, 331 bytes;
 empty `innerList` and `listOfPawnsThatDied`) was stripped offline, on the Conductor's decision on

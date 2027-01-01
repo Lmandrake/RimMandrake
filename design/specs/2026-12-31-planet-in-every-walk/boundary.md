@@ -1,0 +1,65 @@
+# Boundary for the painted planet in every walk: the world key shows Ash'karr, in each game that he is in
+
+Design Version 0.1.0.
+
+Code: `src/RimMandrake/Utils/painted_planet.py` (builds the mod from main, puts it into a game and a list), `src/RimMandrake/PaintedPlanet/`
+(the mod: `Source/PaintedPlanet.cs` puts the planet into a debug game, `Source/PlanetFile.cs` reads the planet).
+The step in HanSolo: `harness/painted_planet.sh`, called by `harness/huge_things.sh` at each deploy of each run, and by the start of a walk.
+Selftest: `python3 src/RimMandrake/Utils/selftest_painted_planet.py`; in HanSolo `python3 harness/selftest_painted_planet.py`.
+Live proof: `python3 src/RimMandrake/PaintedPlanet/prove_painted_planet_live.py` (it needs a game that the caller holds, in a debug colony made with the mod).
+
+The user, 2026-12-31: "Can I ask you simply to push the currently best worldmap to main so I could review it in any future game I happen to be in?
+We need to skip all this "preparing a walk for you" waiting. I notice Asteroids: look. Can I just do that in any future game please?"
+
+## What was wrong
+
+- The map was on main, and no walk could show it. Each walk save of HanSolo starts as a debug colony, and the game gives a debug colony a random
+  planet of 119,904 tiles. All 45 newest saves of the two Archmagi games were read on 2026-12-31: only the saves named ASHKARR stood on Ash'karr.
+- The walk lists are small. They do not load Baroque Biomes, which draws the world map.
+
+## Why Baroque Biomes is not put into the walk lists
+
+- It holds main's build of each biome. A walk shows him a new build of one biome. Both in one list would put main's older biome, or its older code,
+  under the biome that he is there to judge.
+- It is 1.3 GB. The mod here is about 180 MB on the disk, and its big pictures load only when the world map opens.
+
+## What a person sees
+
+- The world key shows Ash'karr as Baroque Biomes draws it: the look from orbit, the signs of the marked places, the names of lands and seas, the
+  towns, the line of asteroids, the sun that stands still.
+- The map of the walk stands on Ash'karr. Where the list brings a biome of the planet, `make_site.py` finds its place on that biome's own land.
+- A tile text, a landmark and a settlement read as in the campaign. A land whose mod is not in the list is a bare plain of sand under a clear sky, if
+  somebody settles there.
+
+## How it works
+
+- `painted_planet.py` reads one git ref (`origin/main`) and never a working tree. The planet is the save that `planet.start_savegame` of
+  `infrastructure/state/canon.yml` names. So a new map arrives in the next game that starts when main holds it, with no act by anybody.
+- It copies the world map's code, shaders, pictures and looks as they are. For the biomes, mutators, landmarks and peoples that stand on the planet it
+  writes bare defs: the words, the picture and the world map's fields, with no plant, animal, raid, caravan or code of their mods.
+- The mod stands in front of our first mod in the list. A def of a later mod wins, so a run's own biome, people or mutator is the real one.
+- The mod is kept by the hash of the files that it is made of. With nothing new on main a start builds nothing and copies nothing.
+- In a debug game the mod sets the size of the globe (coverage 1, 7 subdivisions, 21,872 tiles), then writes each tile, road, river, landmark, name,
+  town and asteroid before the game counts its paths.
+- The save holds the hash of its planet. When a game is loaded with a newer planet in the mod, the planet is brought up to date; a tile on which the
+  player or a quest has something stays as it was, and the asteroids stay where they were.
+
+## Promises
+
+- No other game changes. A world that this mod did not make has no mark, and nothing is written into it. Walk saves from before stay as they are.
+- No list that loads Baroque Biomes gets the mod.
+- `canon.yml` names the newest world save of the repo: a new one that lands beside it, unnamed, turns the selftest red at `./publish`.
+- A build that fails puts nothing into the game or the list, says why, and does not stop the deploy of a run.
+- A walk list for him that does not show the planet is red: `painted_planet.py check <ModsConfig.xml>` ends 1, and a start of a walk says it.
+- It never ships: `src/big_mods.json`, `never_shipped`.
+
+## The switch
+
+`RM_PAINTED_PLANET=0` in the environment of a deploy leaves the list as it was: a run whose test needs a random planet sets it.
+
+## If it breaks
+
+- He presses the world key and sees a planet with other names: the list lacks the mod. Look at the lines `painted_planet:` of the deploy and run `check`.
+- The log says `[Painted Planet] off` or `could not be put in`: the cause stands in the same line.
+- `the planet holds ... def(s) that no list of its tiles names`: a new save holds a def that no dump in `world/map_table/` names. Dump the planet with
+  the Map Table.

@@ -23,7 +23,7 @@ sys.path[:0] = [HERE, os.path.dirname(HERE)]
 import carry  # noqa: E402
 import planet as P  # noqa: E402
 import record  # noqa: E402
-from save_donor_rewrite import assign_short_hashes  # noqa: E402
+from short_hash import assign_short_hashes  # noqa: E402
 
 CAN = {"rivers", "roads", "mutators", "dist", "landmark", "region"}
 

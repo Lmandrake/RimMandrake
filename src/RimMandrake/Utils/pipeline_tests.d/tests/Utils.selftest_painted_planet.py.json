@@ -1,0 +1,17 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_painted_planet.py",
+  "seconds": 8,
+  "inputs": [
+    "infrastructure/state/canon.yml",
+    "src/RimMandrake/PaintedPlanet/labels_of_other_mods.json",
+    "src/RimMandrake/Utils/biomes_compose.py",
+    "src/RimMandrake/Utils/every_list_mods.py",
+    "src/RimMandrake/Utils/maptable/carry.py",
+    "src/RimMandrake/Utils/maptable/offline.py",
+    "src/RimMandrake/Utils/maptable/planet.py",
+    "src/RimMandrake/Utils/painted_planet.py",
+    "src/RimMandrake/Utils/short_hash.py",
+    "src/RimMandrake/Utils/worldgeom.py",
+    "world/ASHKARR_*.rws"
+  ]
+}

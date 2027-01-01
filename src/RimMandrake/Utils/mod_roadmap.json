@@ -202,5 +202,5 @@
    ["Garments", "Star Wars clothes.", "Looks", "", "", ["Garments"]]
   ]}
  ],
- "not_scheduled": {"title": "Patches and test tools", "sub": "Kept working, never scheduled as mods of their own.", "folders": ["MandrakePatches", "StarWarsPatches", "UtinniPatches", "KotORBandolierNorthFix", "HugeThingsTestRaces", "ModernFittingsCandidates", "LoadTracer", "NullTexTrace", "RimDefDump", "PlanetPresetPrime", "BirthHatchDemo"]}
+ "not_scheduled": {"title": "Patches and test tools", "sub": "Kept working, never scheduled as mods of their own.", "folders": ["MandrakePatches", "StarWarsPatches", "UtinniPatches", "KotORBandolierNorthFix", "HugeThingsTestRaces", "ModernFittingsCandidates", "LoadTracer", "NullTexTrace", "RimDefDump", "PlanetPresetPrime", "PaintedPlanet", "BirthHatchDemo"]}
 }

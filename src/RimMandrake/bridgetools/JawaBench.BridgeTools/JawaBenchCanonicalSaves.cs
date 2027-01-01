@@ -9,6 +9,8 @@ namespace JawaBench.BridgeTools
             "ASHKARR_DEV_START_2026-10-20",
             "ASHKARR_DEV_START_2026-10-20_PARITY_QUIET_R3",
             "ASHKARR_DEV_START_2026-10-21_REPAINT",
+            "ASHKARR_KILN_2026-12-31",
+            "ASHKARR_KILN_SMALL_2026-12-31",
             "ASHKARR_NAMES_2026-12-31",
             "ASHKARR_NAMES_SMALL_2026-12-31",
             "CANONICAL_ASHKARR_2026-09-09",
