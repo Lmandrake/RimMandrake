@@ -123,7 +123,7 @@ def apply_run(base: Path, roots: Path) -> dict:
 def run_root_is_swept(base: Path):
     runs = base / "seat-tmp" / "runs"
     (runs / "pid-999999999-1-dead").mkdir(parents=True)
-    other = base / "other"
+    other = base / "seat"  # a string prefix of seat-tmp: a containment check by characters would sweep through it
     other.mkdir()
     # a dead pid's pin goes with no grace wait: it shows that the sweep removed something, not only that it was called
     pin = runs / ".reaping-999999999-gone"
