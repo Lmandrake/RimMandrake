@@ -63,6 +63,7 @@
 {"line": ""}
 {"id": "biome_wastes:picked-conductor-2026-12-23-builders", "mark": "DELEGATED", "says": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, war salvage that nobody has stripped, and whatever each storm turned up. [VISIT:40]", "about": [], "date": "2026-12-23", "his": []}
 {"id": "biome_wastes:design-warcasket-sarcophagi-sloghog-sootgrazer-bezoars", "mark": "PROPOSED", "says": "PROPOSED (the design): warcasket sarcophagi and what is in them; a sloghog or a sootgrazer with its bezoars and soot bricks; salt, glass and brine minerals; a tamed gripper, which never steals from its own crew; a kroffa for clean milk and a frethik for the galley; and the dose that each of the crew carries away, which leaving stops and does not cure. [DESIGN:354-362]", "about": ["bezoars and soot bricks"], "date": "", "his": []}
+{"id": "biome_wastes:ship-atmospheric-shield-stops-lies-round", "mark": "RULED", "says": "What the ship's Atmospheric Shield stops lies round the ship in a ring, as \"Goods and trouble\": fertile ash in the Pyrelands, salt on the salt pans, radioactive dust in the Wastes. The Jawas sweep it up and sell it, and the sweeping is work. (Card of 2027-01-01) [ANSWERSA:7]", "about": ["the Atmospheric Shield", "Jawa", "the Pyrelands", "the Wastes"], "date": "", "his": []}
 {"line": ""}
 {"line": "## What he switched off, and what stays"}
 {"line": ""}
@@ -99,3 +100,4 @@
 {"key": "HISWORDS", "file": "design/truestore/his_words/words.jsonl"}
 {"key": "ANSWERS", "file": "/home/mandrake/hansolo/concepts/Buried/ANSWERS.md"}
 {"key": "HISANSWER", "file": "world/map_table/his_answers_2026-12-29.md"}
+{"key": "ANSWERSA", "file": "/home/mandrake/hansolo/concepts/ShipShields/ANSWERS.md"}

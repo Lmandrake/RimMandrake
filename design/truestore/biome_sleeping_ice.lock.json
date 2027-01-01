@@ -680,6 +680,17 @@
      ]
     }
    }
+  },
+  {
+   "statement": "A raised shield of the ship changes how well the ship is hidden from the Empire's search, for better or worse: the mirror of the Thermal Shield hides the ship's warmth on the night ice and glints on the day side, and a glowing Energy Shield is easier to spot. (Card of 2027-01-01) [ANSWERS:14]",
+   "sources": {
+    "ANSWERS:14": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/ANSWERS.md",
+     "text": [
+      "6. **Shields and hiding from the Empire: \"Yes, better or worse\".** The mirror hides the ship's warmth on the night ice and glints on the day side; a glowing Energy Shield is easier to spot."
+     ]
+    }
+   }
   }
  ]
 }

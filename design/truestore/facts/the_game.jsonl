@@ -51,6 +51,7 @@
 {"id": "the_game:hutt-ledger-pressure-money-crime-hutts", "mark": "RULED", "says": "The Hutt ledger is the pressure of money and crime: the Hutts want the ship back and they want paying. Their anger is strong and can be recovered. [CAMPAIGN:59-60]", "about": ["The Hutt Cartel", "the Hutt ledger"], "date": "", "his": []}
 {"id": "the_game:ta-baa-clock-pressure-faith-move", "mark": "RULED", "says": "Ta'Baa's clock is the pressure of the faith to move on (`nine_gods.md`). [CAMPAIGN:61]", "about": ["Ta'Baa the Unrooted"], "date": "", "his": []}
 {"id": "the_game:clan-shows-world-wealth-sets-size", "mark": "RULED", "says": "What the clan shows to the world, not its wealth, sets the size of hostile events. Quests, herds and friendly arrivals follow its wealth (2026-08-31). The desert remembers an old camp. On a tile that the clan comes back to, a part of its old visibility returns, and that part fades with time (his card of the same day). [HISWORDS:634] [VISIB:446-449]", "about": [], "date": "2026-08-31", "his": ["doc:infrastructure/state/items/closed/COLONY_VISIBILITY_BUILD_1.md:5.w1"]}
+{"id": "the_game:raised-shield-ship-changes-well-hidden", "mark": "RULED", "says": "A raised shield of the ship changes how well the ship is hidden from the Empire's search, for better or worse: the mirror of the Thermal Shield hides the ship's warmth on the night ice and glints on the day side, and a glowing Energy Shield is easier to spot. (Card of 2027-01-01) [ANSWERS:14]", "about": ["the Energy Shield", "The Galactic Empire", "the Thermal Shield"], "date": "", "his": []}
 {"line": ""}
 {"line": "## How it ships and how it ends"}
 {"line": ""}
@@ -98,3 +99,4 @@
 {"key": "ATLAS", "file": "old-designs:design/RimMandrake/utinni_discovery_achievements_design_2026-10-02.md"}
 {"key": "LLMDESIGN", "file": "old-designs:design/Jawa/proposals/llm_driven_mods_deep_design.md"}
 {"key": "MONOLITHR", "file": "infrastructure/agents/MONOLITH_REPORT.md"}
+{"key": "ANSWERS", "file": "/home/mandrake/hansolo/concepts/ShipShields/ANSWERS.md"}

@@ -60,6 +60,7 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 - The hunters also claw at the edge of the ship's deck, more slowly than at a floor. [CARDB:3]
 - PROPOSED (the build's own pick of 2026-12-24; the question waits for him): the hull is every wall and door in the outer line of the ship. The hunters go round it to bare deck, and a ship with hull or doors on every outer cell is never touched. [SIQ:8-10]
 - The Empire's search sees the heat of the ship on the ice, and only the Empire's: a hot engine shortens the stay. [CARDB:5]
+- A raised shield of the ship changes how well the ship is hidden from the Empire's search, for better or worse: the mirror of the Thermal Shield hides the ship's warmth on the night ice and glints on the day side, and a glowing Energy Shield is easier to spot. (Card of 2027-01-01) [ANSWERS:14]
 
 ## Keys
 
@@ -82,3 +83,4 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 | WAVETWO | `old-designs:design/Jawa/worldbuilding/creatures/RUT_ruled_commissions_wave2.md` |
 | RSWBIOMES | `src/RimStarWars/SWBestiary/Defs/BiomesTeamPort/ThingDefs_Races/RSW_BiomesTeamPort_Races.xml` |
 | HISANSWER | `world/map_table/his_answers_2026-12-29.md` |
+| ANSWERS | `/home/mandrake/hansolo/concepts/ShipShields/ANSWERS.md` |

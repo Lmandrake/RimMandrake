@@ -50,6 +50,12 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md"
    ]
+  },
+  {
+   "at": "2027-01-01T08:44:55Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/ShipShields/DESIGN.md"
+   ]
   }
  ],
  "statements": [
@@ -931,6 +937,17 @@
    }
   },
   {
+   "statement": "Each strong modern shield of the ship is a great part and takes one of the three places: \"Yes, each takes a place\". Weak shields are small ordinary machines and take none. (Card of 2027-01-01) [ANSWERSA:13]",
+   "sources": {
+    "ANSWERSA:13": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/ANSWERS.md",
+     "text": [
+      "5. **A strong modern shield: \"Yes, each takes a place\".** Each strong modern shield is a great part and takes one of the three places. Weak shields are small ordinary machines."
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Sinking is a kept great part: \"Yes, in sand only\". The ship pushes the sand aside and settles to its rim, and the Empire's probes see only dunes, so it hides the ship. It cannot launch until it has dug itself out. (Card of 2026-12-26) [HISWORDS:4400]",
    "sources": {
     "HISWORDS:4400": {
@@ -1797,16 +1814,8 @@
    }
   },
   {
-   "statement": "The landing site is shown before the ship comes down; the ship never lands blind. Two landings are not the player's choice: the first flight, and a flight that the storm wall forces down (2026-12-29). [XWORDS:21-23] [HISWORDS:4489] [HISWORDS:4503]",
+   "statement": "The landing site is shown before the ship comes down; the ship never lands blind. Two landings are not the player's choice: the first flight, and a flight that the storm wall forces down (2026-12-29), as a knot of the wall always does to a ship with no shield (2027-01-01). [HISWORDS:4489] [HISWORDS:4503] [XWORDS:21-23] [ANSWERSA:8]",
    "sources": {
-    "XWORDS:21-23": {
-     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
-     "text": [
-      "- 2026-09-12 16:08Z: \"when I tried to land my gravship in the right spot, fog of war and/or CAI were obscuring the whole map except for one tiny room in a large complex... so I was forced to land blind and crashed.\"",
-      "- 2026-09-12 16:14Z: \"let's work that ticket right now to completion\"",
-      "- 2026-09-12 19:14Z: \"it worked! Mark it as so.\""
-     ]
-    },
     "HISWORDS:4489": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
@@ -1818,22 +1827,67 @@
      "text": [
       "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:306\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Yes, when the ship is unready and crosses at a bad spot\\nThis is part of the \\\"many kinds of shields\\\" work for the ship that we should get back to. Particle shields. Gas shields. Radiation shields. Force shields (kinetic). Plasma shields. There were a bunch. Find the old notes on shields and let's to a design pass on this. Some can be reclaimed modern tech, some can be sophisticated ancient designs.\", \"question\": \"May the storm wall force your ship down? You said the wall damages the ship \\\"if not prepared\\\" when it tries to cross into the night.\", \"picked\": [[\"Yes, when the ship is unready and crosses at a bad spot\", \"you get a landing in a storm, damaged, on ground you did not choose; you pay with a harsh surprise for a careless player. (my pick: getting ready should matter)\"]], \"options\": [[\"Yes, when the ship is unready and crosses at a bad spot\", \"you get a landing in a storm, damaged, on ground you did not choose; you pay with a harsh surprise for a careless player. (my pick: getting ready should matter)\"], [\"No, damage only\", \"you get to the place you chose every time; you pay only in hull, goods and wounds.\"]], \"subjects\": [\"the_ship\", \"the_world\"], \"about\": \"the storm wall can force an unready ship down, and the many kinds of shields need a design pass\"}"
      ]
+    },
+    "XWORDS:21-23": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- 2026-09-12 16:08Z: \"when I tried to land my gravship in the right spot, fog of war and/or CAI were obscuring the whole map except for one tiny room in a large complex... so I was forced to land blind and crashed.\"",
+      "- 2026-09-12 16:14Z: \"let's work that ticket right now to completion\"",
+      "- 2026-09-12 19:14Z: \"it worked! Mark it as so.\""
+     ]
+    },
+    "ANSWERSA:8": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/ANSWERS.md",
+     "text": [
+      "4. **A knot of the Storm Wall with no shield: \"Yes, but always forced down\".** NOT the recommendation. The option he read: \"Makes a rush without a shield a story of its own. You get through the first half, then land inside the storm and repair there. You get: a dramatic stop every time. You pay: good preparation can't prevent it, so it may feel unfair.\""
+     ]
     }
    }
   },
   {
-   "statement": "At the edge of the night side stands \"a continuous storm-wall\" that \"damages the ship if not prepared as it seeks to enter the night side\". (2026-11-30) It can also force the ship down: an unready ship that crosses at a bad spot lands in the storm, damaged, on ground that the clan did not choose (2026-12-29). [HISWORDS:3041] [HISWORDS:4503]",
+   "statement": "At the edge of the night side stands \"a continuous storm-wall\" that \"damages the ship if not prepared as it seeks to enter the night side\" (2026-11-30). A ship with no shield that enters a knot of the wall, a standing storm in it, is \"always forced down\": \"You get through the first half, then land inside the storm and repair there.\" Then it flies on. Work by hand before the crossing lowers the damage and does not prevent the landing. (Card of 2027-01-01; the words are the card's.) A ship that is unready in another way and crosses at a bad spot can be forced down too, damaged, on ground that the clan did not choose (2026-12-29). [HISWORDS:3394] [HISWORDS:4503] [ANSWERSA:8-9]",
    "sources": {
-    "HISWORDS:3041": {
+    "HISWORDS:3394": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "{\"id\": \"toolu_01NdafR6hbB9oMznPacCiKzo#1\", \"at\": \"2026-11-15T07:35:56Z\", \"kind\": \"card\", \"words\": \"Sooner or bigger raid\", \"subjects\": [\"graffiti\", \"factions\"], \"about\": \"a raider's mark left standing brings a sooner or bigger raid\", \"question\": \"You added raiders who 'oppress with left-behind threats and marks for future attacks'. Built today: a raid that is leaving may paint one ordinary mark near a wall, colonists get a small mood penalty while it stands, and they scrub it within hours. In the walk, one raid mark stood on a colony wall for 2.5 game hours in 50 colony-days. Nothing ties a mark to the NEXT attack. What should a raider's mark that is left standing do to that faction's next raid?\", \"picked\": [[\"Sooner or bigger raid\", \"Why: a mark you ignore should hurt. While it stands, that faction's next raid arrives sooner or larger, announced by a letter. Simple to build. Cost: extra difficulty you cannot trace back to the wall by looking, and it only ever punishes.\"]]}"
+      "{\"id\": \"typed:fa3376d3:816\", \"at\": \"2026-11-30T15:11:37.986Z\", \"kind\": \"typed\", \"words\": \"Whole fire selected, own mod. 3) Fire you can fight that's made vicious by the wind (and calmed by the calm). Plumes to avoid, fire that visibly REACTS to the wind, pawns that scatter when terrible smoke plumes get in their eyes. Finally gives a reason to wear gas masks. The mod should respect ANY instantaneous wind direction. But for our Utinni setting, there is an overall wind that flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back to the terminator along the ground, then violently rising up at contact with the warmer day-side atmosphere, then tumbling back to the anti-solar point at high altitude (not player experienced). The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side. This should already be in canon for the world, I've explained this verbatim. Please find that reference and let's make sure it's up to modern snuff.\", \"subjects\": [\"fire_smoke_and_ash\", \"weather_and_moving_sand\", \"the_world\", \"the_ship\"], \"about\": \"fire made vicious by wind, and the planet's winds and storm-wall\", \"passages\": {\"fire_smoke_and_ash\": [\"Whole fire selected, own mod. 3) Fire you can fight that's made vicious by the wind (and calmed by the calm). Plumes to avoid, fire that visibly REACTS to the wind, pawns that scatter when terrible smoke plumes get in their eyes. Finally gives a reason to wear gas masks. The mod should respect ANY instantaneous wind direction.\"], \"weather_and_moving_sand\": [\"But for our Utinni setting, there is an overall wind that flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back to the terminator along the ground, then violently rising up at contact with the warmer day-side atmosphere, then tumbling back to the anti-solar point at high altitude (not player experienced). The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side.\"], \"the_world\": [\"But for our Utinni setting, there is an overall wind that flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back to the terminator along the ground, then violently rising up at contact with the warmer day-side atmosphere, then tumbling back to the anti-solar point at high altitude (not player experienced). The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side. This should already be in canon for the world, I've explained this verbatim.\"], \"the_ship\": [\"The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side.\"]}}"
      ]
     },
     "HISWORDS:4503": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:306\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Yes, when the ship is unready and crosses at a bad spot\\nThis is part of the \\\"many kinds of shields\\\" work for the ship that we should get back to. Particle shields. Gas shields. Radiation shields. Force shields (kinetic). Plasma shields. There were a bunch. Find the old notes on shields and let's to a design pass on this. Some can be reclaimed modern tech, some can be sophisticated ancient designs.\", \"question\": \"May the storm wall force your ship down? You said the wall damages the ship \\\"if not prepared\\\" when it tries to cross into the night.\", \"picked\": [[\"Yes, when the ship is unready and crosses at a bad spot\", \"you get a landing in a storm, damaged, on ground you did not choose; you pay with a harsh surprise for a careless player. (my pick: getting ready should matter)\"]], \"options\": [[\"Yes, when the ship is unready and crosses at a bad spot\", \"you get a landing in a storm, damaged, on ground you did not choose; you pay with a harsh surprise for a careless player. (my pick: getting ready should matter)\"], [\"No, damage only\", \"you get to the place you chose every time; you pay only in hull, goods and wounds.\"]], \"subjects\": [\"the_ship\", \"the_world\"], \"about\": \"the storm wall can force an unready ship down, and the many kinds of shields need a design pass\"}"
+     ]
+    },
+    "ANSWERSA:8-9": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/ANSWERS.md",
+     "text": [
+      "4. **A knot of the Storm Wall with no shield: \"Yes, but always forced down\".** NOT the recommendation. The option he read: \"Makes a rush without a shield a story of its own. You get through the first half, then land inside the storm and repair there. You get: a dramatic stop every time. You pay: good preparation can't prevent it, so it may feel unfair.\"",
+      "   This replaces the pick \"every bill of the wall can also be paid by hand\" in `QUESTIONS.md` card 4 and wherever `DESIGN.md` or the Stormwall plan says it. Work by hand still lowers the damage; it does not prevent the landing."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2027-01-01 for the landing that a knot of the storm wall forces): the ship says before the launch that the knot will bring it down. It lands on the nearest ground under the middle of the crossing that can hold it, never on a sea, with a storm of the wall already on the map and its engine stopped. The crew mends the engine by hand, with parts out of old wrecks there if it has none, and then flies on to either side; one knot forces a ship down once. One shield over the engine, a weak one too, brings the ship through, unless two of the wall's four harms (dust, stones, lightning, the turn to cold) are met by no shield and no work by hand. [BIOMESA:81-94]",
+   "sources": {
+    "BIOMESA:81-94": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/BIOMES.md",
+     "text": [
+      "### The forced landing (PROPOSAL: the lines under this heading are the design's, not his words)",
+      "",
+      "- **Who comes down.** A ship counts as shielded when one raised shield of any kind covers its engine; a weak one is enough. A ship with none comes down in every knot that it enters, in both directions. Halfway through, the covers that the crew lashed on by hand tear off, the storm reaches the engine, and the engine stops.",
+      "- **It is never a surprise.** The world map shows every knot. Before the launch the ship says it plainly: with no shield, this knot will bring us down. So a clan that rushes has chosen the stop.",
+      "- **Where it lands.** On the nearest ground under the middle of the crossing that can hold the ship, so never on a sea and never on an impassable mountain. The crew does not choose the tile. The knot stands over it, so one storm of the wall is already on the map. Wrecks of other ships that the wall took lie there too.",
+      "- **What work by hand saves.** The landing comes in any case, with the engine stopped, heavy wear and some broken plates. Each chore done before the launch takes one more harm away: covers on the air intakes, and the engine is not choked; a clear deck and every Jawa under a roof, and no goods are lost and nobody is hurt; every machine but the engine dark, and none burns out; heaters with fuel, and no pipe seizes.",
+      "- **How the crew leaves.** The Jawas mend the engine by hand, with ordinary parts, while the storm is over them. The ship cannot launch before that. First guess: two days of work when every chore was done, and five when none was. A clan that lacks a part cuts it out of a wreck on the same map, so nobody is stranded there.",
+      "- **Then the ship flies on,** to the side that it wanted, or back. One knot forces a ship down once: the second half of that crossing costs wear and no second landing.",
+      "- **What each shield changes.** With a shield over the engine the ship comes through the knot, unless two of the four bills stay unpaid: any field there also holds the covers on, so the work by hand lasts to the far side. Each kind pays its own bill, and if the ship comes down all the same, it helps on the ground:",
+      "  - **Atmospheric:** the intakes stay clear and the dust does not scour the hull. On the ground the crew mends out of the dust.",
+      "  - **Concussion:** the plates stay whole and the deck keeps its goods, as long as the batteries last. On the ground it takes the flying gravel.",
+      "  - **Energy:** the machines may stay on through the lightning. On the ground the strikes fall on the shield.",
+      "  - **Thermal:** no pipe seizes, and no fuel goes into heaters. On the ground the closed rooms keep their warmth when Dayfall or Nightfall comes.",
+      "  - **The ancient shield:** all four at once, if its cubes are enough."
      ]
     }
    }
@@ -2319,12 +2373,51 @@
    }
   },
   {
-   "statement": "Of how the shields are built he said on 2026-09-02 that they are the same shield, with modules installed for each work. On 2026-12-31 he asked, as a hypothesis and not as a ruling, whether the Rakatan device is unusual \"because it may be Tuned rather than simply built for a single function like modern shields\". [HISWORDS:4523]",
+   "statement": "The ancient, Rakatan shield is one machine that does all four works, and the crew shares out its strength: \"You share out its strength\". The points come from the Power Cubes in it: 6 hold back the sea and 4 block heat, and tomorrow, in a fight, 7 go to Energy (the example of the card, 2027-01-01). A modern shield is built for one work. So the Rakatan device is \"Tuned rather than simply built for a single function like modern shields\", as he supposed on 2026-12-31. [HISWORDS:4523] [ANSWERSA:5]",
    "sources": {
     "HISWORDS:4523": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261231T225408Z-6462\", \"at\": \"2026-12-31T22:54:08Z\", \"kind\": \"typed\", \"words\": \"Talking about shields now, Particle shield: why do they need it? Dimly for ash and smoke, strong for spores if they don't have enough sealed suits, keeps small animals out. Particle isn't a great name: Particulate is better. This needs more design work to help it matter more. Gas: several biomes have poisonous gas issues, radiation, foul air. I think it should be merged with Particulate into an Atmospheric Shield, and it should include Water and Vaccuum too thus opening the sea bed biomes without having to build a fully sealed hull. Heat: a mirror-like shield good against fire, extremely hot environments like the Scald. Merge it with Cold and make it into a Thermal Shield that restricts thermal flow in either direction, mirror shield remains the description. Kinetic force shield we should call a Concussion Shield to follow canon, shots, bullets, stones, falling wreckage, beast attacks, concussive explosions. That would be the most common Navigational shield familiar to any freighter pilot, but not great for weapon defense. Then there's radiation and plasma, canon calls a Ray shield, but we will call an Energy Shield: good for radiation, lightning, blaster fire, the most familiar battle-style Deflector Shield. Please update the shield data with this reduced set and spend some Fable resolving what each shield is strong and weak at, and which should be modern vs. ancient (or whether they should all be modern, but the ancient ones are more powerful). Provide it with the canon and past writing on this topic and the hypothetical uses of these shields as keys to open certain biomes, prevent constant ship damage when visiting said biomes, limiting ship power for heating/cooling, and opening the Storm Wall so the ship can survive traversing it. The Rakatan device,perhaps, is unusual because it may be Tuned rather than simply built for a single function like modern shields (hypothetical)? Give us more ideas and its recommendations here. Yes, initially they have NO shield, then only modern weak ones around prized areas of the ship, then a larger modern one, then they begin to obtain ancient technology.. but the other may vary, it's a chose your own adventure type game. Ask more questions if any remain please, push back, question cards\", \"subjects\": [\"the_ship\"], \"about\": \"the ship's shields cut down to four kinds, and the order in which the ship gets them\"}"
+     ]
+    },
+    "ANSWERSA:5": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/ANSWERS.md",
+     "text": [
+      "1. **The ancient Rakatan shield: \"You share out its strength\".** One machine does all four works; the crew shares out the points of its cube (example: 6 hold back the sea, 4 block heat; 7 to Energy in a fight tomorrow)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A raised shield of the ship changes how well the ship is hidden from the Empire's search, for better or worse: the mirror of the Thermal Shield hides the ship's warmth on the night ice and glints on the day side, and a glowing Energy Shield is easier to spot. (Card of 2027-01-01) [ANSWERSA:14]",
+   "sources": {
+    "ANSWERSA:14": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/ANSWERS.md",
+     "text": [
+      "6. **Shields and hiding from the Empire: \"Yes, better or worse\".** The mirror hides the ship's warmth on the night ice and glints on the day side; a glowing Energy Shield is easier to spot."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What the ship's Atmospheric Shield stops lies round the ship in a ring, as \"Goods and trouble\": fertile ash in the Pyrelands, salt on the salt pans, radioactive dust in the Wastes. The Jawas sweep it up and sell it, and the sweeping is work. (Card of 2027-01-01) [ANSWERSA:7]",
+   "sources": {
+    "ANSWERSA:7": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/ANSWERS.md",
+     "text": [
+      "3. **The ring at the rim: \"Goods and trouble\".** What the Atmospheric Shield stops lies round the ship in a ring: fertile ash in the Pyrelands, salt on the salt pans, radioactive dust in the Wastes. The Jawas sweep it up and sell it. Sweeping is work."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A raised battle shield of the ship also stops the clan's own fire of its kind: \"Only the other kind\" gets out. Behind the Concussion Shield blasters fire out and slug guns do not; behind the Energy Shield slug guns fire out and blasters do not. A Jawa walks through either. (Card of 2027-01-01) A shield that a person wears is another thing: its wearer shoots out through it (`technology_and_arms.md`). [ANSWERSA:6]",
+   "sources": {
+    "ANSWERSA:6": {
+     "file": "/home/mandrake/hansolo/concepts/ShipShields/ANSWERS.md",
+     "text": [
+      "2. **Shooting out through a raised shield: \"Only the other kind\".** Behind the Concussion Shield blasters fire out and slug guns do not; the Energy Shield is the reverse. A Jawa walks through either."
      ]
     }
    }
@@ -2341,14 +2434,12 @@
    }
   },
   {
-   "statement": "PROPOSED (the design of 2026-12-31; nothing in it is ruled): what each of the four shields stops, what it costs and how it fails, how a modern shield and the ancient one differ, and what each biome and the storm wall ask of them. `/home/mandrake/hansolo/concepts/ShipShields/DESIGN.md`; six questions wait for him in `QUESTIONS.md` beside it. [DESIGN:1-3]",
+   "statement": "PROPOSED (the design of 2026-12-31): what each of the four shields stops, what it costs and how it fails; where each one is found; what each biome asks of them; and how a ship with a shield passes a knot of the storm wall. Ruled by his six cards of 2027-01-01, and no longer proposed: the shared-out strength of the ancient shield, the fire that gets out through a raised shield, the ring of ash and dust, the forced landing of a ship with no shield, the place that a strong modern shield takes, and the hiding from the Empire. `/home/mandrake/hansolo/concepts/ShipShields/DESIGN.md`, with `ANSWERS.md` and `BIOMES.md` beside it. [DESIGN:3]",
    "sources": {
-    "DESIGN:1-3": {
+    "DESIGN:3": {
      "file": "/home/mandrake/hansolo/concepts/ShipShields/DESIGN.md",
      "text": [
-      "# The four shields of the Utinni",
-      "",
-      "A design, Dec 31 2026. His words are whole in `WORDS.md`. **Lines in quotes are his. Everything else is my proposal, every number is a placeholder, and nothing here was played.** Beside it: `MODERN_AND_ANCIENT.md`, `BIOMES.md`, `QUESTIONS.md`, `look.html`."
+      "A design, Dec 31 2026, with his six card answers of Jan 1 2027 in it. His words are whole in `WORDS.md`, his answers in `ANSWERS.md`. **Lines in quotes are his, or the text of a card that he picked. A line that says RULED is his. Everything else is my proposal, every number is a placeholder, and nothing here was played.** Beside it: `MODERN_AND_ANCIENT.md`, `BIOMES.md`, `QUESTIONS.md`, `look.html`."
      ]
     }
    }

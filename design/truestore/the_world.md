@@ -46,7 +46,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - The ice of the deep night is dirty because the high return wind sheds the dust of the day side there as it sinks. The dust settles out; it is no snowfall and no weather (2026-09-07). [FREEZE:566-570]
 - At the terminator the ground wind of the night meets the warm air of the day and rises. That is the Stormwall, and it gives the terminator its weather. [DEFINITION:148-150]
 - The Stormwall is "ever-present" and "hovers between the two atmospheric regimes in dry violent vortical battle with itself". The biomes of the terminator have terrifying storms of their own, different from those of the day side (his words of 2026-12-28; the storms are being designed). [STORMWALL:3]
-- The Stormwall is "a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side" (2026-11-30). It can force an unready ship down at a bad spot. Its storms reach the Long Shade only at the edge beside the wall (2026-12-29). [HISWORDS:3041] [HISWORDS:4503] [HISWORDS:4504]
+- The Stormwall is "a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side" (2026-11-30). It can force an unready ship down at a bad spot (2026-12-29), and a ship with no shield that enters a knot of it, a standing storm in the wall, is "always forced down" (card of 2027-01-01; `the_ship.md`, "Flight and work"). Its storms reach the Long Shade only at the edge beside the wall (2026-12-29). [HISWORDS:3394] [HISWORDS:4503] [HISWORDS:4504] [ANSWERSB:8]
 - Of the storm front that stands at the terminator he said: "the turbulence is real". The aurora over the night side is "maximized in brightness and color" (2026-09-02). [HISWORDS:780-781]
 - PROPOSED (the Moving Dunes pass of 2026-12-24): the kind of dune tells a crew how far it is from the sun. Streaks and crescents stand where the sand is thin, ridges in the Dune Sea, and star dunes only within about 3 degrees of the point under the sun. [DUNES:281-283]
 - During a haboob, sand and loose things travel fast along straight wind paths and gather in vortices, lees and bends in the wind. A lee behind a wall is not harmless shelter from that storm. (His words of 2026-12-26.) [HISWORDS:4309]
@@ -225,3 +225,4 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | HISANSWER | `world/map_table/his_answers_2026-12-29.md` |
 | PLAN | `design/specs/2026-12-30-marks-and-landforms/PLAN.md` |
 | REGIONS | `design/specs/2026-12-31-world-region-names/regions.csv` |
+| ANSWERSB | `/home/mandrake/hansolo/concepts/ShipShields/ANSWERS.md` |

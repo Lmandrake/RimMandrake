@@ -51,6 +51,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - The Hutt ledger is the pressure of money and crime: the Hutts want the ship back and they want paying. Their anger is strong and can be recovered. [CAMPAIGN:59-60]
 - Ta'Baa's clock is the pressure of the faith to move on (`nine_gods.md`). [CAMPAIGN:61]
 - What the clan shows to the world, not its wealth, sets the size of hostile events. Quests, herds and friendly arrivals follow its wealth (2026-08-31). The desert remembers an old camp. On a tile that the clan comes back to, a part of its old visibility returns, and that part fades with time (his card of the same day). [HISWORDS:634] [VISIB:446-449]
+- A raised shield of the ship changes how well the ship is hidden from the Empire's search, for better or worse: the mirror of the Thermal Shield hides the ship's warmth on the night ice and glints on the day side, and a glowing Energy Shield is easier to spot. (Card of 2027-01-01) [ANSWERS:14]
 
 ## How it ships and how it ends
 
@@ -98,3 +99,4 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 | ATLAS | `old-designs:design/RimMandrake/utinni_discovery_achievements_design_2026-10-02.md` |
 | LLMDESIGN | `old-designs:design/Jawa/proposals/llm_driven_mods_deep_design.md` |
 | MONOLITHR | `infrastructure/agents/MONOLITH_REPORT.md` |
+| ANSWERS | `/home/mandrake/hansolo/concepts/ShipShields/ANSWERS.md` |
