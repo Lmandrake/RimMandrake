@@ -841,3 +841,8 @@ The user, in the Monolith session, about 4:15 PM PST: "Finish your work here. Co
 - STORY_TO_GROUND is done (Dec 30).
 
 **What Monolith does now:** a note in each job's `inbox/` tells it to finish: pull main first and never land a second copy of what you freed; no new readers, waves or second attacks; answer the attack that runs; repair the five Problems of `ATTACK_1_RECOVERED.md` before anything else in job 7; push after each step; end milestone with FOR THE USER, then DONE. The Monolith session watches both loops. If the account refuses again, or a loop does not reach DONE, the Monolith session commits and pushes what is on disk itself, names what is left open here, and stops the loops.
+
+## TRUTH_CHECK: awake again, the last eleven mods and the attack under way, Dec 31 2026, 4:30 PM PST
+- From Dec 30 2:20 AM to Dec 31 4:07 PM every session of the loop was refused by the API at once (429, the account's budget spent) [measured, `metrics/session-*.jsonl` of the job]. The session of 4:07 PM runs.
+- The five pages Archmagi freed (The Rot, Webwork, Warscar, The Buried, Kept) stand; their line numbers are pinned to today's Truestore (HanSolo 9d353fe44b). A second note this session sent to those five builders was taken back the same minute.
+- Running now: six Opus readers on the 11 mods without a page, and two fresh Opus attackers on the 69 faults of weight 3 or more already published. Next: their pages, the repairs, the ten worst on `INDEX.md`, and the end milestone.
