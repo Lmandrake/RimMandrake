@@ -3803,3 +3803,4 @@
 {"at": "2027-01-01T09:02:40Z", "by": "BENCH", "eid": "S20270101T085857Z-bf23-a", "ev": "answered", "key": "S20270101T085857Z-bf23", "why": ""}
 {"at": "2027-01-01T09:02:48Z", "eid": "S20270101T090248Z-abe0", "ev": "said", "host": "Archmagi", "key": "S20270101T090248Z-abe0", "session": "972001aa-4ed8-45b9-9efc-91e19ee5af4d", "source": "typed", "words": "Bedlam armor should immediately summon all the mandalorian available at once to ask for it back. Or else. Period."}
 {"at": "2027-01-01T09:02:49Z", "by": "BENCH", "eid": "S20270101T085947Z-b1c5-b-e6fa45", "ev": "bind", "key": "S20270101T085947Z-b1c5", "to": ["item:RIMMANDRAKE_TWO_JAWAS_CAN_HAVE_A_CHILD_THE_GENE_COST"]}
+{"at": "2027-01-01T09:02:57Z", "eid": "S20270101T090257Z-7db9", "ev": "said", "host": "Archmagi", "key": "S20270101T090257Z-7db9", "session": "972001aa-4ed8-45b9-9efc-91e19ee5af4d", "source": "typed", "words": "Mandalorian beskar"}
