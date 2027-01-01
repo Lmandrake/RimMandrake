@@ -93,7 +93,7 @@ class Bench:
         return str(self.call("jawa/static_call", type=type_, method=method, **({} if args is None else {"args": str(args)}))["result"])
 
     def switch(self, on):
-        self.call("jawa/mod_settings_field", typeName="RimUtinni.MenuShell.MenuShellSettings", action="set", field="benchWindow", value=str(on).lower())
+        self.call("jawa/mod_settings_field", typeName="RimUtinni.MenuShell.MenuShellSettings", action="set", field="benchWindow", value=str(on).lower())  # restore-check: ok main puts the value of before back in its finally
 
     # ---- the window says where its keys are, the game says what its bills are
     def read(self):
@@ -626,16 +626,21 @@ def main():
     try:
         with G.Game(folder=a.pictures) as g:
             b = Bench(g, G, a.game, os.path.abspath(a.pictures))
-            b.stage()
-            b.switch(not a.red)
-            if a.red:
-                b.switch = lambda on: None
-            for what in a.do.split(","):
-                try:
-                    globals()[what](b)
-                except (G.GameSays, LookupError) as e:
-                    row(what, False if isinstance(e, LookupError) else None, e)
-            b.static(SPOTS, "Read", "off")
+            prior = "True" in str(b.call("jawa/mod_settings_field", typeName="RimUtinni.MenuShell.MenuShellSettings", action="get", field="benchWindow").get("value"))
+            put = b.switch
+            try:
+                b.stage()
+                b.switch(not a.red)
+                if a.red:
+                    b.switch = lambda on: None
+                for what in a.do.split(","):
+                    try:
+                        globals()[what](b)
+                    except (G.GameSays, LookupError) as e:
+                        row(what, False if isinstance(e, LookupError) else None, e)
+                b.static(SPOTS, "Read", "off")
+            finally:
+                put(prior)
     except G.GameSays as e:
         row("the game", None, e)
     bad = [r for r, _ in ROWS if r != "PASS"]
