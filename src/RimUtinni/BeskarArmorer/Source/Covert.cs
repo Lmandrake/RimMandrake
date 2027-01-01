@@ -45,7 +45,8 @@ namespace RimMandrake.Utinni.BeskarArmorer
             base.Notify_MyMapAboutToBeRemoved();
             foreach (Pawn p in cast)
             {
-                if (p.Dead) continue;
+                // one whom the clan took away (a prisoner aboard the gravship) is the clan's: no reset, no pass to the world
+                if (!ArmorerKernel.StaysBehind(p.Dead, p.IsPrisonerOfColony, p.Faction == Faction.OfPlayer)) continue;
                 p.GetLord()?.RemovePawn(p);
                 if (p.Spawned) p.DeSpawn();
                 p.health.Reset();

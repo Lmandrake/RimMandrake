@@ -17,8 +17,24 @@ namespace RimMandrake.Utinni.BeskarArmorer
         public int standing, held, laid, back, asked, ticksLeft;
     }
 
+    /// <summary>Why they attack: what the letter says.</summary>
+    public enum ClaimCause { ClanShot, ClanRefused, AllGone, SomeGone, TimeOver }
+
     public static class BeskarClaimKernel
     {
+        /// <summary>A quest lodger's hands are not the clan's (ClaimPieces.Exempt): sent out with a piece, the lodger would take it
+        /// out of the claim.</summary>
+        public static bool MayBeSent(bool exempt) { return !exempt; }
+
+        /// <summary>The reason of an attack, in the order in which Decide finds it.</summary>
+        public static ClaimCause Cause(ClaimReading r)
+        {
+            if (r.shotAt) return ClaimCause.ClanShot;
+            if (r.refused) return ClaimCause.ClanRefused;
+            if (r.held + r.laid + r.back < r.asked) return r.held + r.laid == 0 ? ClaimCause.AllGone : ClaimCause.SomeGone;
+            return ClaimCause.TimeOver;
+        }
+
         /// <summary>How long past their time they still wait while a Jawa is on the way with a piece.</summary>
         public const int CarryGraceTicks = 5000;
 

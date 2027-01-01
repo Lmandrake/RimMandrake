@@ -263,24 +263,26 @@ namespace RimMandrake.Utinni.BeskarArmorer
             if (map == null || !Find.Maps.Contains(map)) { MapIsGone(); return; }
             int holdsNow = held.Sum(BeskarUtil.Mass), laidNow = laid.Sum(BeskarUtil.Mass);
             if (phase == ClaimPhase.Asking) asked = System.Math.Max(asked, holdsNow + laidNow + back);
-            ClaimStep step = BeskarClaimKernel.Decide(phase, new ClaimReading
+            ClaimReading now = new ClaimReading
             {
                 on = On, refused = refused, shotAt = shotAt, standing = group.Count(Stands), held = holdsNow, laid = laidNow, back = back,
                 asked = asked, ticksLeft = TicksLeft, carrying = map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer).Any(IsHandingOver),
-            });
-            if (step == ClaimStep.Attack) Attack();
+            };
+            ClaimStep step = BeskarClaimKernel.Decide(phase, now);
+            if (step == ClaimStep.Attack) Attack(BeskarClaimKernel.Cause(now));
             else if (step == ClaimStep.Even) GoHome();
             else if (step == ClaimStep.Lost) Finish();
             else if (phase == ClaimPhase.Asking && agreed) SendCarriers(false);
         }
 
-        private void Attack()
+        private void Attack(ClaimCause cause)
         {
             phase = ClaimPhase.Attacking;
             group[0].Faction.SetRelationDirect(Faction.OfPlayer, FactionRelationKind.Hostile, false);
             map.lordManager.lords.FirstOrDefault(l => l.LordJob is LordJob_BeskarClaim)?.ReceiveMemo(LordJob_BeskarClaim.MemoAttack);
             Find.LetterStack.ReceiveLetter("The Mandalorians attack",
-                (shotAt ? "The clan shot first. " : refused ? "The clan refused. " : held.Count + laid.Count == 0 ? "The beskar is gone. " : "The time is over. ")
+                (cause == ClaimCause.ClanShot ? "The clan shot first. " : cause == ClaimCause.ClanRefused ? "The clan refused. "
+                    : cause == ClaimCause.AllGone ? "The beskar is gone. " : cause == ClaimCause.SomeGone ? "Some of the beskar is gone. " : "The time is over. ")
                 + "All of them attack. They take the beskar that they reach, and they go when they have all of it.",
                 LetterDefOf.ThreatBig, new LookTargets(group.Where(Stands)), group[0].Faction);
         }
@@ -366,7 +368,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
         private bool CanCarry(Pawn p, Thing root)
         {
             return p.Spawned && !p.Downed && !p.InMentalState && p.RaceProps.Humanlike && !p.IsPrisoner && p.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation)
-                && !IsHandingOver(p) && (root == p || p.CanReach(root, PathEndMode.Touch, Danger.Deadly)) && p.Map.reachability.CanReach(p.Position, spot, PathEndMode.Touch, TraverseParms.For(p));
+                && !IsHandingOver(p) && BeskarClaimKernel.MayBeSent(ClaimPieces.Exempt(p)) && (root == p || p.CanReach(root, PathEndMode.Touch, Danger.Deadly)) && p.Map.reachability.CanReach(p.Position, spot, PathEndMode.Touch, TraverseParms.For(p));
         }
 
         /// <summary>He who wears a piece brings it himself; the nearest free Jawa brings the rest. Only the word of the player takes a

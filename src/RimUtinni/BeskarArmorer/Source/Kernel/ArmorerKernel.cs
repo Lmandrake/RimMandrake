@@ -55,6 +55,9 @@ namespace RimMandrake.Utinni.BeskarArmorer
             return !modEnabled || !atForge || isArmorer;
         }
 
+        /// <summary>A cast member whom the covert takes back when its map is thrown away.</summary>
+        public static bool StaysBehind(bool dead, bool prisonerOfClan, bool ofClan) { return !dead && !prisonerOfClan && !ofClan; }
+
         /// <summary>Route 1 trigger, spec 3.1.</summary>
         public static bool RouteOneFires(bool routeEnabled, bool isBlackstarMandalorian, bool alive, bool wasPlayerPrisoner,
             bool revealed, bool lost, bool routeQuestRunning)

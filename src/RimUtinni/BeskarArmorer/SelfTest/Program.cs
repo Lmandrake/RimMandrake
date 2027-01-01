@@ -74,6 +74,29 @@ namespace RimMandrake.Utinni.BeskarArmorer.SelfTest
             Eq(ClaimStep.Stay, Ask(held: 60, phase: ClaimPhase.Leaving), "they are on their way");
         }
 
+        private static ClaimCause Why(int held, int laid, int back, int left, bool refused = false, bool shot = false)
+        {
+            return BeskarClaimKernel.Cause(new ClaimReading { held = held, laid = laid, back = back, asked = 60, ticksLeft = left, refused = refused, shotAt = shot });
+        }
+
+        private static void ClaimRepairs()
+        {
+            // a lodger's hands do not count as the clan's, so a lodger who carries a piece out would lose it from the claim
+            Eq(false, BeskarClaimKernel.MayBeSent(true), "a quest lodger is never sent with a piece");
+            Eq(true, BeskarClaimKernel.MayBeSent(false), "one of the clan is");
+            Eq(ClaimCause.SomeGone, Why(30, 0, 0, 5000), "one piece consumed, hours remain: not the time");
+            Eq(ClaimCause.SomeGone, Why(0, 30, 0, 5000), "one piece consumed, the rest set down");
+            Eq(ClaimCause.AllGone, Why(0, 0, 0, 5000), "all gone");
+            Eq(ClaimCause.TimeOver, Why(60, 0, 0, 0), "the time ran out");
+            Eq(ClaimCause.ClanShot, Why(30, 0, 0, 5000, shot: true), "shot first");
+            Eq(ClaimCause.ClanRefused, Why(60, 0, 0, 5000, refused: true), "refused");
+            // who the covert takes back with its map: never one whom the clan has taken away
+            Eq(true, ArmorerKernel.StaysBehind(false, false, false), "the cast stays with the covert");
+            Eq(false, ArmorerKernel.StaysBehind(true, false, false), "the dead are left");
+            Eq(false, ArmorerKernel.StaysBehind(false, true, false), "a prisoner of the clan aboard is not reset or passed to the world");
+            Eq(false, ArmorerKernel.StaysBehind(false, false, true), "one who joined the clan neither");
+        }
+
         private static int Main()
         {
             // beskar mass
@@ -120,6 +143,7 @@ namespace RimMandrake.Utinni.BeskarArmorer.SelfTest
             Eq(false, ArmorerKernel.RouteTwoOffers(true, 40f, 30f, true, false, false), "route 2 never while revealed");
             Eq(false, ArmorerKernel.RouteTwoOffers(true, 40f, 30f, false, true, false), "route 2 never while lost");
             Claim();
+            ClaimRepairs();
             Console.WriteLine(fails == 0 ? "PASS " + checks + " checks" : "FAIL " + fails + " of " + checks);
             return fails == 0 ? 0 : 1;
         }

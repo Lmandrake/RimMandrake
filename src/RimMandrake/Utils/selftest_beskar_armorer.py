@@ -69,6 +69,19 @@ def probe_checks():
     return bad
 
 
+def wiring_checks():
+    """The kernel rules prove nothing unless the game code asks them: each call site must."""
+    bad = []
+    for name, sig, call in (("ClaimState.cs", "private bool CanCarry(", "BeskarClaimKernel.MayBeSent(ClaimPieces.Exempt(p))"),
+                            ("ClaimState.cs", "private void Step(", "Attack(BeskarClaimKernel.Cause(now))"),
+                            ("Covert.cs", "public override void Notify_MyMapAboutToBeRemoved(",
+                             "ArmorerKernel.StaysBehind(p.Dead, p.IsPrisonerOfColony, p.Faction == Faction.OfPlayer)")):
+        cs = open(os.path.join(SRC, name), encoding="utf-8").read()
+        if call not in _method_body(cs, sig):
+            bad.append("%s: %s... does not ask %s" % (name, sig, call))
+    return bad
+
+
 def main():
     rc, rec = winbuild.stage_build(CSPROJ, stage_name="BeskarArmorerSelfTest", extra_dirs=[os.path.join(SRC, "Kernel")])
     if rc:
@@ -77,7 +90,7 @@ def main():
     dll = winbuild.staged_win(rec, SELFTEST) + "\\bin\\Release\\net8.0\\BeskarArmorer.SelfTest.dll"
     r = winbuild.run_interop_captured([winbuild.dotnet_exe(), dll], cwd="/mnt/c", capture_output=True, text=True)
     kernel_out = (r.stdout or r.stderr).strip()[-2000:]
-    probe_bad = probe_checks()
+    probe_bad = probe_checks() + wiring_checks()
     if probe_bad:
         print(kernel_out)
         for b in probe_bad:
