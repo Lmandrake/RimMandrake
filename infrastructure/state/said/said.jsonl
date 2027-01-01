@@ -3939,3 +3939,4 @@
 {"at": "2027-01-01T19:46:36Z", "by": "BENCH", "eid": "S20270101T194616Z-074f-n", "ev": "noted", "key": "S20270101T194616Z-074f", "why": "S20 settled: just do it and yell; in the GimmeAHand builder's inbox"}
 {"at": "2027-01-01T19:47:05Z", "by": "BENCH", "eid": "S20270101T194446Z-1fa4-a", "ev": "answered", "key": "S20270101T194446Z-1fa4", "why": ""}
 {"at": "2027-01-01T19:47:05Z", "by": "detached_helper launch --said", "eid": "S20270101T194354Z-8f61-b-d604fa", "ev": "bind", "key": "S20270101T194354Z-8f61", "to": ["unit:rm-detached-bench-rimmandrake-redraw-the-hutt-as-one-great-1798832702", "item:RIMMANDRAKE_REDRAW_THE_HUTT_AS_ONE_GREAT_BODY_WITH_NO"]}
+{"at": "2027-01-01T19:47:23Z", "eid": "S20270101T194723Z-6f0d", "ev": "said", "host": "Archmagi", "key": "S20270101T194723Z-6f0d", "session": "c2dcaf0d-cf4b-4116-ac33-ee9ed1520095", "source": "typed", "words": "rescue slow too"}
