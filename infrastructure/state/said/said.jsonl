@@ -3745,3 +3745,4 @@
 {"at": "2027-01-01T03:13:56Z", "by": "BENCH", "eid": "S20270101T031344Z-a5d4-a", "ev": "answered", "key": "S20270101T031344Z-a5d4", "why": ""}
 {"at": "2027-01-01T03:30:27Z", "eid": "S20270101T033027Z-6926", "ev": "said", "host": "Archmagi", "key": "S20270101T033027Z-6926", "session": "83675d60-78c8-428f-ac68-f3d00b19083d", "source": "typed", "words": "I see graphical representations of your proposition, please succinctly describe it in bullet form."}
 {"at": "2027-01-01T03:31:24Z", "eid": "S20270101T033124Z-858c", "ev": "said", "host": "Archmagi", "key": "S20270101T033124Z-858c", "session": "83675d60-78c8-428f-ac68-f3d00b19083d", "source": "typed", "words": "Ok... sounds good... but what if the players land on the \"great mount\" in the middle? How will that change the tilemap?"}
+{"at": "2027-01-01T03:31:33Z", "by": "BENCH", "eid": "S20270101T033027Z-6926-a", "ev": "answered", "key": "S20270101T033027Z-6926", "why": ""}
