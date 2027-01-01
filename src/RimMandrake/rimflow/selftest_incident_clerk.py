@@ -163,6 +163,10 @@ def t_a_crossed_trigger_launches_one_run():
     res3 = IN.step(tb, timed, status(now, c_1=5), now)
     check(p, [x["ev"] for x in evs(res3, "c-1")] == ["revisited"] and len(res3["rings"]) == 1,
           "an after-time clause whose time came launches one run", res3["rows"])
+    either = inc_rows(trigger="m.c-1 > 10; after 2027-01-15T08:30Z")
+    res5 = IN.step(tb, either, status(now, c_1=5), now)
+    check(p, [x["ev"] for x in evs(res5, "c-1")] == ["revisited"] and len(res5["rings"]) == 1,
+          "two clauses, only the second true: crossed, one run", (res5["rows"], res5["rings"]))
     res4 = IN.step(tb, timed, status(T0 + 20 * M, c_1=5), T0 + 20 * M)
     check(p, not evs(res4, "c-1") and not res4["rings"], "and before its time, nothing", res4["rows"])
 
@@ -201,6 +205,8 @@ def t_a_trigger_that_cannot_be_read_calls_the_agent():
             ("a stale status", inc_rows(trigger="m.c-1 > 10"), status(now, age_s=2 * H, c_1=5), "not fresh"),
             ("a stored line that does not parse", inc_rows(trigger="whenever it looks bad"), status(now, c_1=5),
              "does not parse"),
+            ("a second clause on an absent point", inc_rows(trigger="m.c-1 > 10; m.gone > 1"), status(now, c_1=5),
+             "m.gone"),
             ("a stored time that is no time", inc_rows(trigger="after 2027-02-30T10:00Z"), status(now, c_1=5),
              "does not parse")):
         try:
@@ -285,11 +291,12 @@ def t_the_daily_deep_read_launches_once_a_day_on_opus():
     look = T0 - 3 * H            # last looked at 05:00: none is due before 09:00
     rows = (inc_rows("a-1", trigger="m.a-1 > 10", t=look) + inc_rows("b-1", trigger="m.b-1 > 10", t=look)
             + inc_rows("t-1", trigger="m.t-1 > 10", t=look, tamed=True)
-            + inc_rows("s-1", trigger="m.s-1 > 10", t=look, sane_since=T0 - M))
-    pre = IN.step(tb, rows, sane_s(status(T0 - 2 * H, a_1=5, b_1=5, t_1=5, s_1=5)), T0 - 2 * H)      # 06:00: before its time
+            + inc_rows("s-1", trigger="m.s-1 > 10", t=look, sane_since=T0 - M)
+            + inc_rows("r-1", trigger="m.r-1 > 10", t=look, rung=0, recover_by_t=T0 + 48 * H))      # below his rung
+    pre = IN.step(tb, rows, sane_s(status(T0 - 2 * H, a_1=5, b_1=5, t_1=5, s_1=5, r_1=5)), T0 - 2 * H)      # 06:00: before its time
     check(p, not [x for x in pre["rows"] if x.get("deep")], "before deep_read_local, no deep read", pre["rows"])
     now = T0 + 10 * M
-    res = IN.step(tb, rows, sane_s(status(now, a_1=5, b_1=5, t_1=5, s_1=5)), now)
+    res = IN.step(tb, rows, sane_s(status(now, a_1=5, b_1=5, t_1=5, s_1=5, r_1=5)), now)
     deep = sorted(x["id"] for x in res["rows"] if x["ev"] == "revisited" and x.get("deep"))
     rings = [r for r in res["rings"] if r.get("deep")]
     check(p, deep == ["a-1", "b-1"] and sorted(r["id"] for r in rings) == ["a-1", "b-1"]
@@ -297,14 +304,25 @@ def t_the_daily_deep_read_launches_once_a_day_on_opus():
           "after its time: every open untamed incident at his rung, not recovering, read deep, triggers holding",
           (res["rows"], res["rings"]))
     rows2 = rows + res["rows"]
-    res2 = IN.step(tb, rows2, sane_s(status(now + H, a_1=5, b_1=5, t_1=5, s_1=5)), now + H)
+    res2 = IN.step(tb, rows2, sane_s(status(now + H, a_1=5, b_1=5, t_1=5, s_1=5, r_1=5)), now + H)
     check(p, not [x for x in res2["rows"] if x.get("deep")] and not [r for r in res2["rings"] if r.get("deep")],
           "a later tick that day adds none", res2["rows"])
     rows3 = rows2 + res2["rows"]
     day2 = T0 + 23 * H + 5 * M    # 07:05 the next day
-    res3 = IN.step(tb, rows3, sane_s(status(day2, a_1=5, b_1=5, t_1=5, s_1=5)), day2)
+    res3 = IN.step(tb, rows3, sane_s(status(day2, a_1=5, b_1=5, t_1=5, s_1=5, r_1=5)), day2)
     check(p, sorted(x["id"] for x in res3["rows"] if x.get("deep")) == ["a-1", "b-1"], "the next day it comes again",
           res3["rows"])
+    os.environ["TZ"] = "Etc/GMT+7"          # UTC-7: 07:00 local is 14:00Z
+    time.tzset()
+    try:
+        for at, want, what in ((now, [], "01:10 local (08:10Z): no deep read"),
+                               (now + 6 * H, ["a-1", "b-1"], "07:10 local (14:10Z): the deep read")):
+            west = IN.step(tb, rows, sane_s(status(at, a_1=5, b_1=5, t_1=5, s_1=5, r_1=5)), at)
+            check(p, sorted(x["id"] for x in west["rows"] if x.get("deep")) == want,
+                  "deep_read_local is local time, at " + what, west["rows"])
+    finally:
+        os.environ["TZ"] = "UTC"
+        time.tzset()
     st = {"roles": {}}
     D.incident_execute(dict(res), rig(), st, "/nonexistent", now, lambda *a: None, lambda *a: None)
     req = (st["roles"].get("Operations") or {}).get("run_now") or {}
@@ -347,15 +365,21 @@ def t_an_event_metric_reads_its_signals():
     red = "tip:red:src/x/selftest_a.py"
     other = "tip:red:src/x/selftest_b.py"
     # a second metric still reads bad, so the incident is not recovering and its line is read
-    mine = {"metrics": {red: {"class": "distressed", "event": True}, "m.c-1": {"class": "distressed", "event": False}},
-            "revisit_read": {"m.c-1": [True, "distressed", 5, True, 0], red: [False, None, None, False, 0]}}
+    crash = "m.crash"             # held as an event and no tip red
+    mine = {"metrics": {red: {"class": "distressed", "event": True}, crash: {"class": "distressed", "event": True},
+                        "m.c-1": {"class": "distressed", "event": False}},
+            "revisit_read": {"m.c-1": [True, "distressed", 5, True, 0], red: [False, None, None, False, 0],
+                             crash: [False, None, None, False, 0]}}
     for name, clause, signalled, want, kind in (
             ("no signal since the ack", red + " > 0", T0 - H, "held", None),
             ("a signal since the ack", red + " > 0", T0 + H, "crossed", None),
-            ("a tip red the incident does not name yet", other + " > 0", None, "held", None)):
+            ("a tip red the incident does not name yet", other + " > 0", None, "held", None),
+            ("another event metric, no signal since the ack", crash + " > 0", T0 - H, "held", None),
+            ("another event metric, a signal since the ack", crash + " > 0", T0 + H, "crossed", None)):
         rows = inc_rows(trigger=clause, **mine)
         if signalled is not None:
-            rows.append({"kind": red, "metric": red, "told_at": IN.iso(signalled), "class": "distressed"})
+            key = clause.split()[0]
+            rows.append({"kind": key, "metric": key, "told_at": IN.iso(signalled), "class": "distressed"})
         res = IN.step(table(), rows, status(now, c_1=5), now, cursor=len(rows))
         got = evs(res, "c-1")
         news = " ".join(got[0].get("news") or ()) if got else ""
