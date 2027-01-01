@@ -224,6 +224,45 @@ M["rude_3"]["floor"] = 0.3   # pass 16: the generator washed a pale haze behind 
 for i, t in enumerate(["two heavy slashes crossed over the gap, a wet gob of spit falling through it, a row of sneering teeth under it", "a ring of jagged angry scrawl around the gap and one long strike diagonally across it"]):
     add(f"insult_{i}", F + "FactionInsult", 1.3, "brush", 0.15, "An insult to a hated faction, defacing their emblem: " + t + ". " + GAP.replace("top centre", "centre") + BRUSH + PIG.format(c="soot black and rust red") + SQ)
 
+# ------ 0.3.11: the four weak pictures, drawn again (a cold reader of the live pictures, 2026-12-31: the awful piece "looks nearly as good as a masterwork",
+# the insult "does not read as an insult", of the rat "only the tail says rat", the darkness sign "reads as a black smear"). Each now says its one thing
+# in a shape a child would know. wear 0: the patches weather took out were see-through holes in the black disc and in the X. floor 0.3: the generator's
+# thin alpha edge, strengthened, was a pale line round every shape. Drawn by the artpipe jobs graffiti4_*; the raw of each is in GEN under its own name.
+CLEAN = dict(wear=0.0, floor=0.3, rim=False)
+add("mock_1", F + "Mockery", 1.25, "brush", 0.0, "A cruel joke about someone, painted on a wall by somebody who hates them: the person as a rat. Two huge round pink rat ears stand up just above the hole, "
+    "left and right of it, one of them torn with a bite out of it; three long straight whisker strokes fan out to each side of the hole. Under the hole sits a fat hunched hairy rat body, broad at the "
+    "bottom, two small clawed pink hands held up greedily in front of its chest, big flat clawed feet, and one very long thick bald pink tail that sweeps out to the right along the bottom and curls up "
+    "high in an S at the right edge. Anyone who sees it for one second says: a rat. Childish and mean, lopsided, never a badge. One place is left completely empty, showing only transparent background: "
+    "a clear round hole, a quarter of the picture's height across, exactly half way from left to right, its middle a third of the way down from the top edge. A person's head is painted into that hole later. "
+    + BRUSH + PIG.format(c="oxblood red for the body, soot black for a few fur strokes, and a paler dusty flesh pink for the ears, paws and tail") + SQ)
+# The raw was mirrored (the writer's signature lies at the lower right, over no tail) and its whiskers thinned by half (as thick as the paws they read as
+# spider legs). The pad puts the hole at the middle, where the head is painted.
+M["mock_1"].update(CLEAN, rim=True, pad=(0, 0, 0.1, 0.06))
+EMBLEM = ("The middle of the picture, a round area half the picture's height across, is where a faction's emblem was already painted; it is left empty and transparent except for the strokes named here that "
+          "cross it, because the emblem is added underneath later. ")
+for i, (t, c) in enumerate([
+        ("two unbroken bright red brush strokes make one big X from corner to corner, crossing right over the middle; long red runs drip from it. On the left, over the X, one big crude fist in chalk white, seen "
+         "flat from the side like a thumbs-down sign: a round lumpy fist with four short curled fingers marked by three short soot-black lines, and one very long, very fat thumb sticking out of its bottom and "
+         "pointing straight down to the bottom edge, as long as the fist is tall. Anyone who sees it for one second says: thumbs down", "bright rust red for the X, chalk white for the fist with soot black finger lines"),
+        ("Two huge rust-red brush strokes make one big X from corner to corner, each stroke unbroken and crossing right over the middle; long red runs drip from it. Under it sits a big crude steaming heap of dung, "
+         "three fat coils, with three wavy stink lines rising on each side and a few fat flies. Anyone who sees it for one second says: that is an insult",
+         "bright rust red for the X, dull ochre brown dung with a chalk white edge, chalk white stink lines")]):
+    add(f"insult_{i}", F + "FactionInsult", 1.3, "brush", 0.0, "A rude insult to a hated faction, painted over their emblem on a wall: " + t + ". Crude, angry and funny, lopsided, never a badge. " + EMBLEM + BRUSH + PIG.format(c=c) + SQ)
+    M[f"insult_{i}"].update(CLEAN)
+for i, t in enumerate(["A total eclipse, the holy sign of people who love the dark: one big solid round disc of thick black paint, perfectly readable as a black sun, and bursting out from behind it all the way round a ragged "
+                       "ring of pale bone-white paint, wide and bright against the disc, its outer edge torn into long uneven flames like a corona, longest at the top left",
+                       "A black sun going down: one big solid round disc of thick wet black paint with a thick ragged pale ring of daylight round it, a dozen short fat pale rays flicked outward from the ring, and five or six "
+                       "long heavy runs of black paint pouring straight down from the disc across the ring, as if the dark were melting out of it"]):
+    add(f"darkness_{i}", F + "Glyph_Darkness", 1.25, "brush", 0.0, t + ". The disc is round, in the middle, and fills most of the height. Painted by a believer with care but a rough hand. " + RAG + PIG.format(c="soot black, warm bone white") + SQ)
+    M[f"darkness_{i}"].update(CLEAN)
+# A piece by an awful hand is its own drawing (ModExtension_Graffiti.awfulTexPath), one for each of the four pieces, in that piece's colours and in their order.
+for i, (t, c) in enumerate([("lumpy crooked shapes with one limp bent arrow that droops", "dull rust red, burnt orange, soot black lines, a little chalk"), ("round shapes like squashed potatoes", "dull blue, lime white, soot black lines"),
+                            ("shaky leaning spikes like broken teeth, and a lopsided sun with a stupid face behind them", "ochre, oxblood, soot black lines"), ("limp tangled ribbons like dropped noodles", "oxide green, chalk, dull violet")]):
+    add(f"awful_{'abcd'[i]}", F + "Piece_Awful", 3, "spray", 0.0, f"A very bad attempt at a big graffiti piece, by somebody with no talent at all who thinks it is good: {t}. They meant to copy a cool wall piece of fat letters, but it spells "
+        "nothing and went wrong: wobbly lumpy shapes like a small child's, each another size, the first huge, the last few crammed in tiny because the space ran out, the whole row sagging downhill to the right; crooked shaky outlines that miss "
+        "the colour inside them, the colour scribbled in with big bare gaps and slopped far outside the lines, one shape half scribbled out and started again, fat drips and blobs everywhere. Ugly, clumsy, embarrassing, and plainly paint. "
+        "Nothing sharp, nothing stylish, nothing skilful, no good lettering, no symmetry. " + SPRAY + PIG.format(c=c) + L3)
+
 def gen(workers):
     q = queue.Queue()
     for n, m in M.items():

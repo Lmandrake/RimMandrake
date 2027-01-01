@@ -791,7 +791,7 @@ PLAN = [
     (G('Bloodfeeding'), 'dropshadow', dict(shadow=SOOT, face=BLOOD, edge=CHALK, mirror=True)),
     (G('Cannibal'), 'poster', dict(ink2=BLOOD, ink1=SOOT, mirror=True)),
     (G('Collectivist'), 'poster', dict(ink2=OCHRE, ink1=SOOT, mirror=True)),
-    (G('Darkness'), 'dropshadow', dict(shadow=OXBLOOD, face=SOOT, edge=CHALK, depth=(10, 8), mirror=True)),
+    # Darkness: its second look is a drawing of its own since 0.3.11 (manifest.py, darkness_1); derived, it read as meat or a skull.
     (G('FemaleSupremacy'), 'poster', dict(ink2=VIOLET, ink1=SOOT)),
     (G('FleshPurity'), 'poster', dict(ink2=BLOOD, ink1=SOOT, mirror=True)),
     (G('Guilty'), 'outline', dict(line=(200, 200, 196), fill=(70, 70, 70), width=5, hatch=True, mirror=True, inner_detail=0.9)),

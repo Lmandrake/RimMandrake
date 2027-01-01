@@ -981,9 +981,18 @@ namespace RimMandrake.Graffiti
         /// <summary>The material of this mark's own drawing (its variant), before pigment, craft or weather.</summary>
         private Material ArtMat()
         {
+            return ArtGraphic(out _)?.MatAt(Rot4.North, this);
+        }
+
+        /// <summary>This mark's own drawing. awful: it is one drawn badly for an awful hand (ModExtension_Graffiti.awfulTexPath).</summary>
+        private Graphic ArtGraphic(out bool awful)
+        {
             Graphic g = Graphic;
+            string path = def.GetModExtension<ModExtension_Graffiti>()?.awfulTexPath;
+            awful = g != null && RM_GraffitiKernel.AwfulDrawing(Look, !path.NullOrEmpty());
+            if (awful) g = GraphicDatabase.Get<Graphic_Random>(path, g.Shader, g.drawSize, g.color);
             if (g is Graphic_Random random) g = variant >= 0 ? random.SubGraphicAtIndex(LookShown(random.SubGraphicsCount)) : random.SubGraphicFor(this);
-            return g?.MatAt(Rot4.North, this);
+            return g;
         }
 
         // A painted mark lies in its wall's plane (WallPlane, RM_GraffitiKernel.MarkPieces): stopped at the crease and the corners,
@@ -1019,26 +1028,7 @@ namespace RimMandrake.Graffiti
             float through = Mathf.Clamp(ThroughOf(ext) + craftThrough + 0.1f * fade, 0.04f, 0.85f);
             if (cachedFrameMat == null && cachedIconMat == null)
             {
-                if (cachedHeadMat != null)
-                {
-                    // Their head in the gap the art leaves, under the art: the horns go over the hair.
-                    float tc = WallPlane.CenterT(this, width, height, slope, lift);
-                    float headH = height * ext.gapSize;
-                    // The head is paint like the rest: it weathers with its frame and the wall comes back through it (pass 16; it had stayed crisp
-                    // and lit like the UI while the horns round it wore away).
-                    Material head = cachedHeadMat;
-                    if (fade > 0f && head.mainTexture != null)
-                    {
-                        Texture2D eatenHead = WallPlane.Weathered(head.mainTexture, weatherStep, thingIDNumber);
-                        if (eatenHead != null) head = MaterialPool.MatFrom(new MaterialRequest(eatenHead, head.shader, new Color(1f, 1f, 1f, 1f - 0.08f * fade)));
-                    }
-                    WallPlane.Print(layer, this, head, headH * 0.92f, headH, slide, slope, lift, false, through, 0f, tc + (ext.gapV - 0.5f) * height);
-                }
-                Graphic g = Graphic;
-                if (g is Graphic_Random random)
-                {
-                    g = variant >= 0 ? random.SubGraphicAtIndex(LookShown(random.SubGraphicsCount)) : random.SubGraphicFor(this);
-                }
+                Graphic g = ArtGraphic(out bool awfulDrawing);
                 if (g == null) return;
                 Material mat = g.MatAt(Rot4.North, this);
                 if (ext != null && ext.pigmented && !string.IsNullOrEmpty(g.path))
@@ -1049,8 +1039,8 @@ namespace RimMandrake.Graffiti
                 {
                     mat = MaterialPool.MatFrom(g.path, g.Shader, Muddied(Color.white, mud));
                 }
-                // A gouge is the wall, and the wall doesn't run.
-                float runs = RM_GraffitiStage.oldWeather || ext?.wallThrough == 0f ? 0f : RM_GraffitiKernel.CraftDrips(look);
+                // A gouge is the wall, and the wall doesn't run. An awful drawing has its own runs and botches in it.
+                float runs = RM_GraffitiStage.oldWeather || awfulDrawing || ext?.wallThrough == 0f ? 0f : RM_GraffitiKernel.CraftDrips(look);
                 if (runs > 0f && mat.mainTexture != null)
                 {
                     Texture2D run = WallPlane.Dripped(mat.mainTexture, runs, thingIDNumber);
@@ -1076,7 +1066,21 @@ namespace RimMandrake.Graffiti
                     Texture2D eaten = WallPlane.Weathered(mat.mainTexture, weatherStep, thingIDNumber);
                     mat = eaten != null ? MaterialPool.MatFrom(new MaterialRequest(eaten, g.Shader, worn)) : MaterialPool.MatFrom(g.path, g.Shader, worn);
                 }
-                float smear = RM_GraffitiKernel.CraftSmear(look);
+                if (cachedHeadMat != null)
+                {
+                    // Their head (or the faction's emblem) in the gap the art leaves, under the art: the horns go over the hair. Its queue says so:
+                    // with the art's own queue the engine chose the order, and some emblems covered the X that crosses them out (live, 2027-01-01).
+                    float tc = WallPlane.CenterT(this, width, height, slope, lift);
+                    float headH = height * ext.gapSize;
+                    // The head is paint like the rest: it weathers with its frame and the wall comes back through it (pass 16; it had stayed crisp
+                    // and lit like the UI while the horns round it wore away).
+                    Texture headTex = (fade > 0f ? WallPlane.Weathered(cachedHeadMat.mainTexture, weatherStep, thingIDNumber) : null) ?? cachedHeadMat.mainTexture;
+                    Color headTone = cachedHeadMat.color;     // a worn emblem keeps its faction's colour (it had turned white)
+                    headTone.a *= 1f - 0.08f * fade;
+                    Material head = MaterialPool.MatFrom(new MaterialRequest(headTex, cachedHeadMat.shader, headTone) { renderQueue = mat.renderQueue - RM_GraffitiKernel.HeadUnder });
+                    WallPlane.Print(layer, this, head, headH * 0.92f, headH, slide, slope, lift, false, through, 0f, tc + (ext.gapV - 0.5f) * height);
+                }
+                float smear = awfulDrawing ? 0f : RM_GraffitiKernel.CraftSmear(look);
                 if (smear > 0f && !RM_GraffitiStage.smearOver)
                 {
                     // A clumsy hand's first go, off true and squashed, in thin paint UNDER the shape it then went over: the ghost of a hand that
@@ -1084,7 +1088,7 @@ namespace RimMandrake.Graffiti
                     // glyph into a green smudge on the day-19 wall, a mess rather than a message.
                     Color thin = mat.color;
                     thin.a *= RM_GraffitiStage.oldWeather ? RM_GraffitiKernel.SmearAlpha : RM_GraffitiKernel.SmearAlphaFull;
-                    Material under = MaterialPool.MatFrom(new MaterialRequest((Texture2D)mat.mainTexture, mat.shader, thin) { renderQueue = mat.renderQueue - 1 });
+                    Material under = MaterialPool.MatFrom(new MaterialRequest((Texture2D)mat.mainTexture, mat.shader, thin) { renderQueue = mat.renderQueue - RM_GraffitiKernel.CoatUnder });
                     WallPlane.Print(layer, this, under, width * (1f + 0.12f * smear), height * (1f - 0.18f * smear), slide + 0.09f * smear * width,
                         -slope, lift - 0.04f * smear, flip && cachedHeadMat == null, 0f, 0.0005f);
                 }
@@ -1094,7 +1098,7 @@ namespace RimMandrake.Graffiti
                 if (lum && mat.mainTexture is Texture2D lumTex)
                 {
                     // Luminous pigment: a pale aura sprayed wider under the paint, less wall through it, and the shape kept for LuminousDraw.
-                    Material aura = MaterialPool.MatFrom(new MaterialRequest(lumTex, mat.shader, new Color(0.62f, 1f, 0.86f, 0.6f)) { renderQueue = mat.renderQueue - 2 });
+                    Material aura = MaterialPool.MatFrom(new MaterialRequest(lumTex, mat.shader, new Color(0.62f, 1f, 0.86f, 0.6f)) { renderQueue = mat.renderQueue - RM_GraffitiKernel.AuraUnder });
                     WallPlane.Print(layer, this, aura, width * 1.16f, height * 1.16f, slide, slope, lift, flip && cachedHeadMat == null, 0f, 0.0003f, WallPlane.CenterT(this, width, height, slope, lift));
                     through = Mathf.Min(through, 0.1f);
                     glowTex = lumTex;
@@ -1206,7 +1210,7 @@ namespace RimMandrake.Graffiti
             Color dark = new Color(0.05f + tone.r * 0.16f, 0.045f + tone.g * 0.14f, 0.05f + tone.b * 0.16f, 0.88f * tone.a);
             // A queue under the paint's, so only the block's edge shows past the letters. An altitude bump alone doesn't decide it: live, the
             // block drew over the letters and a masterwork went to a dark mass.
-            Material shadow = MaterialPool.MatFrom(new MaterialRequest((Texture2D)paint.mainTexture, g.Shader, dark) { renderQueue = paint.renderQueue - 1 });
+            Material shadow = MaterialPool.MatFrom(new MaterialRequest((Texture2D)paint.mainTexture, g.Shader, dark) { renderQueue = paint.renderQueue - RM_GraffitiKernel.CoatUnder });
             float tc = WallPlane.CenterT(this, width, height, slope, lift);
             for (int i = 1; i <= steps; i++)
             {

@@ -16,6 +16,7 @@ M = "Source/RM_GraffitiMod.cs"
 PLANTS = [
     ("form is not an enum name", D, "<form>Tag</form>", "<form>Tagg</form>", "gr-ext"),
     ("negative pool weight", D, "<poolWeight>", "<poolWeight>-", "gr-ext"),
+    ("awful drawings in a folder with no picture", D, "RM_Graffiti_Piece_Awful<", "RM_Graffiti_Piece_Awfull<", "gr-ext"),
     ("minArtistic far too high", D, "<minArtistic>4</minArtistic>", "<minArtistic>60</minArtistic>", "gr-ext"),
     ("thingClass back to plain Filth", D, "<thingClass>RimMandrake.Graffiti.Filth_Mark</thingClass>", "<thingClass>Filth</thingClass>", "gr-class"),
     ("category not Filth", D, "<category>Filth</category>", "<category>Item</category>", "gr-class"),
@@ -28,4 +29,4 @@ PLANTS = [
 ]
 
 if __name__ == "__main__":
-    sys.exit(H.run("Graffiti", "lint_graffiti_defs.py", PLANTS))
+    sys.exit(H.run("Graffiti", "lint_graffiti_defs.py", PLANTS, keep=("Textures",)))   # the awful-drawings check reads the pictures

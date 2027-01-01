@@ -46,6 +46,10 @@ namespace RimMandrake.Graffiti
         /// <summary>How much of the wall's own surface comes back over this mark; negative for the form's usual. A gouge carries no paint: 0, it is the wall.</summary>
         public float wallThrough = -1f;
 
+        /// <summary>A folder of drawings this mark shows instead of its own when an awful hand made it, in the order of its own pictures
+        /// (the same colours, botched). Null: an awful mark is its own drawing, run and gone over (CraftDrips, CraftSmear).</summary>
+        public string awfulTexPath;
+
         public bool designatorEligible;
         public bool raidExitEligible;
 

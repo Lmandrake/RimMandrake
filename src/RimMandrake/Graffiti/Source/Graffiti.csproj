@@ -21,7 +21,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>RimMandrakeGraffiti</AssemblyName>
     <RootNamespace>RimMandrake.Graffiti</RootNamespace>
-    <Version>0.3.10</Version>
+    <Version>0.3.11</Version>
 
     <OutputPath>..\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>

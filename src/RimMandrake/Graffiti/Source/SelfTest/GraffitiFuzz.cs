@@ -1143,17 +1143,26 @@ namespace RimMandrake.Graffiti.SelfTest
                     Check(RM_GraffitiKernel.GrudgePainterGone(miss, dead, gone, spawned, same) == want, $"lead: painter missing {miss} dead {dead} destroyed {gone} spawned {spawned} same map {same}");
                 }
             }),
-            // C1, bar 10 (reads at play zoom): on a mark 1.25 wide or less the signature is at most 0.4 of the mark (the review: "nearly as big as
+            // C1, bar 10 (reads at play zoom): on a mark 1.35 wide or less (every tag, glyph, sigil and faction insult) the signature is at most 0.4 of the mark (the review: "nearly as big as
             // the mark"), and stays legible (0.3 cell, our own floor); wider marks keep the 0.2.2 signature; never larger on a narrower mark
             ("C1", r =>
             {
                 {
                     float w = (float)(r.NextDouble() * 4 + 0.5);
                     float s = RM_GraffitiKernel.SignatureWidth(w);
-                    if (w <= 1.25f) Check(s <= 0.4f * w + 1e-4f && s >= Math.Min(0.3f, 0.4f * w) - 1e-4f, $"C1: signature {s:0.00} on a {w:0.00}-wide mark");
+                    if (w <= 1.35f) Check(s <= 0.4f * w + 1e-4f && s >= Math.Min(0.3f, 0.4f * w) - 1e-4f, $"C1: signature {s:0.00} on a {w:0.00}-wide mark");
                     else Check(Math.Abs(s - Math.Min(w * 0.64f, 0.85f)) < 1e-4f, $"C1: signature on a wide mark changed: {s}");
                     float w2 = w + (float)r.NextDouble();
                     Check(RM_GraffitiKernel.SignatureWidth(w2) >= s - 1e-4f, $"C1: signature shrank on the wider mark {w2}");
+                }
+            }),
+            // an awful mark whose def has its own awful drawings shows one of those, and no better hand ever does
+            ("AWFUL", r =>
+            {
+                for (int q = RM_GraffitiKernel.Awful; q <= RM_GraffitiKernel.Legendary; q++)
+                {
+                    Check(!RM_GraffitiKernel.AwfulDrawing(q, false), $"AWFUL: quality {q} with no awful drawings asked for one");
+                    Check(RM_GraffitiKernel.AwfulDrawing(q, true) == (q == 0), $"AWFUL: quality {q} shows the wrong kind of drawing");
                 }
             }),
             // C5: a wall rebuilt in place keeps its marks; a wall gone for good, or not rebuilt in the grace, takes them

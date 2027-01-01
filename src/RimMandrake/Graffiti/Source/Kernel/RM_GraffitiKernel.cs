@@ -1405,6 +1405,13 @@ namespace RimMandrake.Graffiti
             bucket = quality <= Normal ? quality : 3;
         }
 
+        /// <summary>Does a mark of this quality show its def's own awful drawing (ModExtension_Graffiti.awfulTexPath)? Running and doubling a
+        /// master's drawing left it a master's drawing: an awful piece looked nearly as good as a masterwork (cold reader, 2026-12-31).</summary>
+        public static bool AwfulDrawing(int quality, bool hasAwfulDrawings)
+        {
+            return hasAwfulDrawings && quality == Awful;
+        }
+
         /// <summary>How much a clumsy hand's paint runs (WallPlane.Dripped): an awful hand floods it, a poor one lets some go, anyone who can paint
         /// controls it.</summary>
         public static float CraftDrips(int quality)
@@ -1661,11 +1668,25 @@ namespace RimMandrake.Graffiti
             return missing || dead || destroyed || (spawned && !sameMap);
         }
 
+        /// <summary>How many render queues each layer of a painted mark lies under its drawing. Equal queues leave the order to the engine, and
+        /// every wall print lays a wall overlay one queue above its own paint, so the head (or the emblem) is two under.</summary>
+        public const int HeadUnder = 2;
+
+        /// <summary>A clumsy hand's first coat, and a skilled hand's block shadow: under the head.</summary>
+        public const int CoatUnder = 3;
+
+        /// <summary>The luminous aura: under everything else of the mark.</summary>
+        public const int AuraUnder = 4;
+
+        /// <summary>The widest mark that takes the small signature. 1.25 left out the faction insult and the sigils, 1.3 wide: a signature
+        /// 0.83 wide lay over their lower half (seen live 2026-12-31).</summary>
+        public const float SmallMark = 1.35f;
+
         /// <summary>C1: the painter's signature width on a mark this wide.</summary>
         public static float SignatureWidth(float markWidth)
         {
-            // a tag or bubble (1.25 wide or less) got a signature 0.64 of it, "nearly as big as the mark" (review C1): 0.4 there, the 0.2.2 size wider
-            return markWidth <= 1.25f ? markWidth * 0.4f : Math.Min(markWidth * 0.64f, 0.85f);
+            // a tag, bubble, sigil or insult got a signature 0.64 of it, "nearly as big as the mark" (review C1): 0.4 there, the 0.2.2 size wider
+            return markWidth <= SmallMark ? markWidth * 0.4f : Math.Min(markWidth * 0.64f, 0.85f);
         }
 
         /// <summary>C5: marks held off a wall that is being rebuilt. 0 keep holding, 1 put them back on the new wall, 2 they are lost.</summary>
