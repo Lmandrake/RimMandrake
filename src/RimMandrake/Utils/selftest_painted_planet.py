@@ -57,48 +57,91 @@ def times(folder):
     return {os.path.join(d, f): os.stat(os.path.join(d, f)).st_mtime_ns for d, _, fs in os.walk(folder) for f in fs}
 
 
-def lists(t):
+def game(t):
+    """-> (a game's Mods folder, its walk list without the planet)"""
     mods = os.path.join(t, "Mods")
     os.makedirs(mods)
-    cfg = listing(os.path.join(t, "walk.xml"), WALK)
+    return mods, listing(os.path.join(t, "walk.xml"), WALK)
+
+
+def t_a_walk_list_that_lacks_the_planet_is_red(t):
+    mods, cfg = game(t)
     rc, said = run("check", cfg)
     check("a walk list with no planet is red: he would see a planet with other names", rc == 1, (rc, said))
     rc, said = run("install", mods, cfg)
     ids = PP.active(cfg)[2]
     check("the install names the planet in the walk list", rc == 0 and ids.count(PP.PID) == 1, (rc, said, ids))
     check("the walk list is then green", run("check", cfg)[0] == 0)
+    rc, said = run("check", os.path.join(t, "none.xml"))
+    check("a list that cannot be read is no finding about the list", rc == 3 and "COULD NOT LOOK" in said, (rc, said))
+
+
+def t_the_mods_of_the_list_win_over_the_planet(t):
+    mods, cfg = game(t)
+    run("install", mods, cfg)
+    ids = PP.active(cfg)[2]
     check("the planet stands behind the game and in front of our first mod, so the run's own biome wins",
           [i for i in ids if i != PP.PID] == WALK and ids.index(PP.PID) == WALK.index("mandrake.rm.flowworks"), ids)
+
+
+def t_a_start_with_nothing_new_copies_nothing(t):
+    mods, cfg = game(t)
+    rc, said = run("install", mods, cfg)
     home = os.path.join(mods, PP.FOLDER)
     check("the game folder holds the mod", all(os.path.isfile(os.path.join(home, *p)) for p in (("About", "About.xml"), ("Planet", "planet.txt"), ("kit.json",))), said)
     was, text = times(home), raw(cfg)
     rc, said = run("install", mods, cfg)
     check("with nothing new a second start copies nothing and writes no list", rc == 0 and times(home) == was and raw(cfg) == text, said)
+
+
+def t_the_start_of_a_walk_brings_the_planet_up_to_date(t):
+    mods, cfg = game(t)
+    run("install", mods, cfg)
+    home, text = os.path.join(mods, PP.FOLDER), raw(cfg)
     os.remove(os.path.join(home, "Planet", "planet.txt"))
     with open(os.path.join(home, "kit.json"), "w", encoding="utf-8") as f:
         f.write("{}")                       # as an older build of main left it
     check("the start of a walk whose list names the planet brings an older one up to date",
           run("refresh", mods, cfg)[0] == 0 and raw(cfg) == text and os.path.isfile(os.path.join(home, "Planet", "planet.txt")))
 
-    other = os.path.join(t, "Other")
-    os.makedirs(other)
-    old = listing(os.path.join(t, "old.xml"), WALK)
+
+def t_no_other_list_changes(t):
+    other, old = game(t)
     text = raw(old)
     check("the start of an old walk leaves its list and its game alone", run("refresh", other, old)[0] == 0 and raw(old) == text and not os.listdir(other))
     check("RM_PAINTED_PLANET=0 leaves the list alone", run("install", other, old, RM_PAINTED_PLANET="0")[0] == 0 and raw(old) == text and not os.listdir(other))
     whole = listing(os.path.join(t, "whole.xml"), WALK[:4] + [PP.WHOLE])
     text = raw(whole)
     check("a list with Baroque Biomes shows the planet and is left alone", run("install", other, whole)[0] == 0 and raw(whole) == text and not os.listdir(other) and run("check", whole)[0] == 0)
+
+
+def t_a_build_that_fails_puts_nothing_in(t):
+    other, _ = game(t)
     bare = listing(os.path.join(t, "bare.xml"), WALK[1:])
     text = raw(bare)
     rc, said = run("install", other, bare)
     check("a list that cannot hold the planet stays as it was, and the reason is said", rc == 3 and raw(bare) == text and "Harmony" in said, (rc, said))
-    rc, said = run("check", os.path.join(t, "none.xml"))
-    check("a list that cannot be read is no finding about the list", rc == 3 and "COULD NOT LOOK" in said, (rc, said))
-    return home
+    # a planet painted with a biome that no dump names: a refusal, and never a map with desert in its place
+    main = PP.Main(REPO, "HEAD")
+    text = main.read(PP.planet_save(main)).decode("utf-8")
+    names = {"biomes": set(), "rivers": set(), "roads": set(), "mutators": set()}
+    for p in main.blob:
+        if re.match(r"^world/map_table/[^/]+/states\.txt\.gz$", p):
+            for k, v in PP.names_of(gzip.decompress(main.read(p)).decode("utf-8").splitlines()).items():
+                names.setdefault(k, set()).update(v)
+    names["biomes"] -= {"RM_Stillsand"}
+    geom = worldgeom.Geometry(21872)
+    try:
+        PP.planet_lines(text, names, lambda t: [int(x) for x in geom.neighbours(t)])
+        check("a biome of the planet that no dump names is refused", False, "no refusal")
+    except PP.Refused as e:
+        check("a biome of the planet that no dump names is refused", "no list of its tiles names" in str(e), e)
 
 
-def made(home):
+def t_each_def_on_the_planet_comes_with_the_mod(t):
+    mods, cfg = game(t)
+    run("install", mods, cfg)
+    home = os.path.join(mods, PP.FOLDER)
     with open(os.path.join(home, "Planet", "planet.txt"), encoding="utf-8") as f:
         rows = [line.rstrip("\n").split("|") for line in f]
     tiles = [r for r in rows if r[0] == "tile"]
@@ -118,25 +161,7 @@ def made(home):
                                                                             and {k.text for k in e.iter("kindDef")} == {"Settlement"} for e in folk))
 
 
-def strange():
-    """A planet painted with a biome that no dump names: a refusal, and never a map with desert in its place."""
-    main = PP.Main(REPO, "HEAD")
-    text = main.read(PP.planet_save(main)).decode("utf-8")
-    names = {"biomes": set(), "rivers": set(), "roads": set(), "mutators": set()}
-    for p in main.blob:
-        if re.match(r"^world/map_table/[^/]+/states\.txt\.gz$", p):
-            for k, v in PP.names_of(gzip.decompress(main.read(p)).decode("utf-8").splitlines()).items():
-                names.setdefault(k, set()).update(v)
-    names["biomes"] -= {"RM_Stillsand"}
-    geom = worldgeom.Geometry(21872)
-    try:
-        PP.planet_lines(text, names, lambda t: [int(x) for x in geom.neighbours(t)])
-        check("a biome of the planet that no dump names is refused", False, "no refusal")
-    except PP.Refused as e:
-        check("a biome of the planet that no dump names is refused", "no list of its tiles names" in str(e), e)
-
-
-def newest():
+def t_canon_names_the_newest_world_save(t):
     """The save that he sees is the newest world save of this repo. On 2026-12-31 a newer one lay beside it for three hours, and canon.yml named the older."""
     r = subprocess.run(["git", "-C", REPO, "log", "--diff-filter=A", "--format=", "--name-only", "--", "world/ASHKARR_*.rws"], capture_output=True, text=True)
     saves = [x for x in r.stdout.split("\n") if x and "_SMALL" not in x and os.path.exists(os.path.join(REPO, x))]
@@ -148,11 +173,14 @@ def newest():
 
 
 def main():
-    with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR")) as t:
+    with tempfile.TemporaryDirectory() as t:
         os.environ["RM_PAINTED_PLANET_STORE"] = os.path.join(t, "store")
-        made(lists(t))
-    strange()
-    newest()
+        for test in (t_a_walk_list_that_lacks_the_planet_is_red, t_the_mods_of_the_list_win_over_the_planet, t_a_start_with_nothing_new_copies_nothing,
+                     t_the_start_of_a_walk_brings_the_planet_up_to_date, t_no_other_list_changes, t_a_build_that_fails_puts_nothing_in,
+                     t_each_def_on_the_planet_comes_with_the_mod, t_canon_names_the_newest_world_save):
+            here = os.path.join(t, test.__name__)
+            os.makedirs(here)
+            test(here)
     print("%d failed" % len(fails) if fails else "all passed")
     return 1 if fails else 0
 

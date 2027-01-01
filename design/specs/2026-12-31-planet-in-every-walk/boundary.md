@@ -44,13 +44,25 @@ We need to skip all this "preparing a walk for you" waiting. I notice Asteroids:
 - The save holds the hash of its planet. When a game is loaded with a newer planet in the mod, the planet is brought up to date; a tile on which the
   player or a quest has something stays as it was, and the asteroids stay where they were.
 
-## Promises
+## PROMISES
 
+- **a-walk-list-that-lacks-the-planet-is-red.** `painted_planet.py check <ModsConfig.xml>` ends 1 on a list that does not show the planet, and the start
+  of a walk says it. A list that cannot be read ends 3.
+- **the-mods-of-the-list-win-over-the-planet.** The mod stands behind the game and in front of our first mod.
+- **a-start-with-nothing-new-copies-nothing.** No file of the game and no list is written again.
+- **the-start-of-a-walk-brings-the-planet-up-to-date.** `refresh` puts the newest planet of main into a game whose list names it.
+- **no-other-list-changes.** A list that loads Baroque Biomes, a list with the switch off and, at `refresh`, a list without the mod stay as they are.
+- **a-build-that-fails-puts-nothing-in.** It says why, leaves the game and the list, and does not stop the deploy of a run.
+- **each-def-on-the-planet-comes-with-the-mod.** Each biome, mutator, landmark and people of ours that stands on a tile has a def, and no def asks for the
+  code of a mod that is not in the list.
+- **canon-names-the-newest-world-save.** A new world save of the repo that `canon.yml` does not name is red at `./publish`.
+
+## Promises that only a game shows
+
+`prove_painted_planet_live.py` reads them in a running game.
+
+- The game holds each tile, land, town and asteroid of the planet; the same after a save and a load; the same after a newer planet.
 - No other game changes. A world that this mod did not make has no mark, and nothing is written into it. Walk saves from before stay as they are.
-- No list that loads Baroque Biomes gets the mod.
-- `canon.yml` names the newest world save of the repo: a new one that lands beside it, unnamed, turns the selftest red at `./publish`.
-- A build that fails puts nothing into the game or the list, says why, and does not stop the deploy of a run.
-- A walk list for him that does not show the planet is red: `painted_planet.py check <ModsConfig.xml>` ends 1, and a start of a walk says it.
 - It never ships: `src/big_mods.json`, `never_shipped`.
 
 ## The switch
