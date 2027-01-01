@@ -24,6 +24,9 @@
 //
 // NEXT-STATION POSTS (the user, 2026-12-31): beside each station sign of a walk stand "Next: S5" and "Back: S3", which take the
 // camera there; two keys do the same. JawaBenchStationPosts.cs draws them from here and reads the clicks (ClickPrefix).
+//
+// BUTTONS OF A STATION (the user, 2027-01-01): field 9 of an add-op line holds what a click on the sign offers at the bottom of the
+// screen ("Start a dust devil", "Reset this station"). JawaBenchStationButtons.cs reads the field and shows the buttons.
 
 using System;
 using System.Collections.Generic;
@@ -55,6 +58,10 @@ namespace JawaBench.BridgeTools
         public TextAnchor TitleAnchor = TextAnchor.UpperCenter, SubAnchor = TextAnchor.UpperCenter;
         public Color? BgColor, SubTextColor;
         public JawaBenchStationPostsCore.Box? Scene;
+        public string ButtonsRaw;                                            // op field 9, as it was written
+        public List<JawaBenchStationButtonsCore.Button> Buttons;             // null: a sign without buttons
+        public IntVec3? ObjectAt;                                            // the named object that shows the buttons too
+        public List<Command_Action> Commands;
         private readonly System.WeakReference<Game> _game = new System.WeakReference<Game>(null);
         public Game Game          // map uniqueIDs restart per game
         {
@@ -76,9 +83,11 @@ namespace JawaBench.BridgeTools
         internal static bool SidecarHooks;
         internal static bool PostsHook;          // the next-station posts are drawn only while their clicks are read
         internal static string PostsError;
+        private static int _signsFrame = -10;
         private static readonly Dictionary<JawaReviewLabel, Rect> SignRects = new Dictionary<JawaReviewLabel, Rect>();
         internal static string SidecarError, PendingSave, LastSidecarRead, LastSidecarWritten;
         internal static int LastSidecarCount;
+        internal static readonly List<string> ButtonsErrors = new List<string>();      // of the last sidecar that was read
         private static System.WeakReference<Map> _mapAtLoad;     // the sidecar waits for the current map to change
         private const float SignMinCellPx = 28f;
 
@@ -95,12 +104,18 @@ namespace JawaBench.BridgeTools
             return l.X.ToString(CultureInfo.InvariantCulture) + "|" + l.Z.ToString(CultureInfo.InvariantCulture) + "|" +
                    l.Text + "|" + (l.SubRaw ?? "") + "|#" + ColorUtility.ToHtmlStringRGB(l.Color) + "|" +
                    (l.SizeName ?? "medium") + "|" + (l.Tag ?? "") +
-                   (string.IsNullOrEmpty(l.FmtRaw) ? "" : "|" + l.FmtRaw);
+                   (string.IsNullOrEmpty(l.FmtRaw) && l.ButtonsRaw == null ? "" : "|" + l.FmtRaw) + (l.ButtonsRaw == null ? "" : "|" + l.ButtonsRaw);
         }
 
-        /// <summary>Parse one add-op line onto a map. Returns null on success, else the refusal.</summary>
-        internal static string AddOp(Map map, string line, string defaultTag)
+        /// <summary>The sign under this place of the screen, as the signs were drawn last, or null.</summary>
+        internal static JawaReviewLabel SignAt(Vector2 mouse) =>
+            Time.frameCount - _signsFrame > 2 ? null : SignRects.LastOrDefault(p => p.Value.Contains(mouse)).Key;
+
+        /// <summary>Parse one add-op line onto a map. Returns null on success, else the refusal. A sign whose buttons are wrong still
+        /// stands, without them: `buttons` says why.</summary>
+        internal static string AddOp(Map map, string line, string defaultTag, out string buttons)
         {
+            buttons = null;
             string[] f = line.Split('|');
             if (f.Length < 3 || !int.TryParse(f[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out int x)
                 || !int.TryParse(f[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out int z))
@@ -131,6 +146,7 @@ namespace JawaBench.BridgeTools
                 if (why != null) return why;
             }
             Labels.Add(label);
+            if (f.Length > 8 && f[8].Trim().Length > 0) buttons = JawaBenchStationButtons.Bind(map, label, f[8].Trim());
             return null;
         }
 
@@ -211,12 +227,17 @@ namespace JawaBench.BridgeTools
             Labels.RemoveAll(l => l.Game != Current.Game);
             var parts = JawaBenchStationPostsCore.ReadSignFile(File.ReadAllLines(p));
             int n = 0;
+            ButtonsErrors.Clear();
             foreach (var part in parts)
             {
                 Map map = Find.Maps.FirstOrDefault(m => m.uniqueID == part.Key) ?? (parts.Count == 1 ? Find.CurrentMap : null);
                 if (map == null) continue;
                 Labels.RemoveAll(l => l.MapId == map.uniqueID);
-                n += part.Value.Count(line => AddOp(map, line, "") == null);
+                foreach (string line in part.Value)
+                {
+                    if (AddOp(map, line, "", out string bad) == null) n++;
+                    if (bad != null) ButtonsErrors.Add(bad);
+                }
             }
             LastSidecarRead = saveName;
             LastSidecarCount = n;
@@ -252,6 +273,7 @@ namespace JawaBench.BridgeTools
             try
             {
                 Labels.Clear();
+                JawaBenchStationReset.Forget();
                 PendingSave = saveFileName;
                 _mapAtLoad = new System.WeakReference<Map>(Find.CurrentMap);
             }
@@ -312,6 +334,12 @@ namespace JawaBench.BridgeTools
 
         private static void ClickPrefix()
         {
+            try { if (Labels.Count > 0) JawaBenchStationButtons.OnInput(); }
+            catch (Exception e)
+            {
+                JawaBenchStationButtons.Hooked = false;
+                JawaBenchStationButtons.HookError = "buttons switched off after a click: " + e.GetType().Name + ": " + e.Message;
+            }
             try { if (PostsHook && Labels.Count > 0) JawaBenchStationPosts.OnInput(); }
             catch (Exception e)
             {
@@ -349,6 +377,7 @@ namespace JawaBench.BridgeTools
                 float cellPx = Mathf.Abs(c1.x - c0.x);
                 bool zoomedOut = cellPx < SignMinCellPx;
                 SignRects.Clear();
+                _signsFrame = Time.frameCount;
                 GameFont oldFont = Text.Font;
                 TextAnchor oldAnchor = Text.Anchor;
                 Color oldColor = GUI.color;
@@ -369,7 +398,7 @@ namespace JawaBench.BridgeTools
                     SignRects[l] = r;
                     Widgets.DrawBoxSolid(r, l.BgColor ?? Bg);
                     GUI.color = l.Color;
-                    Widgets.DrawBox(r, 1);
+                    Widgets.DrawBox(r, l.Buttons != null ? 3 : 1);      // a sign with buttons looks like one that can be clicked
                     // A left or right anchor keeps 7 px off each border; centre keeps the old full-width rect, so a
                     // centred sign wraps and draws exactly as before (a rect only CalcSize wide may wrap its last word).
                     bool centred = l.TitleAnchor == TextAnchor.UpperCenter;
@@ -418,7 +447,7 @@ namespace JawaBench.BridgeTools
             "jawa/review_label",
             Description = "DEV ONLY (human review maps). Floating text labels pinned to map cells, drawn every frame " +
                 "over the current map until cleared. action=add: ops is newline-separated label lines " +
-                "'x|z|text[|sub[|#rrggbb[|tiny,small,medium[|tag[|format]]]]]]' (sub = a smaller second line; default colour " +
+                "'x|z|text[|sub[|#rrggbb[|tiny,small,medium[|tag[|format[|buttons]]]]]]]' (sub = a smaller second line; default colour " +
                 "#ffd27f, size medium; format = 'key=value;...' with align=left|center|right (default center), bg=#rrggbb[aa], scene=x1,z1,x2,z2 (the cells the Next posts show with the sign), " +
                 "sub=#rrggbb (sub-line colour), title=tiny|small|medium; an unknown key or value is refused). action=clear: removes the labels of the current map whose tag equals 'tag' (all " +
                 "of this map's labels when tag is empty). action=list: returns them. action=show/hide toggles drawing. " +
@@ -430,17 +459,27 @@ namespace JawaBench.BridgeTools
                 "Beside each station sign of a walk ('S5 ...', 'STATION 5: ...') the drawer puts two posts, 'Next: S6' and 'Back: S4', " +
                 "that take the camera there on a click; two keys do the same. They need nothing from the caller; list returns them in posts. " +
                 "In a tour (stations on several maps) the last station of a map leads to the next map. action=go takes the camera to a station " +
-                "of any map ('station': S4 or 4; empty = the first board) in the next drawn frame; posts.lastGo of a later list shows it.",
-            ResultDescription = "success, installed, added, refused[], removed, count (this map), labels[] and posts (stops, at, keys, drawn[] with the " +
+                "of any map ('station': S4 or 4; empty = the first board) in the next drawn frame; posts.lastGo of a later list shows it. " +
+                "BUTTONS: a click on a sign whose op has the field buttons shows them as commands at the bottom of the screen. The field is " +
+                "'[@x,z;]label~step~step;label~step'; a step is action:CATEGORY/NAME[@x,z] (a debug action of a loaded mod, a menu's entry as " +
+                "CATEGORY/NAME/ENTRY), setting:TYPE.FIELD=VALUE, or reset:x1,z1,x2,z2; @x,z is the cell of a named object that shows them too; " +
+                "the characters % ; ~ | @ = inside a label, name or value are %XX. A wrong button is reported in buttonsRefused and its sign stands " +
+                "without buttons. reset puts the things, people, ground, fire and weather of that rectangle back as they were when the sign was " +
+                "first placed in this game or read with its save. It CANNOT bring back: what a mod remembers outside things and ground, things and people outside the " +
+                "rectangle, goods merged into other stacks, visits and group orders, relations, research, the clock, a body that the game has discarded. " +
+                "action=press runs the button 'button' of 'station' on the map in view. action=remember takes the picture that reset goes " +
+                "back to again, now (of 'station', or of every station).",
+            ResultDescription = "success, installed, added, refused[], buttonsRefused[], removed, count (this map), pressed and notBack (press), buttons (list: picked, presses, remembered[], errors[]), labels[] and posts (stops, at, keys, drawn[] with the " +
                 "window pixel of each post's middle, lastGo, camera) for list, draws.")]
         public static async Task<object> ReviewLabel(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
-            [ToolParameter(Description = "add | clear | list | show | hide | go")] string action = "list",
-            [ToolParameter(Description = "add: newline-separated 'x|z|text[|sub[|#rrggbb[|size[|tag[|format]]]]]]'")] string ops = null,
+            [ToolParameter(Description = "add | clear | list | show | hide | go | press | remember | save_sidecar | load_sidecar")] string action = "list",
+            [ToolParameter(Description = "add: newline-separated 'x|z|text[|sub[|#rrggbb[|size[|tag[|format[|buttons]]]]]]]'")] string ops = null,
             [ToolParameter(Description = "clear: only labels with this tag (empty = all on this map); add: default tag for ops without one")] string tag = null,
             [ToolParameter(Description = "save_sidecar / load_sidecar: the save name (no .rws) whose sign sidecar to write from / read onto its maps")] string saveName = null,
-            [ToolParameter(Description = "go: the station (S4 or 4); empty = the first board of the tour")] string station = null,
+            [ToolParameter(Description = "go: the station (S4 or 4); empty = the first board of the tour. press, remember: the station (S4)")] string station = null,
+            [ToolParameter(Description = "press: the label of the button, as the plan writes it")] string button = null,
             [ToolParameter(Description = "add, clear, list: the uniqueID of the map whose labels are meant; -1 = the map in view")] int mapId = -1)
         {
             return await ctx.OnMain(() =>
@@ -453,6 +492,8 @@ namespace JawaBench.BridgeTools
                 string act = (action ?? "list").Trim().ToLowerInvariant();
                 int added = 0, removed = 0;
                 var refused = new List<string>();
+                var buttonsRefused = new List<string>();
+                string notBack = null;
                 if (act == "add")
                 {
                     if (string.IsNullOrEmpty(ops)) return Fail("action=add needs ops.");
@@ -460,7 +501,8 @@ namespace JawaBench.BridgeTools
                     {
                         string line = raw.Trim('\r', ' ');
                         if (line.Length == 0) continue;
-                        string why = JawaBenchReviewLabelDrawer.AddOp(map, line, tag);
+                        string why = JawaBenchReviewLabelDrawer.AddOp(map, line, tag, out string bad);
+                        if (bad != null) buttonsRefused.Add(line.Split('|')[2] + ": " + bad);
                         if (why == null) added++;
                         else refused.Add(line + " -> " + why);
                     }
@@ -475,6 +517,7 @@ namespace JawaBench.BridgeTools
                         {
                             added = JawaBenchReviewLabelDrawer.ReadSidecar(saveName);
                             if (added < 0) return Fail("no sidecar at " + JawaBenchReviewLabelDrawer.SidecarPath(saveName));
+                            buttonsRefused.AddRange(JawaBenchReviewLabelDrawer.ButtonsErrors);
                         }
                     }
                     catch (Exception e) { return Fail(act + ": " + e.GetType().Name + ": " + e.Message); }
@@ -491,18 +534,33 @@ namespace JawaBench.BridgeTools
                     if (want.Length > 0 && !int.TryParse(want, NumberStyles.Integer, CultureInfo.InvariantCulture, out number)) return Fail("station '" + station + "' is no number.");
                     if (!JawaBenchStationPosts.Ask(map, number)) return Fail("No walk map has the station " + (want.Length == 0 ? "board" : "S" + number) + ".");
                 }
+                else if (act == "press")
+                {
+                    var on = L.Where(l => l.Buttons != null && l.Game == Current.Game && l.MapId == map.uniqueID &&
+                        JawaBenchStationButtons.StationOf(l) == map.uniqueID + ":" + (station ?? "").Trim()).ToList();
+                    var b = on.SelectMany(l => l.Buttons).FirstOrDefault(o => o.Label == button);
+                    if (b == null) return Fail(on.Count == 0 ? "No sign of station '" + station + "' on this map has buttons."
+                        : "Station " + station + " has no button '" + button + "'; it has: " + string.Join(", ", on.SelectMany(l => l.Buttons).Select(o => "'" + o.Label + "'")) + ".");
+                    string why = JawaBenchStationButtons.Press(on.First(l => l.Buttons.Contains(b)), b, out notBack);
+                    if (why != null) return Fail(station + ", " + button + ": " + why);
+                }
+                else if (act == "remember")
+                {
+                    added = JawaBenchStationReset.Again(map, string.IsNullOrEmpty(station) ? null : map.uniqueID + ":" + station.Trim());
+                    if (added == 0) return Fail("No station " + station + " of this map has a reset button.");
+                }
                 else if (act == "show" || act == "hide")
                 {
                     JawaBenchReviewLabelDrawer.Visible = act == "show";
                 }
                 else if (act != "list")
                 {
-                    return Fail("Unknown action '" + action + "'. Use add, clear, list, go, show, hide, save_sidecar or load_sidecar.");
+                    return Fail("Unknown action '" + action + "'. Use add, clear, list, go, press, remember, show, hide, save_sidecar or load_sidecar.");
                 }
                 var mine = L.Where(l => l.MapId == map.uniqueID && l.Game == Current.Game).ToList();
                 return (object)new
                 {
-                    success = JawaBenchReviewLabelDrawer.Installed && refused.Count == 0,
+                    success = JawaBenchReviewLabelDrawer.Installed && refused.Count == 0 && buttonsRefused.Count == 0,
                     action = act,
                     installed = JawaBenchReviewLabelDrawer.Installed,
                     installError = JawaBenchReviewLabelDrawer.InstallError,
@@ -513,12 +571,18 @@ namespace JawaBench.BridgeTools
                     lastSidecarCount = JawaBenchReviewLabelDrawer.LastSidecarCount,
                     lastSidecarWritten = JawaBenchReviewLabelDrawer.LastSidecarWritten,
                     visible = JawaBenchReviewLabelDrawer.Visible,
-                    added, removed, refused,
+                    added, removed, refused, buttonsRefused,
+                    pressed = act == "press" ? JawaBenchStationButtons.LastPress : null, notBack,
                     count = mine.Count,
                     draws = JawaBenchReviewLabelDrawer.Draws,
-                    labels = act == "list" ? mine.Select(l => new { x = l.X, z = l.Z, text = l.Text, sub = l.Sub, tag = l.Tag, format = l.FmtRaw }).ToList() : null,
+                    labels = act == "list" ? mine.Select(l => new { x = l.X, z = l.Z, text = l.Text, sub = l.Sub, tag = l.Tag, format = l.FmtRaw, buttons = l.ButtonsRaw }).ToList() : null,
                     postsHook = JawaBenchReviewLabelDrawer.PostsHook,
                     postsError = JawaBenchReviewLabelDrawer.PostsError,
+                    buttons = act != "list" ? null : new
+                    {
+                        picked = JawaBenchStationButtons.PickedStation, presses = JawaBenchStationButtons.Presses, lastPress = JawaBenchStationButtons.LastPress,
+                        remembered = JawaBenchStationReset.Read(), errors = JawaBenchReviewLabelDrawer.ButtonsErrors.ToList(), hookError = JawaBenchStationButtons.HookError
+                    },
                     posts = act == "list" ? JawaBenchStationPosts.Read(map) : null,
                     ticksGame = TicksGameSafe()
                 };

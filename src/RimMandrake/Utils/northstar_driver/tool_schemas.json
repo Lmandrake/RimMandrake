@@ -2824,6 +2824,7 @@
   "jawa/review_label": {
    "parameters": [
     "action",
+    "button",
     "mapId",
     "ops",
     "saveName",

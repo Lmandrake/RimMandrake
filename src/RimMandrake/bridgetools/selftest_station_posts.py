@@ -9,6 +9,7 @@ the core) turns its named unit red; (3) the game half keeps the promises that on
 game's own click handling and used up, the camera is the only thing that it moves, and no key of the game is taken.
 No game, no bridge. Without dotnet.exe it FAILS as UNMEASURED. The live half: prove_station_posts.py.
 Run: python3 src/RimMandrake/bridgetools/selftest_station_posts.py [--no-plants]"""
+import concurrent.futures
 import os
 import re
 import shutil
@@ -22,6 +23,7 @@ CS = os.path.join(HERE, "JawaBench.BridgeTools")
 CORE = "JawaBenchStationPostsCore.cs"
 PROJ = os.path.join(HERE, "StationPostsSelfTest", "StationPostsSelfTest.csproj")
 N_UNITS = 47
+SIDE = 4          # planted faults that are built at the same time
 
 # (planted fault: old -> new in the core, the unit that must go red)
 PLANTS = [
@@ -101,27 +103,29 @@ def read(path):
         return f.read()
 
 
-def units(core_text):
-    """Build the harness with this core text and run it -> {unit: "ok" | "FAIL why"}."""
+def units(core_text, core=CORE, proj=PROJ, count=N_UNITS, slot=""):
+    """Build the harness with this core text and run it -> {unit: "ok" | "FAIL why"}. core, proj, count: another harness of this form
+    (selftest_station_buttons.py). slot: a build folder of its own, for builds that run side by side."""
     import winbuild
-    d = tempfile.mkdtemp(prefix="StationPosts_", dir=winbuild.BUILD_ROOT)
-    log = os.path.join(winbuild.BUILD_ROOT, "selftest_station_posts.log")
+    name = os.path.basename(proj)[:-len(".csproj")]
+    d = tempfile.mkdtemp(prefix=name + "_", dir=winbuild.BUILD_ROOT)
+    log = os.path.join(winbuild.BUILD_ROOT, name + slot + ".log")
     try:
-        with open(os.path.join(d, CORE), "w", encoding="utf-8") as f:
+        with open(os.path.join(d, core), "w", encoding="utf-8") as f:
             f.write(core_text)
         with open(log, "w") as lf:
             sys.stdout.flush()
             saved = os.dup(1)
             os.dup2(lf.fileno(), 1)
             try:
-                rc, rec = winbuild.stage_build(PROJ, stage_name="StationPostsSelfTest", extra=("-p:CoreDir=" + winbuild.win(d) + "\\",))
+                rc, rec = winbuild.stage_build(proj, stage_name=name + slot, extra=("-p:CoreDir=" + winbuild.win(d) + "\\",))
             finally:
                 sys.stdout.flush()
                 os.dup2(saved, 1)
                 os.close(saved)
         if rc:
             raise Unmeasured("the harness build failed (rc %s), log %s" % (rc, log))
-        dll = winbuild.staged_win(rec, os.path.dirname(PROJ)) + "\\bin\\Release\\net8.0\\StationPostsSelfTest.dll"
+        dll = winbuild.staged_win(rec, os.path.dirname(proj)) + "\\bin\\Release\\net8.0\\%s.dll" % name
         # hang guard: a planted core may loop; a real run of a sibling harness takes under a second (measured 2026-11-27)
         pr = winbuild.run_interop_captured([winbuild.dotnet_exe(), dll], capture_output=True, text=True,
                                            cwd="/mnt/d/Luke/dev" if os.path.isdir("/mnt/d/Luke/dev") else None, timeout=180)
@@ -132,20 +136,43 @@ def units(core_text):
     out = {}
     for ln in pr.stdout.splitlines():
         if ln.startswith("U ") and not ln.startswith("U-count"):
-            name, _, rest = ln[2:].strip().partition(" ")
-            out[name] = rest
-    if "U-count %d" % N_UNITS not in pr.stdout or len(out) != N_UNITS:
-        raise Unmeasured("the harness printed %d units, want %d: %s %s" % (len(out), N_UNITS, pr.stdout[-300:], pr.stderr[-300:]))
+            unit, _, rest = ln[2:].strip().partition(" ")
+            out[unit] = rest
+    if "U-count %d" % count not in pr.stdout or len(out) != count:
+        raise Unmeasured("the harness printed %d units, want %d: %s %s" % (len(out), count, pr.stdout[-300:], pr.stderr[-300:]))
     return out
+
+
+def _plants(slot, core_text, rows, core, proj, count):
+    fails = []
+    for old, new, unit in rows:
+        if old not in core_text:
+            fails.append("plant for %s no longer matches the core (%r)" % (unit, old[:40]))
+            continue
+        try:
+            got = units(core_text.replace(old, new, 1), core, proj, count, slot)
+        except Unmeasured as e:
+            fails.append("plant for %s: UNMEASURED: %s" % (unit, e))
+            continue
+        if got.get(unit, "").startswith("ok"):
+            fails.append("plant for %s stayed green" % unit)
+    return fails
+
+
+def plant_faults(core_text, rows, core=CORE, proj=PROJ, count=N_UNITS):
+    """-> the planted faults that turned no unit red. SIDE processes, each with a build folder of its own (one build takes about 9 s)."""
+    with concurrent.futures.ProcessPoolExecutor(SIDE) as pool:
+        jobs = [pool.submit(_plants, "_%d" % i, core_text, rows[i::SIDE], core, proj, count) for i in range(SIDE)]
+        return [f for j in jobs for f in j.result()]
 
 
 def nocomment(s):
     return re.sub(r"//[^\n]*", "", s)
 
 
-def wiring():
+def wiring(rows=WIRING):
     bad = []
-    for fname, says, pat, must in WIRING:
+    for fname, says, pat, must in rows:
         try:
             body = nocomment(read(os.path.join(CS, fname)))
         except OSError as e:
@@ -169,17 +196,7 @@ def main(argv):
             fails.append("unit %s on the production core: %s" % (name, res))
     fails += wiring()
     if plants:
-        for old, new, unit in PLANTS:
-            if old not in core:
-                fails.append("plant for %s no longer matches the core (%r)" % (unit, old[:40]))
-                continue
-            try:
-                got = units(core.replace(old, new, 1))
-            except Unmeasured as e:
-                fails.append("plant for %s: UNMEASURED: %s" % (unit, e))
-                continue
-            if got.get(unit, "").startswith("ok"):
-                fails.append("plant for %s stayed green" % unit)
+        fails += plant_faults(core, PLANTS)
     for f in fails:
         print("  FAIL " + f)
     print("selftest_station_posts: %s (%d units, %d plants, %d source checks)" % (

@@ -1,0 +1,15 @@
+{
+  "test": "src/RimMandrake/bridgetools/selftest_station_buttons.py",
+  "seconds": 90,
+  "inputs": [
+    "src/RimMandrake/bridgetools/selftest_station_buttons.py",
+    "src/RimMandrake/bridgetools/selftest_station_posts.py",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchStationButtonsCore.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchStationButtons.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchStationReset.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchReviewLabels.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchStationPostsCore.cs",
+    "src/RimMandrake/bridgetools/StationButtonsSelfTest/StationButtonsSelfTest.csproj",
+    "src/RimMandrake/bridgetools/StationButtonsSelfTest/Program.cs"
+  ]
+}

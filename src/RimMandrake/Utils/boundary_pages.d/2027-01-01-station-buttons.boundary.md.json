@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2027-01-01-station-buttons/boundary.md",
+  "tests": "src/RimMandrake/bridgetools/selftest_station_buttons.py"
+}

@@ -53,7 +53,7 @@ def t_the_signs_of_every_map_come_back_with_the_save():
 def t_signs_go_on_a_map_that_is_not_in_view():
     return source("JawaBenchReviewLabels.cs",
                   ("the map of the call is not taken from mapId", r"Map map = mapId < 0 \? Find\.CurrentMap : Find\.Maps\.FirstOrDefault\(m => m\.uniqueID == mapId\)"),
-                  ("add does not use that map", r"AddOp\(map, line, tag\)"), ("clear does not use that map", r"L\.RemoveAll\([^;]*l\.MapId == map\.uniqueID"))
+                  ("add does not use that map", r"AddOp\(map, line, tag, "), ("clear does not use that map", r"L\.RemoveAll\([^;]*l\.MapId == map\.uniqueID"))
 
 
 def t_the_camera_shows_the_scene_that_the_plan_names():

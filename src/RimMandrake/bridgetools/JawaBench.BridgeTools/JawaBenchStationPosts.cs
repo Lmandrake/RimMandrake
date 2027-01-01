@@ -386,10 +386,11 @@ namespace JawaBench.BridgeTools
             Core.Box scene = LabelOf(stop)?.Scene ?? Core.Scene(sx, sz, SceneThings(map, i));
             float half = UI.screenHeight / 2f;
             var view = Core.Fit(scene, sx, sz, new Core.Box(-w / 2f, -h / 2f, w, h), UI.screenWidth, UI.screenHeight, EdgeLeft, EdgeRight, EdgeTop,
-                Find.Selector.NumSelected > 0 ? EdgeBottomSelected : EdgeBottom, half / cam.config.sizeRange.max, half / cam.config.sizeRange.min);
+                Find.Selector.NumSelected > 0 ? EdgeBottomSelected : LabelOf(stop)?.Buttons != null ? JawaBenchStationButtons.Room : EdgeBottom, half / cam.config.sizeRange.max, half / cam.config.sizeRange.min);
             float size = half / view.CellPx;
             cam.SetRootPosAndSize(new Vector3(view.X, cam.transform.position.y, view.Z), size);
             _at = number;
+            JawaBenchStationButtons.Arrive(LabelOf(stop));
             Vector2 there = OnMap(map, view.X, view.Z);
             _nearestAtJump = Core.Nearest(_stops, there.x, there.y);
             _wholeSize = size + 0.5f;

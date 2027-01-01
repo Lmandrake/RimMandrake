@@ -49,6 +49,7 @@ Column meanings:
 | `JawaBenchAllocProbe.cs` | 2 | armed | off | main only (Live() checks IsInMainThread, foreign calls counted) | Pre[c] Fin[vf,c,or] TickPre[c] TickFin[vf,c,or] FrameFin[vf,c] CollectPre[c] | static audit (armed per run by `jawa/alloc_probe start`, TEST profile only, never always-on) |
 | `JawaBenchNullTextureProbe.cs` | 1 | startup | on, but inert until armed | main only (Game.FinalizeInit); the null draws come from a log listener, not a hook | WorldLoaded[c] | static audit (an unarmed hook returns before any work) |
 | `JawaBenchReviewLabels.cs` | 4 | startup | on | main only (GUI and save/load) | Postfix[c] ClickPrefix[c] SavePrefix[c] SavePostfix[c,ro] LoadPrefix[c] | `StationPostsSelfTest/Program.cs`, live `prove_station_posts.py` |
+| `JawaBenchStationButtons.cs` | 4 | lazy: with the first sign that has buttons | on, but inert while no such sign stands | main only (GUI) | CommandsPostfix[c] ObjectPrefix[c] MouseCellPrefix[c] MousePlacePrefix[c] | `StationButtonsSelfTest/Program.cs`, live `prove_station_buttons.py` |
 | `JawaBenchMapRest.cs` | 3 | lazy | off | main only (the game's tick) | TickPrefix[c] ThingPrefix[c] MapPrefix[c] | live `prove_tour_maps.py` |
 | `JawaBenchHudLease.cs` | 1 | lazy | off | main only (GUI) | Postfix[c] | static audit |
 | `JawaBenchArtboardTools.cs` | 1 | armed | off | main only (camera) | ViewRectPostfix[c] | static audit |
