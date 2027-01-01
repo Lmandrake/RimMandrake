@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/bridgetools/selftest_tour_maps.py",
+  "seconds": 10,
+  "inputs": [
+    "src/RimMandrake/bridgetools/selftest_tour_maps.py",
+    "src/RimMandrake/bridgetools/selftest_station_posts.py",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchStationPostsCore.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchStationPosts.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchReviewLabels.cs",
+    "src/RimMandrake/bridgetools/StationPostsSelfTest/Program.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapRest.cs",
+    "design/specs/2026-12-31-walk-tour/boundary.md"
+  ]
+}

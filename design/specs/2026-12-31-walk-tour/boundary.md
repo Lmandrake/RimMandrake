@@ -8,7 +8,7 @@ one. A tour puts the walks of several mods into one loaded game, which stands re
 Code here, in the bridge companion: `JawaBenchStationPosts.cs` and `JawaBenchStationPostsCore.cs` (the way through several maps),
 the signs of several maps in `JawaBenchReviewLabels.cs`, and `JawaBenchMapRest.cs`. The program that builds and holds a tour lives in the
 HanSolo repository (`harness/tour.py`, `harness/tour_merge.py`, `harness/walk.py`; its rules: `field_guide/walks.md`).
-Offline tests: `selftest_station_posts.py` (the way, the sign file), `selftest_bridge_hooks.py`. Live: `prove_tour_maps.py`, `prove_station_posts.py`.
+Offline tests: `selftest_tour_maps.py` (each promise by its name), `selftest_station_posts.py` (its planted faults), `selftest_bridge_hooks.py`. Live: `prove_tour_maps.py`, `prove_station_posts.py`.
 
 ## ACCEPTS
 
