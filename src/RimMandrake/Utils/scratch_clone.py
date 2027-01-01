@@ -404,6 +404,9 @@ def is_slim(dest) -> bool:
     return got[:len(SLIM_PATTERNS)] == list(SLIM_PATTERNS) and git("config", "--bool", "core.sparseCheckout", cwd=dest, check=False) == "true"
 
 
+BLOB_TIMEOUT_S = 120  # budget: danger=a git that never returns holds a deploy open; evidence=none seen for cat-file here; longest=under 1s (one picture's blob)
+
+
 def mend_cut_media(dest) -> None:
     """Repair what a killed `git sparse-checkout` leaves (a deploy under `timeout 60`, 2027-01-01): media on disk that the
     index has no stat for, which git then never takes away again (6 GB stayed, exit 0), and a half-written file, which a
@@ -414,7 +417,8 @@ def mend_cut_media(dest) -> None:
         f = Path(dest) / p
         if not p.lower().endswith(tuple("." + e for e in SLIM_MEDIA)) or f.is_symlink() or not f.is_file():
             continue
-        blob = subprocess.run(["git", "cat-file", "blob", ":" + p], cwd=dest, capture_output=True, check=True).stdout
+        blob = subprocess.run(["git", "cat-file", "blob", ":" + p], cwd=dest, capture_output=True, check=True,
+                              timeout=BLOB_TIMEOUT_S).stdout
         have = f.read_bytes()
         if len(have) < len(blob) and blob.startswith(have):
             git("--literal-pathspecs", "checkout-index", "-f", "-u", "--", p, cwd=dest)
