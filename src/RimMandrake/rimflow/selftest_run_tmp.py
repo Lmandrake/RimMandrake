@@ -68,7 +68,8 @@ def main():
         argv = role_launch.launch_argv({"seat": "BENCH", "model": "m", "name": "R", "clone": base, "run_max_s": 1800}, "u1", "msg", "o", "e",
                                        "claude", tmpdir=d)
         sets = [argv[i + 1] for i, x in enumerate(argv[:argv.index("--")]) if x == "--setenv"]
-        ok(all(("%s=%s" % (k, d)) in sets for k in ("TMPDIR", "TMP", "TEMP")), "launch argv sets TMPDIR/TMP/TEMP before the command")
+        ok(all(("%s=%s" % (k, d)) in sets for k in ("TMPDIR", "TMP", "TEMP", "RM_RUN_TMP")),
+           "launch argv sets TMPDIR/TMP/TEMP/RM_RUN_TMP before the command")
         argv = role_launch.launch_argv({"seat": "BENCH", "model": "m", "name": "R", "clone": base, "run_max_s": 1800}, "u1", "msg", "o", "e",
                                        "claude")
         ok(not any(x.startswith("TMPDIR=") for x in argv), "no tmpdir, no TMPDIR (a fake runner's launch)")

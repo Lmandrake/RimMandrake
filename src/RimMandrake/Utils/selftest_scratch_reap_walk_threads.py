@@ -100,11 +100,17 @@ def run_root_is_swept(base: Path):
     (runs / "pid-999999999-1-dead").mkdir(parents=True)
     other = base / "other"
     other.mkdir()
+    # a dead pid's pin goes with no grace wait: it shows that the sweep removed something, not only that it was called
+    pin = runs / ".reaping-999999999-gone"
+    (pin / "x").mkdir(parents=True)
     rec = apply_run(base, base / "seat-tmp")
     ok((rec.get("run_tmp") or {}).get("root") == str(runs),
        "a run with its own roots sweeps the run root inside them (%r)" % rec.get("run_tmp"))
+    ok(not pin.exists(), "and removes a dead run's dir there (%r)" % rec.get("run_tmp"))
+    (pin / "x").mkdir(parents=True, exist_ok=True)
     rec = apply_run(base, other)
     ok(rec.get("run_tmp") == {}, "and touches no run root outside them (%r)" % rec.get("run_tmp"))
+    ok(pin.exists(), "a dead run's dir outside them stays")
 
 
 def main():
