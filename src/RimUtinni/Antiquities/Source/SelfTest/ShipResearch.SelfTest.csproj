@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The ship's own research, tested offline: plain .NET, no game. ../ShipResearchKernel.cs is the file that the mod
-       compiles. Run: python3 src/RimMandrake/Utils/selftest_ship_research.py -->
+  <!-- The ship's own research, tested offline: plain .NET, no game. ../ShipResearchKernel.cs and ../ShipResearch.cs are the files that
+       the mod compiles (Stubs.cs stands for the game). Run: python3 src/RimMandrake/Utils/selftest_ship_research.py -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
@@ -15,6 +15,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\ShipResearchKernel.cs" />
+    <Compile Include="..\ShipResearch.cs" />
+    <Compile Include="..\AntiquityStageExtension.cs" />
+    <Compile Include="Stubs.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
 </Project>

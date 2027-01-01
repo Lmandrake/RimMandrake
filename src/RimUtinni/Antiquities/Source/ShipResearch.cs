@@ -76,8 +76,11 @@ namespace RimMandrake.Utinni.Antiquities
         public static string Why()
         {
             float perDay = PointsPerDay();
+            // The difficulty setting speeds or slows a Jawa as it does the ship, so the count of Jawa is taken without it.
+            float jawas = ShipResearchKernel.Points(Share(), AntiquitiesSettings.shipResearchPointsPerDay, ShipResearchKernel.TicksPerDay)
+                / ShipResearchKernel.JawaPointsPerDay;
             return "RUT_ShipResearch_Why".Translate(StagesRead(), AntiquityUtility.Stages.Length, perDay.ToString("F0"),
-                (perDay / ShipResearchKernel.JawaPointsPerDay).ToString("0.#"));
+                jawas.ToString("0.#"));
         }
     }
 
