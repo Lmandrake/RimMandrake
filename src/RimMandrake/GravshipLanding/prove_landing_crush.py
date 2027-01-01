@@ -9,10 +9,12 @@ tool, then one real touchdown on plants, machines and boulders with a strip of t
 --cutscene comes down by the player's own confirm, with its picture, instead of the bridge's direct placement.
 
 Needs a list with this mod and Baroque Biomes (tier mods__mandrake_rm_biomes__mandrake_rm_gravshiplanding), game at the main menu.
-SCRATCH QUICKTEST ONLY: the launch destroys the map it leaves. Exit 0 = every row passed, 1 = a row failed, 2 = the scene could not stage.
+SCRATCH QUICKTEST ONLY: the launch destroys the map it leaves. Exit 0 = every row passed, 1 = a row failed or the mod logged an error, 2 = the scene could not stage or a row was not read.
 The ship, the flight and the staging helpers are prove_arrival_letter.py's (src/RimMandrake/EnvironmentalHazards).
 """
 import collections
+import contextlib
+import io
 import json
 import os
 import sys
@@ -63,8 +65,22 @@ def offline():
     good = {n: (True, "") for n, _ in WANT}
     bad = [n for n, _ in WANT if judge(dict(good, **{n: (False, "")}))[0] != [n]]
     lost = [n for n, _ in WANT if judge({k: v for k, v in good.items() if k != n})[1] != [n]]
-    ok = judge(good) == ([], []) and not bad and not lost
-    print("RESULT %s" % ("PASS" if ok else "FAIL: %s %s" % (bad, lost)))
+    # the exit code of a whole run: 0 only when every row was read and passed
+    global live
+    real, codes = live, []
+    try:
+        for rows, errors, argv_want in ((good, [], 0), ({k: v for k, v in good.items() if k != WANT[0][0]}, [], 2),
+                                        (dict(good, landed=(False, "")), [], 1), (good, ["an error of the mod"], 1),
+                                        ({"landed": (False, "")}, [], 1)):
+            live = lambda cutscene=False: (rows, errors)
+            with contextlib.redirect_stdout(io.StringIO()):
+                got = main(["--live"])
+            if got != argv_want:
+                codes.append("exit %d, want %d (%d rows read, errors %s)" % (got, argv_want, len(rows), errors))
+    finally:
+        live = real
+    ok = judge(good) == ([], []) and not bad and not lost and not codes
+    print("RESULT %s" % ("PASS" if ok else "FAIL: %s %s %s" % (bad, lost, codes)))
     return 0 if ok else 1
 
 
@@ -314,7 +330,7 @@ def main(argv):
     failed, unread = judge(rows)
     print("record: %s" % json.dumps(rows))
     print("RESULT %d pass, %d fail %s, %d not read %s" % (len(rows) - len(failed), len(failed), failed, len(unread), unread))
-    return 1 if failed or errors else 0
+    return 1 if failed or errors else 2 if unread else 0
 
 
 if __name__ == "__main__":

@@ -10,9 +10,12 @@
         [--tiles RM_Greentide/1,RM_SleepingIce/1] [--pictures <name>]
 
 --tiles: BIOME/HILLS (1 flat to 4 mountainous); a tile in the ship's reach is given that ground, so the planet of the running game is changed: never
-save it. --pictures: also the player's move tool held over the map, far and near (a game with a window). Exit 0 every row passed, 1 one failed, 2 could not look.
+save it. --pictures: also the player's move tool held over the map, far and near (a game with a window). Exit 0 every row passed, 1 one failed, 2 could not look (a game with no window draws no guide, so the smooth row needs one).
+--offline: the smooth row on a model game fails a slow guide and reads no window as could not look.
 """
 import argparse
+import contextlib
+import io
 import os
 import sys
 import time
@@ -25,6 +28,7 @@ import census_landing as C  # noqa: E402
 GUIDE = "RimMandrake.GravshipLanding.RM_LandingGuide"
 PROOF = "RimMandrake.GravshipLanding.GravshipLandingProof"
 WORST_MS, MEAN_MS = 12.0, 2.0       # danger: a stutter while the player holds the ship; a frame at 60 a second has 16.7 ms
+SMOOTH_S = 5                        # the frames that the smooth row counts, the ship in the hand
 ARRIVE_S = 900                      # danger: a flight that never arrives holds the game. The longest measured arrival took 60 s.
 
 
@@ -114,10 +118,14 @@ def one(call, biome, hills, a):
         asked[1] += len(no)
         wrong += [("green", turn, p) for p in yes if not ask(p[0], p[1], turn).get("accepted")] + [("other", turn, p) for p in no if ask(p[0], p[1], turn).get("accepted")]
     row("promise", asked[0] and not wrong, "%d green places and %d others, %d answered otherwise %s; %s" % (asked[0], asked[1], len(wrong), wrong[:4], ", ".join(heads)))
-    if a.pictures:
-        pictures(call, "%s_%s_%d" % (a.pictures, biome, hills), m)
+    said(call, GUIDE, "Status", "reset")        # only the frames with the ship in the hand count: a guide that is not held draws nothing
+    said(call, PROOF, "HoldShip")
+    time.sleep(SMOOTH_S)
     cost = said(call, GUIDE, "Status").split("ms a frame: ")[-1]
     n = [float(x) for x in cost.replace(",", " ").split() if x.replace(".", "", 1).isdigit()]
+    C.need(len(n) == 6 and n[2] > 0 and n[5] > 0, "no held frame of the guide was measured (a game with no window draws none): " + cost)
+    if a.pictures:
+        pictures(call, "%s_%s_%d" % (a.pictures, biome, hills), m)
     row("smooth", len(n) == 6 and n[0] < WORST_MS and n[3] < WORST_MS and n[1] + n[4] < MEAN_MS, cost)
     turn = next((t for t in range(4) if greens[t] and t != m["rot"]), m["rot"])
     if greens[turn]:
@@ -148,7 +156,60 @@ def pictures(call, name, m):
         time.sleep(1)
 
 
+class _Game:
+    """The guide's counters as the game keeps them: a frame passes only while the program waits, a step in each one, a draw in each one
+    once the move tool is in the hand. A game with no window has no frame."""
+
+    def __init__(self, window, draw_ms):
+        self.window, self.draw_ms, self.held, self.steps, self.draws = window, draw_ms, False, 0, 0
+
+    def sleep(self, _seconds):
+        if self.window:
+            self.steps += 60
+            self.draws += 60 if self.held else 0
+
+    def __call__(self, tool, **p):
+        if tool != "jawa/static_call":
+            return {"success": True, "verdict": {"accepted": True}}
+        if p["method"] == "HoldShip":
+            self.held = True
+            return {"success": True, "result": "held"}
+        cost = "turn0=1 | ms a frame: step max %.1f mean %.2f in %d, draw max %.1f mean %.2f in %d" % (
+            3.0 if self.steps else 0, 0.5 if self.steps else 0, self.steps, self.draw_ms if self.draws else 0, 0.5 if self.draws else 0, self.draws)
+        if p["args"] == "reset":
+            self.steps = self.draws = 0
+        return {"success": True, "result": cost}
+
+
+def smooth_of(window, draw_ms):
+    """The smooth row of one run on the model game: PASS, FAIL, or "could not look"."""
+    global fly, sample
+    real = fly, sample, time.sleep
+    game = _Game(window, draw_ms)
+    fly = lambda call, biome, hills, save: {"x": 1, "z": 1, "rot": 0}
+    sample = lambda call, n, turn: ("turn%d" % turn, [], [])
+    time.sleep = game.sleep
+    try:
+        game.sleep(0)      # the frames of the arrival, before the row
+        with contextlib.redirect_stdout(io.StringIO()):
+            rows = one(game, "RM_Greentide", 1, argparse.Namespace(save="none", sample=1, pictures=None))
+        return "PASS" if [r for r in rows if r[0] == "smooth"][0][1] else "FAIL"
+    except SystemExit as ex:
+        return "could not look" if ex.code == 2 else "exit %s" % ex.code
+    finally:
+        fly, sample, time.sleep = real
+
+
+def offline():
+    fails = ["window %s, draw %s ms: %s, want %s" % (w, ms, got, want) for w, ms, want in
+             ((True, 1.0, "PASS"), (True, 100.0, "FAIL"), (False, 1.0, "could not look")) for got in [smooth_of(w, ms)] if got != want]
+    print("RESULT %s" % ("PASS" if not fails else "FAIL: %s" % fails))
+    return 1 if fails else 0
+
+
 def main(argv):
+    if "--offline" in argv:
+        return offline()
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--save", required=True)
     p.add_argument("--tiles", default="RM_Greentide/1,RM_SleepingIce/1,RM_FloodedCanyon/4")

@@ -41,12 +41,16 @@ namespace RimMandrake.GravshipLanding
             var shapes = new HullShape[4];
             shapes[0] = hull;
             for (int i = 1; i < 4; i++) shapes[i] = shapes[i - 1].Turned();
+            var built = new bool[w * h];
+            for (int i = 0; i < built.Length; i++) built[i] = map.edificeGrid[i] != null && !reader.rock[i];
+            // A ship that has its place stays on it while the place is good. UsedRects can hold that very ground for this ship.
+            if (near.IsValid && RM_FieldKernel.Stands(reader.codes, built, w, h, hull, near.x, near.z, allowed)) return At(near.z * w + near.x, w, 0);
             byte[] kept = reader.codes;
             if (used != null)
             {
                 kept = (byte[])reader.codes.Clone();
                 // A ruin that no rectangle names is ground of its own as well: the ship can crush it, but the player chooses that.
-                for (int i = 0; i < kept.Length; i++) if (kept[i] == (byte)FieldCode.Free && map.edificeGrid[i] != null && !reader.rock[i]) kept[i] = (byte)FieldCode.Zone;
+                for (int i = 0; i < kept.Length; i++) if (kept[i] == (byte)FieldCode.Free && built[i]) kept[i] = (byte)FieldCode.Zone;
                 foreach (CellRect r in used) foreach (IntVec3 c in r.ClipInsideMap(map)) kept[c.z * w + c.x] = (byte)FieldCode.Zone;
             }
             IntVec3 goal = near.IsValid ? near : map.Center;

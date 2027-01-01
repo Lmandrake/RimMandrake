@@ -17,6 +17,9 @@ for p in (HERE, UTILS, os.path.join(UTILS, "modcheck")):
     if p not in sys.path:
         sys.path.insert(0, p)
 
+import census_landing                                          # noqa: E402
+import prove_landing_crush                                     # noqa: E402
+import prove_landing_guide                                     # noqa: E402
 import runner                                                  # noqa: E402
 import validation as V                                         # noqa: E402
 from modcheck import Suite                                     # noqa: E402
@@ -46,8 +49,8 @@ def make_ext(brk):
         if "error" in brk:
             return {"success": True, "result": "ERROR NullReferenceException: x"}
         if p.get("method") == "ProofLandingRule":
-            return {"success": True, "result": "soft=%d/13 mountain=%d/64 lava=%d/1 trunk=%d/1 boulder0=1/1 off=%d/1 crushed=%d/13 left=%d" % (
-                12 if "soft" in brk else 13, 0 if "mountain" in brk else 64, 0 if "lava" in brk else 1, 0 if "trunk" in brk else 1,
+            return {"success": True, "result": "soft=%d/13 mountain=%d/64 lava=%d/1 trunk=%d/1 boulder0=%d/1 off=%d/1 crushed=%d/13 left=%d" % (
+                12 if "soft" in brk else 13, 0 if "mountain" in brk else 64, 0 if "lava" in brk else 1, 0 if "trunk" in brk else 1, 0 if "boulder0" in brk else 1,
                 0 if "gate" in brk else 1, 12 if "crushed" in brk else 13, 1 if "rubble" in brk else 0)}
         return {"success": True, "result": "outdoor=%d/416 interiorFogged=%d/9 off_unfogged=%d nonarrival_unfogged=%d" % (
             200 if "partial" in brk else 416, 4 if "leak" in brk else 9,
@@ -79,6 +82,12 @@ def main():
     judge = open(os.path.join(src, "RM_LandingJudge.cs"), encoding="utf-8").read()
     check("RM_LandingJudge delegates cell combining to RM_CrushKernel.CombineCell", "RM_CrushKernel.CombineCell(" in judge)
     check("static_checks clean", V.static_checks() == [], V.static_checks())
+    arrival = open(os.path.join(src, "RM_Arrival.cs"), encoding="utf-8").read()
+    check("arrival keeps a spot that is still good before it searches off the taken ground",
+          0 <= arrival.find("RM_FieldKernel.Stands(") < arrival.find("RM_FieldKernel.Solve("))
+    check("the census rules and exit code", census_landing.selftest() == 0)
+    check("the landing proof's exit code", prove_landing_crush.offline() == 0)
+    check("the guide proof's smooth row", prove_landing_guide.offline() == 0)
     real_read = V._read
     try:
         V._read = lambda name: real_read(name).replace('Scribe_Values.Look(ref crushOnLanding, "crushOnLanding", true);', "") if name == "GravshipLandingMod.cs" else real_read(name)
@@ -93,7 +102,7 @@ def main():
         check("break %-10s reddens bar %d" % (brk, idx), got[idx] == "FAIL", got)
     rule = lambda *b: run(b, "landing_rule")
     check("landing rule clean: all PASS", rule() == ["PASS"] * 9, rule())
-    for brk, idx in (("soft", 0), ("mountain", 1), ("lava", 2), ("trunk", 3), ("gate", 5), ("crushed", 6), ("rubble", 6), ("thruster", 7), ("outdoors", 8), ("error", 0), ("stale", 0)):
+    for brk, idx in (("soft", 0), ("mountain", 1), ("lava", 2), ("trunk", 3), ("boulder0", 4), ("gate", 5), ("crushed", 6), ("rubble", 6), ("thruster", 7), ("outdoors", 8), ("error", 0), ("stale", 0)):
         got = rule(brk)
         check("break %-10s reddens landing bar %d" % (brk, idx), got[idx] == "FAIL", got)
     check("landing rule REFUSED reads UNMEASURED, never PASS", set(rule("refused")) == {"UNMEASURED"}, rule("refused"))

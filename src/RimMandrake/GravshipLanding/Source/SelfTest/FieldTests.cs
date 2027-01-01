@@ -104,6 +104,44 @@ namespace RimMandrake.GravshipLanding.SelfTest
                 FieldAnswer a = RM_FieldKernel.Solve(codes, 10, 10, Hull("##", "##"), 0);
                 True(a.asked == 49 && a.places == 45, "asked " + a.asked + ", places " + a.places);
             });
+            t("ground that another step took does not move a ship off a spot that is still good", () =>
+            {
+                int w = 30, h = 20; var codes = new byte[w * h]; var built = new bool[w * h];
+                HullShape hull = Hull("####", "#..#", "####");
+                int x = 8, z = 8;
+                var kept = (byte[])codes.Clone();                       // the island's ship ground, closed to the search for other ground
+                for (int cz = 4; cz < 14; cz++) for (int cx = 4; cx < 14; cx++) kept[cz * w + cx] = (byte)FieldCode.Zone;
+                FieldAnswer other = RM_FieldKernel.Solve(kept, w, h, hull, 0);
+                True(other.places > 0 && !other.anchors[z * w + x], "the scene: there is ground outside, and the spot is on the taken ground");
+                True(RM_FieldKernel.Stands(codes, built, w, h, hull, x, z, 0), "the spot is still good and the ship was moved off it");
+                built[(z - 1) * w + x - 1] = true;
+                True(!RM_FieldKernel.Stands(codes, built, w, h, hull, x, z, 0), "a building under the hull");
+            });
+            t("a spot stands exactly where the whole-map answer accepts it and nothing is built under the hull", () =>
+            {
+                var rnd = new Random(seed + 13); int yes = 0, no = 0;
+                for (int m = 0; m < maps; m++)
+                {
+                    int w = rnd.Next(7, 18), h = rnd.Next(7, 18), allowed = rnd.Next(0, 4);
+                    var codes = new byte[w * h]; var built = new bool[w * h];
+                    double empty = rnd.Next(5) == 0 ? 0.9 : 0;
+                    for (int i = 0; i < codes.Length; i++)
+                    {
+                        codes[i] = (byte)(rnd.Next(30) == 0 ? rnd.Next(3, 14) : rnd.Next(8) == 0 ? (int)FieldCode.DeepWater : rnd.NextDouble() < empty ? (int)FieldCode.Space : 0);
+                        built[i] = rnd.Next(40) == 0;
+                    }
+                    HullShape hull = Hull("####", "#..#", "#.##");
+                    FieldAnswer a = RM_FieldKernel.Solve(codes, w, h, hull, allowed);
+                    for (int z = -2; z < h + 2; z++) for (int x = -2; x < w + 2; x++)
+                    {
+                        bool want = x >= 0 && z >= 0 && x < w && z < h && a.anchors[z * w + x];
+                        if (want) foreach (KeyValuePair<int, int> c in hull.Cells()) want &= !built[(z + c.Value) * w + x + c.Key];
+                        True(RM_FieldKernel.Stands(codes, built, w, h, hull, x, z, allowed) == want, "map " + m + " root " + x + "," + z + ": want " + want);
+                        if (want) yes++; else no++;
+                    }
+                }
+                True(yes > maps && no > maps, "the maps hold both answers: " + yes + " yes, " + no + " no");
+            });
             t("with no place at all, the ship is given the root that costs the least, and never the map's edge", () =>
             {
                 var rnd = new Random(seed + 3); int nowhere = 0;
@@ -127,7 +165,15 @@ namespace RimMandrake.GravshipLanding.SelfTest
                     }
                     int at = RM_FieldKernel.Cheapest(codes, w, h, hull, cost, w / 2, h / 2, out long least);
                     True(want == least && (at < 0) == (want == long.MaxValue), "map " + m + ": " + least + ", want " + want);
-                    if (at < 0) nowhere++;
+                    if (at < 0) { nowhere++; continue; }
+                    long there = 0;                             // the root itself: on the map, never on the edge, and at that price
+                    foreach (KeyValuePair<int, int> c in hull.Cells())
+                    {
+                        int x = at % w + c.Key, z = at / w + c.Value;
+                        True(x >= 0 && z >= 0 && x < w && z < h && cost(codes[z * w + x]) >= 0, "map " + m + ": the hull at root " + at % w + "," + at / w + " leaves the map or takes its edge");
+                        there += cost(codes[z * w + x]);
+                    }
+                    True(there == least, "map " + m + ": root " + at % w + "," + at / w + " costs " + there + ", the price told is " + least);
                 }
                 True(nowhere < maps, "every map was impossible");
             });

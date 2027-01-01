@@ -10,12 +10,14 @@ the campaign's own map size, and the mod's own judge asked about every place and
     what-if  python3 census_landing.py table census.jsonl --trunk 8 --boulder 40 --spur 4 --water 0.15    the same maps under another rule
     --selftest   no game: the program's own solver against the cell-by-cell answer, and the ship's hull against the known 3,275 cells
 
-Exit 0 every biome has a place to land, 1 one has none, 2 could not look.
+Exit 0 every biome has a place to land, 1 one has none, 2 could not look (take: also when one map was not made).
 """
 import argparse
 import base64
 import collections
+import contextlib
 import gzip
+import io
 import json
 import os
 import random
@@ -153,7 +155,7 @@ def rule(np, row, rules=None):
         codes[(trunk >= rules["trunk"]) & (codes == 0)] = TRUNK
     if "boulder" in rules or "spur" in rules:
         rock, roof = (bits & 1) > 0, (bits & 2) > 0
-        soft = crushable(np, rock, roof, int(rules.get("boulder", 9)), int(rules.get("spur", 0)))
+        soft = crushable(np, rock, roof, int(rules.get("boulder", 9)), int(rules.get("spur", 5)))
         codes[(codes == ROCK) & soft] = 0
         codes[(codes == 0) & rock & ~soft] = ROCK
     cells = ship_cells()
@@ -249,6 +251,7 @@ def take(a):
         jobs = [(world[t][:2], t) for t in map(int, a.tiles.split(","))]
     k, n = map(int, a.shard.split("/"))
     jobs = [j for i, j in enumerate(jobs) if i % n == k and j[1] not in done]
+    written = 0
     print("%d kinds of ground, %d maps to make here" % (len(groups), len(jobs)), flush=True)
     home = call("jawa/map_info").get("mapId")
     for (biome, hills), tile in jobs:
@@ -265,6 +268,7 @@ def take(a):
                "arrive": census(call, "Arrive", hull) if a.arrive else None, "names": names, "grid": "%s|%s|%s" % (w, h, packed), "mapBiome": call("jawa/map_info").get("mapBiome")}
         with open(a.out, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(row) + "\n")
+        written += 1
         print("%-20s %-12s tile %5d %5.0f s  places by turn %s  %s" % (biome, HILLS.get(hills), tile, time.time() - t0, re.findall(r"places=(\d+)", fit), names[:110]), flush=True)
         if home is not None:
             call("jawa/set_current_map", mapId=home)
@@ -272,7 +276,7 @@ def take(a):
         for o in call("jawa/world_objects_get", tiles=str(tile)).get("objects") or []:
             if o.get("def") == "Camp":
                 call("jawa/world_objects_remove", ids=str(o["id"]))
-    return 0
+    return 0 if written == len(jobs) else 2
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ the table
@@ -368,6 +372,25 @@ def selftest():
     soft = crushable(np, rock, np.zeros_like(rock), 9, 4)
     if not soft[5, 20] or soft[5, 5] or crushable(np, rock, np.zeros_like(rock), 9, 0).any():
         fails.append("the rock rule: a spur 2 wide is crushed, a mountain 12 wide is not")
+    # a what-if that names one rule keeps the shipped value of every other: a ridge 2 wide, crushable as the game coded it
+    codes, bits = np.zeros((130, 130), np.uint8), np.zeros((130, 130), np.uint8)
+    bits[64:66, :] = 1
+    row = {"grid": "130|130|" + base64.b64encode(gzip.compress(np.stack([codes, bits, codes]).tobytes())).decode()}
+    as_made, asked = (sum(t["places"] for t in rule(np, row, r)) for r in (None, {"boulder": 9.0}))
+    if not as_made or asked != as_made:
+        fails.append("--boulder 9, the shipped value, changes the places from %d to %d" % (as_made, asked))
+    # a map that the game would not make is "could not look", never a finished census
+    global bridge, planet
+    real = bridge, planet
+    bridge = lambda: lambda tool, **p: {"objects": []} if tool == "jawa/world_objects_get" else {}
+    planet = lambda call: {7: ("RM_Greentide", 1, [], False)}
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = main(["take", "--out", os.path.join(HERE, "no_such_census.jsonl")])
+    finally:
+        bridge, planet = real
+    if rc != 2:
+        fails.append("take exits %s after a map that the game did not make" % rc)
     for f in fails[:10]:
         print("FAIL " + f)
     print("RESULT %s" % ("PASS" if not fails else "FAIL"))

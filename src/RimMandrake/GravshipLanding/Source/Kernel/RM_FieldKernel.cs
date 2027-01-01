@@ -142,6 +142,24 @@ namespace RimMandrake.GravshipLanding
             return a;
         }
 
+        /// <summary>The spot that a ship has at (x, z) is still good: Solve accepts this root, and nothing is built under the hull. Ground that
+        /// another step took is not asked: it closes ground to the search for a new place, and a lone island takes the ship's own ground so.</summary>
+        public static bool Stands(byte[] codes, bool[] built, int w, int h, HullShape hull, int x, int z, int waterAllowed)
+        {
+            if (hull.cells == 0 || x < 0 || z < 0 || x >= w || z >= h) return false;
+            int wet = 0, empty = 0;
+            foreach (KeyValuePair<int, int> c in hull.Cells())
+            {
+                int cx = x + c.Key, cz = z + c.Value;
+                if (cx < 0 || cz < 0 || cx >= w || cz >= h) return false;
+                int i = cz * w + cx;
+                if (built[i] || Refuses(codes[i])) return false;
+                if (codes[i] == (byte)FieldCode.DeepWater) wet++;
+                else if (codes[i] == (byte)FieldCode.Space) empty++;
+            }
+            return wet <= waterAllowed && empty < hull.cells;
+        }
+
         /// <summary>The accepted root nearest to a cell, or -1.</summary>
         public static int Nearest(bool[] anchors, int w, int h, int x, int z)
         {
