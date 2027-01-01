@@ -2258,6 +2258,17 @@
    }
   },
   {
+   "statement": "DELEGATED (2026-12-31, on his words of the same day that the ship shall crush-land \"a LOT of maps\" and that red shall show \"ONLY those really resistant places\"): a tree stops the ship from 12 cells of picture, the titanic trees; at 6 cells no measured map of the Greentide, the Fever Wood, the Abyss or the Rot had one place for the hull of the Utinni. Rock up to 5 cells thick with no mountain over it is crushed, however long it is. The ship arrives over ground as it grew, and only a map with no place at all has a ragged hollow opened. Red marks what stops the ship, and green marks each area where the whole ship fits. [SAID:3641]",
+   "sources": {
+    "SAID:3641": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-31T22:06:08Z\", \"eid\": \"S20261231T220608Z-84d4\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261231T220608Z-84d4\", \"session\": \"20084050-4784-418d-96d5-aac3072cbd0a\", \"source\": \"typed\", \"words\": \"I'm thinking that we should really work to make the Utinni vessel be able to crush-land a LOT of maps, so we don't have to build hoaky landing pads into every map with a big \\\"land here\\\" sign. Make that ship robust, but then show in red where it simply cannot go... ONLY those really resistant places as we've discussed. Make sense? Let's build that right now if it isn't already. (still walking)\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "One other ship lies under the ice of the Blue Desert. The crew can win \"The whole ship, doubling yours\". [OWNER:13390]",
    "sources": {
     "OWNER:13390": {
