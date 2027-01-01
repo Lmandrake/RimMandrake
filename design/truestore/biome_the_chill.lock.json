@@ -494,12 +494,12 @@
    }
   },
   {
-   "statement": "A visit meets a few of them, drawn by weight, and not one of each (his card of 2026-10-02). [CHOICES:321]",
+   "statement": "The animals of the floor are drawn by weight, and not one of each (his card of 2026-10-02). They are many, not few: the bottom of every sea teems (his card of 2027-01-01). [MONOLITHR:941]",
    "sources": {
-    "CHOICES:321": {
-     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_rewrite_choices.md",
+    "MONOLITHR:941": {
+     "file": "infrastructure/agents/MONOLITH_REPORT.md",
      "text": [
-      "| A dive meets a few animals by weight, not one of each; the number set on a live walk | floor agenda Q6; ledger (`CHILL_DIVE_DENSITY_SAMPLER_1`) | kept; the walk is still owed | His card, 2026-10-02. | |"
+      "6. Sea floors against their seas (alignment question 3), after the walk page's sea-density graph was opened for him on Nomad: by card, Jan 1 ~8:50 AM PST, in his words: \"YES I want teeming life, yes I want it to be totally unlike elsewhere, so I lean towards (3), but we will need to look together to see what ratio of bigger beasts makes sense. YES the bottom of the oceans should be shockingly alive: it's a desert ocean, this is a sheltered place with ubiquitous water. It should NOT be a desert down here.\" ((3) on the card was \"Keep as it is\": the floors at 67, 99 and 331 a map.) So the alignment pick of \"about 3 times\" is refused: the floors stay teeming; the mix of bigger beasts against tiny ones is to be looked at with him. The Scald's floor, which holds none, is against his words."
      ]
     }
    }
@@ -776,7 +776,7 @@
    }
   },
   {
-   "statement": "The ship stands away from the water, and long flexible pipes run from it to the lake, \"because of your thrusters\" (his ruling of 2026-09-02). The ship fills its own tanks through the pipes, with no tanker runs; drums to sell are another matter since his card of 2027-01-01. [GAS:35] [DESIGN:281-283] [HISWORDS:4531]",
+   "statement": "The ship stands away from the water, and long flexible pipes run from it to the lake, \"because of your thrusters\" (his ruling of 2026-09-02). The ship fills its own tanks through the pipes, with no tanker runs; drums to sell are another matter since his card of 2027-01-01. [GAS:35] [DESIGN:281-283] [HISWORDS:4532]",
    "sources": {
     "GAS:35": {
      "file": "old-designs:design/Jawa/proposals/propane_gas_deep_design.md",
@@ -792,7 +792,7 @@
       "  on 2026-09-02. Pipes, pumps, valves, rupture and the lake creature's answer to pumping are built in the campaign"
      ]
     },
-    "HISWORDS:4531": {
+    "HISWORDS:4532": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01Jub4qhxmW2tRAyELq8xDnN#4\", \"at\": \"2027-01-01T08:47:39Z\", \"kind\": \"card\", \"words\": \"Yes, and it is risky cargo (Recommended)\", \"question\": \"The Chill is the lake of liquid fuel on the night side. Your ship pumps from it through long pipes, and loud pumping can wake the creature of the lake. Nobody has settled whether the clan may also fill drums and sell the fuel elsewhere. May they?\", \"picked\": [[\"Yes, and it is risky cargo (Recommended)\", \"Gives Jawas a great thing to sell. Drums can leak, burn or blow up if a fight reaches them. You get: a rich late trade with real danger on your own deck. You pay: we must keep it from becoming easy money. Why I pick it: profit with a fuse suits Jawas.\"]], \"options\": [[\"Yes, and it is risky cargo (Recommended)\", \"Gives Jawas a great thing to sell. Drums can leak, burn or blow up if a fight reaches them. You get: a rich late trade with real danger on your own deck. You pay: we must keep it from becoming easy money. Why I pick it: profit with a fuse suits Jawas.\"], [\"Yes, but only as gas ice\", \"Ties the trade to the cold. The fuel travels safely only while it is kept frozen; warm it and it is lost. You get: a use for cold rooms on the ship. You pay: less explosive drama, and one more thing to keep cold.\"], [\"No, only for the ship\", \"Keeps the lake about your journey. You fill your tanks and leave. You get: a simple place with no money trick to balance. You pay: players will ask why a scavenger leaves a sea of fuel unsold.\"]], \"subjects\": [\"biome_the_chill\", \"trade_fuel_and_water\"], \"about\": \"the clan may sell the fuel of the Chill in drums, and it is risky cargo\"}"
@@ -902,9 +902,9 @@
    }
   },
   {
-   "statement": "DELEGATED (2027-01-01; the user may change it): no living people live on the shore of the Chill, because it is too cold for them. The scrapers, their shacks and their trade are out. His words are a doubt and not a firm ruling: \"Ik not really sure they should be here. It’s too cold.\" The oddu, its jelly and its shells stay as things of the lake. [HISWORDS:4528]",
+   "statement": "DELEGATED (2027-01-01; the user may change it): no living people live on the shore of the Chill, because it is too cold for them. The scrapers, their shacks and their trade are out. His words are a doubt and not a firm ruling: \"Ik not really sure they should be here. It’s too cold.\" The oddu, its jelly and its shells stay as things of the lake. [HISWORDS:4529]",
    "sources": {
-    "HISWORDS:4528": {
+    "HISWORDS:4529": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01Jub4qhxmW2tRAyELq8xDnN#1\", \"at\": \"2027-01-01T08:47:39Z\", \"kind\": \"card\", \"words\": \"Turn it on the Assailant (Recommended)\", \"question\": \"The War Lab under the frozen fuel lake holds about 125 first-generation Rakatans, frozen alive. Warmth wakes them. You called them \\\"Hostile. Powerful. Hateful.\\\", and a crew can fight one or give up a Jawa to it for ever. You said what else can happen still needs design. To them your clan are thieves of their ship, and they hate the Assailant, the enemy also locked in the lab, above all.  What else may a crew do with one that wakes?\", \"picked\": [[\"Turn it on the Assailant (Recommended)\", \"Uses its greatest hatred. Open the right doors and it attacks the Assailant before you; when they are done, it comes for you. You get: a frightening tool and a race to get out. You pay: if it wins too soon, you face it alone. Why I pick it: it never becomes a friend.\"]], \"options\": [[\"Turn it on the Assailant (Recommended)\", \"Uses its greatest hatred. Open the right doors and it attacks the Assailant before you; when they are done, it comes for you. You get: a frightening tool and a race to get out. You pay: if it wins too soon, you face it alone. Why I pick it: it never becomes a friend.\"], [\"Serve it for a while\", \"Lets a crew choose shame over death. It gives orders, such as carry this or open that, and spares you while you obey. You get: tense scenes and a look at ancient secrets. You pay: each order costs you something, and it never lets you go willingly.\"], [\"Freeze it again\", \"Rewards a cool head. Drive it back to its cell, or break the warmth, and the cold takes it. You get: a way to survive without killing or giving up a Jawa. You pay: you must work close to it, and nothing is gained but your lives.\"], [\"Nothing else\", \"Keeps them pure terror. Fight, give up a Jawa, or run. You get: the clearest threat in the game and nothing new to build. You pay: a great moment in the story offers few choices.\"]], \"subjects\": [\"the_road_to_the_war_lab\", \"the_story\", \"deep_history\"], \"about\": \"a crew may turn a woken maker on the Assailant; it never becomes a friend\"}"
@@ -913,9 +913,9 @@
    }
   },
   {
-   "statement": "A crew may carry the fuel of the Chill away in drums and sell it, and it is risky cargo: \"Drums can leak, burn or blow up if a fight reaches them.\" It is a rich trade late in the game, and it must not become easy money (his card of 2027-01-01; the words are the card's). He passed over a trade in gas ice only, and fuel for the ship only. [HISWORDS:4531]",
+   "statement": "A crew may carry the fuel of the Chill away in drums and sell it, and it is risky cargo: \"Drums can leak, burn or blow up if a fight reaches them.\" It is a rich trade late in the game, and it must not become easy money (his card of 2027-01-01; the words are the card's). He passed over a trade in gas ice only, and fuel for the ship only. [HISWORDS:4532]",
    "sources": {
-    "HISWORDS:4531": {
+    "HISWORDS:4532": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01Jub4qhxmW2tRAyELq8xDnN#4\", \"at\": \"2027-01-01T08:47:39Z\", \"kind\": \"card\", \"words\": \"Yes, and it is risky cargo (Recommended)\", \"question\": \"The Chill is the lake of liquid fuel on the night side. Your ship pumps from it through long pipes, and loud pumping can wake the creature of the lake. Nobody has settled whether the clan may also fill drums and sell the fuel elsewhere. May they?\", \"picked\": [[\"Yes, and it is risky cargo (Recommended)\", \"Gives Jawas a great thing to sell. Drums can leak, burn or blow up if a fight reaches them. You get: a rich late trade with real danger on your own deck. You pay: we must keep it from becoming easy money. Why I pick it: profit with a fuse suits Jawas.\"]], \"options\": [[\"Yes, and it is risky cargo (Recommended)\", \"Gives Jawas a great thing to sell. Drums can leak, burn or blow up if a fight reaches them. You get: a rich late trade with real danger on your own deck. You pay: we must keep it from becoming easy money. Why I pick it: profit with a fuse suits Jawas.\"], [\"Yes, but only as gas ice\", \"Ties the trade to the cold. The fuel travels safely only while it is kept frozen; warm it and it is lost. You get: a use for cold rooms on the ship. You pay: less explosive drama, and one more thing to keep cold.\"], [\"No, only for the ship\", \"Keeps the lake about your journey. You fill your tanks and leave. You get: a simple place with no money trick to balance. You pay: players will ask why a scavenger leaves a sea of fuel unsold.\"]], \"subjects\": [\"biome_the_chill\", \"trade_fuel_and_water\"], \"about\": \"the clan may sell the fuel of the Chill in drums, and it is risky cargo\"}"

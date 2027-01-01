@@ -1,3 +1,4 @@
+using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -13,9 +14,9 @@ namespace RimMandrake.DivingInteraction
     // note: "dive/floor maps must seed their own cast via their generator
     // or a map component." This GenStep is that seeding.
     //
-    // One class, reused by all four RM_SeaDiveGenerator_* defs —
-    // parameterized purely by map.Biome (set per-generator via
-    // pocketMapProperties.biome), never four copies.
+    // One class for all eight floor generators. On the sea-floor layer (RM_SeabedGenerator_*) it fills the floor to the
+    // density of its biome; on the hatch's small pocket maps (RM_SeaDiveGenerator_*) it seeds by kind, and the engine's
+    // Animals step fills after it.
     public class GenStep_SeaFloorFauna : GenStep
     {
         // Tuned low deliberately: these are pocket maps ~50x50, not a full
@@ -30,21 +31,19 @@ namespace RimMandrake.DivingInteraction
 
         public override void Generate(Map map, GenStepParams parms)
         {
-            // SEABED_FLOOR_GENERATORS_1: on the seabed layer map.Biome is the floor biome (no cast);
-            // the cast lives on the sea above, which SeaBiomeOf returns for both paths.
             if (!RM_DivingSettings.masterEnabled)
             {
                 return; // DIVING_SETTINGS_CONTRACT_1: master off seeds nothing
             }
-            BiomeDef biome = RM_SeaFloorIdentity.SeaBiomeOf(map) ?? map.Biome;
-            if (biome == null)
+            if (RM_SeabedFloorLife.IsFloorMap(map))
             {
+                FillLikeTheSea(map);
                 return;
             }
 
-            if (biome.defName == "RM_TheChill" && RM_DivingSettings.chillDensityDrawEnabled)
+            BiomeDef biome = RM_SeaFloorIdentity.SeaBiomeOf(map) ?? map.Biome;
+            if (biome == null)
             {
-                GenerateWeightedDraw(map, biome);
                 return;
             }
 
@@ -87,70 +86,37 @@ namespace RimMandrake.DivingInteraction
             }
         }
 
-        // CHILL_DIVE_DENSITY_SAMPLER_1. The Chill's animalDensity (0.08) rounds the legacy path to one of nearly
-        // every species. Here the dive instead meets chillDiveAnimalCount animals, each drawn by commonality
-        // weight with replacement. The count is a PROVISIONAL setting (default 3), tuned later on a live walk.
-        // Mirrored offline by density_sampler.py.
-        private static void GenerateWeightedDraw(Map map, BiomeDef biome)
+        // A floor of the sea-floor layer starts as full as its biome says (the sea's density x the floor factor x the
+        // player's setting), in the kinds, weights and group sizes of the sea's own cast: the rule of the engine's Animals
+        // step, run here at 900 because RM_ChillRimeTerraces (920) grows from the krellik that already stand on the floor.
+        // The same spawner refills the floor later, so a floor starts at the level that it keeps.
+        private static void FillLikeTheSea(Map map)
         {
-            var kinds = new System.Collections.Generic.List<PawnKindDef>();
-            var weights = new System.Collections.Generic.List<float>();
-            foreach (PawnKindDef kind in biome.AllWildAnimals)
+            // danger: a cast whose every kind weighs 0 never fills the map; the engine's own step stops at the same count
+            for (int i = 0; i < 10000 && !map.wildAnimalSpawner.AnimalEcosystemFull; i++)
             {
-                float w = biome.CommonalityOfAnimal(kind);
-                if (w > 0f)
+                if (!map.wildAnimalSpawner.SpawnRandomWildAnimalAt(RCellFinder.RandomAnimalSpawnCell_MapGen(map), canFlyIn: false))
                 {
-                    kinds.Add(kind);
-                    weights.Add(w);
+                    break;
                 }
-            }
-            if (kinds.Count == 0)
-            {
-                return;
-            }
-
-            int count = Mathf.Clamp(RM_DivingSettings.chillDiveAnimalCount, 1, 8);
-            for (int n = 0; n < count; n++)
-            {
-                float total = 0f;
-                for (int i = 0; i < weights.Count; i++) total += weights[i];
-                float roll = Rand.Value * total;
-                int pick = kinds.Count - 1;
-                for (int i = 0; i < weights.Count; i++)
-                {
-                    roll -= weights[i];
-                    if (roll <= 0f) { pick = i; break; }
-                }
-
-                if (!CellFinder.TryFindRandomCell(map, c => c.Standable(map) && !c.Fogged(map), out IntVec3 cell))
-                {
-                    continue;
-                }
-                PawnGenerationRequest request = new PawnGenerationRequest(
-                    kinds[pick],
-                    null,
-                    PawnGenerationContext.NonPlayer,
-                    forceGenerateNewPawn: true,
-                    canGeneratePawnRelations: false);
-                GenSpawn.Spawn(PawnGenerator.GeneratePawn(request), cell, map);
             }
         }
     }
 
-    // SEABED_FAUNA_SINGLE_SEEDER_1. Stands in for vanilla's Animals step on the RM_SeabedLayer floor generators.
-    // A floor biome's animalDensity is the sea's x30 (RM_SeabedFloorLife), so vanilla Animals on top of
-    // RM_SeaFloorFauna made the start population ignore chillDiveAnimalCount. PROVISIONAL (auto-decided
-    // 2026-10-09, SEABED_FAUNA_SINGLE_SEEDER_1): RM_SeaFloorFauna is the one initial seeder; ongoing refill
-    // stays vanilla's WildAnimalSpawner. Off (seabedSingleSeederEnabled false): vanilla Animals runs too.
-    public class GenStep_SeabedVanillaAnimalsGated : GenStep_Animals
+    // A sea floor lies under its sea, so a creature of the water is at home on every cell of it. The engine asks for a cell of
+    // water terrain on the map before it lets any waterSeeker kind spawn, and the floor is painted as walkable ground: all ten
+    // kinds of the Scald are water seekers, and a Scald floor with no pool on it could never hold or regain one animal.
+    [HarmonyPatch(typeof(WildAnimalSpawner), "CommonalityOfAnimalNow")]
+    public static class Patch_SeaFloorIsWater
     {
-        public override void Generate(Map map, GenStepParams parms)
+        public static void Postfix(PawnKindDef def, Map ___map, ref float __result)
         {
-            if (RM_DivingSettings.seabedSingleSeederEnabled)
+            if (__result > 0f || !def.RaceProps.waterSeeker || ___map.terrainGrid.AnyWaterCells
+                || !RM_DivingSettings.masterEnabled || !RM_SeabedFloorLife.IsFloorMap(___map))
             {
                 return;
             }
-            base.Generate(map, parms);
+            __result = ___map.Biome.CommonalityOfAnimal(def) / def.wildGroupSize.Average;
         }
     }
 }

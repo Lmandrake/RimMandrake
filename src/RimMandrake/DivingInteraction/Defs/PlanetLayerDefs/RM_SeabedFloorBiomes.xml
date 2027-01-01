@@ -43,6 +43,9 @@
     <modExtensions>
       <li Class="RimMandrake.DivingInteraction.RM_SeabedFloorExtension">
         <generator>RM_SeabedGenerator_GreySea</generator>
+        <!-- Not 30: the Grey Sea's large Essarn come on the real floor and take the weight of many small beasts, so 30 gave
+             167 animals a map. 60 gives about the 331 that the owner saw and kept (2027-01-01). -->
+        <animalDensityFactor>60</animalDensityFactor>
       </li>
     </modExtensions>
   </BiomeDef>

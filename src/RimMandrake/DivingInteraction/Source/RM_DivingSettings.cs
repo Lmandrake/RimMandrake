@@ -208,12 +208,6 @@ namespace RimMandrake.DivingInteraction
         public static bool scaldReturnGalleryEnabled = true;
         // CHILL_RETURN_COMB_LANDMARK_1. WORLDGEN-AFFECTING: new Chill floors may lay the Return Comb (scenery and lore only).
         public static bool chillReturnCombEnabled = true;
-        // CHILL_DIVE_DENSITY_SAMPLER_1. WORLDGEN-AFFECTING: the Chill floor seeds a fixed number of animals drawn by
-        // commonality weight (repeats allowed) instead of one of nearly every species. The number is owed to a live
-        // walk with the owner (leaning 2-4). PROVISIONAL (owner ruling 2026-10-03: first-guess numbers ship, tuned live):
-        // default 3, the middle of the Q6 lean.
-        public static bool chillDensityDrawEnabled = true;
-        public static int chillDiveAnimalCount = 3;
         // SEABED_FLOOR_GENERATORS_1. WORLDGEN-AFFECTING: a ship landing on the sea-floor layer under one of
         // the four seas generates that sea's floor (terrain, vents, galleries, scatters, fauna). Off: a
         // generic encounter map, as before.
@@ -221,10 +215,8 @@ namespace RimMandrake.DivingInteraction
         // SEABED_FLOOR_AMBIENT_CARRYOVER_1. RESTART-REQUIRED: each sea-floor layer biome takes its sea's
         // flora, cast and catch at startup, so floors grow plants, refill their animals over time and can be fished.
         public static bool seabedFloorLifeEnabled = true;
-        // SEABED_FAUNA_SINGLE_SEEDER_1. WORLDGEN-AFFECTING: a sea-floor layer map's starting animals come from
-        // RM_SeaFloorFauna alone; vanilla's Animals step is skipped there, and refilling over time is vanilla's
-        // ongoing wild-animal spawner (seabedFloorLifeEnabled). Off: both seeders run, as before.
-        public static bool seabedSingleSeederEnabled = true;
+        // How full of animals a sea floor is, at its start and when it refills: 1 is the sea's density x the floor factor.
+        public static float seaFloorAnimalsFactor = 1f;
         // SEABED_DESCENT_ASCENT_1. A gravship flying between a sea tile and the sea-floor layer below it pays chemfuel
         // for the water column, the same both ways: depth (metres, from the floor tile's elevation) x fuel per metre,
         // on top of the vanilla price. PROVISIONAL first-guess number (owner ruling 2026-10-03: first-guess numbers
@@ -253,7 +245,6 @@ namespace RimMandrake.DivingInteraction
             Scribe_Values.Look(ref greyElderDischargeEnabled, "greyElderDischargeEnabled", true);
             Scribe_Values.Look(ref greyElderStunsLivingEnabled, "greyElderStunsLivingEnabled", true);
             Scribe_Values.Look(ref chillAuroraUnattendedEnabled, "chillAuroraUnattendedEnabled", true);
-            Scribe_Values.Look(ref seabedSingleSeederEnabled, "seabedSingleSeederEnabled", true);
             Scribe_Values.Look(ref seabedDescentDepthFuelEnabled, "seabedDescentDepthFuelEnabled", true);
             Scribe_Values.Look(ref seabedDescentFuelPerMeter, "seabedDescentFuelPerMeter", RM_SeabedDescentKernel.DefaultFuelPerMeter);
             Scribe_Values.Look(ref greyElderTradeEnabled, "greyElderTradeEnabled", true);
@@ -282,8 +273,7 @@ namespace RimMandrake.DivingInteraction
             Scribe_Values.Look(ref walkerTrampleDamage, "walkerTrampleDamage", RM_WalkerTrampleKernel.DefaultDamage);
             Scribe_Values.Look(ref scaldReturnGalleryEnabled, "scaldReturnGalleryEnabled", true);
             Scribe_Values.Look(ref chillReturnCombEnabled, "chillReturnCombEnabled", true);
-            Scribe_Values.Look(ref chillDensityDrawEnabled, "chillDensityDrawEnabled", true);
-            Scribe_Values.Look(ref chillDiveAnimalCount, "chillDiveAnimalCount", 3);
+            Scribe_Values.Look(ref seaFloorAnimalsFactor, "seaFloorAnimalsFactor", 1f);
             Scribe_Values.Look(ref seabedFloorContentEnabled, "seabedFloorContentEnabled", true);
             Scribe_Values.Look(ref seabedFloorLifeEnabled, "seabedFloorLifeEnabled", true);
             Scribe_Values.Look(ref realFowCompatEnabled, "realFowCompatEnabled", true);
@@ -319,7 +309,7 @@ namespace RimMandrake.DivingInteraction
                 list.GapLine();
             }
 
-            if (Group(list, "Sea-floor generation (WORLDGEN-AFFECTING)", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "seaFloorBandsEnabled", "seabedFloorContentEnabled", "seabedSingleSeederEnabled" }))
+            if (Group(list, "Sea-floor generation (WORLDGEN-AFFECTING)", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "seaFloorBandsEnabled", "seabedFloorContentEnabled", "seaFloorAnimalsFactor" }))
                 {
                 list.CheckboxLabeled("Sea floors: habitat terrain bands (map generation)", ref seaFloorBandsEnabled,
                     "Shipped default: ON. AFFECTS MAP GENERATION. A newly generated sea floor gets "
@@ -332,11 +322,11 @@ namespace RimMandrake.DivingInteraction
                   + "Scald, the Grey Sea, the Twilight Sea or the Chill finds that sea's own floor: its terrain, "
                   + "vents, ruins, formations and animals. Floors already generated keep what they have. Off: a "
                   + "plain encounter map.");
-                list.CheckboxLabeled("Sea-floor layer: one starting-animal seeder (affects floor generation)", ref seabedSingleSeederEnabled,
-                    "Shipped default: ON. WORLD-GENERATION setting. A new floor's starting animals come only from "
-                  + "the sea's own seeder (on the Chill, the count set below), and the floor then refills slowly over "
-                  + "time. Off: vanilla's animal step also runs at generation, which can start a floor far busier "
-                  + "than the count below. PROVISIONAL.");
+                list.Label("Animals on the sea floors: " + seaFloorAnimalsFactor.ToStringPercent(), tooltip:
+                    "Shipped default: 100%, a floor that teems. AFFECTS MAP GENERATION. How many animals a new sea floor "
+                  + "starts with, under all four seas; after the next load, floors that exist refill to the same level. "
+                  + "Lower it if a crowded floor runs slowly.");
+                seaFloorAnimalsFactor = Mathf.Round(list.Slider(seaFloorAnimalsFactor, 0.1f, 2f) * 20f) / 20f;
                 list.GapLine();
             }
 
@@ -355,24 +345,13 @@ namespace RimMandrake.DivingInteraction
                 list.GapLine();
             }
 
-            if (Group(list, "The Chill: floor generation (WORLDGEN-AFFECTING)", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "chillReturnCombEnabled", "chillDensityDrawEnabled", "chillDiveAnimalCount" }))
+            if (Group(list, "The Chill: floor generation (WORLDGEN-AFFECTING)", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "chillReturnCombEnabled" }))
                 {
                 list.CheckboxLabeled("The Chill: Return Comb landmark (affects floor generation)", ref chillReturnCombEnabled,
                     "Shipped default: ON. WORLD-GENERATION setting. A new Chill floor map lays the Return Comb: a "
                   + "horseshoe of ice-rock cut by black busbars, the return junction of the unfinished planetary "
                   + "dynamo. Scenery and lore only, no puzzle. Floors already generated keep what they have. "
                   + "Off: new floors have none.");
-                list.CheckboxLabeled("The Chill: dive meets a few animals by weight (affects floor generation)", ref chillDensityDrawEnabled,
-                    "Shipped default: ON. WORLD-GENERATION setting. A new Chill floor seeds the number of animals "
-                  + "set below, each drawn by its commonality (so common species may repeat and rare ones are "
-                  + "usually absent), instead of one of nearly every species. Floors already generated keep what "
-                  + "they have. Off: the old one-of-each sampler. The count (default 3) is PROVISIONAL: a first "
-                  + "guess, to be tuned on a live dive.");
-                if (chillDensityDrawEnabled)
-                {
-                    list.Label("Animals met on a Chill dive (PROVISIONAL, default 3): " + chillDiveAnimalCount);
-                    chillDiveAnimalCount = Mathf.RoundToInt(list.Slider(chillDiveAnimalCount, 1f, 8f));
-            }
                 list.GapLine();
             }
 

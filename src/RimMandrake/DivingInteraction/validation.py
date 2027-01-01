@@ -211,36 +211,6 @@ def chill_return_comb(t):
                                 "on it is the check, and no script reads it yet")
 
 
-@suite.chain("chill_dive_density_sampler")
-def chill_dive_density_sampler(t):
-    """CHILL_DIVE_DENSITY_SAMPLER_1: the offline sampler reads the Chill roster and the weighted draw yields exactly the set count; live floor count is UNMEASURED."""
-    import os, random, sys
-    here = os.path.dirname(os.path.abspath(__file__))
-    t.clear_area(size=8)
-    with t.component("offline_sampler_reads_roster", beyond_toggle=True):
-        sys.path.insert(0, here)
-        import density_sampler as ds
-        density, roster = ds.load_roster()
-        if len(roster) < 5 or density <= 0:
-            raise ExpectationFailed("sampler cannot read the Chill roster: %d species, density %s" % (len(roster), density))
-        rng = random.Random(7)
-        legacy = [len(ds.legacy_draw(density, roster, rng)) for _ in range(500)]
-        if min(legacy) < 5:  # sanity probe: the legacy one-of-each sampler is known to meet ~7-8
-            raise ExpectationFailed("sampler sanity probe failed: legacy dive met %d animals" % min(legacy))
-        t.screenshot()
-    with t.component("weighted_draw_obeys_count", beyond_toggle=True):
-        for c in (2, 3, 4):
-            if any(len(ds.weighted_draw(roster, c, rng)) != c for _ in range(200)):
-                raise ExpectationFailed("weighted draw did not return %d animals" % c)
-        src = open(os.path.join(here, "Source", "GenStep_SeaFloorFauna.cs"), encoding="utf-8").read()
-        if "GenerateWeightedDraw" not in src or "chillDensityDrawEnabled" not in src:
-            raise ExpectationFailed("GenStep_SeaFloorFauna lacks the weighted-draw path or its toggle")
-        t.screenshot()
-    with t.component("live_dive_animal_count", beyond_toggle=True):
-        # the owner sets the final count (leaning 2-4) on a walk; density_sampler.py is the offline expectation
-        raise ExpectationFailed("UNMEASURED: the number of animals on a freshly generated Chill floor needs a live dive")
-
-
 @suite.chain("seabed_floor_generators")
 def seabed_floor_generators(t):
     """SEABED_FLOOR_GENERATORS_1: each floor biome names a layer generator carrying its hatch twin's content, with no exit."""
@@ -280,9 +250,9 @@ def seabed_floor_generators(t):
 
 def layer_hatch_drift(here=None, layer_file="RM_SeabedGenerators.xml"):
     """SEABED_FLOOR_GENERATORS_1 content parity, offline: each layer generator carries its hatch twin's genSteps
-    without RM_PlaceSeaDiveExit, no pocket map, and isUnderground false. Two steps are layer-only by design
-    (2026-10-09, 05f0c22e06 / efaa102713): RM_SeabedLifeReassert (re-asserts floor densities after Map Designer's
-    in-generation reset) and RM_SeabedAnimalsGated in place of vanilla Animals. The hatch twins are leftovers
+    without RM_PlaceSeaDiveExit, no pocket map, and isUnderground false. Two differences are by design:
+    RM_SeabedLifeReassert (re-asserts floor densities after Map Designer's in-generation reset) is layer-only, and
+    vanilla Animals is hatch-only, because RM_SeaFloorFauna fills a layer floor itself. The hatch twins are leftovers
     (SEA_DIVE_HATCH_REMOVE_1) and do not follow. Returns a list of failures."""
     import os, xml.etree.ElementTree as ET
     here = here or os.path.dirname(os.path.abspath(__file__))
@@ -309,8 +279,7 @@ def layer_hatch_drift(here=None, layer_file="RM_SeabedGenerators.xml"):
             bad.append("%s still carries the pocket map or the exit" % name)
         if g.findtext("isUnderground") != "false":
             bad.append("%s would roof the floor in thick rock" % name)
-        norm = ["Animals" if s == "RM_SeabedAnimalsGated" else s for s in steps if s != "RM_SeabedLifeReassert"]
-        if norm != [s for s in twin if s != "RM_PlaceSeaDiveExit"]:
+        if [s for s in steps if s != "RM_SeabedLifeReassert"] != [s for s in twin if s not in ("RM_PlaceSeaDiveExit", "Animals")]:
             bad.append("%s content drifted from its hatch twin: %s vs %s" % (name, steps, twin))
     return bad
 
@@ -485,8 +454,6 @@ def toggle_gates(t):
         if "BrineEncasementUtility" not in sq:
             raise ExpectationFailed("orruhmu squirt no longer encases through BrineEncasementUtility")
         t.screenshot()
-    with t.component("live_floor_content_and_animal_count", beyond_toggle=True):
-        raise ExpectationFailed("UNMEASURED: no bridge tool lands a ship on a seabed layer to read live floor content or animal count")
 
 
 # Every def this mod ships is loaded and its label is what its XML says (NORTHSTAR_PARTIAL_GAPS_FILL_1;
@@ -618,3 +585,41 @@ def sea_floors_grow_their_plants(t):
     with t.component("home_again", beyond_toggle=True):
         if _live(t):
             floors.call(Bridge, "jawa/set_current_map", mapId=0)
+
+
+@suite.chain("sea_floors_teem_with_their_animals")
+def sea_floors_teem_with_their_animals(t):
+    """A fresh map of each of the four sea floors starts full of the animals of its sea, and nine tenths of them live an hour
+    later (northstar/run_sea_floor_animals_live.py; ten maps of each floor and a whole day are that script's own run)."""
+    import os
+    import sys
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "northstar")
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import run_sea_floor_animals_live as animals
+
+    class Bridge:
+        @staticmethod
+        def call(tool, params):
+            return t.bridge_call(tool, **params)
+
+    rows = {}
+    with t.component("four_floors_made_and_run", beyond_toggle=True):
+        if _live(t):
+            tile = 963
+            for sea in animals.floors.SEAS:
+                tile = animals.floors.free_tile(Bridge, tile + 37)
+                rows[sea] = animals.read_floor(Bridge, sea, 150, tile)
+            # advance-for: an hour in the water of the floors; the boil of the Scald must not kill its own cast
+            animals.live_on(Bridge, list(rows.values()), 2500)
+    for sea in animals.floors.SEAS:
+        with t.component("animals_of_" + sea[3:], beyond_toggle=True):
+            if _live(t):
+                if sea not in rows:
+                    raise ExpectationFailed("UNMEASURED: the floor of %s was not made" % sea)
+                bad = animals.faults(rows[sea])
+                if bad:
+                    raise ExpectationFailed("; ".join(bad))
+    with t.component("home_again", beyond_toggle=True):
+        if _live(t):
+            animals.floors.call(Bridge, "jawa/set_current_map", mapId=0)

@@ -39,7 +39,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Stonewater is bone-white, "a plant whose stone is water, in a sea whose water is fuel". The stillbloom is a pale flower that forms out of the still liquid and comes apart when it is disturbed. The fuselight is a dark stalk with a row of small glowing ampoules. The thalquith is the one plant taller than a man. [DESIGN:182-184] [THALQUITH:421]
 - The eldspar is a crystal garden that grows a finger's width in ten years, the oldest living thing that anyone can visit. Aurora glass grows in its heart: "the planet's prettiest treasure lives inside the oldest living thing" (his card of 2026-09-27). [DESIGN:183-184] [CFLORA:168-170]
 - The animals are small and few, none of them is a true fish, and each catch of the beach is alive below: the fessu, a drifting crystal flake; the krellik, a crab in plates of frost; the oddu; the oovu, a bell of frozen jelly; the heemin, seen only as a distortion; the oovanam, a flat crawler dark as soot; the zhiil; the iliss, a wire-thin eel; and the tarnn. [DESIGN:185-193]
-- A visit meets a few of them, drawn by weight, and not one of each (his card of 2026-10-02). [CHOICES:321]
+- The animals of the floor are drawn by weight, and not one of each (his card of 2026-10-02). They are many, not few: the bottom of every sea teems (his card of 2027-01-01). [MONOLITHR:941]
 - The oddu is a bivalve that never moves; it only opens and closes, and its shells are goods (his words of 2026-12-05). [HISWORDS:3498]
 - The tarnn is a lattice of clear crystal, two chemistries that live as one colony, like a lichen. Whether it is an animal or a kind of eldspar stays unsettled on purpose. [DESIGN:190-192] [CFLORA:567-568]
 - The zhiil is hand-long, black and thrashing. It is the young of the giant of the lake, and it lives on the floor too (his card of 2026-10-02). [CHOICES:315] [DESIGN:346-348]
@@ -58,7 +58,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 
 ## The beach and the pump
 
-- The ship stands away from the water, and long flexible pipes run from it to the lake, "because of your thrusters" (his ruling of 2026-09-02). The ship fills its own tanks through the pipes, with no tanker runs; drums to sell are another matter since his card of 2027-01-01. [GAS:35] [DESIGN:281-283] [HISWORDS:4531]
+- The ship stands away from the water, and long flexible pipes run from it to the lake, "because of your thrusters" (his ruling of 2026-09-02). The ship fills its own tanks through the pipes, with no tanker runs; drums to sell are another matter since his card of 2027-01-01. [GAS:35] [DESIGN:281-283] [HISWORDS:4532]
 - The creature of the lake attacks people and pipe that it sees. It is not the reason for the lake: the creatures "just dwell within it" (his ruling of 2026-09-02). [GAS:36]
 - Every catch of the shore burns and none is food; it renders to fuel, a second source beside the pipe (his card of 2026-09-24). A rare line brings up a sac of frozen fuel. [DESIGN:227-230]
 - It rains propane on the beach, which is as good as chemfuel, and the rain gathers in pools (his words of 2026-10-19). [DESIGN:290-291]
@@ -67,8 +67,8 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Such gas passes after a release, but it stays for ever in some caverns and in the dungeon of a dead Sarlacc, there together with rot stink (his ruling of 2026-09-02). [GAS:34]
 - The pipelines of the factions have valves that a person can shut. To break one and leave it so costs much goodwill, or earns it when that was the mission (his ruling of 2026-09-02). [GAS:33]
 - Gunfire in the gas makes a fireball at the shooter, so raiders who come to fight in it carry sonic weapons, javelins, catapults or vibro-blades, and nothing that burns, heats or explodes (his ruling of 2026-09-02). [GAS:38] [DESIGN:361-363]
-- DELEGATED (2027-01-01; the user may change it): no living people live on the shore of the Chill, because it is too cold for them. The scrapers, their shacks and their trade are out. His words are a doubt and not a firm ruling: "Ik not really sure they should be here. It’s too cold." The oddu, its jelly and its shells stay as things of the lake. [HISWORDS:4528]
-- A crew may carry the fuel of the Chill away in drums and sell it, and it is risky cargo: "Drums can leak, burn or blow up if a fight reaches them." It is a rich trade late in the game, and it must not become easy money (his card of 2027-01-01; the words are the card's). He passed over a trade in gas ice only, and fuel for the ship only. [HISWORDS:4531]
+- DELEGATED (2027-01-01; the user may change it): no living people live on the shore of the Chill, because it is too cold for them. The scrapers, their shacks and their trade are out. His words are a doubt and not a firm ruling: "Ik not really sure they should be here. It’s too cold." The oddu, its jelly and its shells stay as things of the lake. [HISWORDS:4529]
+- A crew may carry the fuel of the Chill away in drums and sell it, and it is risky cargo: "Drums can leak, burn or blow up if a fight reaches them." It is a rich trade late in the game, and it must not become easy money (his card of 2027-01-01; the words are the card's). He passed over a trade in gas ice only, and fuel for the ship only. [HISWORDS:4532]
 
 ## What a crew takes away
 
@@ -106,3 +106,4 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 | GAS | `old-designs:design/Jawa/proposals/propane_gas_deep_design.md` |
 | THALQUITH | `src/RimMandrake/Greentide/Defs/ThingDefs_Plants/RM_Greentide_TreeRoster.xml` |
 | RMTHECHIL | `src/RimMandrake/TerminalBiomes/Defs/ThingDefs_Plants/RM_TheChillFlora.xml` |
+| MONOLITHR | `infrastructure/agents/MONOLITH_REPORT.md` |

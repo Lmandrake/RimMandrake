@@ -19,7 +19,7 @@ namespace RimMandrake.DivingInteraction
     //   plants:  wildPlants + plantDensity + wildPlantRegrowDays copied as-is (the pocket map used
     //            the sea biome with no plant mutator, so this is the same growth);
     //   animals: wildAnimals copied, animalDensity = sea x RM_SeabedFloorExtension.animalDensityFactor
-    //            (30, the hatch mutator's factor; TileInfo.AnimalDensity reads the floor biome).
+    //            x the player's setting (30, the hatch mutator's factor; TileInfo.AnimalDensity reads the floor biome).
     // Commonalities come from the sea's own CommonalityOfPlant/OfAnimal, so patch-added and
     // wildBiomes-declared entries carry over too.
     //
@@ -35,6 +35,17 @@ namespace RimMandrake.DivingInteraction
     {
         public static readonly Dictionary<BiomeDef, BiomeDef> SeaOfFloor = new Dictionary<BiomeDef, BiomeDef>();
         private static readonly Dictionary<BiomeDef, float> FactorOfFloor = new Dictionary<BiomeDef, float>();
+
+        /// <summary>A map on one of the sea-floor biomes that carry their sea's life.</summary>
+        public static bool IsFloorMap(Map map)
+        {
+            return map?.Biome != null && SeaOfFloor.ContainsKey(map.Biome);
+        }
+
+        private static float AnimalDensity(BiomeDef sea, float factor)
+        {
+            return sea.animalDensity * factor * RM_DivingSettings.seaFloorAnimalsFactor;
+        }
 
         static RM_SeabedFloorLife()
         {
@@ -77,10 +88,10 @@ namespace RimMandrake.DivingInteraction
                 return;
             }
 
-            float animals = sea.animalDensity * FactorOfFloor[floor];
+            float animals = AnimalDensity(sea, FactorOfFloor[floor]);
             if (floor.plantDensity != sea.plantDensity || floor.animalDensity != animals)
             {
-                Log.Message("[RimMandrake.DivingInteraction] " + floor.defName + " densities were reset by another mod (plant "
+                Log.Message("[RimMandrake.DivingInteraction] " + floor.defName + " densities were changed since startup, by another mod or in the settings (plant "
                     + floor.plantDensity + ", animal " + floor.animalDensity + "); restored from " + sea.defName
                     + " (plant " + sea.plantDensity + ", animal " + animals + ")");
                 floor.plantDensity = sea.plantDensity;
@@ -122,7 +133,7 @@ namespace RimMandrake.DivingInteraction
             floor.plantDensity = sea.plantDensity;
             floor.wildPlantRegrowDays = sea.wildPlantRegrowDays;
             Traverse.Create(floor).Field("wildAnimals").SetValue(animals);
-            floor.animalDensity = sea.animalDensity * animalDensityFactor;
+            floor.animalDensity = AnimalDensity(sea, animalDensityFactor);
 
             // SCALD_MECHANICS_1 S3: the catch. A fishing zone reads map.Biome.fishTypes (WaterBody.SetFishTypes) and
             // stops when Tile.MaxFishPopulation (PrimaryBiome.maxFishPopulation) is 0, which every floor shipped with,

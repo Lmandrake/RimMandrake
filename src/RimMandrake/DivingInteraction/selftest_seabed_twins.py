@@ -4,9 +4,9 @@
 
     python3 src/RimMandrake/DivingInteraction/selftest_seabed_twins.py
 
-The real layer generators pass: their only drift from the hatch twins is the two layer-only steps of 2026-10-09
-(RM_SeabedLifeReassert, RM_SeabedAnimalsGated for Animals). Planted faults on a copy of the layer file FAIL:
-an unknown extra step, the exit step, a dropped step, a vanilla Animals step beside the gated one.
+The real layer generators pass: they differ from the hatch twins by RM_SeabedLifeReassert, which only the layer has, and by
+vanilla Animals, which only the hatch has (RM_SeaFloorFauna fills a layer floor). Planted faults on a copy of the layer file FAIL:
+an unknown extra step, the exit step, a dropped step, a vanilla Animals step beside RM_SeaFloorFauna.
 """
 import importlib.util
 import os
@@ -53,13 +53,13 @@ def li(text):
 
 def main():
     real = V.layer_hatch_drift(HERE)
-    check("real layer generators match their hatch twins (two layer-only steps allowed)", real == [], str(real))
+    check("real layer generators match their hatch twins (the two planned differences allowed)", real == [], str(real))
 
     cases = {
         "unknown extra step": lambda ul: ul.append(li("RM_NoSuchStep")),
         "exit step on the layer": lambda ul: ul.insert(2, li("RM_PlaceSeaDiveExit")),
         "dropped step": lambda ul: ul.remove(next(x for x in ul if x.text == "Plants")),
-        "vanilla Animals beside the gated step": lambda ul: ul.append(li("Animals")),
+        "vanilla Animals beside RM_SeaFloorFauna": lambda ul: ul.append(li("Animals")),
     }
     for label, edit in cases.items():
         path = planted(edit)

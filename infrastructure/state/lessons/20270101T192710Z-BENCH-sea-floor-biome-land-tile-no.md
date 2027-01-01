@@ -1,0 +1,4 @@
+A census that sets the biome RM_SeabedFloor_<Sea> on a land tile and generates a Camp map counts a dry sand map, not a sea floor: no generator of ours runs there and no cell is water. The engine gives every waterSeeker kind weight 0 on a map with no water cell (WildAnimalSpawner.CommonalityOfAnimalNow), so the Scald read 0 animals and the Grey Sea read 340, while the real floors held 25 to 34 and 6 to 8. Count real floors with src/RimMandrake/DivingInteraction/northstar/run_sea_floor_animals_live.py. And set another world seed for each map: ten maps of one tile and one seed are one map ten times.
+distinct: that lesson is how to paint the surface tile; this one is a census that never used the seabed layer, and ten maps of one seed
+item: RIMMANDRAKE_FILL_THE_SCALD_FLOOR_WITH_ITS_OWN_BEASTS
+home: skills/rimworld-modding/references/project-engine-facts.md
