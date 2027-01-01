@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline check of the way in to an asteroid of the world map: its size, its fade and its click at each step of the wheel. Page: design/specs/2026-12-30-asteroid-line/look.md.
+"""Offline check of the way in to an asteroid of the world map: its size, its fade and its click at each step of the wheel. Page: design/specs/2026-12-30-asteroid-line/zoom.md.
 
 RM_WorldZoomKernel.cs itself is compiled (dotnet.exe) and asked at each step; this file measures the answers with its own arithmetic. Then planted faults (MUTANTS)
 go through the same checks; a fault that no check reports fails the run. What it cannot see: the game's own search and clicks (prove_asteroid_zoom_live.py).
@@ -99,14 +99,14 @@ def number(f, name):
 
 
 # ---------------------------------------------------------------- the kernel at each step of the wheel
-def k_grows_to_a_rock(k, f):
+def t_grows_to_a_rock(k, f):
     """The smallest asteroid is seen well while it is still whole."""
     whole = [h for h, (show, _) in k["steps"] if show >= 0.999]
     most = max(half(number(f, "sizeSmall") * NARROW, h) for h in whole)
     return [] if most >= LARGE * HIGH else ["the smallest asteroid, seen from its narrow side, is at most %.0f pixels, half its width, while it is whole: wanted %.0f" % (most, LARGE * HIGH)]
 
 
-def k_goes_only_after(k, f):
+def t_goes_only_after(k, f):
     """Whole down to one height, then weaker with each step for one to three steps, then gone; it never comes again closer by."""
     show = [s for _, (s, _) in k["steps"]]
     bad = [] if all(p >= q for p, q in zip(show, show[1:])) else ["it comes back closer by"]
@@ -118,11 +118,11 @@ def k_goes_only_after(k, f):
     return bad
 
 
-def k_found_while_seen(k, f):
+def t_found_while_seen(k, f):
     return ["at the height %.0f it shows %.2f and the mouse %s it" % (h, s, "finds" if got else "does not find") for h, (s, got) in k["steps"] if (s > SEEN) != bool(got)]
 
 
-def k_stays_under_the_mouse(k, f):
+def t_stays_under_the_mouse(k, f):
     """The camera that the kernel asks for sees the thing at the place on the screen where it was."""
     bad = []
     for (at, (x, y), h, _), (ok, *look) in zip(HOLDS, k["holds"]):
@@ -204,12 +204,12 @@ def t_no_hole_in_the_stone(f):
 
 
 KERNEL_MUTANTS = (
-    (k_grows_to_a_rock, KERNEL, "WholeTo = 52.0", "WholeTo = 85.0"),
-    (k_goes_only_after, KERNEL, "SpaceGone = 30.0", "SpaceGone = 5.0"),
-    (k_goes_only_after, KERNEL, "Smooth((depth - SpaceGone) / (WholeTo - SpaceGone));", "depth > WholeTo ? 1.0 : 0.0;"),
-    (k_found_while_seen, KERNEL, "=> shown > SeenFrom;", "=> shown > 0.5;"),
-    (k_stays_under_the_mouse, KERNEL, "(b - Math.Sqrt(d)) / a", "(b + Math.Sqrt(d)) / a"),
-    (k_stays_under_the_mouse, KERNEL, "ahead * Math.Cos(pitch) - up * Math.Sin(pitch)", "ahead * Math.Cos(pitch) + up * Math.Sin(pitch)"),
+    (t_grows_to_a_rock, KERNEL, "WholeTo = 52.0", "WholeTo = 85.0"),
+    (t_goes_only_after, KERNEL, "SpaceGone = 30.0", "SpaceGone = 5.0"),
+    (t_goes_only_after, KERNEL, "Smooth((depth - SpaceGone) / (WholeTo - SpaceGone));", "depth > WholeTo ? 1.0 : 0.0;"),
+    (t_found_while_seen, KERNEL, "=> shown > SeenFrom;", "=> shown > 0.5;"),
+    (t_stays_under_the_mouse, KERNEL, "(b - Math.Sqrt(d)) / a", "(b + Math.Sqrt(d)) / a"),
+    (t_stays_under_the_mouse, KERNEL, "ahead * Math.Cos(pitch) - up * Math.Sin(pitch)", "ahead * Math.Cos(pitch) + up * Math.Sin(pitch)"),
 )
 MUTANTS = (
     (t_one_strength, ROCKS, "(float)RM_WorldZoomKernel.Space(r.depth))", "Mathf.InverseLerp(8f, 40f, r.depth))"),
@@ -248,7 +248,7 @@ def main():
         atexit.register(shutil.rmtree, where, ignore_errors=True)
         return run(files, dotnet, where)
 
-    on_kernel = (k_grows_to_a_rock, k_goes_only_after, k_found_while_seen, k_stays_under_the_mouse)
+    on_kernel = (t_grows_to_a_rock, t_goes_only_after, t_found_while_seen, t_stays_under_the_mouse)
     checks = (t_one_strength, t_the_ground_keeps_its_picks, t_stays_chosen, t_the_wheel_holds_it, t_clicked_on_its_stone, t_no_hole_in_the_stone)
     k = ask(f)
     bad = [(c.__name__, w) for c in on_kernel for w in c(k, f)] + [(c.__name__, w) for c in checks for w in c(f)]

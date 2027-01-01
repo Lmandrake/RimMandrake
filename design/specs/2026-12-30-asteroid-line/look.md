@@ -7,7 +7,7 @@ The kinds: `src/RimMandrake/TerminalBiomes/1.7/Defs/WorldAsteroids/RM_AsteroidLo
 Selftest: `python3 src/RimMandrake/BiomesShell/selftest_world_asteroids.py`.
 Bench, no game: `src/RimMandrake/BiomesShell/bench_world_asteroids.py` draws the real shader over a plain ball for the planet.
 Live proof: `python3 src/RimMandrake/BiomesShell/prove_world_asteroids_live.py` (a game with pictures, held by the caller).
-The way in to an asteroid: selftest `python3 src/RimMandrake/BiomesShell/selftest_asteroid_zoom.py`, live proof `src/RimMandrake/BiomesShell/prove_asteroid_zoom_live.py`.
+The way in to an asteroid, from the whole planet to the ground: `zoom.md` beside this page.
 Where the asteroids stand, and why: `design.md` and `boundary.md` beside this page.
 
 The user, 2026-12-30: "Yes the asteroids should be made to look gorgeous and realistic, and they should have a day and night side for sure."
@@ -29,13 +29,6 @@ The user, 2026-12-30: "Yes the asteroids should be made to look gorgeous and rea
   dark rubble (`markDay`, `markNight`). There is no light round it: drawn there it looked like a thin empty ring from the globe.
 - The chosen one has the brackets of the game and a pale light round it, the one under the mouse a strong white light. Yellow light: a search found it. Green light: its map is open.
 
-- Scrolling in, an asteroid grows with each step until it is a large rock with craters that one can count. All the way there it can be clicked, whichever layer is
-  chosen. Only then, in the last two steps of the wheel before the camera would go through it, it fades and the ground behind it is there. Scrolling out brings it back at
-  the same place. One under the mouse keeps its place on the screen, so it grows there and does not slide away.
-
-The user, 2026-12-31: "When he tried to zoom in on the asteroids, they vanished before he could really see them clearly. He should be able to zoom in enough to see
-them well and select them, THEN they should vanish if he scrolls further in still."
-
 ## The method, and the one that lost
 
 Two ways were drawn on 2026-12-30 with the same sun from five directions.
@@ -53,16 +46,7 @@ Two ways were drawn on 2026-12-30 with the same sun from five directions.
 - The rock, its size (4.2 to 6.4 units; the planet has 100) and the way it lies come from the ID of the world object, so they are the same after each load.
 - All asteroids are one mesh and one draw, the far ones first. The shader works out the planet, its shadow and the rings for itself and tests no depth.
 - The game still owns each asteroid. Only its icon is left out while ours is drawn. The game is told how large the rock is on the screen, and so a click finds it.
-- The cause of what the user saw: the wheel chooses the ground at the height 1100, where a rock is 20 pixels, and the game hides whatever stands in the orbit as soon as the
-  ground is chosen. Ours were then faint marks of at most 20 pixels that no click found. The fade by the distance, which began at 40 units, was never reached.
-- Now `RM_WorldZoomKernel.Space(depth)` alone says how much of a thing in orbit shows: whole from 52 units off and farther, gone at 30. Over an asteroid that is the camera
-  heights 182 and 160: the game opens the planet at 160, and nothing hides the ground there. The picture, the click, the brackets and the light under the mouse all hang on that number and never on the chosen layer. The same holds
-  for a wreck, a platform or another place in orbit that keeps the icon of the game: its icon grows to three times its size.
-- `RM_WorldZoom` turns the planet a little at each step, so that the thing under the mouse keeps its place on the screen and stays whole on it. A move of the mouse, a drag
-  or a key lets it go.
-- What is chosen in orbit stays chosen where the wheel changes the layer. A click finds an asteroid before the settlement behind it; the next click finds the settlement.
-- While a target or a way is picked with the ground chosen, everything in orbit is faint and lets the mouse through to the ground.
-  A faint rock over a sea looks like a stain or an island, so an asteroid is then seen beside the globe only. A whole one over the globe is a rock.
+- Whichever layer is chosen, a rock has one strength and size. How it grows on the way in, fades and is clicked: `zoom.md`.
 - The sheets are not under `Textures/`: the game would press them there, and a pressed height throws steps into the shadows.
 
 ## ACCEPTS
@@ -94,19 +78,8 @@ Two ways were drawn on 2026-12-30 with the same sun from five directions.
 - **drawn-in-its-place.** Over the rings and over the clouds of the game, which lie far under an asteroid.
 - **comes-with-the-height.** Strength and size of a rock are the same just below and just above the height where the wheel changes to the orbit.
 - **none-over-the-ground.** A faint asteroid never lies over the globe: while a target is picked on the ground it is seen beside the globe only, unless it is chosen, searched for or has an open map.
-- **grows-to-a-rock.** On the way in every asteroid grows to a fifth of the height of the screen or more while it is still whole.
-- **clicked-on-its-stone.** The click and the brackets take the width of the rock as it is turned, not the square that it is drawn on.
-- **no-hole-in-the-stone.** No light from behind comes through the rock where a ridge stands before farther ground.
-- **goes-only-after.** It fades only after that, in one to three steps of the wheel, and is gone 30 units before the camera reaches it.
-- **found-while-seen.** Wherever it is seen the game finds it under the mouse, and where it is not seen it does not.
-- **one-strength.** The picture, the click, the brackets and the light under the mouse hang on one number, whichever layer is chosen.
-- **stays-under-the-mouse.** One under the mouse keeps its place on the screen while the wheel turns, in and out again.
-- **stays-chosen.** A chosen one stays chosen where the wheel changes the layer.
-- **the-ground-keeps-its-picks.** While a target or a way is picked on the ground nothing in orbit takes the mouse, and the orbit of another planet is left alone.
 - **ships-on-and-switches.** On by default, saved, reset, applied at once.
 - **dll-built-from-source.** The committed DLL is built from these sources.
-- Live, the way in: **grows-to-a-rock**, **goes-only-after**, **found-while-seen**, **stays-under-the-mouse**, **stays-chosen**, **comes-back** (the same size, strength and place
-  at the same height on the way out), **clicked-on-its-stone** (measured on pictures), **click** and **double-click**: for an asteroid of the line, one over the day side, one over the night side, and a platform.
 - Live: **every-asteroid-is-a-rock**, **lit-side-to-the-sun** (measured on pictures of the game, on rocks with no neighbour in the measured square; at most one rock
   in ten may lean the other way, and ten rocks are the least that decide), **the-game-finds-the-rock**, **click-selects**,
   **switch-gives-the-icons-back**, and the cost below.
@@ -119,6 +92,8 @@ Measured on 2026-12-30 on the game Steve3 (window 1028x749, frame limit off, 44 
   single turns differ by up to 0.8 ms. Two earlier rounds the same day gave differences from -0.57 to +0.08 ms.
 - our drawing on the processor: 0.07 to 0.13 ms for a frame. The two sheets are read once, in 0.3 to 0.4 s.
 - The landed build in a window of 1900x1000: UNMEASURED. The machine carried other games and one same frame took from 3 to 27 ms.
+- With the shadow and the light on the dark side, 2026-12-31, window 1920x1080, other games on the machine: no more than the turns differ among themselves (whole line in view
+  5.24 ms for a frame without, 3.96 ms with; close 18.81 and 17.41); 0.15 ms on the processor.
 - Not measured: a 4K window, a weak graphics card, and the time of the graphics card alone.
 
 ## NOT SEEN IN THE GAME

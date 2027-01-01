@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Live proof of the way in to an asteroid of the world map. Page: design/specs/2026-12-30-asteroid-line/look.md.
+"""Live proof of the way in to an asteroid of the world map. Page: design/specs/2026-12-30-asteroid-line/zoom.md.
 
 The user, 2026-12-31: "When he tried to zoom in on the asteroids, they vanished before he could really see them clearly. He should be able to zoom in enough to see
 them well and select them, THEN they should vanish if he scrolls further in still."
