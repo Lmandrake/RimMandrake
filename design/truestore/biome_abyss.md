@@ -38,6 +38,8 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 - PROPOSED (the design): vines here turn slowly to the strongest light. [DESIGN:424]
 - A taozin grub is terracotta until it has been kept in brine for a long time, when it turns white; its brine gives both pleasure and resistance to a mental break. The adult is wild only, and guards the nest. [HISWORDS:2237] [TAOZINSPL:55-61]
 - Much ground cover like lichen grows in small patches of irregular shape, and the little plants are much less rare than in the picture of 2026-12-29; they feed the plant eaters. [HISNOTESO:7]
+- The mother of the brood is a frightening creature that sleeps curled around her egg on the floor of Lightfall. She is "an alien equivalent of a dragon, though not necessarily morphologically like a dragon", and she "must be landscape sized". The player can steal the egg and hatch it into "a powerful White Elephant kind of pet", which keeps growing "problemmatically" (his words of 2026-10-01 and 2027-01-01). [HISWORDS:4542] [HISWORDS:4541]
+- The mother lies on one map and is the landscape of that map: "she just needs to be landscape-sized, not actually span multiple maps" (his words of 2027-01-01). A crew walks beside her for a while before the crew learns that the cliff is alive; her breathing gives it away, as warm wind that comes and goes and lichen that slowly rises and falls (the Conductor's line, to which he said "I agree"). [ANSWERS:14]
 
 ## How the Dark works
 

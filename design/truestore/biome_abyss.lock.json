@@ -467,6 +467,34 @@
    }
   },
   {
+   "statement": "The mother of the brood is a frightening creature that sleeps curled around her egg on the floor of Lightfall. She is \"an alien equivalent of a dragon, though not necessarily morphologically like a dragon\", and she \"must be landscape sized\". The player can steal the egg and hatch it into \"a powerful White Elephant kind of pet\", which keeps growing \"problemmatically\" (his words of 2026-10-01 and 2027-01-01). [HISWORDS:4542] [HISWORDS:4541]",
+   "sources": {
+    "HISWORDS:4542": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20270101T153955Z-7e95\", \"at\": \"2027-01-01T15:39:55Z\", \"kind\": \"typed\", \"words\": \"The curled up mother was supposed to be so large she might take up more than one map to see in its entirety. Did that idea get crossed into the beast that eats light or something? And yes, let's just get rid of the beast that eats light please. Essentially the curled up mother was supposed to be an alien equivalent of a dragon, though not necessarily morphologically like a dragon.\", \"subjects\": [\"biome_abyss\", \"biome_lantern_deeps\", \"creatures\"], \"about\": \"The curled up mother of the Abyss is an alien equivalent of a dragon and very large; the giant that eats light of the Lantern Deeps is dropped\"}"
+     ]
+    },
+    "HISWORDS:4541": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20270101T153427Z-198f\", \"at\": \"2027-01-01T15:34:27Z\", \"kind\": \"typed\", \"words\": \"all_four makes little sense to me. What is this? If this is the huge creature in the Abyss, that was supposed to be a frightening creature that slept curled around its egg, that the player could steal and hatch into a powerful White Elephant kind of pet. What you're showing me looks more like... a slug or some sort? Or is this a different beast?\", \"subjects\": [\"biome_abyss\", \"creatures\"], \"about\": \"The huge creature of the Abyss sleeps curled around its egg; the player steals the egg and hatches a powerful White Elephant kind of pet\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The mother lies on one map and is the landscape of that map: \"she just needs to be landscape-sized, not actually span multiple maps\" (his words of 2027-01-01). A crew walks beside her for a while before the crew learns that the cliff is alive; her breathing gives it away, as warm wind that comes and goes and lichen that slowly rises and falls (the Conductor's line, to which he said \"I agree\"). [ANSWERS:14]",
+   "sources": {
+    "ANSWERS:14": {
+     "file": "/home/mandrake/hansolo/concepts/Abyss/ANSWERS.md",
+     "text": [
+      "- 7:43 AM PST: \"I agree. and she just needs to be landscape-sized, not actually span multiple maps.\" This answers question 2 of QUESTIONS_DEEP.md: she lies on ONE map and is the landscape of that map. The three stretches on three maps of DEEP_PASS.md are not built. \"I agree\" answers the Conductor's line: the crew walks beside her for a while before the crew learns that the cliff is alive; the breathing gives it away, as warm wind that comes and goes and lichen that slowly rises and falls."
+     ]
+    }
+   }
+  },
+  {
    "statement": "Warmth folds the Dark away: a heated room is clear even with its door open, and a cold room fills. [DESIGN:156-157]",
    "sources": {
     "DESIGN:156-157": {

@@ -47,7 +47,6 @@ One line of this list has its answer since: the camp of the Helix on the Forge h
 - The gene that makes a sleeper walk towards the slime stays, with a warning. `biome_gelatinous_slime.md`
 - An old droid says the hint of the Force. The lines are still to be approved. `deep_history.md`, `droids.md`
 - A crew can turn a woken first-generation Rakatan on the Assailant; it never becomes a friend. `the_road_to_the_war_lab.md`, `the_story.md`, `deep_history.md`
-- The giant deeper down in the Lantern Deeps eats light. `biome_lantern_deeps.md`
 - The Stenchlands are the foul land, and the Gaping Doom is the throat in the middle: one place. `biome_wastes.md`, `factions.md`
 - A crew may sell the fuel of the Chill in drums, as risky cargo. `biome_the_chill.md`, `trade_fuel_and_water.md`
 
