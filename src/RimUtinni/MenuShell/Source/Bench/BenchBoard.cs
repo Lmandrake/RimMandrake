@@ -207,8 +207,9 @@ namespace RimUtinni.MenuShell
 			if (mode == BenchMode.Target)
 			{
 				by *= m.recipe.targetCountAdjustment;
-				m.targetCount = BenchRules.Step(mode, m.targetCount, way, by);
-				m.unpauseWhenYouHave = BenchRules.Step(mode, m.unpauseWhenYouHave, way, by);
+				int before = m.targetCount;
+				m.targetCount = BenchRules.Step(mode, before, way, by);
+				m.unpauseWhenYouHave = Mathf.Clamp(m.unpauseWhenYouHave + m.targetCount - before, 0, Mathf.Max(0, m.targetCount - 1));
 			}
 			else if (mode != BenchMode.Other)
 			{

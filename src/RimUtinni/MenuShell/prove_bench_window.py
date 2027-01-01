@@ -570,7 +570,8 @@ def surgery(b):
     b.open(None, "ITab_Pawn_Health", who)
     tab = [r for t, r in b.labels() if t == "Operations"]
     if tab:
-        b.press_at(int(tab[0]["x"] + tab[0]["width"] / 2), int(tab[0]["y"] + tab[0]["height"] / 2))
+        k = float(b.read()["screen"].split(",")[2])
+        b.press_at(int((tab[0]["x"] + tab[0]["width"] / 2) * k), int((tab[0]["y"] + tab[0]["height"] / 2) * k))
     b.press("small.add")
     act(b, "an operation is added", lambda _: b.press("pick.0", 0.4), lambda a, z: (b.call("jawa/bill_list", thingId=who)["billCount"] == 1, b.call("jawa/bill_list", thingId=who)["billCount"]))
     b.close_dialogs()
@@ -603,9 +604,10 @@ def settings(b):
     at = [r for t, r in b.labels() if "bench" in t.lower()]
     if not at:
         raise LookupError("no switch with the word bench in Mod Settings")
+    k = float(b.read()["screen"].split(",")[2])
     seen = [now()]
     for _ in range(2):
-        b.press_at(int(at[0]["x"] + 40), int(at[0]["y"] + at[0]["height"] / 2))
+        b.press_at(int((at[0]["x"] + 40) * k), int((at[0]["y"] + at[0]["height"] / 2) * k))
         seen.append(now())
     b.away()
     b.shot("mod_settings")

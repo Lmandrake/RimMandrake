@@ -144,12 +144,15 @@ namespace RimUtinni.MenuShell
 		{
 			Event e = Event.current;
 			bool inside = Mouse.IsOver(strip);
-			if (!inside && e.type != EventType.Repaint && e.type != EventType.Layout)
+			bool activeDrag = GUIUtility.hotControl != 0 && (e.type == EventType.MouseDrag || e.type == EventType.MouseUp);
+			bool activeKey = GUIUtility.keyboardControl != 0 && (e.type == EventType.KeyDown || e.type == EventType.KeyUp);
+			if (!inside && e.type != EventType.Repaint && e.type != EventType.Layout && !activeDrag && !activeKey)
 			{
 				return;
 			}
 			Vector2 mouse = e.mousePosition;
-			if (!inside)
+			bool hideMouse = !inside && (othersOnly || !(GUIUtility.hotControl != 0 && e.type == EventType.MouseDrag));
+			if (hideMouse)
 			{
 				e.mousePosition = new Vector2(-9999f, -9999f);
 			}
@@ -173,7 +176,7 @@ namespace RimUtinni.MenuShell
 				Text.Font = GameFont.Small;
 				Text.Anchor = TextAnchor.UpperLeft;
 				GUI.color = Color.white;
-				if (!inside && e.type != EventType.Used)
+				if (hideMouse)
 				{
 					e.mousePosition = mouse;
 				}

@@ -57,6 +57,8 @@ static class Program
 		Is("bar: a target of nothing is full", BenchRules.Bar(BenchMode.Target, 0, 0, 0, 0, 0f), 1f);
 		Is("bar: two of three made", Math.Round(BenchRules.Bar(BenchMode.Count, 0, 0, 1, 3, 0f), 3), Math.Round(2f / 3f, 3));
 		Is("bar: forever is full", BenchRules.Bar(BenchMode.Forever, 0, 0, 0, 0, 0f), 1f);
+		Is("bar: one surgery waiting", BenchRules.Bar(BenchMode.Once, 0, 0, 0, 0, 0f), 0f);
+		Is("bar: one surgery underway", BenchRules.Bar(BenchMode.Once, 0, 0, 0, 0, 0.4f), 0.4f);
 
 		// a dragged bill: what ReorderableWidget says, as an offset for BillStack.Reorder
 		int wrong = 0;
