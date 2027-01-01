@@ -3713,3 +3713,4 @@
 {"at": "2027-01-01T00:55:27Z", "by": "BENCH", "eid": "S20270101T005435Z-7ac0-b-e19438", "ev": "bind", "key": "S20270101T005435Z-7ac0", "to": ["item:RIMMANDRAKE_BRING_THE_JAWA_WALK_TO_A_GAME_ON_ARCHMAGI"]}
 {"at": "2027-01-01T00:55:35Z", "by": "BENCH", "eid": "S20270101T005454Z-fd07-b-817a44", "ev": "bind", "key": "S20270101T005454Z-fd07", "to": ["item:RIMMANDRAKE_BRING_THE_JAWA_WALK_TO_A_GAME_ON_ARCHMAGI"]}
 {"at": "2027-01-01T01:02:29Z", "eid": "S20270101T010229Z-3e23", "ev": "said", "host": "Archmagi", "key": "S20270101T010229Z-3e23", "session": "158fc1e2-be66-40f5-86fa-595a25005f0c", "source": "typed", "words": "sure, our whole conversation please"}
+{"at": "2027-01-01T01:02:51Z", "by": "BENCH", "eid": "S20270101T010229Z-3e23-b-4e1411", "ev": "bind", "key": "S20270101T010229Z-3e23", "to": ["item:RIMMANDRAKE_DESIGN_GIMME_A_HAND_EVERYBODY_LIFTS_EVERYTHING_WEIGHS"]}
