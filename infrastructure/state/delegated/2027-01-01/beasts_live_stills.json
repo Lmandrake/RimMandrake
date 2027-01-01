@@ -1,0 +1,125 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "kinds": {
+  "RSW_Beldon": {
+   "verdict": "GOOD",
+   "notes": "About 16 squares, crisp, same size and colour on the ground and in the air, broad shadow below. In the b4 (all three facings) and ov pictures, enlarged and brightened, no stripe or shard is left."
+  },
+  "RSW_Bogwing": {
+   "verdict": "FAULT",
+   "notes": "Shadow in the wrong place. Standing on the ground, east facing (b3_fly_RSW_Bogwing_0_east near and floor), the shadow is a hard-edged grey rectangle that hangs behind the wing above the root of the tail, about a Jawa's height above the feet; under the feet there is none. In the air (b3_air) the shadow is a small smudge behind the hind leg, level with the legs and not below the bird; facing south no shadow shows. Otherwise good: about 3.3 squares, crisp, same size and colour on ground and in air. Note: in the air facing south the tail stands straight up like a pole above the head."
+  },
+  "RSW_Thranta": {
+   "verdict": "FAULT",
+   "notes": "No shadow that a player can see. East facing: none on the ground and none in the air, also not with the contrast raised. South and north: one faint small smudge at the tail, in the same place on the ground and in the air. So nothing shows that it flies; every other large flier has a clear oval below it. Otherwise good: about 4 squares, crisp, same size and colour. Note: it has the same gliding pose on the ground as in the air."
+  },
+  "RSW_ThornbackColo": {
+   "verdict": "FAULT",
+   "notes": "The three facings are not one animal. East is a long serpent of about 15 squares without legs, and it is good. South and north are about 2.5 squares wide and 4.5 high: a small animal that stands on thick clawed feet. When the beast turns, it shrinks to a small different creature. Brief C2: 'If one facing looks huge or small, that is REDO.' The plain Colo claw fish shows the cure: a coiled body at the full size. Crisp, no cut edge."
+  },
+  "RSW_AbyssalColo": {
+   "verdict": "FAULT",
+   "notes": "Same fault as the Thornback colo, less strong. East is about 16 squares and good. South and north are only about 4 squares wide, a squat body with a head and claws out of proportion, so the beast shrinks when it turns. Brief C2: 'If one facing looks huge or small, that is REDO.' The plain Colo claw fish shows the cure. Crisp, no cut edge."
+  },
+  "RSW_Varactyl": {
+   "verdict": "FAULT",
+   "notes": "One picture only: the north view of the coat with splayed legs (b3 Varactyl_0 red and green; b2 Varactyl_0 blue and yellow). It is a flat lizard seen straight from above, all four legs spread, with the shadow only under the tail, so it looks laid on the sand and not standing. Brief C1: 'never a top-down view rotated.' The other varactyl (b2 Varactyl_1) is drawn correctly from behind. East and south are very good: about 10 squares, crisp, feet on the shadow, the coats clearly different."
+  },
+  "RSW_OpeeSeaKiller": {
+   "verdict": "GOOD",
+   "notes": "About 13 squares, crisp, whole."
+  },
+  "RSW_CrimsonOpee": {
+   "verdict": "GOOD",
+   "notes": "Right size, crisp, whole. South and north are smaller by foreshortening only."
+  },
+  "RSW_ColoClawFish": {
+   "verdict": "GOOD",
+   "notes": "About 16 squares, crisp. Note: the coiled south view has a clearly larger head and arms than east."
+  },
+  "RSW_SandoAquaMonster": {
+   "verdict": "GOOD",
+   "notes": "About 13.5 squares, crisp. The blue light along the belly is painted on the animal and is no halo."
+  },
+  "RSW_Blixus": {
+   "verdict": "GOOD",
+   "notes": "Right size, crisp at play zoom, whole."
+  },
+  "RSW_Dianoga": {
+   "verdict": "GOOD",
+   "notes": "Right size, crisp, whole."
+  },
+  "RSW_DragonsnakeAlbino": {
+   "verdict": "GOOD",
+   "notes": "About 6 squares, crisp. Note: coiled south and north look about twice as thick as the east body."
+  },
+  "RSW_Bantha": {
+   "verdict": "GOOD",
+   "notes": "About 4 squares, crisp, the coats clearly different. Note: no shadow under its feet, while most land beasts have one."
+  },
+  "RSW_Zakkeg": {
+   "verdict": "GOOD",
+   "notes": "About 7.6 squares, crisp, feet on the shadow."
+  },
+  "RSW_JungleRancor": {
+   "verdict": "GOOD",
+   "notes": "Right size, male and female, crisp, feet on the shadow."
+  },
+  "RSW_Taozin": {
+   "verdict": "GOOD",
+   "notes": "Right size, crisp, whole, shadow below."
+  },
+  "RM_TarBeast": {
+   "verdict": "GOOD",
+   "notes": "Right size, crisp; the shadow is faint."
+  },
+  "RM_Gaanok": {
+   "verdict": "GOOD",
+   "notes": "Right size, crisp. The neck ends in a stump without a head; taken as the design."
+  },
+  "RM_Galuush": {
+   "verdict": "GOOD",
+   "notes": "Right size, crisp; it floats with its shadow below."
+  },
+  "RM_Gorrask": {
+   "verdict": "GOOD",
+   "notes": "Right size, crisp, feet on the shadow."
+  },
+  "RM_Brullith": {
+   "verdict": "GOOD",
+   "notes": "About 4.6 squares, crisp. Note: no shadow under it."
+  },
+  "RUT_HorrorBroodLord": {
+   "verdict": "GOOD",
+   "notes": "About 10 squares, crisp, shadow between the legs."
+  },
+  "RUT_HorrorBulwark": {
+   "verdict": "GOOD",
+   "notes": "About 2.4 squares, crisp. Note: its shadow is a small streak with straight edges between two legs, and its top edge shows as a thin dark line above the back; seen only at floor zoom."
+  },
+  "RSW_Tibidee": {
+   "verdict": "GOOD",
+   "notes": "White and brown: same width and same colour on the ground and in the air, shadow at the feet on the ground and clearly below in the air, crisp."
+  },
+  "RSW_Drexl": {
+   "verdict": "GOOD",
+   "notes": "Same size and colour on the ground and in the air, shadow right in both, crisp. Note: the north view is seen from above and behind, with the legs hanging; milder than the varactyl."
+  },
+  "RSW_Brezak": {
+   "verdict": "GOOD",
+   "notes": "Flat glide in the air with the shadow well below, same length and colour as on the ground, crisp. Note: south and north are narrower than east."
+  },
+  "RSW_Dactillion": {
+   "verdict": "GOOD",
+   "notes": "Right size, crisp, shadow at the feet and below in the air. Note: the north view turns the head so that the beak shows."
+  }
+ },
+ "overlap": {
+  "verdict": "GOOD",
+  "notes": "Beldons, banthas, zakkegs, drexls, varactyls and tibidees lie cleanly over each other, one whole in front of the other; no stripe, shard or hole is left. Limit: the three ov_air* sets hold the same east-facing picture under their south, north and east names, so overlap in the air is shown for east only. The b4 beldon pictures cover its other facings."
+ },
+ "phone_picture": {
+  "verdict": "FIX",
+  "notes": "All 14 titles are true. Three beasts are cut off at the picture's edge. (1) Row 3 'Sando aqua monster, and a dianoga': the left edge cuts the ends of four dianoga tentacles. (2) Row 4 'Banthas: cream, brown, grey, gold and dark brown': the right edge cuts the face of the dark brown bantha, which the title names. (3) Row 11 'Beldon, the rose one over the ground': half of an orange beldon stands at the left edge and the title does not name it; crop it out, or show it whole and name it. Also in row 8, Drexl in the air, a sliver of a Jawa sits at the right edge; crop it out in the same pass. Note: nothing says that the small dark figure is a Jawa, for scale; one line at the top would help. Rows 1, 2, 5 to 7, 9, 10 and 12 to 14 are clean, sharp and easy to read. None of the kinds' faults above shows in this picture."
+ }
+}

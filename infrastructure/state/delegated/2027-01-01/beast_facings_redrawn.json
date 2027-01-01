@@ -1,0 +1,44 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md",
+ "subject": "six facings that the judge of the live stills refused: two serpents that shrank to a small animal from the front and the back, two varactyl coats seen from straight above",
+ "item": "RIMMANDRAKE_THE_LAST_13_SHORT_BEAST_PICTURES_GET_SHARP_AND",
+ "verdicts": [
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo_south.png",
+   "sha256": "9c4f66b0e85d5fb4c2d6c2dc241ed767db99792c8d7f56b5974b8c23d6c39aba",
+   "verdict": "KEEP",
+   "notes": "The C2 refusal of the north is repaired. The neck is now about 113 px wide (was about 50) and as thick as the body in the east (102); the arms are full size with large claws; the head is about 76 to 87 px wide, near the 90 px head of the east, and no longer a pin head. Closed back of the head, no eye, mouth or teeth; two arms; colours, light spots and back fin match the east; 10.1 x 13 squares. The three facings are one animal. Nothing cut, no visible speck or halo. Polish: the head is still a little narrower than the neck, and the arms stretch straight out to the sides; the tail fluke is larger than in the east."
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo_north.png",
+   "sha256": "c4559d989385b7c5b9566a5b7de1f2ed1d0d90507b22cf54cd88e25750c03830",
+   "verdict": "KEEP",
+   "notes": "The C2 refusal of the north is repaired. The neck is now about 113 px wide (was about 50) and as thick as the body in the east (102); the arms are full size with large claws; the head is about 76 to 87 px wide, near the 90 px head of the east, and no longer a pin head. Closed back of the head, no eye, mouth or teeth; two arms; colours, light spots and back fin match the east; 10.1 x 13 squares. The three facings are one animal. Nothing cut, no visible speck or halo. Polish: the head is still a little narrower than the neck, and the arms stretch straight out to the sides; the tail fluke is larger than in the east."
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/ThornbackColo/ThornbackColo_south.png",
+   "sha256": "d7dc66d2aa755ac015010c60af933775a3f03f7e43b5a78e44cd1670fa6771ca",
+   "verdict": "KEEP",
+   "notes": "The C2 refusal of the north is repaired. The head is now about 160 to 175 px wide with the cream crest plate closed over the skull, and the neck about 140 to 160 (was 44), so the front is the heavy end as in the east. No eye, mouth or teeth, no legs; colours, thorns, lures and paired fins match the east; 8.5 x 12.1 squares. The three facings are one animal. Nothing cut, no visible speck or halo. Polish: the blade crest shows as a plate with a low ridge, not as a tall blade; the south still lacks the paired body fins."
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/ThornbackColo/ThornbackColo_north.png",
+   "sha256": "76e5d3102de66092fe8292a5315cfe23165f70da8a17854400c36151316098ea",
+   "verdict": "KEEP",
+   "notes": "The C2 refusal of the north is repaired. The head is now about 160 to 175 px wide with the cream crest plate closed over the skull, and the neck about 140 to 160 (was 44), so the front is the heavy end as in the east. No eye, mouth or teeth, no legs; colours, thorns, lures and paired fins match the east; 8.5 x 12.1 squares. The three facings are one animal. Nothing cut, no visible speck or halo. Polish: the blade crest shows as a plate with a low ridge, not as a tall blade; the south still lacks the paired body fins."
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Varactyl/VaractylV_E_north.png",
+   "sha256": "a216b30b0555fb16750b0d29b8452e5738d21c283e12bac58341243f7ff5eeda",
+   "verdict": "KEEP",
+   "notes": "The north now stands on the ground, seen from behind, as the plain Varactyl north does; C1 is met. No eye, beak or mouth shows. Four legs, one tail. Teal scales, pale underside and blue and yellow feathers match east and south; the three facings are one animal. Clean edges, nothing cut, no halo. Polish: the head ruff is smaller than in the east, the same as in the plain Varactyl north."
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Varactyl/VaractylV_F_north.png",
+   "sha256": "8ef5ad6337d40fb35acd95e2a3d0d49875e55ada70c710e23f4c0be9d5f7c3f6",
+   "verdict": "KEEP",
+   "notes": "The north now stands on the ground, seen from behind; C1 is met. No eye or mouth. Only a small tan tip (top of the beak or brow) stands above the crown, as in the plain Varactyl north; it does not read as a face. Four legs, one tail. Green scales and red feathers with some green match east and south; the three facings are one animal. Clean edges, nothing cut, no halo. Polish: the teal feathers of the east crest are fewer and greener here."
+  }
+ ]
+}

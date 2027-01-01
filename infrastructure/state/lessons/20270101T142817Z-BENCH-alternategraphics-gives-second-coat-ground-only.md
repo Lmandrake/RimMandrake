@@ -1,0 +1,1 @@
+alternateGraphics gives a second coat on the ground only: in the air every coat has the one flip-book of the kind. For a second coat in the air use femaleGraphicData and flyingAnimationFramePathPrefixFemale, as RSW_Tibidee does.

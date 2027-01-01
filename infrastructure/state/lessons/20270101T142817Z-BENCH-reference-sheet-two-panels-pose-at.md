@@ -1,0 +1,1 @@
+A reference sheet of two panels (pose at the left, the animal at the right) makes Codex draw a new facing in the right colours. The queue's validator then marks the picture failed for its canvas only (it compares with the 2048 x 1024 sheet); the render is in _artsrc, and art.py install makes its own check of it.

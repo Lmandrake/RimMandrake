@@ -1,0 +1,1 @@
+The game's shadow of an animal is a box of at most one square near the middle of the picture, from shadowData, and a dot of 0.75 square in flight. A beast that grows keeps the old box, which then hangs above its feet: RM_LargeShadowPatch (CreatureBehaviors) draws the shadow from the picture for mod animals of 2.4 squares or more, so write no new shadowData for a size change.
