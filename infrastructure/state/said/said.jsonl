@@ -3842,3 +3842,4 @@
 {"at": "2027-01-01T16:43:51Z", "by": "BENCH", "eid": "S20270101T164132Z-4543-b-bbf487", "ev": "bind", "key": "S20270101T164132Z-4543", "to": ["item:RIMMANDRAKE_WEAPONS_AND_ITEMS_DRAWN_NEAR_THEIR_TRUE_SIZE"]}
 {"at": "2027-01-01T16:45:27Z", "by": "detached_helper launch --said", "eid": "S20270101T164132Z-4543-b-1c33a1", "ev": "bind", "key": "S20270101T164132Z-4543", "to": ["unit:rm-detached-bench-rimmandrake-weapons-and-items-drawn-near-1798821879", "item:RIMMANDRAKE_WEAPONS_AND_ITEMS_DRAWN_NEAR_THEIR_TRUE_SIZE"]}
 {"at": "2027-01-01T16:47:30Z", "eid": "S20270101T164730Z-d9bb", "ev": "said", "host": "Archmagi", "key": "S20270101T164730Z-d9bb", "session": "b6faa18a-22de-4a58-a8f2-8818f4fecd71", "source": "typed", "words": "yes"}
+{"at": "2027-01-01T16:47:36Z", "by": "BENCH", "eid": "S20270101T164730Z-d9bb-a", "ev": "answered", "key": "S20270101T164730Z-d9bb", "why": ""}
