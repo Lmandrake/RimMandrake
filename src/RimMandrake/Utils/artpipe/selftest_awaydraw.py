@@ -408,6 +408,14 @@ def t_the_unit_draws_on_the_work_disk_and_comes_back():
         assert want in unit, "the unit lacks %r" % want
     offers, slots = (re.search(x + r"(\d+)", unit)[1] for x in ("--offers ", "GPT_DOOR_IMAGE_SLOTS="))
     eq(offers, slots, "the door's slots of this service are its offers")
+    # a restart of the service loses no picture: systemd waits out the outer end of the longest request before it kills
+    import artpiped, drawtogether, imagecall  # noqa: PLC0415, E401
+    longest = imagecall.worst_case_s(max(artpiped.DEFAULT_TIMEOUT_GENERATE_S, artpiped.DEFAULT_TIMEOUT_EDIT_S)
+                                     * drawtogether.MAX_TOGETHER)
+    stop = re.findall(r"^TimeoutStopSec=(.*)$", unit, re.M)
+    m = re.fullmatch(r"(\d+)(s|sec|min|h)?|infinity", stop[-1] if stop else "")
+    waits = 0 if not m else float("inf") if not m[1] else int(m[1]) * {"min": 60, "h": 3600}.get(m[2], 1)
+    assert waits >= longest, "a stop kills a drawing: TimeoutStopSec=%s, the longest takes %d s" % (stop[-1:], longest)
     drop = (HERE.parent / "systemd/rm-artpiped.service.d/workers8.conf").read_text()
     assert "--away stevedesktop-wsl" in drop, "the daemon's unit names the other machine"
 

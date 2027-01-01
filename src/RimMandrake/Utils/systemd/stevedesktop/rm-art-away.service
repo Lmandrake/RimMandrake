@@ -34,8 +34,10 @@ Environment=CODEX_SQLITE_HOME=/home/mandrake/rmbig/artaway/sqlite
 ExecStart=/bin/bash -lc 'exec python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/artpipe/awaydraw.py serve --offers 32 --work-dir /home/mandrake/rmbig/artaway/work --codex-files /home/mandrake/rmbig/artaway/codex'
 # The stop signal goes to the service alone: it finishes the pictures being drawn, then ends.
 KillMode=mixed
+# A shorter limit kills a picture being drawn. The outer end of a request of eight edits is 6990 s (8 x 420 s, the 3600 s slot
+# wait and 30 s; imagecall.worst_case_s), and selftest_awaydraw.py holds this number above it.
 # budget: danger=a hung drawing holds the stop for ever; longest=334.8s (one picture, Guardian's log of the Codex door, 2026-12-25)
-TimeoutStopSec=60min
+TimeoutStopSec=120min
 Restart=always
 RestartSec=30
 
