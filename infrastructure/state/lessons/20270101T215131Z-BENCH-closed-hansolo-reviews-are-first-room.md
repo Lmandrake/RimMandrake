@@ -1,0 +1,2 @@
+When Guardian's ~/rmbig or the HanSolo clone runs short of room, run 'python3 ~/hansolo/harness/work_dir.py sweep' (dry; --apply acts): it takes the captures, frozen builds and films of closed reviews off the disk, and 'harness/over_runs.py restore RUN' brings a frozen build back from git. On 2027-01-01 it took Guardian from 15 to 106 GB free. Each start of a HanSolo run already does it, so a shortage after that is a live run's own folder or the kept check trees.
+home: using-stevedesktop
