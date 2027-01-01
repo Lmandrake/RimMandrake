@@ -7,7 +7,8 @@
 //
 // The buttons of a sign are field 9 of its add-op line, after the format, so the sign file of a save keeps them:
 //     [@x,z;]label~step~step;label~step        (@x,z: the cell of the named object that shows the buttons too, beside the sign)
-//     step:  action:CATEGORY/NAME[@x,z]   setting:TYPE.FIELD=VALUE   reset:x1,z1,x2,z2
+//     step:  action:CATEGORY/NAME[@x,z]   press:LABEL@x,z (a button of the thing that stands on that cell)   setting:TYPE.FIELD=VALUE
+//            reset:x1,z1,x2,z2
 // Inside a label, a name or a value the characters % ; ~ | @ = and a line break stand as %XX (walk.py buttons_field writes them).
 
 using System;
@@ -20,15 +21,15 @@ namespace JawaBench.BridgeTools
 {
     internal static class JawaBenchStationButtonsCore
     {
-        internal enum Kind { Action, Setting, Reset }
+        internal enum Kind { Action, Press, Setting, Reset }
 
         internal sealed class Step
         {
             public Kind Kind;
-            public string Name;             // action: CATEGORY/NAME; setting: TYPE.FIELD
+            public string Name;             // action: CATEGORY/NAME; press: the label of the button; setting: TYPE.FIELD
             public string Value;            // setting: the value to set
             public bool HasCell;
-            public int X, Z, X2, Z2;        // action: the cell to click (X, Z); reset: the lower left and the upper right cell
+            public int X, Z, X2, Z2;        // action, press: the cell to click (X, Z); reset: the lower left and the upper right cell
         }
 
         internal sealed class Button
@@ -101,20 +102,26 @@ namespace JawaBench.BridgeTools
             step = null;
             int colon = text.IndexOf(':');
             string kind = colon < 0 ? text : text.Substring(0, colon), rest = colon < 0 ? "" : text.Substring(colon + 1);
-            if (kind == "action")
+            if (kind == "action" || kind == "press")
             {
-                var s = new Step { Kind = Kind.Action };
+                var s = new Step { Kind = kind == "press" ? Kind.Press : Kind.Action };
                 int at = rest.LastIndexOf('@');
                 if (at >= 0)
                 {
                     int[] c = Numbers(rest.Substring(at + 1), 2);
-                    if (c == null) return "the place of an action must be x,z, not " + rest.Substring(at + 1);
+                    if (c == null) return "the place of " + (kind == "press" ? "a press" : "an action") + " must be x,z, not " + rest.Substring(at + 1);
                     s.HasCell = true;
                     s.X = c[0];
                     s.Z = c[1];
                     rest = rest.Substring(0, at);
                 }
                 s.Name = Plain(rest).Trim();
+                if (s.Kind == Kind.Press)
+                {
+                    if (s.Name.Length == 0 || !s.HasCell) return "a press is LABEL@x,z (the words on the button, the cell of the thing that has it), not '" + text + "'";
+                    step = s;
+                    return null;
+                }
                 int slash = s.Name.IndexOf('/');
                 if (slash <= 0 || slash == s.Name.Length - 1) return "an action is CATEGORY/NAME, not '" + s.Name + "'";
                 step = s;
@@ -135,7 +142,7 @@ namespace JawaBench.BridgeTools
                 step = new Step { Kind = Kind.Reset, X = n[0], Z = n[1], X2 = n[2], Z2 = n[3], HasCell = true };
                 return null;
             }
-            return "'" + kind + "' is no step (action, setting, reset)";
+            return "'" + kind + "' is no step (action, press, setting, reset)";
         }
 
         /// <summary>The action that a plan means by CATEGORY/NAME, among the names of the loaded mods: the same name, else the one action whose

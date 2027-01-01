@@ -1,4 +1,4 @@
-# BOUNDARY: the buttons of a walk station, Design Version 0.1.0
+# BOUNDARY: the buttons of a walk station, Design Version 0.2.0
 
 Line: `RIMMANDRAKE_WALK_STATIONS_CARRY_BUTTONS_TO_START_AND_TO_RESET`, written 2027-01-01.
 
@@ -11,8 +11,8 @@ Offline tests: `selftest_station_buttons.py`. Live: `prove_station_buttons.py`.
 
 ## ACCEPTS
 
-- **one-more-field-on-the-line-of-a-sign.** `[@x,z;]label~step~step;label~step`; a step is `action:CATEGORY/NAME[@x,z]`, `setting:TYPE.FIELD=VALUE` or
-  `reset:x1,z1,x2,z2`. An older companion ignores the field and draws the sign.
+- **one-more-field-on-the-line-of-a-sign.** `[@x,z;]label~step~step;label~step`; a step is `action:CATEGORY/NAME[@x,z]`, `press:LABEL@x,z`,
+  `setting:TYPE.FIELD=VALUE` or `reset:x1,z1,x2,z2`. An older companion ignores the field and draws the sign.
 - **a-caller-that-holds-the-game.** A button changes a live game.
 
 ## DOES NOT SURVIVE (not promised)
@@ -30,6 +30,8 @@ Offline tests: `selftest_station_buttons.py`. Live: `prove_station_buttons.py`.
 - **a-click-on-the-sign-shows-the-commands.** At the bottom of the screen, as the commands of a selected thing; a chosen order, a debug tool or a
   window over the sign keeps its click.
 - **an-action-gets-the-place-of-its-button.** For that one call the game believes that the mouse is there, and never after it.
+- **a-press-does-what-the-button-of-the-thing-does.** `press` finds the button with these words on a thing that stands on the cell, and presses it. A
+  button that is off says why and is not pressed.
 - **reset-brings-back-the-thing-itself.** Things, people (the dead too), floor, roofs, sand, snow, fire, weather and the settings of this station,
   as they stood when the sign was first read or placed in this game.
 - **reset-takes-away-only-what-came-since.** What another station or the map brought is not touched.

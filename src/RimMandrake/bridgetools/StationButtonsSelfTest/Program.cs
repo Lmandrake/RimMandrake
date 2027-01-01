@@ -56,6 +56,12 @@ namespace JawaBench.BridgeTools
                 var s = Read("Go~action:Windswept/Wind: end the haboob")[0].Steps[0];
                 return Is(s.HasCell, false) ?? Is(s.Name, "Windswept/Wind: end the haboob");
             });
+            U("a_press_names_the_button_of_a_thing", () =>
+            {
+                var s = Read("Light the grass~press:Light this fire again@150,201")[0].Steps[0];
+                return Is(s.Kind, C.Kind.Press) ?? Is(s.Name, "Light this fire again") ?? Is(s.X + "," + s.Z, "150,201");
+            });
+            U("a_press_without_its_thing_is_refused", () => Refused("Go~press:Light this fire again", "LABEL@x,z") ?? Refused("Go~press:@1,2", "LABEL@x,z"));
             U("marks_inside_a_name_come_back", () =>
             {
                 var b = Read("50%25 more%3B now%7E~action:Cat/A%40B%7CC%3DD@1,2~setting:My.Mod.Type.field=a%3Bb");

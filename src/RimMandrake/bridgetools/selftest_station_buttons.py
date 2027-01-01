@@ -18,11 +18,13 @@ import selftest_station_posts as P  # noqa: E402  the build of a harness, and th
 
 CORE = "JawaBenchStationButtonsCore.cs"
 PROJ = os.path.join(HERE, "StationButtonsSelfTest", "StationButtonsSelfTest.csproj")
-N_UNITS = 24
+N_UNITS = 26
 BUTTONS, RESET, LABELS = "JawaBenchStationButtons.cs", "JawaBenchStationReset.cs", "JawaBenchReviewLabels.cs"
 
 PLANTS = [
     ("s.Z = c[1];", "s.Z = c[0];", "a_station_of_two_buttons"),
+    ("kind == \"press\" ? Kind.Press : Kind.Action", "Kind.Action", "a_press_names_the_button_of_a_thing"),
+    ("if (s.Name.Length == 0 || !s.HasCell) return", "if (false) return", "a_press_without_its_thing_is_refused"),
     ("Z2 = n[3]", "Z2 = n[1]", "a_reset_names_its_ground"),
     ("Steps.Any(s => s.Kind == Kind.Reset)", "Steps.Count > 0", "only_the_reset_button_resets"),
     ("s.HasCell = true;", "", "a_station_of_two_buttons"),
@@ -49,6 +51,8 @@ WIRING = [
     (LABELS, "a click on a sign is read before the game's own", r"ClickPrefix\(\)[\s\S]{0,400}JawaBenchStationButtons\.OnInput\(\)", True),
     (LABELS, "another save or game forgets what this one remembered", r"LoadPrefix[\s\S]{0,400}JawaBenchStationReset\.Forget\(\)", True),
     (BUTTONS, "every name is looked up when the sign is placed", r"string Bind\([\s\S]*FindAct\(s\.Name[\s\S]*FindSetting\(s\.Name[\s\S]*label\.Buttons = buttons;", True),
+    (BUTTONS, "the button of a thing is looked up when the sign is placed", r"string Bind\([\s\S]*FindCommand\(map, s[\s\S]*label\.Buttons = buttons;", True),
+    (BUTTONS, "a button that is off says so and is not pressed", r"if \(c\.Disabled\) return[\s\S]{0,200}c\.ProcessInput\(", True),
     (BUTTONS, "a sign under a window does not answer", r"GetWindowAt\(", True),
     (BUTTONS, "a chosen order or a debug tool keeps its click", r"SelectedDesignator != null[\s\S]{0,160}IsTargeting[\s\S]{0,160}curTool != null", True),
     (BUTTONS, "the buttons are the game's own commands", r"GizmoGridDrawer\.DrawGizmoGrid\(", True),
@@ -72,7 +76,8 @@ def t_a_wrong_button_is_refused_when_the_sign_is_placed():
     return held("an_unknown_action_is_refused",
                 "a_button_that_does_nothing_is_refused",
                 "the_start_of_two_names_is_refused",
-                "every name is looked up when the sign is placed")
+                "every name is looked up when the sign is placed",
+                "the button of a thing is looked up when the sign is placed")
 
 
 def t_a_station_is_known_by_the_number_on_its_sign():
@@ -88,6 +93,10 @@ def t_a_click_on_the_sign_shows_the_commands():
 
 def t_an_action_gets_the_place_of_its_button():
     return held("a_station_of_two_buttons", "the place of an action is given back after the press")
+
+
+def t_a_press_does_what_the_button_of_the_thing_does():
+    return held("a_press_names_the_button_of_a_thing", "a_press_without_its_thing_is_refused", "a button that is off says so and is not pressed")
 
 
 def t_reset_brings_back_the_thing_itself():
@@ -125,6 +134,7 @@ def main(argv):
              t_a_station_is_known_by_the_number_on_its_sign,
              t_a_click_on_the_sign_shows_the_commands,
              t_an_action_gets_the_place_of_its_button,
+             t_a_press_does_what_the_button_of_the_thing_does,
              t_reset_brings_back_the_thing_itself,
              t_reset_takes_away_only_what_came_since,
              t_no_setting_is_written_to_his_settings_file,

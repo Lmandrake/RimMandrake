@@ -462,7 +462,7 @@ namespace JawaBench.BridgeTools
                 "of any map ('station': S4 or 4; empty = the first board) in the next drawn frame; posts.lastGo of a later list shows it. " +
                 "BUTTONS: a click on a sign whose op has the field buttons shows them as commands at the bottom of the screen. The field is " +
                 "'[@x,z;]label~step~step;label~step'; a step is action:CATEGORY/NAME[@x,z] (a debug action of a loaded mod, a menu's entry as " +
-                "CATEGORY/NAME/ENTRY), setting:TYPE.FIELD=VALUE, or reset:x1,z1,x2,z2; @x,z is the cell of a named object that shows them too; " +
+                "CATEGORY/NAME/ENTRY), setting:TYPE.FIELD=VALUE, press:LABEL@x,z (the button with these words of a thing on that cell), or reset:x1,z1,x2,z2; @x,z is the cell of a named object that shows them too; " +
                 "the characters % ; ~ | @ = inside a label, name or value are %XX. A wrong button is reported in buttonsRefused and its sign stands " +
                 "without buttons. reset puts the things, people, ground, fire and weather of that rectangle back as they were when the sign was " +
                 "first placed in this game or read with its save. It CANNOT bring back: what a mod remembers outside things and ground, things and people outside the " +

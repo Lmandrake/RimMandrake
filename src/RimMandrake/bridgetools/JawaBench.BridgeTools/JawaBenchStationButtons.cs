@@ -8,7 +8,7 @@
 // back. Like the signs the buttons are process memory: the sign file of the save keeps them, and nothing goes into the save.
 //
 //  * A button runs its steps in order: a debug action of the loaded mods by CATEGORY/NAME (a menu's entry: CATEGORY/NAME/ENTRY), on a
-//    cell when it needs one; a mod setting (never written to his settings file, and put back with the station or at the next load);
+//    cell when it needs one; a button of a thing on the map, by the words on it; a mod setting (never written to his settings file, and put back with the station or at the next load);
 //    the reset of the named ground.
 //  * An action that asks where the mouse is gets the cell of the button for the length of that one call (the two Mouse hooks).
 //  * The names are looked up when the sign is placed, so a wrong name is reported to the one who placed it, never found by his click.
@@ -56,6 +56,7 @@ namespace JawaBench.BridgeTools
                 foreach (Core.Step s in b.Steps)
                 {
                     string bad = s.Kind == Core.Kind.Action ? (FindAct(s.Name, out string no) == null ? no : null)
+                        : s.Kind == Core.Kind.Press ? (FindCommand(map, s, out string none) == null ? none : null)
                         : s.Kind == Core.Kind.Setting ? (FindSetting(s.Name, s.Value, out _, out _, out _, out string not) ? null : not) : null;
                     if (bad == null && s.HasCell && !(new IntVec3(s.X, 0, s.Z).InBounds(map) && (s.Kind != Core.Kind.Reset || new IntVec3(s.X2, 0, s.Z2).InBounds(map))))
                         bad = "its place lies outside the map";
@@ -166,6 +167,7 @@ namespace JawaBench.BridgeTools
                 {
                     string why;
                     if (s.Kind == Core.Kind.Action) why = Run(map, s);
+                    else if (s.Kind == Core.Kind.Press) why = PressThing(map, s);
                     else if (s.Kind == Core.Kind.Setting) why = Set(station, s);
                     else
                     {
@@ -213,6 +215,37 @@ namespace JawaBench.BridgeTools
             {
                 _cell = null;
             }
+            return null;
+        }
+
+        /// <summary>The button with these words, of a thing that stands on the cell of the step. Null with the cause, and with the buttons that are there.</summary>
+        private static Command FindCommand(Map map, Core.Step s, out string why)
+        {
+            why = null;
+            IntVec3 cell = new IntVec3(s.X, 0, s.Z);
+            if (!cell.InBounds(map)) { why = "its place lies outside the map"; return null; }
+            var there = new List<string>();
+            foreach (Thing t in map.thingGrid.ThingsListAt(cell).ToList())
+            {
+                List<Command> has;
+                try { has = t.GetGizmos().OfType<Command>().ToList(); }
+                catch (Exception e) { there.Add(t.LabelShort + " would not show its buttons, " + e.GetType().Name); continue; }
+                foreach (Command c in has)
+                {
+                    if (string.Equals(c.Label, s.Name, StringComparison.OrdinalIgnoreCase)) return c;
+                    there.Add(c.Label);
+                }
+            }
+            why = "nothing on " + s.X + "," + s.Z + " has the button '" + s.Name + "'" + (there.Count == 0 ? "" : " (there: " + string.Join(", ", there.Distinct()) + ")");
+            return null;
+        }
+
+        private static string PressThing(Map map, Core.Step s)
+        {
+            Command c = FindCommand(map, s, out string why);
+            if (c == null) return why;
+            if (c.Disabled) return "'" + s.Name + "' is off now" + (string.IsNullOrEmpty(c.disabledReason) ? "" : ": " + c.disabledReason);
+            c.ProcessInput(Event.current ?? new Event());
             return null;
         }
 
