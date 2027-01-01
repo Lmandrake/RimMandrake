@@ -1,1 +1,3 @@
 validate_patch.py --all-versions with --defs on the three src/ tiers plus the game's Data validates our mods offline on Guardian with 0 false 'matches 0 nodes' errors; without --all-versions, patches on mods outside ModsConfig read as 0 matches
+
+validate_patch.py without --mods-config reads the ModsConfig.xml of the Windows game, which is often the small list of a walk. Patch files of mods outside that list then get 'OK, 0 errors' (a green that says nothing) or a false 'matches 0 nodes'. For a patch of the whole game, write a ModsConfig.xml from the table mods of the def dump (defs.sqlite) and pass it with --mods-config.
