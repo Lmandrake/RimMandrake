@@ -179,6 +179,8 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 Thing ingot = ThingMaker.MakeThing(ArmorerDefOf.KOTOR_IngotBeskar);
                 ingot.stackCount = System.Math.Min(left, ingot.def.stackLimit);
                 left -= ingot.stackCount;
+                CompBeskarPiece mark = ClaimPieces.Mark(ingot);
+                if (mark != null) mark.forged = true;      // she took her share: what she gives back is the clan's own
                 GenPlace.TryPlaceThing(ingot, billDoer.Position, billDoer.Map, ThingPlaceMode.Near);
             }
         }

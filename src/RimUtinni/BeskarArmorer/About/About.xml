@@ -5,10 +5,13 @@
   <packageId>mandrake.rut.beskararmorer</packageId>
   <supportedVersions>
     <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
   <description>A Blackstar quest to a rare Mandalorian armorer, the only one who can reforge beskar.
 
 Beskar is salvage. Your colony wears it as found, and no colony bill can consume it; smelting it gives steel and slag. Free a captured Blackstar Mandalorian, or break one out of an Imperial detention post, and the Armorer sends coordinates to her covert in orbit. Reach it by gravship, carry your beskar up, and she melts it (keeping one part in five for the foundlings) and reforges it into the gear you choose. Return whenever you like. Raise a hand there and the covert is lost for good, and Blackstar comes for you at once.
+
+Beskar taken from a fallen Mandalorian is another matter. When your colony wears it, carries it or stores it, every Mandalorian the Blackstar can send comes at once and asks for it back. Carry it out to them, set it down, and it is even. Refuse, shoot, or let the time run out, and they all attack. What the Armorer forged for you is yours, and nobody comes for it. Mod Settings has a switch and the numbers.
 
 Design: design/RimMandrake/beskar_armorer_quest_design_2026-10-09.md</description>
   <modDependencies>

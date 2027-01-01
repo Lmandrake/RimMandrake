@@ -300,6 +300,9 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 Job try_ = (ArmorerDefOf.RUT_DoBillsArmorerForge.Worker as WorkGiver_DoBill)?.JobOnThing(her, forgeT, forced: true);
                 Row("L5.reforged", made && product != null, "product=" + product?.LabelCap + " billLeft=" + reforgeBill.repeatCount + " herJob=" + her.CurJobDef?.defName + " meltLeft=" + meltBill.repeatCount
                     + " stackBills=" + ((Building_WorkTable)forgeT).BillStack.Count + " wouldStart=" + try_?.bill?.recipe?.defName + " why=" + JobFailReason.Reason + " shouldDo=" + reforgeBill.ShouldDoNow() + " spawned=" + her.Spawned + " downed=" + her.Downed + " lord=" + her.GetLord()?.CurLordToil);
+                List<Thing> back = m.listerThings.ThingsOfDef(ArmorerDefOf.KOTOR_IngotBeskar).ToList();
+                if (product != null) back.Add(product);
+                Row("L5.made_for_the_clan", product != null && back.All(t => ClaimPieces.Mark(t)?.forged == true), string.Join(", ", back.Select(t => t.LabelCap + " forged=" + ClaimPieces.Mark(t)?.forged)));
                 RunRestoreSpan();      // closes the L5 setup span: both work amounts back to what setup found
             });
         }

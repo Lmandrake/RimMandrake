@@ -14,6 +14,66 @@ namespace RimMandrake.Utinni.BeskarArmorer.SelfTest
         }
         private static KeyValuePair<bool, int> C(bool b, int n) { return new KeyValuePair<bool, int>(b, n); }
 
+        private static ClaimStep Ask(int standing = 12, bool on = true, bool refused = false, bool shot = false, int held = 0, int laid = 0, int back = 0,
+            int asked = 60, int left = 1000, bool carrying = false, ClaimPhase phase = ClaimPhase.Asking)
+        {
+            return BeskarClaimKernel.Decide(phase, new ClaimReading { on = on, standing = standing, refused = refused, shotAt = shot, held = held,
+                laid = laid, back = back, asked = asked, ticksLeft = left, carrying = carrying });
+        }
+
+        /// <summary>The Mandalorian answer to stolen beskar: who comes, when, and what ends it.</summary>
+        private static void Claim()
+        {
+            // how many: the towns of the Blackstar, never the wealth of the clan
+            Eq(20, BeskarClaimKernel.Full(4, 5, 4), "four towns of five send twenty");
+            Eq(5, BeskarClaimKernel.Full(1, 5, 4), "one town left sends five");
+            Eq(4, BeskarClaimKernel.Full(0, 5, 4), "no town left: the few that have no town");
+            Eq(6, BeskarClaimKernel.Full(1, 2, 6), "never fewer than the least");
+            // new ones come after a defeat, and never more than all
+            Eq(10f, BeskarClaimKernel.Refill(0f, 20, 450000, 15f), "half of fifteen days brings half back");
+            Eq(20f, BeskarClaimKernel.Refill(15f, 20, 9000000, 15f), "never more than all");
+            Eq(5f, BeskarClaimKernel.Refill(20f, 5, 60, 15f), "a lost town takes its own away");
+            Eq(20f, BeskarClaimKernel.Refill(0f, 20, 1, 0f), "zero days: full at once");
+            // when
+            Eq(true, BeskarClaimKernel.MayCome(true, true, 100, 0, 20f), "held beskar brings them at once");
+            Eq(false, BeskarClaimKernel.MayCome(false, true, 100, 0, 20f), "switched off");
+            Eq(false, BeskarClaimKernel.MayCome(true, false, 100, 0, 20f), "nothing held, nobody comes");
+            Eq(false, BeskarClaimKernel.MayCome(true, true, 100, 101, 20f), "beaten: not before their day");
+            Eq(true, BeskarClaimKernel.MayCome(true, true, 101, 101, 20f), "beaten: again on their day");
+            Eq(false, BeskarClaimKernel.MayCome(true, true, 100, 0, 0.9f), "nobody left to send");
+            // what counts as held
+            Eq(true, BeskarClaimKernel.Held(false, true, false, false), "had in hand");
+            Eq(true, BeskarClaimKernel.Held(false, false, true, false), "in the clan's store");
+            Eq(false, BeskarClaimKernel.Held(false, false, false, false), "lies untouched");
+            Eq(false, BeskarClaimKernel.Held(false, false, true, true), "fell with its owner inside a store: untouched");
+            Eq(true, BeskarClaimKernel.Held(false, true, true, true), "fell there, then taken");
+            foreach (bool a in new[] { false, true }) foreach (bool b in new[] { false, true }) foreach (bool c in new[] { false, true })
+                Eq(false, BeskarClaimKernel.Held(true, a, b, c), "the Armorer's work is the clan's own");
+            // they ask first
+            Eq(ClaimStep.Stay, Ask(held: 60), "they wait");
+            Eq(ClaimStep.Attack, Ask(held: 60, refused: true), "refused");
+            Eq(ClaimStep.Attack, Ask(held: 60, shot: true), "shot at");
+            Eq(ClaimStep.Attack, Ask(held: 60, left: 0), "the time ran out");
+            Eq(ClaimStep.Stay, Ask(held: 60, left: -1, carrying: true), "a Jawa is on the way with it");
+            Eq(ClaimStep.Attack, Ask(held: 60, left: -BeskarClaimKernel.CarryGraceTicks, carrying: true), "and not for ever");
+            Eq(ClaimStep.Stay, Ask(laid: 60, left: -5000), "all is set down: they pick it up, late or not");
+            Eq(ClaimStep.Even, Ask(back: 60), "they have all of it: even");
+            Eq(ClaimStep.Stay, Ask(held: 30, back: 30), "half is not all");
+            Eq(ClaimStep.Attack, Ask(back: 30), "a piece was destroyed or sent away");
+            Eq(ClaimStep.Attack, Ask(held: 20, back: 30), "a piece was destroyed while others stay");
+            Eq(ClaimStep.Attack, Ask(back: 60, shot: true), "shot in the back while they leave with it");
+            Eq(ClaimStep.Lost, Ask(standing: 0, held: 60), "none of them stands");
+            Eq(ClaimStep.Even, Ask(on: false, held: 60), "switched off while they wait: they go");
+            // or else
+            Eq(ClaimStep.Stay, Ask(held: 60, phase: ClaimPhase.Attacking), "they fight on while the clan holds a piece");
+            Eq(ClaimStep.Stay, Ask(laid: 60, phase: ClaimPhase.Attacking), "a piece on the ground is still to be taken");
+            Eq(ClaimStep.Even, Ask(back: 60, phase: ClaimPhase.Attacking), "they have all: they go");
+            Eq(ClaimStep.Even, Ask(back: 30, phase: ClaimPhase.Attacking), "nothing left here to take: they go");
+            Eq(ClaimStep.Lost, Ask(standing: 0, held: 60, phase: ClaimPhase.Attacking), "the clan won");
+            Eq(ClaimStep.Lost, Ask(standing: 0, back: 60, phase: ClaimPhase.Leaving), "the last one left or fell");
+            Eq(ClaimStep.Stay, Ask(held: 60, phase: ClaimPhase.Leaving), "they are on their way");
+        }
+
         private static int Main()
         {
             // beskar mass
@@ -59,6 +119,7 @@ namespace RimMandrake.Utinni.BeskarArmorer.SelfTest
             Eq(true, ArmorerKernel.RouteTwoOffers(true, 30f, 30f, false, false, false), "route 2 from day 30");
             Eq(false, ArmorerKernel.RouteTwoOffers(true, 40f, 30f, true, false, false), "route 2 never while revealed");
             Eq(false, ArmorerKernel.RouteTwoOffers(true, 40f, 30f, false, true, false), "route 2 never while lost");
+            Claim();
             Console.WriteLine(fails == 0 ? "PASS " + checks + " checks" : "FAIL " + fails + " of " + checks);
             return fails == 0 ? 0 : 1;
         }

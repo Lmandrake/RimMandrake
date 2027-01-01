@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Mandalorian answer to stolen beskar. Source/ClaimState.cs decides, Source/ClaimGroup.cs holds the jobs and the group. -->
+<Defs>
+  <!-- A flag of their own for this one errand: when they attack, the Blackstar Company stays what it was to the clan. -->
+  <FactionDef ParentName="AncientsBase">
+    <defName>RUT_BeskarClaimants</defName>
+    <label>Mandalorians of the Blackstar</label>
+    <fixedName>Mandalorians of the Blackstar</fixedName>
+    <pawnSingular>Mandalorian</pawnSingular>
+    <pawnsPlural>Mandalorians</pawnsPlural>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <permanentEnemy>false</permanentEnemy>
+    <rescueesCanJoin>false</rescueesCanJoin>
+  </FactionDef>
+
+  <LetterDef ParentName="ThreatBig">
+    <defName>RUT_BeskarAsked</defName>
+    <letterClass>RimMandrake.Utinni.BeskarArmorer.ChoiceLetter_BeskarAsked</letterClass>
+  </LetterDef>
+
+  <JobDef>
+    <defName>RUT_HandOverBeskar</defName>
+    <driverClass>RimMandrake.Utinni.BeskarArmorer.JobDriver_HandOverBeskar</driverClass>
+    <reportString>handing over TargetA.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>RUT_TakeBeskarBack</defName>
+    <driverClass>RimMandrake.Utinni.BeskarArmorer.JobDriver_TakeBeskarBack</driverClass>
+    <reportString>taking back TargetA.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <DutyDef>
+    <defName>RUT_BeskarStandOff</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="RimMandrake.Utinni.BeskarArmorer.JobGiver_TakeBeskarBack" />
+        <li Class="JobGiver_AIDefendPoint">
+          <targetAcquireRadius>35</targetAcquireRadius>
+          <targetKeepRadius>45</targetKeepRadius>
+        </li>
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>5</wanderRadius>
+          <locomotionUrgencyOutsideRadius>Jog</locomotionUrgencyOutsideRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <!-- The game's own AssaultColony, and before it the thing they came for. -->
+  <DutyDef>
+    <defName>RUT_BeskarAssault</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="RimMandrake.Utinni.BeskarArmorer.JobGiver_TakeBeskarBack" />
+        <li Class="JobGiver_TakeCombatEnhancingDrug" />
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Abilities_Aggressive</treeDef>
+        </li>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>65</targetAcquireRadius>
+          <targetKeepRadius>72</targetKeepRadius>
+        </li>
+        <li Class="JobGiver_AITrashColonyClose" />
+        <li Class="JobGiver_AITrashBuildingsDistant" />
+        <li Class="JobGiver_AIGotoNearestHostile" />
+        <li Class="JobGiver_AITrashBuildingsDistant">
+          <attackAllInert>true</attackAllInert>
+        </li>
+        <li Class="JobGiver_AISapper">
+          <canMineNonMineables>false</canMineNonMineables>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+</Defs>

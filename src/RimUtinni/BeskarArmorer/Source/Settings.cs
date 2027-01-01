@@ -19,6 +19,12 @@ namespace RimMandrake.Utinni.BeskarArmorer
         public static float prisonBreakRefireDays = 60f;
         public static int revealDelayMinDays = 2;
         public static int revealDelayMaxDays = 5;
+        public static bool claimEnabled = true;
+        public static int claimPerTown = 5;
+        public static int claimLeast = 4;
+        public static float claimWaitHours = 6f;
+        public static float claimReturnDays = 10f;
+        public static float claimRefillDays = 15f;
 
         // shipped value of every public static setting. MUST stay the LAST public static field initialiser in this class.
         private static readonly Dictionary<string, object> shippedDefaults = SnapshotDefaults();
@@ -55,6 +61,12 @@ namespace RimMandrake.Utinni.BeskarArmorer
             Scribe_Values.Look(ref prisonBreakRefireDays, "prisonBreakRefireDays", 60f);
             Scribe_Values.Look(ref revealDelayMinDays, "revealDelayMinDays", 2);
             Scribe_Values.Look(ref revealDelayMaxDays, "revealDelayMaxDays", 5);
+            Scribe_Values.Look(ref claimEnabled, "claimEnabled", true);
+            Scribe_Values.Look(ref claimPerTown, "claimPerTown", 5);
+            Scribe_Values.Look(ref claimLeast, "claimLeast", 4);
+            Scribe_Values.Look(ref claimWaitHours, "claimWaitHours", 6f);
+            Scribe_Values.Look(ref claimReturnDays, "claimReturnDays", 10f);
+            Scribe_Values.Look(ref claimRefillDays, "claimRefillDays", 15f);
             PatchApplier.AfterExpose(typeof(BeskarArmorerSettings));
         }
 
@@ -133,6 +145,19 @@ namespace RimMandrake.Utinni.BeskarArmorer
             {
                 list.CheckboxLabeled("Blackstar raids at once when you harm her", ref harmRaidEnabled,
                     "Off: harming her still loses the covert for good and records the heat, but sends no raid.");
+                list.GapLine();
+            }
+            if (Group(list, "Beskar in the clan's hands", SettingScope.Now, new[] { "claimEnabled", "claimPerTown", "claimLeast", "claimWaitHours", "claimReturnDays", "claimRefillDays" }))
+            {
+                list.CheckboxLabeled("The Mandalorians come for their beskar", ref claimEnabled,
+                    "When the clan takes, wears, stores or carries beskar, every Mandalorian of the Blackstar comes at once and asks for it back. They attack if they do not get it. Nobody comes for what the Armorer made for the clan. Off: nobody comes.");
+                IntSlider(list, "Mandalorians for each Blackstar town", ref claimPerTown, 1, 15,
+                    "All of them means this many for each town that the Blackstar still holds. Four towns send 20. The wealth of the clan does not count. Shipped: 5.");
+                IntSlider(list, "Never fewer than", ref claimLeast, 1, 20, "When the Blackstar has few towns or none. Shipped: 4.");
+                claimWaitHours = list.SliderLabeled("Hours they wait for an answer: " + claimWaitHours.ToString("0.#"), claimWaitHours, 1f, 24f, tooltip: "Shipped: 6.");
+                claimReturnDays = list.SliderLabeled("Days until they come again after a defeat: " + claimReturnDays.ToString("0"), claimReturnDays, 1f, 60f, tooltip: "Shipped: 10.");
+                claimRefillDays = list.SliderLabeled("Days until all the fallen are replaced: " + claimRefillDays.ToString("0"), claimRefillDays, 0f, 60f,
+                    tooltip: "They come again with all that they have by then. Shipped: 15, so ten days after a defeat two thirds of them come.");
                 list.GapLine();
             }
             viewHeight = list.CurHeight + 20f;

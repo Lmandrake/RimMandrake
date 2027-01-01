@@ -21,15 +21,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 UTILS = os.path.join(REPO, "src", "RimMandrake", "Utils")
 sys.path.insert(0, UTILS)
-from game_paths import LOCALLOW  # noqa: E402
+from game_paths import LOCALLOW, player_log_in  # noqa: E402
 PROBE = os.path.join(LOCALLOW, "BeskarArmorerProbe.jsonl")
-PLAYER_LOG = os.path.join(LOCALLOW, "Player.log")
+PLAYER_LOG = player_log_in(LOCALLOW)
 OUT = "/mnt/d/ClaudeWork/rimmandrake/scratch/beskar_armorer_proof.json"
 CRITERIA = {
     "L4": ["L4.other_pawn_no_quest", "L4.hunter_is_prisoner", "L4.quest_offered", "L4.no_covert_yet", "L4.delay_2_to_5_days",
            "L4.covert_on_orbit", "L4.quest_success", "L4.three_pawns", "L4.gravship_gate"],
     "L5": ["gravship.built", "gravship.gate_open", "gravship.landed", "L5.recipes_listed", "L5.melt_mass_read", "L5.colonist_refused_melt", "L5.colonist_refused_reforge",
-           "L5.armorer_allowed", "L5.melted_4_in_5", "L5.reforged"],
+           "L5.armorer_allowed", "L5.melted_4_in_5", "L5.reforged", "L5.made_for_the_clan"],
     "L6": ["L6.mando_recipes_gone", "L6.stuff_bill_refuses_beskar", "L6.stuff_bill_takes_steel", "L6.smelter_bill_takes_beskar_gear",
            "L6.gear_smeltable", "L6.smelt_steel_slag"],
     "L7": ["visit.map", "cast.same_three", "leave.map_removable_object_stays", "leave.object_survives", "gravship.back_home",
@@ -193,8 +193,8 @@ def generator_log():
     """L2's live half: both startup lines are present and no error line names this mod's defs. A log with neither line is UNMEASURED."""
     with open(PLAYER_LOG, errors="replace") as f:
         lines = f.read().splitlines()
-    gen = [l for l in lines if l.startswith("[BeskarArmorer] generated ")]
-    patched = [l for l in lines if l.startswith("[BeskarArmorer] Harmony: patched ")]
+    gen = [l for l in lines if "[BeskarArmorer] generated " in l]      # 1.7 puts the time and the source in front
+    patched = [l for l in lines if "[BeskarArmorer] Harmony: patched " in l]
     errs = [l for l in lines if any(w in l for w in ("RUT_Reforge_", "RUT_Armorer", "RM_Armorer", "RUT_Quest_Armorer", "RUT_Quest_ImperialPrisonBreak", "RUT_ImperialDetentionPost"))
             and any(w in l for w in ("rror", "xception", "Could not"))]
     if not gen or not patched:

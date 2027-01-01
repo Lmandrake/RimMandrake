@@ -798,6 +798,12 @@ def _build_suite():
             _unmeasured(t, "spawn on a quicktest Warscar map, stays invisible, reveals on strike, ignores a group of 2+, "
                            "flees after a hurt bite, and prints on the track grid (blocked on FOOTPRINT_TRACK_GRID_1) "
                            "need a live map")
+        with t.component("lacquered_cloak_comes_off_a_body_that_died_hidden"):
+            if t.session is None:
+                return
+            r = t.session.call("jawa/static_call", type="RimMandrake.Scarlands.RM_LacquerProof", method="DeadWearer")
+            if not str((r or {}).get("result", "")).startswith("PASS"):
+                raise ExpectationFailed("the cloak does not come off a body that died hidden: %r" % (r,))
         with t.component("lacquered_cloak_still_invisible_persists_save_load", toggle="lacquerCloakEnabled"):
             if t.session is None:
                 return

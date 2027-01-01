@@ -31,7 +31,12 @@
 
   <ItemGroup>
     <Compile Include="Kernel/ArmorerKernel.cs" />
+    <Compile Include="Kernel/BeskarClaimKernel.cs" />
     <Compile Include="Beskar.cs" />
+    <Compile Include="ClaimPiece.cs" />
+    <Compile Include="ClaimState.cs" />
+    <Compile Include="ClaimGroup.cs" />
+    <Compile Include="ClaimProbe.cs" />
     <Compile Include="Settings.cs" />
     <Compile Include="Patches.cs" />
     <Compile Include="Covert.cs" />

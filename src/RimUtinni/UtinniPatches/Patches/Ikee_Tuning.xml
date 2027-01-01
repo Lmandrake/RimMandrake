@@ -155,7 +155,6 @@
                 <spawnCount>1</spawnCount>
                 <spawnIntervalRange>900~2200</spawnIntervalRange>
                 <spawnMaxAdjacent>6</spawnMaxAdjacent>
-                <spawnForbidden>true</spawnForbidden>
               </li>
             </comps>
           </value>

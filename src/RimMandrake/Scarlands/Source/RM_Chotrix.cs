@@ -296,7 +296,9 @@ namespace RimMandrake.Scarlands
             base.Notify_Unequipped(pawn);
             if (pawn == null || pawn.health == null) return;
             Hediff h = pawn.health.hediffSet.GetFirstHediffOfDef(Props.hediff);
-            if (h != null) { pawn.GetInvisibilityComp()?.BecomeVisible(instant: true); pawn.health.RemoveHediff(h); }
+            if (h == null) return;
+            if (pawn.Spawned) pawn.GetInvisibilityComp()?.BecomeVisible(instant: true); // a dead wearer has no mindState, and the reveal throws without one
+            pawn.health.RemoveHediff(h);
         }
 
         private static bool IsStill(Pawn w)
