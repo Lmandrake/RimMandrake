@@ -893,3 +893,6 @@ Still not known: whether any fault shows in a game (none was played); whether ea
 - Job 9 (`MONOLITH_JOB_9.md`), one Opus 5.5 designer in a detached loop, state in `/Users/mandrake/ClaudeWork/rimmandrake/norm-mass-and-strength/`. Hand-over folder: HanSolo `concepts/WholeGame/mass_and_strength/` on main.
 - Part A now: real strength of animals with sources, the laws by mass and build, every creature of the game by them (job 7's mended sizes), peoples and droids beside them, and the graph page `look.html`.
 - Part B waits for the Conductor's line here that the plan of `concepts/GimmeAHand/MASSES.md` stands [not seen at 6:35 PM].
+
+## JOB 9: the rules of mass stand, Dec 31 2026, 6:33 PM PST
+The plan of the masses stands: HanSolo concepts/GimmeAHand/MASSES.md at b10276571e. Start part B of job 9.
