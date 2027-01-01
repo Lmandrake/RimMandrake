@@ -327,7 +327,8 @@ def t_a_read_with_wait_never_retries_a_stopped_mod():
 def t_a_read_with_wait_never_retries_an_unlanded_fix():
     """The danger: a --wait read of a commit that is not on origin/main retries every WAIT_S for ever, because waiting
     lands no commit. On 2026-12-31 the read of fe2e1c13f46 (a branch that waits for the owner's pass) looped 55 minutes
-    and said only "git merge-base exited 1". The refusal ends the read at once (exit 2) and names the cause."""
+    and said only "git merge-base exited 1". The refusal ends the read at once (exit 2) and names the cause.
+    The same with a sha that this repo does not know: on 2027-01-01 the read of ebee582ad7, a commit of HanSolo, looped 55 minutes."""
     import contextlib
     import io
 
@@ -358,10 +359,13 @@ def t_a_read_with_wait_never_retries_an_unlanded_fix():
         try:
             with contextlib.redirect_stderr(buf):
                 rc = f.main(["read", "--fix", unlanded, "--wait", PATH])
+                unknown = f.main(["read", "--fix", "ebee582ad7", "--wait", PATH])
         finally:
             f.read_published, f.time.sleep = real
     assert rc == 2 and not naps, "an unlanded fix is one try, exit 2: %s" % ((rc, naps),)
     assert "not on origin/main" in buf.getvalue(), "the refusal names the cause: %r" % buf.getvalue()
+    assert unknown == 2 and not naps and "no commit ebee582ad7" in buf.getvalue(), (
+        "a commit of another repo is one try, exit 2: %r" % ((unknown, naps, buf.getvalue()),))
 
 
 def main():

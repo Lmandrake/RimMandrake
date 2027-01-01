@@ -280,7 +280,14 @@ def git(root, *args):
 def published_sha(root, sha):
     if not SHA.fullmatch(sha or ""):
         raise CouldNotLook("give the published fix sha")
-    sha = git(root, "rev-parse", sha + "^{commit}")
+    known = subprocess.run(["git", "rev-parse", "--verify", "--quiet", sha + "^{commit}"], cwd=root, capture_output=True,
+                           text=True, timeout=time_budget.CALL_S)
+    if known.returncode == 1:       # git's answer "no such commit here": no wait makes it known, not even of another repo
+        raise NotLanded("no commit %s is in the clone %s: run git fetch origin main there, or name a commit of that repo"
+                        % (sha[:11], root))
+    if known.returncode:
+        raise CouldNotLook(known.stderr.strip() or "git rev-parse exited %d" % known.returncode)
+    sha = known.stdout.strip()
     asked = subprocess.run(["git", "merge-base", "--is-ancestor", sha, "origin/main"], cwd=root, capture_output=True,
                            text=True, timeout=time_budget.CALL_S)
     if asked.returncode == 1:       # git's answer "no"; any other code is git that could not answer
