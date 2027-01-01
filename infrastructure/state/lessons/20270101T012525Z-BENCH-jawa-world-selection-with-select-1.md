@@ -1,0 +1,1 @@
+jawa/world_selection with select=-1 only READS the selection on the world map, it does not clear it. A live proof that wants an empty selection before a click passes select=0; with -1 the click falls on an already chosen thing, the game goes on to the tile below, and the proof reads a false FAIL.
