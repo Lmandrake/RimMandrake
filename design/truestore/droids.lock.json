@@ -746,27 +746,12 @@
    }
   },
   {
-   "statement": "DELEGATED (2026-11-01): only the hauler droid lifts heavy machines and wrecked machines, and only it lifts from a site that others still hold; those who see it know of the theft. Hulks and wrecks are broken for scrap and never lifted. [LIFT:37-38] [LIFT:47-48] [LIFT:73-74]",
+   "statement": "DELEGATED (2026-11-01): taking a thing from a site that others still hold is a theft, and those who see it know of it. Hulks and wrecks are broken for scrap and never lifted. His words of 2026-12-31 end the older rule that only the hauler droid lifts heavy machines and wrecked machines: everybody has a lifting capacity, and a heavy thing needs \"2-4 people to carry it or a heavy hauler droid\" (`technology_and_arms.md`). [SAID:3706]",
    "sources": {
-    "LIFT:37-38": {
-     "file": "design/RimMandrake/salvage_lift_policy_2026-11-01.md",
+    "SAID:3706": {
+     "file": "infrastructure/state/said/said.jsonl",
      "text": [
-      "| `WRECKED_TIER` | minify | droid only | WreckedMachines tier 1; a colonist still may not move it (`WreckedMachines/DESIGN.md` §1), but *\"a stolen wreck is low heat\"* (`wrecked_machines_resurrection.md`) |",
-      "| `WRECK` | **scrap** | colonist | our wreck families; strip per `jawa_scavenge_system_design_2026-10-03.md` §2c |"
-     ]
-    },
-    "LIFT:47-48": {
-     "file": "design/RimMandrake/salvage_lift_policy_2026-11-01.md",
-     "text": [
-      "| `HEAVY_MACHINE` | minify | **droid only** | every other buildable of up to 9 cells: refinery, crematorium, gene and mech machines, altars, cryptosleep |",
-      "| `HULK` | **scrap** | colonist | ancient vehicles and war machines; vanilla forbids deconstructing them, the pass grants it |"
-     ]
-    },
-    "LIFT:73-74": {
-     "file": "design/RimMandrake/salvage_lift_policy_2026-11-01.md",
-     "text": [
-      "2. **Live targets.** No claim and no pacified map: it works under the owner's nose and fires",
-      "   `TakingEvent(Act=Strip)`, so the perception engine decides who saw. That is its price, and is built."
+      "{\"at\": \"2027-01-01T00:33:58Z\", \"eid\": \"S20270101T003358Z-6a06\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20270101T003358Z-6a06\", \"session\": \"158fc1e2-be66-40f5-86fa-595a25005f0c\", \"source\": \"typed\", \"words\": \"Yes, I really like this. It isn't about Jawa, it's about everyone having a lifting capacity, and everything having a mass. (This is another normalization pass to ensure everything's mass, body size, and draw size all make sense together, as well as machines, ore... everything. Mass mass normalization.) Then people either 1) can put things in their inventory (much stronger than object is heavy), 2) carry it, 3) carry it half-speed or get help, or 4) simply can't budge it. And yes I'd like it generalized to very heavy loads and multiple people, though we need to think about that a bit. There's a mod called \\\"minify everything\\\" that is often used in Rimworld. It's totally cheating, but that's not the main reason people us it. Otherwise, you build something and it's STUCK where it is forever unless you totally break/disassemble it and rebuild it. Absurd. Minify everything allows you to turn it into (often ridiculously light) uninstalled furniture objects that can be reinstalled. That's the legitimate use. It's then used to do things like steal people's stone walls rather than breaking through them. I bring this up because we just invented a legitimate alternative: Want to bring back a wall you found? Ok... we need a new command that's called \\\"break free.\\\" The wall becomes neither an installed wall nor a \\\"minified\\\" wall, but something new: a solid wall that's an object. It may be perversely heavy though, requiring 2-4 people to carry it or a heavy hauler droid. But then YES, you can move things like walls around. Then they would need to be re-installed for a small effort cost. And that cluster of people carrying it can't fit through single doors, so you need to think about that too. Very realistic, very useful. I'd like you to do a deep design pass on this mod concept. It draws from our Huge Things code (squeezing through tight spaces, moving as a joint object), it's needed for our Small Things mod to help them carry normal stuff. use Fable on this. I think this is golden. We can call it Gimme A Hand (kin to Gimme Some Slack). And it explains why really strong droids are now SUPER useful other than 'they have a big inventory.' Also, a Jawa with a carry frame would NOT be stronger carrying a big muffalo with someone else. In fact, they may have bloated their inventory so much that they are now very loaded and barely of any help at all. The mod may even have an option to \\\"set down your unneeded inventory\\\" when you help, like people often take off their jacket and set their packs down to help out. I'm loving this! Let's do it! It will hit challenges I'm sure, but we can do it! Get creative. Expand the idea. Push back. Work with me to improve this massively! Search the mod space to see if there's anything out there already as well as github too.\"}"
      ]
     }
    }
