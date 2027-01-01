@@ -104,10 +104,12 @@ if me == "colima":
             n and not os.path.exists(os.path.join(box, "made2")) or print('{"name":"rimtest%s","status":"%s"}' % (n, "Running" if os.path.exists(os.path.join(box, "up" + n)) else "Stopped"))
     elif a[0] == "start":
         open(UP, "w").close(); open(os.path.join(box, "made" + end_), "w").close()
-        if os.path.exists(os.path.join(box, "stopped" + end_)) and os.path.exists(os.path.join(box, "full_disk")):
+        if os.path.exists(os.path.join(box, "stopped" + end_)) and os.path.exists(os.path.join(box, "full_disk")) and not open(os.path.join(box, "full_disk")).read():
             os.remove(os.path.join(box, "full_disk"))           # the disk grows when its virtual machine starts
         if os.path.exists(os.path.join(box, "stopped" + end_)) and os.path.exists(os.path.join(box, "dead_engine")):
             os.remove(os.path.join(box, "dead_engine"))
+    elif a[0] == "ssh":                                          # the machine itself: it works with no room and no docker
+        "TextureCache" in " ".join(a) and os.path.exists(os.path.join(box, "full_disk")) and os.remove(os.path.join(box, "full_disk"))
     elif a[0] == "stop":
         stopping("profile"); end(); os.path.exists(UP) and os.remove(UP); open(os.path.join(box, "stopped" + end_), "w").close()
     sys.exit(0)
@@ -587,6 +589,75 @@ def t_a_start_on_a_full_disk_restarts_the_machine_and_goes_on():
     check(not os.path.exists(os.path.join(BOX, "full_disk")), "the machine was stopped and started")
 
 
+def t_a_start_never_fills_the_disk():
+    """NomadH1, 2027-01-01: its 12 GB were full at the third start. It held the mods that walk_port.py had set aside (1.2 GB and
+    growing), 4.9 GB of old test saves, and each new mod set beside the one it replaced, because the old files went last."""
+    aside = ("game/_WalkPortAside/20270101T230533Z/Old/a.xml", "_WalkPortAside/20270101T230533Z/Prefs.xml")
+    fresh()
+    claim()
+    rw = os.path.join(BOX, "rw")
+    for rel in aside:
+        write(os.path.join(J, rel), "set aside")
+    for rel in ("game/_WalkPortAside/x/Old/a.xml", "save/_WalkPortAside/x/Prefs.xml"):
+        write(os.path.join(rw, rel), "sent by an earlier start")
+    rc, text = GI.launch("NomadH1", wait=True, wait_s=30)
+    sent = [os.path.join(d, f) for d, _s, fs in os.walk(rw) for f in fs if "_WalkPortAside" in d]
+    check(rc == 0 and not sent, "what a port set aside is never sent, and what was sent goes", (text, sent))
+    check(all(os.path.exists(os.path.join(J, rel)) for rel in aside), "it stays on Archmagi")
+    GI.stop(name="j")
+
+    # the old files go before the new ones come: the far side's own order, read at the moment the copy ends
+    fresh()
+    claim()
+    write(os.path.join(rw, "game/Mods/Gone/big.dds"), "the mod set of the last run")
+    real, seen = N.Far.local_files, {}
+    def cut(self):                      # a copy that breaks off at its first new file
+        out = real(self)
+        out["game/Mods/New/gone_before_read.dds"] = (5, 5, os.path.join(J, "no such file"))
+        return out
+    N.Far.local_files = cut
+    try:
+        GI.launch("NomadH1", wait=True, wait_s=30)
+    except Exception as e:
+        seen["fault"] = e
+    finally:
+        N.Far.local_files = real
+    check("fault" in seen and until(lambda: not os.path.exists(os.path.join(rw, "game/Mods/Gone/big.dds"))),
+          "the old files are deleted before the new ones are sent", seen)
+
+    old_room = N.FILES_B
+    try:
+        fresh()
+        claim()
+        for i, name in enumerate(("oldest", "older", "newest")):
+            write(os.path.join(J, "Saves/%s.rws" % name), "s" * 1000, OLD + 10 * (i + 1))
+        os.remove(os.path.join(J, "Saves/kept.rws"))
+        write(os.path.join(rw, "save/Saves/oldest.rws"), "s" * 1000, OLD + 10)
+        N.FILES_B = sum(v[0] for v in N.of("NomadH1").local_files().values()) - 1500
+        rc, text = GI.launch("NomadH1", wait=True, wait_s=30)
+        there = sorted(f for f in os.listdir(os.path.join(rw, "save/Saves")) if f != "made_in_play.rws")
+        check(rc == 0 and there == ["newest.rws"], "the oldest saves stay on Archmagi when the disk has no room for all", (text, there))
+        check("2 old saves" in text and "touch" in text, "the line says so, and how to send one", text)
+        GI.stop(name="j")
+        check(len(os.listdir(os.path.join(J, "Saves"))) >= 3, "no save is deleted on Archmagi", os.listdir(os.path.join(J, "Saves")))
+    finally:
+        N.FILES_B = old_room
+    check(N.FILES_B + N.CACHE_ROOM_KB * 1024 <= 12e9, "files and the texture cache fit on the disk", N.FILES_B)
+
+
+def t_a_full_disk_of_full_size_is_freed_from_outside_docker():
+    """NomadH1, 2027-01-01: its disk had VM's size already, so a restart grew nothing and no container could ever be made."""
+    fresh()
+    claim()
+    write(os.path.join(BOX, "up"), "")
+    write(os.path.join(BOX, "full_disk"), "stays after a restart")
+    rc, text = GI.launch("NomadH1", wait=True, wait_s=30)
+    check(rc == 0 and "disk was full" in text, "the start goes on", (rc, text))
+    calls = [json.loads(x) for x in read(os.path.join(BOX, "calls.log")).splitlines()]
+    sh = [c for c in calls if c[:2] == ["colima", "ssh"]]
+    check(sh and all("TextureCache" in " ".join(c) and "Saves" not in " ".join(c) for c in sh), "only the texture cache goes", sh)
+
+
 def t_a_start_on_a_machine_with_no_docker_restarts_it_and_goes_on():
     """NomadH2, 2026-12-28: its virtual machine booted with a full disk, so docker never started; a start reads the state
     through docker first, and so it never reached the step that restarts a full machine."""
@@ -952,6 +1023,8 @@ def main():
               t_a_full_disk_ends_the_launch_wait_with_its_cause,
               t_a_start_with_little_room_deletes_the_texture_cache,
               t_a_start_on_a_full_disk_restarts_the_machine_and_goes_on,
+              t_a_start_never_fills_the_disk,
+              t_a_full_disk_of_full_size_is_freed_from_outside_docker,
               t_a_start_on_a_machine_with_no_docker_restarts_it_and_goes_on,
               t_the_log_is_a_file_on_archmagi,
               t_a_stop_brings_back_what_the_game_wrote,

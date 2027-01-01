@@ -92,6 +92,13 @@ The promises below say NomadH1 and hold for each of them.
   `/rw/save/TextureCache` before the copy, and its line says so. No save and no game file is deleted. The game makes the cache again.
 - **a-start-on-a-full-disk-restarts-the-machine-and-goes-on.** A full disk refuses every new container, and the step that makes
   room runs in one. The start then stops the game's virtual machine and starts it, so its disk grows to the size in `VM`.
+- **a-start-never-fills-the-disk.** A start sends nothing that `walk_port.py` set aside (`_WalkPortAside`), deletes the old files there
+  before it sends the new ones, and leaves the oldest saves on Archmagi when game, saves and texture cache do not fit together on the
+  disk; its line says how many, and a `touch` of a save sends it. Danger: the 12 GB of NomadH1 were full at a start and the copy
+  failed (2027-01-01). No save is ever deleted on Archmagi.
+- **a-full-disk-of-full-size-is-freed-from-outside-docker.** When no container can be made, the start deletes the texture cache through
+  the virtual machine itself before it restarts it. Danger: a disk that already has the size in `VM` does not grow, so the restart
+  alone freed nothing.
 - **a-start-on-a-machine-with-no-docker-restarts-it-and-goes-on.** A virtual machine that booted with a full disk runs with no
   docker engine, so its state cannot be read. The start then stops that virtual machine and starts it, and says so. Danger:
   NomadH2 read "could not look" for 4.5 hours and no start could reach the step that grows its disk (2026-12-28).

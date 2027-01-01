@@ -49,6 +49,9 @@ IMAGE, VOLUME = "rimtest:1", "rw"
 VM = "--cpus 4 --memory 5 --disk 12"
 # A start with less room than this deletes the texture cache first: the longest list makes 3.3 GB of it.
 CACHE_ROOM_KB = 4 << 20
+# What a start may put on the disk: its size (in GB of 10^9, so about 7% stays for docker and the file system) less that room.
+# Danger: NomadH1 had 4.9 GB of old test saves and 5.8 GB of game files on its 12 GB, and no start could go on (2027-01-01).
+FILES_B = int(VM.split("--disk ")[1].split()[0]) * 10 ** 9 - CACHE_ROOM_KB * 1024
 # Less than this is a full disk: a write of some MB fails before the last KB is gone.
 FULL_KB = 16 << 10
 NO_SPACE = "No space left on device"
@@ -76,6 +79,8 @@ SKIP_FILES = ("DRIVER_LOCK", "Player", "bridge_token", "nomad_")
 # The traces and log copies that the game writes: a stop brings them here and no start sends them. The game deletes old ones there by
 # its own rule, so each start sent all of them again: 2,035 MB for NomadH3 (2026-12-31).
 TRACES = "save/JawaBench/tps/"
+# What walk_port.py (HanSolo) moved out of the game to put back later: Archmagi's alone. 1.2 GB of it stood on NomadH1's disk.
+ASIDE = "_WalkPortAside"
 
 DOCKERFILE = """FROM debian:trixie-slim
 RUN apt-get update && apt-get install -y --no-install-recommends libicu76 libssl3t64 libstdc++6 libgcc-s1 libvulkan1 \\
@@ -368,7 +373,7 @@ class Far:
         src, dst = game_instance.game_dir(first.letter), game_instance.game_dir(self.letter)
         os.makedirs(os.path.join(dst, "Mods"), exist_ok=True)
         keep = [m for m in os.listdir(os.path.join(src, "Mods")) if m.isdigit() or m == "SouthDrawsFront"]
-        for args in (["--delete", "--exclude=/Mods/", src + "/", dst + "/"],
+        for args in (["--delete", "--exclude=/Mods/", "--exclude=/%s/" % ASIDE, src + "/", dst + "/"],
                      [os.path.join(src, "Mods", m) for m in keep] + [os.path.join(dst, "Mods") + "/"]):
             p = subprocess.run(["rsync", "-rt"] + args, capture_output=True, text=True, timeout=game_instance.COPY_TIMEOUT_S)
             if p.returncode:
@@ -381,7 +386,8 @@ class Far:
         """-> {path on the volume: (size, time in s, path here)}: the game's folder as game/..., the data folder as save/...
         `find` lists 8,500 files on the Windows drive in 2 s; os.walk with os.stat took 51 s (2026-12-23)."""
         d = game_instance.data_dir(self.letter)
-        p = subprocess.run(["find", d, "-type", "f", "-printf", "%s %T@ %P\\0"], capture_output=True, timeout=CALL_S)
+        p = subprocess.run(["find", d, "(", "-path", os.path.join(d, ASIDE), "-o", "-path", os.path.join(d, "game", ASIDE), ")", "-prune",
+                            "-o", "-type", "f", "-printf", "%s %T@ %P\\0"], capture_output=True, timeout=CALL_S)
         if p.returncode:                    # a short list would delete the rest on Nomad
             raise Fault("the files of %s could not be listed: %s" % (d, p.stderr.decode("utf-8", "replace").strip()))
         out = {}
@@ -406,22 +412,37 @@ class Far:
             raise Fault("the list of files on %s has no clock line" % MACHINE)
         return out, now
 
-    def push(self):
+    def push(self, say=lambda s: None):
         """Make the volume hold what Archmagi's folder holds -> (files sent, bytes, files deleted). An interrupted copy leaves
-        a file of another size or time, so the next push sends that file again."""
+        a file of another size or time, so the next push sends that file again. What goes is deleted first: a new mod set
+        beside the old one filled the disk. The oldest saves stay on Archmagi when FILES_B has no room for all of them."""
         here = self.local_files()
         there, _now = self.far_files()
+        over = sum(v[0] for k, v in here.items() if not k.startswith(TRACES)) + sum(
+            v[0] for k, v in there.items() if k.startswith(TRACES)) - FILES_B
+        left = []
+        for k in sorted((k for k in here if k.startswith("save/Saves/")), key=lambda k: here[k][1]):
+            if over <= 0:
+                break
+            over -= here.pop(k)[0]
+            left.append(k)
+        if left:
+            say("%d old saves stay on Archmagi, the disk has no room for them (to send one: `touch` it in %s and start again)"
+                % (len(left), os.path.join(game_instance.data_dir(self.letter), "Saves")))
         send = sorted((k for k, v in here.items() if there.get(k) != v[:2] and not k.startswith(TRACES)),
                       key=lambda k: (k == "game/Version.txt", k))
         gone = sorted(k for k in there if k not in here and not k.startswith(TRACES))
-        script = INSIDE + shlex.quote("cd \"${RW:-/rw}\" && tar -xf - && chmod 600 token && xargs -r -0 rm -f < delete.lst "
+        dead = "".join(k + "\0" for k in gone).encode("utf-8", "surrogateescape")
+        script = INSIDE + shlex.quote("cd \"${RW:-/rw}\" && head -c %d | xargs -r -0 rm -f && tar -xf - && chmod 600 token " % len(dead) +
                                    "&& rm -f delete.lst && mkdir -p game/Mods && find game/Mods -mindepth 1 -type d -empty -delete")
         cmd = "sh -c %s" % shlex.quote(self.prelude + script)
         p = subprocess.Popen(_ssh("-C") + [cmd], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         port = game_instance.port(self.letter)
         try:
+            p.stdin.write(dead)
+            p.stdin.flush()
             with tarfile.open(fileobj=p.stdin, mode="w|", format=tarfile.GNU_FORMAT) as t:
-                for name, body in (("delete.lst", "".join(k + "\0" for k in gone)), ("token", game_instance.ensure_token(self.letter)),
+                for name, body in (("token", game_instance.ensure_token(self.letter)),
                                    ("start.sh", START_SH % {"port": port, "open": port + 1})):
                     ti = tarfile.TarInfo(name)
                     body = body.encode("utf-8")
@@ -535,14 +556,16 @@ class Far:
 
     def _room_or_restart(self, say):
         """_make_room(), which works in a container; a full disk refuses every new container, so nothing could ever be
-        deleted. Then the machine of this game is stopped and started: its disk grows to VM's size at a start, and no
-        container of the game is up here."""
+        deleted. Then the texture cache is deleted from the machine itself, and the machine is stopped and started: its disk
+        grows to VM's size at a start, and no container of the game is up here."""
         try:
             return self._make_room()
         except Fault as e:
             if NO_SPACE.lower() not in str(e).lower():
                 raise
-        say("its disk was full and no container could be made: the virtual machine was stopped and started, to grow it")
+        say("its disk was full and no container could be made: the texture cache was deleted, and the virtual machine was stopped "
+            "and started, to grow it")
+        self.far("c ssh -- sudo rm -rf /var/lib/docker/volumes/%s/_data/save/TextureCache 1>&2; true" % VOLUME)
         self.far("c stop 1>&2", timeout=CALL_S * 4)
         self._up_profile("stopped", say)
         return self._make_room()
@@ -692,7 +715,7 @@ class Far:
             room = self._room_or_restart(say)
             if room:
                 say(room)
-            n, size, gone = self.push()
+            n, size, gone = self.push(say)
             say("copied %d files (%.1f MB) to %s, deleted %d there" % (n, size / 1e6, MACHINE, gone))
             log = game_instance.log_path(self.letter)
             if os.path.exists(log):
