@@ -21,7 +21,7 @@
   <ThingDef Name="RM_BazaarModuleBase" ParentName="ResourceBase" Abstract="True">
     <graphicData>
       <texPath>Things/Item/Resource/ComponentSpacer</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
