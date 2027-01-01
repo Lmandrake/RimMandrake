@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """full.py mesh|jobs : all poses of the Hutt at full fineness"""
 import json,sys,os,subprocess
+if '-h' in sys.argv or '--help' in sys.argv: sys.exit(print(__doc__))
 H=float(os.environ.get('CELL','.006')); SIZE=int(os.environ.get('SIZE','1024')); SAM=int(os.environ.get('SAM','160'))
 shut=dict(lidU=0,lidL=0,frown=.1)
 sleep=dict(shut,slump=.95,doze=1); dead=dict(shut,slump=1.35,back=14,loll=15,open=.85,limp=1)

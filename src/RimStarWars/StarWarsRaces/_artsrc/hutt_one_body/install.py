@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """install.py <StarWarsRaces dir> [<Faces dir>] : the renders of f/ made pictures of the game, and the numbers that the defs need (numbers.json)."""
 import cv2,numpy as np,sys,os,json,math
+if '-h' in sys.argv or '--help' in sys.argv: sys.exit(print(__doc__))
 from scipy import ndimage as nd
 import full
 CAN=3.0; N=1024

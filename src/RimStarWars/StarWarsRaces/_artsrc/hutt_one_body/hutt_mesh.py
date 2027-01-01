@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """hutt_mesh.py <pose json> <out.npz> [cell] : the solid of hutt_sdf.py as a mesh with folds and colours."""
 import sys,json,numpy as np
+if '-h' in sys.argv or '--help' in sys.argv: sys.exit(print(__doc__))
 from skimage import measure
 from scipy.ndimage import map_coordinates
 from hutt_sdf import *

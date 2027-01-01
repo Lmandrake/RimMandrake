@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """hutt_render.py jobs.json : [{mesh, view, out, size, samples, eyes(bool), look}] rendered with Cycles on the card."""
 import bpy,sys,json,math,numpy as np
+if '-h' in sys.argv or '--help' in sys.argv: sys.exit(print(__doc__))
 from mathutils import Vector,Matrix
 sys.path.insert(0,__file__.rsplit('/',1)[0])
 import hutt_sdf as S

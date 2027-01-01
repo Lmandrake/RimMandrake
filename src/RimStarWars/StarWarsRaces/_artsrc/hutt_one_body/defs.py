@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """defs.py <StarWarsRaces dir>: the same small edits in either tree (main's src and the HanSolo run's mod)."""
 import sys,json,re,pathlib
+if '-h' in sys.argv or '--help' in sys.argv: sys.exit(print(__doc__))
 M=pathlib.Path(sys.argv[1]); N=json.load(open(pathlib.Path(__file__).parent/'numbers.json'))
 def v3(a): return f"({a[0]}, 0, {a[1]})"
 def put(p,f):

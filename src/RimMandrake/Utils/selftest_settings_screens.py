@@ -533,6 +533,7 @@ MODS = {
     "StarWarsRaces": ("RSW_StarWarsRacesMod.cs", "RSW_StarWarsRaces.csproj", {
         "Species character": "Now",
         "Looks": "Now",
+        "What a Hutt wears": "Now",
         "New people": "NextPulse",
     }, ()),
     "LoreStages": ("RM_LoreStagesMod.cs", "RM_LoreStages.csproj", {

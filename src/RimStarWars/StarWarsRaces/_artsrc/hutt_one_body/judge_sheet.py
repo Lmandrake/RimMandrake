@@ -1,4 +1,7 @@
+#!/usr/bin/env python3
+"""judge_sheet.py <out.png> <pose,pose> : the renders of f/ on sand, tinted as the game tints them, as one sheet for a judge."""
 import cv2,numpy as np,sys
+if '-h' in sys.argv or '--help' in sys.argv: sys.exit(print(__doc__))
 from PIL import Image,ImageDraw,ImageFont
 SK=dict(OrangeBrown=(150,90,56),DarkGreen=(120,125,90),SandyOlive=(150,140,86),ClayBrown=(170,108,66),GreenGrey=(118,118,108))
 def game(f,c,bg=(176,150,112)):

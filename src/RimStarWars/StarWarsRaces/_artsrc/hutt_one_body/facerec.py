@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """facerec.py <Faces dir> : the record of the Hutt's living face, from parts.json (install.py), in place of the head, neck and torso of before; the two records of the young go (a child is the same body, smaller)."""
 import json,re,sys,pathlib,shutil
+if '-h' in sys.argv or '--help' in sys.argv: sys.exit(print(__doc__))
 M=pathlib.Path(sys.argv[1]); P=json.load(open(pathlib.Path(__file__).parent/'parts.json')); N=json.load(open(pathlib.Path(__file__).parent/'numbers.json'))
 T='RM_Faces/People/Hutt/'
 def at(k,v):

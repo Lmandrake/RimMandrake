@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """icons.py <StarWarsRaces dir> : the signs of the people and of its body gene, from the same pictures: the whole Hutt, tinted as the game tints it, his eyes in their own colour."""
 import cv2,numpy as np,sys
+if '-h' in sys.argv or '--help' in sys.argv: sys.exit(print(__doc__))
 D=sys.argv[1]+'/Textures/RimMandrakeSW/'; C=np.array([96,168,169])/255.
 for v,out in(('south','Icons/Xenotypes/Xeno_Hutt'),('east','Icons/Genes/Gene_HuttHead')):
     b,e=(cv2.imread(f'{D}Hutt/{n}_{v}.png',-1).astype(np.float32)/255 for n in('Hutt','HuttEyes'))
