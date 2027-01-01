@@ -3793,3 +3793,4 @@
 {"at": "2027-01-01T08:14:59Z", "eid": "S20270101T081459Z-2f76", "ev": "said", "host": "Archmagi", "key": "S20270101T081459Z-2f76", "session": "972001aa-4ed8-45b9-9efc-91e19ee5af4d", "source": "typed", "words": "Question card me for the phone. Anything."}
 {"at": "2027-01-01T08:28:25Z", "by": "BENCH", "eid": "S20270101T081459Z-2f76-a", "ev": "answered", "key": "S20270101T081459Z-2f76", "why": ""}
 {"at": "2027-01-01T08:34:15Z", "eid": "S20270101T083415Z-0d96", "ev": "said", "host": "Archmagi", "key": "S20270101T083415Z-0d96", "session": "972001aa-4ed8-45b9-9efc-91e19ee5af4d", "source": "typed", "words": "More"}
+{"at": "2027-01-01T08:48:04Z", "eid": "S20270101T084804Z-5e3d", "ev": "said", "host": "Archmagi", "key": "S20270101T084804Z-5e3d", "session": "972001aa-4ed8-45b9-9efc-91e19ee5af4d", "source": "typed", "words": "More"}
