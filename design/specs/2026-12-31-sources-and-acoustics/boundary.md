@@ -73,15 +73,15 @@ These need a map. `prove_biome_sound_live.py` prints a row for each (the row in 
 - **costs-little.** The work is in the frame, not in the tick, on the map in view only, and it looks at the animals and at the
   ground a few times a second. (`cost-is-small`, `a-crowd-is-bearable`)
 - **each-part-has-its-switch.** Mod Settings hold a switch and a volume for creatures, wind, liquids and the acoustics, and a
-  switch for the acoustics on all other sounds of the map. With a part off, the base game's own sound comes back. (`the-switches-work`
-  turns the switches of the creatures and of the acoustics; the others were read in the code only)
+  switch for the acoustics on all other sounds of the map. With a part off, the base game's own sound comes back. (`the-switches-work`,
+  `the-switch-of-the-wind`, `the-switch-of-the-liquids`; no row reads the volumes, nor that the base game's sound comes back)
+- **an-alarm-and-an-answer.** A beast that is hurt, flees or attacks gives its alarm (`a-hurt-beast-cries`, for a blow). A beast answers a call
+  of its own kind: the lines `answer` of the call logs in `live/`.
+- **speed-does-not-change-the-pace.** Calls are paced in the time of the listener, not in ticks, so speed 3 is no din. (the row of this name)
 
 Read in the code, and measured by nothing:
 
-- **an-answer-and-an-alarm.** A beast answers a call of its own kind. A beast that is hurt, flees or attacks gives its alarm. Answers stand in
-  the call logs in `live/`; the alarm of a hurt beast does not.
 - **a-herd-is-heard-when-it-comes.** The wait for the next call of a kind is a part of its mean time, so it shortens as beasts come.
-- **speed-does-not-change-the-pace.** Calls are paced in the time of the listener, not in ticks, so speed 3 is no din.
 - **random-of-the-game-is-untouched.** The pace uses its own random numbers.
 
 ## DOES NOT PROMISE
@@ -118,6 +118,8 @@ Read in the code, and measured by nothing:
 | cost in each frame, as played and with 60 beasts more | 0.016 ms, 0.007 ms | 0.012 ms, 0.020 ms |
 | wind | speed 0, no loop | speed 0.06: loudness 0.00; speed 3.81: open 1.00, sand 0.81; cloth 0.22 among 51 walls, 0 on bare sand |
 | liquid | no pool 0; over a pool 0.54; 30 cells beside it 0.17 | no liquid |
+| the same crowd at speed 1 and at speed 3 | 24 and 20 calls in a minute | 12 and 4 |
+| a beast that gets one blow | it cries | it cries |
 | a caller that is killed | its voice stops | its voice stops |
 | the silence of the sentinel | one scream, then 0 calls in 40 s and no bed; both come back | no sentinel |
 

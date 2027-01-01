@@ -68,17 +68,17 @@ class Game(RimBridge):
         self.do("rimworld/set_camera_zoom", rootSize=size)
         self.do("rimworld/jump_camera_to_cell", x=int(x), z=int(z))
 
-    def listen(self, seconds, until=None, keep=None):
-        """lets the game run at normal speed and returns what it wrote"""
+    def listen(self, seconds, until=None, keep=None, speed="Normal"):
+        """lets the game run at this speed and returns what it wrote"""
         out, end = [], time.time() + seconds
-        self.speed("Normal")
+        self.speed(speed)
         tick = None
         while time.time() < end:
             time.sleep(1)      # wait-for: the game plays on; the record is read once a second
             now = self.do("rimworld/get_game_info").get("state") or {}
             if now.get("paused") or now.get("tick") == tick:       # a letter or a naming window stopped the clock
                 self.do("jawa/name_colony")
-                self.speed("Normal")
+                self.speed(speed)
                 end += 1
                 self.stops += 1
                 if self.stops > 300:
@@ -189,6 +189,36 @@ def one_voice(g, mid, camx, camz):
     return out
 
 
+def hurt(g, row, mid):
+    """a beast that is hurt cries, without being told to"""
+    g.look(mid, mid)
+    beast = (pawns_of(g, BRIGHT, mid, mid) or [None])[0]
+    if beast is None:
+        return row("a-hurt-beast-cries", "no %s could be put on the map" % BRIGHT, None)
+    mine = "#%d" % number(beast)
+    g.listen(3)
+    g.heard()
+    g.do("jawa/damage", damageDef="Blunt", amount=2, thingId=str(beast.get("id") or beast.get("thingId")))
+    got = [x for x in g.listen(4) if x["kind"] == "alarm"]
+    row("a-hurt-beast-cries", "one blow; cries in the 4 s after: %s, of the one that was hit: %s" % ([x["def"] for x in got], any(x["who"].endswith(mine) for x in got)),
+        any(x["who"].endswith(mine) for x in got))
+
+
+def off_and_on(g, row, part, setting, sound):
+    """one ground voice falls silent with its switch, and comes back"""
+    reading = lambda: round(ground(g.state(), sound)["nearness"], 2)
+    before = reading()
+    try:
+        g.setting(setting, "false")
+        g.listen(4)
+        off, loops = reading(), sum(x["playing"] for x in g.state()["grounds"] if x["sound"] == sound)
+    finally:
+        g.setting(setting, "true")
+    g.listen(4)
+    row("the-switch-of-the-" + part, "%s: nearness %.2f; switched off %.2f, %d loops; on again %.2f" % (sound, before, off, loops, reading()),
+        None if before < 0.05 else off == 0 and loops == 0 and reading() > 0.05)
+
+
 def ground(state, sound):
     return next((x for x in state["grounds"] if x["sound"] == sound), None)
 
@@ -251,6 +281,7 @@ def winds(g, row, mid):
     g.do("jawa/build_batch", ops=";".join("Wall:%d,%d" % (mid - 8 + i, z) for i in range(0, 17) for z in (mid - 6, mid, mid + 6)), stuff="WoodLog", faction="player")
     g.listen(3)
     built = ground(g.state(), "RM_Stillsand_Wind_Cloth")["nearness"]
+    off_and_on(g, row, "wind", "biomeWindEnabled", "RM_Stillsand_Wind_Cloth")
     row("wind-has-its-voice", "cloth: %.2f over bare sand, %.2f among 51 walls" % (bare, built), built > bare + 0.15)
 
 
@@ -274,6 +305,9 @@ def pools(g, row, place, size):
             far = ground(g.state(), place["liquid"])["nearness"]
         else:
             none = (here, got)
+    g.look(x, z)
+    g.listen(2)
+    off_and_on(g, row, "liquids", "biomeLiquidsEnabled", place["liquid"])
     row("liquid-follows-nearness", "no pool: nearness %.2f, %d sounds a minute; over a pool: %.2f, %d; 30 cells beside it %.2f" % (
         none[0], len(none[1]), near[0], len(near[1]), far), none[0] == 0 and not none[1] and near[0] > far >= 0 and bool(near[1]))
 
@@ -331,6 +365,10 @@ def switches_and_crowd(g, row, place, mid):
     together = max([sum(x["t"] <= y["t"] < x["t"] + x["length"] for x in many) for y in many] or [0])
     row("a-crowd-is-bearable", "%d beasts more: %.0f calls a minute, at most %d voices at once (the ring counted), %.4f ms a frame" % (
         len(herd), len(many) / minutes, together, ms), 1 <= len(many) / minutes <= place["most"] and ms < 0.1)
+    fast = [x for x in g.listen(60, speed="Superfast") if x["kind"] in ("call", "answer")]
+    slow = [x for x in many if x["kind"] != "alarm"]
+    row("speed-does-not-change-the-pace", "the same crowd: %d calls in a minute at speed 1, %d at speed 3" % (len(slow), len(fast)),
+        None if len(slow) < 4 else len(fast) <= place["most"] and len(fast) < 2 * len(slow) + 4)
     try:
         g.setting("biomeCreaturesEnabled", "false")
         g.listen(2)
@@ -452,6 +490,7 @@ def main():
             row("a-dead-caller-is-silent", "called (%s), killed, voices stopped %d; asked again: %s" % (said, after - was, again), said == "called" and after > was and again != "called")
         else:
             row("a-dead-caller-is-silent", "no %s could be put on the map" % place["beast"], None)
+        hurt(g, row, mid)
         if place["wind"]:
             winds(g, row, mid)
             swimmers(g, row, mid)
