@@ -524,6 +524,7 @@ namespace RimMandrake.Graffiti
 
         // ── A-F20 mid-job: switching painting off stops the brush in hand ──
         private static IntVec3 switchCell;
+        private static bool paintingBefore = true;
 
         public static string SwitchSetup(string args)
         {
@@ -531,7 +532,8 @@ namespace RimMandrake.Graffiti
             switchCell = c0 + new IntVec3(2, 0, 0);
             string ord = RM_GraffitiV020Proof.Orders(switchCell.x + "," + switchCell.z + ";1;RM_Graffiti_Piece;plain");
             string work = RM_GraffitiV020Proof.Work(switchCell.x + "," + switchCell.z + ",1,1");
-            RM_GraffitiSettings.paintingEnabled = false;
+            paintingBefore = RM_GraffitiSettings.paintingEnabled;
+            RM_GraffitiSettings.paintingEnabled = false;     // restore-check: ok it stays off while the painter walks; SwitchCheck, the script's next step, puts the prior value back in its finally; no file is written
             return ord + "\n" + work + "\npainting switched off";
         }
 
@@ -552,16 +554,23 @@ namespace RimMandrake.Graffiti
             job.playerForced = true;
             p.jobs.StartJob(job, JobCondition.InterruptForced);
             int dist = p.Position.DistanceToSquared(switchCell);
-            RM_GraffitiSettings.paintingEnabled = false;
+            paintingBefore = RM_GraffitiSettings.paintingEnabled;
+            RM_GraffitiSettings.paintingEnabled = false;     // restore-check: ok it stays off while the painter walks; SwitchCheck, the script's next step, puts the prior value back in its finally; no file is written
             return ord + "\nstarted " + p.CurJobDef?.defName + " on " + p.LabelShort + " distSq " + dist + "\npainting switched off";
         }
 
         public static string SwitchCheck(string args)
         {
-            Pawn still = Colonists.FirstOrDefault(p => p.CurJobDef == RMGraffitiDefOf.RM_PaintGraffitiJob && p.CurJob.targetA.Cell == switchCell);
-            RM_GraffitiSettings.paintingEnabled = true;
-            return Line("A-F20b", At(switchCell) == null && still == null, "a piece ordered, then painting switched off as the painter set out: painted " + (At(switchCell) != null)
-                + ", still at it " + (still?.LabelShort ?? "nobody"));
+            try
+            {
+                Pawn still = Colonists.FirstOrDefault(p => p.CurJobDef == RMGraffitiDefOf.RM_PaintGraffitiJob && p.CurJob.targetA.Cell == switchCell);
+                return Line("A-F20b", At(switchCell) == null && still == null, "a piece ordered, then painting switched off as the painter set out: painted " + (At(switchCell) != null)
+                    + ", still at it " + (still?.LabelShort ?? "nobody"));
+            }
+            finally
+            {
+                RM_GraffitiSettings.paintingEnabled = paintingBefore;
+            }
         }
     }
 }
