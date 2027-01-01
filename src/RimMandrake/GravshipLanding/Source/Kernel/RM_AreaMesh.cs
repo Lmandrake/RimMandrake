@@ -11,9 +11,18 @@ namespace RimMandrake.GravshipLanding
         public readonly List<int> edges = new List<int>();      // border pieces on the cell lines, x0, z0, x1, z1: one of the two spans is 0
         public int areas;
 
-        public static AreaRects Of(bool[] on, int w, int h)
+        /// <summary>A hole of `quietHole` cells or fewer stays out of the fill and gets no outline: a ring round a few cells reads as a speck.</summary>
+        public static AreaRects Of(bool[] on, int w, int h, int quietHole = 0)
         {
             var a = new AreaRects();
+            bool[] lined = on;
+            if (quietHole > 0)
+            {
+                var off = new bool[on.Length];
+                for (int i = 0; i < off.Length; i++) off[i] = !on[i];
+                lined = RM_FieldKernel.BodiesOver(off, w, h, quietHole);
+                for (int i = 0; i < lined.Length; i++) lined[i] = !lined[i];
+            }
             // Rows of joined cells, and a row that repeats the one below it only makes that rectangle taller.
             var open = new Dictionary<long, int>();             // (x0, x1) -> index of its rectangle in fill
             for (int z = 0; z < h; z++)
@@ -35,14 +44,14 @@ namespace RimMandrake.GravshipLanding
                 for (int x = 0; x < w; x++)
                 {
                     int x0 = x;
-                    while (x < w && At(on, w, h, x, z) != At(on, w, h, x, z - 1)) x++;
+                    while (x < w && At(lined, w, h, x, z) != At(lined, w, h, x, z - 1)) x++;
                     if (x > x0) { a.edges.Add(x0); a.edges.Add(z); a.edges.Add(x); a.edges.Add(z); }
                 }
             for (int x = 0; x <= w; x++)
                 for (int z = 0; z < h; z++)
                 {
                     int z0 = z;
-                    while (z < h && At(on, w, h, x, z) != At(on, w, h, x - 1, z)) z++;
+                    while (z < h && At(lined, w, h, x, z) != At(lined, w, h, x - 1, z)) z++;
                     if (z > z0) { a.edges.Add(x); a.edges.Add(z0); a.edges.Add(x); a.edges.Add(z); }
                 }
             bool[] seen = RM_FieldKernel.BodiesOver(on, w, h, 0, out a.areas);

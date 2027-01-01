@@ -252,6 +252,22 @@ namespace RimMandrake.GravshipLanding.SelfTest
                     True(border == drawn, "outline " + drawn + ", border " + border);
                 }
             });
+            t("a hole of a few cells has no outline of its own and stays out of the fill; a larger hole has its outline", () =>
+            {
+                const int w = 24, h = 12;
+                foreach (int wide in new[] { 3, 5 })                    // 9 cells and 15
+                {
+                    var on = new bool[w * h]; int cells = 0;
+                    for (int z = 1; z < h - 1; z++) for (int x = 1; x < w - 1; x++)
+                        if (!(x >= 8 && x < 8 + wide && z >= 4 && z < 7)) { on[z * w + x] = true; cells++; }
+                    AreaRects a = AreaRects.Of(on, w, h, 12);
+                    float fill = 0f; bool inside = false;
+                    for (int i = 0; i < a.fill.Count; i += 4) fill += (a.fill[i + 2] - a.fill[i]) * (a.fill[i + 3] - a.fill[i + 1]);
+                    for (int i = 0; i < a.edges.Count; i += 4) inside |= a.edges[i] >= 8 && a.edges[i + 2] <= 8 + wide && a.edges[i + 1] >= 4 && a.edges[i + 3] <= 7;
+                    True(fill == cells, "hole " + wide + " wide: the fill has " + fill + " cells, the ground " + cells);
+                    True(inside == (wide == 5), "hole " + wide + " wide: outline inside is " + inside);
+                }
+            });
             t("a map of 325 by 325 is answered for the size of the Utinni in half a second", () =>
             {
                 var rnd = new Random(5);

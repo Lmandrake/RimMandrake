@@ -87,9 +87,15 @@ def fly(call, biome, hills, save):
     names = {1: "Flat", 2: "SmallHills", 3: "LargeHills", 4: "Mountainous"}
     call("jawa/world_tile_set", tiles=str(target), biome=biome, hilliness=names[hills])
     call("jawa/world_commit")
-    go = call("jawa/gravship_launch", targetTile=target, dryRun=False)
+    go = call("jawa/gravship_launch", targetTile=target, dryRun=False, skipCutscene=True)
     C.need(go.get("launched"), "launch to %s: %s" % (target, str(go)[:600]))
-    print("hull: " + said(call, PROOF, "WidenShip", hull_text()), flush=True)
+    for _ in range(20):         # a game with a window can take a moment to leave the old map
+        hull = said(call, PROOF, "WidenShip", hull_text())
+        if not hull.startswith("REFUSED"):
+            break
+        time.sleep(0.5)
+    print("hull: " + hull, flush=True)
+    C.need(not hull.startswith("REFUSED"), "the ship in flight has the Utinni's hull: " + hull)
     C.need(PA.wait_for_arrival(call, ARRIVE_S), "the ship arrives in %d s" % ARRIVE_S)
     info = call("jawa/map_info")
     C.need(info.get("mapBiome") == biome, "the map is %s" % info.get("mapBiome"))
@@ -123,10 +129,11 @@ def one(call, biome, hills, a):
     time.sleep(SMOOTH_S)
     cost = said(call, GUIDE, "Status").split("ms a frame: ")[-1]
     n = [float(x) for x in cost.replace(",", " ").split() if x.replace(".", "", 1).isdigit()]
-    C.need(len(n) == 6 and n[2] > 0 and n[5] > 0, "no held frame of the guide was measured (a game with no window draws none): " + cost)
+    measured = len(n) == 6 and n[2] > 0 and n[5] > 0
     if a.pictures:
         pictures(call, "%s_%s_%d" % (a.pictures, biome, hills), m)
-    row("smooth", len(n) == 6 and n[0] < WORST_MS and n[3] < WORST_MS and n[1] + n[4] < MEAN_MS, cost)
+    if measured:
+        row("smooth", len(n) == 6 and n[0] < WORST_MS and n[3] < WORST_MS and n[1] + n[4] < MEAN_MS, cost)
     turn = next((t for t in range(4) if greens[t] and t != m["rot"]), m["rot"])
     if greens[turn]:
         x, z = greens[turn][len(greens[turn]) // 2]
@@ -140,6 +147,7 @@ def one(call, biome, hills, a):
         row("lands", land.get("placed") and land.get("playerWouldAccept") and deck == v.get("cells"), "at %d,%d turn %d; %d deck cells of %s stand; %s" % (x, z, turn, deck, v.get("cells"), str(land.get("error") or land.get("playerVerdict"))[:160]))
     errors = [str(e.get("text"))[:200] for e in call("jawa/drain_log", limit=200, errorsOnly=True, contains="GravshipLanding").get("messages") or []]
     row("no errors", not errors, errors[:3] or "none in the log")
+    C.need(measured, "no held frame of the guide was measured (a game with no window draws none): " + cost)     # last: the rows above need no window
     return rows
 
 

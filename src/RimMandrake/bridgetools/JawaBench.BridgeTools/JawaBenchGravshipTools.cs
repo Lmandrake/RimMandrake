@@ -552,6 +552,8 @@ namespace JawaBench.BridgeTools
                 if (!marker.Spawned && x < 0)
                     return Fail("The ship is over map " + markerMap.uniqueID + ", which already stood, and no place is chosen yet: pass x and z.");
 
+                // Before the turn: the move tool, when it is put away, turns the ship back to how it was picked up.
+                if (Find.DesignatorManager?.SelectedDesignator is Designator_MoveGravship) Find.DesignatorManager.Deselect();
                 var rotBefore = marker.GravshipRotation;
                 bool rotationChanged = false;
                 if (rot >= 0 && marker.GravshipRotation.AsInt != rot)
@@ -587,7 +589,6 @@ namespace JawaBench.BridgeTools
                     marker.Notify_Moved();
                     moved = true;
                 }
-                if (Find.DesignatorManager?.SelectedDesignator is Designator_MoveGravship) Find.DesignatorManager.Deselect();
                 var at = new { x = marker.Position.x, z = marker.Position.z, rot = marker.GravshipRotation.AsInt, mapId = markerMap.uniqueID };
 
                 if (!skipCutscene)

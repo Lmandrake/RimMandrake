@@ -21,11 +21,14 @@ namespace RimMandrake.GravshipLanding
         public FieldAnswer field;
         public AreaRects green, red;
         public Mesh greenFill, redFill;
-        public readonly Mesh[] greenLine = new Mesh[RM_LandingGuide.Widths.Length], redLine = new Mesh[RM_LandingGuide.Widths.Length];
+        public readonly Mesh[] greenCase = new Mesh[RM_LandingGuide.Widths.Length], greenLine = new Mesh[RM_LandingGuide.Widths.Length], redLine = new Mesh[RM_LandingGuide.Widths.Length];
     }
 
     public static class RM_LandingGuide
     {
+        private const int QuietHole = 12;
+        /// <summary>The dark border under the green line is this much wider than the line, so that the line reads on snow and on sand.</summary>
+        private const float CaseWider = 1.9f;
         private const float ReadMs = 4f, RereadMs = 1f, RereadPause = 2f;
         /// <summary>Widths of the outline in cells, near to far: the line keeps about three pixels at every zoom.</summary>
         internal static readonly float[] Widths = { 0.12f, 0.3f, 0.7f, 1.4f };
@@ -132,7 +135,7 @@ namespace RimMandrake.GravshipLanding
                 var red = new bool[codes.Length];
                 // Deep water stops the ship only beyond the overhang: where the hull may reach over the shore, the water is green.
                 for (int c = 0; c < red.Length; c++) red[c] = resists[c] || (lakes[c] && !a.field.cover[c]);
-                a.green = AreaRects.Of(a.field.cover, w, h);
+                a.green = AreaRects.Of(a.field.cover, w, h, QuietHole);
                 a.red = AreaRects.Of(red, w, h);
                 all[turn] = a;
             }
@@ -253,12 +256,13 @@ namespace RimMandrake.GravshipLanding
             while (k < Widths.Length - 1 && Widths[k] < 2.6f * cellsPerPixel) k++;
             if (t.greenFill == null) t.greenFill = Fill(t.green.fill.ToArray(), 0f);
             if (t.redFill == null) t.redFill = Fill(t.red.fill.ToArray(), 1f / HatchCells);
+            if (t.greenCase[k] == null) t.greenCase[k] = Fill(AreaRects.Lines(t.green.edges, Widths[k] * CaseWider), 0f);
             if (t.greenLine[k] == null) t.greenLine[k] = Fill(AreaRects.Lines(t.green.edges, Widths[k]), 0f);
             if (t.redLine[k] == null) t.redLine[k] = Fill(AreaRects.Lines(t.red.edges, Widths[k]), 0f);
             float y = AltitudeLayer.MetaOverlays.AltitudeFor() - 0.02f;      // under the ghost of the ship
             Put(t.greenFill, greenFillMat, y);
             Put(t.redFill, redFillMat, y + 0.001f);
-            Graphics.DrawMesh(t.greenLine[k], Matrix4x4.Translate(new Vector3(Widths[k] * 0.35f, y + 0.002f, -Widths[k] * 0.35f)), casingMat, 0);
+            Put(t.greenCase[k], casingMat, y + 0.002f);
             Put(t.greenLine[k], greenLineMat, y + 0.004f);
             Put(t.redLine[k], redLineMat, y + 0.003f);
         }
@@ -289,7 +293,7 @@ namespace RimMandrake.GravshipLanding
         {
             if (old == null) return;
             foreach (TurnAnswer t in old)
-                foreach (Mesh m in new[] { t.greenFill, t.redFill }.Concat(t.greenLine).Concat(t.redLine))
+                foreach (Mesh m in new[] { t.greenFill, t.redFill }.Concat(t.greenCase).Concat(t.greenLine).Concat(t.redLine))
                     if (m != null) UnityEngine.Object.Destroy(m);
         }
     }
