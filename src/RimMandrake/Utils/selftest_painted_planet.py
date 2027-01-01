@@ -113,11 +113,15 @@ def t_the_start_of_a_walk_brings_the_planet_up_to_date(t):
     mods, cfg = game(t)
     run("install", mods, cfg)
     home, text = os.path.join(mods, PP.FOLDER), raw(cfg)
-    os.remove(os.path.join(home, "Planet", "planet.txt"))
+    planet = os.path.join(home, "Planet", "planet.txt")
+    newest = raw(planet)
+    with open(planet, "w", encoding="utf-8") as f:
+        f.write("key|an-older-planet\n")     # a file that stands, with the planet of an older build
     with open(os.path.join(home, "kit.json"), "w", encoding="utf-8") as f:
         f.write("{}")                       # as an older build of main left it
+    rc, said = run("refresh", mods, cfg)
     check("the start of a walk whose list names the planet brings an older one up to date",
-          run("refresh", mods, cfg)[0] == 0 and raw(cfg) == text and os.path.isfile(os.path.join(home, "Planet", "planet.txt")))
+          rc == 0 and raw(cfg) == text and raw(planet) == newest, (rc, said, raw(planet)[:40]))
 
 
 def t_no_other_list_changes(t):

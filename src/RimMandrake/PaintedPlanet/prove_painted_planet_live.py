@@ -2,9 +2,13 @@
 """prove_painted_planet_live.py --game NAME --planet <the game's Mods/PaintedPlanet/Planet/planet.txt> [--reload]: does the debug colony that runs in this
 game stand on the painted planet? It reads every tile, land, town and asteroid of the running game and compares each with the planet of the mod.
 --reload: it also saves the game, loads that save and compares again. The caller holds the game; the save it makes is PaintedPlanetProof.
+--busy set, a restart of the game, --busy check: a newer planet must leave the towns that the player or a quest has something at. `set` (in a debug
+colony) opens the map of two towns, takes a trade request, saves PaintedPlanetBusy and writes into --planet a newer planet that drops one of the two,
+renames the other and holds no other town. `check` (in the restarted game) loads the save, reads what stayed and puts the planet file back.
 Exit: 0 the same, 1 a difference (each kind with its first tiles), 3 the game did not answer."""
 import argparse
 import collections
+import json
 import os
 import sys
 import urllib.parse
@@ -85,17 +89,113 @@ def compare(g, want):
     return ["%s: %d, the first: %s" % (k, len(v), v[:3]) for k, v in sorted(bad.items()) if v], counts
 
 
+BUSY_SAVE, WARMER = "PaintedPlanetBusy", 7.0
+
+
+def towns_of(g):
+    """{tile: row} of the towns on the ground that are not the player's."""
+    return {p["tile"]: p for p in g.places() if p.get("def") == "Settlement" and p.get("layer") == "Surface" and "Player" not in str(p.get("faction"))}
+
+
+def has_map(g, tile):
+    return g.call("jawa/world_tile_map_generate", tile=tile, dryRun=True)["wasAlreadyGenerated"]
+
+
+def warmth(g, ids):
+    return {i: float(t.line().split("|")[4]) for i, t in g.tiles(ids).items()}
+
+
+def newer(lines, towns, renamed):
+    """The planet without its towns but `renamed`, which has another name there; each tile of a town is warmer; another key."""
+    out = []
+    for line in lines:
+        f = line.split("|")
+        if f[0] == "key":
+            f[1] += "-newer"
+        elif f[0] == "tile" and int(f[1]) in towns:
+            f[5] = "%.1f" % (float(f[5]) + WARMER)
+        elif f[0] == "town":
+            if int(f[1]) != renamed:
+                continue
+            f[3] = "Renamed%20by%20the%20newer%20planet"
+        out.append("|".join(f))
+    return out
+
+
+def busy_set(g, planet, record):
+    g.call("jawa/set_game_speed", speed="Paused")       # a town's map with nobody of the player on it leaves at a tick
+    towns = towns_of(g)
+    dropped, renamed = sorted(towns)[:2]
+    for tile in (dropped, renamed):
+        g.call("jawa/world_tile_map_generate", tile=tile, _rimBridgeTimeoutMs=600000)
+    g.call("jawa/fire_quest", questDef="TradeRequest", accept=True)
+    towns = towns_of(g)
+    before = {"dropped": dropped, "renamed": renamed, "towns": {str(t): [p["name"], p["faction"]] for t, p in towns.items()},
+              "warmth": {str(t): v for t, v in warmth(g, list(towns)).items()}}
+    g.call("rimworld/save_game", saveName=BUSY_SAVE)
+    with open(planet, encoding="utf-8") as f:
+        text = f.read()
+    before["planet"] = text
+    with open(record, "w", encoding="utf-8") as f:
+        json.dump(before, f)
+    with open(planet, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(newer(text.split("\n"), set(towns), renamed)))
+    print("set: %d towns, the maps of tiles %d and %d, a trade request; restart the game, then --busy check" % (len(towns), dropped, renamed))
+    return 0
+
+
+def busy_check(g, planet, record):
+    with open(record, encoding="utf-8") as f:
+        before = json.load(f)
+    try:
+        g.call("rimworld/load_game_ready", saveName=BUSY_SAVE, timeoutMs=LOAD_S * 1000)
+        g.call("jawa/set_game_speed", speed="Paused")
+        towns, was = towns_of(g), {int(t): v for t, v in before["towns"].items()}
+        warm = warmth(g, list(was))
+        as_before = lambda t: abs(warm[t] - before["warmth"][str(t)]) <= ROUNDED[4]
+        bad = []
+        for what, tile in (("the town with a map that the newer planet drops", before["dropped"]), ("the town with a map that the newer planet renames", before["renamed"])):
+            if tile not in towns:
+                bad.append("%s is gone (tile %d)" % (what, tile))
+                continue
+            if [towns[tile]["name"], towns[tile]["faction"]] != was[tile]:
+                bad.append("%s is now %s of %s, was %s" % (what, towns[tile]["name"], towns[tile]["faction"], was[tile]))
+            if not has_map(g, tile):
+                bad.append("%s has lost its map" % what)
+            if not as_before(tile):
+                bad.append("%s has another tile under it" % what)
+        asked = set(towns) - {before["dropped"], before["renamed"]}
+        if len(asked) != 1:
+            bad.append("one town must stay for the trade request, %d stay beside the two with a map: %s" % (len(asked), sorted(asked)[:5]))
+        for tile in asked:
+            if [towns[tile]["name"], towns[tile]["faction"]] != was.get(tile) or not as_before(tile):
+                bad.append("the town of the trade request changed, or its tile (tile %d)" % tile)
+        gone = set(was) - set(towns)
+        if not gone or any(abs(warm[t] - before["warmth"][str(t)] - WARMER) > ROUNDED[4] for t in gone - {before["dropped"], before["renamed"]}):
+            bad.append("the newer planet is not on the tiles of the %d towns that went" % len(gone))
+        print("a newer planet: %s; %d towns before, %d after" % ("THE BUSY TOWNS STAY" if not bad else "NOT KEPT", len(was), len(towns)))
+        for d in bad:
+            print("  " + d)
+        return 1 if bad else 0
+    finally:
+        with open(planet, "w", encoding="utf-8", newline="\n") as f:
+            f.write(before["planet"])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--game", required=True)
     ap.add_argument("--planet", required=True)
     ap.add_argument("--reload", action="store_true")
+    ap.add_argument("--busy", choices=("set", "check"))
     a = ap.parse_args()
     want = read(a.planet)
     G.use_game(a.game)
     bad = 0
     try:
         with G.Game() as g:
+            if a.busy:
+                return {"set": busy_set, "check": busy_check}[a.busy](g, a.planet, os.path.join(G.store("rimmandrake", "painted_busy"), a.game + ".json"))
             for step in ["as it was made"] + (["saved and loaded"] if a.reload else []):
                 if step != "as it was made":
                     g.call("rimworld/save_game", saveName="PaintedPlanetProof")

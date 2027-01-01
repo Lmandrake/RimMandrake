@@ -126,9 +126,10 @@ namespace RimMandrake.PaintedPlanet
             {
                 if (__instance.grid.Surface.TilesCount != file.tiles.Count)
                     throw new InvalidOperationException("the globe has " + __instance.grid.Surface.TilesCount + " tiles, the planet " + file.tiles.Count);
-                string said = Paint(__instance, fresh);
+                HashSet<Settlement> busy = fresh ? new HashSet<Settlement>() : Busy(__instance);
+                string said = Paint(__instance, fresh, busy);
                 mark.planet = file.key;
-                said += Settle(__instance, fresh);
+                said += Settle(__instance, fresh, busy);
                 lastInfo = "planet " + file.key + (fresh ? "" : " in place of an older one") + " in " + clock.ElapsedMilliseconds + " ms" + said;
                 Log.Message(Log_ + lastInfo);
             }
@@ -139,12 +140,21 @@ namespace RimMandrake.PaintedPlanet
             }
         }
 
-        static string Paint(World world, bool fresh)
+        /// <summary>The towns that a refresh leaves as they are, for the player or a quest has something there: an open map, a trade request that
+        /// waits, or a quest that still runs and points to the town.</summary>
+        static HashSet<Settlement> Busy(World world)
+        {
+            var quested = new HashSet<WorldObject>(Find.QuestManager.QuestsListForReading.Where(q => !q.Historical)
+                .SelectMany(q => q.QuestLookTargets).Where(t => t.HasWorldObject).Select(t => t.WorldObject));
+            return new HashSet<Settlement>(world.worldObjects.Settlements.Where(s => s.HasMap || s.GetComponent<TradeRequestComp>()?.ActiveRequest == true || quested.Contains(s)));
+        }
+
+        static string Paint(World world, bool fresh, HashSet<Settlement> busy)
         {
             PlanetLayer surface = world.grid.Surface;
             // a tile on which the player or a quest has something stays as the game has it
             var kept = new HashSet<int>(fresh ? Enumerable.Empty<int>() : world.worldObjects.AllWorldObjects
-                .Where(o => o.Tile.Valid && o.Tile.Layer == surface && !(o is Settlement && o.Faction != null && !o.Faction.IsPlayer)).Select(o => o.Tile.tileId));
+                .Where(o => o.Tile.Valid && o.Tile.Layer == surface && !(o is Settlement s && s.Faction != null && !s.Faction.IsPlayer && !busy.Contains(s))).Select(o => o.Tile.tileId));
 
             world.features.features.RemoveAll(f => f.layer == surface);
             var regions = new Dictionary<int, WorldFeature>();
@@ -191,7 +201,7 @@ namespace RimMandrake.PaintedPlanet
         }
 
         /// <summary>The towns of the planet under their peoples. A people that the list does not load comes with this mod, for the map alone.</summary>
-        static string Settle(World world, bool fresh)
+        static string Settle(World world, bool fresh, HashSet<Settlement> busy)
         {
             PlanetLayer surface = world.grid.Surface;
             if (fresh && !file.world.NullOrEmpty()) world.info.name = file.world;
@@ -226,11 +236,14 @@ namespace RimMandrake.PaintedPlanet
                     s.SetFaction(f);
                     world.worldObjects.Add(s);
                 }
-                if (s.Faction != f) s.SetFaction(f);
-                s.Name = t.name;
+                if (!busy.Contains(s))
+                {
+                    if (s.Faction != f) s.SetFaction(f);
+                    s.Name = t.name;
+                }
                 stand++;
             }
-            foreach (Settlement s in have.Values) world.worldObjects.Remove(s);
+            foreach (Settlement s in have.Values.Where(s => !busy.Contains(s))) world.worldObjects.Remove(s);
             return ", " + stand + " of " + file.towns.Count + " towns";
         }
 
