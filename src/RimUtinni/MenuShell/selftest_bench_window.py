@@ -302,6 +302,14 @@ static class TestMain
 """
 
 
+def there(path):
+    """Whether a picture is on the disk, or git marks its file as left out of this clone (a slim clone holds no png)."""
+    if os.path.exists(path):
+        return True
+    r = subprocess.run(["git", "-C", os.path.dirname(os.path.abspath(__file__)), "ls-files", "-v", "--", path], capture_output=True, text=True)
+    return r.returncode == 0 and r.stdout.startswith("S ")
+
+
 def check(name, cond, detail=""):
     print("%s  %s%s" % ("ok  " if cond else "FAIL", name, "" if cond else ": %s" % (detail,)))
     if not cond:
@@ -416,7 +424,7 @@ def main():
     check("each picture is a picture of the one skin file", asked and not asked - set(textures), sorted(asked - set(textures)))
     for lamp in ("lamp", "lampLit", "lampBad", "lampOff", "buttonBad"):
         path = os.path.join(HERE, "Textures", *(textures.get(lamp) or "missing").split("/")) + ".png"
-        check("the picture %s is there" % lamp, os.path.exists(path), path)
+        check("the picture %s is there" % lamp, there(path), path)
 
     mod = code(os.path.join(HERE, "Source", "MenuShellMod.cs"))
     check("the switch ships on", re.search(r"bool benchWindow = true", mod) and re.search(r'Look\(ref benchWindow, "benchWindow", true\)', mod))

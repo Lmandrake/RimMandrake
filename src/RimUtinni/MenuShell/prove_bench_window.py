@@ -453,7 +453,10 @@ def benches(b, tag="now"):
 
 
 def screen(b, w, h):
-    b.static("Waylith.EngineWindow", "SetResolution", "%d|%d|true" % (w, h))
+    try:
+        b.static("Waylith.EngineWindow", "SetResolution", "%d|%d|true" % (w, h))
+    except b.G.GameSays:  # the other engine build that our games run: this method takes the two sizes only
+        b.static("Waylith.EngineWindow", "SetResolution", "%d|%d" % (w, h))
     time.sleep(1.5)
     b.wide, b.high = (int(b.static("UnityEngine.Screen", m)) for m in ("get_width", "get_height"))
 
