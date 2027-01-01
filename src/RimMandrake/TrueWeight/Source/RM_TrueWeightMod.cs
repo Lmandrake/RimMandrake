@@ -119,6 +119,7 @@ namespace RimMandrake.TrueWeight
             Apply(h, AccessTools.Method(calc, "CapacityLeftAfterTransfer"), typeof(Patch_RM_WeightAskLeft), "window-left", "and those that stay");
             Apply(h, AccessTools.Method(typeof(CaravanFormingUtility), "CapacityLeft"), typeof(Patch_RM_WeightAskForming), "forming", "and those that are being fetched");
             Apply(h, AccessTools.Method(typeof(JobDriver_PrepareCaravan_GatherItems), "IsUsableCarrier"), typeof(Patch_RM_WeightCarrier), "carrier", "beasts of a caravan with a wagon take its load");
+            Apply(h, AccessTools.Method(typeof(Pawn_InventoryTracker), "TransferCaravanItemsToCarrier"), typeof(Patch_RM_WeightHandOver), "hand-over", "also when their own packs are full");
             Apply(h, AccessTools.Method(way, "CostToMove", new[] { typeof(int), tile, tile, typeof(int?), typeof(bool), sb, typeof(string), typeof(bool) }), typeof(Patch_RM_WeightGround), "ground", "soft ground slows a loaded wagon");
             Apply(h, AccessTools.Method(way, "CostToMove", new[] { typeof(Caravan), tile, tile, typeof(int?) }), typeof(Patch_RM_WeightWay), "way", "for a caravan on its way");
             Apply(h, AccessTools.Method(day, "ApproxTilesPerDay", new[] { typeof(Caravan), sb }), typeof(Patch_RM_WeightWay), "way-shown", "in its speed");
@@ -247,6 +248,21 @@ namespace RimMandrake.TrueWeight
         {
             if (__result || p == null || !p.Spawned || p.Downed || !p.RaceProps.packAnimal || p.IsBurning() || p.inventory == null || p.inventory.UnloadEverything || !p.IsFormingCaravan()) return;
             if (RM_Wagons.Gathers(p) && forPawn.CanReach(p, Verse.AI.PathEndMode.Touch, Danger.Deadly)) __result = true;
+        }
+    }
+
+    /// <summary>The base game hands nothing to a beast whose pack is full, and tries again until it gives up with an error. With a wagon the goods go over whole.</summary>
+    internal static class Patch_RM_WeightHandOver
+    {
+        public static bool Prefix(Pawn_InventoryTracker __instance, Pawn_InventoryTracker carrierInventory, List<Thing> ___unpackedCaravanItems)
+        {
+            if (!MassUtility.IsOverEncumbered(carrierInventory.pawn) || !RM_Wagons.Gathers(carrierInventory.pawn)) return true;
+            foreach (Thing t in ___unpackedCaravanItems.ToList())
+            {
+                if (__instance.innerContainer.Contains(t)) __instance.innerContainer.TryTransferToContainer(t, carrierInventory.innerContainer, t.stackCount);
+                ___unpackedCaravanItems.Remove(t);
+            }
+            return false;
         }
     }
 

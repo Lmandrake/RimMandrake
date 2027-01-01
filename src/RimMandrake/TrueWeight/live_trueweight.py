@@ -169,6 +169,21 @@ def wagons(g):
         print("  caravan", spec, "|", text.split("\n")[0], "|", text.split("\n")[1][:150])
 
 
+def send(g, advance):
+    """The whole way of a player: two people load a large wagon and 400 bars (2,000 kg) for four muffalos, and go."""
+    text = g.ask("Window", "large 4 Muffalo 400 send")
+    check("the window sends them", text.startswith("sent True"), text.split("\n")[0])
+    for _ in range(12):
+        subprocess.run([*shlex.split(advance), "5000"], capture_output=True, text=True)
+        where = g.ask("Gone")
+        print("  ", where.replace("\n", " ")[:600])
+        if where.startswith("gone") or where == "nobody":
+            break
+    gone = next((x for x in where.split("\n") if x.startswith("gone")), "")
+    check("they left with everything", "400 Steel" in gone and "1 RM_WagonLarge" in gone, where[:900])
+    check("and can move it", num(gone, "usage") <= num(gone, "capacity") and num(gone, "usage") > 3400, gone)
+
+
 def crafts(g):
     n = 0
     for line in g.ask("Shuttles").split("\n"):
@@ -203,12 +218,17 @@ def rewards(g):
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--sc", required=True)
-    a.add_argument("--only", nargs="*", choices=["masses", "wagons", "crafts", "rewards"])
+    a.add_argument("--only", nargs="*", choices=["masses", "wagons", "crafts", "rewards", "send"])
+    a.add_argument("--advance", help="<command> TICKS runs the game on (HanSolo's run kit: --advance tools/advance.sh); needed for the part send")
     o = a.parse_args()
     g = Game(o.sc)
     for name, f in (("masses", masses), ("wagons", wagons), ("crafts", crafts), ("rewards", rewards)):
         if not o.only or name in o.only:
             f(g)
+    if o.advance and (not o.only or "send" in o.only):
+        send(g, o.advance)
+    log = g.ask("Errors")
+    check("no error in the log", log.startswith("0 errors"), log[:900])
     for x in faults[:40]:
         print("FAIL", x)
     print(f"{'PASS' if not faults else 'FAIL'} {passed} of {passed + len(faults)} checks")

@@ -76,11 +76,12 @@ namespace RimMandrake.TrueWeight
         private static Thing Wagon(string size) => ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(size == "large" ? "RM_WagonLarge" : "RM_WagonLight")).MakeMinified();
 
         /// <summary>"large 4 Muffalo 100": opens the game's own caravan window on the map, takes one person, four muffalos, a large wagon and 100 bars of steel,
-        /// and reads what the window says. "none" for no wagon.</summary>
+        /// and reads what the window says. "none" for no wagon. A fifth word "send" presses the window's own send: two people load and go (Gone tells how far they are).</summary>
         public static string Window(string spec)
         {
             string[] a = spec.Split(' ');
             int beasts = int.Parse(a[1]), steel = int.Parse(a[3]);
+            bool send = a.Length > 4 && a[4] == "send", sent = false;
             Map map = Find.CurrentMap;
             var mine = new List<Thing>();
             IntVec3 at = map.mapPawns.FreeColonistsSpawned.First().Position;
@@ -97,14 +98,34 @@ namespace RimMandrake.TrueWeight
                 if (w.transferables == null) typeof(Dialog_FormCaravan).GetMethod("CalculateAndRecacheTransferables", AccessTools.all).Invoke(w, null);
                 Pawn who = map.mapPawns.FreeColonistsSpawned.First();
                 var take = new HashSet<Thing>(mine) { who };
+                if (send) take.AddRange(map.mapPawns.FreeColonistsSpawned.Take(2));
                 foreach (TransferableOneWay t in w.transferables) { int n = t.ThingDef == ThingDefOf.Steel ? steel : t.things.Where(take.Contains).Sum(x => x.stackCount); t.ForceTo(Math.Min(n, t.MaxCount)); }
                 typeof(Dialog_FormCaravan).GetMethod("Notify_TransferablesChanged", AccessTools.all).Invoke(w, null);
                 float cap = w.MassCapacity, use = w.MassUsage;
                 float speed = (float)AccessTools.PropertyGetter(typeof(Dialog_FormCaravan), "TilesPerDay").Invoke(w, null);
                 string why = (string)AccessTools.Field(typeof(Dialog_FormCaravan), "cachedMassCapacityExplanation").GetValue(w), how = (string)AccessTools.Field(typeof(Dialog_FormCaravan), "cachedTilesPerDayExplanation").GetValue(w);
-                return "capacity " + N(cap) + " usage " + N(use) + " person " + N(MassUtility.Capacity(who)) + " tilesPerDay " + N(speed) + " biome " + map.Biome.defName + "\n" + why + "\n---\n" + how;
+                if (send)
+                {
+                    var near = new List<PlanetTile>();
+                    Find.WorldGrid.GetTileNeighbors(map.Tile, near);
+                    PlanetTile to = near.First(n => !Find.World.Impassable(n));
+                    AccessTools.Field(typeof(Dialog_FormCaravan), "startingTile").SetValue(w, to); AccessTools.Field(typeof(Dialog_FormCaravan), "destinationTile").SetValue(w, to);
+                    sent = (bool)AccessTools.Method(typeof(Dialog_FormCaravan), "TryFormAndSendCaravan").Invoke(w, null);
+                }
+                return (send ? "sent " + sent + " " : "") + "capacity " + N(cap) + " usage " + N(use) + " person " + N(MassUtility.Capacity(who)) + " tilesPerDay " + N(speed) + " biome " + map.Biome.defName + "\n" + why + "\n---\n" + how;
             }
-            finally { w.Close(false); foreach (Thing t in mine) if (!t.Destroyed) t.Destroy(); }
+            finally { w.Close(false); if (!sent) foreach (Thing t in mine) if (!t.Destroyed) t.Destroy(); }
+        }
+        /// <summary>Where the caravans are that were sent: still loading on a map, or on the world with their mass numbers and goods.</summary>
+        public static string Gone(string _)
+        {
+            var s = new StringBuilder();
+            foreach (Map m in Find.Maps) foreach (Verse.AI.Group.Lord l in m.lordManager.lords) if (l.LordJob is LordJob_FormAndSendCaravan j)
+                s.AppendLine("loading " + l.CurLordToil.GetType().Name + " left " + string.Join(", ", j.transferables.Where(t => t.CountToTransfer > 0).Select(t => t.CountToTransfer + " " + t.ThingDef.defName))
+                    + " | " + string.Join("; ", l.ownedPawns.Select(p => p.LabelShort + " " + p.CurJobDef?.defName + " " + N(MassUtility.InventoryMass(p)))));
+            foreach (Caravan c in Find.WorldObjects.Caravans) if (c.IsPlayerControlled)
+                s.AppendLine("gone capacity " + N(c.MassCapacity) + " usage " + N(c.MassUsage) + " pawns " + c.PawnsListForReading.Count + " goods " + string.Join(", ", CaravanInventoryUtility.AllInventoryItems(c).GroupBy(t => t.GetInnerIfMinified().def.defName).Select(g => g.Sum(t => t.stackCount) + " " + g.Key)));
+            return s.Length == 0 ? "nobody" : s.ToString();
         }
         private static Thing Put(Thing t, IntVec3 at, Map map) 
         {
@@ -137,6 +158,13 @@ namespace RimMandrake.TrueWeight
                 return s.ToString() + TilesPerDayCalculator.ApproxTilesPerDay(c);
             }
             finally { c.Destroy(); }
+        }
+
+        /// <summary>How many errors the log of this game holds, and the first lines of the last ones.</summary>
+        public static string Errors(string _)
+        {
+            List<LogMessage> l = Log.Messages.Where(m => m.type == LogMessageType.Error).ToList();
+            return l.Sum(m => m.repeats) + " errors " + string.Join(" | ", l.Skip(Math.Max(0, l.Count - 5)).Select(m => m.text.Split('\n')[0]));
         }
 
         /// <summary>Every shuttle of this game: a real one is made and asked for its hold and its room; an orbital one is then filled with room's limit and one stack more.</summary>

@@ -16,7 +16,7 @@
   <RM_Weight_SetDraft>How hard a wagon rolls on a road: {0} of its weight (a horse-sized beast moves {1} kg, wagon and load)</RM_Weight_SetDraft>
   <RM_Weight_SetDraftTip>Lower: each beast moves more. A stone road is 6.5%, a dirt road 8.5%, a field 12%, sand 25%.</RM_Weight_SetDraftTip>
   <RM_Weight_SetGround>How much soft ground slows a wagon: {0}</RM_Weight_SetGround>
-  <RM_Weight_SetGroundTip>A full wagon on sand goes at a third of its speed, because the team takes the load over in parts. 0%: every ground is a road.</RM_Weight_SetGroundTip>
+  <RM_Weight_SetGroundTip>A full wagon on sand goes at two fifths of its speed, because the team takes the load over in parts. 0%: every ground is a road.</RM_Weight_SetGroundTip>
   <RM_Weight_SetLarge>The freight wagon holds {0} kg</RM_Weight_SetLarge>
   <RM_Weight_SetLargeTip>Real freight wagons held 2.7 to 9 tons.</RM_Weight_SetLargeTip>
   <RM_Weight_SetLight>The light wagon holds {0} kg</RM_Weight_SetLight>
