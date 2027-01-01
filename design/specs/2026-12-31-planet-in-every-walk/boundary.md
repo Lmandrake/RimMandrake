@@ -43,6 +43,8 @@ We need to skip all this "preparing a walk for you" waiting. I notice Asteroids:
 - The mod stands in front of our first mod in the list. A def of a later mod wins, so a run's own biome, people or mutator is the real one.
 - A list that loads Baroque Biomes needs the mod too, for a debug colony there stands on a random planet. `LoadFolders.xml` then leaves out the world map's
   code, its shaders and its marks, which Baroque Biomes brings, and the mod puts in the planet alone.
+  Read on NomadH3 with the list of the Mind Pillar run, 2026-12-31: all tiles, 52 lands, 95 towns and 43 asteroids, in 38 ms, and the same 32 errors in the
+  log as without the planet. On 5 coast tiles Baroque Biomes adds its own mark `RM_SeaCoast`, so the live proof says NOT THE SAME there and names them.
 - The mod is kept by the hash of the files that it is made of. With nothing new on main a start builds nothing and copies nothing.
 - In a debug game the mod sets the size of the globe (coverage 1, 7 subdivisions, 21,872 tiles), then writes each tile, road, river, landmark, name,
   town and asteroid before the game counts its paths.
