@@ -1,49 +1,44 @@
 #!/usr/bin/env python3
-"""flyer_size_census.py - does each flyer's flight picture follow its life stage's size, or another stage's?
+"""flyer_size_census.py - is each flyer about as large in the air as on the ground?
 
-Found by RIMMANDRAKE_REDRAW_SKINFLAP_FLUTTER_BUTTERFLY_NOT_SAME_PICTURE. RimWorld 1.6 (AnimationDefGenerator_Flying)
-sizes the flight frames of EVERY life stage from lifeStages.First() (the baby) when flyingAnimationInheritColors is
-false and flyingAnimationDrawSizeIsMultiplier is true; when InheritColors is true it caches the animation by
-bodyGraphicData.color, so a later stage with an earlier stage's colour gets that stage's size. Either way a flyer whose
-stages grow flies at its baby's or juvenile's size (the Skinflap adult: 0.8 on the ground, 0.5 in the air).
+The engine draws a flight frame on the mesh of the pawn's own life stage (PawnRenderNode_AnimalPart.MeshSetFor: the
+stage's ground drawSize) and then scales it by the frame's drawSize (PawnRenderNodeWorker.ScaleFor, the same in 1.6 and
+1.7). So, whatever the flag says:
 
-The rule read here is the def's own, independent of the art: with the size as a multiplier, each stage's flight size
-must be its own bodyGraphicData drawSize times the multiplier. The engine's size is computed by
-selftest_skinflap_flutter.flight_sizes, written out from the decompile. A flyer with an absolute size
-(IsMultiplier false) chose one flight size for every stage on purpose and is not judged here.
+    squares in the air = the stage's ground drawSize x the drawSize that AnimationDefGenerator_Flying gives the frame
 
-A stage's female graphic is judged too: the engine caches male and female animations in one colour cache unless a
-female frame prefix is set, so a female whose colour matches another stage's flies at that stage's size.
+and that frame size is flyingAnimationDrawSize, times the stage's (or the first stage's) drawSize AGAIN when
+flyingAnimationDrawSizeIsMultiplier is true. A plain number with the flag false is therefore already "times the stage's
+size", as the game's own birds use it (Duck 1.7, Vulture 1.5), and the soorrak was seen to fly at it: 4.5 squares
+x 1.6 = 7.2. Found on 2027-01-01, by RIMMANDRAKE_BEASTS_THAT_GREW_GET_SHARPER_PICTURES_LARGER: our defs took the plain number
+for squares and the flag for a plain factor, so an adult tibidee of 11 squares flew at 93.
 
-Exit 0 = every multiplier flyer in src/ follows its stages, 1 = a flyer does not (listed), 2 = a def could not be
-read (UNMEASURED, named). --except-held prints a flyer of a mod on the owner's hold list (mod_owner_hold.json) as
-HELD and does not judge it: work on a held mod waits for its hold to lift.
+Judged for each life stage and each sex: squares in the air / squares on the ground, which must lie in LOW..HIGH (open
+wings may reach further than the standing body; the game's own birds lie between 1.25 and 2.1).
+
+Exit 0 = every flyer in src/ passes, 1 = a flyer does not (listed), 2 = a def could not be read (UNMEASURED, named).
+--except-held prints a flyer of a mod on the owner's hold list as HELD and does not judge it.
+Checked by selftest_flyer_size_census.py.
 
     python3 src/RimMandrake/Utils/art/flyer_size_census.py [--except-held]
 """
 from __future__ import annotations
 
-import json
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
-
-_SETTINGS_MODULE = str(Path(__file__).resolve().parents[2] / "rimflow")
-if _SETTINGS_MODULE not in sys.path:
-    sys.path.insert(0, _SETTINGS_MODULE)
-from settings_source import settings_path  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 sys.path.insert(0, str(HERE))
 import selftest_skinflap_flutter as T  # noqa: E402
 
-TOL = 0.01
+LOW, HIGH = 0.75, 2.2
 
 
-def kinds() -> list[tuple[str, Path, ET.Element]]:
+def kinds(repo: Path = REPO) -> list[tuple[str, Path, ET.Element]]:
     out = []
-    for f in sorted((REPO / "src").rglob("Defs/**/*.xml")):
+    for f in sorted((repo / "src").rglob("Defs/**/*.xml")):
         try:
             root = ET.parse(f).getroot()
         except ET.ParseError:
@@ -68,44 +63,46 @@ def mod_of(f: Path) -> str:
     return f.relative_to(REPO / "src").parts[1]
 
 
+def sizes(pk: ET.Element) -> list[tuple[str, float, float]]:
+    """(stage and sex, squares on the ground, squares in the air) for each picture of each life stage."""
+    rows = []
+    for i, (st, (male, female)) in enumerate(zip(pk.findall("lifeStages/li"), T.flight_sizes_by_sex(pk))):
+        for sex, slot, frame in (("", "bodyGraphicData", male), (" female", "femaleGraphicData", female)):
+            if st.find(slot) is not None and frame is not None:
+                ground = T.parse_size(st.findtext(slot + "/drawSize"))
+                rows.append((f"stage {i}{sex}", ground, ground * frame))
+    return rows
+
+
+def faults(rows: list[tuple[str, float, float]]) -> list[str]:
+    return [f"{who}: {air:.2f} squares in the air, {ground:.2f} on the ground"
+            for who, ground, air in rows if not LOW <= air / ground <= HIGH]
+
+
 def main(argv: list[str]) -> int:
-    except_held = "--except-held" in argv
-    held = held_mods() if except_held else {}
-    off, blind, skipped, n = [], [], [], 0
+    held = held_mods() if "--except-held" in argv else {}
+    off, blind, n = 0, 0, 0
     for d, f, pk in kinds():
-        if (pk.findtext("flyingAnimationDrawSizeIsMultiplier") or "false").strip().lower() != "true":
-            continue
         n += 1
         try:
-            base = float(pk.findtext("flyingAnimationDrawSize") or "1")
-            stages = pk.findall("lifeStages/li")
-            own = [round(T.parse_size(s.findtext("bodyGraphicData/drawSize")) * base, 4) for s in stages]
-            own_f = [round(T.parse_size(s.findtext("femaleGraphicData/drawSize")) * base, 4)
-                     if s.find("femaleGraphicData") is not None else None for s in stages]
-            both = T.flight_sizes_by_sex(pk)
-            got = [round(m, 4) for m, _ in both]
-            got_f = [round(x, 4) if x is not None else None for _, x in both]
-        except (ValueError, IndexError, AttributeError) as e:
-            blind.append(f"{d} ({f.relative_to(REPO)}): {type(e).__name__}: {e}")
+            rows = sizes(pk)
+            bad = faults(rows)
+        except (ValueError, IndexError, AttributeError, ZeroDivisionError) as e:
+            rows, bad = [], []
+            print(f"UNMEASURED {d} ({f.relative_to(REPO)}): {type(e).__name__}: {e}")
+            blind += 1
             continue
-        if not stages:
-            blind.append(f"{d} ({f.relative_to(REPO)}): no lifeStages")
-            continue
-        bad = [i for i, (a, b) in enumerate(zip(own, got)) if abs(a - b) > TOL * a]
-        bad += [i for i, (a, b) in enumerate(zip(own_f, got_f)) if a is not None and abs(a - b) > TOL * a]
-        fem = f"; female flight {got_f}, own {own_f}" if any(x is not None for x in own_f) else ""
-        line = f"{d}: flight size by stage {got}, own size by stage {own}{fem}"
-        if bad and mod_of(f) in held:
-            print(f"HELD {line} (mod {mod_of(f)} held by the owner since {held[mod_of(f)]}; not judged)")
-            skipped.append(d)
-            continue
-        print(f"{'OFF' if bad else 'ok '} {line}")
-        if bad:
-            off.append(d)
-    for b in blind:
-        print(f"UNMEASURED {b}")
-    tail = f", {len(skipped)} on held mods not judged" if except_held else ""
-    print(f"{n} flyers sized as a multiplier, {len(off)} take another stage's size, {len(blind)} unmeasured{tail}")
+        if not rows:
+            print(f"UNMEASURED {d} ({f.relative_to(REPO)}): no life stage states a picture")
+            blind += 1
+        elif mod_of(f) in held:
+            print(f"HELD {d} (mod {mod_of(f)} held by the owner since {held[mod_of(f)]}; not judged)")
+        elif bad:
+            off += 1
+            print(f"OFF {d}: " + "; ".join(bad))
+        else:
+            print(f"ok  {d}: " + "; ".join(f"{w} {a:.2f} over {g:.2f}" for w, g, a in rows))
+    print(f"{n} flyers, {off} not about their own size in the air, {blind} unmeasured")
     return 2 if blind else (1 if off else 0)
 
 

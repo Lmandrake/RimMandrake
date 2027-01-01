@@ -51,8 +51,9 @@ def measure(kind, prefix, textures):
     if not standing_tex or not prefix:
         raise ValueError("missing adult texPath or default flight prefix")
     flying_size = draw_width(txt(kind, "flyingAnimationDrawSize"), "flyingAnimationDrawSize")
-    # RimWorld 1.6 uses absolute size unless the flag scales the standing graphic's drawSize.
-    flying_unit = opaque_fraction(textures, prefix + "1")
+    # the engine draws the frame on the life stage's own mesh, and the flag multiplies by the stage once more
+    # (flyer_size_census.py)
+    flying_unit = opaque_fraction(textures, prefix + "1") * standing_size
     if txt(kind, "flyingAnimationDrawSizeIsMultiplier").lower() == "true":
         flying_unit *= standing_size
     standing_width = standing_size * opaque_fraction(textures, standing_tex)

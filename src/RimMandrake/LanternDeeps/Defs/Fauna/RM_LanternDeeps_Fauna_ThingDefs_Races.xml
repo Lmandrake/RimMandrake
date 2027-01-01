@@ -271,7 +271,7 @@
     <flyingAnimationFrameCount>4</flyingAnimationFrameCount>
     <flyingAnimationTicksPerFrame>5</flyingAnimationTicksPerFrame>
     <flyingAnimationDrawSize>1.4727</flyingAnimationDrawSize>
-    <flyingAnimationDrawSizeIsMultiplier>true</flyingAnimationDrawSizeIsMultiplier>
+    <flyingAnimationDrawSizeIsMultiplier>false</flyingAnimationDrawSizeIsMultiplier> <!-- the engine draws a flight frame on the life stage's own mesh, so the number above is already x the stage's size; true multiplies twice (flyer_size_census.py) -->
     <flyingAnimationInheritColors>false</flyingAnimationInheritColors>
     <lifeStages>
       <li>

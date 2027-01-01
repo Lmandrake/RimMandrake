@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/Utils/art/selftest_beast_pixels.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/art/beast_pixels.py",
+    "src/RimMandrake/Utils/art/selftest_beast_pixels.py",
+    "src/RimMandrake/Utils/plant_draw_layers.py",
+    "src/RimMandrake/Utils/artpipe/common.py"
+  ]
+}

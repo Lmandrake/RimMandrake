@@ -125,7 +125,7 @@
     <flyingAnimationFramePathPrefix>swanimals/Thranta/Thranta_Flying_</flyingAnimationFramePathPrefix>
     <flyingAnimationFrameCount>4</flyingAnimationFrameCount>
     <flyingAnimationTicksPerFrame>15</flyingAnimationTicksPerFrame>
-    <flyingAnimationDrawSize>4.43</flyingAnimationDrawSize>
+    <flyingAnimationDrawSize>1.11</flyingAnimationDrawSize>
     <flyingAnimationDrawSizeIsMultiplier>false</flyingAnimationDrawSizeIsMultiplier>
     <flyingAnimationInheritColors>false</flyingAnimationInheritColors>
     <lifeStages>

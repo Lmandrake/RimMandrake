@@ -194,7 +194,7 @@
     <flyingAnimationFramePathPrefix>swanimals/Shyrack/Shyrack_Flying_</flyingAnimationFramePathPrefix>
     <flyingAnimationFrameCount>4</flyingAnimationFrameCount>
     <flyingAnimationTicksPerFrame>10</flyingAnimationTicksPerFrame>
-    <flyingAnimationDrawSize>2.08</flyingAnimationDrawSize>
+    <flyingAnimationDrawSize>1.04</flyingAnimationDrawSize>
     <flyingAnimationDrawSizeIsMultiplier>false</flyingAnimationDrawSizeIsMultiplier>
     <flyingAnimationInheritColors>false</flyingAnimationInheritColors>
     <abilities>

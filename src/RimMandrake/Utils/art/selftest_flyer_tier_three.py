@@ -81,8 +81,8 @@ def one(d: str, plan: dict, idx) -> None:
     want(texroot / prefix == folder / cfg["prefix"], f"{d}: flip-book prefix {prefix!r} is the {name} set's")
     want(pk.findtext("flyingAnimationFrameCount") == str(FRAMES), f"{d}: flyingAnimationFrameCount = {FRAMES}")
     want(pk.findtext("flyingAnimationDrawSize") == "1.25"
-         and pk.findtext("flyingAnimationDrawSizeIsMultiplier") == "true",
-         f"{d}: flyingAnimationDrawSize 1.25 as a multiplier (320 frame over the 256 static)")
+         and pk.findtext("flyingAnimationDrawSizeIsMultiplier") == "false",
+         f"{d}: flyingAnimationDrawSize 1.25 (320 frame over the 256 static), the flag false: the engine multiplies by the stage itself")
     want(texroot / tex == folder / Path(tex).name, f"{d}: static {tex} lives in the set folder")
     want(G.DEF_SETS.get(d) == [name], f"{d}: flyer_gate.DEF_SETS maps it to [{name!r}]")
     row = plan.get(d) or {}

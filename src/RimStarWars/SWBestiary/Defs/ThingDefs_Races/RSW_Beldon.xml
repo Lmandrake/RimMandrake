@@ -189,7 +189,7 @@
     <flyingAnimationFramePathPrefixFemale>swanimals/Beldon/BeldonC_Flying_</flyingAnimationFramePathPrefixFemale>
     <flyingAnimationFrameCount>3</flyingAnimationFrameCount>
     <flyingAnimationTicksPerFrame>20</flyingAnimationTicksPerFrame>
-    <flyingAnimationDrawSize>4.00</flyingAnimationDrawSize>
+    <flyingAnimationDrawSize>1.0</flyingAnimationDrawSize>
     <flyingAnimationDrawSizeIsMultiplier>false</flyingAnimationDrawSizeIsMultiplier>
     <flyingAnimationInheritColors>false</flyingAnimationInheritColors>
     <lifeStages>

@@ -37,6 +37,9 @@ The code for this rule is `common.canvas_for_cells` in `src/RimMandrake/Utils/ar
 (`ART_PAINTERLY_RESTORATION_1`, 2026-09-14). The same ruling allows high resolution "as long as the user will actually
 see the resolution".
 
+After any change of a creature's size, run `python3 src/RimMandrake/Utils/art/beast_pixels.py <defName>...`: it prints the pixels for
+each square of every picture of the beast (swimming and flying included) against this rule. With no name it lists every short one.
+
 - `fill_queue.py` only WARNS when a row's canvas is larger than the rule. The tool files the job anyway. State the reason in
   the row's `oversize_reason`.
 - A row with no `drawsize` field and no measured def reads as 1.0 cell, so the rule gives 256. Put the real `drawsize`

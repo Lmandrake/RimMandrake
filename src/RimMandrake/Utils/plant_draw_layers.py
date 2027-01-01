@@ -294,6 +294,9 @@ class Patcher:
         self.touched = []           # (file, class, xpath) that changed a watched field
 
     def _sel(self, xp):
+        # The game selects from the document, so "Defs/X" and "/Defs/X" are one path to it. lxml takes a relative path
+        # from the root element, where "Defs/X" finds nothing and the patch would be passed over without a word.
+        xp = "|".join(p if p.startswith(("/", "(")) else "/" + p for p in (q.strip() for q in (xp or "").split("|")))
         try:
             r = self.tree.xpath(xp)
         except (LX.XPathError, LX.XPathEvalError, TypeError):

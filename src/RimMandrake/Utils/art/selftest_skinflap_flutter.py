@@ -15,6 +15,8 @@ Offline, read-only, no game. Checks:
          lifeStages.First() (the baby) when the size is a multiplier;
        - otherwise: per life stage, but the animation is cached by bodyGraphicData.color, so a later stage with the
          same colour reuses the first stage's animation and its size.
+     The renderer draws that frame on the life stage's own mesh, so the squares in the air are this size times the
+     stage's ground drawSize (flyer_size_census.py).
   2. motion: in every facing, each flight frame differs from its neighbour (the loop's last frame against its first
      included) over at least half of the drawn body (the union of both frames' pixels with alpha > 128).
   3. form: the def's frame count of PNGs exists per facing; each frame is square, and no drawn pixel touches the
@@ -118,7 +120,8 @@ def size_rows(pk: ET.Element) -> list[tuple[int, float, float]]:
     """(stage, ground texels per cell, flight texels per cell) per life stage."""
     prefix = pk.findtext("flyingAnimationFramePathPrefix")
     rows = []
-    for i, (st, fly) in enumerate(zip(pk.findall("lifeStages/li"), flight_sizes(pk))):
+    for i, (st, frame) in enumerate(zip(pk.findall("lifeStages/li"), flight_sizes(pk))):
+        fly = frame * parse_size(st.findtext("bodyGraphicData/drawSize"))      # drawn on the stage's own mesh
         tex = st.findtext("bodyGraphicData/texPath")
         static_w = Image.open(TEXROOT / f"{tex}_east.png").width
         frame_w = Image.open(TEXROOT / f"{prefix}1_east.png").width
@@ -164,24 +167,16 @@ def edge_clear(f: np.ndarray) -> bool:
 
 def planted(pk: ET.Element, frames: list[np.ndarray]) -> None:
     """Each planted fault must make its check red, or the check cannot see."""
-    p = copy.deepcopy(pk)
-    for tag in ("flyingAnimationInheritColors",):
-        e = p.find(tag)
-        if e is not None:
-            e.text = "false"
-    for st in p.findall("lifeStages/li"):
-        c = st.find("bodyGraphicData/color")
-        if c is not None:
-            st.find("bodyGraphicData").remove(c)
-    want(not size_ok(p)[0], "planted: inherit colours off (sizes from the first life stage) is red")
-    p = copy.deepcopy(pk)
-    for st in p.findall("lifeStages/li"):
-        g = st.find("bodyGraphicData")
-        c = g.find("color")
-        if c is None:
-            c = ET.SubElement(g, "color")
-        c.text = "(255,255,255)"
-    want(not size_ok(p)[0], "planted: equal life-stage colours (the engine's colour cache) is red")
+    for flag, colours, what in (("true", "false", "the flag on, so the stage's size counts twice (sizes from the first life stage)"),
+                                ("true", "true", "the flag on with equal life-stage colours (the engine's colour cache)")):
+        p = copy.deepcopy(pk)
+        p.find("flyingAnimationDrawSizeIsMultiplier").text = flag
+        p.find("flyingAnimationInheritColors").text = colours
+        for st in p.findall("lifeStages/li"):
+            g = st.find("bodyGraphicData")
+            if g.find("color") is not None:
+                g.remove(g.find("color"))
+        want(not size_ok(p)[0], f"planted: {what} is red")
     want(not motion_ok([frames[0]] * len(frames))[0], "planted: a loop of one repeated frame is red")
     edges = []
     for k in range(len(frames)):

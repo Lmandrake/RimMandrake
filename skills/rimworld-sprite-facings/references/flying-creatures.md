@@ -48,8 +48,8 @@ was not on Archmagi on 2026-11-23. Otherwise derive the same facts from the inst
 
 - Sparrow (Odyssey) is the cleanest from-scratch template.
 - Chicken/Duck/Goose (Core) are the references for an existing grounded animal that becomes a flier.
-- `flyingAnimationDrawSizeIsMultiplier` scales the flying sprite relative to the grounded one. Most vanilla fliers read
-  bigger mid-flight. The size is timing/scale tuning, not art.
+- `flyingAnimationDrawSize` is a factor on the grounded size; leave `flyingAnimationDrawSizeIsMultiplier` false, or the
+  stage's size counts twice (`src/RimMandrake/Utils/art/flyer_size_census.py`). Most vanilla fliers read bigger mid-flight. The size is timing/scale tuning, not art.
 
 🔴 **Standing rule for every flier's flip-book, both at rest and in the air** (the user, verbatim, 2026-09-25, as the user watched
 FireHawk's shipped v1 art live): **wings move, the body does not, unless a specific creature has an explicit, unusual
