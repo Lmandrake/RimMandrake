@@ -1,0 +1,1 @@
+When several concept pictures of one subject must be DIFFERENT ideas, ask the picture judge in each round whether the ideas can be told apart. Redraws that only repaired each picture against one shared brief made three ideas of the light-eater look like one (judge: 'Barely', 2027-01-01), and two of them were drawn again.
