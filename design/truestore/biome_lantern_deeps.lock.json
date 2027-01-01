@@ -25,6 +25,12 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_PASS.md"
    ]
+  },
+  {
+   "at": "2027-01-01T09:23:49Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_PASS.md"
+   ]
   }
  ],
  "statements": [
@@ -998,8 +1004,8 @@
      "file": "/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_PASS.md",
      "text": [
       "**The world.** The minds under one mountain range are joined below the caves. So a crew's standing travels between",
-      "mouths on neighbouring tiles: a taker in one cave walks in the dark in the next, and a friend is met at a mouth",
-      "they have never entered by a suit they have never seen. This is the Deeps' fact about the world, as the hub is the",
+      "mouths on neighbouring tiles: a taker in one cave walks in the dark in the next, and a friend finds the light",
+      "leaning toward them at a mouth they have never entered. The suit of that cave is still a stranger to them (his card of Jan 1 2027). This is the Deeps' fact about the world, as the hub is the",
       "Rust Cathedral's. It waits for the last step."
      ]
     },
@@ -1037,7 +1043,7 @@
       "| **The Unmined** | A cave that no miner found. Every vein whole, every geode sealed, a natural mouth. | What the minds are like unhurt. The one place where the trade in light works at full size. If the minds ever ask the crew for something, they ask here. |",
       "| **The First Shaft** | The oldest and greatest mine, worked to the end. Every heart cut out. One Lantern left, by the first meadow. | What robbery leaves when it is finished: the most scrap, the most grey stone, the most hunters, no safe light and nobody to know. It is where the first miners' own record belongs. |",
       "| **The Survey** | A worked cave where the Empire has set floodlights on a living line and begun to cut. | The Empire knows. A crew can strip what the survey left, or put the lights out. |",
-      "| **Orun-Ghal's home** | The geode of the one mind that walks up and greets. | The friend. See the question about him. |"
+      "| **Orun-Ghal's home** | The geode of the one mind that walks up and greets. | The friend. Every other cave has another suit (his card of Jan 1 2027). |"
      ]
     }
    }
@@ -1054,7 +1060,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the design of 2027-01-01; he has not read it): the giant that eats light wants the light itself, and people are nothing to it. It is one long black mass in folds, with no head and no eyes, and the light that it ate moves through it in dull violet bands. The blue stone and the Lanterns go dark before it comes. Without a light near it, it goes slack and a way past it opens; a lamp that is left in a side tunnel draws it off until the lamp is empty. Blue stone that it drank dark shines again later. A sealed geode is safe from it, and the mind of an open one starves while it lies there. [DEEPGIANT:19-20] [DEEPGIANT:31-36] [DEEPGIANT:40-41] [DEEPGIANT:49-54] [DEEPGIANT:64-74]",
+   "statement": "PROPOSED (the design of 2027-01-01; he has not read it): the giant that eats light wants the light itself, and people are nothing to it. It is one long black mass in folds, with no head and no eyes, and the light that it ate moves through it in dull violet bands. The blue stone and the Lanterns go dark before it comes. Without a light near it, it goes slack and a way past it opens; a lamp that is left in a side tunnel draws it off until the lamp is empty. Blue stone that it drank dark shines again later. A sealed geode is safe from it, and the mind of an open one starves while it lies there. [DEEPGIANT:19-20] [DEEPGIANT:31-36] [DEEPGIANT:40-41] [DEEPGIANT:49-54] [DEEPGIANT:67-77]",
    "sources": {
     "DEEPGIANT:19-20": {
      "file": "/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_GIANT.md",
@@ -1092,7 +1098,7 @@
       "- **Go round.** The long way is always there, and it is longer and worse. That is his answer of Nov 10 2026: \"find another route\"."
      ]
     },
-    "DEEPGIANT:64-74": {
+    "DEEPGIANT:67-77": {
      "file": "/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_GIANT.md",
      "text": [
       "- **Blue stone.** What the giant lies on is drunk dark and is not broken. It shines again in about a day [guess], for as long as its",
