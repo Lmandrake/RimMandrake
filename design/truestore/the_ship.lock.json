@@ -266,9 +266,9 @@
    }
   },
   {
-   "statement": "BUILT: the ship is 92 cells by 86: a ring of deck, a hub in the middle and one spoke that joins them. Its deck is 3,275 cells. The ring closes in 2,527 cells of open ground, almost all of it one court, and the largest clear square in the court is 18 by 18. [RESTO:62-66] [CANON:112]",
+   "statement": "BUILT: the ship is 92 cells by 86: a ring of deck, a hub in the middle and one spoke that joins them. Its deck is 3,275 cells. The ring closes in 2,527 cells of open ground, almost all of it one court, and the largest clear square in the court is 18 by 18. [RESTO:63-67] [CANON:112]",
    "sources": {
-    "RESTO:62-66": {
+    "RESTO:63-67": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md",
      "text": [
       "From `mockups/ship_outline.txt`, the footprint of the ship as built (92 by 86 cells):",
@@ -287,9 +287,9 @@
    }
   },
   {
-   "statement": "PROPOSED: the court is read as three bays: north 788 cells, south 787, east 445. [RESTO:65-66]",
+   "statement": "PROPOSED: the court is read as three bays: north 788 cells, south 787, east 445. [RESTO:66-67]",
    "sources": {
-    "RESTO:65-66": {
+    "RESTO:66-67": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md",
      "text": [
       "- The court inside the ring is 2,527 cells of open ground. The spoke and the hub cut it into three bays: north",
@@ -665,12 +665,12 @@
    }
   },
   {
-   "statement": "Defunct or weak Rakatan machines are found in the game and added to the ship as \"a form of sacred loot\". \"The ship LOVES these\". [OLDLEDGER:8527]",
+   "statement": "Ancient Rakatan machines and batteries, \"Defunct, weakly functional, or semi-functional\", are found in the game and added to the ship \"as a form of sacred loot\". The batteries \"slowly lose capacity over millenia yet still work\", and refurbished they \"exceed modern technology even in a still kludged manner\". \"The ship LOVES these\", and as it learns to heal itself, \"so too will they become better over time\". (2026-09-15) [HISWORDS:1182]",
    "sources": {
-    "OLDLEDGER:8527": {
-     "file": "infrastructure/state/ledger/events.jsonl",
+    "HISWORDS:1182": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RAKATAN_ARCHOTECH_MACHINES_1\",\"title\":\"Design session with the owner: extend Wrecked Machines into the core Rakatan tech trait - robust, survives, degrades gracefully; mobile structures included; archotech officially reinterpreted as Rakatan Ancient technology, found as sacred loot the ship loves and heals over time\",\"kind\":\"task\",\"target\":\"v1\",\"needs\":\"owner\",\"for\":\"BENCH\",\"ownerSaid\":\"Add a task after this one extending Wrecked Machines. It becomes a core Rakatan tech trait: it's ROBUST. It SURVIVES. It degrades gracefully whenever possible. Their ships are ancient and still somewhat functional. Their batteries just slowly lose capacity over millenia yet still work. And if we could refurbish them, they would exceed modern technology even in a still kludged manner. The existing mod is about repairing big machines in place, and that's excellent. Hopefully we can structure it to actually have you study the MACHINE itself as part of the research. I would now formally like to add that other mobile structures should also be included into the mod. The famous Rimworld archotech battery can now be explained. Defunct, weakly functional, or semi-functional versions will be found in the game and added to the ship by the player as a form of sacred loot. The ship LOVES these, and as it slowly gains the ability to auto-heal itself, so too will they become better over time. Archotech in the game now officially means Rakatan Ancient technology. So cool.\",\"ts\":\"2026-09-15T12:00:48Z\"}"
+      "{\"id\": \"ledger:events:2026-09-15T12:00:48Z@8527:ownerSaid\", \"at\": \"2026-09-15T12:00:48Z\", \"kind\": \"ledger\", \"words\": \"Add a task after this one extending Wrecked Machines. It becomes a core Rakatan tech trait: it's ROBUST. It SURVIVES. It degrades gracefully whenever possible. Their ships are ancient and still somewhat functional. Their batteries just slowly lose capacity over millenia yet still work. And if we could refurbish them, they would exceed modern technology even in a still kludged manner. The existing mod is about repairing big machines in place, and that's excellent. Hopefully we can structure it to actually have you study the MACHINE itself as part of the research. I would now formally like to add that other mobile structures should also be included into the mod. The famous Rimworld archotech battery can now be explained. Defunct, weakly functional, or semi-functional versions will be found in the game and added to the ship by the player as a form of sacred loot. The ship LOVES these, and as it slowly gains the ability to auto-heal itself, so too will they become better over time. Archotech in the game now officially means Rakatan Ancient technology. So cool.\", \"subjects\": [\"technology_and_arms\", \"deep_history\", \"the_ship\"], \"about\": \"Rakatan machines are robust and survive; archotech means ancient Rakatan technology\", \"ticket\": \"RAKATAN_ARCHOTECH_MACHINES_1\"}"
      ]
     }
    }
@@ -1267,12 +1267,12 @@
    }
   },
   {
-   "statement": "Emitters, and the ancient Great Things of the ship, run on Power Cubes: \"there is a second economy then of how many you have and what needs what.\" A cube is \"like Vanometric generators but much more powerful and specially adapted for Rakatan tech\"; cubes \"do not produce electricity\", and no text explains what they produce (`the_ship.md`, \"Its metal and the emitters\"). (Card of 2026-12-26) [ANSWERS:38] [HISWORDS:4489]",
+   "statement": "The emitters run on Power Cubes, and so do three ancient Great Things of the ship, the Shaping, the Silver Cast and the Heavy Hour: \"there is a second economy then of how many you have and what needs what.\" Cubes may later \"power the massive Rakatan devices\"; that the Stasis Room, the mast, the star drive and the Sinking need them is a guess of an agent. A cube is \"like Vanometric generators but much more powerful and specially adapted for Rakatan tech\"; cubes \"do not produce electricity\", and no text explains what they produce (`the_ship.md`, \"Its metal and the emitters\"). (Card of 2026-12-26, and his words of 2026-12-29) [HISWORDS:4386] [HISWORDS:4489]",
    "sources": {
-    "ANSWERS:38": {
-     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+    "HISWORDS:4386": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "15. **What do the Shaping, the Silver Cast and the Heavy Hour run on?** (He passed over a pause in the healing, a special part for each, and electricity from the ship.) \"I like this. They run off the Power Cubes (see Rakatan Tech) that supply the emitters, and yes there is a second economy then of how many you have and what needs what.\""
+      "{\"id\": \"toolu_01Gap1EhJWsEtvJD3TyDZxQi#1\", \"at\": \"2026-12-27T04:47:30Z\", \"kind\": \"card\", \"words\": \"I like this. They run off the Power Cubes (see Rakatan Tech) that supply the emitters, and yes there is a second economy then of how many you have and what needs what.\", \"subjects\": [\"the_ship\", \"technology_and_arms\"], \"about\": \"the Shaping, the Silver Cast and the Heavy Hour run on the Power Cubes that supply the emitters\", \"question\": \"Rewritten in Binding. An emitter is an ancient machine you find in ruins, restore and install in the ship. Each one heals the ancient metal hull within some squares of it. The three ancient machines you just kept are the wall-moving Shaping, the silver-dome Silver Cast and the triple-weight Heavy Hour. Each must run on something, and what it runs on is what the player pays for each use.  What does the player pay?\", \"options\": [[\"The emitters stop healing meanwhile (Recommended)\", \"Why: the emitters power it, so while it runs the hull is not mended and the ship's lamps go dim. You get a hard choice in battle: use it, or keep healing. You pay: none of the three works until your first emitter is restored.\"], [\"A special part, one for each machine\", \"Why: you find that part in a ruin with the machine, so it can work early, before any emitter. You pay: three separate treasure hunts, and three different rules to learn.\"], [\"Electricity from the ship's generators\", \"Why: it plugs in like a lamp or a workbench, with nothing new to learn. You pay: more generators and fuel, and an ancient machine feels no different from a modern one.\"]]}"
      ]
     },
     "HISWORDS:4489": {
