@@ -445,6 +445,24 @@ def t_a_dry_run_writes_nothing():
                 "%s --dry-run refuses by name (rc %s; %s)" % (" ".join(args[:2]), rc, (err or out).strip()[-200:]))
 
 
+def t_an_open_with_a_mark_and_no_line_is_refused():
+    """A mark word alone is no job. Measured 2026-12-31: `direct open mine` filed RIMMANDRAKE_DO_MINE_2, a line titled
+    "mine" that names no work and that nobody can do or close on evidence."""
+    with tempfile.TemporaryDirectory(prefix="direct_bare_mark_") as td:
+        os.makedirs(os.path.join(td, "items"))
+        with open(os.path.join(td, "events.jsonl"), "w") as f:
+            f.write(json.dumps(filed("RIMMANDRAKE_FIX_PLAIN_BUG_THE_LANE_OWNS", kind="direct")) + "\n")
+        before = len(world(td)[0])
+        for args in (("direct", "open", "mine"), ("direct", "open", "open"), ("direct", "open", "mine", " ")):
+            rc, out, err = cli(td, *args)
+            n = len(world(td)[0])
+            chk(lambda: rc != 0 and n == before and "needs its one line" in (out + err),
+                "%r files nothing and asks for the line (rc %s, %d -> %d)" % (args, rc, before, n))
+        rc, out, err = cli(td, "direct", "open", "mine the ore vein")
+        chk(lambda: rc == 0 and world(td)[0][-1].get("title") == "mine the ore vein",
+            "a quoted line that begins with a mark word is a job (rc %s)" % rc)
+
+
 def main():
     tests = (
         t_the_fold_carries_the_mark,
@@ -454,6 +472,7 @@ def main():
         t_the_read_ask_reads_only_code_and_never_reads_could_not_look_as_clear,
         t_a_later_read_of_the_current_content_clears_an_earlier_commit_and_the_other_machines_read_counts,
         t_a_dry_run_writes_nothing,
+        t_an_open_with_a_mark_and_no_line_is_refused,
     )   # named in main(), so boundary_check.py ties each promise of the page to its test
     for t in tests:
         try:

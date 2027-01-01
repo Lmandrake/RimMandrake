@@ -5520,7 +5520,7 @@ def cmd_direct(args, seat):
             "REPAIR: run it without --dry-run when you mean it" % verb)
     if verb == "open":
         mark = "mine"
-        if len(words) > 1 and words[0].lower() in model.DIRECT_MARKS:
+        if words and words[0].lower() in model.DIRECT_MARKS:
             mark = words.pop(0).lower()
         line = " ".join(words).strip()
         if not line:
