@@ -93,9 +93,10 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - A crew gains its pleasure "by helping the free droids that have become its favored pets." [SAID:1630] One of the clan's own droids asks for that help: it "says it heard another one calling" (his card of 2026-12-27; the words are the card's). [HISWORDS:4438]
 - An Imperial survey lands beside it and drills where the clan plants three stakes: scrap under dead rust, power under a glowing line in the floor. If it finds power, the Empire stays (his card of 2026-12-27; `the_story.md`). [HISWORDS:4437]
 - Its great boon is gravity technology: "associate this ultra-powerful GravTech as something only the Rust Cathedral can grant as a boon". It is the weapon technology of the Rakata, not the terraforming technology that the ship holds by nature (his words of 2026-09-01). [HISWORDS:646]
-- When it speaks, its voice is bizarre: "a god mind that was incomplete and has slowly faded and compressed", in "bursts of deeply profound communication in semi lucid series as it slips in and out of clarity." His own example is the measure for every line of it: "A thousand times they have asked what, and now, and now, at last, someone asks where instead. Could it be that the tiny ones may finally aid me? [...] Hateful flesh! Invaders of our sacred... promise... the great work... how far we have... how long..." [CANON:1937-1953]
+- When it speaks, its voice is bizarre: "a god mind that was incomplete and has slowly faded and compressed", in "bursts of deeply profound communication in semi lucid series as it slips in and out of clarity." His own example is the measure for every line of it: "A thousand times they have asked what, and now, and now, at last, someone asks where instead. Could it be that the tiny ones may finally aid me? [...] Hateful flesh! Invaders of our sacred... promise... the great work... how far we have... how long..." [CANON:1942-1958]
 - The Junkers do not know that the Cathedral is alive. That is known only late in the game. [FWORDS:228-229]
 - When the Cathedral falls, the planet becomes a war zone in every way at once: "the mechanoids go all out hostile, plus all of the above", which means harsher raids, factions that turn hostile, and a harsher storyteller (his words of 2026-09-13). [HISWORDS:1134]
+- The way down to Archon starts at the center of the city, on the one tile of the great mount: "one cool special map at the center of the cathedral". Strong mechanoids defend it. They "never really end as you try to go down (though there actually is an end of course)", and they "only step aside when it is time". Sealed hatches also prevent entrance, and observers from the Free Droids stand there (2026-12-31). [SAID:3750]
 
 ## What a crew takes away
 
@@ -118,6 +119,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - The shrines face the hub. They show the faith of the droids, and no text says what the droids believe. [ANSWERS2:15] [SECOND:282-289]
 - The more whole a building is, the more it matters and the more it costs to touch. Rusted iron is the bulk and is always free. What is lit, swept and bright is kept by something. [SECOND:46-54]
 - PROPOSED (the third design pass of 2026-12-23, made on his wish for "YET MORE content"): the pool of places that is dealt across the tiles, so that no two landings show the same things. [HISWORDS:4017] [THIRD:7-10]
+- The rest of the city, outside the special map at its center, is "relatively unconstrained so the player isn't disappointed" (his words of 2026-12-31). [SAID:3750]
 
 ## Keys
 

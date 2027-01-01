@@ -1252,9 +1252,9 @@
    }
   },
   {
-   "statement": "When it speaks, its voice is bizarre: \"a god mind that was incomplete and has slowly faded and compressed\", in \"bursts of deeply profound communication in semi lucid series as it slips in and out of clarity.\" His own example is the measure for every line of it: \"A thousand times they have asked what, and now, and now, at last, someone asks where instead. Could it be that the tiny ones may finally aid me? [...] Hateful flesh! Invaders of our sacred... promise... the great work... how far we have... how long...\" [CANON:1937-1953]",
+   "statement": "When it speaks, its voice is bizarre: \"a god mind that was incomplete and has slowly faded and compressed\", in \"bursts of deeply profound communication in semi lucid series as it slips in and out of clarity.\" His own example is the measure for every line of it: \"A thousand times they have asked what, and now, and now, at last, someone asks where instead. Could it be that the tiny ones may finally aid me? [...] Hateful flesh! Invaders of our sacred... promise... the great work... how far we have... how long...\" [CANON:1942-1958]",
    "sources": {
-    "CANON:1937-1953": {
+    "CANON:1942-1958": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-11, verbatim: \"The cathedral voice should be bizarre.",
@@ -1297,6 +1297,17 @@
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/CATHEDRAL_EXPOSURE_COMPLETION_1.md:16.w1\", \"at\": \"2026-09-13T20:00:00Z\", \"kind\": \"concept\", \"words\": \"And the mechanoids go all out hostile, plus all of the above\", \"subjects\": [\"biome_rust_cathedral\", \"technology_and_arms\"], \"about\": \"the mechanoids go all out hostile, plus all the rest\", \"context\": \"He was ruling on how the planet becomes a warzone when the Cathedral falls: harsher raids, factions turning hostile and a harsher storyteller, all of them.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The way down to Archon starts at the center of the city, on the one tile of the great mount: \"one cool special map at the center of the cathedral\". Strong mechanoids defend it. They \"never really end as you try to go down (though there actually is an end of course)\", and they \"only step aside when it is time\". Sealed hatches also prevent entrance, and observers from the Free Droids stand there (2026-12-31). [SAID:3750]",
+   "sources": {
+    "SAID:3750": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2027-01-01T04:03:02Z\", \"eid\": \"S20270101T040302Z-0866\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20270101T040302Z-0866\", \"session\": \"83675d60-78c8-428f-ac68-f3d00b19083d\", \"source\": \"typed\", \"words\": \"I accept the potential for one cool special map at the center of the cathedral. That has strong mechanoids defending it. That never really end as you try to go down (though there actually is an end of course) They will only step aside when it is time. But there are also sealed hatches preventing entrance too. Plusnobservers from the free droids. But the rest of the place should be relatively unconstrained so the player isn't disappointed.\"}"
      ]
     }
    }
@@ -1516,6 +1527,17 @@
       "borehulk. This pass adds to it and changes none of it. The pictures are in `mockups/`. Look at these first:",
       "",
       "1. `mockups/twelve_landings.png`: twelve tiles from one deal. No two show the same things."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The rest of the city, outside the special map at its center, is \"relatively unconstrained so the player isn't disappointed\" (his words of 2026-12-31). [SAID:3750]",
+   "sources": {
+    "SAID:3750": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2027-01-01T04:03:02Z\", \"eid\": \"S20270101T040302Z-0866\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20270101T040302Z-0866\", \"session\": \"83675d60-78c8-428f-ac68-f3d00b19083d\", \"source\": \"typed\", \"words\": \"I accept the potential for one cool special map at the center of the cathedral. That has strong mechanoids defending it. That never really end as you try to go down (though there actually is an end of course) They will only step aside when it is time. But there are also sealed hatches preventing entrance too. Plusnobservers from the free droids. But the rest of the place should be relatively unconstrained so the player isn't disappointed.\"}"
      ]
     }
    }
