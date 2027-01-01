@@ -97,6 +97,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - The Junkers do not know that the Cathedral is alive. That is known only late in the game. [FWORDS:228-229]
 - When the Cathedral falls, the planet becomes a war zone in every way at once: "the mechanoids go all out hostile, plus all of the above", which means harsher raids, factions that turn hostile, and a harsher storyteller (his words of 2026-09-13). [HISWORDS:1134]
 - The way down to Archon starts at the center of the city, on the one tile of the great mount: "one cool special map at the center of the cathedral". Strong mechanoids defend it. They "never really end as you try to go down (though there actually is an end of course)", and they "only step aside when it is time". Sealed hatches also prevent entrance, and observers from the Free Droids stand there (2026-12-31). [SAID:3750]
+- The Empire has never messed with the Rust Cathedral because the place looks "thoroughly looted already with pointless sentries defending nothing at all": to take it is "expensive and fruitless". "And it must remain looking like that." (2026-12-31) [SAID:3755]
 
 ## What a crew takes away
 

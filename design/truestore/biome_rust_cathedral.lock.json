@@ -1313,6 +1313,17 @@
    }
   },
   {
+   "statement": "The Empire has never messed with the Rust Cathedral because the place looks \"thoroughly looted already with pointless sentries defending nothing at all\": to take it is \"expensive and fruitless\". \"And it must remain looking like that.\" (2026-12-31) [SAID:3755]",
+   "sources": {
+    "SAID:3755": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2027-01-01T04:05:27Z\", \"eid\": \"S20270101T040527Z-caa7\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20270101T040527Z-caa7\", \"session\": \"83675d60-78c8-428f-ac68-f3d00b19083d\", \"source\": \"typed\", \"words\": \"Ok. Now I have seen. I accept. Thanks. But now there needs to be a reason the empire hasn't messed with it. The place must look like it is thoroughly looted already with pointless sentries defending nothing at all. That's why. It's expensive and fruitless. And it must remain looking like that.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, living orichalc (\"live-pattern metal\" in the source) from under the plate, beside steel by the hold-full and ancient orichalc scrap (\"dead smartsteel\"). [VISIT:33]",
    "sources": {
     "VISIT:33": {
