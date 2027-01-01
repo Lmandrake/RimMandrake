@@ -2,8 +2,9 @@
 
   <!--
     ANTIQUITIES_TREE_BUILD_1 slice 1: the reading loop's C# (a WorkGiver, a
-    JobDriver, a ThingComp, a DefModExtension, three [DefOf] classes). No
-    Harmony, the "never by lab-hours alone" gate is a plain
+    JobDriver, a ThingComp, a DefModExtension, three [DefOf] classes) and the
+    ship's own research (ShipResearch.cs). Harmony draws one line on the
+    research screen (Patch_ResearchScreen.cs); the "never by lab-hours alone" gate is a plain
     requiredResearchBuilding pointed at an unbuildable bench def
     (RUT_Antiquities_Research.xml has the full reasoning). Mirrors
     src/RimUtinni/ShipMemory/Source/RimMandrake.Utinni.ShipMemory.csproj.
@@ -37,6 +38,10 @@
     <RimWorldManaged>C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed</RimWorldManaged>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(HarmonyDll)' == ''">
+    <HarmonyDll>C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\Current\Assemblies\0Harmony.dll</HarmonyDll>
+  </PropertyGroup>
+
   <ItemGroup>
     <Compile Include="DefOfs.cs" />
     <Compile Include="AntiquityStageExtension.cs" />
@@ -45,6 +50,10 @@
     <Compile Include="WorkGiver_ExamineAntiquity.cs" />
     <Compile Include="JobDriver_ExamineAntiquity.cs" />
     <Compile Include="AntiquitiesMod.cs" />
+    <Compile Include="ShipResearchKernel.cs" />
+    <Compile Include="ShipResearch.cs" />
+    <Compile Include="Patch_ResearchScreen.cs" />
+    <Compile Include="..\..\..\RimMandrake\_Shared\HarmonyResilience\PatchApplier.cs" Link="Shared\PatchApplier.cs" />
     <Compile Include="..\..\..\RimMandrake\_Shared\SettingsKit\SettingsKitCore.cs" Link="Shared\SettingsKitCore.cs" />
     <Compile Include="..\..\..\RimMandrake\_Shared\SettingsKit\SettingsKitDrawer.cs" Link="Shared\SettingsKitDrawer.cs" />
   </ItemGroup>
@@ -58,12 +67,24 @@
       <HintPath>$(RimWorldManaged)\Assembly-CSharp.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(HarmonyDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="UnityEngine">
       <HintPath>$(RimWorldManaged)\UnityEngine.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
       <HintPath>$(RimWorldManaged)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(RimWorldManaged)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(RimWorldManaged)\UnityEngine.TextRenderingModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>

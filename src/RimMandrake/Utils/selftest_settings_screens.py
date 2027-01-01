@@ -706,6 +706,7 @@ MODS = {
     "Antiquities": ("AntiquitiesMod.cs", "RimMandrake.Utinni.Antiquities.csproj", {
         "Reading the antiquities": "Now",
         "Key text bonus": "Now",
+        "The ship's own research": "Now",   # ShipResearch.Pulse reads each of them every 250 ticks
     }, ()),
     "CathedralPass": ("CathedralPassMod.cs", "RimMandrake.Utinni.CathedralPass.csproj", {
         "Cathedral mechanoid pass": "Now",

@@ -22,6 +22,11 @@ namespace RimMandrake.Utinni.Antiquities
         public static float durationMultiplier = 1f;
         public static bool keyTextBonusEnabled = true;
         public static float keyTextChanceScale = 1f;
+        // The ship's own research (ShipResearch.cs). Shipped: the fast curve of the user's ruling of 2027-01-01.
+        public static bool shipResearchEnabled = true;
+        public static float shipResearchSpeed = 2f;
+        public static float shipResearchCap = 1.5f;
+        public static float shipResearchPointsPerDay = 280f;
 
         public override void ExposeData()
         {
@@ -30,6 +35,10 @@ namespace RimMandrake.Utinni.Antiquities
             Scribe_Values.Look(ref durationMultiplier, "durationMultiplier", 1f);
             Scribe_Values.Look(ref keyTextBonusEnabled, "keyTextBonusEnabled", true);
             Scribe_Values.Look(ref keyTextChanceScale, "keyTextChanceScale", 1f);
+            Scribe_Values.Look(ref shipResearchEnabled, "shipResearchEnabled", true);
+            Scribe_Values.Look(ref shipResearchSpeed, "shipResearchSpeed", 2f);
+            Scribe_Values.Look(ref shipResearchCap, "shipResearchCap", 1.5f);
+            Scribe_Values.Look(ref shipResearchPointsPerDay, "shipResearchPointsPerDay", 280f);
         }
 
         // MOD_OPTIONS_RETROFIT_1: shipped value of every public static bool/float/int setting, read from the field initialisers.
@@ -85,6 +94,20 @@ namespace RimMandrake.Utinni.Antiquities
             return true;
         }
 
+        /// <summary>What the three numbers give after each of the five stages, before the difficulty setting.</summary>
+        public static string ShipCurve()
+        {
+            var parts = new List<string>();
+            foreach (ResearchProjectDef stage in AntiquityUtility.Stages)
+            {
+                if (stage == null) continue;
+                float share = ShipResearchKernel.Share(stage.GetModExtension<AntiquityStageExtension>()?.shipShare ?? 0f,
+                    shipResearchSpeed, shipResearchCap);
+                parts.Add(stage.label + " " + ShipResearchKernel.Points(share, shipResearchPointsPerDay, ShipResearchKernel.TicksPerDay).ToString("F0"));
+            }
+            return string.Join(", ", parts.ToArray());
+        }
+
         private static Vector2 scrollPos;
         private static float viewHeight = 400f;
 
@@ -115,6 +138,23 @@ namespace RimMandrake.Utinni.Antiquities
                   + "progress and print a special letter.");
                 list.Label("Key text chance: " + keyTextChanceScale.ToString("0.00") + "x the base rate");
                 keyTextChanceScale = list.Slider(keyTextChanceScale, 0f, 2f);
+                list.GapLine();
+            }
+
+            if (Group(list, "The ship's own research", RimMandrake.Shared.SettingScope.Now,
+                new[] { "shipResearchEnabled", "shipResearchSpeed", "shipResearchCap", "shipResearchPointsPerDay" }))
+            {
+                list.CheckboxLabeled("The ship researches beside the clan", ref shipResearchEnabled,
+                    "On: each stage of the antiquities that is read lets the ship add more research points each day to the "
+                  + "project that the clan has chosen. Off: only the clan researches. The ship needs its engine on the map, and "
+                  + "the project needs its bench.");
+                list.Label("How fast the ship learns: " + shipResearchSpeed.ToString("0.00") + "x");
+                shipResearchSpeed = list.Slider(shipResearchSpeed, 0f, 4f);
+                list.Label("The most that the ship can do: " + shipResearchCap.ToString("0.00") + "x a full day's work");
+                shipResearchCap = list.Slider(shipResearchCap, 0f, 3f);
+                list.Label("A full day's work: " + shipResearchPointsPerDay.ToString("F0") + " research points (two Jawa make about 280)");
+                shipResearchPointsPerDay = list.Slider(shipResearchPointsPerDay, 20f, 1000f);
+                list.Label("Points a day after each stage: " + ShipCurve());
                 list.GapLine();
             }
 

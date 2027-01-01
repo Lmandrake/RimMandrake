@@ -10,5 +10,9 @@ namespace RimMandrake.Utinni.Antiquities
     public class AntiquityStageExtension : DefModExtension
     {
         public int artifactsRequired = 1;
+
+        // How good a researcher the ship is once this stage is read, before the speed and the cap of Mod Settings: 1 is the
+        // research of two Jawa (ShipResearch.cs).
+        public float shipShare = 0f;
     }
 }

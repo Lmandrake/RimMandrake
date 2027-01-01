@@ -3,7 +3,7 @@
   <packageId>mandrake.rut.antiquities</packageId>
   <name>Antiquities</name>
   <author>Mandrake</author>
-  <supportedVersions><li>1.6</li></supportedVersions>
+  <supportedVersions><li>1.6</li><li>1.7</li></supportedVersions>
   <description>The 17th tree: five stages read out of the world one urn at a
 time. LANGUAGE, RELIGION, CULTURE, CARTOGRAPHY, VOICE — design/Jawa/
 antiquities_design.md, RULED 2026-09-04, owner-unblocked 2026-09-04
@@ -23,11 +23,17 @@ work; this ships with placeholder art and a single flavor description
 per item family — see the item's own build notes.</description>
   <modDependencies>
     <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl>
+    </li>
+    <li>
       <packageId>ludeon.rimworld</packageId>
       <displayName>Core</displayName>
     </li>
   </modDependencies>
   <loadAfter>
+    <li>brrainz.harmony</li>
     <li>ludeon.rimworld</li>
   </loadAfter>
 </ModMetaData>

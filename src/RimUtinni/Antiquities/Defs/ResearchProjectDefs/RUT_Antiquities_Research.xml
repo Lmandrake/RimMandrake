@@ -57,6 +57,7 @@
     <modExtensions>
       <li Class="RimMandrake.Utinni.Antiquities.AntiquityStageExtension">
         <artifactsRequired>4</artifactsRequired>
+        <shipShare>0.05</shipShare>
       </li>
     </modExtensions>
   </ResearchProjectDef>
@@ -75,6 +76,7 @@
     <modExtensions>
       <li Class="RimMandrake.Utinni.Antiquities.AntiquityStageExtension">
         <artifactsRequired>7</artifactsRequired>
+        <shipShare>0.15</shipShare>
       </li>
     </modExtensions>
   </ResearchProjectDef>
@@ -93,6 +95,7 @@
     <modExtensions>
       <li Class="RimMandrake.Utinni.Antiquities.AntiquityStageExtension">
         <artifactsRequired>10</artifactsRequired>
+        <shipShare>0.35</shipShare>
       </li>
     </modExtensions>
   </ResearchProjectDef>
@@ -111,6 +114,7 @@
     <modExtensions>
       <li Class="RimMandrake.Utinni.Antiquities.AntiquityStageExtension">
         <artifactsRequired>12</artifactsRequired>
+        <shipShare>0.65</shipShare>
       </li>
     </modExtensions>
   </ResearchProjectDef>
@@ -129,6 +133,7 @@
     <modExtensions>
       <li Class="RimMandrake.Utinni.Antiquities.AntiquityStageExtension">
         <artifactsRequired>15</artifactsRequired>
+        <shipShare>1</shipShare>
       </li>
     </modExtensions>
   </ResearchProjectDef>

@@ -127,6 +127,8 @@ namespace RimMandrake.Utinni.Antiquities
             string label = "RUT_Antiquity_LetterLabel".Translate();
             string keyTextNote = keyText ? " " + "RUT_Antiquity_KeyText".Translate() : "";
             string text = "RUT_Antiquity_LetterText".Translate(pawn.LabelShort, Antiquity.LabelCap, stage.LabelCap) + keyTextNote;
+            if (stage.IsFinished && ShipResearch.PointsPerDay() > 0f)
+                text += "\n\n" + "RUT_ShipResearch_StageLine".Translate(ShipResearch.PointsPerDay().ToString("F0"));
             Find.LetterStack.ReceiveLetter(label, text, LetterDefOf.PositiveEvent, Antiquity);
         }
     }

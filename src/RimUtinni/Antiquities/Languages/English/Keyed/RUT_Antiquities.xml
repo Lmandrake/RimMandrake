@@ -5,4 +5,9 @@
   <RUT_Antiquity_LetterLabel>A page, read</RUT_Antiquity_LetterLabel>
   <RUT_Antiquity_LetterText>{0} examined {1} at the reading station. The ship's understanding of {2} deepens.</RUT_Antiquity_LetterText>
   <RUT_Antiquity_KeyText>This one was a key-text — it carried more than most.</RUT_Antiquity_KeyText>
+  <!-- {0} points a day -->
+  <RUT_ShipResearch_Line>The ship researches too: +{0} a day</RUT_ShipResearch_Line>
+  <!-- {0} stages read, {1} stages in all, {2} points a day, {3} the same as a number of Jawa -->
+  <RUT_ShipResearch_Why>The ship works on this project beside the clan, day and night. With {0} of {1} stages of the antiquities read, it adds {2} points a day, about the work of {3} Jawa. Each stage read makes the ship faster.</RUT_ShipResearch_Why>
+  <RUT_ShipResearch_StageLine>The ship remembers more, and it now researches beside the clan: +{0} points a day to the active project.</RUT_ShipResearch_StageLine>
 </LanguageData>
