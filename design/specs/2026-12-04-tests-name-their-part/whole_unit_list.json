@@ -132,9 +132,6 @@
     "src/*.xml",
     "src/*/Textures/*.[Pp][Nn][Gg]"
    ],
-   "src/RimMandrake/Utils/could_not_look_lint.py": [
-    "src/RimMandrake/Utils/pipeline_tests.d/*"
-   ],
    "src/RimMandrake/Utils/failure_counter_lint.py": [
     "infrastructure/stevedesktop/*.py",
     "src/RimMandrake/Utils/art_eval/*.py",
@@ -211,51 +208,10 @@
     "src/RimMandrake/Utils/systemd/*",
     "src/RimMandrake/Utils/testq/*.py"
    ],
-   "src/RimMandrake/rimflow/scene_size_tree_check.py": [
-    "*.py"
-   ],
-   "src/RimMandrake/rimflow/selftest_bench_word_prose.py": [
-    "*"
-   ],
-   "src/RimMandrake/rimflow/selftest_entrypoint_inventory.py": [
-    "*.bat",
-    "*.cmd",
-    "*.conf",
-    "*.json",
-    "*.path",
-    "*.ps1",
-    "*.py",
-    "*.service",
-    "*.sh",
-    "*.target",
-    "*.timer",
-    "*.toml",
-    "*.yaml",
-    "*.yml",
-    ".claude/*",
-    "infrastructure/agents/*.md",
-    "infrastructure/githooks/*",
-    "infrastructure/state/lessons/*.md",
-    "skills/*.md",
-    "src/RimMandrake/rimflow/roles/*.md"
-   ],
    "src/RimMandrake/rimflow/selftest_game_names_prose.py": [
     "infrastructure/agents/*.md",
     "skills/*/SKILL.md",
     "src/RimMandrake/rimflow/roles/*.md"
-   ],
-   "src/RimMandrake/rimflow/selftest_liveproofs_wrappers_ruling.py": [
-    "infrastructure/state/items/*",
-    "infrastructure/state/ledger/*",
-    "infrastructure/state/lessons/*.md",
-    "infrastructure/state/live_proofs/*",
-    "skills/*.md"
-   ],
-   "src/RimMandrake/rimflow/selftest_modledger_tree.py": [
-    "design/concepts/*/ledger/*"
-   ],
-   "src/RimMandrake/rimflow/selftest_stage_folders_in_record.py": [
-    "design/concepts/*/version/in_game/visit_*/*"
    ]
   }
  }

@@ -118,8 +118,10 @@ A check holds a place inside a budget by its record: real catches per second of 
   generalise to this: it orders a check first in the fit and still lets the fit defer it, except for a cheap guard
   (door_never_defers_a_cheap_class_guard).
 - **door_never_defers_a_cheap_class_guard.** While the budget is on, a selected `door_first` guard whose median is
-  `test_budget.CHEAP_S` or less, and that the fit leaves out, runs anyway with no deadline (`publish.NEVER_DEFERRED`), as
-  an edited check does, and its red refuses the publish. A dearer guard keeps the fit. Instance: the door of 7f4bb05f72
+  `test_budget.CHEAP_S` or less runs with no deadline (`publish.NEVER_DEFERRED`), in the fit or, when it does not fit the
+  budget, beside it, as an edited check does, and its red refuses the publish. A dearer guard keeps the fit. A guard that
+  fits is marked too: Guardian's door of 1e04c565fb (2026-12-31) kept `tests_name_their_part.py` in its fit, and the check
+  runner deferred it at its start, so a row that names a whole tree landed and rang the tip check. Instance: the door of 7f4bb05f72
   (2026-12-12 4:51 AM PST) began with 0 s left for checks, because the landing reserve (145 s, the 90th percentile of
   the last 50 tails) passed the 120 s budget; it deferred `tests_name_their_part.py` and the live-settings lint
   (`door_first`) with 40 others, and a test row naming a whole folder landed and rang the tip check

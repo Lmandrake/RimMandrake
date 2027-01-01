@@ -2034,12 +2034,14 @@ def _budgeted_checks(tree, changed, base, selected, pcfg, budget, *, committed, 
         kept, left = kept + over, [t for t in left if t not in set(over)]
     typical = budget["rec"].typical_s()
     # door_never_defers_a_cheap_class_guard: a door_first guard of CHEAP_S or less runs past a spent budget, as an edited
-    # check does (the door of 7f4bb05f72 began with 0 s left and deferred a 1 s guard; its red landed)
-    cheap = [t for t in left if t in guards and budget["rec"].median_s(t, typical) <= TB.CHEAP_S]
-    if cheap:
+    # check does (the door of 7f4bb05f72 began with 0 s left and deferred a 1 s guard; its red landed). A guard that fits
+    # has no deadline either: the door of 1e04c565fb kept the same guard in its fit, and the check runner deferred it
+    cheap = [t for t in rest if t in guards and budget["rec"].median_s(t, typical) <= TB.CHEAP_S]
+    over = [t for t in left if t in set(cheap)]
+    if over:
         print("door budget: %d class guard(s) of %g s or less do not fit and run anyway, with no deadline (never "
-              "deferred): %s" % (len(cheap), TB.CHEAP_S, ", ".join(cheap)))
-        kept, left = kept + cheap, [t for t in left if t not in set(cheap)]
+              "deferred): %s" % (len(over), TB.CHEAP_S, ", ".join(over)))
+        kept, left = kept + over, [t for t in left if t not in set(over)]
     keep, unbound = set(kept), set(edited) | set(cheap)
 
     def marked(c):

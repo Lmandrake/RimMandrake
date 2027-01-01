@@ -209,6 +209,20 @@ def t_door_never_defers_a_cheap_class_guard():
     ok("hot.py" not in got and "dear.py" not in got,
        "a plain check and a guard dearer than CHEAP_S keep the fit (deferred): %s" % sorted(got))
     ok("dear.py" in out and "DEFERRED" in out, "the door prints the deferred dear guard: %r" % out[-300:])
+    # a cheap guard that the fit keeps runs with no deadline too: Guardian's door of 1e04c565fb (2026-12-31) kept
+    # tests_name_their_part (median 1.1 s) in its fit, and the check runner deferred it with 70 others at its start; a
+    # row that names a whole tree landed and rang the tip check (the same item)
+    ran.clear()
+    budget = {"deadline": time.monotonic() + 1000, "rec": rec, "red": set()}
+    with mock.patch.object(P, "_committed", return_value={"checks": rows}), \
+            mock.patch.object(P, "_tree_selected", return_value=rows), \
+            mock.patch.object(P, "_run_selected_tree", side_effect=lambda *a, **k: ran.update(tree=k["selected"])), \
+            mock.patch.object(P, "run_selected_pipeline", side_effect=lambda *a, **k: None), \
+            mock.patch.object(TB, "fit", side_effect=_fit1):
+        quiet(P._budgeted_checks, TMP, ["x"], (None, None), [], {}, budget, committed=True)
+    got = {c["test"]: bool(c.get(P.NEVER_DEFERRED)) for c in ran.get("tree", [])}
+    ok(got == {"hot.py": False, "guard.py": True, "dear.py": False},
+       "of the checks that fit, the cheap guard alone is marked never deferred: %s" % got)
     real = json.load(open(os.path.join(HERE, "publish_tree_checks.json"), encoding="utf-8"))
     row = [c for c in real["checks"] if c["test"].endswith("/tests_name_their_part.py")]
     ok(row and str(row[0].get("door_first", "")).strip(), "the whole-unit guard row names its door_first danger")
