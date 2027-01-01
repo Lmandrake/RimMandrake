@@ -1,0 +1,2 @@
+A fix in the HanSolo repo has no fresh_reader.py CLI read (it reads the RimMandrake clone only): call fresh_reader.read_published('/home/mandrake/hansolo', sha, paths) from Python, in the background with a limit of 40 minutes. A 10-minute limit killed the reader's repair half-way on 2027-01-01 and left its edits staged and uncommitted in the shared clone; a second run then says 'No paths need a fresh read' although the repair never landed, so read the sealed record.
+home: skills/using-stevedesktop
