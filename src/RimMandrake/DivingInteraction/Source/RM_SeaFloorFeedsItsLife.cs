@@ -17,15 +17,27 @@ namespace RimMandrake.DivingInteraction
     {
         public static void Postfix(Need_Food __instance, Pawn ___pawn)
         {
+            if (!RM_DivingSettings.masterEnabled || !RM_DivingSettings.seaFloorFeedsItsLife)
+            {
+                return;
+            }
             if (!___pawn.Spawned || !___pawn.RaceProps.Animal || ___pawn.RaceProps.predator
                 || __instance.CurLevelPercentage >= __instance.PercentageThreshUrgentlyHungry
-                || !RM_DivingSettings.masterEnabled || !RM_DivingSettings.seaFloorFeedsItsLife
-                || !RM_SeabedFloorLife.IsFloorMap(___pawn.Map)
-                || ___pawn.Map.Biome.CommonalityOfAnimal(___pawn.kindDef) <= 0f)
+                || !OfTheFloorsSea(___pawn))
             {
                 return;
             }
             __instance.CurLevel = __instance.MaxLevel;
+        }
+
+        // A floor is known by its biome's extension, not by RM_SeabedFloorLife.IsFloorMap: with the floor-life option
+        // off nothing is copied onto the floor biome, yet the animals placed at generation are there and are of the sea above.
+        private static bool OfTheFloorsSea(Pawn pawn)
+        {
+            Map map = pawn.Map;
+            return map.Biome.HasModExtension<RM_SeabedFloorExtension>()
+                && (map.Biome.CommonalityOfAnimal(pawn.kindDef) > 0f
+                    || RM_SeaFloorIdentity.SeaBiomeOf(map)?.CommonalityOfAnimal(pawn.kindDef) > 0f);
         }
     }
 }

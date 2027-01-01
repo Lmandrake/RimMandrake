@@ -375,6 +375,7 @@ TOGGLE_GATES = [
     ("chillDrownedAuroraEnabled", ["Patch_ChillDrownedAurora.cs", "RM_MapComponent_ChillDrownedAurora.cs"], "chill_drowned_aurora_gates_glow"),
     ("chillAuroraSurgeEnabled", ["RM_MapComponent_ChillAuroraSurge.cs"], "chill_aurora_surge_gates_storm"),
     ("walkerTrampleEnabled", ["RM_MapComponent_ScaldWalkerGrazing.cs"], "scald_walker_trample_gates_damage"),
+    ("seaFloorFeedsItsLife", ["RM_SeaFloorFeedsItsLife.cs"], "sea_floor_feeding_gates_water_food"),
 ]
 suite.toggles = [f for f, _, _ in TOGGLE_GATES]
 
