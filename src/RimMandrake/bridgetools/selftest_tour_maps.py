@@ -149,7 +149,7 @@ class Tour:
         elif name == "map_rest":
             if act == "on":
                 self.rest, self.asked, self.kept = True, True, self.view
-            elif act == "off":
+            elif act == "off" and self.broken != "off keeps the rest":
                 self.rest = False
             return {"on": self.rest and self.asked, "view": self.view, "resting": [3 - self.view], "restedMapTicks": 0, "lastFault": None}
         elif name == "review_label":
@@ -198,6 +198,10 @@ def t_the_live_proof_goes_red_on_a_broken_tour():
     for broken in ("the view is not read again", "a load keeps the old map", "Back from a board does nothing"):
         if live_proof(broken)[0] != 1:
             bad.append("passes although %s" % broken)
+    # the control cannot fail the proof: a rest that "off" does not lift leaves it UNMEASURED
+    code, said = live_proof("off keeps the rest")
+    if code != 2:
+        bad.append("reads exit %s, not UNMEASURED, although off keeps the rest" % code)
     return bad
 
 

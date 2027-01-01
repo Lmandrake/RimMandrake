@@ -140,6 +140,7 @@ def main():
             stood = scene(one) == home
             row("the-others-wait", "he went to map %s: it ran: %s; map %s stayed as it was: %s" % (two, ran, one, stood), ran and stood)
             g.call("jawa/map_rest", action="off")
+            was = scene(two)                            # read now: it changed in the run above
             view(one)
             run_some()
             row("the-others-wait", "the control: with the rest off, map %s changed in the same seconds" % two, scene(two) != was or None)
