@@ -969,15 +969,17 @@
    "frames": "4"
   },
   "RSW_Thranta": {
-   "tier": 4,
-   "item": "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING",
-   "flipbook": "unannotated",
-   "sets": [],
+   "tier": 0,
+   "item": "",
+   "flipbook": "locked",
+   "sets": [
+    "Thranta"
+   ],
    "tex": "swanimals/Thranta/Thranta",
    "static": {
-    "g1": 0.753,
+    "g1": 0.761,
     "g2": 0.972,
-    "g4": 0.781
+    "g4": 0.789
    },
    "static_fails": [],
    "provenance": "generated/ours",
