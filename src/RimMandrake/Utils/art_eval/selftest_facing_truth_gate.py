@@ -64,6 +64,36 @@ class Good(runner.Reviewers):
         raise AssertionError("a model regen prompt is never asked for a deterministic facing-truth refusal")
 
 
+class Bad(Good):
+    """The first reviewer refuses every set it is shown."""
+    def opus(self, prompt, card_dir):
+        reply, meta = super().opus(prompt, card_dir)
+        return json.dumps(dict(json.loads(reply), overall="weak", findings=[
+            {"code": "F_NORTH_FACE", "confidence": 0.95, "fix": "rear view"}])), meta
+
+    def regen(self, prompt, work):
+        return json.dumps({"prompt": "rear view, seen from behind"}), {"models_reported": ["stub-regen"]}
+
+
+def repaired_round_cases(td: Path, spec):
+    """A repaired set is judged as corrected copies; its regen round still belongs to the pictures that came in."""
+    specs = [dict(spec, candidate=c, owner_kept=False) for c in ("B", "C")]   # one picture, listed twice
+    real_state = runner.STATE
+    runner.STATE = td / "art_state"
+    try:
+        recs = []
+        for rid, batch in (("batch_one", specs), ("batch_two", specs[:1]), ("batch_three", specs[:1])):
+            recs += runner.run(batch, rid, rev=Bad(), work_root=td / "work", state_root=runner.STATE / "runs")
+    finally:
+        runner.STATE = real_state
+    check("the planted set is repaired, then judged REGEN", all(r.get("facing_candidate_spec") and r["decision"] == "REGEN"
+          for r in recs), [(r["decision"], r.get("facing_candidate_spec"), r["reasons"]) for r in recs])
+    check("the same incoming picture judged again, in one run or a later one, stays round 1",
+          [r.get("round") for r in recs] == [1, 1, 1, 1], [(r["decision"], r.get("round")) for r in recs])
+    check("the record's source_sha256 stays the judged (repaired) bytes",
+          recs[0]["source_sha256"]["south"] != runner.C.sha256_file(spec["images"]["south"]), recs[0]["source_sha256"])
+
+
 def main() -> int:
     pol = P.load_policy()
     settings = {"max_regen_rounds": 3, "min_refute_evidence_chars": 15}
@@ -107,6 +137,8 @@ def main() -> int:
         check("must stay green: a level, same-height set goes on to the models and is accepted",
               rec["decision"] == "ACCEPT" and rev.asked == 1 and (rec.get("facing_truth") or {}).get("verdict") == "ok",
               (rec.get("decision"), rev.asked, rec.get("facing_truth"), rec.get("reasons")))
+
+        repaired_round_cases(td, dict(spec("south_hops"), subject="RM_TruthProbe"))
 
         rec, rev = run("tall_south", rounds={"RM_TruthProbe__tall_south": 3})
         check("at the round cap a failing set escalates instead of redrawing forever",

@@ -518,7 +518,9 @@ def evaluate(spec: dict, card_dir: Path, rev: Reviewers, policy: dict, settings:
                     rec["reasons"].append(f"facing repair failed: {e}")
                     return rec
                 repaired = evaluate(candidate, card_dir, rev, policy, settings, living, rounds, facing_repaired=True)
-                repaired.update(facing_candidate_spec=str(path), facing_truth_before=ft)
+                # source_sha256 stays the judged copies (installs and vetoes check it); rounds follow the incoming pictures
+                repaired.update(facing_candidate_spec=str(path), facing_truth_before=ft,
+                                original_source_sha256=card.get("source_sha256", {}))
                 return repaired
             decision, rnd = P.cap_regen("REGEN", rounds.get(card["subject"], 0), settings["max_regen_rounds"])
             rec["decision"], rec["round"] = decision, rnd
@@ -736,7 +738,7 @@ def run(specs: list, run_id: str, rev: Reviewers | None = None, test: bool = Fal
                 rec["reasons"].append(f"same picture already REGEN in run {prev['run']} as round {prev['round']}: "
                                       "round not advanced")
             rounds[s["subject"]] = max(rounds.get(s["subject"], 0), rec["round"])
-            k = RS.picture_key(rec)
+            k = RS.round_key(rec)
             if k is not None:
                 seen_pics.setdefault((s["subject"], k), {"run": run_id, "round": rec["round"]})
         recs.append(rec)
@@ -859,7 +861,7 @@ def gate_clean_prompt(prompt: str, neutralize=None, hits=None) -> tuple:
 
 
 def spec_picture_key(spec: dict) -> frozenset | None:
-    """round_series.picture_key for a spec before it is judged: the facing source files' sha256 (None if any is
+    """round_series.round_key for a spec before it is judged: the facing source files' sha256 (None if any is
     missing — then the picture is never merged with another)."""
     import round_series as RS
     fs = {k: v for k, v in C.source_files(spec).items() if k in RS.PICTURE_KEYS}

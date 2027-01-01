@@ -149,6 +149,10 @@ def main():
             dup[:1] + [("fauna_ca_01", dict(dup[1][1], source_sha256=other))], {}) == {"M": 2})
         check("records without shas never merge", RS.regen_counts(
             [(r, {k: v for k, v in x.items() if k != "source_sha256"}) for r, x in dup], {}) == {"M": 2})
+        # a facing repair judges corrected copies: the round belongs to the incoming picture, however it was judged
+        fixed = [dup[0], ("fauna_ca_01", dict(dup[1][1], source_sha256=other, original_source_sha256=pic))]
+        check("a repaired record counts against its incoming picture",
+              RS.regen_counts(fixed, {}) == {"M": 1} and list(RS.regened_pictures(fixed[1:], {})) == [("M", RS.picture_key(dup[0][1]))])
         seen = RS.regened_pictures(dup, {})
         check("first REGEN of a picture is remembered with its round",
               seen == {("M", RS.picture_key(dup[0][1])): {"run": "fauna_ls_01", "round": 1}})

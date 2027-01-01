@@ -279,9 +279,11 @@ def judge_cases(AC):
         check("judge: the re-asked well-formed answer is the planted refusal", got == "refuse", (got, det))
         check("judge: no spend cap is passed to the agent", not any("--max-budget-usd" in a for a in calls))
         # --allowed-tools only approves in advance; under the skip flag, only --tools takes the other tools away
+        # --tools takes a list: the word after its value must be a flag, not one more tool
         check("judge: the agent has the Read tool and no other, on the first ask and on the re-ask",
-              all(a[a.index("--tools") + 1] == "Read" and "--strict-mcp-config" in a for a in calls if "--tools" in a)
-              and all("--tools" in a for a in calls), [a[-8:] for a in calls])
+              all("--tools" in a and a[a.index("--tools") + 1] == "Read" and "--strict-mcp-config" in a
+                  and all(w.startswith("--") for w in a[a.index("--tools") + 2:][:1]) for a in calls),
+              [a[-8:] for a in calls])
         calls.clear()
         got, det = AC.judge(c, d, runner=lambda a, w: (calls.append(a), (0, json.dumps(
             {"structured_output": bad, "total_cost_usd": 0.4, "session_id": "s2"})))[1])

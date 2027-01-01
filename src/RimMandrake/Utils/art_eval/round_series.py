@@ -242,6 +242,12 @@ def picture_key(rec: dict) -> frozenset | None:
     return k or None
 
 
+def round_key(rec: dict) -> frozenset | None:
+    """The picture a regen round is counted against: the one that came in. A facing repair judges corrected copies
+    (`source_sha256` names those) and records the incoming pictures as `original_source_sha256`."""
+    return picture_key({"source_sha256": rec.get("original_source_sha256") or rec.get("source_sha256")})
+
+
 def production_decisions(runs_dir: Path = STATE / "runs"):
     """(run, record) for every run that was not a --test run (run.json test false); test runs never count rounds."""
     for f in sorted(runs_dir.glob("*/decisions.jsonl")):
@@ -261,13 +267,13 @@ def _in_series(r: dict, rs: dict) -> bool:
 
 
 def regened_pictures(recs, rs: dict | None = None) -> dict:
-    """{(def, picture_key): {"run", "round"}} for the first REGEN of each picture in the def's current series.
+    """{(def, round_key): {"run", "round"}} for the first REGEN of each picture in the def's current series.
     A picture judged again (the same creature listed in two biome batches) must not spend a second round
     (ARTEVAL_ROUNDS_FIX_REJUDGE_DOUBLE_COUNT: RM_Mullgoth escalated after two renders)."""
     rs = resets() if rs is None else rs
     out = {}
     for run, r in recs:
-        k = picture_key(r)
+        k = round_key(r)
         if r.get("decision") != "REGEN" or k is None or not _in_series(r, rs):
             continue
         out.setdefault((r["subject"], k), {"run": run, "round": r.get("round") or 1})
@@ -286,7 +292,7 @@ def regen_counts(recs, rs: dict | None = None) -> dict:
         d = r["subject"]
         if r.get("decision") != "REGEN" or not _in_series(r, rs):
             continue
-        k = picture_key(r)
+        k = round_key(r)
         if rs and record(d, rs) is not None:
             n.setdefault(d, 0)
             sub = subject(d, memo)
