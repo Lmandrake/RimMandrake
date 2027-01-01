@@ -32,8 +32,11 @@ namespace RimMandrake.CreatureBehaviors.BiomeSourcesSelfTest
             Find.CurrentMap = map;
             Find.CameraDriver.MapPosition = camera;
             Find.CameraDriver.CurrentViewRect = view;
+            map.loading = true;      // the game makes the component of a saved map before the map has its tile
             RM_MapComponent_BiomeSound here = new RM_MapComponent_BiomeSound(map);
             map.components.Add(here);
+            map.loading = false;
+            here.FinalizeInit();
             return here;
         }
 

@@ -88,11 +88,14 @@ namespace Verse
         public MapComponent(Map map) { this.map = map; }
         public virtual void MapComponentUpdate() { }
         public virtual void MapRemoved() { }
+        public virtual void FinalizeInit() { }
     }
     public class Map
     {
         public int size = 400;
-        public BiomeDef Biome = new BiomeDef();
+        private readonly BiomeDef biome = new BiomeDef();
+        public bool loading;     // while a saved map is read, it has no tile yet, and the game's own getter throws
+        public BiomeDef Biome => loading ? throw new System.ArgumentOutOfRangeException("index") : biome;
         public MapPawns mapPawns = new MapPawns();
         public WindManager windManager = new WindManager();
         public TerrainGrid terrainGrid = new TerrainGrid();

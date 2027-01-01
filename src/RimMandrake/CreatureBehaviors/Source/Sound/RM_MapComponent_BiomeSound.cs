@@ -41,7 +41,7 @@ namespace RimMandrake.CreatureBehaviors
             public IntVec3 cell;             // one of its cells, chosen at random, near ones more often
         }
 
-        public readonly RM_BiomeSoundExtension place;
+        public RM_BiomeSoundExtension place { get; private set; }      // null until FinalizeInit, and on a biome with no voices
         /// <summary>0 to 1: another part of the biome that takes the wind away for the listener (a cave over which the camera hangs).</summary>
         public float shelter;
 
@@ -63,8 +63,14 @@ namespace RimMandrake.CreatureBehaviors
         public int calls, farCalls, alarms, answersGiven, stoppedDead;
         public double costMs; public long costFrames;
 
-        public RM_MapComponent_BiomeSound(Map map) : base(map)
+        public RM_MapComponent_BiomeSound(Map map) : base(map) { }
+
+        /// <summary>Not in the constructor: the game makes the components of a saved map before that map has its tile, and the biome of
+        /// such a map throws (three red errors for each map of each saved game, 2027-01-01).</summary>
+        public override void FinalizeInit()
         {
+            grounds.Clear();
+            unseenWait.Clear();
             place = RM_BiomeSoundExtension.Of(map);
             if (place == null) return;
             pace = new RM_CallPace(place.callsPerMinute);
