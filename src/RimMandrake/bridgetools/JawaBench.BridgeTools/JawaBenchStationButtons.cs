@@ -37,7 +37,7 @@ namespace JawaBench.BridgeTools
         private static List<string> _actNames;
         private static JawaReviewLabel _picked;            // the sign whose buttons stand at the bottom; its Game is a weak reference
         private static IntVec3? _cell;                     // while a button's action runs: where that action believes the mouse is
-        private static readonly Dictionary<string, Action> Before = new Dictionary<string, Action>();      // station|setting -> puts the old value back
+        private static readonly Core.Changed Before = new Core.Changed();      // the settings the buttons changed, and what they were
         private static readonly List<object> Shown = new List<object>();
         private static bool _attempted;
         internal static bool Hooked;
@@ -55,9 +55,14 @@ namespace JawaBench.BridgeTools
             foreach (Core.Button b in buttons)
                 foreach (Core.Step s in b.Steps)
                 {
-                    string bad = s.Kind == Core.Kind.Action ? (FindAct(s.Name, out string no) == null ? no : null)
-                        : s.Kind == Core.Kind.Press ? (FindCommand(map, s, out string none) == null ? none : null)
-                        : s.Kind == Core.Kind.Setting ? (FindSetting(s.Name, s.Value, out _, out _, out _, out string not) ? null : not) : null;
+                    string bad = null;
+                    if (s.Kind == Core.Kind.Action)
+                    {
+                        Act act = FindAct(s.Name, out bad);
+                        if (act != null) bad = PlaceFault(act.Name, TypeOf(act), s);
+                    }
+                    else if (s.Kind == Core.Kind.Press) bad = FindCommand(map, s, out string none) == null ? none : null;
+                    else if (s.Kind == Core.Kind.Setting && !FindSetting(s.Name, s.Value, out _, out _, out _, out string not)) bad = not;
                     if (bad == null && s.HasCell && !(new IntVec3(s.X, 0, s.Z).InBounds(map) && (s.Kind != Core.Kind.Reset || new IntVec3(s.X2, 0, s.Z2).InBounds(map))))
                         bad = "its place lies outside the map";
                     if (bad != null) return "button '" + b.Label + "': " + bad;
@@ -100,6 +105,11 @@ namespace JawaBench.BridgeTools
             }
             return null;
         }
+
+        private static DebugActionType TypeOf(Act act) => act.Node == null ? act.Attribute.actionType : act.Node.actionType;
+
+        private static string PlaceFault(string name, DebugActionType type, Core.Step s) => Core.PlaceFault(name, type == DebugActionType.ToolWorld,
+            type == DebugActionType.ToolMap || type == DebugActionType.ToolMapForPawns, s.HasCell);
 
         private static bool IsMenu(MethodInfo m) => m.ReturnType == typeof(List<DebugActionNode>) || m.ReturnType == typeof(DebugActionNode);
 
@@ -192,10 +202,10 @@ namespace JawaBench.BridgeTools
             Act act = FindAct(s.Name, out string why);
             if (act == null) return why;
             if (!act.Attribute.IsAllowedInCurrentGameState) return "the game does not allow '" + act.Name + "' now";
-            DebugActionType type = act.Node == null ? act.Attribute.actionType : act.Node.actionType;
-            bool onPawns = type == DebugActionType.ToolMapForPawns, onCell = onPawns || type == DebugActionType.ToolMap;
-            if (type == DebugActionType.ToolWorld) return "'" + act.Name + "' works on the world map, not here";
-            if (onCell && !s.HasCell) return "'" + act.Name + "' needs a cell: write its place in the plan";
+            DebugActionType type = TypeOf(act);
+            bool onPawns = type == DebugActionType.ToolMapForPawns;
+            string misplaced = PlaceFault(act.Name, type, s);
+            if (misplaced != null) return misplaced;
             Action go = act.Node != null ? act.Node.action : act.Method.GetParameters().Length == 0 ? (Action)(() => act.Method.Invoke(null, null)) : null;
             Action<Pawn> goPawn = act.Node != null ? act.Node.pawnAction : act.Method.GetParameters().Length == 1 ? (Action<Pawn>)(p => act.Method.Invoke(null, new object[] { p })) : null;
             if (onPawns ? goPawn == null : go == null) return "'" + act.Name + "' cannot be run from a button";
@@ -252,22 +262,14 @@ namespace JawaBench.BridgeTools
         private static string Set(string station, Core.Step s)
         {
             if (!FindSetting(s.Name, s.Value, out FieldInfo field, out object owner, out object value, out string why)) return why;
-            string key = station + "|" + s.Name;
             object old = field.GetValue(owner);
-            if (!Before.ContainsKey(key)) Before[key] = () => field.SetValue(owner, old);
+            Before.Keep(station, field.DeclaringType.FullName + "." + field.Name, () => field.SetValue(owner, old));
             field.SetValue(owner, value);
             return null;
         }
 
         /// <summary>The settings that this station's buttons changed (null: every station's) get the value from before the first press.</summary>
-        internal static void SettingsBack(string station)
-        {
-            foreach (string key in Before.Keys.Where(k => station == null || k.StartsWith(station + "|", StringComparison.Ordinal)).ToList())
-            {
-                Before[key]();
-                Before.Remove(key);
-            }
-        }
+        internal static void SettingsBack(string station) => Before.Back(station);
 
         // ------------------------------------------------------------------------------------------------ on the screen
 

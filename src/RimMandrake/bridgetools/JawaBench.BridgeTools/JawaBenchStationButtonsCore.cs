@@ -163,16 +163,50 @@ namespace JawaBench.BridgeTools
             return -1;
         }
 
-        /// <summary>A press of a station's button: which station, and the game tick.</summary>
-        internal struct Press { public string Station; public int Tick; }
+        /// <summary>Why a button could not run a debug action of this kind at the place it names, or null.</summary>
+        internal static string PlaceFault(string action, bool onWorld, bool onCell, bool hasCell)
+        {
+            if (onWorld) return "'" + action + "' works on the world map, not here";
+            if (onCell && !hasCell) return "'" + action + "' needs a cell: write its place in the plan";
+            return null;
+        }
+
+        /// <summary>The settings that buttons changed. One value is kept for each setting, the one from before the first change by any
+        /// station, so two stations that set the same setting never bring back each other's value.</summary>
+        internal sealed class Changed
+        {
+            private sealed class One { public readonly HashSet<string> By = new HashSet<string>(); public Action Back; }
+            private readonly Dictionary<string, One> _settings = new Dictionary<string, One>();
+
+            internal void Keep(string station, string setting, Action putBack)
+            {
+                if (!_settings.TryGetValue(setting, out One one)) _settings[setting] = one = new One { Back = putBack };
+                one.By.Add(station);
+            }
+
+            /// <summary>Put back every setting that this station changed (null: every station).</summary>
+            internal void Back(string station)
+            {
+                foreach (string setting in _settings.Keys.Where(k => station == null || _settings[k].By.Contains(station)).ToList())
+                {
+                    _settings[setting].Back();
+                    _settings.Remove(setting);
+                }
+            }
+        }
+
+        /// <summary>A press of a station's button: which station, the game tick, and the next number of a thing and of a game condition
+        /// at that moment (a paused game takes several presses in one tick).</summary>
+        internal struct Press { public string Station; public int Tick, Thing, Condition; }
 
         /// <summary>Did this station bring what appeared on the map at this tick? It did when the last button pressed before it was the
-        /// station's own. What came before any press, or after a press at another station, is not its doing.</summary>
-        internal static bool Brought(IList<Press> presses, string station, int tick)
+        /// station's own. What came before any press, or after a press at another station, is not its doing. In the tick of a press the
+        /// number of the thing (or of the condition) says which came first.</summary>
+        internal static bool Brought(IList<Press> presses, string station, int tick, int id = 0, bool condition = false)
         {
             string last = null;
             foreach (Press p in presses)
-                if (p.Tick <= tick) last = p.Station;
+                if (p.Tick < tick || p.Tick == tick && id >= (condition ? p.Condition : p.Thing)) last = p.Station;
             return last != null && last == station;
         }
     }

@@ -110,7 +110,7 @@ namespace JawaBench.BridgeTools
         internal static void Pressed(string station)
         {
             SameGame();
-            Presses.Add(new Core.Press { Station = station, Tick = Now });
+            Presses.Add(new Core.Press { Station = station, Tick = Now, Thing = Find.UniqueIDsManager.GetNextThingID(), Condition = Find.UniqueIDsManager.GetNextGameConditionID() });
         }
 
         private static string Key(string station, CellRect area) => station + ":" + area.minX + "," + area.minZ + "," + area.maxX + "," + area.maxZ;
@@ -279,13 +279,13 @@ namespace JawaBench.BridgeTools
         private static int Clear(Map map, Picture pic)
         {
             bool Ours(Thing t) => t.thingIDNumber < pic.Mark || Pictures.Values.Any(o => o.All.Contains(t));
-            bool Brought(Thing t) => Core.Brought(Presses, pic.Station, t.spawnedTick);
+            bool Brought(Thing t) => Core.Brought(Presses, pic.Station, t.spawnedTick, t.thingIDNumber);
             var gone = new HashSet<Thing>();
             CellRect near = pic.Area.ExpandedBy(FireReach);
             foreach (Thing t in map.listerThings.ThingsOfDef(ThingDefOf.Fire))
                 if (!Ours(t) && (near.Contains(t.Position) || Brought(t))) gone.Add(t);
             foreach (Thing t in On(map, pic.Area))
-                if (!Ours(t) && !(t is Pawn) && !(t is Mote)) gone.Add(t);
+                if (!Ours(t) && !(t is Pawn) && !(t is Mote) && !(t is Corpse dead && dead.InnerPawn != null && Ours(dead.InnerPawn))) gone.Add(t);
             foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
                 if (!Ours(p) && p.Faction != Faction.OfPlayer && Brought(p)) gone.Add(p);
             foreach (Thing t in map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse))
@@ -500,7 +500,7 @@ namespace JawaBench.BridgeTools
         {
             foreach (GameCondition c in map.gameConditionManager.ActiveConditions.ToList())
             {
-                if (pic.Conditions.Contains(c) || !Core.Brought(Presses, pic.Station, c.startTick) || JawaBenchCalm.OwnsWeather(c) || JawaBenchCalmProfile.OwnsWeather(c)) continue;
+                if (pic.Conditions.Contains(c) || !Core.Brought(Presses, pic.Station, c.startTick, c.uniqueID, true) || JawaBenchCalm.OwnsWeather(c) || JawaBenchCalmProfile.OwnsWeather(c)) continue;
                 c.suppressEndMessage = true;
                 c.End();
             }

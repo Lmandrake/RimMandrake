@@ -18,7 +18,7 @@ import selftest_station_posts as P  # noqa: E402  the build of a harness, and th
 
 CORE = "JawaBenchStationButtonsCore.cs"
 PROJ = os.path.join(HERE, "StationButtonsSelfTest", "StationButtonsSelfTest.csproj")
-N_UNITS = 26
+N_UNITS = 33
 BUTTONS, RESET, LABELS = "JawaBenchStationButtons.cs", "JawaBenchStationReset.cs", "JawaBenchReviewLabels.cs"
 
 PLANTS = [
@@ -42,7 +42,14 @@ PLANTS = [
     ("{ same = i; break; }", "{ }", "the_same_name_is_meant_first"),
     ("if (count == 1) return begins;", "", "the_start_of_one_name_is_enough"),
     ("if (count == 1) return begins;", "if (count > 0) return begins;", "the_start_of_two_names_is_refused"),
-    ("if (p.Tick <= tick) last = p.Station;", "last = p.Station;", "what_came_before_any_press_is_nobodys"),
+    ("if (p.Tick < tick || p.Tick == tick && id >= (condition ? p.Condition : p.Thing)) last = p.Station;", "last = p.Station;", "what_came_before_any_press_is_nobodys"),
+    ("id >= (condition ? p.Condition : p.Thing)", "true", "two_presses_at_one_tick_keep_their_own"),
+    ("(condition ? p.Condition : p.Thing)", "p.Thing", "a_condition_goes_by_its_own_count"),
+    ("p.Tick < tick ||", "", "an_older_thing_of_a_later_tick_is_the_last_presss"),
+    ("one.By.Add(station);", "one.By.Add(station); one.Back = putBack;", "one_setting_of_two_stations_comes_back_to_the_first_value"),
+    ("|| _settings[k].By.Contains(station)", "|| true", "a_station_puts_back_only_its_own_settings"),
+    ("if (onCell && !hasCell) return", "if (false) return", "a_tool_without_its_place_is_refused"),
+    ("if (onWorld) return", "if (false) return", "a_world_tool_is_refused"),
     ("return last != null && last == station;", "return last != null;", "what_came_after_anothers_press_is_not"),
 ]
 
@@ -62,6 +69,13 @@ WIRING = [
     (RESET, "what the reset took up itself is not taken for a mod's", r"Limbo\(Thing t\) => !Loose\.Contains\(t\)[\s\S]*Loose\.Add\(t\);[\s\S]*Loose\.Add\(p\);", True),
     (RESET, "what comes while the reset runs goes too", r"Place\(k, map, pic, gaps\)[\s\S]*Clear\(map, pic\)[\s\S]*Sky\(map, pic\)", True),
     (RESET, "what a mod keeps to itself is copied, never torn from it", r"Limbo\(", True),
+    (BUTTONS, "a tool without its place is refused when the sign is placed", r"string Bind\([\s\S]*?bad = PlaceFault\(act\.Name, TypeOf\(act\), s\);[\s\S]*?label\.Buttons = buttons;[\s\S]*Core\.PlaceFault\(", True),
+    (BUTTONS, "the place of an action is set before it runs", r"if \(s\.HasCell\) _cell = cell;\s*if \(!onPawns\) go\(\);[\s\S]{0,400}goPawn\(p\)", True),
+    (BUTTONS, "a reset puts its station's settings back", r"else\s*\{\s*SettingsBack\(station\);\s*why = JawaBenchStationReset\.Restore", True),
+    (BUTTONS, "a changed setting is remembered by its own name", r"Before\.Keep\(station, field\.DeclaringType\.FullName \+ \"\.\" \+ field\.Name,", True),
+    (RESET, "a press is marked in the count of things and of conditions", r"new Core\.Press \{[^}]*Thing = Find\.UniqueIDsManager\.GetNextThingID\(\), Condition = Find\.UniqueIDsManager\.GetNextGameConditionID\(\)", True),
+    (RESET, "what came is asked by its own number", r"t\.spawnedTick, t\.thingIDNumber\)[\s\S]*c\.startTick, c\.uniqueID, true\)", True),
+    (RESET, "the corpse of an older one is not new", r"foreach \(Thing t in On\(map, pic\.Area\)\)\s*if \([^\n]*!\(t is Corpse \w+ && \w+\.InnerPawn != null && Ours\(\w+\.InnerPawn\)\)", True),
 ]
 
 # the promises of design/specs/2027-01-01-station-buttons/boundary.md, each by its name: the units and the source checks that hold it
@@ -76,6 +90,9 @@ def t_a_wrong_button_is_refused_when_the_sign_is_placed():
     return held("an_unknown_action_is_refused",
                 "a_button_that_does_nothing_is_refused",
                 "the_start_of_two_names_is_refused",
+                "a_tool_without_its_place_is_refused",
+                "a_world_tool_is_refused",
+                "a tool without its place is refused when the sign is placed",
                 "every name is looked up when the sign is placed",
                 "the button of a thing is looked up when the sign is placed")
 
@@ -92,7 +109,7 @@ def t_a_click_on_the_sign_shows_the_commands():
 
 
 def t_an_action_gets_the_place_of_its_button():
-    return held("a_station_of_two_buttons", "the place of an action is given back after the press")
+    return held("a_station_of_two_buttons", "the place of an action is set before it runs", "the place of an action is given back after the press")
 
 
 def t_a_press_does_what_the_button_of_the_thing_does():
@@ -100,13 +117,21 @@ def t_a_press_does_what_the_button_of_the_thing_does():
 
 
 def t_reset_brings_back_the_thing_itself():
-    return held("a_reset_names_its_ground", "a thing that is gone comes back as itself", "what the reset took up itself is not taken for a mod's")
+    return held("a_reset_names_its_ground", "a thing that is gone comes back as itself", "what the reset took up itself is not taken for a mod's",
+                "a reset puts its station's settings back", "a changed setting is remembered by its own name",
+                "one_setting_of_two_stations_comes_back_to_the_first_value", "a_station_puts_back_only_its_own_settings")
 
 
 def t_reset_takes_away_only_what_came_since():
     return held("what_came_after_its_press_is_its_doing",
                 "what_came_after_anothers_press_is_not",
                 "what_came_before_any_press_is_nobodys",
+                "two_presses_at_one_tick_keep_their_own",
+                "a_condition_goes_by_its_own_count",
+                "an_older_thing_of_a_later_tick_is_the_last_presss",
+                "a press is marked in the count of things and of conditions",
+                "what came is asked by its own number",
+                "the corpse of an older one is not new",
                 "what comes while the reset runs goes too")
 
 

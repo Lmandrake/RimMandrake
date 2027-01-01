@@ -100,6 +100,40 @@ namespace JawaBench.BridgeTools
             U("what_came_after_its_press_is_its_doing", () => Is(C.Brought(presses, "S10", 150), true) ?? Is(C.Brought(presses, "S10", 300), true));
             U("what_came_after_anothers_press_is_not", () => Is(C.Brought(presses, "S10", 250), false) ?? Is(C.Brought(presses, "S12", 250), true));
             U("what_came_before_any_press_is_nobodys", () => Is(C.Brought(presses, "S10", 99), false) ?? Is(C.Brought(new List<C.Press>(), "S10", 5), false));
+
+            var same = new List<C.Press> { new C.Press { Station = "S1", Tick = 100, Thing = 500, Condition = 7 }, new C.Press { Station = "S2", Tick = 100, Thing = 520, Condition = 9 } };
+            U("two_presses_at_one_tick_keep_their_own", () => Is(C.Brought(same, "S1", 100, 510), true) ?? Is(C.Brought(same, "S2", 100, 510), false)
+                ?? Is(C.Brought(same, "S2", 100, 520), true) ?? Is(C.Brought(same, "S1", 100, 520), false));
+            U("a_condition_goes_by_its_own_count", () => Is(C.Brought(same, "S1", 100, 8, true), true) ?? Is(C.Brought(same, "S2", 100, 9, true), true)
+                ?? Is(C.Brought(same, "S1", 100, 9, true), false));
+            U("an_older_thing_of_a_later_tick_is_the_last_presss", () => Is(C.Brought(same, "S2", 101, 3), true) ?? Is(C.Brought(same, "S1", 100, 3), false));
+            U("one_setting_of_two_stations_comes_back_to_the_first_value", () =>
+            {
+                string wrong = null;
+                foreach (string first in new[] { null, "S1", "S2" })
+                {
+                    var c = new C.Changed();
+                    int v = 0;
+                    c.Keep("S1", "A.b", () => v = 0); v = 1;
+                    c.Keep("S2", "A.b", () => v = 1); v = 2;
+                    c.Back(first);
+                    c.Back(null);
+                    wrong = wrong ?? Is(v, 0);
+                }
+                return wrong;
+            });
+            U("a_station_puts_back_only_its_own_settings", () =>
+            {
+                var c = new C.Changed();
+                int a = 1, b = 1;
+                c.Keep("1:S1", "A.a", () => a = 0);
+                c.Keep("1:S10", "A.b", () => b = 0);
+                c.Back("1:S1");
+                return Is(a + "," + b, "0,1");
+            });
+            U("a_tool_without_its_place_is_refused", () => Is(C.PlaceFault("General/Kill", false, true, false)?.Contains("needs a cell"), true)
+                ?? Is(C.PlaceFault("General/Kill", false, true, true), null) ?? Is(C.PlaceFault("Cat/Go", false, false, false), null));
+            U("a_world_tool_is_refused", () => Is(C.PlaceFault("Cat/World", true, false, true)?.Contains("world map"), true));
             Console.WriteLine("U-count " + n);
             return 0;
         }
