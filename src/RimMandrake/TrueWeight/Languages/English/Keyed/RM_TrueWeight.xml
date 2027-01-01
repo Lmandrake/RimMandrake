@@ -8,6 +8,8 @@
   <RM_Weight_SetBuiltTip>A wall, a bed or a machine weighs what went into it. Off: the base game's numbers, where a generator is 1 kg.</RM_Weight_SetBuiltTip>
   <RM_Weight_SetGoods>Real weight of goods</RM_Weight_SetGoods>
   <RM_Weight_SetGoodsTip>Steel, wood and stone weigh ten times the base game's number, and recipes take amounts that fit: a wall 20 (40 of stone), furniture a quarter, a rifle 2 steel. Prices stay. Off: the base game's weights and recipes. Best set before a new game: what stands already keeps what it was built from.</RM_Weight_SetGoodsTip>
+  <RM_Weight_SetDesigned>Recipes designed from size</RM_Weight_SetDesigned>
+  <RM_Weight_SetDesignedTip>About 230 pyramids, wrecks, rugs, barriers and other things weigh what their size says, and cost what they weigh: a great pyramid is a hollow shell of 27,000 blocks. Their price follows the new recipe. Off: the recipes and masses of their own mods. Best set before a new game.</RM_Weight_SetDesignedTip>
   <RM_Weight_SecPull>Beasts and wagons</RM_Weight_SecPull>
   <RM_Weight_SetPull>Real packs</RM_Weight_SetPull>
   <RM_Weight_SetPullTip>A beast or a droid carries what its body can bear all day: a muffalo 216 kg, an elephant 600. Off: the base game's 35 kg times body size, and no wagon is pulled.</RM_Weight_SetPullTip>

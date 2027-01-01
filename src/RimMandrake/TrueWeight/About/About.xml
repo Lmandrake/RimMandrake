@@ -6,7 +6,7 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <modVersion>0.1.0</modVersion>
+  <modVersion>0.2.0</modVersion>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
@@ -20,7 +20,7 @@
   </loadAfter>
   <description>A kilogram is a kilogram.
 
-Goods: a bar of steel weighs 5 kg, a billet of wood 4 kg, a boulder 250 kg. A built thing weighs what went into it, so a granite wall is half a ton and a bed is one person's load.
+Goods: a bar of steel weighs 5 kg, a billet of wood 4 kg, a boulder 250 kg. A built thing weighs what went into it, so a granite wall is half a ton and a bed is one person's load. Some 230 great, wrecked and odd things are built anew from their size: a great pyramid is a hollow shell of 27,000 blocks.
 
 Bodies: a creature's mass comes from its size and its kind. A muffalo is 829 kg, an elephant 3.8 tons, a flier half of what its size says.
 

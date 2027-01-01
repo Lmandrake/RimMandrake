@@ -1,0 +1,444 @@
+defName	kind	stuffCats	massAuthored	cellsX	cellsZ	costList	costStuff	stuff	costAfter	stuffAfter	stuffUsed	massAfter
+AM_BlocksPristineLimestone	good	Stony										11
+Bioferrite	good	Metallic										2.5
+BlocksGranite	good	Stony										12.5
+BlocksLimestone	good	Stony										11
+BlocksMarble	good	Stony										12.5
+BlocksSandstone	good	Stony										10
+BlocksSlate	good	Stony										9
+BlocksVacstone	good	Stony										9
+Cloth	good	Fabric										0.026
+ComponentIndustrial	good											0.6
+ComponentSpacer	good											0.6
+DevilstrandCloth	good	Fabric										0.032
+Diamond	good	Gemstones;Stony										0.08
+FT_BlocksConcrete	good	Stony										7.5
+FT_ReinforcedConcreteBag	good	Metallic										12.5
+FT_WoodConcrete	good	Woody										2.5
+FiberComposite	good	Metallic										2
+GR_DarkYoungWoodLog	good	Woody										4
+GR_EldritchWool	good	Fabric										0.028
+GR_HugeBearCatPelt	good											8
+GR_HugeBearPelt	good											8
+GR_HybridChitin	good	Leathery										0.03
+GR_HybridScales	good	Leathery										0.01
+GR_HybridSilk	good	Fabric										0.025
+GR_LuxuriantHybridWool	good	Fabric										0.028
+GR_MechaWool	good	Fabric										0.05
+GR_MechanoidChip	good											0.2
+GR_MuffaloPelt	good											6
+GR_Shiftskin	good	Leathery										0.03
+GR_ThickHybridWool	good	Fabric										0.028
+GR_ThinHybridWool	good	Fabric										0.028
+GR_WolfPelt	good											4
+GU_RedWood	good	Woody										4
+Gold	good	Metallic										0.008
+Gravcore	good											5
+Gravitonium	good	Metallic										15
+GravlitePanel	good											0.25
+Hay	good											0.014
+Hyperweave	good	Fabric										0.038
+InsectJelly	good											0.025
+Jade	good	Gemstones;Stony										0.5
+KOTOR_Duracrete	good	Stony										20
+KOTOR_FabricArmorweave	good	Fabric										0.25
+KOTOR_IngotBeskar	good	Metallic										20
+KOTOR_IngotCortosis	good	Metallic										4
+KOTOR_Plastoid	good	Woody										0.5
+KOTOR_UltraComponent	good											0.4
+Leather_AlphaThrumbo	good	Leathery										0.03
+Leather_Armadillo	good	Leathery										0.03
+Leather_Bear	good	Leathery										0.03
+Leather_Bird	good	Leathery										0.03
+Leather_Bluefur	good	Leathery										0.03
+Leather_Camel	good	Leathery										0.03
+Leather_Chinchilla	good	Leathery										0.03
+Leather_Dog	good	Leathery										0.03
+Leather_Dread	good	Leathery										0.03
+Leather_Elephant	good	Leathery										0.03
+Leather_Fox	good	Leathery										0.03
+Leather_GuineaPig	good	Leathery										0.03
+Leather_Heavy	good	Leathery										0.03
+Leather_Hippo	good	Leathery										0.03
+Leather_Human	good	Leathery										0.03
+Leather_Light	good	Leathery										0.03
+Leather_Lizard	good	Leathery										0.03
+Leather_Mastodon	good	Leathery										0.03
+Leather_Mink	good	Leathery										0.03
+Leather_Panthera	good	Leathery										0.03
+Leather_Patch	good	Leathery										0.03
+Leather_Pig	good	Leathery										0.03
+Leather_Plain	good	Leathery										0.03
+Leather_Rhinoceros	good	Leathery										0.03
+Leather_Sealskin	good	Leathery										0.03
+Leather_Thrumbo	good	Leathery										0.03
+Leather_Wolf	good	Leathery										0.03
+Meat_Human	good											0.03
+Meat_Twisted	good											0.03
+Napalm	good											0.8
+Obsidian	good	Metallic;Stony										5
+OuterRim_Beskar	good	Metallic										2
+OuterRim_ComponentHypertech	good											0.8
+OuterRim_Duracrete	good	Stony										5
+OuterRim_Durafiber	good	Fabric										0.026
+OuterRim_Permacrete	good	Stony										5
+OuterRim_Plastcrete	good	Stony										5
+OuterRim_PureBeskar	good	Metallic										2
+Plasteel	good	Metallic										2.5
+RM_BlackChitin	good	Leathery										0.03
+RM_Bones	good	Woody										2
+RM_CactusHide	good	Leathery										0.03
+RM_CharLace	good	Metallic										1
+RM_ChatrakPlate	good	Leathery										0.2
+RM_CrystalChitin	good	Leathery										0.03
+RM_DeadSmartsteel	good											5
+RM_Dewsilk	good	Fabric										0.02
+RM_DhokkurHide	good	Leathery										0.03
+RM_Fishskin	good	Leathery										0.03
+RM_Floatstone	good	Stony										1
+RM_FragileChitin	good	Leathery										0.03
+RM_FurnaceHide	good	Leathery										0.03
+RM_GiantBone	good	Stony										10
+RM_GloomcastHide	good	Leathery										0.03
+RM_GlowGoo	good											0.05
+RM_GrayChitin	good	Leathery										0.03
+RM_GutMotherSac	good	RM_GutMotherCulture										4
+RM_GutMotherStarter	good	RM_GutMotherCulture										1.5
+RM_LampBladder	good											0.3
+RM_Lanternstone	good	Stony										10
+RM_Leather_Huldu	good	Leathery										0.03
+RM_Leather_Mirrak	good	Leathery										0.03
+RM_Leather_RaptorPlates	good	Leathery										0.03
+RM_Leather_RaptorPlatesMiasma	good	Leathery										0.03
+RM_Leather_TarCured	good	Leathery										0.04
+RM_LilianaSilk	good	Fabric										0.01
+RM_LivePatternMetal	good											5
+RM_MediumChitin	good	Leathery										0.03
+RM_MoonlessSilk	good	Leathery										0.026
+RM_MothSilk	good	Fabric										0.01
+RM_MurrelithPlumage	good	Fabric										0.028
+RM_MushroomLeather	good	Leathery										0.03
+RM_MushroomLog	good	Woody										4
+RM_NoothelmBulb	good											0.3
+RM_OllimWood	good	Woody										5
+RM_ProjectorCore	good											2
+RM_RuqqalFibre	good	Fabric										0.03
+RM_SikkaSikkaSilk	good	Fabric										0.02
+RM_SkarridHide	good	Leathery										0.045
+RM_SlackwaxTimber	good	Woody										4
+RM_SlimeBlock	good	Stony										5
+RM_SummBone	good	Woody										2.5
+RM_SunGlass	good	Stony										5
+RM_SweetlineWool	good	Fabric										0.028
+RM_TelluroxShell	good	Leathery										0.06
+RM_TetherChain	good											1.5
+RM_ToxiChitin	good	Leathery										0.03
+RM_Vexxith	good	Metallic										10
+RM_WM_AncientComponent	good											0.8
+RM_WaveglassShard	good											0.3
+RM_WeakChitin	good	Leathery										0.03
+RSW_CrimsonSilk	good	Fabric										0.01
+RSW_DeepChitin	good	Leathery										0.03
+RSW_Durasteel	good	Metallic										6.75
+RSW_FiredCeramicware	good	Stony										10
+RSW_InsectChitin	good	Leathery										0.05
+RSW_Leather_Bantha	good	Leathery										0.03
+RSW_Leather_Bright	good	Leathery										0.03
+RSW_Leather_Crustapod	good	Leathery										0.03
+RSW_Leather_Dark	good	Leathery										0.03
+RSW_Leather_Fambaa	good	Leathery										0.03
+RSW_Leather_Felinoid	good	Leathery										0.03
+RSW_Leather_Gundark	good	Leathery										0.03
+RSW_Leather_Horax	good	Leathery										0.03
+RSW_Leather_Insectile	good	Leathery										0.03
+RSW_Leather_Insectine	good	Leathery										0.03
+RSW_Leather_KraytDragon	good	Leathery										0.03
+RSW_Leather_LavaFlea	good	Leathery										0.03
+RSW_Leather_Magma	good	Leathery										0.03
+RSW_Leather_Mammavian	good	Leathery										0.03
+RSW_Leather_Nerf	good	Leathery										0.03
+RSW_Leather_Rancor	good	Leathery										0.03
+RSW_Leather_Reptavian	good	Leathery										0.03
+RSW_Leather_ReptoFur	good	Leathery										0.03
+RSW_Leather_Reptomammal	good	Leathery										0.03
+RSW_Leather_Roggwart	good	Leathery										0.03
+RSW_Leather_Ronto	good	Leathery										0.03
+RSW_Leather_Saurian	good	Leathery										0.03
+RSW_Leather_SoftFur	good	Leathery										0.03
+RSW_Leather_Testudine	good	Leathery										0.03
+RSW_Leather_Tough	good	Leathery										0.03
+RSW_Leather_Vapaad	good	Leathery										0.03
+RSW_Leather_Wampa	good	Leathery										0.03
+RSW_Leather_Wraid	good	Leathery										0.03
+RSW_Leather_Zakkeg	good	Leathery										0.03
+RSW_ResourceBlueCrystal	good	Stony										10
+RSW_RoyalChitin	good	Leathery										0.03
+RSW_SarlacciSpore	good											4
+RSW_Silica_Meat	good											0.03
+RSW_Transparisteel	good	Stony										4
+RSW_WoolBantha	good	Fabric										0.028
+RSW_WoolCoarse	good	Fabric										0.028
+RSW_WoolMastmot	good	Fabric										0.028
+RSW_WoolNerf	good	Fabric										0.028
+RSW_WoolTaozin	good	Fabric										0.028
+RawFungus	good											0.03
+Ruby	good	Gemstones;Stony										0.08
+Sapphire	good	Gemstones;Stony										0.08
+Shard	good											0.6
+Shell_AntigrainWarhead	good											1.25
+Shell_Deadlife	good											1.25
+Shell_EMP	good											1.25
+Shell_Firefoam	good											1.25
+Shell_HighExplosive	good											1.25
+Shell_Incendiary	good											1.25
+Shell_Smoke	good											1.25
+Shell_Toxic	good											1.25
+Silver	good	Metallic										0.008
+Skull	good											1.5
+SmokeleafLeaves	good											0.03
+Steel	good	Metallic										5
+Synthamide	good	Fabric;Leathery										0.032
+Synthread	good	Fabric										0.025
+Synthylene	good	Woody										2
+Uranium	good	Metallic										10
+VAEWaste_ToxicLeather	good	Leathery										0.03
+VQE_GenetronComponent	good											0.85
+WoodLog	good	Woody										4
+WoolAlpaca	good	Fabric										0.028
+WoolBison	good	Fabric										0.028
+WoolMastodon	good	Fabric										0.028
+WoolMegasloth	good	Fabric										0.028
+WoolMuffalo	good	Fabric										0.028
+WoolMuskox	good	Fabric										0.028
+WoolSheep	good	Fabric										0.028
+AM_Building_Misc_FleshmassPiece2x2c	built			2	2	Meat_Twisted:1	0		Meat_Twisted:1	0		60
+AM_FuturisticPyramid	built		300000	24	24		7500	Metallic		15000	Steel	75000
+AM_Building_Misc_FleshmassPiece1x1c	built			1	1	Meat_Twisted:1	0		Meat_Twisted:1	0		60
+RSW_DeadSarlaccHusk	built			12	9	RSW_SarlacciSpore:1	0		RSW_SarlacciSpore:1	0		54000
+BreadMoAM_Crosstie	built		600	3	1	Steel:20	0		Steel:40	0		200
+guy762_SecretFloorPanel_darkwhiteoutlines	built		8000	2	3	Steel:300	0		Steel:300	0		1500
+guy762_SecretFloorPanel_DoomgiverTile	built		8000	2	3	Steel:300	0		Steel:300	0		1500
+guy762_SecretFloorPanel_DreadnaughtCabinTile_blue	built		8000	2	3	Steel:300	0		Steel:300	0		1500
+guy762_SecretFloorPanel_DreadnaughtCabinTile_black	built		8000	2	3	Steel:300	0		Steel:300	0		1500
+VFES_Complex_Charge	built		300	1	1	ComponentSpacer:3;Plasteel:70	5	Metallic;Woody;Stony	ComponentSpacer:3;Plasteel:70	10	Steel	226.8
+RUT_InsectJellyWall	built			1	1	InsectJelly:4	0		InsectJelly:4	0		280
+Filth_NapalmTrail	built			1	1	Napalm:2	0		Napalm:2	0		1.6
+VFES_Complex_GraserCannon	built		300	1	1	ComponentSpacer:5;Plasteel:100	5	Metallic;Woody;Stony	ComponentSpacer:5;Plasteel:100	10	Steel	303
+RusticRug_Medium	built		100	3	3	Cloth:100	0		Cloth:200	0		5.2
+RusticRug_Broad	built		150	4	4	Cloth:150	0		Cloth:350	0		9.1
+AM_MesoamericanRug_Medium	built		100	3	3	Cloth:100	0		Cloth:200	0		5.2
+AM_MesoamericanRug_Broad	built		150	4	4	Cloth:150	0		Cloth:350	0		9.1
+BreadMoAM_DiscardedRadiationSuit	built			1	1	Cloth:5	0		Cloth:5	0		12
+AM_GreatPyramid	built		100000	24	24		9000	Stony		27000	BlocksGranite	337500
+AM_Sphynx	built		50000	12	18		4500	Stony		13500	BlocksGranite	168750
+AM_MesoamericanPyramid	built		100000	24	24		9000	Stony		25000	BlocksGranite	312500
+RSW_SarlaccPitColossal	built			25	17	RSW_SarlacciSpore:3;RSW_Silica_Meat:2000	0		RSW_SarlacciSpore:3;RSW_Silica_Meat:2000	0		1785000
+AM_Megalith	built		5000	3	3		550	Stony		800	BlocksGranite	10000
+GravForge	built		20	3	2	ComponentSpacer:10;Gravcore:2;GravlitePanel:150;Plasteel:200	0		ComponentSpacer:10;Gravcore:2;GravlitePanel:150;Plasteel:200	0		553.5
+VFES_Complex_Hmg	built		300	1	1	ComponentIndustrial:6;Steel:90	5	Fabric;Leathery	Steel:20;ComponentIndustrial:6	5	Cloth	404
+GR_BiomechanicalLabBeacon	built			1	1	GR_MechanoidChip:1	0		GR_MechanoidChip:1;Steel:20	0		100.2
+MUS_SpaceBase_DoubleSofa	built		70	2	1	Steel:20	180	Fabric;Leathery	Steel:12	180	Cloth	64.68
+RSW_SarlaccPitGreat	built			15	10	RSW_SarlacciSpore:2;RSW_Silica_Meat:800	0		RSW_SarlacciSpore:2;RSW_Silica_Meat:800	0		375000
+RSW_SarlaccPit	built			9	6	RSW_SarlacciSpore:1;RSW_Silica_Meat:300	0		RSW_SarlacciSpore:1;RSW_Silica_Meat:300	0		81000
+GS_Carpet_Star	built		5	3	5		140	Fabric;Leathery		200	Cloth	5.2
+GS_Carpet_cult	built		5	3	5		140	Fabric;Leathery		200	Cloth	5.2
+GS_Carpet_forge	built		5	3	5		140	Fabric;Leathery		200	Cloth	5.2
+MUS_SpaceBase_Sofa	built		35	1	1	Steel:10	90	Fabric;Leathery	Steel:6	90	Cloth	32.34
+FT_Tetrapods	built		150	2	1	FT_BlocksConcrete:10	0		FT_BlocksConcrete:80	0		3000
+BreadMoAM_AncientTunnelBoringMachine	built		1500	5	7	ComponentIndustrial:4;ComponentSpacer:1;Plasteel:65;Steel:85;Uranium:17	0		ComponentIndustrial:4;ComponentSpacer:1;Plasteel:65;Steel:85;Uranium:17	0		40000
+MUS_SpaceBase_Bed	built		40	1	2	Steel:15	30	Fabric;Leathery	Steel:8	30	Cloth	40.78
+MUS_SpaceBase_BedV	built		40	1	2	Steel:15	30	Fabric;Leathery	Steel:8	30	Cloth	40.78
+ProximityDetector	built		20	1	1	Bioferrite:15;ComponentIndustrial:1	0		Bioferrite:15;ComponentIndustrial:1	0		38.1
+GM_RusticPrisonBed	built		30	1	2		15	Woody		8	WoodLog	32
+RM_VeilPane	built			3	3	RM_WaveglassShard:8	0		RM_WaveglassShard:8	0		500
+OuterRim_TibannaExtractorHeavy	built		30	4	4	OuterRim_ComponentHypertech:16;RSW_Durasteel:800	0		OuterRim_ComponentHypertech:16;RSW_Durasteel:800	0		5412.8
+AM_Pyramid	built		5000	7	7		900	Stony;Gemstones		1800	BlocksGranite	22500
+VFES_Complex_HeavyIncineratorComplex	built		300	1	1	Bioferrite:60;ComponentIndustrial:6;Steel:100	5	Metallic;Woody;Stony	Steel:20;ComponentIndustrial:6;Bioferrite:60	10	Steel	303.6
+KOTOR_FuelRefinery	built		20	7	7	ComponentIndustrial:25;ComponentSpacer:5;RSW_Durasteel:500	0		RSW_Durasteel:500;ComponentIndustrial:25;ComponentSpacer:5;Steel:1200	0		9393
+RM_KneelingChassis_Slagged	built		60	1	1	ComponentIndustrial:1;Steel:25	0		ComponentIndustrial:1;Steel:25	0		125.6
+VFES_Complex_Minigun	built		300	1	1	ComponentIndustrial:14;Steel:140	5	Fabric;Leathery	Steel:30;ComponentIndustrial:14	5	Cloth	459
+HeronCurtainTribal	built		10	1	1		25	Fabric;Leathery	WoodLog:1	25	Cloth	4.65
+HeronCurtainTribalDouble	built		20	2	1		50	Fabric;Leathery	WoodLog:2	50	Cloth	9.3
+HeronCurtainTribalTriple	built		30	3	1		75	Fabric;Leathery	WoodLog:3	75	Cloth	13.95
+BreadMoAM_WarningBoard	built		15	1	1	Steel:5	0		Steel:5	0		90
+RM_KneelingChassis_Posed	built		60	1	1	ComponentIndustrial:2;Steel:30	0		ComponentIndustrial:2;Steel:30	0		151.2
+AM_EatingMat	built		10	2	2	Hay:50	0	Metallic;Woody;Stony	Hay:150	0		2.1
+RadiatorTowelRail	built		50	1	1	Steel:15	10	Metallic;Stony	Steel:2	4	Steel	30
+MUS_SpaceBase_BarStool	built		15	1	1	Steel:5	20	Fabric;Leathery	Steel:3	20	Cloth	15.52
+MUS_SpaceBase_LeftBench	built		15	1	1	Steel:5	20	Fabric;Leathery	Steel:4	20	Cloth	20.52
+MUS_SpaceBase_RightBench	built		15	1	1	Steel:5	20	Fabric;Leathery	Steel:4	20	Cloth	20.52
+kotor_PlasmaFurnace	built		20	3	2	ComponentIndustrial:20;ComponentSpacer:4;KOTOR_IngotCortosis:100;KOTOR_UltraComponent:2;RSW_Durasteel:350	0		ComponentIndustrial:20;ComponentSpacer:4;KOTOR_IngotCortosis:100;KOTOR_UltraComponent:2;RSW_Durasteel:350	0		2777.7
+Couch	built		70	2	1		200	Fabric;Leathery	Steel:9	200	Cloth	50.2
+LWM_Safe	built		500	1	1		300	Metallic		100	Steel	500
+MegascreenTelevision	built		10	3	1	ComponentIndustrial:22;Steel:260	0		Steel:24;ComponentIndustrial:22	0		133.2
+RH_HESCO_Wall	built			1	1		15	Fabric;Leathery	Steel:2	15	Cloth	2000
+RH_HESCO_Wall_Embrasure	built			1	1		15	Fabric;Leathery	Steel:2	15	Cloth	1600
+UnstablePowerCell	built		15	1	1	ComponentIndustrial:2	0		ComponentIndustrial:2	0		250
+Armchair	built		35	1	1		110	Fabric;Leathery	Steel:5	110	Cloth	27.86
+GR_ElectroWomb	built		25	1	1	ComponentIndustrial:1;Steel:15	0		ComponentIndustrial:1;Steel:15	0		75.6
+BreadMoAM_AncientRustedTruck	built		600	4	2	Steel:100	0		Steel:100	0		1200
+BreadMoAM_AncientGiantRockExcavator	built		1500	9	9	ComponentSpacer:1;Steel:250	0		ComponentSpacer:1;Steel:250	0		90000
+RimFridge_SingleRefrigerator	built		30	1	1	Steel:20;ComponentIndustrial:1	0		Steel:14;ComponentIndustrial:1	0		70.6
+OuterRim_TibannaExtractorLight	built		15	3	3	OuterRim_ComponentHypertech:8;Steel:340	0		OuterRim_ComponentHypertech:8;Steel:340	0		1706.4
+BathtubStuff	built		50	1	2	Steel:5	30	Metallic;Woody;Stony	Steel:2	16	Steel	90
+AM_BaptismalFont	built		100	1	1		75	Metallic;Stony		24	Steel	120
+AM_RelicSmashingAltar	built		100	1	1	Gold:15	75	Metallic;Stony;Woody	Gold:15	24	Steel	120.12
+TotemicSlab_Medium	built		100	3	3		100	Woody		30	WoodLog	120
+AnimalistSlab_Medium	built		100	3	3		100	Woody		30	WoodLog	120
+AM_GrayStatueDecorative	built		50	1	1	Steel:40	0		Steel:20	0		100
+BreadMoAM_AncientIndoorFireHydrants	built		15	1	1	Steel:10	0		Steel:10	0		120
+ShowerSimple	built		20	1	1	Steel:15	0		Steel:4	0		20
+TotemicSlab_Broad	built		150	4	4		150	Woody		54	WoodLog	216
+AnimalistSlab_Broad	built		150	4	4		150	Woody		54	WoodLog	216
+MUS_SpaceBase_AnimalBed	built		10	1	1	Steel:5	10	Fabric;Leathery	Steel:2	10	Cloth	10.26
+BreadMoAM_AncientExcavatorBucketWheel	built		450	5	5	ComponentIndustrial:1;Plasteel:15;Steel:55;Uranium:15	0		ComponentIndustrial:1;Plasteel:15;Steel:55;Uranium:15	0		18000
+MUS_SpaceBase_DoubleBed	built		40	2	2	Steel:30	50	Fabric;Leathery	Steel:14	50	Cloth	71.3
+MUS_SpaceBase_DoubleBedV	built		40	2	2	Steel:30	50	Fabric;Leathery	Steel:14	50	Cloth	71.3
+VGE_CompactMultiAnalyzer	built		30	1	1	ComponentIndustrial:6;Gold:10;GravlitePanel:10;Plasteel:40	0		ComponentIndustrial:6;Gold:10;GravlitePanel:10;Plasteel:40	0		106.18
+Bedroll	built		2.5	1	2		40	Fabric;Leathery		60	Cloth	1.56
+KneelSheet	built		2.5	2	2		80	Fabric;Leathery		80	Cloth	2.08
+BathMat	built		2.5	1	1		20	Fabric		20	Cloth	0.52
+BedrollDouble	built		4.5	2	2		85	Fabric;Leathery		130	Cloth	3.38
+GR_LooseCables	built			3	3	Steel:1	0		Steel:1	0		25
+OuterRim_FusionReactorPortable	built		20	1	1	OuterRim_ComponentHypertech:30;RSW_Durasteel:900;Uranium:50	0		RSW_Durasteel:50;Uranium:10;OuterRim_ComponentHypertech:30	0		461.5
+DarktorchFungus	built			1	1	RawFungus:20	0		RawFungus:40	0		1.2
+AM_StoneBedroll	built		50	1	2		45	Metallic;Woody;Stony		16	Steel	80
+VQE_AncientResearchTerminal	built			1	1	ComponentIndustrial:1	0		ComponentIndustrial:1	0		120
+VQE_AncientResearchTerminal_Off	built			1	1	ComponentIndustrial:1	0		ComponentIndustrial:1	0		120
+VQE_AncientResearchTerminal_Cracked	built			1	1	ComponentIndustrial:1	0		ComponentIndustrial:1	0		100
+OuterRim_HypertechTerminalWide	built		20	4	1	OuterRim_ComponentHypertech:8;RSW_Durasteel:240	0		RSW_Durasteel:80;OuterRim_ComponentHypertech:8	0		546.4
+HeadColumn	built		15	1	1	BlocksLimestone:20;BlocksMarble:20;BlocksSandstone:20;BlocksSlate:20;Skull:9	25	Stony	BlocksLimestone:20;BlocksMarble:20;BlocksSandstone:20;BlocksSlate:20;Skull:9	25	BlocksGranite	1176
+AnimalFlap	built			1	1		25	Fabric;Leathery	WoodLog:1	25	Cloth	4.65
+KneelPillow	built		2.5	1	1		25	Fabric;Leathery		40	Cloth	1.04
+RH2_CamoNettingFlap	built			1	1		25	Fabric;Leathery	Steel:1	25	Cloth	5.65
+RH2_CanvasChair	built		2	1	1		25	Fabric;Leathery	Steel:1	25	Cloth	5.65
+RM_WM_AutomatedCrematorium_Wrecked	built		115	3	3	Steel:30	0		Steel:30	0		1200
+BreadMoAM_AncientOreDressingMachine	built		150	5	5	ComponentIndustrial:1;Plasteel:15;Steel:35	0		ComponentIndustrial:1;Plasteel:15;Steel:35	0		15000
+RH2_LoungeArmchair	built		20	1	1		110	Fabric;Leathery	Steel:5	110	Cloth	27.86
+CannibalPlatter	built		25	2	3	Meat_Human:120	0		Meat_Human:120	0		3.6
+Burnbong	built		25	1	1	SmokeleafLeaves:150;WoodLog:30	0		WoodLog:15;SmokeleafLeaves:150	0		64.5
+NapalmBomb	built		25	1	1	Napalm:75	0		Napalm:75;Steel:3	0		75
+FT_ENIAC	built		2500	4	2	ComponentIndustrial:18;Steel:800	0		ComponentIndustrial:18;Steel:800	0		4010.8
+BreadMoAM_AncientMineralExports	built		15	1	2	Steel:5	0		Steel:5	0		250
+BreadMoAM_MineralExports	built		150	1	2	Steel:50	0		Steel:50	0		250
+BreadMoAM_AncientExcavatorPowerFacilities	built		450	5	5	ComponentSpacer:1;Steel:150	0		ComponentSpacer:1;Steel:150	0		25000
+RM_FungalGlowGooTorch	built		1	1	1	RM_GlowGoo:5;RawFungus:20	0		RawFungus:40;RM_GlowGoo:5	0		1.45
+VGE_GravhulkEngine	built		100	5	5	ComponentSpacer:16;Gravcore:5;GravlitePanel:200;Plasteel:200	0		Gravcore:5;GravlitePanel:200;ComponentSpacer:16;Plasteel:200;Steel:400	0		2584.6
+BreadMoAM_ElectricalEquipment	built		150	1	4	ComponentIndustrial:1;Plasteel:10;Steel:50	0		ComponentIndustrial:1;Plasteel:10;Steel:50	0		275.6
+BreadMoAM_MineralConveyor	built		150	1	4	ComponentIndustrial:1;Plasteel:10;Steel:50	0		ComponentIndustrial:1;Plasteel:10;Steel:50	0		275.6
+BreadMoAM_AncientMineralConveyor	built		15	1	4	ComponentIndustrial:1;Plasteel:1;Steel:5	0		ComponentIndustrial:1;Plasteel:1;Steel:5	0		250
+RM_DecoyShadeTarp	built		4	3	3	WoodLog:6	20	Fabric;Leathery	WoodLog:1	20	Cloth	4.52
+RM_WM_Autoloom_Wrecked	built		65	3	5	Steel:25	0		Steel:25	0		1300
+RM_WM_MedicineGranulator_Wrecked	built		65	5	3	Steel:25	0		Steel:25	0		1300
+BreadMoAM_AncientTruckCompartment	built		200	4	2	Steel:80	0		Steel:80	0		1500
+GR_WolfRug	built		5	2	2	GR_WolfPelt:1	0		GR_WolfPelt:1	0		4
+AnimalBed	built		5	1	1		40	Fabric;Leathery		80	Cloth	2.08
+RM_WM_Autofarmer_Wrecked	built		60	7	3	Steel:25	0		Steel:25	0		1500
+RM_WM_AutomatedAmmunitionPress_Wrecked	built		60	3	4	Steel:25	0		Steel:25	0		1400
+RM_WM_AutomatedBiofuelRefinery_Wrecked	built		60	3	4	Steel:25	0		Steel:25	0		1100
+RM_WM_AutomatedFishfarm_Wrecked	built		35	3	3	Steel:15	0		Steel:15	0		400
+RM_WM_AutomatedMachiningBay_Wrecked	built		115	5	5	Steel:50	0		Steel:50	0		2700
+RM_WM_AutomatedDistillery_Wrecked	built		45	3	3	Steel:20	0		Steel:20	0		700
+BreadMoAM_AncientSemiTrailer	built		200	4	2	Steel:90	0		Steel:90	0		1500
+RM_WM_AutomatedAssembler_Wrecked	built		100	5	5	Steel:45	0		Steel:45	0		2500
+RM_WM_AutomatedCannery_Wrecked	built		65	3	5	Steel:30	0		Steel:30	0		1400
+RM_WM_ConveyorOven_Wrecked	built		65	3	5	Steel:30	0		Steel:30	0		1600
+RM_WM_NeutroamineSynthesizer_Wrecked	built		65	5	3	Steel:30	0		Steel:30	0		1300
+RM_GutMotherVat	built			2	2	RawFungus:25	1	RM_GutMotherCulture	RawFungus:25	1	RM_GutMotherSac	800
+VEFS_TrapShockmine	built		2.5	1	1	ComponentIndustrial:1;ComponentSpacer:1	0		ComponentIndustrial:1;ComponentSpacer:1;Steel:2	0		11.2
+TrapIED_AntigrainWarhead	built		2	1	1	Shell_AntigrainWarhead:1	0		Shell_AntigrainWarhead:1	0		1.25
+BreadMoAM_AncientRockMiningCar	built		500	5	3	Steel:250	0		Steel:250	0		20000
+RM_WM_AutomatedMasonrySaw_Wrecked	built		40	3	3	Steel:20	0		Steel:20	0		1000
+RM_WM_AutomatedSmelter_Wrecked	built		60	3	4	Steel:30	0		Steel:30	0		1700
+AM_MummyMale	built		5	1	1		50	Fabric		50	Cloth	20
+AM_MummyFemale	built		5	1	1		50	Fabric		50	Cloth	20
+RM_WM_AutomatedAlloyForge_Wrecked	built		100	5	5	Steel:55	0		Steel:55	0		3200
+RM_LureAwning	built			3	3	WoodLog:10	25	Leathery	WoodLog:10	25	Leather_Plain	40.75
+GR_MuffaloRug	built		8	2	2	GR_MuffaloPelt:1	0		GR_MuffaloPelt:1	0		6
+KOTOR_ReactorRhydonium_small	built		250	2	2	ComponentSpacer:2;KOTOR_IngotCortosis:20;KOTOR_UltraComponent:1;RSW_Durasteel:100	0		ComponentSpacer:2;KOTOR_IngotCortosis:20;KOTOR_UltraComponent:1;RSW_Durasteel:100	0		756.6
+AM_GrandGate	built		2000	3	3		500	Stony		1000	BlocksGranite	12500
+RM_WM_AutomatedMincer_Wrecked	built		40	3	3	Steel:25	0		Steel:25	0		900
+RSW_WreckedSkiff	built		90	4	2	ComponentIndustrial:2;Steel:60	0		ComponentIndustrial:2;Steel:60	0		900
+BreadMoAM_AncientMudCarriage	built		350	5	3	Steel:250	0		Steel:250	0		19000
+RM_WM_AutomatedDrillPlatform_Wrecked	built		35	3	3	Steel:25	0		Steel:25	0		1200
+RM_NoothelmLampClipped	built		3	1	1	RM_NoothelmBulb:1;RM_TetherChain:1	0		RM_NoothelmBulb:1;RM_TetherChain:1	0		1.8
+FT_Barrier	built		20	2	1	FT_BlocksConcrete:10	0		FT_BlocksConcrete:66	0		495
+FT_BarrierDiagonal	built		20	2	2	FT_BlocksConcrete:10	0		FT_BlocksConcrete:92	0		690
+RM_SummGreatBone	built		40	4	2	RM_SummBone:60	0		RM_SummBone:60	0		150
+SleepSuppressor	built		100	2	1	Bioferrite:100;Shard:1;Steel:25	0		Bioferrite:100;Shard:1;Steel:25	0		375.6
+RSW_CrawlerTreadWreck	built		140	4	2	Steel:110	0		Steel:110	0		4000
+VEE_JadeChunk	built			1	1	Jade:4	0		Jade:4	0		200
+VME_Bonfire	built		400	5	5	WoodLog:400	0		WoodLog:400	0		1600
+LWM_DS_RimFridge_Refrigerator	built		100	2	1	Steel:80;ComponentIndustrial:3	0		Steel:40;ComponentIndustrial:3	0		201.8
+RM_HoolimbreLampClipped	built		3	1	1	RM_LampBladder:2;RM_TetherChain:1	0		RM_LampBladder:2;RM_TetherChain:1	0		2.1
+RimFridge_QuadRefrigerator	built		70	4	1	Steel:60;ComponentIndustrial:2	0		Steel:60;ComponentIndustrial:2	0		301.2
+RM_AerosolScreen	built		35	2	2	ComponentSpacer:2;Plasteel:60;RM_ProjectorCore:1	0		Plasteel:60;ComponentSpacer:2;RM_ProjectorCore:1;Steel:30	0		303.2
+VGE_CompactResearchBench	built		20	3	1	ComponentIndustrial:10;GravlitePanel:20;Steel:200	150	Metallic	GravlitePanel:20;Steel:20;ComponentIndustrial:10	20	Steel	211
+RM_WreckedCart	built		35	2	2	Steel:10;WoodLog:30	0		Steel:10;WoodLog:30	0		170
+BreadMoAM_AncientPlasteelMiningCars	built		550	5	3	Plasteel:375;Steel:350	0		Plasteel:375;Steel:350	0		5000
+TrapIED_HighExplosive	built		2	1	1	Shell_HighExplosive:2	0		Shell_HighExplosive:2	0		2.5
+TrapIED_Incendiary	built		2	1	1	Shell_Incendiary:2	0		Shell_Incendiary:2	0		2.5
+TrapIED_EMP	built		2	1	1	Shell_EMP:2	0		Shell_EMP:2	0		2.5
+TrapIED_Smoke	built		2	1	1	Shell_Smoke:2	0		Shell_Smoke:2	0		2.5
+TrapIED_Firefoam	built		2	1	1	Shell_Firefoam:2	0		Shell_Firefoam:2	0		2.5
+TrapIED_ToxGas	built		2	1	1	Shell_Toxic:2	0		Shell_Toxic:2	0		2.5
+TrapIED_Deadlife	built		2	1	1	Shell_Deadlife:2	0		Shell_Deadlife:2	0		2.5
+GR_HugeBearRug	built		10	2	2	GR_HugeBearPelt:1	0		GR_HugeBearPelt:1	0		8
+GR_CommsTable	built			3	3	Steel:5	0		Steel:5	0		800
+VEFS_TrapLandmine	built		2	1	1	ComponentIndustrial:1;Shell_HighExplosive:2	0		Shell_HighExplosive:2;ComponentIndustrial:1;Steel:1	0		8.1
+VGE_SolarPanelling	built			1	1	ComponentIndustrial:1;GravlitePanel:10	0		GravlitePanel:10;ComponentIndustrial:1;Steel:1	0		8.1
+VQE_Genetron_Atomic	built			6	6	ComponentSpacer:8;Plasteel:50;VQE_GenetronComponent:2	0		ComponentSpacer:8;Plasteel:50;VQE_GenetronComponent:2	0		3983.8
+GR_HugeBearCatRug	built		15	2	2	GR_HugeBearCatPelt:1	0		GR_HugeBearCatPelt:1	0		8
+VFEArch_PicketFence	built			1	1		1	Woody		1	WoodLog	4
+RM_PatternHull	built			1	1	RM_DeadSmartsteel:8;RM_LivePatternMetal:1	0		RM_DeadSmartsteel:16;RM_LivePatternMetal:1	0		85
+RM_WM_Autofarmer_Kludged	built		60	7	3	ComponentIndustrial:3;Steel:90	0		ComponentIndustrial:3;Steel:90	0		1951.8
+RM_WM_Autofarmer_Refurbished	built		60	7	3	ComponentIndustrial:6;RM_WM_AncientComponent:1;Steel:150	0		ComponentIndustrial:6;RM_WM_AncientComponent:1;Steel:150	0		2254.4
+RM_WM_Autoloom_Kludged	built		65	3	5	ComponentIndustrial:3;Steel:90	0		ComponentIndustrial:3;Steel:90	0		1751.8
+RM_WM_Autoloom_Refurbished	built		65	3	5	ComponentIndustrial:6;RM_WM_AncientComponent:1;Steel:150	0		ComponentIndustrial:6;RM_WM_AncientComponent:1;Steel:150	0		2054.4
+RM_WM_AutomatedAlloyForge_Kludged	built		100	5	5	ComponentIndustrial:6;Steel:210	0		ComponentIndustrial:6;Steel:210	0		4253.6
+RM_WM_AutomatedAlloyForge_Refurbished	built		100	5	5	ComponentIndustrial:10;ComponentSpacer:2;RM_WM_AncientComponent:1;Steel:350	0		ComponentIndustrial:10;ComponentSpacer:2;RM_WM_AncientComponent:1;Steel:350	0		4958
+RM_WM_AutomatedAmmunitionPress_Kludged	built		60	3	4	ComponentIndustrial:3;Steel:100	0		ComponentIndustrial:3;Steel:100	0		1901.8
+RM_WM_AutomatedAmmunitionPress_Refurbished	built		60	3	4	ComponentIndustrial:6;RM_WM_AncientComponent:1;Steel:170	0		ComponentIndustrial:6;RM_WM_AncientComponent:1;Steel:170	0		2254.4
+RM_WM_AutomatedAssembler_Kludged	built		100	5	5	ComponentIndustrial:8;Steel:180	0		ComponentIndustrial:8;Steel:180	0		3404.8
+RM_WM_AutomatedAssembler_Refurbished	built		100	5	5	ComponentIndustrial:14;ComponentSpacer:3;RM_WM_AncientComponent:1;Steel:300	0		ComponentIndustrial:14;ComponentSpacer:3;RM_WM_AncientComponent:1;Steel:300	0		4011
+RM_WM_AutomatedBiofuelRefinery_Kludged	built		60	3	4	ComponentIndustrial:2;Steel:90	0		ComponentIndustrial:2;Steel:90	0		1551.2
+RM_WM_AutomatedBiofuelRefinery_Refurbished	built		60	3	4	ComponentIndustrial:3;RM_WM_AncientComponent:1;Steel:150	0		ComponentIndustrial:3;RM_WM_AncientComponent:1;Steel:150	0		1852.6
+RM_WM_AutomatedCannery_Kludged	built		65	3	5	ComponentIndustrial:2;Steel:120	0		ComponentIndustrial:2;Steel:120	0		2001.2
+RM_WM_AutomatedCannery_Refurbished	built		65	3	5	ComponentIndustrial:3;RM_WM_AncientComponent:1;Steel:200	0		ComponentIndustrial:3;RM_WM_AncientComponent:1;Steel:200	0		2402.6
+RM_WM_AutomatedCrematorium_Kludged	built		115	3	3	ComponentIndustrial:2;Steel:120	0		ComponentIndustrial:2;Steel:120	0		1801.2
+RM_WM_AutomatedCrematorium_Refurbished	built		115	3	3	ComponentIndustrial:4;RM_WM_AncientComponent:1;Steel:200	0		ComponentIndustrial:4;RM_WM_AncientComponent:1;Steel:200	0		2203.2
+RM_WM_AutomatedDistillery_Kludged	built		45	3	3	ComponentIndustrial:2;Steel:70	0		ComponentIndustrial:2;Steel:70	0		1051.2
+RM_WM_AutomatedDistillery_Refurbished	built		45	3	3	ComponentIndustrial:4;RM_WM_AncientComponent:1;Steel:120	0		ComponentIndustrial:4;RM_WM_AncientComponent:1;Steel:120	0		1303.2
+RM_WM_AutomatedDrillPlatform_Kludged	built		35	3	3	ComponentIndustrial:4;Steel:100	0		ComponentIndustrial:4;Steel:100	0		1702.4
+RM_WM_AutomatedDrillPlatform_Refurbished	built		35	3	3	ComponentIndustrial:7;RM_WM_AncientComponent:1;Steel:170	0		ComponentIndustrial:7;RM_WM_AncientComponent:1;Steel:170	0		2055
+RM_WM_AutomatedFishfarm_Kludged	built		35	3	3	ComponentIndustrial:2;Steel:50	0		ComponentIndustrial:2;Steel:50	0		651.2
+RM_WM_AutomatedFishfarm_Refurbished	built		35	3	3	ComponentIndustrial:4;RM_WM_AncientComponent:1;Steel:90	0		ComponentIndustrial:4;RM_WM_AncientComponent:1;Steel:90	0		853.2
+RM_WM_AutomatedMachiningBay_Kludged	built		115	5	5	ComponentIndustrial:7;Steel:200	0		ComponentIndustrial:7;Steel:200	0		3704.2
+RM_WM_AutomatedMachiningBay_Refurbished	built		115	5	5	ComponentIndustrial:13;ComponentSpacer:2;RM_WM_AncientComponent:1;Steel:330	0		ComponentIndustrial:13;ComponentSpacer:2;RM_WM_AncientComponent:1;Steel:330	0		4359.8
+RM_WM_AutomatedMasonrySaw_Kludged	built		40	3	3	ComponentIndustrial:2;Steel:80	0		ComponentIndustrial:2;Steel:80	0		1401.2
+RM_WM_AutomatedMasonrySaw_Refurbished	built		40	3	3	ComponentIndustrial:2;RM_WM_AncientComponent:1;Steel:140	0		ComponentIndustrial:2;RM_WM_AncientComponent:1;Steel:140	0		1702
+RM_WM_AutomatedMincer_Kludged	built		40	3	3	ComponentIndustrial:2;Steel:90	0		ComponentIndustrial:2;Steel:90	0		1351.2
+RM_WM_AutomatedMincer_Refurbished	built		40	3	3	ComponentIndustrial:3;RM_WM_AncientComponent:1;Steel:150	0		ComponentIndustrial:3;RM_WM_AncientComponent:1;Steel:150	0		1652.6
+RM_WM_AutomatedSmelter_Kludged	built		60	3	4	ComponentIndustrial:3;Steel:120	0		ComponentIndustrial:3;Steel:120	0		2301.8
+RM_WM_AutomatedSmelter_Refurbished	built		60	3	4	ComponentIndustrial:5;RM_WM_AncientComponent:1;Steel:200	0		ComponentIndustrial:5;RM_WM_AncientComponent:1;Steel:200	0		2703.8
+RM_WM_ConveyorOven_Kludged	built		65	3	5	ComponentIndustrial:2;Steel:110	0		ComponentIndustrial:2;Steel:110	0		2151.2
+RM_WM_ConveyorOven_Refurbished	built		65	3	5	ComponentIndustrial:4;RM_WM_AncientComponent:1;Steel:180	0		ComponentIndustrial:4;RM_WM_AncientComponent:1;Steel:180	0		2503.2
+RM_WM_MedicineGranulator_Kludged	built		65	5	3	ComponentIndustrial:2;Steel:90	0		ComponentIndustrial:2;Steel:90	0		1751.2
+RM_WM_MedicineGranulator_Refurbished	built		65	5	3	ComponentIndustrial:3;ComponentSpacer:4;RM_WM_AncientComponent:1;Steel:150	0		ComponentIndustrial:3;ComponentSpacer:4;RM_WM_AncientComponent:1;Steel:150	0		2055
+RM_WM_NeutroamineSynthesizer_Kludged	built		65	5	3	ComponentIndustrial:3;Steel:120	0		ComponentIndustrial:3;Steel:120	0		1901.8
+RM_WM_NeutroamineSynthesizer_Refurbished	built		65	5	3	ComponentIndustrial:6;ComponentSpacer:2;RM_WM_AncientComponent:1;Silver:15;Steel:200	0		ComponentIndustrial:6;ComponentSpacer:2;RM_WM_AncientComponent:1;Silver:15;Steel:200	0		2305.7
+VQE_Genetron_ChemfuelBoosted	built			6	6	ComponentIndustrial:6;Plasteel:30;Steel:120;VQE_GenetronComponent:2	0		ComponentIndustrial:6;Plasteel:30;Steel:120;VQE_GenetronComponent:2	0		4596.4
+VQE_Genetron_ChemfuelCharged	built			6	6	ComponentIndustrial:8;Gold:100;Steel:100;VQE_GenetronComponent:2	0		ComponentIndustrial:8;Gold:100;Steel:100;VQE_GenetronComponent:2	0		5103.7
+VQE_Genetron_ChemfuelFortified	built			6	6	ComponentIndustrial:4;Steel:220;VQE_GenetronComponent:1	0		ComponentIndustrial:4;Steel:220;VQE_GenetronComponent:1	0		6206.9
+VQE_Genetron_ChemfuelPowered	built			6	6	ComponentIndustrial:6;Steel:340;VQE_GenetronComponent:4	0		ComponentIndustrial:6;Steel:340;VQE_GenetronComponent:4	0		3916.1
+VQE_Genetron_Geothermal	built			6	6	ComponentIndustrial:8;Steel:300;VQE_GenetronComponent:4	0		ComponentIndustrial:8;Steel:300;VQE_GenetronComponent:4	0		3717.2
+VQE_Genetron_HeatPowered	built			6	6	ComponentSpacer:4;Steel:400	0		ComponentSpacer:4;Steel:400	0		7228.6
+VQE_Genetron_Isotopic	built			6	6	ComponentSpacer:4;Gold:100;Plasteel:100;VQE_GenetronComponent:4	0		ComponentSpacer:4;Gold:100;Plasteel:100;VQE_GenetronComponent:4	0		3852.2
+VQE_Genetron_Nuclear	built			6	6	ComponentSpacer:2;Plasteel:50;Steel:100;VQE_GenetronComponent:2	0		ComponentSpacer:2;Plasteel:50;Steel:100;VQE_GenetronComponent:2	0		3595.7
+VQE_Genetron_SteamPowered	built			6	6	ComponentIndustrial:4;Silver:200;Steel:100;VQE_GenetronComponent:2	0		ComponentIndustrial:4;Silver:200;Steel:100;VQE_GenetronComponent:2	0		4222.9
+VQE_Genetron_ThermalVent	built			6	6	ComponentSpacer:4;Steel:200;VQE_GenetronComponent:1	0		ComponentSpacer:4;Steel:200;VQE_GenetronComponent:1	0		5226.2
+VQE_Genetron_UraniumPowered	built			6	6	ComponentSpacer:6;Plasteel:100;Uranium:50;VQE_GenetronComponent:6	0		ComponentSpacer:6;Plasteel:100;Uranium:50;VQE_GenetronComponent:6	0		2967.8
+VQE_Genetron_WoodBlasting	built			6	6	ComponentIndustrial:4;Steel:200;VQE_GenetronComponent:1	0		ComponentIndustrial:4;Steel:200;VQE_GenetronComponent:1	0		8475.5
+VQE_Genetron_WoodFired	built			6	6	ComponentIndustrial:4;Steel:200	0		ComponentIndustrial:4;Steel:200	0		3211.5
+VQE_Genetron_WoodFueled	built			6	6	ComponentIndustrial:8;Steel:400	0		ComponentIndustrial:8;Steel:400	0		5216.2
+VQE_Genetron_WoodPowered	built			6	6	ComponentIndustrial:10;Steel:450	0		ComponentIndustrial:10;Steel:450	0		7472.2

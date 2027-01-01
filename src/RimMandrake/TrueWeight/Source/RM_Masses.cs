@@ -31,10 +31,11 @@ namespace RimMandrake.TrueWeight
         public static IEnumerable<KeyValuePair<ThingDef, RM_ThingIn>> Inputs => inputs;
         public static bool TryOld(ThingDef d, out float kg) => old.TryGetValue(d, out kg);
 
-        /// <summary>Reads every def once, as the game gave it to us.</summary>
+        /// <summary>Reads every def, as the game and the designed recipes give it to us. Restore comes first.</summary>
         public static void Read()
         {
-            kernel = new RM_MassKernel(RM_WeightDefOf.RM_MassRules.rules);
+            inputs.Clear();
+            kernel = new RM_MassKernel(RM_WeightDefOf.RM_MassRules.rules, RM_Designed.Names);
             foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
             {
                 if (d.category == ThingCategory.Item && !d.IsCorpse) kernel.AddGood(new RM_Good
@@ -58,20 +59,20 @@ namespace RimMandrake.TrueWeight
         {
             if (d.category == ThingCategory.Building) return d.IsFrame || d.IsBlueprint ? RM_ThingKind.Other : RM_ThingKind.Built;
             if (d.category != ThingCategory.Item || d.IsCorpse || typeof(MinifiedThing).IsAssignableFrom(d.thingClass) || typeof(UnfinishedThing).IsAssignableFrom(d.thingClass)) return RM_ThingKind.Other;
-            if (d.defName.StartsWith("Chunk", StringComparison.Ordinal) || d.IsStuff) return RM_ThingKind.Good;
+            // a boulder lies one to a stack as a rifle does; a mod's own boulder is known by its place among the chunks
+            if (d.defName.StartsWith("Chunk", StringComparison.Ordinal) || d.IsStuff || d.IsWithinCategory(ThingCategoryDefOf.Chunks)) return RM_ThingKind.Good;
             return d.IsWeapon || d.IsApparel || !d.costList.NullOrEmpty() || d.stackLimit == 1 ? RM_ThingKind.Hand : RM_ThingKind.Good;
         }
 
-        /// <summary>Puts every def back, then writes what the switches ask for.</summary>
+        /// <summary>Writes what the switches ask for onto the defs that Read has read.</summary>
         public static void Apply()
         {
-            Restore();
             goodsChanged = builtChanged = recipesChanged = 0;
             foreach (KeyValuePair<ThingDef, RM_ThingIn> e in inputs)
             {
                 ThingDef d = e.Key; RM_ThingIn t = e.Value;
                 float kg = t.massToday;
-                if (t.kind == RM_ThingKind.Good) { if (!RM_WeightSettings.goods) continue; kg = kernel.UnitMass(t.name); if (kg != t.massToday) goodsChanged++; }
+                if (t.kind == RM_ThingKind.Good) { if (RM_WeightSettings.goods) kg = kernel.UnitMass(t.name); if (kg != t.massToday) goodsChanged++; }
                 else if (t.kind == RM_ThingKind.Built && RM_WeightSettings.built)
                 {
                     string stuff = kernel.DefaultStuff(t);
@@ -79,7 +80,9 @@ namespace RimMandrake.TrueWeight
                     if (stuff != null) ofStuff[d] = t;
                     if (kg != t.massToday) builtChanged++;
                 }
-                if (kg != t.massToday) { Keep(d); old[d] = t.massToday; d.SetStatBaseValue(StatDefOf.Mass, kg); }
+                if (kg != t.massToday) { Keep(d); d.SetStatBaseValue(StatDefOf.Mass, kg); }
+                float first = RM_Designed.Before(d, t.massToday);
+                if (kg != first) old[d] = first;
                 if (RM_WeightSettings.goods && (t.costStuff > 0 || t.costList.Count > 0)) Recipe(d, t);
             }
             Forget();
@@ -121,7 +124,7 @@ namespace RimMandrake.TrueWeight
             return l;
         }
         /// <summary>The bills that the game wrote from this recipe take its new counts: the stuff first, then the list, as it wrote them.</summary>
-        private static void Bench(ThingDef d)
+        internal static void Bench(ThingDef d)
         {
             foreach (string name in new[] { "Make_" + d.defName, "Make_" + d.defName + "Bulk" })
             {

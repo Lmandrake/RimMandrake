@@ -12,10 +12,10 @@ using RimMandrake.Shared;
 
 namespace RimMandrake.TrueWeight
 {
-    /// <summary>Mod Settings: six plain switches and the numbers of the laws. The defaults are what ships.</summary>
+    /// <summary>Mod Settings: seven plain switches and the numbers of the laws. The defaults are what ships.</summary>
     public class RM_WeightSettings : ModSettings
     {
-        public static bool bodies = true, built = true, goods = true, pull = true, wagons = true, holds = true;
+        public static bool bodies = true, built = true, goods = true, designed = true, pull = true, wagons = true, holds = true;
         public static float roadDraft = 0.085f, softGround = 1f, largeHold = 6000f, lightHold = 1500f, airHold = 20000f, orbitalHold = 100000f, orbitalRoom = 200f;
 
         private static readonly FieldInfo[] fields = typeof(RM_WeightSettings).GetFields(BindingFlags.Public | BindingFlags.Static);
@@ -27,7 +27,7 @@ namespace RimMandrake.TrueWeight
 
         public override void ExposeData()
         {
-            Scribe_Values.Look(ref bodies, "bodies", true); Scribe_Values.Look(ref built, "built", true); Scribe_Values.Look(ref goods, "goods", true);
+            Scribe_Values.Look(ref bodies, "bodies", true); Scribe_Values.Look(ref built, "built", true); Scribe_Values.Look(ref goods, "goods", true); Scribe_Values.Look(ref designed, "designed", true);
             Scribe_Values.Look(ref pull, "pull", true); Scribe_Values.Look(ref wagons, "wagons", true); Scribe_Values.Look(ref holds, "holds", true);
             Scribe_Values.Look(ref roadDraft, "roadDraft", 0.085f); Scribe_Values.Look(ref softGround, "softGround", 1f);
             Scribe_Values.Look(ref largeHold, "largeHold", 6000f); Scribe_Values.Look(ref lightHold, "lightHold", 1500f);
@@ -51,6 +51,7 @@ namespace RimMandrake.TrueWeight
             if (Head(l, "RM_Weight_SecMass"))
             {
                 Box(l, "RM_Weight_SetBodies", ref RM_WeightSettings.bodies); Box(l, "RM_Weight_SetBuilt", ref RM_WeightSettings.built); Box(l, "RM_Weight_SetGoods", ref RM_WeightSettings.goods);
+                Box(l, "RM_Weight_SetDesigned", ref RM_WeightSettings.designed);
             }
             if (Head(l, "RM_Weight_SecPull"))
             {
@@ -145,7 +146,6 @@ namespace RimMandrake.TrueWeight
                 List<StatPart> parts = StatDefOf.Mass.parts;
                 int at = parts.FindIndex(p => p is StatPart_BodySize);
                 parts.Insert(at + 1, new RM_StatPart_TrueWeight { parentStat = StatDefOf.Mass });
-                RM_Masses.Read();
                 ready = true;
                 Write();
                 Hands();
@@ -157,8 +157,9 @@ namespace RimMandrake.TrueWeight
         public static void Write()
         {
             if (!ready) return;
-            RM_Masses.Apply(); RM_Holds.Apply();
-            Log.Message(Tag + "written: " + RM_Masses.goodsChanged + " goods, " + RM_Masses.builtChanged + " built things, " + RM_Masses.recipesChanged + " recipes, " + RM_Bodies.All.Count() + " bodies, " + RM_Holds.kinds.Count + " shuttles");
+            // in this order: each layer reads what the one below it wrote
+            RM_Masses.Restore(); RM_Designed.Apply(); RM_Masses.Read(); RM_Masses.Apply(); RM_Holds.Apply();
+            Log.Message(Tag + "written: " + RM_Masses.goodsChanged + " goods, " + RM_Masses.builtChanged + " built things, " + RM_Masses.recipesChanged + " recipes, " + RM_Designed.written + " designed things, " + RM_Bodies.All.Count() + " bodies, " + RM_Holds.kinds.Count + " shuttles");
         }
 
         /// <summary>Gimme A Hand asks each tool that bears a load which part is left for the hands. A wagon stands on its own wheels: a tenth.</summary>

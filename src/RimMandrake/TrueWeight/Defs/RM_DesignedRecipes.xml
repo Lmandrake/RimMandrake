@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Things whose recipe and mass were designed from their size (HanSolo concepts/WholeGame/mass_and_strength/recipes_designed).
+     massKg: of the lightest stuff, the floor under the sum of the recipe. usualKg: of the usual stuff. A row with no <recipe> keeps the recipe of its mod.
+     Written by tools/make_designed_data.py; do not edit by hand. -->
+<Defs>
+  <RimMandrake.TrueWeight.RM_DesignedRecipesDef>
+    <defName>RM_DesignedRecipes</defName>
+    <rows>
+      <li><defName>Napalm</defName><good>true</good><massKg>0.8</massKg><usualKg>0.8</usualKg><reason>one unit is a litre, as chemfuel</reason></li>
+      <li><defName>RM_DeadSmartsteel</defName><good>true</good><massKg>5</massKg><usualKg>5</usualKg><reason>a bar of metal, as steel</reason></li>
+      <li><defName>RM_LivePatternMetal</defName><good>true</good><massKg>5</massKg><usualKg>5</usualKg><reason>an ingot of metal, as steel</reason></li>
+      <li><defName>AM_Building_Misc_FleshmassPiece2x2c</defName><massKg>60</massKg><usualKg>60</usualKg><reason>the same pad: the picture is one metre wide, though the thing takes 2 by 2 cells</reason></li>
+      <li><defName>AM_FuturisticPyramid</defName><recipe>true</recipe><stuff>15000</stuff><massKg>15000</massKg><usualKg>75000</usualKg><reason>base 23 m, 14 m high, steep; about 850 m2 of plate</reason></li>
+      <li><defName>AM_Building_Misc_FleshmassPiece1x1c</defName><massKg>60</massKg><usualKg>60</usualKg><reason>a pad of flesh 0.95 m wide, a hand thick, which people walk on</reason></li>
+      <li><defName>RSW_DeadSarlaccHusk</defName><massKg>54000</massKg><usualKg>54000</usualKg><reason>a dried maw of 12 by 9 m, 4 m deep</reason></li>
+      <li><defName>BreadMoAM_Crosstie</defName><recipe>true</recipe><cost><li><good>Steel</good><count>40</count></li></cost><massKg>200</massKg><usualKg>200</usualKg><reason>a tie 3 m long, 0.75 m wide</reason></li>
+      <li><defName>guy762_SecretFloorPanel_darkwhiteoutlines</defName><massKg>1500</massKg><usualKg>1500</usualKg><reason>a lid 1.65 m by 2.5 m over a hold one metre deep</reason></li>
+      <li><defName>guy762_SecretFloorPanel_DoomgiverTile</defName><massKg>1500</massKg><usualKg>1500</usualKg><reason>a lid 1.65 m by 2.5 m over a hold one metre deep</reason></li>
+      <li><defName>guy762_SecretFloorPanel_DreadnaughtCabinTile_blue</defName><massKg>1500</massKg><usualKg>1500</usualKg><reason>a lid 1.65 m by 2.5 m over a hold one metre deep</reason></li>
+      <li><defName>guy762_SecretFloorPanel_DreadnaughtCabinTile_black</defName><massKg>1500</massKg><usualKg>1500</usualKg><reason>a lid 1.65 m by 2.5 m over a hold one metre deep</reason></li>
+      <li><defName>VFES_Complex_Charge</defName><recipe>true</recipe><stuff>10</stuff><cost><li><good>ComponentSpacer</good><count>3</count></li><li><good>Plasteel</good><count>70</count></li></cost><massKg>181.8</massKg><usualKg>226.8</usualKg><reason>a gun 1.5 m long on a plate barricade of one cell</reason></li>
+      <li><defName>RUT_InsectJellyWall</defName><massKg>280</massKg><usualKg>280</usualKg><reason>a wall of one cell, built up in layers</reason></li>
+      <li><defName>Filth_NapalmTrail</defName><massKg>1.6</massKg><usualKg>1.6</usualKg><reason>a wet strip over one cell, 2 mm deep</reason></li>
+      <li><defName>VFES_Complex_GraserCannon</defName><recipe>true</recipe><stuff>10</stuff><cost><li><good>ComponentSpacer</good><count>5</count></li><li><good>Plasteel</good><count>100</count></li></cost><massKg>258</massKg><usualKg>303</usualKg><reason>a laser 1.6 m long and 0.9 m wide on a plate barricade</reason></li>
+      <li><defName>RusticRug_Medium</defName><recipe>true</recipe><cost><li><good>Cloth</good><count>200</count></li></cost><massKg>5.2</massKg><usualKg>5.2</usualKg><reason>3 m by 3 m</reason></li>
+      <li><defName>RusticRug_Broad</defName><recipe>true</recipe><cost><li><good>Cloth</good><count>350</count></li></cost><massKg>9.1</massKg><usualKg>9.1</usualKg><reason>4 m by 4 m</reason></li>
+      <li><defName>AM_MesoamericanRug_Medium</defName><recipe>true</recipe><cost><li><good>Cloth</good><count>200</count></li></cost><massKg>5.2</massKg><usualKg>5.2</usualKg><reason>3 m by 3 m</reason></li>
+      <li><defName>AM_MesoamericanRug_Broad</defName><recipe>true</recipe><cost><li><good>Cloth</good><count>350</count></li></cost><massKg>9.1</massKg><usualKg>9.1</usualKg><reason>4 m by 4 m</reason></li>
+      <li><defName>BreadMoAM_DiscardedRadiationSuit</defName><massKg>12</massKg><usualKg>12</usualKg><reason>a heap 0.9 m wide</reason></li>
+      <li><defName>AM_GreatPyramid</defName><recipe>true</recipe><stuff>27000</stuff><massKg>27000</massKg><usualKg>337500</usualKg><reason>base 22 m, 14 m high (the slope of Giza); four faces of 783 m2 in all; a court with a gate and two columns</reason></li>
+      <li><defName>AM_Sphynx</defName><recipe>true</recipe><stuff>13500</stuff><massKg>13500</massKg><usualKg>168750</usualKg><reason>11 m wide, 18 m long, 10 m high at the head; about 510 m2 of carved skin</reason></li>
+      <li><defName>AM_MesoamericanPyramid</defName><recipe>true</recipe><stuff>25000</stuff><massKg>25000</massKg><usualKg>312500</usualKg><reason>base 17 m, five steps, 7.5 m high, a temple of 4 m on top, four stairs out to 24 m; 805 m2 of steps, risers, stairs and temple</reason></li>
+      <li><defName>RSW_SarlaccPitColossal</defName><massKg>1785000</massKg><usualKg>1785000</usualKg><reason>a maw of 25 by 17 m, 8.4 m deep</reason></li>
+      <li><defName>AM_Megalith</defName><recipe>true</recipe><stuff>800</stuff><massKg>800</massKg><usualKg>10000</usualKg><reason>one standing stone 3.3 m high, 1.3 m wide, 1 m thick, with a small one at its foot: 3.8 m3</reason></li>
+      <li><defName>GravForge</defName><massKg>553.5</massKg><usualKg>553.5</usualKg><reason>3 m by 2 m</reason></li>
+      <li><defName>VFES_Complex_Hmg</defName><recipe>true</recipe><stuff>5</stuff><cost><li><good>Steel</good><count>20</count></li><li><good>ComponentIndustrial</good><count>6</count></li></cost><massKg>404</massKg><usualKg>404</usualKg><reason>a machine gun 1.6 m long on a ring of sandbags</reason></li>
+      <li><defName>GR_BiomechanicalLabBeacon</defName><recipe>true</recipe><cost><li><good>GR_MechanoidChip</good><count>1</count></li><li><good>Steel</good><count>20</count></li></cost><massKg>100.2</massKg><usualKg>100.2</usualKg><reason>a star of metal 0.9 m wide on a round foot</reason></li>
+      <li><defName>MUS_SpaceBase_DoubleSofa</defName><recipe>true</recipe><stuff>180</stuff><cost><li><good>Steel</good><count>12</count></li></cost><massKg>61.8</massKg><usualKg>64.68</usualKg><reason>1.65 m wide, 0.95 m high</reason></li>
+      <li><defName>RSW_SarlaccPitGreat</defName><massKg>375000</massKg><usualKg>375000</usualKg><reason>a maw of 15 by 10 m, 5 m deep</reason></li>
+      <li><defName>RSW_SarlaccPit</defName><massKg>81000</massKg><usualKg>81000</usualKg><reason>a maw of 9 by 6 m, 3 m deep</reason></li>
+      <li><defName>GS_Carpet_Star</defName><recipe>true</recipe><stuff>200</stuff><massKg>2</massKg><usualKg>5.2</usualKg><reason>drawn 2.2 m by 3.9 m in 3 by 5 cells</reason></li>
+      <li><defName>GS_Carpet_cult</defName><recipe>true</recipe><stuff>200</stuff><massKg>2</massKg><usualKg>5.2</usualKg><reason>drawn 2.2 m by 3.9 m in 3 by 5 cells</reason></li>
+      <li><defName>GS_Carpet_forge</defName><recipe>true</recipe><stuff>200</stuff><massKg>2</massKg><usualKg>5.2</usualKg><reason>drawn 2.2 m by 3.9 m in 3 by 5 cells</reason></li>
+      <li><defName>MUS_SpaceBase_Sofa</defName><recipe>true</recipe><stuff>90</stuff><cost><li><good>Steel</good><count>6</count></li></cost><massKg>30.9</massKg><usualKg>32.34</usualKg><reason>0.9 m wide, 1.05 m high</reason></li>
+      <li><defName>FT_Tetrapods</defName><recipe>true</recipe><cost><li><good>FT_BlocksConcrete</good><count>80</count></li></cost><massKg>3000</massKg><usualKg>3000</usualKg><reason>four legs, 1.65 m high: 0.28 x 1.65^3 = 1.26 m3</reason></li>
+      <li><defName>BreadMoAM_AncientTunnelBoringMachine</defName><massKg>40000</massKg><usualKg>40000</usualKg><reason>7 m long, 4.2 m wide, with its cutter head</reason></li>
+      <li><defName>MUS_SpaceBase_Bed</defName><recipe>true</recipe><stuff>30</stuff><cost><li><good>Steel</good><count>8</count></li></cost><massKg>40.3</massKg><usualKg>40.78</usualKg><reason>0.95 m by 1.9 m</reason></li>
+      <li><defName>MUS_SpaceBase_BedV</defName><recipe>true</recipe><stuff>30</stuff><cost><li><good>Steel</good><count>8</count></li></cost><massKg>40.3</massKg><usualKg>40.78</usualKg><reason>0.95 m by 1.9 m</reason></li>
+      <li><defName>ProximityDetector</defName><massKg>38.1</massKg><usualKg>38.1</usualKg><reason>a dome 0.75 m wide, 0.95 m high</reason></li>
+      <li><defName>GM_RusticPrisonBed</defName><recipe>true</recipe><stuff>8</stuff><massKg>4</massKg><usualKg>32</usualKg><reason>a board 0.9 m by 1.9 m, 4 cm thick, on two chains</reason></li>
+      <li><defName>RM_VeilPane</defName><massKg>500</massKg><usualKg>500</usualKg><reason>a pane 2.8 m by 2.8 m, broken at the edges, 4 cm thick</reason></li>
+      <li><defName>OuterRim_TibannaExtractorHeavy</defName><massKg>5412.8</massKg><usualKg>5412.8</usualKg><reason>3.9 m by 3.9 m with four gas tanks</reason></li>
+      <li><defName>AM_Pyramid</defName><recipe>true</recipe><stuff>1800</stuff><massKg>1800</massKg><usualKg>22500</usualKg><reason>base 6 m, 4.5 m high, 65 m2 of faces, a low wall around it, a door</reason></li>
+      <li><defName>VFES_Complex_HeavyIncineratorComplex</defName><recipe>true</recipe><stuff>10</stuff><cost><li><good>Steel</good><count>20</count></li><li><good>ComponentIndustrial</good><count>6</count></li><li><good>Bioferrite</good><count>60</count></li></cost><massKg>258.6</massKg><usualKg>303.6</usualKg><reason>a burner 1.3 m long on a plate barricade</reason></li>
+      <li><defName>KOTOR_FuelRefinery</defName><recipe>true</recipe><cost><li><good>RSW_Durasteel</good><count>500</count></li><li><good>ComponentIndustrial</good><count>25</count></li><li><good>ComponentSpacer</good><count>5</count></li><li><good>Steel</good><count>1200</count></li></cost><massKg>9393</massKg><usualKg>9393</usualKg><reason>7.4 m by 7.4 m: two vessels 3.5 m wide, three tanks, a heavy frame</reason></li>
+      <li><defName>RM_KneelingChassis_Slagged</defName><massKg>125.6</massKg><usualKg>125.6</usualKg><reason>the same machine, half melted</reason></li>
+      <li><defName>VFES_Complex_Minigun</defName><recipe>true</recipe><stuff>5</stuff><cost><li><good>Steel</good><count>30</count></li><li><good>ComponentIndustrial</good><count>14</count></li></cost><massKg>459</massKg><usualKg>459</usualKg><reason>six barrels, a motor and a drum of rounds, 1.7 m long, on sandbags</reason></li>
+      <li><defName>HeronCurtainTribal</defName><recipe>true</recipe><stuff>25</stuff><cost><li><good>WoodLog</good><count>1</count></li></cost><massKg>4.25</massKg><usualKg>4.65</usualKg><reason>1 m wide, 2 m high</reason></li>
+      <li><defName>HeronCurtainTribalDouble</defName><recipe>true</recipe><stuff>50</stuff><cost><li><good>WoodLog</good><count>2</count></li></cost><massKg>8.5</massKg><usualKg>9.3</usualKg><reason>2 m wide, 2 m high</reason></li>
+      <li><defName>HeronCurtainTribalTriple</defName><recipe>true</recipe><stuff>75</stuff><cost><li><good>WoodLog</good><count>3</count></li></cost><massKg>12.75</massKg><usualKg>13.95</usualKg><reason>3 m wide, 2 m high</reason></li>
+      <li><defName>BreadMoAM_WarningBoard</defName><massKg>90</massKg><usualKg>90</usualKg><reason>a beacon drum 0.95 m wide, 1 m high</reason></li>
+      <li><defName>RM_KneelingChassis_Posed</defName><massKg>151.2</massKg><usualKg>151.2</usualKg><reason>an armoured machine as big as a man, kneeling</reason></li>
+      <li><defName>AM_EatingMat</defName><recipe>true</recipe><cost><li><good>Hay</good><count>150</count></li></cost><massKg>2.1</massKg><usualKg>2.1</usualKg><reason>2.1 m by 2.3 m</reason></li>
+      <li><defName>RadiatorTowelRail</defName><recipe>true</recipe><stuff>4</stuff><cost><li><good>Steel</good><count>2</count></li></cost><massKg>14</massKg><usualKg>30</usualKg><reason>1 m wide, 0.65 m high</reason></li>
+      <li><defName>MUS_SpaceBase_BarStool</defName><recipe>true</recipe><stuff>20</stuff><cost><li><good>Steel</good><count>3</count></li></cost><massKg>15.2</massKg><usualKg>15.52</usualKg><reason>a stool on a thick foot, 0.65 m wide, 0.9 m high</reason></li>
+      <li><defName>MUS_SpaceBase_LeftBench</defName><recipe>true</recipe><stuff>20</stuff><cost><li><good>Steel</good><count>4</count></li></cost><massKg>20.2</massKg><usualKg>20.52</usualKg><reason>one cell of a wall bench, 1 m by 1 m</reason></li>
+      <li><defName>MUS_SpaceBase_RightBench</defName><recipe>true</recipe><stuff>20</stuff><cost><li><good>Steel</good><count>4</count></li></cost><massKg>20.2</massKg><usualKg>20.52</usualKg><reason>one cell of a wall bench, 1 m by 1 m</reason></li>
+      <li><defName>kotor_PlasmaFurnace</defName><massKg>2777.7</massKg><usualKg>2777.7</usualKg><reason>a pressure drum 2.7 m long, 1.6 m high, on feet</reason></li>
+      <li><defName>Couch</defName><recipe>true</recipe><stuff>200</stuff><cost><li><good>Steel</good><count>9</count></li></cost><massKg>47</massKg><usualKg>50.2</usualKg><reason>2.05 m wide, 1.1 m high</reason></li>
+      <li><defName>LWM_Safe</defName><recipe>true</recipe><stuff>100</stuff><massKg>100</massKg><usualKg>500</usualKg><reason>a white box 1 m by 1 m</reason></li>
+      <li><defName>MegascreenTelevision</defName><recipe>true</recipe><cost><li><good>Steel</good><count>24</count></li><li><good>ComponentIndustrial</good><count>22</count></li></cost><massKg>133.2</massKg><usualKg>133.2</usualKg><reason>a screen 2.9 m wide, 0.95 m high, thin</reason></li>
+      <li><defName>RH_HESCO_Wall</defName><recipe>true</recipe><stuff>15</stuff><cost><li><good>Steel</good><count>2</count></li></cost><massKg>2000</massKg><usualKg>2000</usualKg><reason>a basket 1 m by 1 m, 1.25 m high, full</reason></li>
+      <li><defName>RH_HESCO_Wall_Embrasure</defName><recipe>true</recipe><stuff>15</stuff><cost><li><good>Steel</good><count>2</count></li></cost><massKg>1600</massKg><usualKg>1600</usualKg><reason>the same basket with a firing slit: 1 m3</reason></li>
+      <li><defName>UnstablePowerCell</defName><massKg>250</massKg><usualKg>250</usualKg><reason>an eight-sided cell of one metre</reason></li>
+      <li><defName>Armchair</defName><recipe>true</recipe><stuff>110</stuff><cost><li><good>Steel</good><count>5</count></li></cost><massKg>26.1</massKg><usualKg>27.86</usualKg><reason>1.15 m wide, 1 m high</reason></li>
+      <li><defName>GR_ElectroWomb</defName><massKg>75.6</massKg><usualKg>75.6</usualKg><reason>a tank in a box of one cell</reason></li>
+      <li><defName>BreadMoAM_AncientRustedTruck</defName><massKg>1200</massKg><usualKg>1200</usualKg><reason>a speeder 4 m long, stripped</reason></li>
+      <li><defName>BreadMoAM_AncientGiantRockExcavator</defName><massKg>90000</massKg><usualKg>90000</usualKg><reason>a deck of 12 m by 11 m, torn open</reason></li>
+      <li><defName>RimFridge_SingleRefrigerator</defName><recipe>true</recipe><cost><li><good>Steel</good><count>14</count></li><li><good>ComponentIndustrial</good><count>1</count></li></cost><massKg>70.6</massKg><usualKg>70.6</usualKg><reason>a cabinet of one cell</reason></li>
+      <li><defName>OuterRim_TibannaExtractorLight</defName><massKg>1706.4</massKg><usualKg>1706.4</usualKg><reason>3 m by 3 m with two gas tanks</reason></li>
+      <li><defName>BathtubStuff</defName><recipe>true</recipe><stuff>16</stuff><cost><li><good>Steel</good><count>2</count></li></cost><massKg>18</massKg><usualKg>90</usualKg><reason>1 m by 2 m</reason></li>
+      <li><defName>AM_BaptismalFont</defName><recipe>true</recipe><stuff>24</stuff><massKg>24</massKg><usualKg>120</usualKg><reason>a basin on a foot, 0.7 m wide, 1 m high, 0.11 m3 of stone</reason></li>
+      <li><defName>AM_RelicSmashingAltar</defName><recipe>true</recipe><stuff>24</stuff><cost><li><good>Gold</good><count>15</count></li></cost><massKg>12.12</massKg><usualKg>120.12</usualKg><reason>a block 0.85 m wide and 0.7 m high with a gilded bowl</reason></li>
+      <li><defName>TotemicSlab_Medium</defName><recipe>true</recipe><stuff>30</stuff><massKg>15</massKg><usualKg>120</usualKg><reason>3 m by 3 m, 2.7 cm thick</reason></li>
+      <li><defName>AnimalistSlab_Medium</defName><recipe>true</recipe><stuff>30</stuff><massKg>15</massKg><usualKg>120</usualKg><reason>3 m by 3 m, 2.7 cm thick</reason></li>
+      <li><defName>AM_GrayStatueDecorative</defName><recipe>true</recipe><cost><li><good>Steel</good><count>20</count></li></cost><massKg>100</massKg><usualKg>100</usualKg><reason>twisted arms, 1.35 m wide, 1.4 m high</reason></li>
+      <li><defName>BreadMoAM_AncientIndoorFireHydrants</defName><massKg>120</massKg><usualKg>120</usualKg><reason>a cabinet 1 m wide with two hoses and a pressure bottle</reason></li>
+      <li><defName>ShowerSimple</defName><recipe>true</recipe><cost><li><good>Steel</good><count>4</count></li></cost><massKg>20</massKg><usualKg>20</usualKg><reason>a head on a pipe</reason></li>
+      <li><defName>TotemicSlab_Broad</defName><recipe>true</recipe><stuff>54</stuff><massKg>27</massKg><usualKg>216</usualKg><reason>4 m by 4 m, 2.7 cm thick</reason></li>
+      <li><defName>AnimalistSlab_Broad</defName><recipe>true</recipe><stuff>54</stuff><massKg>27</massKg><usualKg>216</usualKg><reason>4 m by 4 m, 2.7 cm thick</reason></li>
+      <li><defName>MUS_SpaceBase_AnimalBed</defName><recipe>true</recipe><stuff>10</stuff><cost><li><good>Steel</good><count>2</count></li></cost><massKg>10.1</massKg><usualKg>10.26</usualKg><reason>a tray 1 m by 1 m</reason></li>
+      <li><defName>BreadMoAM_AncientExcavatorBucketWheel</defName><massKg>18000</massKg><usualKg>18000</usualKg><reason>a wheel 6 m wide with its buckets</reason></li>
+      <li><defName>MUS_SpaceBase_DoubleBed</defName><recipe>true</recipe><stuff>50</stuff><cost><li><good>Steel</good><count>14</count></li></cost><massKg>70.5</massKg><usualKg>71.3</usualKg><reason>1.9 m by 1.9 m</reason></li>
+      <li><defName>MUS_SpaceBase_DoubleBedV</defName><recipe>true</recipe><stuff>50</stuff><cost><li><good>Steel</good><count>14</count></li></cost><massKg>70.5</massKg><usualKg>71.3</usualKg><reason>1.9 m by 1.9 m</reason></li>
+      <li><defName>VGE_CompactMultiAnalyzer</defName><massKg>106.18</massKg><usualKg>106.18</usualKg><reason>one full cell of instruments</reason></li>
+      <li><defName>Bedroll</defName><recipe>true</recipe><stuff>60</stuff><massKg>0.6</massKg><usualKg>1.56</usualKg><reason>0.8 m by 1.9 m</reason></li>
+      <li><defName>KneelSheet</defName><massKg>0.8</massKg><usualKg>2.08</usualKg><reason>1.9 m by 1.4 m</reason></li>
+      <li><defName>BathMat</defName><massKg>0.2</massKg><usualKg>0.52</usualKg><reason>1 m by 0.7 m</reason></li>
+      <li><defName>BedrollDouble</defName><recipe>true</recipe><stuff>130</stuff><massKg>1.3</massKg><usualKg>3.38</usualKg><reason>1.8 m by 1.9 m</reason></li>
+      <li><defName>GR_LooseCables</defName><massKg>25</massKg><usualKg>25</usualKg><reason>about 4 m of cable as thick as an arm</reason></li>
+      <li><defName>OuterRim_FusionReactorPortable</defName><recipe>true</recipe><cost><li><good>RSW_Durasteel</good><count>50</count></li><li><good>Uranium</good><count>10</count></li><li><good>OuterRim_ComponentHypertech</good><count>30</count></li></cost><massKg>461.5</massKg><usualKg>461.5</usualKg><reason>a drum 0.85 m wide, 1 m high</reason></li>
+      <li><defName>DarktorchFungus</defName><recipe>true</recipe><cost><li><good>RawFungus</good><count>40</count></li></cost><massKg>1.2</massKg><usualKg>1.2</usualKg><reason>a dried stalk 0.3 m thick, 0.75 m high</reason></li>
+      <li><defName>AM_StoneBedroll</defName><recipe>true</recipe><stuff>16</stuff><massKg>8</massKg><usualKg>80</usualKg><reason>a frame 1.2 m by 1.95 m with four posts</reason></li>
+      <li><defName>VQE_AncientResearchTerminal</defName><massKg>120</massKg><usualKg>120</usualKg><reason>a cabinet of one metre with a tube screen</reason></li>
+      <li><defName>VQE_AncientResearchTerminal_Off</defName><massKg>120</massKg><usualKg>120</usualKg><reason>a cabinet of one metre with a tube screen</reason></li>
+      <li><defName>VQE_AncientResearchTerminal_Cracked</defName><massKg>100</massKg><usualKg>100</usualKg><reason>the same cabinet, emptied</reason></li>
+      <li><defName>OuterRim_HypertechTerminalWide</defName><recipe>true</recipe><cost><li><good>RSW_Durasteel</good><count>80</count></li><li><good>OuterRim_ComponentHypertech</good><count>8</count></li></cost><massKg>546.4</massKg><usualKg>546.4</usualKg><reason>a console 4 m long, 1.3 m deep</reason></li>
+      <li><defName>HeadColumn</defName><massKg>888.5</massKg><usualKg>1176</usualKg><reason>a pile of nine carved heads, 1.3 m wide, 1.4 m high, about 0.45 m3</reason></li>
+      <li><defName>AnimalFlap</defName><recipe>true</recipe><stuff>25</stuff><cost><li><good>WoodLog</good><count>1</count></li></cost><massKg>4.25</massKg><usualKg>4.65</usualKg><reason>1 m wide, 1 m high</reason></li>
+      <li><defName>KneelPillow</defName><recipe>true</recipe><stuff>40</stuff><massKg>0.4</massKg><usualKg>1.04</usualKg><reason>0.9 m by 0.55 m, stuffed</reason></li>
+      <li><defName>RH2_CamoNettingFlap</defName><recipe>true</recipe><stuff>25</stuff><cost><li><good>Steel</good><count>1</count></li></cost><massKg>5.25</massKg><usualKg>5.65</usualKg><reason>1 m wide, 1 m high</reason></li>
+      <li><defName>RH2_CanvasChair</defName><recipe>true</recipe><stuff>25</stuff><cost><li><good>Steel</good><count>1</count></li></cost><massKg>5.25</massKg><usualKg>5.65</usualKg><reason>0.7 m wide, 0.8 m high, folding</reason></li>
+      <li><defName>RM_WM_AutomatedCrematorium_Wrecked</defName><massKg>1200</massKg><usualKg>1200</usualKg><reason>a brick-lined firebox 3.9 m square, doors torn</reason></li>
+      <li><defName>BreadMoAM_AncientOreDressingMachine</defName><massKg>15000</massKg><usualKg>15000</usualKg><reason>6 m by 6.7 m: two drums, a ball tank and walkways</reason></li>
+      <li><defName>RH2_LoungeArmchair</defName><recipe>true</recipe><stuff>110</stuff><cost><li><good>Steel</good><count>5</count></li></cost><massKg>26.1</massKg><usualKg>27.86</usualKg><reason>1.2 m wide, 1.1 m high, on feet</reason></li>
+      <li><defName>CannibalPlatter</defName><massKg>3.6</massKg><usualKg>3.6</usualKg><reason>2 m by 3 m of floor</reason></li>
+      <li><defName>Burnbong</defName><recipe>true</recipe><cost><li><good>WoodLog</good><count>15</count></li><li><good>SmokeleafLeaves</good><count>150</count></li></cost><massKg>64.5</massKg><usualKg>64.5</usualKg><reason>a carved stump 1.1 m wide, 1.15 m high, hollow</reason></li>
+      <li><defName>NapalmBomb</defName><recipe>true</recipe><cost><li><good>Napalm</good><count>75</count></li><li><good>Steel</good><count>3</count></li></cost><massKg>75</massKg><usualKg>75</usualKg><reason>a drum 0.62 m wide, 0.9 m high</reason></li>
+      <li><defName>FT_ENIAC</defName><massKg>4010.8</massKg><usualKg>4010.8</usualKg><reason>a wall of cabinets 4 m by 2.2 m</reason></li>
+      <li><defName>BreadMoAM_AncientMineralExports</defName><massKg>250</massKg><usualKg>250</usualKg><reason>a chute 0.9 m by 1.9 m, rusted</reason></li>
+      <li><defName>BreadMoAM_MineralExports</defName><massKg>250</massKg><usualKg>250</usualKg><reason>a chute 0.9 m by 1.9 m, 1.3 m high</reason></li>
+      <li><defName>BreadMoAM_AncientExcavatorPowerFacilities</defName><massKg>25000</massKg><usualKg>25000</usualKg><reason>a crushed engine house of 6 m by 6 m</reason></li>
+      <li><defName>RM_FungalGlowGooTorch</defName><recipe>true</recipe><cost><li><good>RawFungus</good><count>40</count></li><li><good>RM_GlowGoo</good><count>5</count></li></cost><massKg>1.45</massKg><usualKg>1.45</usualKg><reason>a small dried tree of fungus, 0.8 m wide, 0.95 m high</reason></li>
+      <li><defName>VGE_GravhulkEngine</defName><recipe>true</recipe><cost><li><good>Gravcore</good><count>5</count></li><li><good>GravlitePanel</good><count>200</count></li><li><good>ComponentSpacer</good><count>16</count></li><li><good>Plasteel</good><count>200</count></li><li><good>Steel</good><count>400</count></li></cost><massKg>2584.6</massKg><usualKg>2584.6</usualKg><reason>a ring engine 5 m by 5 m</reason></li>
+      <li><defName>BreadMoAM_ElectricalEquipment</defName><massKg>275.6</massKg><usualKg>275.6</usualKg><reason>a row of cabinets 4 m long</reason></li>
+      <li><defName>BreadMoAM_MineralConveyor</defName><massKg>275.6</massKg><usualKg>275.6</usualKg><reason>a belt 4 m long, 1 m wide</reason></li>
+      <li><defName>BreadMoAM_AncientMineralConveyor</defName><massKg>250</massKg><usualKg>250</usualKg><reason>a belt 4 m long, torn</reason></li>
+      <li><defName>RM_DecoyShadeTarp</defName><recipe>true</recipe><stuff>20</stuff><cost><li><good>WoodLog</good><count>1</count></li></cost><massKg>4.2</massKg><usualKg>4.52</usualKg><reason>a painted cloth 2.2 m by 1.7 m on four pegs</reason></li>
+      <li><defName>RM_WM_Autoloom_Wrecked</defName><massKg>1300</massKg><usualKg>1300</usualKg><reason>a loom of 3.1 by 4.9 m, rollers and a frame</reason></li>
+      <li><defName>RM_WM_MedicineGranulator_Wrecked</defName><massKg>1300</massKg><usualKg>1300</usualKg><reason>a bench of 4.9 by 3.1 m with a mixing wheel</reason></li>
+      <li><defName>BreadMoAM_AncientTruckCompartment</defName><massKg>1500</massKg><usualKg>1500</usualKg><reason>a cargo sled 4 m long, half full of dried mud</reason></li>
+      <li><defName>GR_WolfRug</defName><massKg>4</massKg><usualKg>4</usualKg><reason>a pelt 1.6 m by 1.5 m</reason></li>
+      <li><defName>AnimalBed</defName><recipe>true</recipe><stuff>80</stuff><massKg>0.8</massKg><usualKg>2.08</usualKg><reason>1.1 m by 1.1 m, with a rim</reason></li>
+      <li><defName>RM_WM_Autofarmer_Wrecked</defName><massKg>1500</massKg><usualKg>1500</usualKg><reason>a trough of 7 by 3 m with its rails</reason></li>
+      <li><defName>RM_WM_AutomatedAmmunitionPress_Wrecked</defName><massKg>1400</massKg><usualKg>1400</usualKg><reason>a press of 3.5 by 4.8 m, its ram still in it</reason></li>
+      <li><defName>RM_WM_AutomatedBiofuelRefinery_Wrecked</defName><massKg>1100</massKg><usualKg>1100</usualKg><reason>two open vats and two tanks on 3.5 by 4.8 m</reason></li>
+      <li><defName>RM_WM_AutomatedFishfarm_Wrecked</defName><massKg>400</massKg><usualKg>400</usualKg><reason>a frame of four posts and half a ring, 4 m square, open in the middle</reason></li>
+      <li><defName>RM_WM_AutomatedMachiningBay_Wrecked</defName><massKg>2700</massKg><usualKg>2700</usualKg><reason>two machine arms on a bed of 5 by 5 m</reason></li>
+      <li><defName>RM_WM_AutomatedDistillery_Wrecked</defName><massKg>700</massKg><usualKg>700</usualKg><reason>a copper pot and a tank, torn open, on 3.9 m square</reason></li>
+      <li><defName>BreadMoAM_AncientSemiTrailer</defName><massKg>1500</massKg><usualKg>1500</usualKg><reason>a cargo sled 4 m long, half full of dried mud</reason></li>
+      <li><defName>RM_WM_AutomatedAssembler_Wrecked</defName><massKg>2500</massKg><usualKg>2500</usualKg><reason>a bed of 5 by 5 m with its presses</reason></li>
+      <li><defName>RM_WM_AutomatedCannery_Wrecked</defName><massKg>1400</massKg><usualKg>1400</usualKg><reason>a line of 2.9 by 4.8 m with its wheel</reason></li>
+      <li><defName>RM_WM_ConveyorOven_Wrecked</defName><massKg>1600</massKg><usualKg>1600</usualKg><reason>an oven of 2.9 by 4.9 m, the shell nearly whole</reason></li>
+      <li><defName>RM_WM_NeutroamineSynthesizer_Wrecked</defName><massKg>1300</massKg><usualKg>1300</usualKg><reason>two fan housings on 4.8 by 3 m, hollow</reason></li>
+      <li><defName>RM_GutMotherVat</defName><massKg>800</massKg><usualKg>800</usualKg><reason>a ball of flesh 1.7 m wide in a cradle of fungus</reason></li>
+      <li><defName>VEFS_TrapShockmine</defName><recipe>true</recipe><cost><li><good>ComponentIndustrial</good><count>1</count></li><li><good>ComponentSpacer</good><count>1</count></li><li><good>Steel</good><count>2</count></li></cost><massKg>11.2</massKg><usualKg>11.2</usualKg><reason>a box 0.9 m wide, 0.5 m high</reason></li>
+      <li><defName>TrapIED_AntigrainWarhead</defName><massKg>1.25</massKg><usualKg>1.25</usualKg><reason>one warhead under a handful of stones</reason></li>
+      <li><defName>BreadMoAM_AncientRockMiningCar</defName><massKg>20000</massKg><usualKg>20000</usualKg><reason>a mine wagon 5 m by 2.9 m, heaped with rock</reason></li>
+      <li><defName>RM_WM_AutomatedMasonrySaw_Wrecked</defName><massKg>1000</massKg><usualKg>1000</usualKg><reason>a saw bed of 3.9 m square</reason></li>
+      <li><defName>RM_WM_AutomatedSmelter_Wrecked</defName><massKg>1700</massKg><usualKg>1700</usualKg><reason>a split crucible on 3.5 by 4.8 m</reason></li>
+      <li><defName>AM_MummyMale</defName><massKg>20</massKg><usualKg>20</usualKg><reason>a wrapped man, 1.35 m drawn</reason></li>
+      <li><defName>AM_MummyFemale</defName><massKg>20</massKg><usualKg>20</usualKg><reason>a wrapped woman, 1.35 m drawn</reason></li>
+      <li><defName>RM_WM_AutomatedAlloyForge_Wrecked</defName><massKg>3200</massKg><usualKg>3200</usualKg><reason>two crucibles and their pipes on 4.9 m square</reason></li>
+      <li><defName>RM_LureAwning</defName><massKg>40.25</massKg><usualKg>40.75</usualKg><reason>a hide 2 m by 1.8 m on four poles as thick as an arm, 1.2 m high</reason></li>
+      <li><defName>GR_MuffaloRug</defName><massKg>6</massKg><usualKg>6</usualKg><reason>a pelt 1.1 m by 1.5 m</reason></li>
+      <li><defName>KOTOR_ReactorRhydonium_small</defName><massKg>756.6</massKg><usualKg>756.6</usualKg><reason>a dome 2 m wide, 1.8 m high</reason></li>
+      <li><defName>AM_GrandGate</defName><recipe>true</recipe><stuff>1000</stuff><massKg>1000</massKg><usualKg>12500</usualKg><reason>3.8 m wide, 4 m high, 1.5 m deep: two pillars and a lintel 2 m high; 52 m2 of face</reason></li>
+      <li><defName>RM_WM_AutomatedMincer_Wrecked</defName><massKg>900</massKg><usualKg>900</usualKg><reason>a mincer on 3.9 m square, its blades gone</reason></li>
+      <li><defName>RSW_WreckedSkiff</defName><massKg>900</massKg><usualKg>900</usualKg><reason>a cargo skiff 4.1 m by 1.7 m, lying on its side</reason></li>
+      <li><defName>BreadMoAM_AncientMudCarriage</defName><massKg>19000</massKg><usualKg>19000</usualKg><reason>a mine wagon 5 m by 2.9 m, full of mud</reason></li>
+      <li><defName>RM_WM_AutomatedDrillPlatform_Wrecked</defName><massKg>1200</massKg><usualKg>1200</usualKg><reason>a thick drill plate 4 m square with its columns</reason></li>
+      <li><defName>RM_NoothelmLampClipped</defName><massKg>1.8</massKg><usualKg>1.8</usualKg><reason>a hollow bulb 0.75 m wide on a chain</reason></li>
+      <li><defName>FT_Barrier</defName><recipe>true</recipe><cost><li><good>FT_BlocksConcrete</good><count>66</count></li></cost><massKg>495</massKg><usualKg>495</usualKg><reason>2 m long, 0.9 m high, thin at the top</reason></li>
+      <li><defName>FT_BarrierDiagonal</defName><recipe>true</recipe><cost><li><good>FT_BlocksConcrete</good><count>92</count></li></cost><massKg>690</massKg><usualKg>690</usualKg><reason>2.8 m long, 0.9 m high, thin at the top</reason></li>
+      <li><defName>RM_SummGreatBone</defName><massKg>150</massKg><usualKg>150</usualKg><reason>a bone 4 m long, 0.35 m thick, hollow</reason></li>
+      <li><defName>SleepSuppressor</defName><massKg>375.6</massKg><usualKg>375.6</usualKg><reason>1.7 m by 1.1 m, a globe on a machine foot</reason></li>
+      <li><defName>RSW_CrawlerTreadWreck</defName><massKg>4000</massKg><usualKg>4000</usualKg><reason>4.2 m of crawler tread, 1.8 m high, with its wheels</reason></li>
+      <li><defName>VEE_JadeChunk</defName><massKg>200</massKg><usualKg>200</usualKg><reason>a boulder 0.9 m wide</reason></li>
+      <li><defName>VME_Bonfire</defName><massKg>1600</massKg><usualKg>1600</usualKg><reason>a pile of logs 4.5 m by 4.7 m on a stone rim</reason></li>
+      <li><defName>LWM_DS_RimFridge_Refrigerator</defName><recipe>true</recipe><cost><li><good>Steel</good><count>40</count></li><li><good>ComponentIndustrial</good><count>3</count></li></cost><massKg>201.8</massKg><usualKg>201.8</usualKg><reason>a deep cabinet of two cells</reason></li>
+      <li><defName>RM_HoolimbreLampClipped</defName><massKg>2.1</massKg><usualKg>2.1</usualKg><reason>a hollow bladder 0.5 m wide on a chain</reason></li>
+      <li><defName>RimFridge_QuadRefrigerator</defName><massKg>301.2</massKg><usualKg>301.2</usualKg><reason>a cabinet of two by two cells</reason></li>
+      <li><defName>RM_AerosolScreen</defName><recipe>true</recipe><cost><li><good>Plasteel</good><count>60</count></li><li><good>ComponentSpacer</good><count>2</count></li><li><good>RM_ProjectorCore</good><count>1</count></li><li><good>Steel</good><count>30</count></li></cost><massKg>303.2</massKg><usualKg>303.2</usualKg><reason>a dome of 1.3 m on a plate 1.9 m square</reason></li>
+      <li><defName>VGE_CompactResearchBench</defName><recipe>true</recipe><stuff>20</stuff><cost><li><good>GravlitePanel</good><count>20</count></li><li><good>Steel</good><count>20</count></li><li><good>ComponentIndustrial</good><count>10</count></li></cost><massKg>131</massKg><usualKg>211</usualKg><reason>3 m by 1 m</reason></li>
+      <li><defName>RM_WreckedCart</defName><massKg>170</massKg><usualKg>170</usualKg><reason>a cart 1.9 m long with two wheels</reason></li>
+      <li><defName>BreadMoAM_AncientPlasteelMiningCars</defName><massKg>5000</massKg><usualKg>5000</usualKg><reason>a mine wagon 5 m by 2.9 m under a cover</reason></li>
+      <li><defName>TrapIED_HighExplosive</defName><massKg>2.5</massKg><usualKg>2.5</usualKg><reason>two shells under a handful of stones, 0.8 m wide</reason></li>
+      <li><defName>TrapIED_Incendiary</defName><massKg>2.5</massKg><usualKg>2.5</usualKg><reason>two shells under a handful of stones, 0.8 m wide</reason></li>
+      <li><defName>TrapIED_EMP</defName><massKg>2.5</massKg><usualKg>2.5</usualKg><reason>two shells under a handful of stones, 0.8 m wide</reason></li>
+      <li><defName>TrapIED_Smoke</defName><massKg>2.5</massKg><usualKg>2.5</usualKg><reason>two shells under a handful of stones, 0.8 m wide</reason></li>
+      <li><defName>TrapIED_Firefoam</defName><massKg>2.5</massKg><usualKg>2.5</usualKg><reason>two shells under a handful of stones, 0.8 m wide</reason></li>
+      <li><defName>TrapIED_ToxGas</defName><massKg>2.5</massKg><usualKg>2.5</usualKg><reason>two shells under a handful of stones, 0.8 m wide</reason></li>
+      <li><defName>TrapIED_Deadlife</defName><massKg>2.5</massKg><usualKg>2.5</usualKg><reason>two shells under a handful of stones, 0.8 m wide</reason></li>
+      <li><defName>GR_HugeBearRug</defName><massKg>8</massKg><usualKg>8</usualKg><reason>a pelt 1.75 m by 1.75 m</reason></li>
+      <li><defName>GR_CommsTable</defName><massKg>800</massKg><usualKg>800</usualKg><reason>a table 2.9 m square with four consoles</reason></li>
+      <li><defName>VEFS_TrapLandmine</defName><recipe>true</recipe><cost><li><good>Shell_HighExplosive</good><count>2</count></li><li><good>ComponentIndustrial</good><count>1</count></li><li><good>Steel</good><count>1</count></li></cost><massKg>8.1</massKg><usualKg>8.1</usualKg><reason>a pressed case 0.85 m wide, 0.35 m high</reason></li>
+      <li><defName>VGE_SolarPanelling</defName><recipe>true</recipe><cost><li><good>GravlitePanel</good><count>10</count></li><li><good>ComponentIndustrial</good><count>1</count></li><li><good>Steel</good><count>1</count></li></cost><massKg>8.1</massKg><usualKg>8.1</usualKg><reason>1 m2 of panel in the deck</reason></li>
+      <li><defName>VQE_Genetron_Atomic</defName><massKg>3983.8</massKg><usualKg>3983.8</usualKg><reason>a reactor 5.9 m by 5.8 m in four tiers</reason></li>
+      <li><defName>GR_HugeBearCatRug</defName><massKg>8</massKg><usualKg>8</usualKg><reason>a pelt 1.75 m by 1.75 m</reason></li>
+      <li><defName>VFEArch_PicketFence</defName><massKg>0.5</massKg><usualKg>4</usualKg><reason>1 m wide, 0.9 m high</reason></li>
+      <li><defName>RM_PatternHull</defName><recipe>true</recipe><cost><li><good>RM_DeadSmartsteel</good><count>16</count></li><li><good>RM_LivePatternMetal</good><count>1</count></li></cost><massKg>85</massKg><usualKg>85</usualKg><reason>a full wall of one cell</reason></li>
+      <li><defName>RM_WM_Autofarmer_Kludged</defName><massKg>1951.8</massKg><usualKg>1951.8</usualKg><reason>a trough of 7 by 3 m with its rails</reason></li>
+      <li><defName>RM_WM_Autofarmer_Refurbished</defName><massKg>2254.4</massKg><usualKg>2254.4</usualKg><reason>a trough of 7 by 3 m with its rails</reason></li>
+      <li><defName>RM_WM_Autoloom_Kludged</defName><massKg>1751.8</massKg><usualKg>1751.8</usualKg><reason>a loom of 3.1 by 4.9 m, rollers and a frame</reason></li>
+      <li><defName>RM_WM_Autoloom_Refurbished</defName><massKg>2054.4</massKg><usualKg>2054.4</usualKg><reason>a loom of 3.1 by 4.9 m, rollers and a frame</reason></li>
+      <li><defName>RM_WM_AutomatedAlloyForge_Kludged</defName><massKg>4253.6</massKg><usualKg>4253.6</usualKg><reason>two crucibles and their pipes on 4.9 m square</reason></li>
+      <li><defName>RM_WM_AutomatedAlloyForge_Refurbished</defName><massKg>4958</massKg><usualKg>4958</usualKg><reason>two crucibles and their pipes on 4.9 m square</reason></li>
+      <li><defName>RM_WM_AutomatedAmmunitionPress_Kludged</defName><massKg>1901.8</massKg><usualKg>1901.8</usualKg><reason>a press of 3.5 by 4.8 m, its ram still in it</reason></li>
+      <li><defName>RM_WM_AutomatedAmmunitionPress_Refurbished</defName><massKg>2254.4</massKg><usualKg>2254.4</usualKg><reason>a press of 3.5 by 4.8 m, its ram still in it</reason></li>
+      <li><defName>RM_WM_AutomatedAssembler_Kludged</defName><massKg>3404.8</massKg><usualKg>3404.8</usualKg><reason>a bed of 5 by 5 m with its presses</reason></li>
+      <li><defName>RM_WM_AutomatedAssembler_Refurbished</defName><massKg>4011</massKg><usualKg>4011</usualKg><reason>a bed of 5 by 5 m with its presses</reason></li>
+      <li><defName>RM_WM_AutomatedBiofuelRefinery_Kludged</defName><massKg>1551.2</massKg><usualKg>1551.2</usualKg><reason>two open vats and two tanks on 3.5 by 4.8 m</reason></li>
+      <li><defName>RM_WM_AutomatedBiofuelRefinery_Refurbished</defName><massKg>1852.6</massKg><usualKg>1852.6</usualKg><reason>two open vats and two tanks on 3.5 by 4.8 m</reason></li>
+      <li><defName>RM_WM_AutomatedCannery_Kludged</defName><massKg>2001.2</massKg><usualKg>2001.2</usualKg><reason>a line of 2.9 by 4.8 m with its wheel</reason></li>
+      <li><defName>RM_WM_AutomatedCannery_Refurbished</defName><massKg>2402.6</massKg><usualKg>2402.6</usualKg><reason>a line of 2.9 by 4.8 m with its wheel</reason></li>
+      <li><defName>RM_WM_AutomatedCrematorium_Kludged</defName><massKg>1801.2</massKg><usualKg>1801.2</usualKg><reason>a brick-lined firebox 3.9 m square, doors torn</reason></li>
+      <li><defName>RM_WM_AutomatedCrematorium_Refurbished</defName><massKg>2203.2</massKg><usualKg>2203.2</usualKg><reason>a brick-lined firebox 3.9 m square, doors torn</reason></li>
+      <li><defName>RM_WM_AutomatedDistillery_Kludged</defName><massKg>1051.2</massKg><usualKg>1051.2</usualKg><reason>a copper pot and a tank, torn open, on 3.9 m square</reason></li>
+      <li><defName>RM_WM_AutomatedDistillery_Refurbished</defName><massKg>1303.2</massKg><usualKg>1303.2</usualKg><reason>a copper pot and a tank, torn open, on 3.9 m square</reason></li>
+      <li><defName>RM_WM_AutomatedDrillPlatform_Kludged</defName><massKg>1702.4</massKg><usualKg>1702.4</usualKg><reason>a thick drill plate 4 m square with its columns</reason></li>
+      <li><defName>RM_WM_AutomatedDrillPlatform_Refurbished</defName><massKg>2055</massKg><usualKg>2055</usualKg><reason>a thick drill plate 4 m square with its columns</reason></li>
+      <li><defName>RM_WM_AutomatedFishfarm_Kludged</defName><massKg>651.2</massKg><usualKg>651.2</usualKg><reason>a frame of four posts and half a ring, 4 m square, open in the middle</reason></li>
+      <li><defName>RM_WM_AutomatedFishfarm_Refurbished</defName><massKg>853.2</massKg><usualKg>853.2</usualKg><reason>a frame of four posts and half a ring, 4 m square, open in the middle</reason></li>
+      <li><defName>RM_WM_AutomatedMachiningBay_Kludged</defName><massKg>3704.2</massKg><usualKg>3704.2</usualKg><reason>two machine arms on a bed of 5 by 5 m</reason></li>
+      <li><defName>RM_WM_AutomatedMachiningBay_Refurbished</defName><massKg>4359.8</massKg><usualKg>4359.8</usualKg><reason>two machine arms on a bed of 5 by 5 m</reason></li>
+      <li><defName>RM_WM_AutomatedMasonrySaw_Kludged</defName><massKg>1401.2</massKg><usualKg>1401.2</usualKg><reason>a saw bed of 3.9 m square</reason></li>
+      <li><defName>RM_WM_AutomatedMasonrySaw_Refurbished</defName><massKg>1702</massKg><usualKg>1702</usualKg><reason>a saw bed of 3.9 m square</reason></li>
+      <li><defName>RM_WM_AutomatedMincer_Kludged</defName><massKg>1351.2</massKg><usualKg>1351.2</usualKg><reason>a mincer on 3.9 m square, its blades gone</reason></li>
+      <li><defName>RM_WM_AutomatedMincer_Refurbished</defName><massKg>1652.6</massKg><usualKg>1652.6</usualKg><reason>a mincer on 3.9 m square, its blades gone</reason></li>
+      <li><defName>RM_WM_AutomatedSmelter_Kludged</defName><massKg>2301.8</massKg><usualKg>2301.8</usualKg><reason>a split crucible on 3.5 by 4.8 m</reason></li>
+      <li><defName>RM_WM_AutomatedSmelter_Refurbished</defName><massKg>2703.8</massKg><usualKg>2703.8</usualKg><reason>a split crucible on 3.5 by 4.8 m</reason></li>
+      <li><defName>RM_WM_ConveyorOven_Kludged</defName><massKg>2151.2</massKg><usualKg>2151.2</usualKg><reason>an oven of 2.9 by 4.9 m, the shell nearly whole</reason></li>
+      <li><defName>RM_WM_ConveyorOven_Refurbished</defName><massKg>2503.2</massKg><usualKg>2503.2</usualKg><reason>an oven of 2.9 by 4.9 m, the shell nearly whole</reason></li>
+      <li><defName>RM_WM_MedicineGranulator_Kludged</defName><massKg>1751.2</massKg><usualKg>1751.2</usualKg><reason>a bench of 4.9 by 3.1 m with a mixing wheel</reason></li>
+      <li><defName>RM_WM_MedicineGranulator_Refurbished</defName><massKg>2055</massKg><usualKg>2055</usualKg><reason>a bench of 4.9 by 3.1 m with a mixing wheel</reason></li>
+      <li><defName>RM_WM_NeutroamineSynthesizer_Kludged</defName><massKg>1901.8</massKg><usualKg>1901.8</usualKg><reason>two fan housings on 4.8 by 3 m, hollow</reason></li>
+      <li><defName>RM_WM_NeutroamineSynthesizer_Refurbished</defName><massKg>2305.7</massKg><usualKg>2305.7</usualKg><reason>two fan housings on 4.8 by 3 m, hollow</reason></li>
+      <li><defName>VQE_Genetron_ChemfuelBoosted</defName><massKg>4596.4</massKg><usualKg>4596.4</usualKg><reason>a reactor 6 m by 6 m</reason></li>
+      <li><defName>VQE_Genetron_ChemfuelCharged</defName><massKg>5103.7</massKg><usualKg>5103.7</usualKg><reason>a reactor 6 m by 6 m</reason></li>
+      <li><defName>VQE_Genetron_ChemfuelFortified</defName><massKg>6206.9</massKg><usualKg>6206.9</usualKg><reason>a reactor 6 m by 6 m</reason></li>
+      <li><defName>VQE_Genetron_ChemfuelPowered</defName><massKg>3916.1</massKg><usualKg>3916.1</usualKg><reason>a reactor 6 m by 6 m</reason></li>
+      <li><defName>VQE_Genetron_Geothermal</defName><massKg>3717.2</massKg><usualKg>3717.2</usualKg><reason>a reactor 6 m by 6 m</reason></li>
+      <li><defName>VQE_Genetron_HeatPowered</defName><massKg>7228.6</massKg><usualKg>7228.6</usualKg><reason>a reactor 6 m by 6 m</reason></li>
+      <li><defName>VQE_Genetron_Isotopic</defName><massKg>3852.2</massKg><usualKg>3852.2</usualKg><reason>a reactor 6 m by 6 m</reason></li>
+      <li><defName>VQE_Genetron_Nuclear</defName><massKg>3595.7</massKg><usualKg>3595.7</usualKg><reason>a reactor 6 m by 6 m</reason></li>
+      <li><defName>VQE_Genetron_SteamPowered</defName><massKg>4222.9</massKg><usualKg>4222.9</usualKg><reason>a reactor 6 m by 6 m</reason></li>
+      <li><defName>VQE_Genetron_ThermalVent</defName><massKg>5226.2</massKg><usualKg>5226.2</usualKg><reason>a reactor 6 m by 6 m</reason></li>
+      <li><defName>VQE_Genetron_UraniumPowered</defName><massKg>2967.8</massKg><usualKg>2967.8</usualKg><reason>a reactor 6 m by 6 m</reason></li>
+      <li><defName>VQE_Genetron_WoodBlasting</defName><massKg>8475.5</massKg><usualKg>8475.5</usualKg><reason>a reactor 6 m by 6 m</reason></li>
+      <li><defName>VQE_Genetron_WoodFired</defName><massKg>3211.5</massKg><usualKg>3211.5</usualKg><reason>a reactor 6 m by 6 m</reason></li>
+      <li><defName>VQE_Genetron_WoodFueled</defName><massKg>5216.2</massKg><usualKg>5216.2</usualKg><reason>a reactor 6 m by 6 m</reason></li>
+      <li><defName>VQE_Genetron_WoodPowered</defName><massKg>7472.2</massKg><usualKg>7472.2</usualKg><reason>a reactor 6 m by 6 m</reason></li>
+    </rows>
+  </RimMandrake.TrueWeight.RM_DesignedRecipesDef>
+</Defs>

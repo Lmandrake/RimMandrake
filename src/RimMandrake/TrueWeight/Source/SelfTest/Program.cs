@@ -58,7 +58,7 @@ namespace RimMandrake.TrueWeight.SelfTest
             var rules = (RM_MassRules)Read(XDocument.Load(Path.Combine(mod, "Defs", "RM_MassRules.xml")).Root.Elements().First().Element("rules"), typeof(RM_MassRules));
             var law = (RM_StrengthLaw)Read(XDocument.Load(Path.Combine(mod, "Defs", "RM_StrengthLaw.xml")).Root.Elements().First().Element("law"), typeof(RM_StrengthLaw));
             void Part(string name, Action run) { int f = faults, c = cases; run(); Console.WriteLine("PART " + name + " " + (faults == f ? "PASS" : "FAIL") + " " + (cases - c - faults + f) + " of " + (cases - c)); }
-            Part("masses", () => Masses(mod, rules)); Part("strength", () => Strength(mod, rules, law)); Part("wagons", () => Wagons(law)); Part("room", Room);
+            Part("masses", () => Masses(mod, rules)); Part("designed", () => Designed(mod, rules)); Part("strength", () => Strength(mod, rules, law)); Part("wagons", () => Wagons(law)); Part("room", Room);
             Console.WriteLine((faults == 0 ? "PASS " : "FAIL ") + (cases - faults) + " of " + cases + " checks");
             return faults == 0 ? 0 : 1;
         }
@@ -102,6 +102,50 @@ namespace RimMandrake.TrueWeight.SelfTest
             Check("a rifle takes 2 steel", k.CostList(rifle).First(p => p.Key == "Steel").Value == 2); Check("and its components", k.CostList(rifle).First(p => p.Key == "ComponentIndustrial").Value == 7);
             RM_ThingIn plate = In(t.First(x => x["defName"] == "Apparel_PlateArmor"));
             Check("plate armour takes 6 steel", k.StuffCount(plate, "Steel") == 6, k.StuffCount(plate, "Steel").ToString());
+        }
+
+        /// <summary>The things designed from their size: recipe and mass of the shipped rows, through the rules, against the designer's table.</summary>
+        private static void Designed(string mod, RM_MassRules rules)
+        {
+            var rows = (List<RM_DesignedRow>)Read(XDocument.Load(Path.Combine(mod, "Defs", "RM_DesignedRecipes.xml")).Root.Elements().First().Element("rows"), typeof(List<RM_DesignedRow>));
+            List<Dictionary<string, string>> t = Table(Path.Combine(mod, "tests", "designed.tsv"));
+            RM_MassKernel Kernel(IEnumerable<string> names)
+            {
+                var k = new RM_MassKernel(rules, names);
+                foreach (var r in t.Where(x => x["kind"] == "good"))
+                {   // the table has the mass of a unit after rule 1, so the rule must not run again; whether it is heavy still matters to rule 3
+                    var g = new RM_Good { name = r["defName"], cats = Cut(r["stuffCats"]) }; k.AddGood(g);
+                    g.mass = F(r["massAfter"]) / (g.heavy ? rules.timesTen : 1f);
+                }
+                return k;
+            }
+            RM_MassKernel on = Kernel(rows.Where(r => !r.good).Select(r => r.defName)), bare = Kernel(null);
+            var byName = rows.ToDictionary(r => r.defName);
+            Check("as many rows as things", rows.Count(r => !r.good) == t.Count(r => r["kind"] == "built") && rows.Count(r => !r.good) == 231, rows.Count.ToString());
+            int halves = 0;
+            foreach (var x in t.Where(r => r["kind"] == "built"))
+            {
+                string n = x["defName"]; RM_DesignedRow r = byName[n];
+                RM_ThingIn Thing() => new RM_ThingIn { name = n, kind = RM_ThingKind.Built, cellsX = (int)F(x["cellsX"]), cellsZ = (int)F(x["cellsZ"]), massToday = F(x["massAuthored"]), massAuthored = F(x["massAuthored"]),
+                    stuffCats = Cut(x["stuff"]), costStuff = (int)F(x["costStuff"]), costList = Cut(x["costList"]).Select(p => p.Split(':')).Select(p => new KeyValuePair<string, int>(p[0], (int)F(p[1]))).ToList() };
+                RM_ThingIn i = Thing();
+                if (r.recipe) { i.costStuff = r.stuff; i.costList = r.cost.Select(c => new KeyValuePair<string, int>(c.good, c.count)).ToList(); }
+                i.massAuthored = i.massToday = r.massKg;
+                string stuff = on.DefaultStuff(i);
+                Check("usual stuff of " + n, (stuff ?? "") == x["stuffUsed"], stuff + ", want " + x["stuffUsed"]);
+                Near("designed " + n, on.BuiltMass(i, stuff), F(x["massAfter"]), 0.01, 0.011); Near("usual mass of " + n, r.usualKg, F(x["massAfter"]), 0.001, 0.011);
+                Check("stuff of " + n, on.StuffCount(i, stuff) == (int)F(x["stuffAfter"]), on.StuffCount(i, stuff).ToString());
+                Check("list of " + n, string.Join(";", on.CostList(i).Select(p => p.Key + ":" + p.Value)) == x["costAfter"], string.Join(";", on.CostList(i).Select(p => p.Key + ":" + p.Value)));
+                if (Math.Abs(bare.BuiltMass(i, stuff) - F(x["massAfter"])) > 0.05 * F(x["massAfter"])) halves++;
+            }
+            Check("a new recipe without its word to the rules makes a wrong mass", halves > 20, halves.ToString());
+            Check("the great pyramid is a shell of 27,000 blocks", byName["AM_GreatPyramid"].stuff == 27000 && byName["AM_GreatPyramid"].cost.Count == 0); Near("and weighs", byName["AM_GreatPyramid"].usualKg, 337500);
+            RM_DesignedRow third = rows.First(r => r.recipe && r.cost.Count > 1); string last = third.cost.Last().good;
+            Check("a recipe is used where its goods are", third.Fits(g => true, true)); Check("and left alone where one is missing", !third.Fits(g => g != last, true));
+            Check("a count of stuff needs a thing that takes stuff", !byName["AM_GreatPyramid"].Fits(g => true, false)); Check("a row with no recipe asks nothing", rows.First(r => !r.recipe).Fits(g => false, false));
+            var plain = new RM_MassKernel(rules);                // rule 1 leaves the three goods at the mass that the design gives them
+            foreach (RM_DesignedRow r in rows.Where(r => r.good)) { plain.AddGood(new RM_Good { name = r.defName, mass = r.massKg }); Near("unit " + r.defName, plain.UnitMass(r.defName), r.massKg); }
+            Console.WriteLine("designed: " + rows.Count + " rows, " + rows.Count(r => r.recipe) + " recipes, " + halves + " would weigh wrong by the plain rules");
         }
 
         private static RM_ThingIn In(Dictionary<string, string> r) => new RM_ThingIn

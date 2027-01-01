@@ -13,6 +13,7 @@
     <BaseIntermediateOutputPath>obj\</BaseIntermediateOutputPath>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="..\Kernel\RM_DesignKernel.cs" />
     <Compile Include="..\Kernel\RM_MassKernel.cs" />
     <Compile Include="..\Kernel\RM_StrengthKernel.cs" />
     <Compile Include="..\Kernel\RM_RoomKernel.cs" />

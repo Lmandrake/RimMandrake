@@ -21,7 +21,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 faults, passed = [], 0
 # every switch off, so that the game's own numbers stand
-SWITCHES = ("bodies", "built", "goods", "pull", "wagons", "holds")
+SWITCHES = ("bodies", "built", "goods", "designed", "pull", "wagons", "holds")
 
 
 def check(name, ok, detail=""):
@@ -85,9 +85,56 @@ def num(text, word):
     return float(m.group(1)) if m else math.nan
 
 
+def designed():
+    """The designer's answers, by defName: what each designed thing costs and weighs."""
+    return {r["defName"]: r for r in rows("designed.tsv") if r["kind"] == "built"}
+
+
+def recipes(g):
+    """Every designed thing of this game: its mass and its recipe with the switch on, and its mod's own recipe with the switch off."""
+    want = designed()
+    on = g.masses()
+    g.ask("Set", "goods=false")          # the rule that takes a quarter for furniture is off: some recipes come out of it as the design has them
+    bare = g.masses()
+    g.ask("Set", "designed=false")
+    off = g.masses()
+    g.ask("Set", "defaults")             # the part masses holds that off and on again changes nothing
+    seen = priced = changed = 0
+    for name, r in want.items():
+        have = on.get((name, r["stuffUsed"]))
+        if not have:
+            continue
+        seen += 1
+        near("designed " + name, float(have["mass"]), float(r["massAfter"]), 0.01, 0.011)
+        after = costs(";".join(x for x in (r["costAfter"], f"{r['stuffUsed']}:{r['stuffAfter']}" if r["stuffUsed"] else "") if x))
+        today = costs(";".join(x for x in (r["costList"], f"{r['stuffUsed']}:{r['costStuff']}" if r["stuffUsed"] else "") if x))
+        if have["cost"]:                                         # a thing that nobody can build has no recipe to read here
+            priced += 1
+            check("recipe of " + name, costs(have["cost"]) == after, f"{have['cost']}, the design says {after}")
+            if after != today:
+                changed += 1
+                check("switched off, the recipe of its mod: " + name, costs(off[(name, r["stuffUsed"])]["cost"]) != after, off[(name, r["stuffUsed"])]["cost"])
+    other = [k for k in bare if k[0] not in want and k[0] not in ("Napalm", "RM_DeadSmartsteel", "RM_LivePatternMetal") and bare[k]["cost"] != off.get(k, {}).get("cost")]
+    check("the switch changes no other recipe", not other, str(other[:5]))
+    check("designed things were read", seen > 20, str(seen))
+    # the small pyramid is made at a bench too: its bill asks what the thing asks, with the switch of the goods on, with it off, and with the designs off
+    bills = []
+    for s in ("defaults", "goods=false", "designed=false", "defaults"):
+        g.ask("Set", s)
+        bills.append(g.ask("Bill", "AM_Pyramid"))
+    if "no bill" not in bills:
+        two = [(num(b, "bill"), num(b, "def")) for b in bills]
+        check("a bill at a bench asks what the thing asks", all(a == b for a, b in two), str(bills))
+        check("the small pyramid takes 1,800 blocks, and the count of its mod when switched off", [b for _, b in two[:2]] == [1800, 1800] and two[2][1] != 1800 and two[3][1] == 1800, str(bills))
+    print(f"designed: {seen} of {len(want)} things are in this game, {priced} can be built, {changed} of them by a new recipe")
+
+
 def masses(g):
     table, law = rows("things.tsv"), {r["defName"]: r for r in rows("strength.tsv")}
     mends = {e.findtext("defName"): float(e.findtext("mendedMassKg")) for e in ET.parse(HERE / "Defs/RM_MassRules.xml").iter("li") if e.findtext("kind") == "mend"}
+    design = designed()
+    mends.update((k, float(r["massAfter"])) for k, r in design.items())
+    mends.update((k, float(e.findtext("usualKg"))) for e in ET.parse(HERE / "Defs/RM_DesignedRecipes.xml").iter("li") if e.findtext("good") == "true" for k in [e.findtext("defName")])
     on = g.masses()
     for s in SWITCHES:
         g.ask("Set", s + "=false")
@@ -136,6 +183,7 @@ def masses(g):
     diff = [k for k in on if on[k]["mass"] != again.get(k, {}).get("mass") or on[k]["cost"] != again[k]["cost"]]
     check("off and on again changes nothing", not diff, str(diff[:5]))
     moved = [(k, off[k]["price"], on[k]["price"]) for k in on if on[k]["price"] and off.get(k, {}).get("price")
+             and k[0] not in design               # a designed thing is worth what its new recipe is worth
              and abs(float(on[k]["price"]) - float(off[k]["price"])) > 0.01 * float(off[k]["price"]) + 0.05]
     check("a changed recipe keeps its price", not moved, f"{len(moved)}: {moved[:5]}")
     cheaper = sum(on[k]["cost"] != off.get(k, {}).get("cost") for k in on)
@@ -230,13 +278,13 @@ def rewards(g):
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--sc", required=True)
-    a.add_argument("--only", nargs="*", choices=["masses", "wagons", "crafts", "rewards", "send"])
+    a.add_argument("--only", nargs="*", choices=["masses", "recipes", "wagons", "crafts", "rewards", "send"])
     a.add_argument("--advance", help="<command> TICKS runs the game on (HanSolo's run kit: --advance tools/advance.sh); needed for the part send")
     o = a.parse_args()
     if o.only and "send" in o.only and not o.advance:
         a.error("--only send needs --advance: nobody would be sent")
     g = Game(o.sc)
-    for name, f in (("masses", masses), ("wagons", wagons), ("crafts", crafts), ("rewards", rewards)):
+    for name, f in (("masses", masses), ("recipes", recipes), ("wagons", wagons), ("crafts", crafts), ("rewards", rewards)):
         if not o.only or name in o.only:
             f(g)
     if o.advance and (not o.only or "send" in o.only):

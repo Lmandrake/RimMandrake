@@ -76,13 +76,15 @@ namespace RimMandrake.TrueWeight
         private readonly HashSet<string> heavyCats, keep;
         private float wallCellKg = -1f;
 
-        public RM_MassKernel(RM_MassRules rules)
+        /// <summary>asTheyAre: things whose recipe is taken as it stands, whatever the rules file says of them.</summary>
+        public RM_MassKernel(RM_MassRules rules, IEnumerable<string> asTheyAre = null)
         {
             R = rules;
             machineComp = new Regex(R.machineCompRegex); machineClass = new Regex(R.machineClassRegex); machineName = new Regex(R.machineNameRegex);
             structureSuffix = new Regex(R.structureNameSuffixRegex); nameHeavy = new Regex(R.nameHeavyRegex); nameHeavyNot = new Regex(R.nameHeavyNotRegex);
             heavyCats = new HashSet<string>(R.heavyCategories); keep = new HashSet<string>(R.keepUnits);
             foreach (RM_MassException e in R.exceptions) if (e.kind == "mend" && R.mendRulesOfClass.Contains(e.value)) mend[e.defName] = e.value;
+            if (asTheyAre != null) foreach (string n in asTheyAre) mend[n] = "5";
         }
 
         // ---- rule 1: what one unit weighs ----

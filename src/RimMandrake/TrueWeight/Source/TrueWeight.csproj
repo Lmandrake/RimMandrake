@@ -5,7 +5,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>RimMandrakeTrueWeight</AssemblyName>
     <RootNamespace>RimMandrake.TrueWeight</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <OutputPath>..\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AssemblySearchPaths>$(AssemblySearchPaths);$(RimWorldManaged)</AssemblySearchPaths>
@@ -24,10 +24,12 @@
     <Compile Include="RM_Bodies.cs" />
     <Compile Include="RM_Crafts.cs" />
     <Compile Include="RM_Defs.cs" />
+    <Compile Include="RM_Designed.cs" />
     <Compile Include="RM_Masses.cs" />
     <Compile Include="RM_TrueWeightMod.cs" />
     <Compile Include="RM_Wagons.cs" />
     <Compile Include="RM_WeightProof.cs" />
+    <Compile Include="Kernel\RM_DesignKernel.cs" />
     <Compile Include="Kernel\RM_MassKernel.cs" />
     <Compile Include="Kernel\RM_RoomKernel.cs" />
     <Compile Include="Kernel\RM_StrengthKernel.cs" />

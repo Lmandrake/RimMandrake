@@ -262,6 +262,12 @@ namespace RimMandrake.TrueWeight
             return s.ToString();
         }
 
+        /// <summary>"AM_Pyramid": what the bill at a bench asks for the thing, beside the count of stuff on the thing.</summary>
+        public static string Bill(string name)
+        {
+            RecipeDef r = DefDatabase<RecipeDef>.GetNamedSilentFail("Make_" + name); ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(name);
+            return r == null || d == null ? "no bill" : "bill " + string.Join(";", r.ingredients.Select(i => N(i.GetBaseCount()))) + " def " + d.costStuffCount;
+        }
         /// <summary>"goods=false": sets a switch or a number of the settings and writes the defs again. "defaults" sets them all back. "" reads them.</summary>
         public static string Set(string spec)
         {

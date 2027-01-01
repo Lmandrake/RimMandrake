@@ -48,6 +48,7 @@ namespace RimMandrake.TrueWeight
     public static class RM_WeightDefOf
     {
         public static RM_MassRulesDef RM_MassRules;
+        public static RM_DesignedRecipesDef RM_DesignedRecipes;
         public static RM_CreatureBodiesDef RM_CreatureBodies;
         public static RM_StrengthLawDef RM_StrengthLaw;
         public static RM_CraftsDef RM_Crafts;

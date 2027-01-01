@@ -51,6 +51,10 @@ def t_a_thing_weighs_what_went_into_it():
     part("masses", 1000)
 
 
+def t_a_designed_thing_costs_and_weighs_what_its_size_says():
+    part("designed", 1100)
+
+
 def t_a_beast_is_as_strong_as_its_body():
     part("strength", 2000)
 
@@ -110,7 +114,7 @@ def test_live_send_without_advance_is_refused():
 
 def main():
     bad = 0
-    for t in (t_a_thing_weighs_what_went_into_it, t_a_beast_is_as_strong_as_its_body, t_the_team_sets_what_a_wagon_moves, t_an_orbital_hold_counts_places,
+    for t in (t_a_thing_weighs_what_went_into_it, t_a_designed_thing_costs_and_weighs_what_its_size_says, t_a_beast_is_as_strong_as_its_body, t_the_team_sets_what_a_wagon_moves, t_an_orbital_hold_counts_places,
               test_live_a_bad_page_of_masses_is_could_not_look, test_live_send_without_advance_is_refused):
         try:
             t()
