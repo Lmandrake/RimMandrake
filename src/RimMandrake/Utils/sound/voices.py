@@ -21,6 +21,7 @@ loudest 0.4 s (default -18), "again": [seconds...] (the cut sounds again at thes
 of clicks), "loop": seconds of the crossfade that closes a loop, "wide": true (keep both sides), "rate": Hz}.
 Exit 0 done; 1 a fault; 2 a bad call; 3 a source could not be read.
 """
+import argparse
 import json
 import subprocess
 import sys
@@ -208,22 +209,26 @@ def owners(table):
 
 
 def main(argv=None):
-    a = list(sys.argv[1:] if argv is None else argv)
-    if len(a) < 2 or a[0] not in ("check", "make", "put", "owners") or (a[0] in ("make", "put") and len(a) < 3):
-        print(__doc__)
-        return 2
-    table = json.loads(Path(a[1]).read_text(encoding="utf-8"))
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("act", choices=("check", "make", "put", "owners"))
+    p.add_argument("voices", help="the VOICES file")
+    p.add_argument("folder", nargs="?", help="make: where the clips go; put: where they lie")
+    p.add_argument("ids", nargs="*", help="only these sounds")
+    a = p.parse_args(argv)
+    if a.act in ("make", "put") and not a.folder:
+        p.error(f"{a.act} needs a folder")
+    table = json.loads(Path(a.voices).read_text(encoding="utf-8"))
     bad = faults(table)
     for f in bad:
         print(f"FAULT {f}")
-    if bad or a[0] == "check":
-        print(f"check: {len(bad)} fault(s), {len(table.get('voices', {}))} voices in {a[1]}")
+    if bad or a.act == "check":
+        print(f"check: {len(bad)} fault(s), {len(table.get('voices', {}))} voices in {a.voices}")
         return 1 if bad else 0
     try:
-        if a[0] == "make":
-            return 1 if make(table, a[2], a[3:]) else 0
-        if a[0] == "put":
-            return put(table, a[2], a[3:])
+        if a.act == "make":
+            return 1 if make(table, a.folder, a.ids) else 0
+        if a.act == "put":
+            return put(table, a.folder, a.ids)
     except score.NotRead as ex:
         print(f"NOT READ: {ex}")
         return 3
