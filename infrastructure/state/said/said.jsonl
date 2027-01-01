@@ -3824,3 +3824,4 @@
 {"at": "2027-01-01T15:18:06Z", "by": "BENCH", "eid": "S20270101T151359Z-a9b3-a", "ev": "answered", "key": "S20270101T151359Z-a9b3", "why": ""}
 {"at": "2027-01-01T15:30:34Z", "eid": "S20270101T153034Z-0d3e", "ev": "said", "host": "Archmagi", "key": "S20270101T153034Z-0d3e", "session": "b11f534c-a43c-4a7e-bf3b-5dc1b95e6704", "source": "typed", "words": "Graffiti: yes looks good"}
 {"at": "2027-01-01T15:31:55Z", "eid": "S20270101T153155Z-1c21", "ev": "said", "host": "Archmagi", "key": "S20270101T153155Z-1c21", "session": "b11f534c-a43c-4a7e-bf3b-5dc1b95e6704", "source": "typed", "words": "Rust Cathedral worldmap texture: yes"}
+{"at": "2027-01-01T15:32:13Z", "by": "BENCH", "eid": "S20270101T153034Z-0d3e-b-f0c9e8", "ev": "bind", "key": "S20270101T153034Z-0d3e", "to": ["item:RIMMANDRAKE_GRAFFITI_0_3_9_PASSED_BY_HIM_FROM_PICTURES"]}
