@@ -268,6 +268,13 @@ namespace RimMandrake.HugeThings.SelfTest
             Check(RootRule.FootprintAsked(true, false, Array.Empty<int>()), "a solid trunk with empty variants is not reported");
             Check(RootRule.FootprintAsked(false, true, Array.Empty<int>()), "a kept trunk with empty variants is not reported");
             Check(RootRule.FootprintAsked(false, false, new List<int> { 0, 3 }), "measured contact cells are not reported");
+
+            // rows as the game joins them: the parent def's first, then the def's own; another mod's rows stay
+            Version parents = new Version(11, 5), own = new Version(12, 0);
+            var rows = new List<object> { parents, "another kind", own, "one more" };
+            Check(RootRule.KeepOwnRow<Version>(rows) == 1 && rows.Count == 3 && !rows.Contains(parents) && ReferenceEquals(rows[1], own),
+                "a reskin reads its parent's measured row, not its own");
+            Check(RootRule.KeepOwnRow<Version>(rows) == 0 && rows.Count == 3 && RootRule.KeepOwnRow<Version>(null) == 0, "a single row is not kept");
         }
 
         /// <summary>HUGETHINGS_TEST_HONESTY_1 (C2.6): the random nudges sit inside the oracle's ambiguity band, so they never test the

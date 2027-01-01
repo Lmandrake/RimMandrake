@@ -334,6 +334,22 @@ namespace RimMandrake.HugeThings
 
     public static class RootRule
     {
+        /// <summary>A reskin inherits the measured row of its parent def, and the game puts the parent's rows before the def's own:
+        /// GetModExtension then reads the parent's picture and size (RSW_Plant_HydenockTree_Wild of RM_CorriskTree, 2027-01-01).
+        /// Keeps the last row of this kind, the def's own, and returns how many it took out.</summary>
+        public static int KeepOwnRow<TRow>(System.Collections.IList rows) where TRow : class
+        {
+            int removed = 0;
+            bool found = false;
+            for (int i = (rows?.Count ?? 0) - 1; i >= 0; i--)
+            {
+                if (!(rows[i] is TRow)) continue;
+                if (found) { rows.RemoveAt(i); removed++; }
+                found = true;
+            }
+            return removed;
+        }
+
         /// <summary>Does the plant's extension ask for any ground at all: a solid trunk, a trunk kept clear, or a measured contact cell?
         /// When it asks for none, a picture that cannot be measured costs nothing.</summary>
         public static bool FootprintAsked(bool solidTrunk, bool keepTrunkClear, IList<int> contactCountsPerVariant)

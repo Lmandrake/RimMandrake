@@ -28,6 +28,7 @@ namespace RimMandrake.HugeThings
         public static void OptInPlant(ThingDef def, RM_HugePlantExtension ext = null)
         {
             if (def?.plant == null) return;
+            RootRule.KeepOwnRow<RM_HugePlantExtension>(def.modExtensions);
             if (def.GetModExtension<RM_HugePlantExtension>() == null)
             {
                 if (def.modExtensions == null) def.modExtensions = new List<DefModExtension>();
