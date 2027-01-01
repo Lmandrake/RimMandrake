@@ -27,6 +27,7 @@ A run is LIVE, and its dir stays, when any of these holds (any doubt is live):
   * a process of ours cannot be inspected (then every dir stays this pass, and the summary says so).
 A dead run's dir holding a git repo or a .rws save anywhere inside is KEPT, not deleted: it is under scratch_reap's roots,
 which judges every clone there with its bundle-unique-first policy; when the clone is gone the next sweep takes the rest.
+A repo inside a selftest_* or census folder at the dir's own top is a test fixture and holds nothing.
 Deletion renames the dir aside to .reaping-<pid>-<name>, looks at /proc again, and only then removes it; a remainder a
 crash leaves is removed by the next sweep once its pid is dead.
 
@@ -232,14 +233,21 @@ def users(rt: str | None = None) -> tuple[set[str], list[str]]:
 WORK_WALK_CAP = 200_000        # entries; a tree bigger than this is kept for scratch_reap's capped judgment
 
 
+# A folder at the top of a run's TMPDIR under these names is a selftest's or a census's own scratch (scratch_reap removes
+# the same folder from a seat's TMPDIR without a bundle): the git repos in it are test fixtures.
+FIXTURE_NAME = re.compile(r"selftest_.*|(census_tmp|publish_check|wrong_check)_[a-z0-9_]{8}")
+
+
 def holds_work(d: str) -> bool:
-    """A git repo (a .git, or a bare repo's HEAD+objects+refs) or a savegame anywhere inside, a mount point inside,
-    a spot we cannot read, or a tree too big to walk here: scratch_reap judges it, not us."""
+    """A git repo (a .git, or a bare repo's HEAD+objects+refs) outside the run's fixture folders (FIXTURE_NAME), a
+    savegame anywhere inside, a mount point inside, a spot we cannot read, or a tree too big to walk here: scratch_reap
+    judges it, not us."""
     bad, n = [], 0
-    for _dp, dns, fns in os.walk(d, onerror=bad.append):
+    for dp, dns, fns in os.walk(d, onerror=bad.append):
         n += len(dns) + len(fns)
-        if ".git" in dns or ".git" in fns or any(f.endswith(".rws") for f in fns) \
-                or ("HEAD" in fns and "objects" in dns and "refs" in dns) or n > WORK_WALK_CAP:
+        fixture = dp != d and FIXTURE_NAME.fullmatch(os.path.relpath(dp, d).split(os.sep, 1)[0])
+        repo = ".git" in dns or ".git" in fns or ("HEAD" in fns and "objects" in dns and "refs" in dns)
+        if (repo and not fixture) or any(f.endswith(".rws") for f in fns) or n > WORK_WALK_CAP:
             return True
     return bool(bad) or bool(mounts_under(d))
 

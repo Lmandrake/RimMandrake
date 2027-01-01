@@ -63,7 +63,8 @@ DISPOSABLE_NAMES are never preserved, whatever they
 hold. Hard links are a clone's own: a pinned tree's signature does not follow one out of the tree.
 A borrower created in the two minutes between the borrower scan and a removal is not seen. A process whose cwd was
 deleted has no repo left to name. An unreadable dir of ours can hide a borrower that is not running. A session of empty
-directories and nothing else is not preserved: it holds no bytes and no file names, only directory names. Line endings
+directories and nothing else is not preserved: it holds no bytes and no file names, only directory names; a clone that
+is such a husk is not preserved either. Line endings
 git normalises (a CRLF under text=auto) read as no change: comparing every worktree file to its blob is too much IO for
 an hourly job over hundreds of clones. A process that holds a workspace only through an inotify watch
 (no cwd, no open file, no path in argv or environ) is not seen: /proc shows a watch by inode, and a watcher loses nothing
@@ -2223,6 +2224,21 @@ def tmp_overcap(c: Path, paths: list[str]) -> dict | None:
     return {"dirty": kept, "untracked": untracked, "notes": notes, "dropped": [p for _, p in dropped]}
 
 
+def only_directories(top: Path) -> bool:
+    """No file, link or anything else but directories inside: no byte and no name that could be lost. Any doubt is False."""
+    stack = [str(top)]
+    while stack:
+        try:
+            with os.scandir(stack.pop()) as it:
+                for e in it:
+                    if not e.is_dir(follow_symlinks=False):
+                        return False
+                    stack.append(e.path)
+        except OSError:
+            return False
+    return True
+
+
 def clone_state(c: Path) -> dict:
     """{hard: reasons to skip, soft: reasons to bundle, tips, unique, dirty}."""
     out = {"hard": [], "soft": [], "tips": [], "unique": 0, "dirty": [], "changed": [], "tracked": 0, "corrupt": [],
@@ -2233,6 +2249,9 @@ def clone_state(c: Path) -> dict:
         hard.append(f"{c}: .git is a file/link (linked worktree or submodule) — its real repo is elsewhere")
         return out
     if git(c, "--git-dir=.git", "rev-parse", "--git-dir").returncode:  # never fall back to an enclosing repo
+        if only_directories(c):         # a husk: 918 such stood refused on Guardian (2026-12-31), walked by every run
+            out["notes"].append(f"{c}: directories only, no file and no link: nothing to preserve")
+            return out
         hard.append(f"{c}: git cannot read it (corrupt or not a repo) — inspect by hand")
         out["corrupt"].append(hard[-1])
         return out

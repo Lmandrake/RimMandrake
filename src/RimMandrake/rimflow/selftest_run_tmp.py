@@ -132,20 +132,20 @@ def main():
         child = subprocess.Popen(["sleep", "30"])
         pn = run_tmp.pid_name("tick", child.pid)
         run_tmp.prepare(pn)
-        old(os.path.join(rt, pn))
+        old(run_tmp.path(pn))
         run_tmp.sweep(now=LATER(), runner=runner)
-        ok(pn in os.listdir(rt), "a pid-name dir stays while its process runs")
+        ok(run_tmp.dir_name(pn) in os.listdir(rt), "a pid-name dir stays while its process runs")
         child.kill()
         child.wait()
         run_tmp.sweep(now=LATER(), runner=runner)
-        ok(pn not in os.listdir(rt), "a pid-name dir goes after its process ends")
+        ok(run_tmp.dir_name(pn) not in os.listdir(rt), "a pid-name dir goes after its process ends")
 
         mine = run_tmp.pid_name("tick")
         run_tmp.prepare(mine)
         r = run_tmp.drop(mine, runner=runner)
-        ok(mine in os.listdir(rt), "drop without mine keeps the caller's own live pid dir (%s)" % (r or {}).get("live"))
+        ok(run_tmp.dir_name(mine) in os.listdir(rt), "drop without mine keeps the caller's own live pid dir (%s)" % (r or {}).get("live"))
         run_tmp.drop(mine, runner=runner, mine=True)
-        ok(mine not in os.listdir(rt), "drop(mine=True) frees the owner's own dir")
+        ok(run_tmp.dir_name(mine) not in os.listdir(rt), "drop(mine=True) frees the owner's own dir")
         ok(run_tmp.drop(None) is None and run_tmp.drop("nope") is None, "drop of nothing is a no-op")
 
         # review fixes (GPT 2026-11-03): a reused live name, a pin's original name, an mmap-only user, a bare repo
@@ -272,6 +272,19 @@ def main():
             seen.append(r.stdout.split() or [r.stderr[-300:]])
         ok(len(seen[0]) == 2 and seen[0] == seen[1] and not seen[0][0].startswith(base),
            "the clone lock and the hold-file lock are the same file whatever a run's TMPDIR is (%s)" % seen)
+
+        # A selftest's own repos inside a run's TMPDIR are disposable, as the same folder is in a seat's TMPDIR.
+        for n, made in (("rm-fix-g1", "selftest_cards_x/repo/.git"), ("rm-cen-g1", "census_tmp_abcd1234/repo/.git"),
+                        ("rm-save-g1", "selftest_cards_x/save"), ("rm-near-g1", "mine/selftest_cards_x/.git")):
+            run_tmp.prepare(n)
+            os.makedirs(os.path.join(rt, n, made))
+        open(os.path.join(rt, "rm-save-g1", "selftest_cards_x", "save", "colony.rws"), "w").close()
+        out = run_tmp.sweep(now=LATER(), runner=fake_systemctl({}))
+        left = set(os.listdir(rt))
+        ok("rm-fix-g1" not in left and "rm-cen-g1" not in left,
+           "a dead run's dir goes with its selftest and census repos (%s, %s)" % (sorted(left), out))
+        ok("rm-save-g1" in left, "a savegame keeps the dir wherever it stands")
+        ok("rm-near-g1" in left, "only a folder of the run's own top counts as a selftest's")
 
         a, b = os.path.join(base, "ra"), os.path.join(base, "rb")
         open(a, "w").write("pin")
