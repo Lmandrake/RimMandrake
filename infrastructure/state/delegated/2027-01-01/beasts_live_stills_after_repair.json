@@ -1,0 +1,45 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "kinds": {
+  "RSW_Bogwing": {
+   "verdict": "GOOD",
+   "notes": "Old fault GONE. On the ground a soft oval lies at the feet (east, south) and no grey box is left behind the wing; in the air a clear oval lies well below the bird in all three facings. Crisp, right size. Polish: on the ground facing north the oval is at the tip of the tail and the feet hang above it. Polish: in the air facing south the tail stands straight up like a pole."
+  },
+  "RSW_Thranta": {
+   "verdict": "GOOD",
+   "notes": "Old fault GONE. A clear soft oval lies below it in the air in all three facings, also at play zoom, and a smaller one on the ground. Ground and air now read differently. Polish: on the ground facing east the oval is under the tip of the lower wing, left of the body; in the air facing south the tail tip touches the oval, so it looks lower than it does facing east."
+  },
+  "RSW_ThornbackColo": {
+   "verdict": "GOOD",
+   "notes": "Old fault GONE. South and north are now the same long serpent, coiled, about 14 by 15 squares against about 16 long facing east, with the same colours, bone crest and feelers. North shows no face. Crisp, no cut edge. Polish: the coiled body is somewhat thicker than the east body."
+  },
+  "RSW_AbyssalColo": {
+   "verdict": "GOOD",
+   "notes": "Old fault GONE. South and north are now the full-size coiled serpent with the same colours, lights and claws. North shows no face. Crisp, no cut edge. Polish: the coiled body and the north tail fin are somewhat bigger than in the east view."
+  },
+  "RSW_Varactyl": {
+   "verdict": "GOOD",
+   "notes": "Old fault GONE. All ten in var_north (red, green-blue, blue-yellow) stand and are seen from behind, feet on the shadow, no lizard from above. East and south good. Polish: a small pale tip (the beak) shows above the crest on the north view."
+  },
+  "RSW_Bantha": {
+   "verdict": "GOOD",
+   "notes": "Old fault GONE. All twelve have a soft shadow at the feet; also in south and north (ovd_bantha). It is thin but it grounds them. Crisp, right size, coats clearly different."
+  },
+  "RM_Brullith": {
+   "verdict": "GOOD",
+   "notes": "Old fault GONE. Soft shadow between and under the feet in all three facings. Crisp, right size."
+  },
+  "RUT_HorrorBulwark": {
+   "verdict": "GOOD",
+   "notes": "The streak with straight edges and the dark line above the back, noted before, are GONE. Soft oval between the legs in all three facings. Crisp, right size."
+  }
+ },
+ "overlap": {
+  "verdict": "GOOD",
+  "notes": "Banthas, varactyls, zakkegs, tibidees (ground and air), beldons (air) and a Jawa before a bantha: one beast lies whole in front of the other, with no stripe, shard or hole, also enlarged. Limits of the evidence: the south and north files of the three air sets hold the same east-facing picture, the two drexls in the air do not touch each other, and the banthas do not overlap in south and north."
+ },
+ "phone_picture": {
+  "verdict": "FIX",
+  "notes": "All 17 titles are true. Three beasts are cut by the crop; the source stills hold each one whole, so only the crop in phone.py needs a change. (1) Row 3 'Sando aqua monster': the bottom edge cuts the claws of both front feet. (2) Row 10 'Drexl on the ground, and in the air', right half: the top edge cuts the tops of both wings. (3) Row 13 'Beldon, the rose one over the ground': the top edge cuts the crest. Stray Jawas, same pass: row 10 left half has a second Jawa (Tse) at the right edge, and in the right half the name of the Jawa Ktep touches the left edge; row 8 right half has a second Jawa at the top right; row 12 has a second Jawa (Sque) hidden under the tentacles. Row 7 (varactyls from behind) shows round dark patches that the user cannot know are shadows of removed trees: a clean still or a few words in the title would help. Rows 1, 2, 4 to 6, 9, 11 and 14 to 17 are clean and sharp."
+ }
+}
