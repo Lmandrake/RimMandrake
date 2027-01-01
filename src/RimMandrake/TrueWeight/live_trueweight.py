@@ -61,8 +61,9 @@ class Game:
     def ask_part(self, at, n):
         p = subprocess.run([*self.sc, "RimMandrake.TrueWeight.RM_WeightProof", "Masses", f"{at} {n}"], capture_output=True, text=True)
         out = p.stdout.rstrip("\n")
-        if at == 0 and not out.startswith("defName\t"):
-            print(f"COULD NOT LOOK: Masses: {(out or p.stderr)[:900]}", file=sys.stderr)
+        # on a later page an empty reply with exit 0 is the end of the table; a failed call is not
+        if p.returncode or "threw" in out[:60] or out.startswith("No public static") or (at == 0 and not out.startswith("defName\t")):
+            print(f"COULD NOT LOOK: Masses {at} {n}: exit {p.returncode}: {(out or p.stderr)[:900]}", file=sys.stderr)
             sys.exit(2)
         return out.split("\n") if out else []
 
@@ -232,6 +233,8 @@ def main():
     a.add_argument("--only", nargs="*", choices=["masses", "wagons", "crafts", "rewards", "send"])
     a.add_argument("--advance", help="<command> TICKS runs the game on (HanSolo's run kit: --advance tools/advance.sh); needed for the part send")
     o = a.parse_args()
+    if o.only and "send" in o.only and not o.advance:
+        a.error("--only send needs --advance: nobody would be sent")
     g = Game(o.sc)
     for name, f in (("masses", masses), ("wagons", wagons), ("crafts", crafts), ("rewards", rewards)):
         if not o.only or name in o.only:

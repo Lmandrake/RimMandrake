@@ -5,17 +5,22 @@
 
 Builds Source/SelfTest with winbuild (dotnet.exe is a Windows program) and runs it once on this mod folder; each test here reads its own part
 of the answer. The promises: design/specs/2027-01-01-true-weight/boundary.md. Exit 1 on a fault.
+The test_live_* tests ask no game and build nothing: they give live_trueweight.py a bridge command of their own.
 """
 import functools
 import os
 import re
+import shlex
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 import winbuild  # noqa: E402
+sys.path.insert(0, HERE)
+import live_trueweight  # noqa: E402
 
 ST = os.path.join(HERE, "Source", "SelfTest")
 
@@ -58,9 +63,55 @@ def t_an_orbital_hold_counts_places():
     part("room", 4)
 
 
+# a bridge command: page 0 is full (the header and 399 rows), so the live test asks for a second page
+BRIDGE = r"""
+import sys
+mode, method, args = sys.argv[1], sys.argv[-2], sys.argv[-1]
+if method != "Masses":
+    print("0 errors")
+elif args.split()[0] == "0":
+    print("defName\tstuff\n" + "\n".join("Thing%d\t" % i for i in range(399)))
+    sys.exit(1 if mode == "first-page-exit" else 0)
+elif mode == "exit":
+    sys.exit(1)
+elif mode == "threw":
+    print("Masses threw NullReferenceException")
+elif mode == "no-method":
+    print("No public static method Masses")
+"""
+
+
+def bridge(folder, mode):
+    path = os.path.join(folder, "bridge.py")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(BRIDGE)
+    return shlex.join([sys.executable, path, mode])
+
+
+def test_live_a_bad_page_of_masses_is_could_not_look():
+    with tempfile.TemporaryDirectory() as folder:
+        for mode in ("first-page-exit", "exit", "threw", "no-method"):
+            try:
+                got = live_trueweight.Game(bridge(folder, mode)).masses()
+            except SystemExit as e:
+                assert e.code == 2, f"{mode}: exit {e.code}"
+            else:
+                raise AssertionError(f"{mode}: read as the end of the table, {len(got)} rows")
+        got = live_trueweight.Game(bridge(folder, "end")).masses()
+        assert len(got) == 399, f"an empty later page with exit 0 ends the table: {len(got)} rows"
+
+
+def test_live_send_without_advance_is_refused():
+    with tempfile.TemporaryDirectory() as folder:
+        p = subprocess.run([sys.executable, os.path.join(HERE, "live_trueweight.py"), "--sc", bridge(folder, "end"), "--only", "send"],
+                           capture_output=True, text=True)
+        assert p.returncode == 2 and "--advance" in p.stderr and "PASS" not in p.stdout, f"exit {p.returncode}: {p.stdout!r}"
+
+
 def main():
     bad = 0
-    for t in (t_a_thing_weighs_what_went_into_it, t_a_beast_is_as_strong_as_its_body, t_the_team_sets_what_a_wagon_moves, t_an_orbital_hold_counts_places):
+    for t in (t_a_thing_weighs_what_went_into_it, t_a_beast_is_as_strong_as_its_body, t_the_team_sets_what_a_wagon_moves, t_an_orbital_hold_counts_places,
+              test_live_a_bad_page_of_masses_is_could_not_look, test_live_send_without_advance_is_refused):
         try:
             t()
             print("ok  ", t.__name__)
