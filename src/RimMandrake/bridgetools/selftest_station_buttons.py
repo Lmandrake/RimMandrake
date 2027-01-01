@@ -66,6 +66,11 @@ WIRING = [
     (BUTTONS, "the buttons are the game's own commands", r"GizmoGridDrawer\.DrawGizmoGrid\(", True),
     (BUTTONS, "the place of an action is given back after the press", r"finally\s*\{\s*_cell = null;", True),
     (BUTTONS, "no setting is written to his settings file", r"\.Write\(\)|WriteSettings", False),
+    (RESET, "a reset writes no settings file either", r"\.Write\(\)|WriteSettings", False),
+    (LABELS, "the sign line is written with the buttons", r"string OpLine\([\s\S]*?\+ \(l\.ButtonsRaw == null \? \"\" : \"\|\" \+ l\.ButtonsRaw\);", True),
+    (LABELS, "a sign that is read or placed is bound to its buttons", r"string AddOp\([\s\S]*?JawaBenchStationButtons\.Bind\(map, label,", True),
+    (BUTTONS, "binding a sign asks for the picture of its ground", r"string Bind\([\s\S]*?label\.Buttons = buttons;[\s\S]*?Kind == Core\.Kind\.Reset\)\)\s*JawaBenchStationReset\.Remember\(map, StationOf\(label\), AreaOf\(s\)\);", True),
+    (RESET, "the picture that is asked for is taken", r"void Remember\([^)]*\)\s*\{[^}]*Pictures\[Key\(station, area\)\] = Look\(map, station, area\);", True),
     (RESET, "a thing that is gone comes back as itself", r"ForceSetStateToUnspawned\(\)", True),
     (RESET, "what the reset took up itself is not taken for a mod's", r"Limbo\(Thing t\) => !Loose\.Contains\(t\)[\s\S]*Loose\.Add\(t\);[\s\S]*Loose\.Add\(p\);", True),
     (RESET, "what comes while the reset runs goes too", r"Place\(k, map, pic, gaps\)[\s\S]*Clear\(map, pic\)[\s\S]*Sky\(map, pic\)", True),
@@ -124,6 +129,8 @@ def t_a_press_does_what_the_button_of_the_thing_does():
 def t_reset_brings_back_the_thing_itself():
     return held("a_reset_names_its_ground", "a thing that is gone comes back as itself", "what the reset took up itself is not taken for a mod's",
                 "a reset puts its station's settings back", "a changed setting is remembered by its own name",
+                "a sign that is read or placed is bound to its buttons", "binding a sign asks for the picture of its ground",
+                "the picture that is asked for is taken",
                 "one_setting_of_two_stations_comes_back_to_the_first_value", "a_station_puts_back_only_its_own_settings")
 
 
@@ -141,11 +148,12 @@ def t_reset_takes_away_only_what_came_since():
 
 
 def t_no_setting_is_written_to_his_settings_file():
-    return held("no setting is written to his settings file")
+    return held("no setting is written to his settings file", "a reset writes no settings file either")
 
 
 def t_the_buttons_come_back_with_the_save():
-    return held("the sign line keeps the buttons", "marks_inside_a_name_come_back")
+    return held("the sign line keeps the buttons", "the sign line is written with the buttons",
+                "a sign that is read or placed is bound to its buttons", "marks_inside_a_name_come_back")
 
 
 def main(argv):
