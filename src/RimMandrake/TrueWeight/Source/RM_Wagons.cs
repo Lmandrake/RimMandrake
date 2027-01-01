@@ -54,7 +54,7 @@ namespace RimMandrake.TrueWeight
             return l;
         }
 
-        public static void AskStart(List<TransferableOneWay> ts, bool left)
+        public static void AskStart(List<TransferableOneWay> ts, bool left, bool mask = true)
         {
             ask = null;
             if (!On || ts == null) return;
@@ -64,7 +64,13 @@ namespace RimMandrake.TrueWeight
                 if (!t.HasAnyThing || Of(t.AnyThing) == null) continue;
                 if (ask == null) ask = new Ask();
                 int n = left ? t.MaxCount - t.CountToTransfer : t.CountToTransfer;
-                for (int j = 0; j < t.things.Count; j++) { ask.seen.Add(t.things[j]); if (j < n) ask.taken.Add(t.things[j]); }
+                int took = 0;
+                for (int j = 0; j < t.things.Count; j++)
+                {
+                    Thing x = t.things[j];
+                    if (mask) ask.seen.Add(x);
+                    if (took < n && (mask || !(x.ParentHolder is Pawn_InventoryTracker))) { ask.taken.Add(x); took++; }
+                }
             }
         }
         public static void AskEnd() => ask = null;

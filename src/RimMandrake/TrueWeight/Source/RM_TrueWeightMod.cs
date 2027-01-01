@@ -239,7 +239,7 @@ namespace RimMandrake.TrueWeight
     }
     internal static class Patch_RM_WeightAskForming
     {
-        public static void Prefix(LordJob_FormAndSendCaravan lordJob) { RM_Wagons.AskStart(lordJob.transferables, false); }
+        public static void Prefix(LordJob_FormAndSendCaravan lordJob) { RM_Wagons.AskStart(lordJob.transferables, false, mask: false); }
         public static void Finalizer() { RM_Wagons.AskEnd(); }
     }
     internal static class Patch_RM_WeightCarrier

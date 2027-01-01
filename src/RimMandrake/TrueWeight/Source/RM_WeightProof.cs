@@ -121,7 +121,7 @@ namespace RimMandrake.TrueWeight
         {
             var s = new StringBuilder();
             foreach (Map m in Find.Maps) foreach (Verse.AI.Group.Lord l in m.lordManager.lords) if (l.LordJob is LordJob_FormAndSendCaravan j)
-                s.AppendLine("loading " + l.CurLordToil.GetType().Name + " left " + string.Join(", ", j.transferables.Where(t => t.CountToTransfer > 0).Select(t => t.CountToTransfer + " " + t.ThingDef.defName))
+                s.AppendLine("loading " + l.CurLordToil.GetType().Name + " capLeft " + N(CaravanFormingUtility.CapacityLeft(j)) + " left " + string.Join(", ", j.transferables.Where(t => t.CountToTransfer > 0).Select(t => t.CountToTransfer + " " + t.ThingDef.defName))
                     + " | " + string.Join("; ", l.ownedPawns.Select(p => p.LabelShort + " " + p.CurJobDef?.defName + " " + N(MassUtility.InventoryMass(p)))));
             foreach (Caravan c in Find.WorldObjects.Caravans) if (c.IsPlayerControlled)
                 s.AppendLine("gone capacity " + N(c.MassCapacity) + " usage " + N(c.MassUsage) + " pawns " + c.PawnsListForReading.Count + " goods " + string.Join(", ", CaravanInventoryUtility.AllInventoryItems(c).GroupBy(t => t.GetInnerIfMinified().def.defName).Select(g => g.Sum(t => t.stackCount) + " " + g.Key)));
@@ -171,6 +171,7 @@ namespace RimMandrake.TrueWeight
         public static string Shuttles(string _)
         {
             var s = new StringBuilder();
+            Map map = Find.CurrentMap;
             foreach (KeyValuePair<ThingDef, string> k in RM_Holds.kinds)
             {
                 var t = (ThingWithComps)ThingMaker.MakeThing(k.Key, k.Key.MadeFromStuff ? GenStuff.DefaultStuffFor(k.Key) : null);
@@ -178,8 +179,45 @@ namespace RimMandrake.TrueWeight
                 s.Append(k.Key.defName + " " + k.Value + " hold " + N(c.MassCapacity) + " room " + N(RM_Holds.Room(c)));
                 if (RM_Holds.Room(c) > 0f)
                 {
-                    for (int i = 0; i < (int)RM_Holds.Room(c); i++) { Thing w = ThingMaker.MakeThing(ThingDefOf.Steel); w.stackCount = w.def.stackLimit; c.innerContainer.TryAdd(w, false); }
-                    s.Append(" full " + N(RM_Holds.Used(c)) + " kg " + N(c.MassUsage));
+                    var stacks = new List<Thing>();
+                    for (int i = 0; i < (int)RM_Holds.Room(c); i++) { Thing w = ThingMaker.MakeThing(ThingDefOf.Steel); w.stackCount = w.def.stackLimit; c.innerContainer.TryAdd(w, false); stacks.Add(w); }
+                    float full = RM_Holds.Used(c), kg = c.MassUsage;
+                    Thing extra = ThingMaker.MakeThing(ThingDefOf.Steel); extra.stackCount = extra.def.stackLimit;
+                    c.innerContainer.TryAdd(extra, false); stacks.Add(extra);
+                    string launch = "";
+                    CompLaunchable l = t.GetComp<CompLaunchable>();
+                    if (l != null)
+                    {
+                        c.groupID = 1;
+                        bool overLaunch = l.CanLaunch(999f).Accepted;
+                        c.innerContainer.Remove(extra);
+                        bool fullLaunch = l.CanLaunch(999f).Accepted;
+                        c.innerContainer.TryAdd(extra, false);
+                        c.groupID = -1;
+                        launch = " launchFull " + fullLaunch + " launchOver " + overLaunch;
+                    }
+                    string check = "";
+                    if (map != null && CellFinder.TryFindRandomCell(map, cell =>
+                        GenAdj.OccupiedRect(cell, Rot4.North, k.Key.size).InBounds(map)
+                        && GenAdj.OccupiedRect(cell, Rot4.North, k.Key.size).Cells.All(x => x.Standable(map) && x.GetFirstBuilding(map) == null && x.GetFirstItem(map) == null && x.GetFirstPawn(map) == null), out IntVec3 at))
+                    {
+                        GenSpawn.Spawn(t, at, map, Rot4.North);
+                        try
+                        {
+                            var d = new Dialog_LoadTransporters(map, new List<CompTransporter> { c });
+                            var tr = new TransferableOneWay();
+                            tr.things.AddRange(stacks);
+                            tr.ForceTo(stacks.Sum(x => x.stackCount));
+                            AccessTools.Field(typeof(Dialog_LoadTransporters), "transferables").SetValue(d, new List<TransferableOneWay> { tr });
+                            bool overCheck = (bool)AccessTools.Method(typeof(Dialog_LoadTransporters), "CheckForErrors").Invoke(d, new object[] { new List<Pawn>() });
+                            tr.ForceTo(stacks.Take(stacks.Count - 1).Sum(x => x.stackCount));
+                            AccessTools.Field(typeof(Dialog_LoadTransporters), "massUsageDirty").SetValue(d, true);
+                            bool fullCheck = (bool)AccessTools.Method(typeof(Dialog_LoadTransporters), "CheckForErrors").Invoke(d, new object[] { new List<Pawn>() });
+                            check = " checkFull " + fullCheck + " checkOver " + overCheck;
+                        }
+                        finally { c.innerContainer.ClearAndDestroyContents(); if (t.Spawned) t.DeSpawn(); }
+                    }
+                    s.Append(" full " + N(full) + " kg " + N(kg) + check + launch);
                 }
                 s.AppendLine();
                 c.innerContainer.ClearAndDestroyContents();

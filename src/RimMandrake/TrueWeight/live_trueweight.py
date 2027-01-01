@@ -177,6 +177,9 @@ def send(g, advance):
         subprocess.run([*shlex.split(advance), "5000"], capture_output=True, text=True)
         where = g.ask("Gone")
         print("  ", where.replace("\n", " ")[:600])
+        for line in where.split("\n"):
+            if line.startswith("loading ") and " capLeft " in line:
+                check("capacity stays positive while loading", num(line, "capLeft") >= 0, line[:200])
         if where.startswith("gone") or where == "nobody":
             break
     gone = next((x for x in where.split("\n") if x.startswith("gone")), "")
@@ -187,7 +190,7 @@ def send(g, advance):
 def crafts(g):
     n = 0
     for line in g.ask("Shuttles").split("\n"):
-        m = re.match(r"(\S+) (air|orbital) hold (\S+) room (\S+)(?: full (\S+) kg (\S+))?", line)
+        m = re.match(r"(\S+) (air|orbital) hold (\S+) room (\S+)(?: full (\S+) kg (\S+)(?: checkFull (True|False) checkOver (True|False))?(?: launchFull (True|False) launchOver (True|False))?)?", line)
         check("shuttle line " + line, bool(m), "not read")
         if not m:
             continue
@@ -196,6 +199,13 @@ def crafts(g):
         near("room of " + m[1], float(m[4]), 200 if m[2] == "orbital" else 0)
         if m[5]:
             near(f"{m[1]} filled with 200 stacks", float(m[5]), 200)
+            check(f"{m[1]} room check ran", bool(m[7] or m[9]), line)
+            if m[7]:
+                check(f"{m[1]} accepts 200 stacks in load dialog", m[7] == "True", line)
+                check(f"{m[1]} rejects 201 stacks in load dialog", m[8] == "False", line)
+            if m[9]:
+                check(f"{m[1]} launches at 200 stacks", m[9] == "True", line)
+                check(f"{m[1]} stays down at 201 stacks", m[10] == "False", line)
         print("  " + line)
     check("shuttles were read", n >= 2, str(n))
 

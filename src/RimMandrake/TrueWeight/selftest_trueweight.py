@@ -22,7 +22,7 @@ ST = os.path.join(HERE, "Source", "SelfTest")
 
 @functools.lru_cache(None)
 def answer():
-    """The whole print of the C# test."""
+    """The exit code and whole print of the C# test."""
     extra = [os.path.join(HERE, d) for d in ("Source/Kernel", "Defs", "tests")]
     rc, rec = winbuild.stage_build(os.path.join(ST, "TrueWeight.SelfTest.csproj"), stage_name="TrueWeightSelfTest", extra_dirs=extra)
     assert rc == 0, "the C# of the test does not build"
@@ -30,14 +30,16 @@ def answer():
     dll = winbuild.staged_win(rec, ST) + "\\bin\\Release\\net8.0\\TrueWeight.SelfTest.dll"
     p = subprocess.run([winbuild.dotnet_exe(), dll, mod], cwd="/mnt/c", capture_output=True, text=True)
     print(p.stdout + p.stderr)
-    return p.stdout
+    return p.returncode, p.stdout
 
 
 def part(name, at_least):
-    m = re.search(rf"^PART {name} (PASS|FAIL) (\d+) of (\d+)", answer(), re.M)
+    rc, out = answer()
+    m = re.search(rf"^PART {name} (PASS|FAIL) (\d+) of (\d+)", out, re.M)
     assert m, f"the C# test never reached its part {name!r}"
     assert m[1] == "PASS", f"{name}: {m[2]} of {m[3]}"
     assert int(m[3]) >= at_least, f"{name}: only {m[3]} checks ran"
+    assert rc == 0, f"the C# test exited {rc}"
 
 
 def t_a_thing_weighs_what_went_into_it():

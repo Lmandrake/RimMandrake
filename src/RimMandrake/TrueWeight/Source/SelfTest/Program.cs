@@ -167,6 +167,9 @@ namespace RimMandrake.TrueWeight.SelfTest
             Near("3 beasts, light: two fill it", Load(3, light), 1500 + pack, 0.001);
             Near("no wagon", Load(3), 3 * pack, 0.001);
             Near("no beast", Load(0, large), -1500, 0.001);
+            Near("5 beasts, large and light: all on large, light waits", Load(5, large, light), 5 * pull / 0.085f - 1500 - 300, 0.001);
+            Near("8 beasts, large and light: seven fill large, one pulls light", Load(8, large, light), 6000 + pull / 0.085f - 300, 0.001);
+            Near("10 beasts fill both wagons, one is free", Load(10, large, light), 6000 + 1500 + pack, 0.001);
             Check("a full large wagon needs 4 to 8 beasts", Load(6, large) < 6000 && Load(7, large) >= 6000);
             Near("a full team on sand", RM_StrengthKernel.Slower(7500, 7 * pull, 1f, 0.25f), 7500 * 0.25 / (7 * pull), 0.001);
             Near("half a load on a road", RM_StrengthKernel.Slower(7500, 7 * pull, 0.5f, 0.085f), 1, 0.001); Near("no wheels", RM_StrengthKernel.Slower(0, 0, 1f, 0.25f), 1, 0.001);
