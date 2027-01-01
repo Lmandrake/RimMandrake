@@ -1,0 +1,3 @@
+{"judge_model": "claude-opus-5-6", "via": "picture_judge.py", "item": "RIMMANDRAKE_EVERY_FLIER_KEEPS_ITS_OWN_COAT_IN_THE_AIR",
+ "subject": "three brown flight pictures of the bloodletter petrel, beside its ground pictures and the kept grey flight pictures",
+ "verdict": "PASS", "notes": "Row 3 (new) is the same animal and painted style as the ground pictures. Row 2 (kept) is a different bird in a different style: flat grey gradients, thick black outlines, no feather texture. Flaws, none refusing: the far wing in the east view is a small dull stub; no legs seen; the body is smaller than on the ground."}
