@@ -10,6 +10,7 @@ import io
 import json
 import os
 import shutil
+import importlib.util
 import subprocess
 import sys
 import tempfile
@@ -149,11 +150,18 @@ def t_hook_refuses_each_trap_and_passes_mentions():
     assert r.returncode == 0 and "RESULT: PASS" in r.stdout, r.stdout[-3000:] + r.stderr[-1000:]
 
 
+def t_delete_through_a_link_into_a_game_refused():
+    spec = importlib.util.spec_from_file_location("selftest_block_trap_commands", str(HOOK_TEST))
+    hook_test = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hook_test)
+    assert hook_test.link_delete_cases() == 0, "a link-delete case of the hook's selftest failed (its lines above)"
+
+
 def main():
     tests = [t_each_rule_red_alone_and_clean_twin_green, t_command_text_read_as_invocations_not_mentions,
              t_trap_ok_mark_allows_one_line, t_baseline_holds_old_scripts_not_new_ones,
              t_selftests_and_fixtures_not_read, t_could_not_look_is_not_green, t_real_tree_read_and_green,
-             t_hook_refuses_each_trap_and_passes_mentions]
+             t_hook_refuses_each_trap_and_passes_mentions, t_delete_through_a_link_into_a_game_refused]
     bad = 0
     try:
         for t in tests:
