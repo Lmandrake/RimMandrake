@@ -70,6 +70,8 @@ HEADS = {
     "Wookiee": (None, (132, 83, 47), "RSW_WookieeHead", ("Wookiee",)),
     "Zygerrian": (None, BROWN, "RSW_ZygerrianHead", ("Zygerrian",)),
 }
+# a people whose whole body is one picture: its signs are made with that picture (StarWarsRaces/_artsrc/hutt_one_body/icons.py), never here
+WHOLE_BODY = {"Hutt"}
 # a layer the head is never seen without: its picture (without the facing), drawn over the head with the same colour or its own
 OVER = {"Togruta": ("RimMandrakeSW/OR/OuterRim/Genes/Headbone/Montrals", None), "Dathomirian": ("RimMandrakeSW/Parts/Horns/Horns_Crown", (232, 218, 190))}
 
@@ -200,6 +202,8 @@ def every() -> list[tuple[str, object, str, list, str | None]]:
     """(species, icon image, icon path, [xenotype defNames], gene defName or None) of every icon that can be made now."""
     stems, out = head_stems(), []
     for sp, (stem, colour, gene, xenos) in HEADS.items():
+        if sp in WHOLE_BODY:
+            continue
         s = stem or stems.get(gene or "RSW_DurosHead")       # the Neimoidian wears the Duros head
         if s is None or picture(s, "south") is None:
             print(f"{sp}: no head picture")

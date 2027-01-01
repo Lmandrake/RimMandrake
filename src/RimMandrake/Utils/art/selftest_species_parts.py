@@ -129,12 +129,11 @@ def main() -> int:
         ends = [a.crop((0, y, 512, y + 1)).getbbox() for y in range(300, 440, 20)] if view == "east" else [a.crop((x, 0, x + 1, 512)).getbbox() for x in (110, 180, 256)]
         got = [b[2] if view == "east" else b[1] for b in ends if b]
         check(f"tail {view}: the root is cut to a curve", len(set(got)) == len(got) >= 3, got)
-    # --- the eyes of a Hutt head: written once, right eye left of the left one, level
-    head = '  <HeadTypeDef ParentName="X">\n    <defName>RSW_Male_Fathead</defName>\n  </HeadTypeDef>\n  <HeadTypeDef>\n    <defName>Other</defName>\n  </HeadTypeDef>\n'
-    one = P.wire_eyes(head)
-    check("eyes: only the head with painted eyes is told where they are, and once", one.count("RSW_PaintedEyes") == 1 and P.wire_eyes(one) == one
-          and one.index("RSW_PaintedEyes") < one.index("Other"), one)
-    check("eyes: the game's own place reads back as itself", P.eye_place(256 + 0.095 * P.EYE_PX, 277.5) == "(0.095, 0, 0.180)", P.eye_place(283, 277.5))
+    # --- a people whose whole body is one picture (RSW_OneBody) has signs made from that picture: this maker must not draw a head over them
+    with mock.patch.object(I, "picture", lambda *a: Image.new("RGBA", (512, 512), (200, 200, 200, 255))):
+        made = {r[0] for r in I.every()}
+    check("icons: the one-body Hutt is left alone, a head people is not", "Hutt" not in made and "Duros" in made, sorted(made))
+    check("icons: the defs of the Hutt still point at its signs", any(p.endswith("Xeno_Hutt") for p in I.icon_paths().values()))
     # --- a talking frame lands where the shipped head stands: the move is read back from the two closed pictures
     raw = Image.new("RGBA", (512, 512))
     ImageDraw.Draw(raw).ellipse((100, 120, 400, 440), fill=(180, 180, 180, 255))

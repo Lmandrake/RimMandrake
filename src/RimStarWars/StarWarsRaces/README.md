@@ -37,6 +37,22 @@ own face, so a gene cannot draw its own eyes on a pawn that it draws. It is in n
 
 ---
 
+## The Hutt is one picture, head to tail
+
+A Hutt is not put together from a head, a body and a tail. `RSW_OneBody` on its two head types (`Defs/HeadTypeDefs/SW_HeadTypes.xml`)
+says that the head picture is the whole animal, three squares wide, and `Source/RSW_OneBody.cs` does the rest:
+
+- the Head node draws that picture at the true size (about 2.6 squares long and 1.5 high); the Body node keeps its place in the tree and draws nothing;
+- asleep, downed, dead and dried out have pictures of their own, and a Hutt always lies on its belly, whatever angle the game gives the bed, the corpse or the carrier;
+- clothes, hats, hair, tattoos, artificial limbs and the pictures of genes are never drawn on it; it can put on belts and packs only (Mod Settings, "Hutts wear only belts and packs");
+- a click anywhere on the picture finds it, and the brackets of the selection stand round all of it;
+- men and women have the same picture, and a child has it smaller.
+
+The pictures, the numbers in the defs and the two icons are made by one chain, `_artsrc/hutt_one_body/` (its README has the commands). Never
+edit a number in the def by hand: it belongs to the picture. Test: `selftest_one_body.py`.
+
+---
+
 ## 🖼️ MOVED OUT 2026-08-13 — the three typo'd-filename repairs no longer live here
 
 _Added 2026-08-12, removed 2026-08-13; both by retired seats._

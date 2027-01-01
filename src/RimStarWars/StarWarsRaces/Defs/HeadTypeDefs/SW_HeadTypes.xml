@@ -251,7 +251,7 @@
   </HeadTypeDef>
   <HeadTypeDef ParentName="RimMandrake_FiveheadBase">
     <defName>RSW_Female_Fathead</defName>
-    <graphicPath>RimMandrakeSW/SWX/Pawn/HeadType/hutt/Female_FatHead</graphicPath>
+    <graphicPath>RimMandrakeSW/Hutt/Hutt</graphicPath>
     <gender>Female</gender>
     <hairMeshSize>(1.4, 1.5)</hairMeshSize>
     <requiredGenes Inherit="False">
@@ -259,9 +259,25 @@
     </requiredGenes>
     <modExtensions>
       <li Class="RimMandrake.StarWars.Races.RSW_PaintedEyes">
-        <southRight>(-0.117, 0, 0.245)</southRight>
-        <southLeft>(0.117, 0, 0.245)</southLeft>
-        <east>(0.129, 0, 0.266)</east>
+        <southRight>(-0.134, 0, 0.308)</southRight>
+        <southLeft>(0.494, 0, 0.308)</southLeft>
+        <east>(0.962, 0, 0.436)</east>
+      </li>
+      <!-- The whole Hutt is this one picture, head to tail (RSW_OneBody.cs). The numbers come with the pictures: _artsrc/hutt_one_body/install.py prints them. -->
+      <li Class="RimMandrake.StarWars.Races.RSW_OneBody">
+        <canvas>3</canvas>
+        <south>(-0.18, 0, 0.498)</south><east>(-0.33, 0, 0.344)</east><north>(0.18, 0, 0.281)</north>
+        <faceSouth>(0.18, 0, 0.188)</faceSouth><faceEast>(1.01, 0, 0.339)</faceEast><faceNorth>(-0.18, 0, 0.63)</faceNorth>
+        <holdSouth><li>(-1.449, -0.264, 0.337, 0.281)</li><li>(-1.112, -0.214, 0.337, 0.416)</li><li>(-0.775, -0.39, 0.337, 1.119)</li><li>(-0.438, -0.425, 0.337, 1.526)</li><li>(-0.101, -0.428, 0.337, 1.573)</li><li>(0.236, -0.41, 0.337, 1.424)</li><li>(0.573, -0.346, 0.337, 0.914)</li></holdSouth>
+        <holdEast><li>(-1.754, -0.338, 0.404, 0.229)</li><li>(-1.35, -0.359, 0.404, 0.419)</li><li>(-0.945, -0.374, 0.404, 0.735)</li><li>(-0.541, -0.453, 0.404, 1.028)</li><li>(-0.137, -0.497, 0.404, 1.585)</li><li>(0.268, -0.494, 0.404, 1.585)</li><li>(0.672, -0.391, 0.404, 1.069)</li></holdEast>
+        <holdNorth><li>(-0.922, -0.305, 0.313, 0.899)</li><li>(-0.608, -0.408, 0.313, 1.406)</li><li>(-0.295, -0.463, 0.313, 1.649)</li><li>(0.019, -0.51, 0.313, 1.693)</li><li>(0.332, -0.528, 0.313, 1.462)</li><li>(0.646, -0.519, 0.313, 1.084)</li><li>(0.959, -0.469, 0.313, 0.202)</li></holdNorth>
+        <asleep>RimMandrakeSW/Hutt/HuttAsleep</asleep>
+        <dead>RimMandrakeSW/Hutt/HuttDead</dead>
+        <dried>RimMandrakeSW/Hutt/HuttDried</dried>
+        <eyes>RimMandrakeSW/Hutt/HuttEyes</eyes>
+        <portraitScale>0.74</portraitScale>
+        <portrait>(-0.06, 0, 0.03)</portrait>
+        <wears><li>Belt</li></wears>
       </li>
     </modExtensions>
   </HeadTypeDef>
@@ -519,7 +535,7 @@
   </HeadTypeDef>
   <HeadTypeDef ParentName="RimMandrake_FiveheadBase">
     <defName>RSW_Male_Fathead</defName>
-    <graphicPath>RimMandrakeSW/SWX/Pawn/HeadType/hutt/Male_FatHead</graphicPath>
+    <graphicPath>RimMandrakeSW/Hutt/Hutt</graphicPath>
     <gender>Male</gender>
     <hairMeshSize>(1.4, 1.5)</hairMeshSize>
     <requiredGenes Inherit="False">
@@ -527,9 +543,25 @@
     </requiredGenes>
     <modExtensions>
       <li Class="RimMandrake.StarWars.Races.RSW_PaintedEyes">
-        <southRight>(-0.156, 0, 0.305)</southRight>
-        <southLeft>(0.156, 0, 0.305)</southLeft>
-        <east>(0.173, 0, 0.316)</east>
+        <southRight>(-0.134, 0, 0.308)</southRight>
+        <southLeft>(0.494, 0, 0.308)</southLeft>
+        <east>(0.962, 0, 0.436)</east>
+      </li>
+      <!-- The whole Hutt is this one picture, head to tail (RSW_OneBody.cs). The numbers come with the pictures: _artsrc/hutt_one_body/install.py prints them. -->
+      <li Class="RimMandrake.StarWars.Races.RSW_OneBody">
+        <canvas>3</canvas>
+        <south>(-0.18, 0, 0.498)</south><east>(-0.33, 0, 0.344)</east><north>(0.18, 0, 0.281)</north>
+        <faceSouth>(0.18, 0, 0.188)</faceSouth><faceEast>(1.01, 0, 0.339)</faceEast><faceNorth>(-0.18, 0, 0.63)</faceNorth>
+        <holdSouth><li>(-1.449, -0.264, 0.337, 0.281)</li><li>(-1.112, -0.214, 0.337, 0.416)</li><li>(-0.775, -0.39, 0.337, 1.119)</li><li>(-0.438, -0.425, 0.337, 1.526)</li><li>(-0.101, -0.428, 0.337, 1.573)</li><li>(0.236, -0.41, 0.337, 1.424)</li><li>(0.573, -0.346, 0.337, 0.914)</li></holdSouth>
+        <holdEast><li>(-1.754, -0.338, 0.404, 0.229)</li><li>(-1.35, -0.359, 0.404, 0.419)</li><li>(-0.945, -0.374, 0.404, 0.735)</li><li>(-0.541, -0.453, 0.404, 1.028)</li><li>(-0.137, -0.497, 0.404, 1.585)</li><li>(0.268, -0.494, 0.404, 1.585)</li><li>(0.672, -0.391, 0.404, 1.069)</li></holdEast>
+        <holdNorth><li>(-0.922, -0.305, 0.313, 0.899)</li><li>(-0.608, -0.408, 0.313, 1.406)</li><li>(-0.295, -0.463, 0.313, 1.649)</li><li>(0.019, -0.51, 0.313, 1.693)</li><li>(0.332, -0.528, 0.313, 1.462)</li><li>(0.646, -0.519, 0.313, 1.084)</li><li>(0.959, -0.469, 0.313, 0.202)</li></holdNorth>
+        <asleep>RimMandrakeSW/Hutt/HuttAsleep</asleep>
+        <dead>RimMandrakeSW/Hutt/HuttDead</dead>
+        <dried>RimMandrakeSW/Hutt/HuttDried</dried>
+        <eyes>RimMandrakeSW/Hutt/HuttEyes</eyes>
+        <portraitScale>0.74</portraitScale>
+        <portrait>(-0.06, 0, 0.03)</portrait>
+        <wears><li>Belt</li></wears>
       </li>
     </modExtensions>
   </HeadTypeDef>

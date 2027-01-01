@@ -14,6 +14,7 @@ namespace RimMandrake.StarWars.Races
         public static bool abednedoTunnelBornEnabled = true;
         public static bool faceTattoosOnAliens = false;
         public static bool rakataHair = true;
+        public static bool huttsWearOnlyBelts = true;
 
         /// <summary>The switch a species condition names in its XML `setting` field. An unknown or empty name reads
         /// ON, so a typo in a def can never silently disable a mechanic; selftest_species_character_genes checks
@@ -37,6 +38,7 @@ namespace RimMandrake.StarWars.Races
             Scribe_Values.Look(ref abednedoTunnelBornEnabled, "abednedoTunnelBornEnabled", true);
             Scribe_Values.Look(ref faceTattoosOnAliens, "faceTattoosOnAliens", false);
             Scribe_Values.Look(ref rakataHair, "rakataHair", true);
+            Scribe_Values.Look(ref huttsWearOnlyBelts, "huttsWearOnlyBelts", true);
         }
 
         public void DoWindowContents(Rect inRect)
@@ -70,6 +72,14 @@ namespace RimMandrake.StarWars.Races
                 list.CheckboxLabeled("Face tattoos on alien heads", ref faceTattoosOnAliens,
                     "Shipped default: OFF. The game's face tattoos are drawn for a human face and lie across the snout, eyes or "
                   + "mask of an alien one, so they are not shown on it. The pawn keeps its tattoo. On: they are drawn.");
+                list.GapLine();
+            }
+
+            if (Group(list, "What a Hutt wears", RimMandrake.Shared.SettingScope.Now, new[] { "huttsWearOnlyBelts" }))
+            {
+                list.CheckboxLabeled("Hutts wear only belts and packs", ref huttsWearOnlyBelts,
+                    "Shipped default: ON. No clothes, armour or hats are cut for a body without shoulders and legs, so a Hutt puts on none, and is not "
+                  + "ashamed to go without. Off: a Hutt can put them on and is protected by them, but they are still not drawn on the body.");
                 list.GapLine();
             }
 

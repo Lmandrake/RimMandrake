@@ -411,35 +411,6 @@ def tail(im, view: str):
     return at_root(out, view)
 
 
-# The eyes painted on a head whose eye GENE is drawn over them, in units of the body's eye anchors: the game's own place for them is a
-# human's and lay on the Hutt's mouth, four eyes in all (live, 2026-12-25). Measured on two live looks: 308 px of the 512 head canvas are
-# one unit, a gene eye at height 0.18 lies at row 277.5, and a head seen from the side is drawn 0.058 back.
-PAINTED_EYES = {"RSW_Male_Fathead": ((208, 304, 239), (327, 235.5)), "RSW_Female_Fathead": ((220, 292, 257.5), (313.5, 251))}
-EYE_PX, EYE_AT, EYE_EAST = 308.0, (0.18, 277.5), 0.058
-
-
-def eye_place(x: float, y: float, back: float = 0.0) -> str:
-    return f"({(x - 256) / EYE_PX - back:.3f}, 0, {EYE_AT[0] + (EYE_AT[1] - y) / EYE_PX:.3f})"
-
-
-def eyes_ext(head: str) -> str:
-    (xr, xl, ys), (xe, ye) = PAINTED_EYES[head]
-    return ("    <modExtensions>\n      <li Class=\"RimMandrake.StarWars.Races.RSW_PaintedEyes\">\n"
-            f"        <southRight>{eye_place(xr, ys)}</southRight>\n        <southLeft>{eye_place(xl, ys)}</southLeft>\n"
-            f"        <east>{eye_place(xe, ye, EYE_EAST)}</east>\n      </li>\n    </modExtensions>\n")
-
-
-def wire_eyes(text: str) -> str:
-    """Head defs that say where their painted eyes are. Idempotent."""
-    import re
-    for head in PAINTED_EYES:
-        m = re.search(rf"<HeadTypeDef [^>]*>\s*<defName>{head}</defName>.*?</HeadTypeDef>", text, re.S)
-        if m:
-            bare = re.sub(r'    <modExtensions>\s*<li Class="[^"]*RSW_PaintedEyes">.*?</modExtensions>\n', "", m.group(0), flags=re.S)
-            text = text.replace(m.group(0), bare.replace("  </HeadTypeDef>", eyes_ext(head) + "  </HeadTypeDef>"))
-    return text
-
-
 def unmix_colour(im):
     """(layer in its own colours, mannequin alpha): HH.unmix for a mask, which is not tinted. Nothing in a mask is violet, so what
     red and blue have over green is the magenta; the paint under it is what is left."""
@@ -582,7 +553,7 @@ def wire_text(text: str) -> str:
     if shown(CORD):
         text = re.sub(r"(<defName>RSW_Beard_chintendril</defName>\s*)<label>[^<]*</label>(\s*(?:<labelShortAdj>[^<]*</labelShortAdj>\s*)?)<description>[^<]*</description>",
                       r"\1<label>feeding cords</label>\2<description>Carriers of this gene have two long, boneless feeding cords, coiled in a pocket of each cheek beside the nose.</description>", text)
-    return wire_eyes(text)
+    return text
 
 
 def once(items: str) -> str:

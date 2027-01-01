@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  A Hutt's eyes are drawn at size 0.30.
+  The reptile eye genes of a Hutt are drawn at size 0.30.
+
+  Since 2027-01-01 a Hutt is one picture with eyes of its own (StarWarsRaces, RSW_OneBody.cs), and the eyes of a gene are not
+  drawn on it. What is set here is seen only on somebody else who carries one of these genes.
 
   The Hutt xenotype (RSW_RimMandrakeHutt) takes its eyes from six reptile eye genes of [LFS] Genes Expanded - Eyes, which
   draws them at 0.21, a size for a human head. The user on the Hutt eyes: "they're supposed to be pretty huge" (2026-08-11).

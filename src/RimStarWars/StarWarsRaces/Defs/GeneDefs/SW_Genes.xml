@@ -2293,8 +2293,8 @@
   </GeneDef>
   <GeneDef ParentName="GeneJawBase">
     <defName>RSW_Head_hutt</defName>
-    <label>fat head</label>
-    <description>Carriers of this gene have enlarged, widened jaws.</description>
+    <label>Hutt body</label>
+    <description>The body of a Hutt: one huge, wrinkled slug from the crown to the tip of the tail. The broad face grows straight out of the mass, with heavy-lidded eyes and a mouth that runs from one side to the other, and two short arms lie on the belly. Most people see it and start counting what they owe. No coat, armour or hat is cut for it: only a belt or a pack will go on. The gene gives only the shape. The money and the manners come from elsewhere.</description>
     <displayOrderInCategory>784</displayOrderInCategory>
     <displayCategory>RSW_SWparts_Category</displayCategory>
     <iconPath>RimMandrakeSW/Icons/Genes/Gene_HuttHead</iconPath>

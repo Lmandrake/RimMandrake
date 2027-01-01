@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- A people of one picture, head to tail (RSW_OneBody on its head type). These small workers stand on the nodes of the game's own tree; for everybody else each does nothing. A list that another mod already made
+       is added to, never replaced. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/subworkerClasses</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/subworkerClasses</xpath>
+      <value><li>RimMandrake.StarWars.Races.RSW_OneBodyRoot</li></value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root</xpath>
+      <value><subworkerClasses><li>RimMandrake.StarWars.Races.RSW_OneBodyRoot</li></subworkerClasses></value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Body"]/subworkerClasses</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Body"]/subworkerClasses</xpath>
+      <value><li>RimMandrake.StarWars.Races.RSW_OneBodyBody</li></value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Body"]</xpath>
+      <value><subworkerClasses><li>RimMandrake.StarWars.Races.RSW_OneBodyBody</li></subworkerClasses></value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Head"]/subworkerClasses</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Head"]/subworkerClasses</xpath>
+      <value><li>RimMandrake.StarWars.Races.RSW_OneBodyHead</li></value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Head"]</xpath>
+      <value><subworkerClasses><li>RimMandrake.StarWars.Races.RSW_OneBodyHead</li></subworkerClasses></value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Body"]/children/li[overlayLayer="Body"]/subworkerClasses</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Body"]/children/li[overlayLayer="Body"]/subworkerClasses</xpath>
+      <value><li>RimMandrake.StarWars.Races.RSW_OneBodyWounds</li></value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Body"]/children/li[overlayLayer="Body"]</xpath>
+      <value><subworkerClasses><li>RimMandrake.StarWars.Races.RSW_OneBodyWounds</li></subworkerClasses></value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Head"]/children/li[workerClass="PawnRenderNodeWorker_OverlayWounds"]/subworkerClasses</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Head"]/children/li[workerClass="PawnRenderNodeWorker_OverlayWounds"]/subworkerClasses</xpath>
+      <value><li>RimMandrake.StarWars.Races.RSW_OneBodyHeadWounds</li></value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Head"]/children/li[workerClass="PawnRenderNodeWorker_OverlayWounds"]</xpath>
+      <value><subworkerClasses><li>RimMandrake.StarWars.Races.RSW_OneBodyHeadWounds</li></subworkerClasses></value>
+    </nomatch>
+  </Operation>
+  <!-- His eyes in their own colour, over the picture that takes the colour of his skin. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[tagDef="Head"]/children</xpath>
+    <value>
+      <li>
+        <debugLabel>Eyes of a one-body people</debugLabel>
+        <nodeClass>RimMandrake.StarWars.Races.RSW_OneBodyEyesNode</nodeClass>
+        <workerClass>RimMandrake.StarWars.Races.RSW_OneBodyEyesWorker</workerClass>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <skipFlag>Eyes</skipFlag>
+        <baseLayer>51.5</baseLayer>
+      </li>
+    </value>
+  </Operation>
+</Patch>
