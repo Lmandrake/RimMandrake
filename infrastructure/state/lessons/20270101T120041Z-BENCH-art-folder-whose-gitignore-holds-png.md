@@ -1,0 +1,1 @@
+An art folder whose .gitignore holds *.png kept three inputs of gen_skin.py out of the repository, and the landed generator could not run on another clone: run a generator once in a fresh clone before it lands.

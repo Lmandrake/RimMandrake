@@ -1,0 +1,1 @@
+RimWorld 1.7 ignores QualitySettings.vSyncCount and stays at the rate of the screen, so the length of a frame cannot show the cost of a window: compare the processor time of the process for each frame, with the change on and off by turns.
