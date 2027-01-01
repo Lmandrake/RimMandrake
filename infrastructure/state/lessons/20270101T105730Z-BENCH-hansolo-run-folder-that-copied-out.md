@@ -1,0 +1,1 @@
+A HanSolo run folder that is copied out of ~/hansolo/runs needs ../../harness beside it (a symlink): deploy.sh calls ../../harness/painted_planet.sh. And build.sh of a mod that fails to compile leaves no DLL in Assemblies: keep a copy of the old DLL before the build.

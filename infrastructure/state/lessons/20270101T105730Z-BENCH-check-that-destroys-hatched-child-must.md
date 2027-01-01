@@ -1,0 +1,1 @@
+A check that destroys a hatched child must also remove its letter: the letter ChoiceLetter_BabyToChild of a pawn that is gone is saved without its pawn, and after the load the game throws a NullReferenceException in LetterStack at every frame.
