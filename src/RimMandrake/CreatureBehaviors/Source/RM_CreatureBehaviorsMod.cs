@@ -333,6 +333,8 @@ namespace RimMandrake.CreatureBehaviors
     //      dial scales the bob, the drift and the tilt, never the height. Purely visual.
     //      largeShadowEnabled — RM_LargeShadowPatch.cs. Off: a large animal (RM_LargeShadowMath.Takes) has the
     //      game's own shadow, a box of one square at the middle of its picture. Purely visual.
+    //      coatFlightEnabled — RM_CoatFlight.cs. Off: a flier in a second coat flies in the first coat's pictures, as in
+    //      the game without this mod. Purely visual.
     //  48. perceivedBeautyEnabled / perceivedBeautyMultiplier — RM_PerceivedBeautyPatches.cs
     //      (OLLOPOM_OUTDOOR_BEAUTY). A race carrying RM_PerceivedBeautyExtension adds its beautyOutdoors
     //      (× the multiplier) to its own cell's beauty while that cell is psychologically outdoors. Off: no
@@ -532,6 +534,7 @@ namespace RimMandrake.CreatureBehaviors
         public static bool floatEnabled = true;
         public static float floatStrength = 1f;
         public static bool largeShadowEnabled = true;
+        public static bool coatFlightEnabled = true;
         // RM_CompSandSwimActs.cs (0.3.4). Off: a body in the sand ends in a level line with the heap in front, as before.
         public static bool sandEdgeEnabled = true;
         // OLLOPOM_OUTDOOR_BEAUTY — RM_PerceivedBeautyPatches.cs. Off: creatures add nothing to perceived beauty (vanilla).
@@ -794,6 +797,7 @@ namespace RimMandrake.CreatureBehaviors
             Scribe_Values.Look(ref sandBuriedGraphicEnabled, "sandBuriedGraphicEnabled", true);
             Scribe_Values.Look(ref floatEnabled, "floatEnabled", true);
             Scribe_Values.Look(ref largeShadowEnabled, "largeShadowEnabled", true);
+            Scribe_Values.Look(ref coatFlightEnabled, "coatFlightEnabled", true);
             Scribe_Values.Look(ref floatStrength, "floatStrength", 1f);
             Scribe_Values.Look(ref sandEdgeEnabled, "sandEdgeEnabled", true);
             Scribe_Values.Look(ref perceivedBeautyEnabled, "perceivedBeautyEnabled", true);
@@ -1455,6 +1459,13 @@ namespace RimMandrake.CreatureBehaviors
                 list.CheckboxLabeled("A large beast's shadow lies at its feet", ref largeShadowEnabled,
                     "A modded animal of 2.4 squares or more, or any larger than a thrumbo, casts a soft shadow as wide as its feet stand, and a flier casts one under its "
                   + "whole body. Off: each has the game's own shadow, which is one square or less. Purely visual.");
+                list.GapLine();
+            }
+            if (Group(list, "Coats of fliers", new[] { "coatFlightEnabled" }, new string[0], noDefs: "Used by: any mod's flier with a second coat that has flight pictures of its own"))
+            {
+                list.CheckboxLabeled("A flier keeps its own coat in the air", ref coatFlightEnabled,
+                    "Some fliers come in more than one coat, such as the shyrack and the urusai. Each coat has wing pictures of its own, so a dark "
+                  + "bird stays dark when it takes off. Off: every coat flies in the colours of the common one, as the game does it. Purely visual.");
                 list.GapLine();
             }
             if (Group(list, "Pretty creatures outdoors", new[] { "perceivedBeautyEnabled", "perceivedBeautyMultiplier" }, new[] { "PerceivedBeauty" }))

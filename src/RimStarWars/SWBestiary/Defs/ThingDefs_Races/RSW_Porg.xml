@@ -139,8 +139,9 @@
     <ecoSystemWeight>0.50</ecoSystemWeight>
     <wildGroupSize>2~5</wildGroupSize>
     <!-- FLYER_TIER_THREE_REBUILD_EASY_WINGS_ONLY: 8-frame whole-body flip-book cut from the kept static (owner 2026-11-06: "Porg flying looks good enough from here").
-         One set serves both sexes, so no female prefix; the frame canvas is 320 over the 256 static, so DrawSize 1.25 as a multiplier keeps the grounded scale. -->
+         The female has her own coat on the ground, so she has her own frames in the air (Porg_f_Flight_, her four old frames twice, on the same canvas). The frame canvas is 320 over the 256 static, so DrawSize 1.25 as a multiplier keeps the grounded scale. -->
     <flyingAnimationFramePathPrefix>swanimals/Porg/Porg_Flying_</flyingAnimationFramePathPrefix>
+    <flyingAnimationFramePathPrefixFemale>swanimals/Porg/Porg_f_Flight_</flyingAnimationFramePathPrefixFemale>
     <flyingAnimationFrameCount>8</flyingAnimationFrameCount>
     <flyingAnimationTicksPerFrame>4</flyingAnimationTicksPerFrame>
     <flyingAnimationDrawSize>1.25</flyingAnimationDrawSize>

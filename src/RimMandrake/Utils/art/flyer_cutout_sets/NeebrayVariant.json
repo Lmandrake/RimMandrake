@@ -1,0 +1,501 @@
+{
+ "set": "NeebrayVariant",
+ "folder": "src/RimStarWars/SWBestiary/Textures/swanimals/Neebray",
+ "prefix": "NeebrayVariant_Flying_",
+ "note": "The second coat's flight, cut from its own ground pictures: that coat is another drawing (other fins, no yellow eyes), so the first coat's frames could not be painted into it. The canvas is 340 over the static's 256, so the kind's draw size of 1.33 keeps the ground size. The fins bend out from the body (falloff). Frames play through RM_CoatFlight.cs.",
+ "facings": {
+  "south": {
+   "master": 1,
+   "order": "under",
+   "source": {
+    "path": "src/RimStarWars/SWBestiary/Textures/swanimals/Neebray/NeebrayVariant_south.png",
+    "rev": null,
+    "pad": 42,
+    "drop_specks": 200
+   },
+   "protect": [],
+   "wings": [
+    {
+     "poly": [
+      [
+       12,
+       62
+      ],
+      [
+       82,
+       62
+      ],
+      [
+       117,
+       97
+      ],
+      [
+       134,
+       122
+      ],
+      [
+       122,
+       134
+      ],
+      [
+       116,
+       150
+      ],
+      [
+       102,
+       167
+      ],
+      [
+       98,
+       184
+      ],
+      [
+       102,
+       202
+      ],
+      [
+       112,
+       218
+      ],
+      [
+       82,
+       257
+      ],
+      [
+       12,
+       257
+      ]
+     ],
+     "hinge": [
+      116,
+      154
+     ],
+     "sign": -1,
+     "poses": [
+      [
+       16,
+       1.0
+      ],
+      [
+       0,
+       0.98
+      ],
+      [
+       -18,
+       0.96
+      ],
+      [
+       0,
+       0.98
+      ]
+     ]
+    },
+    {
+     "poly": [
+      [
+       327,
+       62
+      ],
+      [
+       257,
+       62
+      ],
+      [
+       222,
+       97
+      ],
+      [
+       205,
+       122
+      ],
+      [
+       217,
+       134
+      ],
+      [
+       223,
+       150
+      ],
+      [
+       237,
+       167
+      ],
+      [
+       241,
+       184
+      ],
+      [
+       237,
+       202
+      ],
+      [
+       227,
+       218
+      ],
+      [
+       257,
+       257
+      ],
+      [
+       327,
+       257
+      ]
+     ],
+     "hinge": [
+      223,
+      154
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       16,
+       1.0
+      ],
+      [
+       0,
+       0.98
+      ],
+      [
+       -18,
+       0.96
+      ],
+      [
+       0,
+       0.98
+      ]
+     ]
+    }
+   ]
+  },
+  "north": {
+   "master": 1,
+   "order": "under",
+   "source": {
+    "path": "src/RimStarWars/SWBestiary/Textures/swanimals/Neebray/NeebrayVariant_north.png",
+    "rev": null,
+    "pad": 42,
+    "drop_specks": 200
+   },
+   "protect": [],
+   "wings": [
+    {
+     "poly": [
+      [
+       32,
+       132
+      ],
+      [
+       42,
+       82
+      ],
+      [
+       102,
+       82
+      ],
+      [
+       139,
+       122
+      ],
+      [
+       136,
+       140
+      ],
+      [
+       128,
+       154
+      ],
+      [
+       121,
+       170
+      ],
+      [
+       119,
+       187
+      ],
+      [
+       132,
+       222
+      ],
+      [
+       127,
+       237
+      ],
+      [
+       82,
+       202
+      ]
+     ],
+     "hinge": [
+      132,
+      142
+     ],
+     "sign": -1,
+     "poses": [
+      [
+       18,
+       1.0
+      ],
+      [
+       0,
+       0.98
+      ],
+      [
+       -8,
+       0.97
+      ],
+      [
+       0,
+       0.98
+      ]
+     ]
+    },
+    {
+     "poly": [
+      [
+       307,
+       132
+      ],
+      [
+       297,
+       82
+      ],
+      [
+       237,
+       82
+      ],
+      [
+       200,
+       122
+      ],
+      [
+       203,
+       140
+      ],
+      [
+       211,
+       154
+      ],
+      [
+       218,
+       170
+      ],
+      [
+       220,
+       187
+      ],
+      [
+       207,
+       222
+      ],
+      [
+       212,
+       237
+      ],
+      [
+       257,
+       202
+      ]
+     ],
+     "hinge": [
+      207,
+      142
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       18,
+       1.0
+      ],
+      [
+       0,
+       0.98
+      ],
+      [
+       -8,
+       0.97
+      ],
+      [
+       0,
+       0.98
+      ]
+     ]
+    }
+   ],
+   "falloff_exclude": [
+    [
+     [
+      100,
+      185
+     ],
+     [
+      240,
+      185
+     ],
+     [
+      240,
+      300
+     ],
+     [
+      100,
+      300
+     ]
+    ]
+   ]
+  },
+  "east": {
+   "master": 1,
+   "order": "over",
+   "source": {
+    "path": "src/RimStarWars/SWBestiary/Textures/swanimals/Neebray/NeebrayVariant_east.png",
+    "rev": null,
+    "pad": 42,
+    "drop_specks": 200
+   },
+   "protect": [],
+   "wings": [
+    {
+     "poly": [
+      [
+       32,
+       62
+      ],
+      [
+       132,
+       62
+      ],
+      [
+       185,
+       126
+      ],
+      [
+       184,
+       138
+      ],
+      [
+       162,
+       146
+      ],
+      [
+       138,
+       158
+      ],
+      [
+       118,
+       166
+      ],
+      [
+       92,
+       138
+      ],
+      [
+       32,
+       132
+      ]
+     ],
+     "hinge": [
+      184,
+      140
+     ],
+     "sign": 1,
+     "poses": [
+      [
+       -12,
+       1.0
+      ],
+      [
+       2,
+       1.0
+      ],
+      [
+       7.0,
+       1.0
+      ],
+      [
+       2,
+       1.0
+      ]
+     ]
+    },
+    {
+     "poly": [
+      [
+       72,
+       257
+      ],
+      [
+       152,
+       257
+      ],
+      [
+       192,
+       220
+      ],
+      [
+       180,
+       214
+      ],
+      [
+       164,
+       210
+      ],
+      [
+       146,
+       214
+      ],
+      [
+       122,
+       228
+      ],
+      [
+       82,
+       238
+      ]
+     ],
+     "hinge": [
+      182,
+      214
+     ],
+     "sign": -1,
+     "poses": [
+      [
+       12,
+       1.0
+      ],
+      [
+       2,
+       1.0
+      ],
+      [
+       -10,
+       1.0
+      ],
+      [
+       2,
+       1.0
+      ]
+     ]
+    }
+   ],
+   "falloff_exclude": [
+    [
+     [
+      42,
+      147
+     ],
+     [
+      104,
+      147
+     ],
+     [
+      104,
+      207
+     ],
+     [
+      42,
+      207
+     ]
+    ]
+   ]
+  }
+ }
+}

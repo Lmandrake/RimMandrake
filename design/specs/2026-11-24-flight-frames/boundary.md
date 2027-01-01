@@ -34,6 +34,8 @@ only; pass the kind by hand); what reaches the screen after the selected frame (
 
 - **a-full-flight-passes.** A whole natural flight reads PASS, read through the track names that `scene_cond.flight()`
   records, and the run is SUCCESS.
+- **a-second-coat-flies-in-its-own-frames.** A flier in a second coat (`alternateGraphics`) passes in the frames
+  `<coat texPath>_Flying_<n>_<facing>` (`RM_CoatFlight.cs` of Creature Behaviors); a flight that changes coat in the air is `TEXPATH`.
 - **a-skipped-state-fails.** A step that `Pawn_FlightTracker.FlightTick` never makes is `STATE_SKIP`: MOD FAILURE.
 - **a-flip-book-that-repeats-one-frame-fails.** One whole loop on one frame is `FROZEN`.
 - **a-frame-held-for-the-wrong-number-of-ticks-fails.** A frame other than `GetKeyframeForTick` of the def's ticks per

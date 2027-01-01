@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/Utils/art/selftest_flier_coats.py",
+  "seconds": 2,
+  "inputs": [
+    "src/Rim*/*/Defs/*.xml",
+    "src/RimMandrake/Utils/art/flier_coats.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CoatFlight.cs"
+  ],
+  "any_change": true,
+  "_why": "a flier with a second coat and no flight frames for it changes its coat as it takes off: ten fliers did on 2027-01-01",
+  "whole_why": "a second coat can be added in any mod's defs; one reading of all takes about a second"
+}

@@ -175,6 +175,24 @@ def t_no_bird_took_off_is_an_allowed_miss():
           (v7["verdict"], ve["verdict"], F.outcome({}), cli_no_path, cli_no_pawns, cli_bad_spec))
 
 
+def t_a_second_coat_flies_in_its_own_frames():
+    """a flier in a second coat passes in that coat's own frames (RM_CoatFlight.cs), a flight that changes coat in the air fails,
+    and kind_of reads the coats of a real flyer of ours"""
+    coat = "Things/Pawn/Animal/Chicken/ChickenVariant_Flying_"
+    two = dict(CHICKEN, coats=[coat])
+    own = F.judge_bird(flight(anim="ChickenFlyEast_Coat0", prefix=coat), two)
+    first = F.judge_bird(flight(), two)
+    rows = flight(anim="ChickenFlyEast_Coat0", prefix=coat)
+    for r in rows:
+        if r["state"] == "Flying":
+            r["texpath"] = r["texpath"].replace(coat, PREFIX)
+    changed = F.judge_bird(rows, two)
+    real = F.kind_of("RSW_Shyrack") or {}
+    check(own["verdict"] == F.PASS and first["verdict"] == F.PASS and "TEXPATH" in codes(changed)
+          and real.get("coats") == ["swanimals/Shyrack/ShyrackVariant_Flying_"],
+          "a second coat flies in its own frames", (own["faults"][:1], first["faults"][:1], codes(changed), real.get("coats")))
+
+
 def t_the_asset_audit_names_a_missing_texture():
     """the asset audit names a missing texture (planted), passes the full set, and passes a real flyer of ours"""
     with tempfile.TemporaryDirectory() as tmp:
@@ -275,6 +293,7 @@ def t_a_flight_never_seen_for_one_loop_is_not_judged():
 
 def main():
     t_a_full_flight_passes()
+    t_a_second_coat_flies_in_its_own_frames()
     t_a_skipped_state_fails()
     t_a_flip_book_that_repeats_one_frame_fails()
     t_a_frame_held_for_the_wrong_number_of_ticks_fails()
@@ -284,7 +303,7 @@ def main():
     t_the_asset_audit_names_a_missing_texture()
     t_an_unavailable_frame_read_is_not_a_wrong_frame()
     t_a_flight_never_seen_for_one_loop_is_not_judged()
-    print("flight frames selftest: %s" % ("FAIL %d" % len(FAILS) if FAILS else "10 checks passed"))
+    print("flight frames selftest: %s" % ("FAIL %d" % len(FAILS) if FAILS else "11 checks passed"))
     return 1 if FAILS else 0
 
 

@@ -2095,12 +2095,7 @@ A qattora does not fight well, but it does not need to: struck or seized, it fir
     <ecoSystemWeight>0.5</ecoSystemWeight>
     <wildGroupSize>2~3</wildGroupSize>
     <canArriveManhunter>true</canArriveManhunter>
-    <flyingAnimationFramePathPrefix>swanimals/BiomesTeam/BMT_PollutedLands/Things/Animal/SacaPillar/SacaPillar_Flying_</flyingAnimationFramePathPrefix>
-    <flyingAnimationFrameCount>1</flyingAnimationFrameCount>
-    <flyingAnimationTicksPerFrame>2</flyingAnimationTicksPerFrame>
-    <flyingAnimationDrawSize>1.0</flyingAnimationDrawSize>
-    <flyingAnimationDrawSizeIsMultiplier>false</flyingAnimationDrawSizeIsMultiplier>
-    <flyingAnimationInheritColors>false</flyingAnimationInheritColors>
+    <!-- No flight pictures: it has no wings, it hangs under its own gas. It rises as it stands, in its own coat. -->
     <lifeStages>
       <li>
         <bodyGraphicData>

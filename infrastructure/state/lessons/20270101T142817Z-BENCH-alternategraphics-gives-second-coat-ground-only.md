@@ -1,1 +1,3 @@
 alternateGraphics gives a second coat on the ground only: in the air every coat has the one flip-book of the kind. For a second coat in the air use femaleGraphicData and flyingAnimationFramePathPrefixFemale, as RSW_Tibidee does.
+
+No longer true since 2027-01-01: a second coat (alternateGraphics) flies in its own frames through RM_CoatFlight (Creature Behaviors). Name the pictures <coat texPath>_Flying_<n>_<east|north|south>.png, n = 1 to the kind's flyingAnimationFrameCount; no def change, and no femaleGraphicData detour. One missing frame leaves the coat on the game's own behaviour. Check: src/RimMandrake/Utils/art/flier_coats.py; frames by program: flier_coat_frames.py. references/flight.md line 103 needs the same correction.

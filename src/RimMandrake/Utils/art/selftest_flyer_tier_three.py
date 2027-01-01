@@ -133,7 +133,8 @@ def state_read_cases() -> None:
     import tempfile
     import selftest_flyer_tier_two as T2
     two = R.KINDS_BY_ITEM["FLYER_TIER_TWO_REBUILD_KEPT_NEW_WINGS"]
-    want(sorted(k.split("_", 1)[1] for k in two) == sorted(T2.SETS), "state read: the tier-two kinds are the nine tier-two sets")
+    want(sorted(k.split("_", 1)[1] for k in two) == sorted(T2.SETS + ("Soorrak",)),   # the soorrak has its own new flight, no cut-out set
+         "state read: the tier-two kinds are the eight tier-two sets and the soorrak")
     want(R.verdict({k: [yes] for k in two}, two)[0] == 0 and R.verdict({}, two)[0] == 2, "state read: tier two verdicts")
     with tempfile.TemporaryDirectory() as d:
         keep = R.REPO

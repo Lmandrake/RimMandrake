@@ -59,6 +59,8 @@
     <!-- the shadow of an animal larger than any of the game's -->
     <Compile Include="RM_LargeShadowMath.cs" />
     <Compile Include="RM_LargeShadowPatch.cs" />
+    <!-- a flier in a second coat keeps it in the air -->
+    <Compile Include="RM_CoatFlight.cs" />
     <Compile Include="RM_AmbushJobPolicy.cs" />
     <Compile Include="RM_WorldStarsMath.cs" />
     <Compile Include="RM_WorldStarsPatch.cs" />

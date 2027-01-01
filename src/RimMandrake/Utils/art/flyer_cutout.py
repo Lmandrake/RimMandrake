@@ -24,7 +24,8 @@ Config (JSON, one per flip-book set):
   A wing layer = master pixels inside its polygon and outside every protect polygon. The plate = master minus the
   wing layers. Pose deg > 0 turns the wing counter-clockwise on screen when sign = 1 (clockwise when sign = -1);
   scale shrinks/grows it about the hinge. order "under" draws the plate over the wings, "over" the wings over it;
-  a wing may carry its own "order" (side views: far wing under, near wing over). A wing with "copy": true moves a
+  a wing may carry its own "order" (side views: far wing under, near wing over). A facing's "wing_specks": N leaves marks of
+  fewer than N pixels that lie apart from the wing in the plate. A mark under N pixels apart from the body is then cleared. A wing with "copy": true moves a
   copy of its pixels and leaves the master's wing in the plate (a folded wing hiding a body the static never painted).
   A facing may set "falloff_exclude": [[[x, y], ...], ...] to keep those body parts static in the plate while leaving
   them out of bend()'s falloff distance map (e.g. legs near a lower wing tip that would otherwise shear the tip).
@@ -65,6 +66,12 @@ FALLOFF = 0.10        # wing motion fades in over this fraction of the canvas wi
 SEAM = 2              # px of master kept in the plate across every wing cut
 SQUASH_MIN = 0.5      # under this |sy| point sampling skips source rows (flyer_eye_checks.py SQUASH and alias)
 DRIFT_PX = 1.0          # target: body drift <= 1 px per facing
+
+
+def label(mask: np.ndarray, near: np.ndarray):
+    """scipy's label, read only by a set that asks for it: the OpenCV venv that also imports this module has no scipy."""
+    from scipy.ndimage import label as marks_of
+    return marks_of(mask, near)
 
 
 def poly_mask(shape, polys) -> np.ndarray:
@@ -256,6 +263,9 @@ def split(master: np.ndarray, fc: dict) -> tuple[np.ndarray, list[np.ndarray]]:
     wings = []
     for wg in fc["wings"]:
         m = poly_mask(shape, [wg["poly"]]) & ~protect & ~claimed & (master[..., 3] > 0)
+        if fc.get("wing_specks"):         # marks apart from the wing (a hair of a leg, a neighbour's edge) stay in the plate
+            marks, _ = label(m, np.ones((3, 3)))
+            m &= np.bincount(marks.ravel(), (m & (master[..., 3] > 64)).ravel())[marks] >= int(fc["wing_specks"])
         claimed |= m
         if not wg.get("copy"):            # `"copy": true`: the master's wing stays in the plate, a copy moves (a folded
             used |= m                     # wing hiding a body the static never painted: nothing is uncovered)
@@ -268,6 +278,9 @@ def split(master: np.ndarray, fc: dict) -> tuple[np.ndarray, list[np.ndarray]]:
     for _ in range(fc.get("seam", SEAM)):
         keep = FL._dilate(keep)
     keep &= master[..., 3] > 0
+    if fc.get("wing_specks"):             # a crumb of the cut edge that no body holds would hang in the air under a lifted wing
+        marks, _ = label(keep & (master[..., 3] > 64), np.ones((3, 3)))     # a faint rim does not join a crumb to the body
+        keep &= np.bincount(marks.ravel())[marks] >= int(fc["wing_specks"])
     plate = np.where(keep[..., None], master, 0).astype(np.uint8)
     if fc.get("underfill"):
         plate = underfill(plate, used & (master[..., 3] > 0) & ~keep & poly_mask(shape, fc["underfill"]))
@@ -402,7 +415,8 @@ def plate_identical(frames: list[np.ndarray], plate: np.ndarray, covers: list[np
 
 def source_master(spec: dict, size: int) -> np.ndarray:
     """A facing's recorded `"source"` master: {"path": repo path, "rev": a git revision or null (the working tree),
-    "pad": px, "opaque_from": optional alpha at or over which a pixel is made 255}, centred on a SIZE canvas. It lets `build` re-bake a set whose folder no longer holds its master."""
+    "pad": px, "opaque_from": optional alpha at or over which a pixel is made 255, "drop_specks": optional, a separate mark of
+    fewer pixels than this is cleared}, centred on a SIZE canvas. It lets `build` re-bake a set whose folder no longer holds its master."""
     if spec.get("rev"):
         # hang guard: a `git show` of one blob ran under 1 s on 2026-11-26; 60 s is far past any real run
         blob = subprocess.run(["git", "show", f"{spec['rev']}:{spec['path']}"], capture_output=True, cwd=REPO,
@@ -415,6 +429,10 @@ def source_master(spec: dict, size: int) -> np.ndarray:
     out = np.array(canvas)
     if spec.get("opaque_from") is not None:      # a resampled static's body interior (alpha 250..254) made solid
         out[..., 3] = np.where(out[..., 3] >= int(spec["opaque_from"]), 255, out[..., 3])
+    if spec.get("drop_specks"):                  # stray dots of a render, apart from the animal: a turned wing would carry them
+        marks, n = label(out[..., 3] > 0, np.ones((3, 3)))
+        size = np.bincount(marks.ravel())
+        out[size[marks] < int(spec["drop_specks"])] = 0
     return out
 
 

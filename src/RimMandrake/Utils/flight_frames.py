@@ -87,10 +87,16 @@ def _flights(rows):
     return out
 
 
+def _prefixes(kind, asked_for=False):
+    """The flip-books a bird of this kind may wear: its own, the female's, and each second coat's (RM_CoatFlight.cs of Creature
+    Behaviors). asked_for: only those that the game itself asks for; the coats' frames are judged by art/flier_coats.py."""
+    return [kind["prefix"]] + ([kind["female"]] if kind.get("female") else []) + ([] if asked_for else kind.get("coats") or [])
+
+
 def _judge_flight(rows, a, b, kind):
     """Faults of one whole flight and its following grounded ticks; b is the first Grounded row after it."""
     n, tpf = kind["frames"], kind["tpf"]
-    prefixes = [kind["prefix"]] + ([kind["female"]] if kind.get("female") else [])
+    prefixes = _prefixes(kind)
     faults = []
 
     def fault(code, i, text):
@@ -256,9 +262,10 @@ def judge_trace(rows, kinds):
 
 # ---------------------------------------------------------------------------------------------- the asset audit
 def kind_of(def_name, src=None):
-    """-> {"prefix", "female", "frames", "tpf", "mod"} of one PawnKindDef of ours, or None. Reads src/**/Defs XML; a value
+    """-> {"prefix", "female", "coats", "frames", "tpf", "mod"} of one PawnKindDef of ours, or None. Reads src/**/Defs XML; a value
     inherited through ParentName is not followed (none of ours inherits these fields on 2026-11-24)."""
-    src = src or os.path.join(REPO, "src")
+    import game_defs
+    src = game_defs.long_path(src or os.path.join(REPO, "src"))  # under python.exe a deep def file of a clone passes 260 characters
     for root, _d, files in os.walk(src):
         if "Defs" not in root.split(os.sep):
             continue
@@ -275,6 +282,7 @@ def kind_of(def_name, src=None):
                     fem = el.findtext("flyingAnimationFramePathPrefixFemale")
                     return {"prefix": el.findtext("flyingAnimationFramePathPrefix").strip(),
                             "female": fem.strip() if fem is not None and fem.strip() else None,
+                            "coats": [t.text.strip() + "_Flying_" for t in el.findall("alternateGraphics/li/texPath") if (t.text or "").strip()],
                             "frames": _game_int(el, "flyingAnimationFrameCount"),
                             "tpf": _game_int(el, "flyingAnimationTicksPerFrame"), "mod": _mod_root(p)}
     return None
@@ -303,7 +311,7 @@ def audit(kind, textures_roots):
     facing the generator makes (east, north, south; west mirrors east), and the female set when there is one. A file
     that is committed but not checked out (a slim clone's skip-worktree PNG) is held, not missing."""
     missing = []
-    for prefix in [kind["prefix"]] + ([kind["female"]] if kind.get("female") else []):
+    for prefix in _prefixes(kind, asked_for=True):
         for i in range(1, kind["frames"] + 1):
             for facing in ("east", "north", "south"):
                 rel = "%s%d_%s.png" % (prefix, i, facing)

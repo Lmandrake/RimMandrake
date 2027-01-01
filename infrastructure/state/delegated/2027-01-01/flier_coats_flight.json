@@ -1,0 +1,836 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md",
+ "subject": "flight frames of the second coats of ten fliers, each beside the same coat on the ground",
+ "item": "RIMMANDRAKE_EVERY_FLIER_KEEPS_ITS_OWN_COAT_IN_THE_AIR",
+ "verdicts": [
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Shyrack/ShyrackVariant_Flying_1_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same wine-red membranes, dark brown wing bones, brick-red head and tail, violet legs as the ground picture. INHERITED: loose dark speck above the wing joint and a slit in the wing arm in frames 2-4, same in the old look; also the flight pose differs from the ground pose. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "585427a9e5884613b9c07d7baca0db00e17a53a9e7882813de59637a030d028f"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Shyrack/ShyrackVariant_Flying_2_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same wine-red membranes, dark brown wing bones, brick-red head and tail, violet legs as the ground picture. INHERITED: loose dark speck above the wing joint and a slit in the wing arm in frames 2-4, same in the old look; also the flight pose differs from the ground pose. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "684dcb9975e50ea056bf345590642f5ad3fa20368461da84dcaac5cba6adc2aa"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Shyrack/ShyrackVariant_Flying_3_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same wine-red membranes, dark brown wing bones, brick-red head and tail, violet legs as the ground picture. INHERITED: loose dark speck above the wing joint and a slit in the wing arm in frames 2-4, same in the old look; also the flight pose differs from the ground pose. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "f7fbcc86c6063a19efa18063b564ddb3cb3844ea3a71f5779ad8d79bd97bd5aa"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Shyrack/ShyrackVariant_Flying_4_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same wine-red membranes, dark brown wing bones, brick-red head and tail, violet legs as the ground picture. INHERITED: loose dark speck above the wing joint and a slit in the wing arm in frames 2-4, same in the old look; also the flight pose differs from the ground pose. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "684dcb9975e50ea056bf345590642f5ad3fa20368461da84dcaac5cba6adc2aa"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Shyrack/ShyrackVariant_Flying_1_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same wine-red, brown and brick coat. INHERITED: head shape, tail position and smaller body differ from the ground drawing, as in the old look. No blotch or fringe on sand or dark. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "ba3a918d0400918ed814af71bfe2e301823cf9604a83dff7f6e5a74ce8591e9b"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Shyrack/ShyrackVariant_Flying_2_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same wine-red, brown and brick coat. INHERITED: head shape, tail position and smaller body differ from the ground drawing, as in the old look. No blotch or fringe on sand or dark. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "10882227bbb73c89b89c53fbcf77f8c99889cbaa63015171ae6dd79913aba57c"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Shyrack/ShyrackVariant_Flying_3_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same wine-red, brown and brick coat. INHERITED: head shape, tail position and smaller body differ from the ground drawing, as in the old look. No blotch or fringe on sand or dark. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "9baa072e6969a99f1ca7d960ee3e289bc48f86baa602f94ec93c0f1986ba9960"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Shyrack/ShyrackVariant_Flying_4_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same wine-red, brown and brick coat. INHERITED: head shape, tail position and smaller body differ from the ground drawing, as in the old look. No blotch or fringe on sand or dark. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "10882227bbb73c89b89c53fbcf77f8c99889cbaa63015171ae6dd79913aba57c"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Shyrack/ShyrackVariant_Flying_1_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same coat as ground, face and teeth clean. INHERITED: tail on the other side, shorter legs and uneven wing joints, as in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "dff8f128d5508a8450e17b29ba5831bfe209b8c38d895126f52f4c0f3576a1cd"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Shyrack/ShyrackVariant_Flying_2_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same coat as ground, face and teeth clean. INHERITED: tail on the other side, shorter legs and uneven wing joints, as in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "2f2910a3529a6a7b393addacf4f1f58e46ca34931c4527b45d02c1188c5aabc1"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Shyrack/ShyrackVariant_Flying_3_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same coat as ground, face and teeth clean. INHERITED: tail on the other side, shorter legs and uneven wing joints, as in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "c1ccaaf32b6547caae3aff661f73efd904ca5f7394db89d671558a8d3ab3c235"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Shyrack/ShyrackVariant_Flying_4_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same coat as ground, face and teeth clean. INHERITED: tail on the other side, shorter legs and uneven wing joints, as in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "2f2910a3529a6a7b393addacf4f1f58e46ca34931c4527b45d02c1188c5aabc1"
+  },
+  {
+   "picture": "src/RimMandrake/Abyss/Textures/RM_Abyss/Things/Pawn/Animal/RM_Krizzak/RM_KrizzakVariant_Flying_1_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-5: same pale grey-lilac moth, rose wings with pink veins, pale shoulder tuft and lit cream face as the ground picture. Small near-black breaks in the deepest creases (wing vein, shoulder tuft, legs) are the ground picture's own marking and fewer than there. Polish: crisp black outer rim of the ground picture is softer in the air. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "3a0266a23efdfef3b604560be4e9284f80c92d28c532a8903de1ead23e43174f"
+  },
+  {
+   "picture": "src/RimMandrake/Abyss/Textures/RM_Abyss/Things/Pawn/Animal/RM_Krizzak/RM_KrizzakVariant_Flying_2_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-5: same pale grey-lilac moth, rose wings with pink veins, pale shoulder tuft and lit cream face as the ground picture. Small near-black breaks in the deepest creases (wing vein, shoulder tuft, legs) are the ground picture's own marking and fewer than there. Polish: crisp black outer rim of the ground picture is softer in the air. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "5f45c51bd51cac89a5f134668b5e4c87004cbf91213640f9a6c7f0209ab08eac"
+  },
+  {
+   "picture": "src/RimMandrake/Abyss/Textures/RM_Abyss/Things/Pawn/Animal/RM_Krizzak/RM_KrizzakVariant_Flying_3_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-5: same pale grey-lilac moth, rose wings with pink veins, pale shoulder tuft and lit cream face as the ground picture. Small near-black breaks in the deepest creases (wing vein, shoulder tuft, legs) are the ground picture's own marking and fewer than there. Polish: crisp black outer rim of the ground picture is softer in the air. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "a0a60e3904ab42dde2035adff7655e8445df71a8271afa266c1739056acc28c2"
+  },
+  {
+   "picture": "src/RimMandrake/Abyss/Textures/RM_Abyss/Things/Pawn/Animal/RM_Krizzak/RM_KrizzakVariant_Flying_4_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-5: same pale grey-lilac moth, rose wings with pink veins, pale shoulder tuft and lit cream face as the ground picture. Small near-black breaks in the deepest creases (wing vein, shoulder tuft, legs) are the ground picture's own marking and fewer than there. Polish: crisp black outer rim of the ground picture is softer in the air. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "42b0e929e058990907bcd94bf5f78d50a3b91e3eca937ad135b9c5feb1e381f7"
+  },
+  {
+   "picture": "src/RimMandrake/Abyss/Textures/RM_Abyss/Things/Pawn/Animal/RM_Krizzak/RM_KrizzakVariant_Flying_5_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-5: same pale grey-lilac moth, rose wings with pink veins, pale shoulder tuft and lit cream face as the ground picture. Small near-black breaks in the deepest creases (wing vein, shoulder tuft, legs) are the ground picture's own marking and fewer than there. Polish: crisp black outer rim of the ground picture is softer in the air. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "d40d58d270248c17741a218df71342d46a8af6b8b99f22ded66f930df8cdc9fd"
+  },
+  {
+   "picture": "src/RimMandrake/Abyss/Textures/RM_Abyss/Things/Pawn/Animal/RM_Krizzak/RM_KrizzakVariant_Flying_1_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-5: same grey fur, rose wings, pale tufts and feathered antennae as the ground picture; raised rear wing carries the same colours. Fewer black crease specks than the ground picture. No face shown. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "5a5b9fea4b04a0e447ee6f94f7470dcc76b4b022fd7a28a3c0f23ff79291dacd"
+  },
+  {
+   "picture": "src/RimMandrake/Abyss/Textures/RM_Abyss/Things/Pawn/Animal/RM_Krizzak/RM_KrizzakVariant_Flying_2_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-5: same grey fur, rose wings, pale tufts and feathered antennae as the ground picture; raised rear wing carries the same colours. Fewer black crease specks than the ground picture. No face shown. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "3d8b23650089ee0461ecc4e359320e5d408f3b0cfb01e12f9ec96e75a304f344"
+  },
+  {
+   "picture": "src/RimMandrake/Abyss/Textures/RM_Abyss/Things/Pawn/Animal/RM_Krizzak/RM_KrizzakVariant_Flying_3_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-5: same grey fur, rose wings, pale tufts and feathered antennae as the ground picture; raised rear wing carries the same colours. Fewer black crease specks than the ground picture. No face shown. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "2066b1286d7d3bc6d84c487b33395cc3622ca0c4c7d8bb41da5e4b50d4b36150"
+  },
+  {
+   "picture": "src/RimMandrake/Abyss/Textures/RM_Abyss/Things/Pawn/Animal/RM_Krizzak/RM_KrizzakVariant_Flying_4_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-5: same grey fur, rose wings, pale tufts and feathered antennae as the ground picture; raised rear wing carries the same colours. Fewer black crease specks than the ground picture. No face shown. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "e5bfdc00a6a2cdd0d3a38b6b1987bda99793c3a72249b33d1c5526846d795744"
+  },
+  {
+   "picture": "src/RimMandrake/Abyss/Textures/RM_Abyss/Things/Pawn/Animal/RM_Krizzak/RM_KrizzakVariant_Flying_5_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-5: same grey fur, rose wings, pale tufts and feathered antennae as the ground picture; raised rear wing carries the same colours. Fewer black crease specks than the ground picture. No face shown. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "365f64239598bc512bc6ddb657744ea0e2d2fda80686beed62aab06a174ff147"
+  },
+  {
+   "picture": "src/RimMandrake/Abyss/Textures/RM_Abyss/Things/Pawn/Animal/RM_Krizzak/RM_KrizzakVariant_Flying_1_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-5: same coat, lit cream mask unchanged in all frames. Black crease specks round mask and legs stand in the ground picture, stronger there. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "30de6896ccc1e101961c039768defe852c943f0af49227564e9ef22353425012"
+  },
+  {
+   "picture": "src/RimMandrake/Abyss/Textures/RM_Abyss/Things/Pawn/Animal/RM_Krizzak/RM_KrizzakVariant_Flying_2_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-5: same coat, lit cream mask unchanged in all frames. Black crease specks round mask and legs stand in the ground picture, stronger there. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "73460773ebe47c0a713fc0107fe765b33e16565f757a97f3312318726d0dca83"
+  },
+  {
+   "picture": "src/RimMandrake/Abyss/Textures/RM_Abyss/Things/Pawn/Animal/RM_Krizzak/RM_KrizzakVariant_Flying_3_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-5: same coat, lit cream mask unchanged in all frames. Black crease specks round mask and legs stand in the ground picture, stronger there. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "15b511632b0df5a08c6c13c53d0929f8484c35d5fcf9316a410fb501d7412f36"
+  },
+  {
+   "picture": "src/RimMandrake/Abyss/Textures/RM_Abyss/Things/Pawn/Animal/RM_Krizzak/RM_KrizzakVariant_Flying_4_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-5: same coat, lit cream mask unchanged in all frames. Black crease specks round mask and legs stand in the ground picture, stronger there. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "82085e2195bd3f5467bfb98569db47e622adb1518bcc74916f5b1da493c8bb33"
+  },
+  {
+   "picture": "src/RimMandrake/Abyss/Textures/RM_Abyss/Things/Pawn/Animal/RM_Krizzak/RM_KrizzakVariant_Flying_5_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-5: same coat, lit cream mask unchanged in all frames. Black crease specks round mask and legs stand in the ground picture, stronger there. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "801d46780406644a25ee9c2c825579f51ff09eb2d9d9ab1cf9a430af6c3d1063"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_1_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8 (6-8 are not on the board, seen in crops): same rust-orange wings with dark veins and red-brown plates as the ground picture. INHERITED: stepped cut edge under the hind wing, thin slit at the wing root and straight cut along the abdomen top in frames 4-6, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "712c9f0b1fa760ecf929ad6ebc0ad6c42e442615aa9a43b86e14e6de39ae994c"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_2_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8 (6-8 are not on the board, seen in crops): same rust-orange wings with dark veins and red-brown plates as the ground picture. INHERITED: stepped cut edge under the hind wing, thin slit at the wing root and straight cut along the abdomen top in frames 4-6, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "5bfbe05f2a30c7f7e2988098a5ac54f85c9d42669e19e8edc439f6d1bfea7bbe"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_3_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8 (6-8 are not on the board, seen in crops): same rust-orange wings with dark veins and red-brown plates as the ground picture. INHERITED: stepped cut edge under the hind wing, thin slit at the wing root and straight cut along the abdomen top in frames 4-6, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "d21a6cf394d218abd68e2c179d955dd97ed4970eecd5c9b2ff7820d1c31b5517"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_4_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8 (6-8 are not on the board, seen in crops): same rust-orange wings with dark veins and red-brown plates as the ground picture. INHERITED: stepped cut edge under the hind wing, thin slit at the wing root and straight cut along the abdomen top in frames 4-6, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "dec56334c632b4c5379c851411cd5876f9865e43c3b05b3001f11756e2950b06"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_5_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8 (6-8 are not on the board, seen in crops): same rust-orange wings with dark veins and red-brown plates as the ground picture. INHERITED: stepped cut edge under the hind wing, thin slit at the wing root and straight cut along the abdomen top in frames 4-6, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "8b6039e2d5ae958431a64879606a15afabc03e6408b2d915ef999e19ccbd203f"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_6_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8 (6-8 are not on the board, seen in crops): same rust-orange wings with dark veins and red-brown plates as the ground picture. INHERITED: stepped cut edge under the hind wing, thin slit at the wing root and straight cut along the abdomen top in frames 4-6, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "dec56334c632b4c5379c851411cd5876f9865e43c3b05b3001f11756e2950b06"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_7_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8 (6-8 are not on the board, seen in crops): same rust-orange wings with dark veins and red-brown plates as the ground picture. INHERITED: stepped cut edge under the hind wing, thin slit at the wing root and straight cut along the abdomen top in frames 4-6, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "d21a6cf394d218abd68e2c179d955dd97ed4970eecd5c9b2ff7820d1c31b5517"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_8_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8 (6-8 are not on the board, seen in crops): same rust-orange wings with dark veins and red-brown plates as the ground picture. INHERITED: stepped cut edge under the hind wing, thin slit at the wing root and straight cut along the abdomen top in frames 4-6, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "5bfbe05f2a30c7f7e2988098a5ac54f85c9d42669e19e8edc439f6d1bfea7bbe"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_1_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8: same orange wings, rust plates with orange rims. Clean edges on sand and dark. Rear view, no face. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "f9094b376aa118918e574ec7f59441a98ec8cd868e868fcf969c1367ffa62f59"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_2_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8: same orange wings, rust plates with orange rims. Clean edges on sand and dark. Rear view, no face. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "a8803342eec1667e1f4666a17954eec12e6c0eb9227b7df57374b84905077f9f"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_3_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8: same orange wings, rust plates with orange rims. Clean edges on sand and dark. Rear view, no face. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "9d405ac28a54e580d2538bc86fff965d1f8c39f0457e94a54d9d5f99aacffe60"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_4_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8: same orange wings, rust plates with orange rims. Clean edges on sand and dark. Rear view, no face. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "91a6b6256ad280738d92286e477a2a3b5c417b2f8a19d79d4f6b28ce6db90f90"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_5_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8: same orange wings, rust plates with orange rims. Clean edges on sand and dark. Rear view, no face. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "a3c0b59a1bd5f451cc4da4e056a7b35081641a7296900c078a8b6965343c5186"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_6_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8: same orange wings, rust plates with orange rims. Clean edges on sand and dark. Rear view, no face. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "91a6b6256ad280738d92286e477a2a3b5c417b2f8a19d79d4f6b28ce6db90f90"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_7_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8: same orange wings, rust plates with orange rims. Clean edges on sand and dark. Rear view, no face. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "9d405ac28a54e580d2538bc86fff965d1f8c39f0457e94a54d9d5f99aacffe60"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_8_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8: same orange wings, rust plates with orange rims. Clean edges on sand and dark. Rear view, no face. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "a8803342eec1667e1f4666a17954eec12e6c0eb9227b7df57374b84905077f9f"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_1_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8: same coat as ground. INHERITED: kinked inner edge of the fore wings in frames 1, 2 and 8, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "baa5f71fb0cb6a1cfec55b59c27b7135e8c5b7c0185f3abd1f65bb5d1a5e3ebd"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_2_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8: same coat as ground. INHERITED: kinked inner edge of the fore wings in frames 1, 2 and 8, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "dcfa21dd9e62f3e04223c6309f1a84ac6db9561e81f7f524fb24bdd2ac064bb4"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_3_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8: same coat as ground. INHERITED: kinked inner edge of the fore wings in frames 1, 2 and 8, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "f386d4dd0cc8d20dd8bc2c9f940f84793cadc6c5a5b3a7df0de8fa8e074e5fb5"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_4_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8: same coat as ground. INHERITED: kinked inner edge of the fore wings in frames 1, 2 and 8, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "5e74e0136fca96e7a708c4467fc325f66df2c5b148879fb8b7be3744939f5a8d"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_5_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8: same coat as ground. INHERITED: kinked inner edge of the fore wings in frames 1, 2 and 8, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "03e7bfcc0d26167798b8220967c7848a9249aaa46b037ff51a2d10f4fc50bde9"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_6_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8: same coat as ground. INHERITED: kinked inner edge of the fore wings in frames 1, 2 and 8, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "5e74e0136fca96e7a708c4467fc325f66df2c5b148879fb8b7be3744939f5a8d"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_7_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8: same coat as ground. INHERITED: kinked inner edge of the fore wings in frames 1, 2 and 8, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "f386d4dd0cc8d20dd8bc2c9f940f84793cadc6c5a5b3a7df0de8fa8e074e5fb5"
+  },
+  {
+   "picture": "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/FireWasp/FireWaspVariant_Flying_8_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-8: same coat as ground. INHERITED: kinked inner edge of the fore wings in frames 1, 2 and 8, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "dcfa21dd9e62f3e04223c6309f1a84ac6db9561e81f7f524fb24bdd2ac064bb4"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/RSW_ScrapNestBird/RSW_ScrapNestBirdVariant_Flying_1_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same near-black bird with blue wing patch, brown-violet feathers, grey-green tail as the ground picture. INHERITED: one-pixel half-see-through seam over the shoulder in frames 2 and 4, open gap between wing and back, ragged wing tip and square nub at the neck in frame 3; the same pixels are see-through in the old look. Concern, no REDO: on sand the seam and gap show more on this dark coat than on the gold one; the seam is not visible at 32 px a cell. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "55416b83e65ce6dde69a0ad3d7e8322f6448bc351c38a5248ecf0ddcbcac272d"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/RSW_ScrapNestBird/RSW_ScrapNestBirdVariant_Flying_2_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same near-black bird with blue wing patch, brown-violet feathers, grey-green tail as the ground picture. INHERITED: one-pixel half-see-through seam over the shoulder in frames 2 and 4, open gap between wing and back, ragged wing tip and square nub at the neck in frame 3; the same pixels are see-through in the old look. Concern, no REDO: on sand the seam and gap show more on this dark coat than on the gold one; the seam is not visible at 32 px a cell. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "c543df92fc3136eb7b42470c2a20bd0163c22736fb1fb7fd4b92230eab74f0b8"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/RSW_ScrapNestBird/RSW_ScrapNestBirdVariant_Flying_3_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same near-black bird with blue wing patch, brown-violet feathers, grey-green tail as the ground picture. INHERITED: one-pixel half-see-through seam over the shoulder in frames 2 and 4, open gap between wing and back, ragged wing tip and square nub at the neck in frame 3; the same pixels are see-through in the old look. Concern, no REDO: on sand the seam and gap show more on this dark coat than on the gold one; the seam is not visible at 32 px a cell. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "7cf494dbf589a22b703345aac722c2510245ad668482803a986b11236ebf8609"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/RSW_ScrapNestBird/RSW_ScrapNestBirdVariant_Flying_4_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same near-black bird with blue wing patch, brown-violet feathers, grey-green tail as the ground picture. INHERITED: one-pixel half-see-through seam over the shoulder in frames 2 and 4, open gap between wing and back, ragged wing tip and square nub at the neck in frame 3; the same pixels are see-through in the old look. Concern, no REDO: on sand the seam and gap show more on this dark coat than on the gold one; the seam is not visible at 32 px a cell. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "c543df92fc3136eb7b42470c2a20bd0163c22736fb1fb7fd4b92230eab74f0b8"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/RSW_ScrapNestBird/RSW_ScrapNestBirdVariant_Flying_1_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same dark coat, blue wing bands, grey-green tail. Faint brown pixels on the wing-tip edges stand in the ground picture too. Dark on a dark ground, as the ground picture is. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "e8d64d04a248aa6f5e1970c34d27504a6b8d7635ece2b20008ecbd0167b3cf14"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/RSW_ScrapNestBird/RSW_ScrapNestBirdVariant_Flying_2_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same dark coat, blue wing bands, grey-green tail. Faint brown pixels on the wing-tip edges stand in the ground picture too. Dark on a dark ground, as the ground picture is. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "b3eedaea56c6a28cc68549973e0a66e395c78779a4f40fd5078b584b49201dc1"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/RSW_ScrapNestBird/RSW_ScrapNestBirdVariant_Flying_3_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same dark coat, blue wing bands, grey-green tail. Faint brown pixels on the wing-tip edges stand in the ground picture too. Dark on a dark ground, as the ground picture is. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "58dacba3deac378a2aff780562dd9347ece78398bbfa8e15003b88dd67657102"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/RSW_ScrapNestBird/RSW_ScrapNestBirdVariant_Flying_4_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same dark coat, blue wing bands, grey-green tail. Faint brown pixels on the wing-tip edges stand in the ground picture too. Dark on a dark ground, as the ground picture is. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "b3eedaea56c6a28cc68549973e0a66e395c78779a4f40fd5078b584b49201dc1"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/RSW_ScrapNestBird/RSW_ScrapNestBirdVariant_Flying_1_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same coat as ground. Brown specks at wing roots and rear leg are in the ground picture, no stronger here. INHERITED: wing tip breaks into streaks in frame 3, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "f7124ae855daa5a8bae38ab7c6ed46c3ac8f5b569bd9537b3537d5dafd33be1b"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/RSW_ScrapNestBird/RSW_ScrapNestBirdVariant_Flying_2_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same coat as ground. Brown specks at wing roots and rear leg are in the ground picture, no stronger here. INHERITED: wing tip breaks into streaks in frame 3, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "83a04fdcc5874c912a70fce715e337bda3b2d0b1ef2c1317b9dade66b4a0b3cd"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/RSW_ScrapNestBird/RSW_ScrapNestBirdVariant_Flying_3_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same coat as ground. Brown specks at wing roots and rear leg are in the ground picture, no stronger here. INHERITED: wing tip breaks into streaks in frame 3, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "bd5f9079ad9e059cc6827c50beb68aadc2eec907a1d58ec353051c52e12f3a00"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/RSW_ScrapNestBird/RSW_ScrapNestBirdVariant_Flying_4_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same coat as ground. Brown specks at wing roots and rear leg are in the ground picture, no stronger here. INHERITED: wing tip breaks into streaks in frame 3, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "83a04fdcc5874c912a70fce715e337bda3b2d0b1ef2c1317b9dade66b4a0b3cd"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Urusai/UrusaiVariant_Flying_1_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same mint-green body, dark teal eyespots and mask, yellow-green wing rims, red eye as the ground picture. INHERITED: in frame 3 the wings are squashed to jagged slivers with a straight cut edge behind the neck; cut edge behind the arm in frames 2-4; same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "6d4380b5d4801f55424c8c8bcc05a6558bd069b0e8b15953aedf7f49fc093e6a"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Urusai/UrusaiVariant_Flying_2_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same mint-green body, dark teal eyespots and mask, yellow-green wing rims, red eye as the ground picture. INHERITED: in frame 3 the wings are squashed to jagged slivers with a straight cut edge behind the neck; cut edge behind the arm in frames 2-4; same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "72f76b3def8075b7e332dc5647d6a155b265863bce665578f77e9b03a32522b7"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Urusai/UrusaiVariant_Flying_3_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same mint-green body, dark teal eyespots and mask, yellow-green wing rims, red eye as the ground picture. INHERITED: in frame 3 the wings are squashed to jagged slivers with a straight cut edge behind the neck; cut edge behind the arm in frames 2-4; same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "41a58064f9bb041bbd4ee9f704074469bb1b1206c85e0c4c67ce7e29c11ace4c"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Urusai/UrusaiVariant_Flying_4_east.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same mint-green body, dark teal eyespots and mask, yellow-green wing rims, red eye as the ground picture. INHERITED: in frame 3 the wings are squashed to jagged slivers with a straight cut edge behind the neck; cut edge behind the arm in frames 2-4; same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "72f76b3def8075b7e332dc5647d6a155b265863bce665578f77e9b03a32522b7"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Urusai/UrusaiVariant_Flying_1_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same mint coat, teal eyespots and crown, yellow-green rims. Clean edges on sand and dark. Rear view, no face. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "ed11465c1fef0b0af145bda9b3065e3271f7d898ed8f8f7a0e8f5a65795e697c"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Urusai/UrusaiVariant_Flying_2_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same mint coat, teal eyespots and crown, yellow-green rims. Clean edges on sand and dark. Rear view, no face. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "dc707f8b332cf56bee27f0a20f6ce2d50d2cca6bd9ce229320545edd0d8ddb88"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Urusai/UrusaiVariant_Flying_3_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same mint coat, teal eyespots and crown, yellow-green rims. Clean edges on sand and dark. Rear view, no face. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "83b4ae961c5ed2954e89d4a7af5d3053ea2518d7108dbfb9fe6930a8946c9192"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Urusai/UrusaiVariant_Flying_4_north.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same mint coat, teal eyespots and crown, yellow-green rims. Clean edges on sand and dark. Rear view, no face. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "dc707f8b332cf56bee27f0a20f6ce2d50d2cca6bd9ce229320545edd0d8ddb88"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Urusai/UrusaiVariant_Flying_1_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same coat as ground, red eyes and teal mask unchanged in all frames. INHERITED: inner wing edge folded in frame 1, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "3779952db1602baff389e1bcb504c80a1015f8d8b5753119fa413c74f67d97ba"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Urusai/UrusaiVariant_Flying_2_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same coat as ground, red eyes and teal mask unchanged in all frames. INHERITED: inner wing edge folded in frame 1, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "a02e884ff98b281db3a05156dd68936f44716bef752ae3eb292434814d48b0f8"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Urusai/UrusaiVariant_Flying_3_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same coat as ground, red eyes and teal mask unchanged in all frames. INHERITED: inner wing edge folded in frame 1, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "65820ad6f861daae37d45538e03e01526bd22eb6bc196ee568c798527155798d"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Urusai/UrusaiVariant_Flying_4_south.png",
+   "verdict": "KEEP",
+   "notes": "Frames 1-4: same coat as ground, red eyes and teal mask unchanged in all frames. INHERITED: inner wing edge folded in frame 1, same in the old look. Alpha is pixel-identical to the first coat's frames, so no hole, torn edge, outline change or body shift is new; the still part of the body holds its colour from frame to frame. At 32 px a cell it reads as the ground picture's animal.",
+   "picture_sha256": "a02e884ff98b281db3a05156dd68936f44716bef752ae3eb292434814d48b0f8"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_1_east.png",
+   "verdict": "KEEP",
+   "notes": "Same flat taupe back, white belly and face, tan patch over the eye and black eye as her ground picture; leaning forward in flight; body and head still; wing whole in frames 1 to 4; clean. Outline a little thinner and no feet, both read as the same bird. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "e867a283fcf982a955e663df4ee58735a4d68dcfc239aad61bb7c288f44fa7d4"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_2_east.png",
+   "verdict": "KEEP",
+   "notes": "Same flat taupe back, white belly and face, tan patch over the eye and black eye as her ground picture; leaning forward in flight; body and head still; wing whole in frames 1 to 4; clean. Outline a little thinner and no feet, both read as the same bird. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "ea75a55f132473e0e1828a5573e34089ed4bc844ffbca8a114c052d701c65084"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_3_east.png",
+   "verdict": "KEEP",
+   "notes": "Same flat taupe back, white belly and face, tan patch over the eye and black eye as her ground picture; leaning forward in flight; body and head still; wing whole in frames 1 to 4; clean. Outline a little thinner and no feet, both read as the same bird. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "e879b518c1e0adf06856b5b9d6accf2bf213d0a0f698588a236a587ceb654f0d"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_4_east.png",
+   "verdict": "KEEP",
+   "notes": "Same flat taupe back, white belly and face, tan patch over the eye and black eye as her ground picture; leaning forward in flight; body and head still; wing whole in frames 1 to 4; clean. Outline a little thinner and no feet, both read as the same bird. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "c8726c0a06839f3da5d613cb1fa2fb8446da2e6608149e9a1e010d6eb4760bfb"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_5_east.png",
+   "verdict": "KEEP",
+   "notes": "Same flat taupe back, white belly and face, tan patch over the eye and black eye as her ground picture; leaning forward in flight; body and head still; wing whole in frames 1 to 4; clean. Outline a little thinner and no feet, both read as the same bird. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "e867a283fcf982a955e663df4ee58735a4d68dcfc239aad61bb7c288f44fa7d4"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_6_east.png",
+   "verdict": "KEEP",
+   "notes": "Same flat taupe back, white belly and face, tan patch over the eye and black eye as her ground picture; leaning forward in flight; body and head still; wing whole in frames 1 to 4; clean. Outline a little thinner and no feet, both read as the same bird. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "ea75a55f132473e0e1828a5573e34089ed4bc844ffbca8a114c052d701c65084"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_7_east.png",
+   "verdict": "KEEP",
+   "notes": "Same flat taupe back, white belly and face, tan patch over the eye and black eye as her ground picture; leaning forward in flight; body and head still; wing whole in frames 1 to 4; clean. Outline a little thinner and no feet, both read as the same bird. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "e879b518c1e0adf06856b5b9d6accf2bf213d0a0f698588a236a587ceb654f0d"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_8_east.png",
+   "verdict": "KEEP",
+   "notes": "Same flat taupe back, white belly and face, tan patch over the eye and black eye as her ground picture; leaning forward in flight; body and head still; wing whole in frames 1 to 4; clean. Outline a little thinner and no feet, both read as the same bird. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "c8726c0a06839f3da5d613cb1fa2fb8446da2e6608149e9a1e010d6eb4760bfb"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_1_north.png",
+   "verdict": "KEEP",
+   "notes": "Same taupe back, tan side patches, pointed tail and outline as her ground picture; no face; body still; clean. Feet not shown in flight. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "ac60dc73f46f226ad826665883878b3af806d42ee9ea35f17b8141432f53c06b"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_2_north.png",
+   "verdict": "KEEP",
+   "notes": "Same taupe back, tan side patches, pointed tail and outline as her ground picture; no face; body still; clean. Feet not shown in flight. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "4c7d0b0d5d57b6e1361ca8c61041f1b045187391a129ef2b017f7ee27a7695c4"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_3_north.png",
+   "verdict": "KEEP",
+   "notes": "Same taupe back, tan side patches, pointed tail and outline as her ground picture; no face; body still; clean. Feet not shown in flight. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "9b85df72c5653a9516c3f1aa76906d55563dddd3d24f872f5006ce232fb1d817"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_4_north.png",
+   "verdict": "KEEP",
+   "notes": "Same taupe back, tan side patches, pointed tail and outline as her ground picture; no face; body still; clean. Feet not shown in flight. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "e7818c2973b13e4dc31f8cc5062fc0593ae50b06021aad1e096b4882c643248a"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_5_north.png",
+   "verdict": "KEEP",
+   "notes": "Same taupe back, tan side patches, pointed tail and outline as her ground picture; no face; body still; clean. Feet not shown in flight. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "ac60dc73f46f226ad826665883878b3af806d42ee9ea35f17b8141432f53c06b"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_6_north.png",
+   "verdict": "KEEP",
+   "notes": "Same taupe back, tan side patches, pointed tail and outline as her ground picture; no face; body still; clean. Feet not shown in flight. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "4c7d0b0d5d57b6e1361ca8c61041f1b045187391a129ef2b017f7ee27a7695c4"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_7_north.png",
+   "verdict": "KEEP",
+   "notes": "Same taupe back, tan side patches, pointed tail and outline as her ground picture; no face; body still; clean. Feet not shown in flight. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "9b85df72c5653a9516c3f1aa76906d55563dddd3d24f872f5006ce232fb1d817"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_8_north.png",
+   "verdict": "KEEP",
+   "notes": "Same taupe back, tan side patches, pointed tail and outline as her ground picture; no face; body still; clean. Feet not shown in flight. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "e7818c2973b13e4dc31f8cc5062fc0593ae50b06021aad1e096b4882c643248a"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_1_south.png",
+   "verdict": "KEEP",
+   "notes": "Same white face and belly, taupe cap, big black eyes and frown as her ground picture; eyes level and body still; clean. Feet not shown in flight. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "9b63a75471955a5700e14e7802df3d0783d3e043edcd491fef7ec493b4251742"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_2_south.png",
+   "verdict": "KEEP",
+   "notes": "Same white face and belly, taupe cap, big black eyes and frown as her ground picture; eyes level and body still; clean. Feet not shown in flight. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "7495be2b78730c1f81aefc735caa4a2653fab195383b9b00b68d7c75e747eebc"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_3_south.png",
+   "verdict": "KEEP",
+   "notes": "Same white face and belly, taupe cap, big black eyes and frown as her ground picture; eyes level and body still; clean. Feet not shown in flight. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "5019462122cae6e2edc4a33e1d6ff933b7a12120b4b28978b69e5bd753a3f8c1"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_4_south.png",
+   "verdict": "KEEP",
+   "notes": "Same white face and belly, taupe cap, big black eyes and frown as her ground picture; eyes level and body still; clean. Feet not shown in flight. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "bd8dd0d3a13b3a6fdf82723b8e862945f6e5f1fe5a972f3702977270acda03a2"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_5_south.png",
+   "verdict": "KEEP",
+   "notes": "Same white face and belly, taupe cap, big black eyes and frown as her ground picture; eyes level and body still; clean. Feet not shown in flight. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "9b63a75471955a5700e14e7802df3d0783d3e043edcd491fef7ec493b4251742"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_6_south.png",
+   "verdict": "KEEP",
+   "notes": "Same white face and belly, taupe cap, big black eyes and frown as her ground picture; eyes level and body still; clean. Feet not shown in flight. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "7495be2b78730c1f81aefc735caa4a2653fab195383b9b00b68d7c75e747eebc"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_7_south.png",
+   "verdict": "KEEP",
+   "notes": "Same white face and belly, taupe cap, big black eyes and frown as her ground picture; eyes level and body still; clean. Feet not shown in flight. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "5019462122cae6e2edc4a33e1d6ff933b7a12120b4b28978b69e5bd753a3f8c1"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Porg/Porg_f_Flight_8_south.png",
+   "verdict": "KEEP",
+   "notes": "Same white face and belly, taupe cap, big black eyes and frown as her ground picture; eyes level and body still; clean. Feet not shown in flight. The cartoon style and black outline break B1 and B1a, but her ground picture is kept by the owner and B3 makes it the measure, so no REDO. If the frames are another mod's art, E1 leaves the slot owing our own art later.",
+   "picture_sha256": "bd8dd0d3a13b3a6fdf82723b8e862945f6e5f1fe5a972f3702977270acda03a2"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Whisperbird/WhisperbirdVariant_Flying_1_east.png",
+   "verdict": "KEEP",
+   "notes": "Same orange and brown coat, paler feather bands, grey-blue head and legs, red beak as the ground picture; body, head and feet hold still; no blotch, noise or fringe on sand or dark. Alpha of all 4 frames is identical to the first coat's own frames, so every shape flaw is INHERITED. INHERITED: far wing cut off in a straight vertical edge in frames 2 to 4; near wing folds under with a seam and a small gap in frame 3.",
+   "picture_sha256": "beaa986daca0f7787dad12e0774de4d716ac8543382ecf03c9e32f729085d99b"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Whisperbird/WhisperbirdVariant_Flying_2_east.png",
+   "verdict": "KEEP",
+   "notes": "Same orange and brown coat, paler feather bands, grey-blue head and legs, red beak as the ground picture; body, head and feet hold still; no blotch, noise or fringe on sand or dark. Alpha of all 4 frames is identical to the first coat's own frames, so every shape flaw is INHERITED. INHERITED: far wing cut off in a straight vertical edge in frames 2 to 4; near wing folds under with a seam and a small gap in frame 3.",
+   "picture_sha256": "71ab5b138e5ea04888b6170e762ac32a5af582198102f8dfb72aa998a8981f64"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Whisperbird/WhisperbirdVariant_Flying_3_east.png",
+   "verdict": "KEEP",
+   "notes": "Same orange and brown coat, paler feather bands, grey-blue head and legs, red beak as the ground picture; body, head and feet hold still; no blotch, noise or fringe on sand or dark. Alpha of all 4 frames is identical to the first coat's own frames, so every shape flaw is INHERITED. INHERITED: far wing cut off in a straight vertical edge in frames 2 to 4; near wing folds under with a seam and a small gap in frame 3.",
+   "picture_sha256": "669b742f3750e5431232a051e594c0a4ddedb37f2861b7a2da46763fdb21d3d3"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Whisperbird/WhisperbirdVariant_Flying_4_east.png",
+   "verdict": "KEEP",
+   "notes": "Same orange and brown coat, paler feather bands, grey-blue head and legs, red beak as the ground picture; body, head and feet hold still; no blotch, noise or fringe on sand or dark. Alpha of all 4 frames is identical to the first coat's own frames, so every shape flaw is INHERITED. INHERITED: far wing cut off in a straight vertical edge in frames 2 to 4; near wing folds under with a seam and a small gap in frame 3.",
+   "picture_sha256": "71ab5b138e5ea04888b6170e762ac32a5af582198102f8dfb72aa998a8981f64"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Whisperbird/WhisperbirdVariant_Flying_1_north.png",
+   "verdict": "KEEP",
+   "notes": "Coat, bands and tail bars match the ground picture; rear view, no face; body still; clean on sand and dark. Alpha of all 4 frames is identical to the first coat's own frames, so every shape flaw is INHERITED. INHERITED: small pointed shoulder stubs and squeezed feathers in frame 3.",
+   "picture_sha256": "11eff496f879c89e2977353ab5cc054c5bad5f28c2983b9af78907dec042e34d"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Whisperbird/WhisperbirdVariant_Flying_2_north.png",
+   "verdict": "KEEP",
+   "notes": "Coat, bands and tail bars match the ground picture; rear view, no face; body still; clean on sand and dark. Alpha of all 4 frames is identical to the first coat's own frames, so every shape flaw is INHERITED. INHERITED: small pointed shoulder stubs and squeezed feathers in frame 3.",
+   "picture_sha256": "0a6e9d131b199e38e2d744831844133a0fb9b25f4c681d30912ed707a26a1089"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Whisperbird/WhisperbirdVariant_Flying_3_north.png",
+   "verdict": "KEEP",
+   "notes": "Coat, bands and tail bars match the ground picture; rear view, no face; body still; clean on sand and dark. Alpha of all 4 frames is identical to the first coat's own frames, so every shape flaw is INHERITED. INHERITED: small pointed shoulder stubs and squeezed feathers in frame 3.",
+   "picture_sha256": "9ffeba0203e76f171744fe37bf0c33b14d53cbf66428e8b170f532159bad7e67"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Whisperbird/WhisperbirdVariant_Flying_4_north.png",
+   "verdict": "KEEP",
+   "notes": "Coat, bands and tail bars match the ground picture; rear view, no face; body still; clean on sand and dark. Alpha of all 4 frames is identical to the first coat's own frames, so every shape flaw is INHERITED. INHERITED: small pointed shoulder stubs and squeezed feathers in frame 3.",
+   "picture_sha256": "0a6e9d131b199e38e2d744831844133a0fb9b25f4c681d30912ed707a26a1089"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Whisperbird/WhisperbirdVariant_Flying_1_south.png",
+   "verdict": "KEEP",
+   "notes": "Coat, grey-blue face, red beak and brown belly match the ground picture; head and eyes level; clean on sand and dark. Alpha of all 4 frames is identical to the first coat's own frames, so every shape flaw is INHERITED. INHERITED: brown spike on the shoulder right of the head in frame 3, smaller bump in 2 and 4.",
+   "picture_sha256": "9b1a4344b819fcccca9e771873aeb809bc54156f94775a4fb5faae7c3bde3e70"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Whisperbird/WhisperbirdVariant_Flying_2_south.png",
+   "verdict": "KEEP",
+   "notes": "Coat, grey-blue face, red beak and brown belly match the ground picture; head and eyes level; clean on sand and dark. Alpha of all 4 frames is identical to the first coat's own frames, so every shape flaw is INHERITED. INHERITED: brown spike on the shoulder right of the head in frame 3, smaller bump in 2 and 4.",
+   "picture_sha256": "eb433840559f64ba932e7344be569996f65f27184e570729b209826a70d89715"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Whisperbird/WhisperbirdVariant_Flying_3_south.png",
+   "verdict": "KEEP",
+   "notes": "Coat, grey-blue face, red beak and brown belly match the ground picture; head and eyes level; clean on sand and dark. Alpha of all 4 frames is identical to the first coat's own frames, so every shape flaw is INHERITED. INHERITED: brown spike on the shoulder right of the head in frame 3, smaller bump in 2 and 4.",
+   "picture_sha256": "11a1beb04bea0c54cf3e511034dfd540ffcfa2cf79e38de8daea6a185adbb752"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Whisperbird/WhisperbirdVariant_Flying_4_south.png",
+   "verdict": "KEEP",
+   "notes": "Coat, grey-blue face, red beak and brown belly match the ground picture; head and eyes level; clean on sand and dark. Alpha of all 4 frames is identical to the first coat's own frames, so every shape flaw is INHERITED. INHERITED: brown spike on the shoulder right of the head in frame 3, smaller bump in 2 and 4.",
+   "picture_sha256": "eb433840559f64ba932e7344be569996f65f27184e570729b209826a70d89715"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Neebray/NeebrayVariant_Flying_1_east.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat: same purple mottling, dark eye line, pink veined fins; body and head still. No gap, tear or speck in any frame. An adult frame is about 1 cell wide (0.75 x 1.33), so about 128 px at the closest zoom. Polish: frame 1, lower fin edge has a fine 1 px saw-tooth at about x95-130 y228-238, full size only.",
+   "picture_sha256": "c2708d0f63c936000e27a2243bf0f13fd8d6f724e134aa2b3d4d960ddd27fcd6"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Neebray/NeebrayVariant_Flying_2_east.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat: same purple mottling, dark eye line, pink veined fins; body and head still. No gap, tear or speck in any frame. An adult frame is about 1 cell wide (0.75 x 1.33), so about 128 px at the closest zoom. Polish: frame 1, lower fin edge has a fine 1 px saw-tooth at about x95-130 y228-238, full size only.",
+   "picture_sha256": "65196e562c699efed737341fa283ea4d6346c552bc57c03a7dbddbcbb72ab92d"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Neebray/NeebrayVariant_Flying_3_east.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat: same purple mottling, dark eye line, pink veined fins; body and head still. No gap, tear or speck in any frame. An adult frame is about 1 cell wide (0.75 x 1.33), so about 128 px at the closest zoom. Polish: frame 1, lower fin edge has a fine 1 px saw-tooth at about x95-130 y228-238, full size only.",
+   "picture_sha256": "3ca000d42e078944a695ad6e9768cb2b534a049841db73f30e657fe5f535e8eb"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Neebray/NeebrayVariant_Flying_4_east.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat: same purple mottling, dark eye line, pink veined fins; body and head still. No gap, tear or speck in any frame. An adult frame is about 1 cell wide (0.75 x 1.33), so about 128 px at the closest zoom. Polish: frame 1, lower fin edge has a fine 1 px saw-tooth at about x95-130 y228-238, full size only.",
+   "picture_sha256": "65196e562c699efed737341fa283ea4d6346c552bc57c03a7dbddbcbb72ab92d"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Neebray/NeebrayVariant_Flying_1_north.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat: same back pattern and tail fins, no face, body still. The two small openings beside the tail in frame 3 are ground seen between the lowered fin and the body, not a hole at the root. Polish: in frame 1 the left fin's top edge is a little flatter than the right (about x80-120 y90-115), and both lower fin tips (about (101,213) and (237,213)) end in a 3 px nub; at 128 px both read as plain fin points.",
+   "picture_sha256": "a8ea01a49622250c5f74de4d63f6e97a156b03fb0300da9346d463a39e2350c3"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Neebray/NeebrayVariant_Flying_2_north.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat: same back pattern and tail fins, no face, body still. The two small openings beside the tail in frame 3 are ground seen between the lowered fin and the body, not a hole at the root. Polish: in frame 1 the left fin's top edge is a little flatter than the right (about x80-120 y90-115), and both lower fin tips (about (101,213) and (237,213)) end in a 3 px nub; at 128 px both read as plain fin points.",
+   "picture_sha256": "45c0ab5b511fda1a5f8a3a76f3b3de63e137c90eb9c6bc2a2f8187db4b9e021e"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Neebray/NeebrayVariant_Flying_3_north.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat: same back pattern and tail fins, no face, body still. The two small openings beside the tail in frame 3 are ground seen between the lowered fin and the body, not a hole at the root. Polish: in frame 1 the left fin's top edge is a little flatter than the right (about x80-120 y90-115), and both lower fin tips (about (101,213) and (237,213)) end in a 3 px nub; at 128 px both read as plain fin points.",
+   "picture_sha256": "cf57a4ee4a9236b1535b3883761a33068f806d7f8ea5360144de48471c4fc2ef"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Neebray/NeebrayVariant_Flying_4_north.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat: same back pattern and tail fins, no face, body still. The two small openings beside the tail in frame 3 are ground seen between the lowered fin and the body, not a hole at the root. Polish: in frame 1 the left fin's top edge is a little flatter than the right (about x80-120 y90-115), and both lower fin tips (about (101,213) and (237,213)) end in a 3 px nub; at 128 px both read as plain fin points.",
+   "picture_sha256": "45c0ab5b511fda1a5f8a3a76f3b3de63e137c90eb9c6bc2a2f8187db4b9e021e"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Neebray/NeebrayVariant_Flying_1_south.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat: same face, teeth, mottling and pale belly in all frames; the fins stay joined to the body. Polish: in frame 3 the fin's top edge dips where it meets the head (about (114,101) and (222,108)) and the left and right dips differ a little; at 128 px it reads as a bent shoulder on the down stroke, not as a tear. The thin lower fin points of frames 1 and 3 have a fine saw-tooth edge at full size only.",
+   "picture_sha256": "107492c544b2b906cd0bfa284b91d11ceeb3638d7c5424dbb49120b85af1f18b"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Neebray/NeebrayVariant_Flying_2_south.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat: same face, teeth, mottling and pale belly in all frames; the fins stay joined to the body. Polish: in frame 3 the fin's top edge dips where it meets the head (about (114,101) and (222,108)) and the left and right dips differ a little; at 128 px it reads as a bent shoulder on the down stroke, not as a tear. The thin lower fin points of frames 1 and 3 have a fine saw-tooth edge at full size only.",
+   "picture_sha256": "e916fcb061fec3092383483b4f95860b4fc56a3433fef86ee166c4142e6ea922"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Neebray/NeebrayVariant_Flying_3_south.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat: same face, teeth, mottling and pale belly in all frames; the fins stay joined to the body. Polish: in frame 3 the fin's top edge dips where it meets the head (about (114,101) and (222,108)) and the left and right dips differ a little; at 128 px it reads as a bent shoulder on the down stroke, not as a tear. The thin lower fin points of frames 1 and 3 have a fine saw-tooth edge at full size only.",
+   "picture_sha256": "3008719660094784b44291b55bfc1f1702585fb933d2dbfad011869f60fef25f"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Neebray/NeebrayVariant_Flying_4_south.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat: same face, teeth, mottling and pale belly in all frames; the fins stay joined to the body. Polish: in frame 3 the fin's top edge dips where it meets the head (about (114,101) and (222,108)) and the left and right dips differ a little; at 128 px it reads as a bent shoulder on the down stroke, not as a tear. The thin lower fin points of frames 1 and 3 have a fine saw-tooth edge at full size only.",
+   "picture_sha256": "e916fcb061fec3092383483b4f95860b4fc56a3433fef86ee166c4142e6ea922"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/BiomesTeam/BMT_PollutedLands/Things/Animal/BloodletterPetrel/BloodletterPetrelVariant_Flying_1_east.png",
+   "verdict": "KEEP",
+   "notes": "Same grey coat as the ground picture: warm grey body, blue-grey flight feathers, pinker sac with a faint blue bloom. The orange-red flecks around the sac are on the ground picture too, so they match. No fringe from the recolour. Note (no refusal): the head and sac are about 0.8 of the ground size, the same in all three facings, because the open wings fill the same mesh.",
+   "picture_sha256": "c813db68100489839b6bb3d75752b0308f489ed9ae55d734a4f395602eb72d7d"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/BiomesTeam/BMT_PollutedLands/Things/Animal/BloodletterPetrel/BloodletterPetrelVariant_Flying_1_north.png",
+   "verdict": "KEEP",
+   "notes": "Same grey coat from behind, pink-red tubes at the neck, no eyes. No brown left that reads as the other coat; no fringe or speck. Note (no refusal): the head and sac are about 0.8 of the ground size, the same in all three facings, because the open wings fill the same mesh.",
+   "picture_sha256": "ebd90057759934fab4312ee5838d252c6160d5af774170d50c0d328ea5dcead0"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/BiomesTeam/BMT_PollutedLands/Things/Animal/BloodletterPetrel/BloodletterPetrelVariant_Flying_1_south.png",
+   "verdict": "KEEP",
+   "notes": "Same grey coat, mask, beak and sac. The red flecks at the sac edge match the ground picture. Wing roots clean. Note (no refusal): the head and sac are about 0.8 of the ground size, the same in all three facings, because the open wings fill the same mesh.",
+   "picture_sha256": "da5d1d13817e45fed4eb1553d3674f4217f78246f9a9628599bcfb3d13aa5c99"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/CanCell/CanCellVariant_Flying_1_south.png",
+   "verdict": "KEEP",
+   "notes": "Same animal: dark teal cap, rust neck, pink breast, olive wings with dark tips, orange tail fan. Head, legs and tail hold still in all frames; wing roots stay joined. Frames 2 and 4 are the same picture (up, middle, down, middle). Polish only: in frame 3 a stub of 2 to 4 pixels stands above each wing root, near (141,101) and (172,101); in frame 1 a similar stub stands below each lower root, near (137,112) and (173,112). Seen only when enlarged; not visible at 64 or 128 px, and smaller than the same stubs on the first coat.",
+   "picture_sha256": "0bc235a6e6ea2a6a505e0634fc23924262fb6fc6112b9de3d044978242806967"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/CanCell/CanCellVariant_Flying_2_south.png",
+   "verdict": "KEEP",
+   "notes": "Same animal: dark teal cap, rust neck, pink breast, olive wings with dark tips, orange tail fan. Head, legs and tail hold still in all frames; wing roots stay joined. Frames 2 and 4 are the same picture (up, middle, down, middle). Polish only: in frame 3 a stub of 2 to 4 pixels stands above each wing root, near (141,101) and (172,101); in frame 1 a similar stub stands below each lower root, near (137,112) and (173,112). Seen only when enlarged; not visible at 64 or 128 px, and smaller than the same stubs on the first coat.",
+   "picture_sha256": "db1ccc2c7dc070a270d626f9ace4ea60546ce1cf7411481d4eb20750384a268c"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/CanCell/CanCellVariant_Flying_3_south.png",
+   "verdict": "KEEP",
+   "notes": "Same animal: dark teal cap, rust neck, pink breast, olive wings with dark tips, orange tail fan. Head, legs and tail hold still in all frames; wing roots stay joined. Frames 2 and 4 are the same picture (up, middle, down, middle). Polish only: in frame 3 a stub of 2 to 4 pixels stands above each wing root, near (141,101) and (172,101); in frame 1 a similar stub stands below each lower root, near (137,112) and (173,112). Seen only when enlarged; not visible at 64 or 128 px, and smaller than the same stubs on the first coat.",
+   "picture_sha256": "408b907596d0e764f98aaa0dd9bc4a9ffc2a854ed015ab1fc56d771c9bafbfab"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/CanCell/CanCellVariant_Flying_4_south.png",
+   "verdict": "KEEP",
+   "notes": "Same animal: dark teal cap, rust neck, pink breast, olive wings with dark tips, orange tail fan. Head, legs and tail hold still in all frames; wing roots stay joined. Frames 2 and 4 are the same picture (up, middle, down, middle). Polish only: in frame 3 a stub of 2 to 4 pixels stands above each wing root, near (141,101) and (172,101); in frame 1 a similar stub stands below each lower root, near (137,112) and (173,112). Seen only when enlarged; not visible at 64 or 128 px, and smaller than the same stubs on the first coat.",
+   "picture_sha256": "db1ccc2c7dc070a270d626f9ace4ea60546ce1cf7411481d4eb20750384a268c"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/CanCell/CanCellVariant_Flying_1_east.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat: same rust body, teal cap, orange plume, yellow-green wings; body still, only the wings turn. All 4 frames clean at 64 and 128 px per cell on sand. Polish: frame 1 has a 6 px speck at (192,143), alpha 29 at most, and a 2-3 px dark nick under the wing root at about (201,141); neither shows at game size.",
+   "picture_sha256": "decef120df17079fc20666c7be158339eb30366596a5b31e53498158c57c7384"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/CanCell/CanCellVariant_Flying_2_east.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat: same rust body, teal cap, orange plume, yellow-green wings; body still, only the wings turn. All 4 frames clean at 64 and 128 px per cell on sand. Polish: frame 1 has a 6 px speck at (192,143), alpha 29 at most, and a 2-3 px dark nick under the wing root at about (201,141); neither shows at game size.",
+   "picture_sha256": "32ff3978fbfe20cdbed962a88d60b941e89deba9b171d8f4ad5f4e1ada780200"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/CanCell/CanCellVariant_Flying_3_east.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat: same rust body, teal cap, orange plume, yellow-green wings; body still, only the wings turn. All 4 frames clean at 64 and 128 px per cell on sand. Polish: frame 1 has a 6 px speck at (192,143), alpha 29 at most, and a 2-3 px dark nick under the wing root at about (201,141); neither shows at game size.",
+   "picture_sha256": "a641a656e7f167f1b6315b991f8eb405540034d79279aadbdf2e70a196e9b860"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/CanCell/CanCellVariant_Flying_4_east.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat: same rust body, teal cap, orange plume, yellow-green wings; body still, only the wings turn. All 4 frames clean at 64 and 128 px per cell on sand. Polish: frame 1 has a 6 px speck at (192,143), alpha 29 at most, and a 2-3 px dark nick under the wing root at about (201,141); neither shows at game size.",
+   "picture_sha256": "32ff3978fbfe20cdbed962a88d60b941e89deba9b171d8f4ad5f4e1ada780200"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/CanCell/CanCellVariant_Flying_1_north.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat; body still, no face, wings join the back in every frame. Polish: frame 1 has faint leftover flecks of 1-3 px under the lower wings at about (139-141,99-101), (124-126,108-110), (171-174,98-102) and (185-187,108); frame 3 has a 2 px nub on the right root at about (170,91). Not visible at 64 or 128 px per cell.",
+   "picture_sha256": "c8927d488dc24b9f93217ce69f48800a059aa232696bbe895bf0352562b24b2d"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/CanCell/CanCellVariant_Flying_2_north.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat; body still, no face, wings join the back in every frame. Polish: frame 1 has faint leftover flecks of 1-3 px under the lower wings at about (139-141,99-101), (124-126,108-110), (171-174,98-102) and (185-187,108); frame 3 has a 2 px nub on the right root at about (170,91). Not visible at 64 or 128 px per cell.",
+   "picture_sha256": "adc52b6d0ac08d11c3079f328cd0eefd205fc4bf20c0aca5f18304146a68afb3"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/CanCell/CanCellVariant_Flying_3_north.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat; body still, no face, wings join the back in every frame. Polish: frame 1 has faint leftover flecks of 1-3 px under the lower wings at about (139-141,99-101), (124-126,108-110), (171-174,98-102) and (185-187,108); frame 3 has a 2 px nub on the right root at about (170,91). Not visible at 64 or 128 px per cell.",
+   "picture_sha256": "ded1a1e30ba6714a6cacc630f3f3947e951edc9f35efd7c7954531c127b311f6"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/CanCell/CanCellVariant_Flying_4_north.png",
+   "verdict": "KEEP",
+   "notes": "Same animal as its ground coat; body still, no face, wings join the back in every frame. Polish: frame 1 has faint leftover flecks of 1-3 px under the lower wings at about (139-141,99-101), (124-126,108-110), (171-174,98-102) and (185-187,108); frame 3 has a 2 px nub on the right root at about (170,91). Not visible at 64 or 128 px per cell.",
+   "picture_sha256": "adc52b6d0ac08d11c3079f328cd0eefd205fc4bf20c0aca5f18304146a68afb3"
+  }
+ ]
+}

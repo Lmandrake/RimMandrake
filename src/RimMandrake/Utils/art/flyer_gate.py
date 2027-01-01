@@ -13,7 +13,8 @@ Verbs:
   flipbook SET...      the body-lock test of flyer_cutout_sets/<SET>.json; exit 0 only if every facing passes
   refresh              rerun census, statics and flip-book gates; rewrite design/RimMandrake/flyer_regen_plan.json
   wingprompt DEF FACING master|up|level|down   the body-master or wing-layer prompt from DEF's wing design (G3)
-  audit [--strict]     does the plan cover the live census, is the study reconciled, does an open item own the rest
+  audit [--strict]     does the plan cover the live census, is the study reconciled, does an open item own the rest,
+                       does every coat of a flier have flight frames of its own (flier_coats.py)
 """
 from __future__ import annotations
 
@@ -24,6 +25,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -32,6 +34,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 sys.path.insert(0, str(HERE))
+import flier_coats  # noqa: E402
 import flier_frame_registration as FR  # noqa: E402
 
 PLAN = REPO / "design/RimMandrake/flyer_regen_plan.json"
@@ -58,7 +61,7 @@ DEF_SETS = {"RSW_Sketto": ["Sketto"], "RSW_PekoPeko": ["PekoPeko_f", "PekoPeko_m
             "RM_Vrisk": ["Vrisk"], "RM_Zellik": ["Zellik"],
             "RM_Skiralim": ["Skiralim"], "RSW_Porg": ["Porg"], "RM_Skellick": ["Skellick"], "RM_Dwommo": ["Dwommo"],
             "RM_FeverSwarm": ["FeverSwarm"], "RM_Dustflutter": ["Dustflutter"],
-            "RSW_Strill": ["Strill"], "RM_Pirrik": ["Pirrik"], "RSW_CanCell": ["CanCell"],
+            "RSW_Strill": ["Strill"], "RM_Pirrik": ["Pirrik"], "RSW_CanCell": ["CanCell", "CanCellVariant"],
             "RM_Kirruk": ["Kirruk"], "RM_BloodropMoth": ["BloodropMoth"],
             "RM_Grimewing": ["Grimewing"], "RSW_Tibidee": ["Tibidee", "TibideeVariant"], "RSW_Drexl": ["Drexl"], "RSW_Brezak": ["Brezak"],
             "RSW_Thranta": ["Thranta"]}
@@ -79,12 +82,9 @@ TIERS = {
        "RSW_Strill RM_FireHawk RM_Zellik RSW_Urusai".split(),
     3: "RM_Skellick RM_Skiralim RM_Dwommo RM_FeverSwarm RSW_Porg".split(),
 }
-# def -> the item a row was split out to: it owns the row instead of its tier's item
-SPLIT_OUT = {"RM_Murrelith": "MURRELITH_FLIGHT_DECIDE_SIX_COATS_ONE_WING",   # 1.6 AlternateGraphic: six coats, one prefix
-             # owner-kept flight frames: FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST closed (645165a0b2) with this remainder;
-             # replacing kept art is his act, so the ask owns the rows (else audit --strict reads "owned by ..., done")
-             **dict.fromkeys(("RSW_Beldon", "RSW_Convor", "RSW_Neebray", "RSW_PekoPeko"),
-                             "RIMMANDRAKE_ASK_KEPT_FLIGHT_FRAMES_REPLACE_BY_BODY_LOCK")}
+# Flight frames that the owner kept: they stand as drawn, so no ticket owns a rebuild of them
+# (RIMMANDRAKE_ASK_KEPT_FLIGHT_FRAMES_REPLACE_BY_BODY_LOCK, dropped: "Convor, Neebray and PekoPeko are done; do not redraw them").
+KEPT_AS_DRAWN = {"RSW_Convor", "RSW_Neebray", "RSW_PekoPeko"}
 TIER_ITEMS = {1: "FLYER_TIER_ONE_REBUILD_REDO_ROWS_FIRST", 2: "FLYER_TIER_TWO_REBUILD_KEPT_NEW_WINGS",
               3: "FLYER_TIER_THREE_REBUILD_EASY_WINGS_ONLY", 4: "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING"}
 ITEM_LIVE = ("proposed", "doing", "built", "implemented", "blocked", "open", "ready")
@@ -174,7 +174,7 @@ def flipbook_rc(name: str) -> int:
     if not (SETS / f"{name}.json").exists():
         return 2
     return subprocess.run([sys.executable, str(HERE / "flier_body_stabilize.py"), "--set", name],
-                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=200, cwd=REPO).returncode
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=3600, cwd=REPO).returncode   # hang guard: Thranta alone takes minutes
 
 
 _rc: dict = {}
@@ -241,7 +241,9 @@ def refresh() -> int:
         rows = run_census(Path(td) / "c.csv")
     idx = tex_index()
     tier_of = {d: t for t, ds in TIERS.items() for d in ds}
-    rc_memo: dict = {}
+    todo = sorted({s for r in rows for s in DEF_SETS.get(r["defName"], [])})
+    with ThreadPoolExecutor(6) as pool:            # one process per set; one after another they took over 15 minutes
+        rc_memo = dict(zip(todo, pool.map(flipbook_rc, todo)))
     out = {}
     for r in rows:
         d, tex = r["defName"], r["body_tex"]
@@ -251,7 +253,7 @@ def refresh() -> int:
         if d in NO_WINGS_DRAWN:
             fails.append(NO_WINGS_DRAWN[d])
         sets = DEF_SETS.get(d, [])
-        rcs = [rc_memo.setdefault(s, flipbook_rc(s)) for s in sets]
+        rcs = [rc_memo[s] for s in sets]
         if d in WHOLE_BODY and r["frame_prefix"]:
             book = "whole_body" if whole_body_rc(d) == 0 else "gate_fails"
         elif not r["frame_prefix"]:
@@ -261,7 +263,7 @@ def refresh() -> int:
         else:
             book = "locked" if not any(rcs) else "gate_fails"
         tier = 0 if book in ("locked", "whole_body") else tier_of.get(d, 4)
-        item = WHOLE_BODY[d][0] if d in WHOLE_BODY and tier else (SPLIT_OUT.get(d) if tier else "") or TIER_ITEMS.get(tier, "")
+        item = WHOLE_BODY[d][0] if d in WHOLE_BODY and tier else "" if d in KEPT_AS_DRAWN else TIER_ITEMS.get(tier, "")
         displayed = {key: round(value, 3) for key, value in g.items()} if g is not None else None
         out[d] = {"tier": tier, "item": item, "flipbook": book, "sets": sets, "tex": tex, "static": displayed,
                   "static_fails": fails, "provenance": r["frame_provenance"], "frames": r["frame_count"]}
@@ -299,6 +301,8 @@ def audit(strict: bool) -> int:
             if row["tier"] != 0:
                 bad.append(f"{d}: {row['flipbook']} but tiered")
             continue
+        if d in KEPT_AS_DRAWN:
+            continue
         it = row.get("item") or ""
         if not it:
             bad.append(f"{d}: not locked and no item owns it")
@@ -307,6 +311,7 @@ def audit(strict: bool) -> int:
         if st not in ITEM_LIVE:
             bad.append(f"{d}: owned by {it}, which is {st}")
     bad += wing_design_gaps()
+    bad += flier_coats.missing()[0]      # each coat of a flier has flight frames of its own
     n = sum(1 for r in plan.values() if r["flipbook"] == "locked")
     wb = sum(1 for r in plan.values() if r["flipbook"] == "whole_body")
     print(f"{len(plan)} flyers, {n} body-locked, {wb} whole-body by ruling, {len(plan) - n - wb} owed under "
