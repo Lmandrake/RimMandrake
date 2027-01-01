@@ -176,6 +176,7 @@ def parts_of(land, tiles):
 
 def assign(land, rows):
     """{tile: name}. Each row takes the tiles of its rule that are free; small parts and free tiles join the region beside them."""
+    import planet as P
     p, region = land.p, {}
     kind = {r["name"]: r["kind"] for r in rows}
     for r in rows:
@@ -183,7 +184,7 @@ def assign(land, rows):
         for t in land.ids:
             if t not in region and all(f(t) for f in tests):
                 region[t] = r["name"]
-    sea = lambda t: p.tiles[t].biome in p.dry
+    sea = lambda t: p.tiles[t].biome in P.SEAS
     by = collections.defaultdict(list)
     for t, n in region.items():
         by[n].append(t)

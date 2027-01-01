@@ -566,6 +566,9 @@ def t_bench_usage(f):
     return ["the bench offers %s and refuses it" % o for o in sorted(set(re.findall(r"--[\w-]+", usage)) - takes)]
 
 
+REPAINTED_SEALS = ("Deepwater", "Wildsteam", "Junkers", "Hive", "Helix")
+
+
 def signs_apart(one, other):
     """How unlike two masks are, 0 to 1: one less the share of both that lies in both, each cut to its own sign and brought to one size."""
     import numpy as np
@@ -573,12 +576,31 @@ def signs_apart(one, other):
 
     def fit(m):
         y, x = np.where(m)
+        if not len(y):
+            return np.zeros((64, 64), bool)
         return np.asarray(Image.fromarray((m[y.min():y.max() + 1, x.min():x.max() + 1] * 255).astype("uint8")).resize((64, 64), Image.BOX)) > 127
     a, b = fit(one), fit(other)
-    return 1 - float((a & b).sum()) / float((a | b).sum())
+    union = float((a | b).sum())
+    return 1.0 if union == 0 else 1 - float((a & b).sum()) / union
 
 
-def t_one_people_one_sign(swap=None, patch=None):
+def seal_emblem(path, params):
+    """The bright inner relief of a repainted seal, as a boolean mask inside the rim."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    lo, hi, warm, plain = params
+    im = Image.open(path).convert("RGBA")
+    n = im.size[0]
+    rgb = np.asarray(im.convert("RGB").filter(ImageFilter.GaussianBlur(0.8)), np.float32) / 255.0
+    l = np.asarray(im.convert("L").filter(ImageFilter.GaussianBlur(0.65)), np.float32) / 255.0
+    y, x = (np.mgrid[0:n, 0:n].astype(np.float32) + 0.5) / n - 0.5
+    score = l + warm * (rgb[..., 0] - rgb[..., 2]) + plain * (rgb.max(-1) - rgb.min(-1))
+    m = (score > (lo + hi) / 2.0) & (np.hypot(x, y) < 0.420)
+    opened = Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))
+    return np.asarray(opened) > 127
+
+
+def t_one_people_one_sign(swap=None, patch=None, seal_swap=None, from_seal_drop=None):
     """The five peoples whose seal was painted again show the same sign in the hologram and as the icon of the faction, and no other people's; and the
     player's own clan has its own sign, not the house of the game."""
     import ast
@@ -588,12 +610,16 @@ def t_one_people_one_sign(swap=None, patch=None):
     tree = ast.parse(read(os.path.join(mod, "bake_settlement_art.py")))
     value = {n.targets[0].id: n.value for n in tree.body if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name)}
     icons = {k.arg: k.value.value for k in value["ICONS"].keywords}
-    five = [k.arg for k in value["FROM_SEAL"].keywords if k.arg in icons]
+    from_seal = {k.arg: tuple(ast.literal_eval(e) for e in k.value.elts) for k in value["FROM_SEAL"].keywords if k.arg not in (from_seal_drop or ())}
+    five = [k for k in from_seal if k in icons]
+    bad = []
+    missing = [k for k in REPAINTED_SEALS if k not in five]
+    if missing:
+        bad.append("FROM_SEAL in bake_settlement_art.py is missing repainted peoples: %s" % ", ".join(missing))
     world = os.path.join(mod, "Textures", "World")
     if not os.path.exists(os.path.join(world, "JawaFactions")):
         return ["UNMEASURED: no picture on disk (a slim clone: scratch_clone.py shape . --media src/RimUtinni/UtinniPatches/Textures/World)"]
     sign = {k: np.asarray(Image.open(os.path.join(world, "RUT_Settlements", "Signs", k + ".png")).convert("RGBA"))[..., 3] > 60 for k in five}
-    bad = []
     patch = read(os.path.join(mod, "Patches", "UtinniClanIcon.xml")) if patch is None else patch
     if '/Defs/FactionDef[isPlayer="true"]/factionIconPath</xpath>' not in patch or "<factionIconPath>World/JawaFactions/UtinniClan</factionIconPath>" not in patch or not os.path.exists(
             os.path.join(world, "JawaFactions", "UtinniClan.png")):
@@ -604,6 +630,10 @@ def t_one_people_one_sign(swap=None, patch=None):
         far = {o: signs_apart(icon, sign[o]) for o in five}
         if min(far, key=far.get) != k or far[k] > 0.25:
             bad.append("the icon %s is not the sign of the seal of %s (%.2f unlike): run bake_settlement_art.py" % (icons[k], k, far[k]))
+        seal = seal_emblem(os.path.join(world, "RUT_Settlements", "Seals", (seal_swap or {}).get(k, k) + ".png"), from_seal[k])
+        far_seal = {o: signs_apart(seal, sign[o]) for o in five}
+        if min(far_seal, key=far_seal.get) != k or far_seal[k] > 0.25:
+            bad.append("the hologram sign of %s does not match its seal %s.png (%.2f unlike): run bake_settlement_art.py" % (k, k, far_seal[k]))
     return bad
 
 
@@ -766,6 +796,10 @@ def main():
             bad.append(("mutants", "t_one_people_one_sign stays green with no sign for the player's clan"))
         if not signs and not t_one_people_one_sign({"Junkers": "Empire"}):
             bad.append(("mutants", "t_one_people_one_sign stays green with the icon of another people"))
+        if not signs and not t_one_people_one_sign(seal_swap={"Junkers": "Empire"}):
+            bad.append(("mutants", "t_one_people_one_sign stays green when the seal disagrees with the hologram and icon"))
+        if not signs and not t_one_people_one_sign(from_seal_drop=("Deepwater",)):
+            bad.append(("mutants", "t_one_people_one_sign stays green when a repainted people is dropped from FROM_SEAL"))
     if not bad:
         for check, name, old, new in KERNEL_MUTANTS:
             if old not in f[name]:

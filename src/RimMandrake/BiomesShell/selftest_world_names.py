@@ -710,6 +710,37 @@ def t_switch_and_size_in_mod_settings(f):
     return bad
 
 
+def t_free_coastal_tile_keeps_its_element(f):
+    """A free coastal dry-land tile (in p.dry, not a sea) bordering both land and sea joins the land region, and a free coastal sea tile joins the sea region."""
+    import planet as P
+    mod = types.ModuleType("build_under_check")
+    mod.__file__ = B.__file__
+    exec(compile(f["build"], B.__file__, "exec"), mod.__dict__)
+    nb = {0: [1, 5], 1: [0, 2, 5], 2: [1, 3, 4], 3: [2, 4, 5], 4: [2, 3], 5: [0, 1, 3]}
+    vec = {t: (math.cos(0.1 * t), 0.0, math.sin(0.1 * t)) for t in nb}
+    geom = types.SimpleNamespace(vec=vec, neighbours=lambda t: nb[t], mean_tile_arc=1.0)
+    tiles = {
+        0: P.Tile(0, "RM_Rockland", elev=100.0),
+        1: P.Tile(1, "RM_Rockland", elev=100.0),
+        2: P.Tile(2, "RUT_Umbra", elev=100.0),
+        3: P.Tile(3, "RM_TheChill", elev=-100.0),
+        4: P.Tile(4, "RM_TheChill", elev=-100.0),
+        5: P.Tile(5, "RM_TheChill", elev=50.0),
+    }
+    p = P.Planet(tiles, geom=geom, dry=P.SEAS | {"RUT_Umbra"})
+    rows = [
+        {"name": "Land", "kind": "land", "tier": 1, "rule": "biome:Rockland", "why": "test land", "source": "new", "more": False},
+        {"name": "Sea", "kind": "sea", "tier": 1, "rule": "biome:TheChill & elev:<=-50", "why": "test sea", "source": "new", "more": False},
+    ]
+    got = mod.assign(mod.Land(p), rows)
+    bad = []
+    if got.get(2) != "Land":
+        bad.append("free coastal dry-land tile (RUT_Umbra in p.dry) was assigned to %r instead of 'Land'" % (got.get(2),))
+    if got.get(5) != "Sea":
+        bad.append("free coastal sea tile (RM_TheChill) was assigned to %r instead of 'Sea'" % (got.get(5),))
+    return bad
+
+
 def t_wired_and_shipped(f):
     """The patch is registered, both files are compiled, the shader is declared, and the composed mod carries the names and the letters."""
     bad = []
@@ -817,7 +848,7 @@ def main():
         stamped = [e for e in (json.loads(line) for line in fh if line.strip()) if "tiles" in e and "regions" in e]
     arc = p.geom.mean_tile_arc() if callable(p.geom.mean_tile_arc) else p.geom.mean_tile_arc
     f.update(names=read(os.path.join(NAMES, "names.xml")), letters=read(os.path.join(NAMES, "letters.xml")), regions=read(os.path.join(SPEC, "regions.csv")),
-             prove=read(PROVE), planet=({t: tuple(float(x) for x in p.geom.vec[t]) for t in p.tiles}, region, p.geom.neighbours), tile_arc=math.radians(arc), dump=p, labels=labels, region_names=region, list=stamped)
+             build=read(os.path.join(SPEC, "build.py")), prove=read(PROVE), planet=({t: tuple(float(x) for x in p.geom.vec[t]) for t in p.tiles}, region, p.geom.neighbours), tile_arc=math.radians(arc), dump=p, labels=labels, region_names=region, list=stamped)
     for name, path in (("shaderdef", os.path.join(SHADERS, "Defs", "ShaderDefs", "RM_WorldNames.xml")), ("frag", os.path.join(SHADERS, "Shaders", "RM_WorldNames.frag.glsl"))):
         f[name] = read(path) if os.path.exists(path) else ""
     with open(os.path.join(NAMES, "letters.dds"), "rb") as fh:
@@ -828,7 +859,7 @@ def main():
     bad = []
     on_kernel = (t_bow_runs_through_its_places, t_tops_to_the_north, t_laid_as_the_page_says, t_gone_from_orbit, t_small_names_wait, t_fades_at_the_edge_and_on_marks, t_steps_beside_a_sign)
     on_files = (t_the_names_are_the_plan, t_each_name_lies_on_its_land, t_no_name_lies_on_the_great_mount, t_letters_fit_their_land, t_every_letter_is_on_the_sheet, t_stamp_gives_each_tile_its_name,
-                t_the_game_asks_the_rules, t_the_cost_is_that_of_a_laying_frame, t_switch_and_size_in_mod_settings, t_wired_and_shipped)
+                t_free_coastal_tile_keeps_its_element, t_the_game_asks_the_rules, t_the_cost_is_that_of_a_laying_frame, t_switch_and_size_in_mod_settings, t_wired_and_shipped)
     planted = 0
     try:
         f["shipped"] = shipped(os.path.join(REPO, "src"), where)
@@ -925,6 +956,8 @@ def file_mutants(f):
         (t_switch_and_size_in_mod_settings, MOD, f[MOD].replace("public static bool worldNames = true;", "public static bool worldNames = false;")),
         (t_wired_and_shipped, LOOK, f[LOOK].replace("RM_WorldNames.Patch(harmony);", "")),
         (t_wired_and_shipped, "shipped", [n for n in f["shipped"] if n != "letters.dds"]),
+        (t_free_coastal_tile_keeps_its_element, "build", f["build"].replace("in P.SEAS", "in p.dry")),
+        (t_free_coastal_tile_keeps_its_element, "build", f["build"].replace("in P.SEAS", "not in P.SEAS")),
     ]
     return out
 
