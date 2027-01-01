@@ -57,8 +57,10 @@ def main():
             m=tidy(d>thr,60)&cut; m=nd.binary_dilation(m,iterations=grow)&cut; m=nd.binary_fill_holes(m); M[n]=(i,m)
         u=np.any([m for _,m in M.values()],0); ys,xs=np.nonzero(u); x0,x1,y0,y1=xs.min()-2,xs.max()+3,ys.min()-2,ys.max()+3; x0,y0=max(x0,0),max(y0,0); x1,y1=min(x1,N),min(y1,N)
         for n,(i,m) in M.items():
-            o=i.copy(); more=np.clip(b[...,3]-i[...,3],0,1)                     # where the face at rest stands out farther (profile, mouth open): the dark of the mouth covers it, or its lips would show in the gap
-            k=np.array([.045,.035,.055]) if part=='jaw' else b[...,:3]; s=i[...,3]+more; o[...,:3]=(i[...,:3]*i[...,3:]+k*more[...,None])/np.maximum(s,1e-4)[...,None]; o[...,3]=s*m; save(f'{F}/{part}_{n}_{v}.png',o[y0:y1,x0:x1])
+            o=i.copy(); more=np.clip(b[...,3]-i[...,3],0,1)                     # where the face at rest stands out farther (a profile with the mouth moved): the colours of the moved face next to it, blurred and carried out to that edge. Never black: black drew a beak before the lips.
+            w=nd.binary_erosion(i[...,3]>.95,iterations=3).astype(np.float32); g=lambda z:nd.gaussian_filter(z,9); k=np.dstack([g(i[...,c]*w) for c in range(3)])/np.maximum(g(w),1e-5)[...,None]
+            k*=(1-.55*np.clip(nd.distance_transform_edt(i[...,3]<.5)/16,0,1))[...,None] if n in('open','wide') else 1     # deep in the gap between two open lips it is dark
+            s=i[...,3]+more; o[...,:3]=(i[...,:3]*i[...,3:]+k*more[...,None])/np.maximum(s,1e-4)[...,None]; o[...,3]=s*m; save(f'{F}/{part}_{n}_{v}.png',o[y0:y1,x0:x1])
         out[part+'_'+v]=[round((x0+x1)/2/N,5),round((y0+y1)/2/N,5),round((x1-x0)/N,5),round((y1-y0)/N,5)]
     Y,X=np.mgrid[0:N,0:N]
     def px(p,v): x,y=proj(p,v); return (x/CAN+.5)*N,(.5-y/CAN)*N

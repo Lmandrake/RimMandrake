@@ -81,6 +81,14 @@ for side in ("South", "East", "North"):
         check(f"{ep.name}: not cut off at the edge of the picture", not (a[0].any() or a[-1].any() or a[:, 0].any() or a[:, -1].any()))
     else:
         check(f"{ep.name} is there", True)
+# where the living faces lie beside this mod (their own mod, not on main yet): a mouth moved in the profile drew a black beak before the lips (seen live 2027-01-01)
+for p in sorted((MOD.parent / "Faces/Textures/RM_Faces/People/Hutt").glob("jaw_*_east.png")):
+    from PIL import Image
+    import numpy as np
+    im = np.asarray(Image.open(p).convert("RGBA")).astype(int)
+    solid = [(y, np.nonzero(im[y, :, 3] > 250)[0]) for y in range(im.shape[0])]
+    black = sum(1 for y, x in solid if len(x) and im[y, x[-1], :3].max() < 24)
+    check(f"{p.name}: no black before the lips", black == 0, f"{black} rows of black")
 tree = ET.parse(MOD / "Patches/RSW_OneBody.xml").getroot()
 named = {el.text.split(".")[-1] for el in tree.iter() if (el.text or "").startswith("RimMandrake.StarWars.Races.")}
 check("every worker that the patch hangs on the tree is in the C#", named and all(re.search(rf"class {n}\b", src) for n in named), named)

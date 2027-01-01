@@ -26,8 +26,8 @@ EXT=f"""    <modExtensions>
         <dead>RimMandrakeSW/Hutt/HuttDead</dead>
         <dried>RimMandrakeSW/Hutt/HuttDried</dried>
         <eyes>RimMandrakeSW/Hutt/HuttEyes</eyes>
-        <portraitScale>0.74</portraitScale>
-        <portrait>(-0.06, 0, 0.03)</portrait>
+        <portraitScale>0.70</portraitScale>
+        <portrait>(0.07, 0, 0.03)</portrait>
         <wears><li>Belt</li></wears>
       </li>
     </modExtensions>
