@@ -1,0 +1,15 @@
+# Guardian only, a system unit: the files of an ssh login stay in memory (infrastructure/stevedesktop/ssh_ready/hold_files.py).
+# Install or repair: bash infrastructure/stevedesktop/ssh_ready/install.sh     Off: sudo systemctl disable --now rm-ssh-ready
+[Unit]
+Description=RimMandrake: hold the files of an ssh login in memory
+
+[Service]
+ExecStart=/usr/local/lib/rm-ssh-ready/hold_files.py
+Restart=always
+RestartSec=30
+LimitMEMLOCK=infinity
+# budget: danger=a fault in the file list locks the memory of the machine; longest=116 MB held (2026-12-31)
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target

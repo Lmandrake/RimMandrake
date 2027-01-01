@@ -1,0 +1,5 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_home_path.py",
+  "seconds": 8,
+  "_why": "every ssh between Archmagi's Linux and Guardian's Linux runs this helper"
+}

@@ -10,7 +10,9 @@ installed (ops_clocks.units_problems; arm `units`, item LIVE_RESTORE_UNITS; read
 that landed within two rm-deploy-update periods waits for that installer, listed under `waiting`), (6) that every
 stdio server of .mcp.json starts on Archmagi and Guardian (mcp_start_check.py; arm `mcp_servers`, reading
 ops_watch/mcp_servers.json), (7) that the fleet windows began to open within 2 minutes of the last logon on Archmagi
-(fleet_start_check.py; arm `fleet_start`, reading ops_watch/fleet_start.json).
+(fleet_start_check.py; arm `fleet_start`, reading ops_watch/fleet_start.json), (8) that ssh between the Linux sides of
+Archmagi and Guardian takes the home network, not Tailscale's relay (home_path.py; arm `home_path`, reading
+ops_watch/home_path.json; red after an hour by the relay).
 
 On failure it reopens the SAME item (`rimflow live --result broken`), filing LIVE_RESTORE_<NAME> first if the promise
 has no item. One outage files one ticket (hosts_of; page design/specs/2026-11-19-one-fault-one-ticket/boundary.md): one
@@ -739,8 +741,9 @@ def sweep(now, filer, items, baseline, arms, checker=real_check, sees=True, push
     return report
 
 
-# a ticket, not a critical phone alert: runs go on without the source search, and he sees for himself that no window opened
-QUIET_ARMS = ("mcp_servers", "fleet_start")
+# a ticket, not a critical phone alert: runs go on without the source search, he sees for himself that no window opened,
+# and by the relay ssh is slow, not dead
+QUIET_ARMS = ("mcp_servers", "fleet_start", "home_path")
 
 
 def phone_worthy(row):
@@ -921,6 +924,8 @@ def main(argv=None):
     arms.update(mcp_start_check.arm())
     import fleet_start_check
     arms.update(fleet_start_check.arm())
+    import home_path
+    arms.update(home_path.arm())
     report = sweep(time.time(), live_filer if a.file_alarms else None, read_items(), load_baseline(),
                    arms, sees=live_line.can_see(),
                    pusher=real_pusher() if a.file_alarms else None, retired=load_retired())

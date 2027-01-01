@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-31-home-path/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_home_path.py"
+}

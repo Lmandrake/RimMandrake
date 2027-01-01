@@ -583,10 +583,8 @@ The Conductor log gets a `GUARDIAN` line from `steve_reading.py` on Archmagi aft
 
 - **First tell a slow path from a dead Linux.** The line says which: a Linux that answers a Tailscale ping runs. On 2026-12-30,
   19:38 to 19:50 PST, the Linux was called silent while its own timers ran and Archmagi's control snapshot reached it over ssh at
-  19:41, 19:42, 19:43 and 19:45. WSL to WSL goes through Tailscale's relay in Los Angeles (`tailscale ping stevedesktop-wsl` says
-  `via DERP(lax)`, 42 to 1544 ms), although the two Windows hosts reach each other directly on the home network (1 to 4 ms).
-  Measured at 20:06 PST: 10 MB took 94 s by the relay, and 2.3 s through Guardian's Windows
-  (`ssh -o ProxyCommand='ssh -W %h:22 stevedesktop' mandrake@100.115.10.14`).
+  19:41, 19:42, 19:43 and 19:45. The causes were the relay and the hard disk; both are in the next section. When ssh hangs again, run
+  the check there first.
 - **What it was on 2026-12-22.** The run TheRot rewrote its `mod/TheRot/validation.py` at 15:03:38 PST. The file ran every
   selftest when it was imported, and two of those selftests import it. By 15:07 there were 1036 `dotnet run` lines and a load of
   2280. The kernel log shows the memory of the processes: 5 GB at 13:32, 24 GB at 15:05:15, 57 GB at 15:10. At 15:21 no swap was
@@ -598,6 +596,28 @@ The Conductor log gets a `GUARDIAN` line from `steve_reading.py` on Archmagi aft
   still answers: `systemd-cgtop --user -m`. The memory of each run, minute by minute: `~/.local/state/rm-memwatch/samples.jsonl`.
 - **After a restart.** `sudo journalctl -k -b -1` is the kernel log of the dead boot. Without `sudo` the journal
   hides the kernel's lines and looks clean.
+
+## The ssh between the two Linux sides takes the home network (2026-12-31)
+
+Page: `design/specs/2026-12-31-home-path/boundary.md`. Program: `src/RimMandrake/Utils/home_path.py`.
+
+- **What it is.** `ssh stevedesktop-wsl` on Archmagi and `ssh archmagi-wsl` on Guardian start `~/.local/bin/rm-home-path`, which
+  dials through this machine's own Windows (`tailscale.exe nc`). Windows reaches the far Linux directly on the home network; the two
+  Linux sides reach each other only by Tailscale's relay in Los Angeles. When the home way gives no greeting in 1.5 s, the relay starts
+  beside it. The first way to greet wins. The programs scp, rsync and git take the same way. Nothing listens, no port is open, no key is new.
+- **Measured on 2026-12-31.** 10 MB by the home way: 0.3 s to Guardian, 0.3 to 1.3 s to Archmagi; by the relay 4.5 to 6 s that evening,
+  and 94 s the day before. 30 connections at once, 6 times each way: 360 of 360 answered, the slowest in 2.5 s.
+- **Is it in force?** `python3 src/RimMandrake/Utils/home_path.py check`. rm-deadman runs the same check every 15 minutes (arm
+  `home_path`, reading `D:\ClaudeWork\rimmandrake\ops_watch\home_path.json`), and files LIVE_RESTORE_HOME_PATH after an hour by the relay.
+- **One connection by the relay only:** `RM_HOME_PATH=off ssh stevedesktop-wsl ...`. **Which way did it take?** `RM_HOME_PATH_SAY=1 ssh ...`.
+- **Install, repair, or after a change of `home_path.py`:** `python3 src/RimMandrake/Utils/home_path.py install --apply` on each machine.
+  The install tries the new way in a second connection before it replaces `~/.ssh/config`. **Back out:** `home_path.py remove`.
+- **When the home way does not answer,** ask each Windows: `tailscale.exe ping stevedesktop-wsl` on Archmagi,
+  `tailscale.exe ping archmagi-wsl` on Guardian. `via DERP` says that Windows itself has lost the home network.
+- **The second cause of the timeouts: the hard disk.** Guardian's Linux has its programs and its swap on the hard disk. Under memory
+  pressure the files of `tailscaled` and `bash` left memory, and a login waited up to 34 s for the disk (`/proc/pressure/io` full 85%).
+  `infrastructure/stevedesktop/ssh_ready/install.sh` keeps them in memory: `rm-ssh-ready.service` locks about 115 MB of files, and
+  `tailscaled` has 300 MB that the kernel does not take. Both stand after a restart of Linux. A rebuilt Guardian needs that script again.
 
 ## The ASUS Sonic Studio audio driver is OFF for good (2026-11-21)
 

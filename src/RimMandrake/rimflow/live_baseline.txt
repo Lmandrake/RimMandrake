@@ -13,6 +13,8 @@ unit=rm-memwatch.timer reading=/home/mandrake/.local/state/rm-memwatch/fleet_win
 # record is written only by a pass that could read
 unit=rm-metronome.timer reading=/mnt/d/ClaudeWork/rimmandrake/dispatcher/upkeep/host_memory.json max_age=2h host=archmagi
 unit=rm-metronome.timer reading=/mnt/d/ClaudeWork/rimmandrake/dispatcher/upkeep/review_pages/reading.json max_age=2h host=archmagi
+# ssh between the two Linux sides takes the home network (design/specs/2026-12-31-home-path/boundary.md): written by each sweep
+unit=rm-deadman.timer reading=/mnt/d/ClaudeWork/rimmandrake/ops_watch/home_path.json max_age=2h host=archmagi
 unit=rm-mirror.timer max_age=2h
 unit=rm-objstore.timer max_age=3h
 unit=rm-scratch-reap.timer reading=/home/mandrake/.local/state/rm-scratch-reap/last_run.json max_age=3h

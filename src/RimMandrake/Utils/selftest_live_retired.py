@@ -72,7 +72,7 @@ def sweep_entry(retired_path=None):
         if retired_path:
             DM.RETIRED_FILE = Path(retired_path)
         with patch.multiple(DM, retired_loops_arm=dict, units_arm=dict), patch("mcp_start_check.arm", dict), \
-                patch("fleet_start_check.arm", dict):
+                patch("fleet_start_check.arm", dict), patch("home_path.arm", dict):
             rc = DM.main(["run"])
     finally:
         (DM.promises, DM.read_items, DM.load_baseline, DM.stamps, DM.arm_faults, live_line.can_see,
