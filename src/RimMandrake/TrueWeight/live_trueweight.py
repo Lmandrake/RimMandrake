@@ -240,11 +240,15 @@ def send(g, advance):
 def crafts(g):
     n = 0
     for line in g.ask("Shuttles").split("\n"):
-        m = re.match(r"(\S+) (air|orbital) hold (\S+) room (\S+)(?: full (\S+) kg (\S+)(?: checkFull (True|False) checkOver (True|False))?(?: launchFull (True|False) launchOver (True|False))?)?", line)
+        m = re.match(r"(\S+) (air|orbital|none) hold (\S+) room (\S+)(?: full (\S+) kg (\S+)(?: checkFull (True|False) checkOver (True|False))?(?: launchFull (True|False) launchOver (True|False))?)?", line)
         check("shuttle line " + line, bool(m), "not read")
         if not m:
             continue
         n += 1
+        if m[2] == "none":              # scrap: no law for it, so the hold that its own mod gave stands
+            check(f"{m[1]} keeps its own hold", float(m[3]) not in (20000, 100000) and float(m[4]) == 0, line)
+            print("  " + line)
+            continue
         near("hold of " + m[1], float(m[3]), 100000 if m[2] == "orbital" else 20000)
         near("room of " + m[1], float(m[4]), 200 if m[2] == "orbital" else 0)
         if m[5]:

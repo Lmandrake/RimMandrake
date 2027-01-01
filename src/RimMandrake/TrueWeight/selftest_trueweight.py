@@ -71,7 +71,9 @@ def t_an_orbital_hold_counts_places():
 BRIDGE = r"""
 import sys
 mode, method, args = sys.argv[1], sys.argv[-2], sys.argv[-1]
-if method != "Masses":
+if method == "Shuttles":
+    print("Shuttle orbital hold 100000 room 200\nPassengerShuttle air hold 20000 room 0\nSpaceports_ShuttleInert none hold %s room 0" % mode)
+elif method != "Masses":
     print("0 errors")
 elif args.split()[0] == "0":
     print("defName\tstuff\n" + "\n".join("Thing%d\t" % i for i in range(399)))
@@ -112,10 +114,21 @@ def test_live_send_without_advance_is_refused():
         assert p.returncode == 2 and "--advance" in p.stderr and "PASS" not in p.stdout, f"exit {p.returncode}: {p.stdout!r}"
 
 
+def test_live_a_scrap_shuttle_keeps_its_own_hold():
+    """A craft of the kind "none" is scrap: the mod leaves its hold alone, and the live test reads its line."""
+    with tempfile.TemporaryDirectory() as folder:
+        for hold, good in (("1000", True), ("20000", False), ("100000", False)):
+            live_trueweight.faults.clear()
+            live_trueweight.crafts(live_trueweight.Game(bridge(folder, hold)))
+            assert (not live_trueweight.faults) == good, f"a scrap shuttle with a hold of {hold}: {live_trueweight.faults}"
+        live_trueweight.faults.clear()
+
+
 def main():
     bad = 0
     for t in (t_a_thing_weighs_what_went_into_it, t_a_designed_thing_costs_and_weighs_what_its_size_says, t_a_beast_is_as_strong_as_its_body, t_the_team_sets_what_a_wagon_moves, t_an_orbital_hold_counts_places,
-              test_live_a_bad_page_of_masses_is_could_not_look, test_live_send_without_advance_is_refused):
+              test_live_a_bad_page_of_masses_is_could_not_look, test_live_send_without_advance_is_refused,
+              test_live_a_scrap_shuttle_keeps_its_own_hold):
         try:
             t()
             print("ok  ", t.__name__)
