@@ -879,6 +879,17 @@
    }
   },
   {
+   "statement": "A Jawa and a person of another people never have a child. The Jawas are a people apart, and the clan grows by its own eggs. (Card of 2026-12-31) [HISWORDS:4517]",
+   "sources": {
+    "HISWORDS:4517": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_013a92FNx9tGMqNpcUyACv7D#3\", \"at\": \"2027-01-01T05:33:44Z\", \"kind\": \"card\", \"words\": \"There is no such child (Recommended)\", \"question\": \"JAWA PEOPLE gives each Jawa the robe, the hood and two glowing eyes. Your Jawas lay eggs, and the clan grows by hatching. Today a child of a Jawa and a person of another people does not count as a Jawa: no robe, no hood, no glowing eyes. What should such a child be?\", \"picked\": [[\"There is no such child (Recommended)\", \"Keeps the Jawas a people apart. You get: a clear rule that fits the eggs, and no odd half-Jawas to draw. You pay: a mixed couple stays childless, and we must build that block. Why this one: it fits how you described the clan.\"]], \"options\": [[\"There is no such child (Recommended)\", \"Keeps the Jawas a people apart. You get: a clear rule that fits the eggs, and no odd half-Jawas to draw. You pay: a mixed couple stays childless, and we must build that block. Why this one: it fits how you described the clan.\"], [\"It is a Jawa\", \"The clan claims its own. You get: robe, hood and eyes, and the clan grows through mixed couples too. You pay: Jawa looks win over every other people, and the other parent leaves no trace.\"], [\"It is the other people\", \"Leaves it as built. You get: no work, and the child looks like the other parent's people. You pay: a child raised in the clan never wears the hood, which may feel wrong in play.\"], [\"Other body, Jawa clothes\", \"Belonging by upbringing. You get: a taller child in robe and hood who counts as clan, a nice story. You pay: the most work, because the robe must be drawn to fit other bodies.\"]], \"subjects\": [\"jawa_clan\"], \"about\": \"a child of a Jawa and another people\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The faith is The Salvation. The Jawa tribes share it. [RULED:15] [FAITH:1739]",
    "sources": {
     "RULED:15": {

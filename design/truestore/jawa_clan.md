@@ -48,6 +48,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - Many strange, gross little creatures live underfoot as pets. No creature becomes a source of endless meat or wealth. [CLAN:58-59]
 - In a raid Jawas can hide under tables, in closets and in piles. The raiders first fill their bags; then the greedy or angry ones search. (his card of 2026-12-25) [HISWORDS:4265]
 - The clan's walking eye is the ikee, bonded to Yeku. More can be found in the wild. [CAMPAIGN:78-79]
+- A Jawa and a person of another people never have a child. The Jawas are a people apart, and the clan grows by its own eggs. (Card of 2026-12-31) [HISWORDS:4517]
 
 ## The faith
 
