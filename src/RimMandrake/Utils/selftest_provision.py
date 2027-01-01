@@ -133,13 +133,18 @@ def t_provisioned_by_default():
     want = {P.MEAL: 42, P.WATER: 105}
     have = P.on_map(g.call, [P.MEAL, P.WATER])
     check("green_holds_seven_days_of_meals_and_water", have[P.MEAL] >= want[P.MEAL] and have[P.WATER] >= want[P.WATER], "have %s, want %s" % (have, want))
-    check("green_every_need_full", all(v == 1.0 for p in g.pawns for k, v in p["needs"].items() if k in P.TOP_UP), g.pawns)
+    check("green_every_need_full", all(p["needs"][k] == 1.0 for p in g.pawns for k in ("Food", P.THIRST, "Rest", "Joy")), g.pawns)
     check("the_scenes_own_needs_untouched", all(p["needs"]["Mood"] == 0.5 for p in g.pawns), g.pawns)
 
 
 def t_placed_where_a_pawn_can_take_it():
+    probe = Game()
+    P.provide(probe.call)
+    # a plant and an item on two cells the tool takes when they are empty: only the occupancy rule keeps stacks off them
+    plant, item = [(t["x"], t["z"]) for t in probe.spawned()][:2]
     g = Game()
-    g.things.append({"id": "Item1", "def": "Steel", "x": 20, "z": 21, "stackCount": 10, "kind": "item"})
+    next(t for t in g.things if t["id"] == "Plant1").update(x=plant[0], z=plant[1])
+    g.things.append({"id": "Item1", "def": "Steel", "x": item[0], "z": item[1], "stackCount": 10, "kind": "item"})
     P.provide(g.call)
     cells = [(t["x"], t["z"]) for t in g.spawned()]
     check("stacks_were_placed", bool(cells), cells)
@@ -147,8 +152,8 @@ def t_placed_where_a_pawn_can_take_it():
     check("no_stack_on_water", all(not P.BLOCKING_TERRAIN.search(g.terrain[c]) for c in cells), cells)
     blocked = {(t["x"] + dx, t["z"] + dz) for t in g.things if t["kind"] == "building" for dx in (-1, 0, 1) for dz in (-1, 0, 1)}
     check("no_stack_in_or_beside_a_building", not (set(cells) & blocked), sorted(set(cells) & blocked))
-    check("no_stack_on_a_plant", (19, 20) not in cells, cells)
-    check("no_stack_on_an_item", (20, 21) not in cells, cells)
+    check("no_stack_on_a_plant", plant not in cells, [plant, cells])
+    check("no_stack_on_an_item", item not in cells, [item, cells])
     sent = [kw for t, kw in g.log if t == "jawa/spawn_batch"]
     check("the_bottles_name_their_material", sent and all(kw.get("stuff") == P.BOTTLE_STUFF for kw in sent), sent)
     check("stacks_within_the_stack_limit", all(t["stackCount"] <= P.STACK[t["def"]] for t in g.spawned()), g.spawned())
@@ -167,7 +172,7 @@ def t_a_staged_row_stays_clear():
     g.pawns = [{"id": "Row%d_%d" % (r, i), "x": 32 + 4 * i, "z": 40 + 7 * r, "needs": dict(need)} for r in range(4) for i in range(10)]
     rep = P.provide(g.call)
     cells = [(t["x"], t["z"]) for t in g.spawned()]
-    near = [c for c in cells if any(abs(c[0] - p["x"]) <= P.APART and abs(c[1] - p["z"]) <= P.APART for p in g.pawns)]
+    near = [c for c in cells if any(abs(c[0] - p["x"]) <= 4 and abs(c[1] - p["z"]) <= 4 for p in g.pawns)]
     check("a_staged_row_is_provisioned", rep["state"] == P.PROVISIONED and len(cells) > 80, rep)
     check("no_stack_on_or_between_the_people_of_a_row", not near, near[:8])
     far = max(min(max(abs(c[0] - p["x"]), abs(c[1] - p["z"])) for p in g.pawns) for c in cells) if cells else None
