@@ -155,7 +155,7 @@ def _shift(tier, shift):
     to = max(0, min(2, rank + shift))
     if to == rank:
         return tier
-    return "Scrap" if to == 0 else "Sealed" if to == 2 else ("Hull" if rank == 0 else tier)
+    return "Scrap" if to == 0 else "Sealed" if to == 2 else "Hull"
 
 
 def _families(bad):
