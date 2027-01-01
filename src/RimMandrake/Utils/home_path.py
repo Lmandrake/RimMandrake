@@ -395,21 +395,24 @@ def arm(runner=subprocess.run, here=None, now=None):
 
 
 def main(argv):
-    cmd = argv[0] if argv else ""
-    if cmd == "connect" and len(argv) == 3:
+    if argv[:1] == ["connect"] and len(argv) == 3:       # each ssh comes here: no argparse, which costs its import
         return connect(argv[1], int(argv[2]))
-    if cmd == "install":
-        return install("--apply" in argv)
-    if cmd == "remove":
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("install", help="this machine; a plan unless --apply").add_argument("--apply", action="store_true")
+    sub.add_parser("remove", help="take the block out of ~/.ssh/config")
+    sub.add_parser("check", help="read both directions now")
+    a = ap.parse_args(argv)
+    if a.cmd == "install":
+        return install(a.apply)
+    if a.cmd == "remove":
         return remove()
-    if cmd == "check":
-        ways = read_ways()
-        for d, w in ways.items():
-            print("%s: %s" % (d, w))
-        return 1 if any(w.startswith(("relay", "fault")) for w in ways.values()) else 3 if any(
-            w.startswith("UNREAD") for w in ways.values()) else 0
-    print(__doc__, file=sys.stderr)
-    return 2
+    ways = read_ways()
+    for d, w in ways.items():
+        print("%s: %s" % (d, w))
+    return 1 if any(w.startswith(("relay", "fault")) for w in ways.values()) else 3 if any(
+        w.startswith("UNREAD") for w in ways.values()) else 0
 
 
 if __name__ == "__main__":

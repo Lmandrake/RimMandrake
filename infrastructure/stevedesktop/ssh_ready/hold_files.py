@@ -5,6 +5,7 @@ Guardian's Linux has its programs and its swap on the hard disk. Under load, mem
 `tailscaled` from memory, and the next login waits for the disk: 34 s on 2026-12-31, with the disk pressure at 85%.
 Page: design/specs/2026-12-31-home-path/boundary.md. Run by rm-ssh-ready.service as root; `--list` prints the files and ends.
 """
+import argparse
 import ctypes
 import glob
 import mmap
@@ -93,7 +94,9 @@ def refresh(held, libc, paths):
 
 
 def main():
-    if "--list" in sys.argv:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--list", action="store_true", help="print the files and hold none")
+    if ap.parse_args().list:
         print("\n".join(files()))
         return
     libc, held = the_libc(), {}
