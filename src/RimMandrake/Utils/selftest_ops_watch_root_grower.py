@@ -208,6 +208,44 @@ saw2.mkdir()
 gs = ticks(saw2, [750.1, 704.4, 750.0, 708.6, 705.0])
 check("the same dip, still down a tick later, holds 41.4", gs[-1]["held_fall_gb"] == 41.4, gs[-1])
 
+# The two halves agree on growth_captures.jsonl: tick 1's big writer exits before tick 2, so tick 2's held-fall
+# capture overwrites growth_capture.json with only a smaller bystander; ops_watch still names tick 1's hog first.
+proc_held = TMP / "proc_held"
+
+
+def put_proc(root, pid_num, start, unit, cmd, write_bytes):
+    p = root / str(pid_num)
+    p.mkdir(parents=True, exist_ok=True)
+    (p / "stat").write_text("%d (proc) S %s %d 0 0\n" % (pid_num, " ".join(["0"] * 18), start))
+    (p / "cgroup").write_text("0::/user.slice/user@1000.service/app.slice/%s\n" % unit)
+    (p / "cmdline").write_text(cmd)
+    (p / "io").write_text("write_bytes: %d\n" % write_bytes)
+
+
+sd_held = TMP / "real_tick_held"
+sd_held.mkdir()
+(sd_held / "runs.jsonl").write_text("")
+os.environ["DISK_GROWER_PROC"] = str(proc_held)
+put_proc(proc_held, 5555, 777, "clone.scope", "git\0checkout\0main\0", 1000)
+put_proc(proc_held, 6666, 888, "bystander.scope", "python3\0small_work.py\0", 1000)
+DG.tick(sd_held, 600.0, 210.0, now=now - 1200)
+put_proc(proc_held, 5555, 777, "clone.scope", "git\0checkout\0main\0", 1000 + 54 * 10 ** 9)
+put_proc(proc_held, 6666, 888, "bystander.scope", "python3\0small_work.py\0", 1000 + 1 * 10 ** 9)
+g1 = DG.tick(sd_held, 546.0, 210.0, now=now - 600)
+shutil.rmtree(proc_held / "5555")
+put_proc(proc_held, 6666, 888, "bystander.scope", "python3\0small_work.py\0", 1000 + 16 * 10 ** 9)
+g2 = DG.tick(sd_held, 531.0, 210.0, now=now)
+latest_pids = [w["pid"] for w in json.loads((sd_held / "growth_capture.json").read_text())["writers"]]
+check("real tick 2 overwrote growth_capture.json with only the bystander", g1["captured"] and g2["captured"]
+      and latest_pids == [6666], (g1, g2, latest_pids))
+k, al = cli_pass(sd_held)
+pt = OW.root_growth(sd_held, time.time(), RULES)[HOT]["x"]
+got = [(w["pid"], w["gb"]) for w in pt["writers"]]
+check("real disk_grower ticks carry tick 1's departed hog through growth_captures.jsonl to ops_watch",
+      k[HOT]["v"] == 1 and got == [(5555, 54.0), (6666, 15.0)] and pt["cause"].startswith("pid 5555 ")
+      and "5555" in json.dumps(alarm(al, HOT)) and "clone.scope" in json.dumps(alarm(al, HOT)),
+      (got, pt["cause"][:200], alarm(al, HOT)))
+
 # A planted row: held_fall_gb rules the class when present; a broken one is blind, never sane.
 k, al = cli_pass(plant("held_quiet", [row(45.7) | {"held_fall_gb": 0.0}]))
 check("a big fall that did not hold reads its held 0, sane", k[KEY]["v"] == 0.0 and k[HOT]["v"] == 0 and not alarm(al, HOT), k[KEY])
