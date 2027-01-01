@@ -161,6 +161,15 @@ def open_window(g, name, have):
                 "history": "History"}[name])
 
 
+def not_open(g, name, why):
+    """-> why the window `name` is not open, or None; `why` is what open_window answered. The map wants no window."""
+    if why is None and name in WANTED:
+        open_ = g.windows()
+        if not any(WANTED[name] in w for w in open_):
+            why = "no %s among the open windows %s" % (WANTED[name], open_)
+    return why
+
+
 def open_trade(g, have):
     cx, cz = have["centre"]
     r = g.call("jawa/spawn_pawn", kindDef="Villager", x=cx + 6, z=cz, faction="OutlanderCivil", count=1)
@@ -251,16 +260,21 @@ def main():
             g.close_all()
             why = open_window(g, n, have)
             time.sleep(0.3)
-            open_ = g.windows()
-            if why is None and not any(WANTED.get(n, "") in w for w in open_):
-                why = "no %s among the open windows %s" % (WANTED[n], open_)
+            why = not_open(g, n, why)
             g.shot(n)
             row(n, "UNMEASURED" if why else "PASS", **({"cause": why} if why else {}))
         if a.frames:
             for where in ("map", "research"):
                 g.close_all()
-                open_window(g, where, have)
-                for what, got in zip(("frame_time_", "processor_time_of_a_frame_"), frames(g)):
+                why = open_window(g, where, have)
+                time.sleep(0.3)
+                why = not_open(g, where, why)
+                kinds = ("frame_time_", "processor_time_of_a_frame_")
+                if why:      # a time of the bare map must not pass as the time of this window
+                    for what in kinds:
+                        row(what + where, "UNMEASURED", cause=why)
+                    continue
+                for what, got in zip(kinds, frames(g)):
                     pairs = sorted(x - y for x, y in zip(got["on"], got["off"]))      # neighbours in time: the machine's drift falls out
                     row(what + where, "PASS", on_ms=round(statistics.median(got["on"]), 2), off_ms=round(statistics.median(got["off"]), 2),
                         more_ms_median_of_pairs=round(statistics.median(pairs), 2),

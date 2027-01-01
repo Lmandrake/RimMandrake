@@ -200,8 +200,121 @@ def main():
           before == ["PASS", "PASS", "FAIL"] and changed == 1 and after == ["PASS", "PASS", "PASS"],
           (before, changed, after))
     _test_prove_skin_live()
+    _test_window_prefix_row()
+    _test_prove_skin_windows()
     print("%s: %d failure(s)" % ("FAIL" if FAILS else "OK", len(FAILS)))
     return 1 if FAILS else 0
+
+
+def _run_window_prefix(open_ok=True, draws=True):
+    """The live chain's window row on a mock game whose counters already stand above 0: earlier windows were drawn."""
+    spec = importlib.util.spec_from_file_location("ms_v_live", os.path.join(HERE, "validation.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+
+    class Game(MockGame):
+        TOOLS = MockGame.TOOLS + ["jawa/static_call", "rimworld/open_window_by_type", "rimworld/close_window"]
+        drawn = framed = 5
+
+        def handle(self, tool, params):
+            if tool == "rimworld/open_window_by_type":
+                if open_ok and draws:
+                    self.drawn += 10
+                    self.framed += 10
+                return {"success": open_ok}
+            if tool == "rimworld/close_window":
+                return {"success": True}
+            if tool == "jawa/static_call":
+                self.drawn += 1        # a small window of another kind is drawn with the thin line all the time
+                return {"result": "source=MenuShell problem=none fields=15 skipped=0 now_skin=15 patched=27 patch_failures=0 "
+                                  "frame=128x128 mixed=28 unmixed=0 off_own=15 off_active=False on_skin=15 on_active=True "
+                                  "windows_drawn=%d framed=%d" % (self.drawn, self.framed)}
+            return super().handle(tool, params)
+
+    suite = Suite("MSLive")
+    suite.chain("skin_reach_live")([f for n, f in m.suite.chains if n == "skin_reach_live"][0])
+    with FastSession(transport=MockTransport(Game()), strict=False) as s:
+        res = runner.run_suite(suite, s, anchor=None, mod=None)
+    return [c["verdict"] for ch in res["chains"] for c in ch["components"] if c["name"] == "the_window_prefix_draws_a_window"][0]
+
+
+def _test_window_prefix_row():
+    got = _run_window_prefix()
+    check("the window row passes when the options open and get the frame", got == "PASS", got)
+    got = _run_window_prefix(open_ok=False)
+    check("the window row does not pass when the options did not open", got == "UNMEASURED", got)
+    got = _run_window_prefix(draws=False)
+    check("the window row fails when the open window gets no ground, though earlier windows were counted", got == "FAIL", got)
+
+
+def _run_prove_skin_windows(argv, windows=(), open_ok=True):
+    """Run prove_skin_windows.main() against a mock RimBridge -> (exit code or the error, rows, windows timed).
+    `windows`: what stands on the window stack after a window is opened."""
+    import types
+    spec = importlib.util.spec_from_file_location("prove_skin_windows_test", os.path.join(HERE, "prove_skin_windows.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    class FakeRimBridge:
+        def __init__(self, **kw):
+            pass
+
+        def connect(self):
+            pass
+
+        def call(self, tool, params):
+            if tool == "jawa/window_list_close" and params.get("action") == "list":
+                return {"success": True, "windows": [{"type": w} for w in windows]}
+            if tool == "jawa/static_call":
+                return {"success": True, "result": "1"}
+            if tool == "rimworld/open_main_tab":
+                return {"success": open_ok}
+            if tool == "rimworld/list_colonists":
+                return {"success": True, "colonists": [{"pawnId": str(i)} for i in range(6)]}
+            return {"success": True}
+
+    timed = []
+
+    def fake_frames(_g):
+        timed.append(1)
+        return {"on": [2.0] * 4, "off": [1.0] * 4}, {"on": [2.0] * 4, "off": [1.0] * 4}
+
+    fake_rb = types.ModuleType("rimbridge_client")
+    fake_rb.resolve_endpoint = lambda: ("127.0.0.1", 0, "tok")
+    fake_rb.RimBridge = FakeRimBridge
+    old_rb, old_argv, old_sleep = sys.modules.get("rimbridge_client"), sys.argv, mod.time.sleep
+    sys.modules["rimbridge_client"] = fake_rb
+    sys.argv = ["prove_skin_windows.py", "--tag", "t"] + argv
+    mod.time.sleep = lambda _s: None
+    mod.frames = fake_frames
+    try:
+        try:
+            rc = mod.main()
+        except Exception as e:      # noqa: BLE001  a crash of the script is a red check, not a crash of the selftest
+            rc = "%s: %s" % (type(e).__name__, e)
+        return rc, dict(mod.ROWS), len(timed)
+    finally:
+        mod.time.sleep = old_sleep
+        sys.argv = old_argv
+        if old_rb is None:
+            sys.modules.pop("rimbridge_client", None)
+        else:
+            sys.modules["rimbridge_client"] = old_rb
+
+
+def _test_prove_skin_windows():
+    rc, rows, _n = _run_prove_skin_windows(["--only", "map,research"], windows=())
+    check("prove_skin_windows takes the map with an empty window stack and goes on to the next window",
+          rc == 3 and rows == {"map": "PASS", "research": "UNMEASURED"}, (rc, rows))
+    research = ("frame_time_research", "processor_time_of_a_frame_research")
+    tab = ("RimWorld.MainTabWindow_Research",)
+    rc, rows, n = _run_prove_skin_windows(["--frames"], windows=tab)
+    check("prove_skin_windows times the map and the open research tab",
+          rc == 0 and n == 2 and [rows.get(r) for r in research] == ["PASS", "PASS"], (rc, rows, n))
+    for what, kw in (("the open call fails", {"windows": tab, "open_ok": False}), ("the tab is not on the stack", {"windows": ()})):
+        rc, rows, n = _run_prove_skin_windows(["--frames"], **kw)
+        check("prove_skin_windows does not time the bare map as research when " + what,
+              rc == 3 and n == 1 and [rows.get(r) for r in research] == ["UNMEASURED", "UNMEASURED"], (rc, rows, n))
 
 
 def _run_prove_skin_live(**faults):

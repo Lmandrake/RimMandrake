@@ -245,11 +245,20 @@ def skin_reach_live(t):
             if kv.get("unmixed") != "0" or int(kv.get("mixed") or 0) < 1:
                 raise ExpectationFailed("a picture of the skin was not mixed with its glow: %s" % text[:300])
     with t.component("the_window_prefix_draws_a_window", beyond_toggle=True):
-        t.bridge_call("rimworld/open_window_by_type", windowType="RimWorld.Dialog_Options")
-        kv, text = _skin_kv(t, "read")
-        t.bridge_call("rimworld/close_window", windowType="RimWorld.Dialog_Options")
-        if kv and int(kv.get("windows_drawn", "0")) < 1:
-            raise ExpectationFailed("a window is open and the reach drew none: %s" % text[:300])
+        # The counters run since the game started, so only a rise is this window's. `framed`, not `windows_drawn`: the
+        # options get the thick frame, while small windows that stand open raise windows_drawn at each frame.
+        before, _text = _skin_kv(t, "read")
+        if before:
+            r = t.bridge_call("rimworld/open_window_by_type", windowType="RimWorld.Dialog_Options")
+            if t._guard():
+                if not (isinstance(r, dict) and r.get("success")):
+                    raise ExpectationFailed("UNMEASURED: Dialog_Options did not open: %s" % str(r)[:200])
+                import time as _time
+                _time.sleep(1.0)      # the engine draws the new window in a later frame
+                kv, text = _skin_kv(t, "read")
+                t.bridge_call("rimworld/close_window", windowType="RimWorld.Dialog_Options")
+                if kv and int(kv.get("framed", "0")) <= int(before.get("framed", "0")):
+                    raise ExpectationFailed("the options are open and the reach framed no window: %s" % text[:300])
     with t.component("skinEnabled_off_gives_the_games_own_values_back", toggle="skinEnabled"):
         kv, text = _skin_kv(t, "toggle")
         if kv:
