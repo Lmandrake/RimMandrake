@@ -85,7 +85,10 @@ namespace JawaBench.BridgeTools
                 Stops = C.Stops(new[] { S(board) }.Concat(numbers.Select(k => S("S" + k + " n" + k))).ToList()) };
             var tour = C.Tour(new[] { Leg(7, "orange"), Leg(1, "GRAFFITI 0.3.9: THIS WALK, answer", 4, 5), Leg(0, "JAWA PEOPLE 1.3.8: THIS WALK", 1, 2, 3), Leg(3, "KEPT: THIS WALK", 6) });
             string Way(C.Way w) => w == null ? "none" : w.Leg.MapId + ":" + w.Stop.Short + " '" + w.Text + "'";
-            U("tour_maps_go_by_their_lowest_station", () => Is(string.Join(" ", tour.Select(l => l.MapId + "=" + l.Mod)), "0=JAWA PEOPLE 1=GRAFFITI 3=KEPT"));
+            U("tour_maps_go_by_their_lowest_station", () =>
+                // the second tour: the map ids run against the station numbers, so the order of the ids is not the answer
+                Is(string.Join(" ", tour.Select(l => l.MapId + "=" + l.Mod)), "0=JAWA PEOPLE 1=GRAFFITI 3=KEPT")
+                ?? Is(string.Join(" ", C.Tour(new[] { Leg(2, "B: THIS WALK", 4), Leg(9, "A: THIS WALK", 1) }).Select(l => l.MapId)), "9 2"));
             U("tour_last_station_leads_to_the_next_mods_board", () =>
                 Is(Way(C.NextWay(tour, 0, 2)) + " " + Way(C.NextWay(tour, 0, 3)) + " " + Way(C.NextWay(tour, 2, 1)),
                    "0:S3 'Next: S3  n3' 1:the board 'Next mod: GRAFFITI' 0:the board 'To the first mod: JAWA PEOPLE'"));
