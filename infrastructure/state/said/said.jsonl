@@ -3798,3 +3798,4 @@
 {"at": "2027-01-01T08:54:51Z", "by": "BENCH", "eid": "S20270101T084804Z-5e3d-a", "ev": "answered", "key": "S20270101T084804Z-5e3d", "why": ""}
 {"at": "2027-01-01T08:58:29Z", "eid": "S20270101T085829Z-2148", "ev": "said", "host": "Archmagi", "key": "S20270101T085829Z-2148", "session": "972001aa-4ed8-45b9-9efc-91e19ee5af4d", "source": "typed", "words": "You are aware there were mods I had before to help same sex races have children. Check out the installed mods."}
 {"at": "2027-01-01T08:58:57Z", "eid": "S20270101T085857Z-bf23", "ev": "said", "host": "Archmagi", "key": "S20270101T085857Z-bf23", "session": "972001aa-4ed8-45b9-9efc-91e19ee5af4d", "source": "typed", "words": "More cards."}
+{"at": "2027-01-01T08:59:42Z", "by": "BENCH", "eid": "S20270101T085829Z-2148-b-e2ca70", "ev": "bind", "key": "S20270101T085829Z-2148", "to": ["item:RIMMANDRAKE_TWO_JAWAS_CAN_HAVE_A_CHILD_THE_GENE_COST"]}
