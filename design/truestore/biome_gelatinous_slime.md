@@ -35,8 +35,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Each gene from the machine makes its bearer harder to love, and the genes and the mark pass to the children (his rulings of 2026-09-06). [GENES:28-35]
 - The gene that makes a person proof against the slime also ends its cure for that person. [GENES:83]
 - PROPOSED (the design): the scanner is made blank at an ordinary bench and nobody sells it. The dose keeps for days and then spoils, so the injection can be given at home. [DESIGN:157-166]
-- OPEN: whether animals may use the machine, whether rarer genes lie in deeper ground, and whether the unchosen gene that makes a sleeper walk towards slime is fun or too dark. [GENES:111] [GENES:119-120]
+- OPEN: whether animals may use the machine, and whether rarer genes lie in deeper ground. [GENES:111] [GENES:119-120] [HISWORDS:4530]
 - On the map of the world the slime lies in flat patches on the edge of night and never as a band, and "there needs to be more of this, it's extremely rare now but deserves to be a larger coverage" (2026-12-29). [HISANSWER:108]
+- One of the genes that nobody chose makes its bearer walk in their sleep towards the slime, and it always gives a warning: "The sleeper gets up, and you have time to wake them, lock the door or follow." The price is that somebody must watch that person while slime is near. The danger is real, but never a surprise death (his card of 2027-01-01; the words are the card's). [HISWORDS:4530]
 
 ## What a crew takes away
 

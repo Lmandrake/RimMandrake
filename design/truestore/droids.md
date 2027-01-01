@@ -66,7 +66,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - The first place for droid work is a spot on the ground: "Instead of a "work cloth" it should just be a "droid spot" that can be configured to work on droids in primitive conditions." Much better versions, such as repair bays, desks and benches, come later. (2026-12-24) [HISWORDS:4090]
 - Droids recharge; they do not eat. A fighting droid charges about once a day, and a protocol droid can go a month. Charging shows as sparks and small lightning, and a charging room as a soft pulsing glow. [DWORDS:64-66]
 - Droids get maintenance: oil baths and cleaning. Company and recreation are no longer needs of a sapient droid (his card of 2026-12-27). [DWORDS:67] [HISWORDS:4431]
-- People bring their broken droids to the clan's shop for repair. [DWORDS:103]
+- People bring their broken droids to the clan's shop for repair. [DWORDS:104]
 - The Jawa can mend and maintain at a low level. They can build the body of the plain G2 repair droid by themselves, and never its brain. [DWORDS:77] [DWORDS:98]
 - Modules are loot. The clan can make them only at a grossly lower grade. [DWORDS:35]
 - The right to build other droids is the Free Droid Enclaves' to grant. [DWORDS:77]
@@ -85,6 +85,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - One or two droids older than anyone can date turn up in a campaign as nameless relics. The other droids of the old games leave the build, and their pictures are kept (his card of 2026-12-27). [DROIDWORKSANSWERS:122]
 - A droid part keeps one size on every body it is fitted to; a head is never shrunk for a larger body: "we're just welding things together, not making smaller versions of them" (his words of 2026-12-31). [SAID:3435]
 - He commissions a great hauler droid of two by two cells "for REALLY big things that's all about industrial-scale hauling". It has "effectively built-in shelving units that could be loaded with very heavy things (inventory equivalent)", or it lifts and drags one thing like anybody. Beasts of burden "should work this way too". Not built. (2026-12-31) [SAID:3722]
+- The hint of the Force is "a wink, once or twice, in a line that nobody aboard understands" (his card of 2026-12-27). An old droid says it: "A battered droid plays back part of a very old message about something that "binds us", then asks for oil." The crew shrugs (his card of 2027-01-01; the words are the card's). No line is approved yet. [HISWORDS:4411] [HISWORDS:4531]
 
 ## War droids
 
@@ -103,7 +104,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - A bolt does not give a colonist's control: a bolted droid has no Work tab, no draft and no right-click orders. A Jawa who carries the caller and stands within about 25 cells can only tell it to halt, to come, or to go to a post and work or guard there. [DROIDWORKSANSWERS:16-18] [DROIDWORKSANSWERS:47] [DROIDWORKSANSWERS:51]
 - Left alone, a bolted droid does its own built-in job, hauling and cleaning, nearest first and a little slowly, with no judgment and no gifts. A simple droid gains little from a bolt. [DROIDWORKSANSWERS:48]
 - A sapient droid builds resentment under a bolt, and the resentment stays when the bolt comes off: it rebels at once. Droids take bolts off each other in a rebellion, and damage in battle can knock one off. [DWORDS:57]
-- Every bolt costs goodwill with the Free Droid Enclaves, whoever's droid wears it. [DWORDS:104]
+- Every bolt costs goodwill with the Free Droid Enclaves, whoever's droid wears it. [DWORDS:105]
 - Poison, frostbite and ordinary heat do nothing to a droid. Ion and stun hurt it badly. [DROIDS:106]
 - A droid that the clan wakes always wakes free. Fitting a restraining bolt and wiping the memory are separate deeds that the player orders afterwards: "Wake free, then you must do the deed yourself" (his words of 2026-12-31). [SAID:3452]
 

@@ -1,70 +1,81 @@
 # His own words: The Chill, the sea of fuel
 
-59 messages and card answers of the user, letter for letter, the newest first. `../biome_the_chill.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+60 messages and card answers of the user, letter for letter, the newest first. `../biome_the_chill.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 69: 2026-12-28: another war mind, a different one, lies frozen and asleep in the War Lab
-- line 75: 2026-12-26: Archon itself tells that the bomb kills the garden, without caring
-- line 85: 2026-12-26: all three gentle ways to open the Chill stay
-- line 95: 2026-12-26: one bomb only; the other ways to open the Chill remain
-- line 105: 2026-12-26: Archon presses the crew to destroy the War Lab: codes, the military mind, the key, the bomb (REPLACED)
-- line 119: 2026-12-22: Chill: no food vats, happy drug or aurora power
-- line 133: 2026-12-05: the Hesuun needs consistent views; the Tarnn is a colony living like a lichen
-- line 139: 2026-12-05: the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us
-- line 147: 2026-11-22: the underwater river comes to the Twilight first, other seas later (REPLACED)
-- line 159: 2026-11-20: rivers under every ocean, and each sea gets its own special (REPLACED)
-- line 169: 2026-11-18: every biome has fuel, mostly uselessly slow, so the clan must trade
-- line 177: 2026-11-10: Chill sea floor: wonder before extraction; withdraw first; return ready
-- line 183: 2026-11-10: propane shore: dangerous place worth exploring; withdraw from creatures; people first
-- line 189: 2026-11-01: Seas have a sea floor and a beach, never a surface place
-- line 197: 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
-- line 205: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
-- line 213: 2026-10-20: the Chill: a frigid alien sea where all is fuel and nothing burns
-- line 219: 2026-10-18: no hydrocarbon life has the bursting mechanisms
-- line 227: 2026-10-10: the war lab was built over the impact crater, then excavated
-- line 235: 2026-10-10: the War Lab stands over the Assailants' impact site
-- line 243: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
-- line 251: 2026-10-06: the ulkhoss is dropped
-- line 259: 2026-09-30: an enclosed cryoponics grower, and a bed for the Chill floor (REPLACED)
-- line 267: 2026-09-27: the hot ship boils the propane and needs massive heating
-- line 273: 2026-09-27: hypothermia risk, with wearable heaters to keep you alive
-- line 281: 2026-09-27: no oxygen on the Chill's floor, so nothing explodes there
-- line 289: 2026-09-27: harvest gives hydrocarbon flesh, which the refinery converts
-- line 297: 2026-09-27: the Chill's plants may be harvested for fuel, very late
-- line 305: 2026-09-27: the ice bones serve cooking and, with power, are a real water source
-- line 313: 2026-09-27: the Empire can bomb open the War Lab and be overrun
-- line 321: 2026-09-27: the garden's beauty makes blowing it up a felt choice
-- line 329: 2026-09-27: the propane lakes get the name the Chill
-- line 337: 2026-09-27: delicate, precious and entrancing, shocking when it defends itself but overcomable
-- line 345: 2026-09-27: the Chill is eerily beautiful, alien, strange and mildly wonderful
-- line 353: 2026-09-26: no single person dives or returns; it is ship or nothing
-- line 361: 2026-09-25: the propane lake is a body of liquid, not the biome propane lakes
-- line 369: 2026-09-22: different trees hum at slightly different frequencies
-- line 377: 2026-09-21: Umbra is a region; the propane lake is an ocean biome (REPLACED)
-- line 385: 2026-09-12: The melting event is impossible to miss.
-- line 393: 2026-09-10: The flora assignment sheet records his Chill notes.
-- line 401: 2026-09-11: The flora assignment sheet records his Chill notes.
-- line 409: 2026-09-10: alien life with hydrocarbon blood fills the propane lakes
-- line 415: 2026-09-09: The fauna assignment sheet records his Chill notes.
-- line 423: 2026-09-10: The fauna assignment sheet records his Chill notes.
-- line 434: 2026-09-08: two things of the propane lakes are dropped
-- line 442: 2026-09-07: the War Lab lies beneath the propane lake on the night side
-- line 448: 2026-09-02: a shield that absorbs heat glows red-orange against severe cold
-- line 454: 2026-09-02: guards in gas use weapons that make no fire
-- line 462: 2026-09-02: no interplay of propane and tar
-- line 470: 2026-09-02: a lake creature shows as a wake and comes to the loud pump
-- line 478: 2026-09-02: no extra fire on the way home; long hoses run from ship to lake
-- line 486: 2026-09-02: air full of gas passes on the map, but some caverns always have it
-- line 494: 2026-09-02: a broken pipe has valves to close, and costs goodwill
-- line 502: 2026-09-02: vents light themselves, and pump removal lets the gas out
-- line 510: 2026-09-02: a dive into a propane lake with strange creatures
-- line 518: 2026-08-31: javelins, catapults and vibro-weapons where gas forbids fire
-- line 526: 2026-08-31: propane lakes, burning ruptured pipes, gas too dangerous for gunfire
-- line 532: date not recorded: sparkling solid ice meets hydrocarbon life on the Chill's floor
-- line 540: date not recorded: the young grow in the water and then migrate
+- line 70: 2027-01-01: the scrapers of the Chill's shore: he doubts that they should be there, for it is too cold
+- line 80: 2026-12-28: another war mind, a different one, lies frozen and asleep in the War Lab
+- line 86: 2026-12-26: Archon itself tells that the bomb kills the garden, without caring
+- line 96: 2026-12-26: all three gentle ways to open the Chill stay
+- line 106: 2026-12-26: one bomb only; the other ways to open the Chill remain
+- line 116: 2026-12-26: Archon presses the crew to destroy the War Lab: codes, the military mind, the key, the bomb (REPLACED)
+- line 130: 2026-12-22: Chill: no food vats, happy drug or aurora power
+- line 144: 2026-12-05: the Hesuun needs consistent views; the Tarnn is a colony living like a lichen
+- line 150: 2026-12-05: the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us
+- line 158: 2026-11-22: the underwater river comes to the Twilight first, other seas later (REPLACED)
+- line 170: 2026-11-20: rivers under every ocean, and each sea gets its own special (REPLACED)
+- line 180: 2026-11-18: every biome has fuel, mostly uselessly slow, so the clan must trade
+- line 188: 2026-11-10: Chill sea floor: wonder before extraction; withdraw first; return ready
+- line 194: 2026-11-10: propane shore: dangerous place worth exploring; withdraw from creatures; people first
+- line 200: 2026-11-01: Seas have a sea floor and a beach, never a surface place
+- line 208: 2026-10-24: Stained glass panes four times smaller and more, Chill still and black
+- line 216: 2026-10-24: How each sea looks: stained glass, dark still Chill, light Grey Sea
+- line 224: 2026-10-20: the Chill: a frigid alien sea where all is fuel and nothing burns
+- line 230: 2026-10-18: no hydrocarbon life has the bursting mechanisms
+- line 238: 2026-10-10: the war lab was built over the impact crater, then excavated
+- line 246: 2026-10-10: the War Lab stands over the Assailants' impact site
+- line 254: 2026-10-09: The throat cask gives off terrible radiation and harms the ship
+- line 262: 2026-10-06: the ulkhoss is dropped
+- line 270: 2026-09-30: an enclosed cryoponics grower, and a bed for the Chill floor (REPLACED)
+- line 278: 2026-09-27: the hot ship boils the propane and needs massive heating
+- line 284: 2026-09-27: hypothermia risk, with wearable heaters to keep you alive
+- line 292: 2026-09-27: no oxygen on the Chill's floor, so nothing explodes there
+- line 300: 2026-09-27: harvest gives hydrocarbon flesh, which the refinery converts
+- line 308: 2026-09-27: the Chill's plants may be harvested for fuel, very late
+- line 316: 2026-09-27: the ice bones serve cooking and, with power, are a real water source
+- line 324: 2026-09-27: the Empire can bomb open the War Lab and be overrun
+- line 332: 2026-09-27: the garden's beauty makes blowing it up a felt choice
+- line 340: 2026-09-27: the propane lakes get the name the Chill
+- line 348: 2026-09-27: delicate, precious and entrancing, shocking when it defends itself but overcomable
+- line 356: 2026-09-27: the Chill is eerily beautiful, alien, strange and mildly wonderful
+- line 364: 2026-09-26: no single person dives or returns; it is ship or nothing
+- line 372: 2026-09-25: the propane lake is a body of liquid, not the biome propane lakes
+- line 380: 2026-09-22: different trees hum at slightly different frequencies
+- line 388: 2026-09-21: Umbra is a region; the propane lake is an ocean biome (REPLACED)
+- line 396: 2026-09-12: The melting event is impossible to miss.
+- line 404: 2026-09-10: The flora assignment sheet records his Chill notes.
+- line 412: 2026-09-11: The flora assignment sheet records his Chill notes.
+- line 420: 2026-09-10: alien life with hydrocarbon blood fills the propane lakes
+- line 426: 2026-09-09: The fauna assignment sheet records his Chill notes.
+- line 434: 2026-09-10: The fauna assignment sheet records his Chill notes.
+- line 445: 2026-09-08: two things of the propane lakes are dropped
+- line 453: 2026-09-07: the War Lab lies beneath the propane lake on the night side
+- line 459: 2026-09-02: a shield that absorbs heat glows red-orange against severe cold
+- line 465: 2026-09-02: guards in gas use weapons that make no fire
+- line 473: 2026-09-02: no interplay of propane and tar
+- line 481: 2026-09-02: a lake creature shows as a wake and comes to the loud pump
+- line 489: 2026-09-02: no extra fire on the way home; long hoses run from ship to lake
+- line 497: 2026-09-02: air full of gas passes on the map, but some caverns always have it
+- line 505: 2026-09-02: a broken pipe has valves to close, and costs goodwill
+- line 513: 2026-09-02: vents light themselves, and pump removal lets the gas out
+- line 521: 2026-09-02: a dive into a propane lake with strange creatures
+- line 529: 2026-08-31: javelins, catapults and vibro-weapons where gas forbids fire
+- line 537: 2026-08-31: propane lakes, burning ruptured pipes, gas too dangerous for gunfire
+- line 543: date not recorded: sparkling solid ice meets hydrocarbon life on the Chill's floor
+- line 551: date not recorded: the young grow in the water and then migrate
+
+### 2027-01-01: the scrapers of the Chill's shore: he doubts that they should be there, for it is too cold
+
+Asked: Poor people called the scrapers live on the shore of the Chill, the lake of liquid fuel on the night side. They live in shacks sealed with wax, fish the lake for the oddu, burn its jelly in lamps and trade the empty shells. Nobody has decided who they are. Who are the scrapers?
+
+The options that he saw: (1) Cousins of your Jawas; (2) Runaways from everyone; (3) Children of a stranded crew; (4) Never explained
+
+> Ik not really sure they should be here. It’s too cold.
+
+a card answer, 2027-01-01, 12:54 AM PST, `toolu_011bPoNqwXzM1iDT8y844zpv#1`
 
 ### 2026-12-28: another war mind, a different one, lies frozen and asleep in the War Lab
 

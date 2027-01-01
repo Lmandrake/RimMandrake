@@ -657,9 +657,9 @@
    }
   },
   {
-   "statement": "People bring their broken droids to the clan's shop for repair. [DWORDS:103]",
+   "statement": "People bring their broken droids to the clan's shop for repair. [DWORDS:104]",
    "sources": {
-    "DWORDS:103": {
+    "DWORDS:104": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "- Triage sheet (`old-designs:design/Jawa/proposals/sw_mod_concepts_triage.md`), on the repair shop: \"Gotta do this. And people bringing their broken droids for repair is so fun, there has to be a way to incorporate this somehow...\""
@@ -861,6 +861,23 @@
    }
   },
   {
+   "statement": "The hint of the Force is \"a wink, once or twice, in a line that nobody aboard understands\" (his card of 2026-12-27). An old droid says it: \"A battered droid plays back part of a very old message about something that \"binds us\", then asks for oil.\" The crew shrugs (his card of 2027-01-01; the words are the card's). No line is approved yet. [HISWORDS:4411] [HISWORDS:4531]",
+   "sources": {
+    "HISWORDS:4411": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_017ex7hhpcELqVnjQMdyWCp6#2\", \"at\": \"2026-12-27T08:32:29Z\", \"kind\": \"card\", \"words\": \"Yours, with a hint of the Force\", \"question\": \"YOUR STORY OR THE STAR WARS SOURCES. The Rakata, the ancient builders, are in Star Wars books and games. There, their ruins mend themselves, their machines run on the Force, archives explain everything, and their cruelty is known from the start. In your story metal heals only near special devices, nobody speaks of the Force, there are no archives, and the clan slowly finds out how cruel they were. Which wins?\", \"picked\": [[\"Yours, with a hint of the Force\", \"Why: fans get a wink, once or twice, in a line that nobody aboard understands. Costs: it opens a door you kept shut, and players will want more behind it.\"]], \"options\": [[\"Your story, in all four (Recommended)\", \"Why: one clear world, and the slow discovery stays the heart of the campaign. Costs: some fans will notice the differences. Recommended because everything built so far rests on it.\"], [\"Yours, with a hint of the Force\", \"Why: fans get a wink, once or twice, in a line that nobody aboard understands. Costs: it opens a door you kept shut, and players will want more behind it.\"], [\"Yours, with one small archive\", \"Why: some players want to read. One broken record gives a few true lines about the builders. Costs: it tells part of what the clan should find out alone, and you must approve each line.\"]], \"subjects\": [\"deep_history\", \"technology_and_arms\"], \"about\": \"his story of the Rakata wins over the Star Wars sources, with a hint of the Force\"}"
+     ]
+    },
+    "HISWORDS:4531": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_011bPoNqwXzM1iDT8y844zpv#4\", \"at\": \"2027-01-01T08:54:30Z\", \"kind\": \"card\", \"words\": \"An old droid (Recommended)\", \"question\": \"You ruled that the game hints at the Force only as \\\"a wink, once or twice, in a line that nobody aboard understands\\\". No line is written yet. Who should say it?\", \"picked\": [[\"An old droid (Recommended)\", \"Hides it in junk data. A battered droid plays back part of a very old message about something that \\\"binds us\\\", then asks for oil. You get: a smile for fans and a shrug from the crew. You pay: some players will skip past it. Why I pick it: a droid can repeat it without understanding.\"]], \"options\": [[\"An old droid (Recommended)\", \"Hides it in junk data. A battered droid plays back part of a very old message about something that \\\"binds us\\\", then asks for oil. You get: a smile for fans and a shrug from the crew. You pay: some players will skip past it. Why I pick it: a droid can repeat it without understanding.\"], [\"The ship's Narrator\", \"Uses your dry storyteller. He mentions \\\"an old superstition\\\" after an impossible lucky shot and moves on. You get: the line always reaches the player. You pay: he knows a lot, so it may sound as if he understands.\"], [\"A passing stranger\", \"Makes it a meeting. A hooded traveller says it, buys a power cell and leaves the map for good. You get: a memorable moment. You pay: players will expect a quest or a Jedi to follow.\"], [\"Carved on a wall\", \"Lets a careful player find it. Half a sentence stands in an old ruin, and your Jawas price the stone. You get: a quiet reward for looking. You pay: most players never see it.\"]], \"subjects\": [\"deep_history\", \"droids\"], \"about\": \"an old droid says the hint of the Force, then asks for oil\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "\"Combat droids should be virtually impossible to takeover. They tend to blow up. So their parts are rare and the heads are essentially impossible.\" A rare frame or limb is the prize, and a goofy repair droid's head on a combat frame is \"gold\" (his card of 2026-12-27). [DROIDWORKSANSWERS:120-121]",
    "sources": {
     "DROIDWORKSANSWERS:120-121": {
@@ -1014,9 +1031,9 @@
    }
   },
   {
-   "statement": "Every bolt costs goodwill with the Free Droid Enclaves, whoever's droid wears it. [DWORDS:104]",
+   "statement": "Every bolt costs goodwill with the Free Droid Enclaves, whoever's droid wears it. [DWORDS:105]",
    "sources": {
-    "DWORDS:104": {
+    "DWORDS:105": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "- 2026-08-13 (`old-designs:design/Jawa/worldbuilding/restraining_bolt_doctrine.md`): \"We should drop faction goodwill every time we use a restraint bolt, to the independent droid faction, whether it's on one of their droids or not. It's slavery to them.\""

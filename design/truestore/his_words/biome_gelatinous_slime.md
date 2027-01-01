@@ -1,43 +1,54 @@
 # His own words: The Gelatinous Slime
 
-32 messages and card answers of the user, letter for letter, the newest first. `../biome_gelatinous_slime.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+33 messages and card answers of the user, letter for letter, the newest first. `../biome_gelatinous_slime.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 42: 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
-- line 50: 2026-12-22: the nine slime animals are approved
-- line 58: 2026-12-22: Slime: pink ground marks where readerbloom and seeker live
-- line 68: 2026-12-22: Slime: gelatid herds pool nightly by clock and in slime rain
-- line 78: 2026-12-22: Slime: all rites go, no slime-cooks at the edge
-- line 90: 2026-11-22: the Slime's draw is both the raw slime cure and pit
-- line 98: 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
-- line 104: 2026-11-20: the Slime's signature is the contact film, not the gene journey
-- line 114: 2026-11-10: a thrown slime chunk makes its victims struggle at once
-- line 124: 2026-11-10: a person grown back learns the truth, grieves and moves on
-- line 134: 2026-11-10: slime rescue uses the existing screens, perhaps one timely message
-- line 142: 2026-10-20: roads show on the Umbra and on the Gelatinous Slime
-- line 148: 2026-10-17: drinking slime ruins the mood and loosens the bowels for a day
-- line 156: 2026-10-17: drinking slime is much worse: each colour brings its own biome's harm
-- line 164: 2026-10-17: people drink slime under the same rules as eating rotten food
-- line 172: 2026-10-17: thirst rules: free ponds and rivers, hardy and uncivilized drinkers, slime, salt and toxic water (REPLACED)
-- line 180: 2026-10-16: natural slime is also slippery
-- line 186: 2026-10-02: Pomp's rite of joining water spreads one wound over several (REPLACED)
-- line 194: 2026-10-02: a chunk of the giant slime is a bomb and opens vaults
-- line 200: 2026-10-02: raise someone from the last time they touched the slime
-- line 206: 2026-09-24: Yes to visitors standing on a slime map from the start
-- line 214: 2026-09-24: the slime biome has no patched donor things; we remake them
-- line 222: 2026-09-24: slime colors: green Gelatinous Slime, white Rot, red Contagion
-- line 228: 2026-09-20: A creature that gets larger as it eats
-- line 236: 2026-09-20: a titanic green slime that swallows pawns whole
-- line 242: 2026-09-10: Gelatinous Slime becomes its own mod with gene archive and slime injection
-- line 248: 2026-09-11: The flora assignment sheet records his Slime notes.
-- line 258: 2026-09-10: a scanner finds the spot, then becomes a one-use injection
-- line 266: 2026-09-10: The fauna assignment sheet records his Slime notes.
-- line 283: 2026-09-01: the size of the vaults, and a new organic landmark
-- line 291: date not recorded: a titanic green slime that swallows pawns whole and grows
-- line 297: date not recorded: a thrown piece of slime is a terrible bomb
+- line 43: 2027-01-01: the gene that walks a sleeper towards the slime stays, with a warning
+- line 53: 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
+- line 61: 2026-12-22: the nine slime animals are approved
+- line 69: 2026-12-22: Slime: pink ground marks where readerbloom and seeker live
+- line 79: 2026-12-22: Slime: gelatid herds pool nightly by clock and in slime rain
+- line 89: 2026-12-22: Slime: all rites go, no slime-cooks at the edge
+- line 101: 2026-11-22: the Slime's draw is both the raw slime cure and pit
+- line 109: 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
+- line 115: 2026-11-20: the Slime's signature is the contact film, not the gene journey
+- line 125: 2026-11-10: a thrown slime chunk makes its victims struggle at once
+- line 135: 2026-11-10: a person grown back learns the truth, grieves and moves on
+- line 145: 2026-11-10: slime rescue uses the existing screens, perhaps one timely message
+- line 153: 2026-10-20: roads show on the Umbra and on the Gelatinous Slime
+- line 159: 2026-10-17: drinking slime ruins the mood and loosens the bowels for a day
+- line 167: 2026-10-17: drinking slime is much worse: each colour brings its own biome's harm
+- line 175: 2026-10-17: people drink slime under the same rules as eating rotten food
+- line 183: 2026-10-17: thirst rules: free ponds and rivers, hardy and uncivilized drinkers, slime, salt and toxic water (REPLACED)
+- line 191: 2026-10-16: natural slime is also slippery
+- line 197: 2026-10-02: Pomp's rite of joining water spreads one wound over several (REPLACED)
+- line 205: 2026-10-02: a chunk of the giant slime is a bomb and opens vaults
+- line 211: 2026-10-02: raise someone from the last time they touched the slime
+- line 217: 2026-09-24: Yes to visitors standing on a slime map from the start
+- line 225: 2026-09-24: the slime biome has no patched donor things; we remake them
+- line 233: 2026-09-24: slime colors: green Gelatinous Slime, white Rot, red Contagion
+- line 239: 2026-09-20: A creature that gets larger as it eats
+- line 247: 2026-09-20: a titanic green slime that swallows pawns whole
+- line 253: 2026-09-10: Gelatinous Slime becomes its own mod with gene archive and slime injection
+- line 259: 2026-09-11: The flora assignment sheet records his Slime notes.
+- line 269: 2026-09-10: a scanner finds the spot, then becomes a one-use injection
+- line 277: 2026-09-10: The fauna assignment sheet records his Slime notes.
+- line 294: 2026-09-01: the size of the vaults, and a new organic landmark
+- line 302: date not recorded: a titanic green slime that swallows pawns whole and grows
+- line 308: date not recorded: a thrown piece of slime is a terrible bomb
+
+### 2027-01-01: the gene that walks a sleeper towards the slime stays, with a warning
+
+Asked: In the Gelatinous Slime, a machine in the living slime can give a person new genes. Along with the one you want, you may get one you did not choose. One idea is a gene that makes the person walk in their sleep towards the slime. Is that fun, or too dark?
+
+> He picked: Keep it, with a warning
+
+The option "Keep it, with a warning" said: Makes the gift feel like a bargain. The sleeper gets up, and you have time to wake them, lock the door or follow. You get: creepy nights and stories to tell. You pay: you must watch that person while slime is near. Why I pick it: the danger is real, but never a surprise death.
+
+a card answer, 2027-01-01, 12:54 AM PST, `toolu_011bPoNqwXzM1iDT8y844zpv#3`
 
 ### 2026-12-26: the slime descends from the Assailant, a weapon against the Rakata
 

@@ -40,16 +40,21 @@ One line of this list has its answer since: the camp of the Helix on the Forge h
 
 - The mind prison is the Mind Pillar, which moves a mind into another body, in an old prison of the Rakata. The machine that feeds on life is the Reaping Tanks, which do the work of Power Cubes, and the LifeTithe, which heals. `technology_and_arms.md`
 
+**These have their answers since his cards of 2027-01-01:**
+
+- No living people live on the shore of the Chill; the scrapers are out (DELEGATED: his words are a doubt). `biome_the_chill.md`
+- Each cave has a different living suit, and Orun-Ghal is one of them. `biome_lantern_deeps.md`
+- The gene that makes a sleeper walk towards the slime stays, with a warning. `biome_gelatinous_slime.md`
+- An old droid says the hint of the Force. The lines are still to be approved. `deep_history.md`, `droids.md`
+
 | page | the question |
 |---|---|
 | `biome_auroral_umbra.md` | Which giant creature, if any, lives on the Auroral Umbra? |
 | `biome_cauldron.md` | Does ossrith crystal still refine into uranium, now that the heavy, radioactive metals belong to the Wastes? |
-| `biome_gelatinous_slime.md` | Three questions: may animals use the gene machine, do rarer genes lie in deeper ground, and is the gene that makes a sleeper walk towards slime fun or too dark? |
+| `biome_gelatinous_slime.md` | Two questions: may animals use the gene machine, and do rarer genes lie in deeper ground? |
 | `biome_gelatinous_slime.md` | Two questions: may the organism carry its memory of a stay to other parts of itself, and may a bed that it grows mend more than poison? |
-| `biome_lantern_deeps.md` | Is Orun-Ghal one person in the whole world, or is there one in each cave? |
 | `biome_lantern_deeps.md` | Which giant creature deeper down makes the crew find another route? |
 | `biome_the_chill.md` | At which place by the lake does the Burner of the polar kind stand guard? |
-| `biome_the_chill.md` | Who are the scrapers of the lake shore, and do they trade with the crew? |
 | `biome_the_chill.md` | May a crew carry drums of fuel away from the Chill as cargo? |
 | `biome_the_rot.md` | How dark is the floor of the Rot, and do some of its maps have a ghost wood? |
 | `biome_the_scald.md` | How does a crew come by walker plate, now that nobody hunts the walkers by diving? |
@@ -58,7 +63,6 @@ One line of this list has its answer since: the camp of the Helix on the Forge h
 | `biome_wastes.md` | Do the Wastes still use the pollution of Biotech as the machinery under their radiation? |
 | `biome_wastes.md` | Does a player ever see rain fall in the Wastes? |
 | `biome_wastes.md` | Are the Stenchlands and the Gaping Doom one place under two names? |
-| `deep_history.md` | Which lines carry the hint of the Force, and who says them? |
 | `technology_and_arms.md` | Which animations are rebuilt when Yayo's Combat goes, since its present versions have no shooting animations? |
 | `technology_and_arms.md` | By what do the Sentinels in the open repair themselves, and are they of orichalc or in need of an emitter? |
 | `the_road_to_the_war_lab.md` | Does the strike of the ship's own great weapon on the War Lab stay as an ending? |

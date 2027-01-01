@@ -39,9 +39,9 @@
    }
   },
   {
-   "statement": "A person outside is at risk from the cold: \"Definitely hypothermia risk with wearable heaters to keep you alive (that's the appropriate suit type)\" (his words of 2026-09-27). [HISWORDS:1313]",
+   "statement": "A person outside is at risk from the cold: \"Definitely hypothermia risk with wearable heaters to keep you alive (that's the appropriate suit type)\" (his words of 2026-09-27). [HISWORDS:1606]",
    "sources": {
-    "HISWORDS:1313": {
+    "HISWORDS:1606": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/CHILL_HEATED_SUIT_1.md:5.w1\", \"at\": \"2026-09-27T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Definitely hypothermia risk with wearable heaters to keep you alive (that's the appropriate suit type).\", \"subjects\": [\"biome_the_chill\", \"faces_hair_and_clothes\"], \"about\": \"hypothermia risk, with wearable heaters to keep you alive\", \"context\": \"He was speaking of the suits for the Chill.\"}"
@@ -50,9 +50,9 @@
    }
   },
   {
-   "statement": "The hot ship makes the propane round it boil and bubble \"simply by being normal temperature\", and the ship carries \"a MASSIVE cooling load\" down there, \"requiring extensive ship heating\" (his words of 2026-09-27). [HISWORDS:1314]",
+   "statement": "The hot ship makes the propane round it boil and bubble \"simply by being normal temperature\", and the ship carries \"a MASSIVE cooling load\" down there, \"requiring extensive ship heating\" (his words of 2026-09-27). [HISWORDS:1607]",
    "sources": {
-    "HISWORDS:1314": {
+    "HISWORDS:1607": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/CHILL_THERMAL_ENGINE_1.md:5.w1\", \"at\": \"2026-09-27T20:00:00Z\", \"kind\": \"concept\", \"words\": \"There should be bubbling animations surrounding the hot ship boiling the propane simply by being normal temperature. There should be a MASSIVE cooling load on the ship down there requiring extensive ship heating.\", \"subjects\": [\"biome_the_chill\", \"the_ship\", \"art_and_look\"], \"about\": \"the hot ship boils the propane and needs massive heating\"}"
@@ -97,9 +97,9 @@
    }
   },
   {
-   "statement": "The War Lab has a war mind of its own, and that one \"is literally frozen and sleeping at the moment\". It is not the war mind of the Spire (2026-12-28). `deep_history.md` has the three minds of the makers. [HISWORDS:4098]",
+   "statement": "The War Lab has a war mind of its own, and that one \"is literally frozen and sleeping at the moment\". It is not the war mind of the Spire (2026-12-28). `deep_history.md` has the three minds of the makers. [HISWORDS:4475]",
    "sources": {
-    "HISWORDS:4098": {
+    "HISWORDS:4475": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"S20261228T223343Z-0d0c\", \"at\": \"2026-12-28T22:33:43Z\", \"kind\": \"typed\", \"words\": \"(there is another war mind in the War Lab of course... different yet again... let's not get confused on that. But that one is literally frozen and sleeping at the moment)\", \"subjects\": [\"deep_history\", \"the_road_to_the_war_lab\", \"the_story\", \"biome_the_chill\"], \"about\": \"another war mind, a different one, lies frozen and asleep in the War Lab\"}"
@@ -142,9 +142,9 @@
    }
   },
   {
-   "statement": "\"NO HYDROCARBON LIFE FEATURES THE BURSTING MECHANISMS\": no living thing of the Chill bursts (his words of 2026-10-18). [HISWORDS:1927]",
+   "statement": "\"NO HYDROCARBON LIFE FEATURES THE BURSTING MECHANISMS\": no living thing of the Chill bursts (his words of 2026-10-18). [HISWORDS:2266]",
    "sources": {
-    "HISWORDS:1927": {
+    "HISWORDS:2266": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimMandrake/tree_burst_design_2026-10-17.md:251.1\", \"at\": \"2026-10-18T20:00:00Z\", \"kind\": \"concept\", \"words\": \"NO HYDROCARBON LIFE FEATURES THE BURSTING MECHANISMS\", \"subjects\": [\"biome_the_chill\"], \"about\": \"no hydrocarbon life has the bursting mechanisms\", \"context\": \"The Thalquith, a plant that grew fast and burst; it was moved to the seabed of the Chill.\"}"
@@ -268,15 +268,15 @@
    }
   },
   {
-   "statement": "The lake is still, without waves, and ominously dark beside every other water of the planet (his words of 2026-10-24). [HISWORDS:2249] [HISWORDS:2252]",
+   "statement": "The lake is still, without waves, and ominously dark beside every other water of the planet (his words of 2026-10-24). [HISWORDS:2599] [HISWORDS:2602]",
    "sources": {
-    "HISWORDS:2249": {
+    "HISWORDS:2599": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792858227619006201:ownerSaid\", \"at\": \"2026-10-24T16:10:27Z\", \"kind\": \"ledger\", \"words\": \"Grey Sea: lighter and clearer chosen. Twilight Sea: Darker and Richer (but see note below). The Scald: Today's colour row. The Chill should have no waves and be ominously dark compared to other bodies. The Twilight Sea has this concept of a stained glass window-like layer of life growing just below it's surface everywhere, so adding subtle large patches of beautiful primary colors in organic shapes would be welcome and unique too.\", \"subjects\": [\"biome_twilight_sea\", \"biome_the_chill\", \"biome_grey_sea\", \"biome_the_scald\", \"art_and_look\"], \"about\": \"How each sea looks: stained glass, dark still Chill, light Grey Sea\", \"context\": \"He was choosing how the seas look on the world map.\", \"ticket\": \"WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP\"}"
      ]
     },
-    "HISWORDS:2252": {
+    "HISWORDS:2602": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792860782539472620:ownerSaid\", \"at\": \"2026-10-24T16:53:02Z\", \"kind\": \"ledger\", \"words\": \"Stained glass, panes: organic panes ~7 tiles, about half of them lit, plain sea between is good, but the panels need to be 1/4th the size and x4 in number. They should be roughly 4-5 cells in area. The Chill, still water, 'abyss' (face value 22; today's Chill row is ~93). Others confirm. Yes mountains can bleed into other hex's. Soft Hex edges. Grey sea looking bluish is ok.\", \"subjects\": [\"biome_twilight_sea\", \"biome_the_chill\", \"the_world\", \"art_and_look\"], \"about\": \"Stained glass panes four times smaller and more, Chill still and black\", \"context\": \"He was answering on how the seas and mountains look on the world map.\", \"ticket\": \"WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP\"}"
@@ -505,9 +505,9 @@
    }
   },
   {
-   "statement": "The oddu is a bivalve that never moves; it only opens and closes, and its shells are goods (his words of 2026-12-05). [HISWORDS:3144]",
+   "statement": "The oddu is a bivalve that never moves; it only opens and closes, and its shells are goods (his words of 2026-12-05). [HISWORDS:3498]",
    "sources": {
-    "HISWORDS:3144": {
+    "HISWORDS:3498": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"typed:a8332525:1591\", \"at\": \"2026-12-05T18:11:38.631Z\", \"kind\": \"typed\", \"words\": \"Something is VERY broken with the Oddu in our art pipeline / game dev then. It says it is a bivalve that never moves. It says it opens and closes. So we need ONE image that's open and ONE that's closed, and possibly some variants. That's it. No facings. So take the current r4:south, and re-render it with the beautiful details of r5 as open or closed. Make three such renderings as variants. No facings. Then some \\\"shells\\\" as commodities left over after harvesting the \\\"animal.\\\" This is also a hydrocarbon-based life form (as you know, read that biome), so nobody is \\\"taking this home in mittens and heating it.\\\" We can't eat anything on that side, different biochemistry. Please make that clear in whatever docs need it: hydrocarbon-based life is inedible to us, it would be like drinking propane. No snake body.\", \"subjects\": [\"creatures\", \"art_and_look\", \"biome_the_chill\", \"trade_fuel_and_water\"], \"about\": \"the Oddu is a bivalve, open or closed; hydrocarbon-based life is inedible to us\", \"passages\": {\"creatures\": [\"It says it is a bivalve that never moves. It says it opens and closes. So we need ONE image that's open and ONE that's closed, and possibly some variants. That's it. No facings.\", \"Then some \\\"shells\\\" as commodities left over after harvesting the \\\"animal.\\\" This is also a hydrocarbon-based life form (as you know, read that biome), so nobody is \\\"taking this home in mittens and heating it.\\\" We can't eat anything on that side, different biochemistry. Please make that clear in whatever docs need it: hydrocarbon-based life is inedible to us, it would be like drinking propane. No snake body.\"], \"art_and_look\": [\"So we need ONE image that's open and ONE that's closed, and possibly some variants. That's it. No facings. So take the current r4:south, and re-render it with the beautiful details of r5 as open or closed. Make three such renderings as variants. No facings.\"], \"biome_the_chill\": [\"This is also a hydrocarbon-based life form (as you know, read that biome), so nobody is \\\"taking this home in mittens and heating it.\\\" We can't eat anything on that side, different biochemistry. Please make that clear in whatever docs need it: hydrocarbon-based life is inedible to us, it would be like drinking propane.\"], \"trade_fuel_and_water\": [\"Then some \\\"shells\\\" as commodities left over after harvesting the \\\"animal.\\\"\", \"We can't eat anything on that side, different biochemistry. Please make that clear in whatever docs need it: hydrocarbon-based life is inedible to us, it would be like drinking propane.\"]}}"
@@ -729,9 +729,9 @@
    }
   },
   {
-   "statement": "OPEN: does the fuselight still flash when it is picked? Its ampoules carry their own oxidizer, and the built plant does; his words of 2026-10-18, that no hydrocarbon life has the bursting mechanisms, were said of a plant that grows fast and bursts. [HISWORDS:1927] [RMTHECHIL:388-418]",
+   "statement": "OPEN: does the fuselight still flash when it is picked? Its ampoules carry their own oxidizer, and the built plant does; his words of 2026-10-18, that no hydrocarbon life has the bursting mechanisms, were said of a plant that grows fast and bursts. [HISWORDS:2266] [RMTHECHIL:388-418]",
    "sources": {
-    "HISWORDS:1927": {
+    "HISWORDS:2266": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimMandrake/tree_burst_design_2026-10-17.md:251.1\", \"at\": \"2026-10-18T20:00:00Z\", \"kind\": \"concept\", \"words\": \"NO HYDROCARBON LIFE FEATURES THE BURSTING MECHANISMS\", \"subjects\": [\"biome_the_chill\"], \"about\": \"no hydrocarbon life has the bursting mechanisms\", \"context\": \"The Thalquith, a plant that grew fast and burst; it was moved to the seabed of the Chill.\"}"
@@ -896,16 +896,12 @@
    }
   },
   {
-   "statement": "Scrapers live on the shore, in shacks furnished with set wax. They fish the lake for the oddu, burn its jelly in lamps and trade the empty shells. OPEN: who they are, and whether they trade with the crew. [DESIGN:296-300]",
+   "statement": "DELEGATED (2027-01-01; the user may change it): no living people live on the shore of the Chill, because it is too cold for them. The scrapers, their shacks and their trade are out. His words are a doubt and not a firm ruling: \"Ik not really sure they should be here. It’s too cold.\" The oddu, its jelly and its shells stay as things of the lake. [HISWORDS:4528]",
    "sources": {
-    "DESIGN:296-300": {
-     "file": "old-designs:design/concepts/TerminalBiomes/TheChill_design.md",
+    "HISWORDS:4528": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "- *Buying and selling.* Nobody sells fuel here because nobody needs to. The people of this shore are in the",
-      "  descriptions only: *\"scrapers\"* who furnish shacks with set wax, fish the lake for the oddu, pry it open for the",
-      "  jelly that renders to lamp fuel, and keep the empty valves to trade to people who have never seen the nightside",
-      "  (owner, 2026-12-05: *\"nobody is 'taking this home in mittens and heating it.'\"*). Who they are,",
-      "  and whether they trade, is `UNSETTLED`. The very Jawa thought, that a crew with full tanks should fill the hold"
+      "{\"id\": \"toolu_011bPoNqwXzM1iDT8y844zpv#1\", \"at\": \"2027-01-01T08:54:30Z\", \"kind\": \"card\", \"words\": \"Ik not really sure they should be here. It’s too cold.\", \"question\": \"Poor people called the scrapers live on the shore of the Chill, the lake of liquid fuel on the night side. They live in shacks sealed with wax, fish the lake for the oddu, burn its jelly in lamps and trade the empty shells. Nobody has decided who they are.  Who are the scrapers?\", \"options\": [[\"Cousins of your Jawas (Recommended)\", \"Makes a far, strange place feel like family. A lost Jawa clan stayed when its crawler froze, and now has its own odd ways. You get: trade, gossip, and a picture of what your clan could become. You pay: it softens how lonely the night side feels. Why I pick it: nobody else would live by scraping.\"], [\"Runaways from everyone\", \"Gives them secrets. Deserters and debtors of many peoples hide where nobody looks. You get: recruits and trade, with a hunter sometimes close behind. You pay: many kinds of people to dress and voice, and no single strong look.\"], [\"Children of a stranded crew\", \"Warns you about the place. A fuel ship broke down here long ago, and their grandchildren never left. You get: a sad story and people who know the lake. You pay: they need their own history, and it may feel close to your clan's own story.\"], [\"Never explained\", \"Keeps the mystery. They trade by setting goods down and stepping back, and they never talk. You get: an eerie shore at low cost. You pay: no friendship, no quests and no recruits.\"]], \"subjects\": [\"biome_the_chill\"], \"about\": \"the scrapers of the Chill's shore: he doubts that they should be there, for it is too cold\"}"
      ]
     }
    }
@@ -995,9 +991,9 @@
    }
   },
   {
-   "statement": "The ulkhoss is dropped: \"Drop the ulkhoss, don't need it.\" (his words of 2026-10-06). [HISWORDS:1532]",
+   "statement": "The ulkhoss is dropped: \"Drop the ulkhoss, don't need it.\" (his words of 2026-10-06). [HISWORDS:1843]",
    "sources": {
-    "HISWORDS:1532": {
+    "HISWORDS:1843": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1791293097782089398:ownerSaid\", \"at\": \"2026-10-06T13:24:57Z\", \"kind\": \"ledger\", \"words\": \"Drop the ulkhoss, don't need it.\", \"subjects\": [\"biome_the_chill\", \"creatures\"], \"about\": \"the ulkhoss is dropped\", \"context\": \"The ticket is about the hydrocarbon tentacled creature of the propane lake.\", \"ticket\": \"PROPANE_LAKE_HYDROCARBON_TENTACLER_1\"}"
