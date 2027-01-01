@@ -9,6 +9,7 @@ The hands are Source/ClaimProbe.cs, called by name through jawa/static_call. Eac
 games can share the list. A row is PASS, FAIL or UNMEASURED (the game could not be read); exit 1 on a FAIL, 2 on UNMEASURED only.
 Pictures and rows go to <agent storage>/scratch/beskar_claim/, the rows under the names of the scenarios that ran.
 """
+import argparse
 import json
 import os
 import subprocess
@@ -263,11 +264,14 @@ def drive(names):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("scenario", nargs="*", help="none: all of them. One or more of: " + " ".join(f.__name__[3:] for f in SCENARIOS))
+    names = ap.parse_args().scenario
     if sys.platform == "win32":      # the bridge listens on the Windows loopback, which WSL cannot reach
-        return drive(sys.argv[1:])
+        return drive(names)
     os.makedirs(OUT, exist_ok=True)
     me = subprocess.run(["wslpath", "-w", os.path.abspath(__file__)], capture_output=True, text=True).stdout.strip()
-    return subprocess.run(["python.exe", me] + sys.argv[1:]).returncode
+    return subprocess.run(["python.exe", me] + names).returncode
 
 
 if __name__ == "__main__":
