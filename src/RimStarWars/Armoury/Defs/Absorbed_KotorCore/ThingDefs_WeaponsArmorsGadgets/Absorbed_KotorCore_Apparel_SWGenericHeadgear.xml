@@ -462,14 +462,12 @@
       <li>guy762TT_KotOREquipment_apparel</li>
     </tradeTags>
     <comps>
-      <li Class="CompProperties_Forbiddable" />
       <li>
         <compClass>CompColorable</compClass>
       </li>
       <li>
         <compClass>CompQuality</compClass>
       </li>
-      <li Class="CompProperties_Styleable" />
     </comps>
     <colorGenerator Class="ColorGenerator_Options" Inherit="False">
       <options>

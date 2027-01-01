@@ -13,7 +13,7 @@
 //
 // SIGNS THAT COME BACK WITH THE SAVE (owner, 2026-10-15: "I need text signs added to the savegame to tell me what to
 // DO at each station"). The save stays clean; the labels travel in a SIDECAR beside it:
-//     <SaveDataFolder>/JawaBenchReviewSigns/<saveName>.txt   (header '# map <uniqueID>', then one add-op per line)
+//     <SaveDataFolder>/JawaBenchReviewSigns/<saveName>.txt   (for each map with labels: '# map <uniqueID>', then one add-op per line)
 // A postfix on GameDataSaveLoader.SaveGame(string) writes it when the save file changes and the map carries labels (any save: the
 // review builder's keeper, the owner's own re-save, an autosave); a prefix on LoadGame(string) remembers the name, and
 // the first drawn frame of the loaded map reads the sidecar back. modcheck/reviewmap.write_signs writes the same file
@@ -176,11 +176,11 @@ namespace JawaBench.BridgeTools
             return null;
         }
 
-        /// <summary>Write this map's labels beside the save. Returns the count written (0 = no file written).</summary>
-        internal static int WriteSidecar(string saveName, Map map)
+        /// <summary>Write the labels of every map of this game beside the save. Returns the count written (0 = no file written).</summary>
+        internal static int WriteSidecar(string saveName)
         {
-            if (map == null || string.IsNullOrEmpty(saveName)) return 0;
-            var mine = Labels.Where(l => l.MapId == map.uniqueID && l.Game == Current.Game).ToList();
+            if (Current.Game == null || string.IsNullOrEmpty(saveName)) return 0;
+            var mine = Labels.Where(l => l.Game == Current.Game && Find.Maps.Any(m => m.uniqueID == l.MapId)).ToList();
             if (mine.Count == 0)
             {
                 // A resave with no labels removes the old sidecar, or the next load would bring back labels the save no longer has.
@@ -188,32 +188,28 @@ namespace JawaBench.BridgeTools
                 return 0;
             }
             Directory.CreateDirectory(SidecarDir);
-            var lines = new List<string> { "# map " + map.uniqueID.ToString(CultureInfo.InvariantCulture) };
-            lines.AddRange(mine.Select(OpLine));
-            File.WriteAllLines(SidecarPath(saveName), lines);
+            File.WriteAllLines(SidecarPath(saveName), JawaBenchStationPostsCore.SignFile(
+                mine.GroupBy(l => l.MapId).Select(g => new KeyValuePair<int, List<string>>(g.Key, g.Select(OpLine).ToList()))));
             LastSidecarWritten = saveName;
             return mine.Count;
         }
 
-        /// <summary>Read a sidecar onto its map (the header's map id when it is loaded, else the current map), replacing
-        /// that map's labels. Returns labels added, or -1 when there is no sidecar.</summary>
+        /// <summary>Read a sidecar onto its maps (a header's map id when that map is loaded, else, in a file of one map, the current
+        /// map), replacing the labels of those maps. Returns labels added, or -1 when there is no sidecar.</summary>
         internal static int ReadSidecar(string saveName)
         {
             string p = SidecarPath(saveName);
             if (!File.Exists(p)) return -1;
-            string[] lines = File.ReadAllLines(p);
-            Map map = Find.CurrentMap;
-            if (lines.Length > 0 && lines[0].StartsWith("# map ") &&
-                int.TryParse(lines[0].Substring(6).Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int mid))
-                map = Find.Maps.FirstOrDefault(m => m.uniqueID == mid) ?? map;
-            if (map == null) return -1;
-            Labels.RemoveAll(l => l.MapId == map.uniqueID || l.Game != Current.Game);
+            if (Find.CurrentMap == null) return -1;
+            Labels.RemoveAll(l => l.Game != Current.Game);
+            var parts = JawaBenchStationPostsCore.ReadSignFile(File.ReadAllLines(p));
             int n = 0;
-            foreach (string raw in lines)
+            foreach (var part in parts)
             {
-                string line = raw.Trim('\r', ' ');
-                if (line.Length == 0 || line.StartsWith("#")) continue;
-                if (AddOp(map, line, "") == null) n++;
+                Map map = Find.Maps.FirstOrDefault(m => m.uniqueID == part.Key) ?? (parts.Count == 1 ? Find.CurrentMap : null);
+                if (map == null) continue;
+                Labels.RemoveAll(l => l.MapId == map.uniqueID);
+                n += part.Value.Count(line => AddOp(map, line, "") == null);
             }
             LastSidecarRead = saveName;
             LastSidecarCount = n;
@@ -238,7 +234,7 @@ namespace JawaBench.BridgeTools
             {
                 var saved = new FileInfo(GenFilePaths.FilePathForSavedGame(fileName));
                 if (!saved.Exists || saved.LastWriteTimeUtc == __state) return;
-                WriteSidecar(fileName, Find.CurrentMap);
+                WriteSidecar(fileName);
             }
             catch (Exception e) { SidecarError = "write " + fileName + ": " + e.GetType().Name + ": " + e.Message; }
         }
@@ -420,27 +416,32 @@ namespace JawaBench.BridgeTools
                 "sub=#rrggbb (sub-line colour), title=tiny|small|medium; an unknown key or value is refused). action=clear: removes the labels of the current map whose tag equals 'tag' (all " +
                 "of this map's labels when tag is empty). action=list: returns them. action=show/hide toggles drawing. " +
                 "Labels live in process memory only: NOT saved into the savegame, gone after a restart or a load (re-add " +
-                "them), EXCEPT that every SaveGame writes this map's labels to a sidecar " +
+                "them), EXCEPT that every SaveGame writes the labels of all maps to a sidecar " +
                 "(<SaveDataFolder>/JawaBenchReviewSigns/<save>.txt) and loading that save reads them back. A sub may hold " +
                 "the escape \\n for line breaks (signs); zoomed out, only its first line draws. action=save_sidecar / " +
                 "load_sidecar (saveName) does that by hand. Refuses an op with a cell out of bounds and reports each refusal. " +
                 "Beside each station sign of a walk ('S5 ...', 'STATION 5: ...') the drawer puts two posts, 'Next: S6' and 'Back: S4', " +
-                "that take the camera there on a click; two keys do the same. They need nothing from the caller; list returns them in posts.",
+                "that take the camera there on a click; two keys do the same. They need nothing from the caller; list returns them in posts. " +
+                "In a tour (stations on several maps) the last station of a map leads to the next map. action=go takes the camera to a station " +
+                "of any map ('station': S4 or 4; empty = the first board) in the next drawn frame; posts.lastGo of a later list shows it.",
             ResultDescription = "success, installed, added, refused[], removed, count (this map), labels[] and posts (stops, at, keys, drawn[] with the " +
                 "window pixel of each post's middle, lastGo, camera) for list, draws.")]
         public static async Task<object> ReviewLabel(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
-            [ToolParameter(Description = "add | clear | list | show | hide")] string action = "list",
+            [ToolParameter(Description = "add | clear | list | show | hide | go")] string action = "list",
             [ToolParameter(Description = "add: newline-separated 'x|z|text[|sub[|#rrggbb[|size[|tag[|format]]]]]]'")] string ops = null,
             [ToolParameter(Description = "clear: only labels with this tag (empty = all on this map); add: default tag for ops without one")] string tag = null,
-            [ToolParameter(Description = "save_sidecar / load_sidecar: the save name (no .rws) whose sign sidecar to write from / read onto this map")] string saveName = null)
+            [ToolParameter(Description = "save_sidecar / load_sidecar: the save name (no .rws) whose sign sidecar to write from / read onto its maps")] string saveName = null,
+            [ToolParameter(Description = "go: the station (S4 or 4); empty = the first board of the tour")] string station = null,
+            [ToolParameter(Description = "add, clear, list: the uniqueID of the map whose labels are meant; -1 = the map in view")] int mapId = -1)
         {
             return await ctx.OnMain(() =>
             {
                 JawaBenchReviewLabelDrawer.Install();
-                Map map = Find.CurrentMap;
-                if (map == null) return Fail("No current map.");
+                if (Find.CurrentMap == null) return Fail("No current map.");
+                Map map = mapId < 0 ? Find.CurrentMap : Find.Maps.FirstOrDefault(m => m.uniqueID == mapId);
+                if (map == null) return Fail("No loaded map has uniqueID " + mapId + ".");
                 var L = JawaBenchReviewLabelDrawer.Labels;
                 string act = (action ?? "list").Trim().ToLowerInvariant();
                 int added = 0, removed = 0;
@@ -462,7 +463,7 @@ namespace JawaBench.BridgeTools
                     if (string.IsNullOrEmpty(saveName)) return Fail("action=" + act + " needs saveName.");
                     try
                     {
-                        if (act == "save_sidecar") added = JawaBenchReviewLabelDrawer.WriteSidecar(saveName, map);
+                        if (act == "save_sidecar") added = JawaBenchReviewLabelDrawer.WriteSidecar(saveName);
                         else
                         {
                             added = JawaBenchReviewLabelDrawer.ReadSidecar(saveName);
@@ -476,13 +477,20 @@ namespace JawaBench.BridgeTools
                     removed = L.RemoveAll(l => (l.Game != Current.Game) ||
                                                (l.MapId == map.uniqueID && (string.IsNullOrEmpty(tag) || l.Tag == tag)));
                 }
+                else if (act == "go")
+                {
+                    int number = 0;
+                    string want = (station ?? "").Trim().TrimStart('S', 's');
+                    if (want.Length > 0 && !int.TryParse(want, NumberStyles.Integer, CultureInfo.InvariantCulture, out number)) return Fail("station '" + station + "' is no number.");
+                    if (!JawaBenchStationPosts.Ask(map, number)) return Fail("No walk map has the station " + (want.Length == 0 ? "board" : "S" + number) + ".");
+                }
                 else if (act == "show" || act == "hide")
                 {
                     JawaBenchReviewLabelDrawer.Visible = act == "show";
                 }
                 else if (act != "list")
                 {
-                    return Fail("Unknown action '" + action + "'. Use add, clear, list, show, hide, save_sidecar or load_sidecar.");
+                    return Fail("Unknown action '" + action + "'. Use add, clear, list, go, show, hide, save_sidecar or load_sidecar.");
                 }
                 var mine = L.Where(l => l.MapId == map.uniqueID && l.Game == Current.Game).ToList();
                 return (object)new

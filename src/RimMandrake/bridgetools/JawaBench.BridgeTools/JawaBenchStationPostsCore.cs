@@ -117,6 +117,94 @@ namespace JawaBench.BridgeTools
 
         internal static string BackText(Stop to) => "Back: " + to.Short;
 
+        // ------------------------------------------------------------------------------------------------ a tour of several maps
+
+        /// <summary>A walk map among the maps of one game: its id, its stops, and the mod that its board names.</summary>
+        internal sealed class Leg { public int MapId; public List<Stop> Stops; public string Mod; }
+
+        /// <summary>Where a click goes: a stop, and the map it is on.</summary>
+        internal sealed class Way { public Leg Leg; public Stop Stop; public string Text; }
+
+        private static readonly Regex BoardMod = new Regex(@"^\s*(.+?)(?:\s+v?\d[\w.\-]*)?\s*:\s*THIS WALK", RegexOptions.CultureInvariant);
+
+        internal static string ModOf(string boardTitle)
+        {
+            Match m = BoardMod.Match(boardTitle ?? "");
+            return m.Success ? m.Groups[1].Value : null;
+        }
+
+        /// <summary>The walk maps of a game in the order of a tour: by the lowest station number, which runs on from mod to mod (two walks
+        /// that both start at 1: the older map first). A map with no station is no part of it.</summary>
+        internal static List<Leg> Tour(IEnumerable<Leg> maps) =>
+            maps.Where(m => m.Stops.Any(s => !s.IsBoard)).OrderBy(m => m.Stops.First(s => !s.IsBoard).Number).ThenBy(m => m.MapId).ToList();
+
+        private static Way To(Leg leg, Stop stop, string text) => new Way { Leg = leg, Stop = stop, Text = text };
+
+        private static string Board(Leg leg, string what) => what + ": " + (leg.Mod ?? leg.Stops[0].Short);
+
+        /// <summary>Where "Next" goes from stop i of map at: the next stop; from the last stop of a map the first stop of the next map; from
+        /// the last map round to the first. Null when there is nowhere else.</summary>
+        internal static Way NextWay(IList<Leg> tour, int at, int i)
+        {
+            Leg here = tour[at];
+            if (tour.Count < 2 || i + 1 < here.Stops.Count)
+            {
+                int n = Next(here.Stops.Count, i);
+                return n < 0 ? null : To(here, here.Stops[n], NextText(here.Stops[n]));
+            }
+            Leg to = tour[(at + 1) % tour.Count];
+            return To(to, to.Stops[0], Board(to, at + 1 < tour.Count ? "Next mod" : "To the first mod"));
+        }
+
+        /// <summary>Where "Back" goes: the stop before; from the first stop of a map the last stop of the map before. Null at the start.</summary>
+        internal static Way BackWay(IList<Leg> tour, int at, int i)
+        {
+            Leg here = tour[at];
+            if (i > 0) return To(here, here.Stops[i - 1], BackText(here.Stops[i - 1]));
+            if (at == 0) return null;
+            Leg to = tour[at - 1];
+            Stop last = to.Stops[to.Stops.Count - 1];
+            return To(to, last, BackText(last));
+        }
+
+        /// <summary>Where "pass this mod" goes from the board of a tour's map: to the next map. Null at every other stop, and on the last map.</summary>
+        internal static Way PassWay(IList<Leg> tour, int at, int i) =>
+            i != 0 || at + 1 >= tour.Count ? null : To(tour[at + 1], tour[at + 1].Stops[0], Board(tour[at + 1], "Pass this mod, go to"));
+
+        // ------------------------------------------------------------------------------------------ the signs of a save, on paper
+
+        private const string MapHead = "# map ";
+
+        /// <summary>The lines of a save's sign file: a head for each map, then its signs.</summary>
+        internal static List<string> SignFile(IEnumerable<KeyValuePair<int, List<string>>> maps)
+        {
+            var lines = new List<string>();
+            foreach (var m in maps)
+            {
+                if (m.Value.Count == 0) continue;
+                lines.Add(MapHead + m.Key.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                lines.AddRange(m.Value);
+            }
+            return lines;
+        }
+
+        /// <summary>A sign file, read: map id (null: a file with no head, for the map in view) and its signs.</summary>
+        internal static List<KeyValuePair<int?, List<string>>> ReadSignFile(IEnumerable<string> lines)
+        {
+            var maps = new List<KeyValuePair<int?, List<string>>>();
+            foreach (string raw in lines)
+            {
+                string line = raw.Trim('\r', ' ');
+                if (line.StartsWith(MapHead, StringComparison.Ordinal) && int.TryParse(line.Substring(MapHead.Length).Trim(),
+                        System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out int id))
+                    maps.Add(new KeyValuePair<int?, List<string>>(id, new List<string>()));
+                if (line.Length == 0 || line.StartsWith("#")) continue;
+                if (maps.Count == 0) maps.Add(new KeyValuePair<int?, List<string>>(null, new List<string>()));
+                maps[maps.Count - 1].Value.Add(line);
+            }
+            return maps;
+        }
+
         /// <summary>The stop whose sign is the nearest. notBoard: for the things of the scenes, which are never the board's.</summary>
         internal static int Nearest(IList<Stop> stops, float x, float z, bool notBoard = false)
         {

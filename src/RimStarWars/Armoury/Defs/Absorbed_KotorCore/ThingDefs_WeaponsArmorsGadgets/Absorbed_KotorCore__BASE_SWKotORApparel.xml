@@ -74,14 +74,12 @@
       </defaultIngredientFilter>
     </recipeMaker>
     <comps>
-      <li Class="CompProperties_Forbiddable" />
       <li>
         <compClass>CompColorable</compClass>
       </li>
       <li>
         <compClass>CompQuality</compClass>
       </li>
-      <li Class="CompProperties_Styleable" />
     </comps>
   </ThingDef>
 
@@ -105,11 +103,9 @@
       <useIngredientsForColor>false</useIngredientsForColor>
     </recipeMaker>
     <comps>
-      <li Class="CompProperties_Forbiddable" />
       <li>
         <compClass>CompColorable</compClass>
       </li>
-      <li Class="CompProperties_Styleable" />
     </comps>
   </ThingDef>
 
@@ -138,14 +134,12 @@
       <careIfDamaged>true</careIfDamaged>
     </apparel>
     <comps>
-      <li Class="CompProperties_Forbiddable" />
       <li>
         <compClass>CompColorable</compClass>
       </li>
       <li>
         <compClass>CompQuality</compClass>
       </li>
-      <li Class="CompProperties_Styleable" />
     </comps>
   </ThingDef>
 
@@ -412,7 +406,6 @@
     <!-- <HackingSpeed MayRequire="Ludeon.RimWorld.Ideology">0.000001</HackingSpeed> -->
     <!-- </equippedStatOffsets> -->
     <comps>
-      <li Class="CompProperties_Forbiddable" />
       <li>
         <compClass>CompColorable</compClass>
       </li>
@@ -477,7 +470,6 @@
     <!-- <HackingSpeed MayRequire="Ludeon.RimWorld.Ideology">0.000001</HackingSpeed> -->
     <!-- </equippedStatOffsets> -->
     <comps>
-      <li Class="CompProperties_Forbiddable" />
       <li>
         <compClass>CompColorable</compClass>
       </li>
@@ -1060,7 +1052,6 @@
       <li>guy762_ApparelDroid</li>
     </thingCategories>
     <comps>
-      <li Class="CompProperties_Forbiddable" />
       <li>
         <compClass>CompColorable</compClass>
       </li>

@@ -1920,6 +1920,13 @@
    "parameters": [],
    "required": []
   },
+  "jawa/map_rest": {
+   "parameters": [
+    "action"
+   ],
+   "required": [],
+   "source": "csharp"
+  },
   "jawa/map_seed_foil": {
    "parameters": [
     "builtGroup",
@@ -2817,8 +2824,10 @@
   "jawa/review_label": {
    "parameters": [
     "action",
+    "mapId",
     "ops",
     "saveName",
+    "station",
     "tag"
    ],
    "required": [],

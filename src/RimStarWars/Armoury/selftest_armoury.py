@@ -7,8 +7,10 @@ A mock get_defs serves every patched weapon with the patch's own tool powers (do
 on a list without that mod). Clean must PASS; a power that did not land, one of our absorbed weapons missing, a
 non-numeric power and a blind patch parse must each turn the component red.
 """
+import glob
 import os
 import sys
+import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -117,7 +119,31 @@ def run_ranged(brk=(), targets=None):
     return dict((c["name"], c["verdict"]) for ch in res["chains"] for c in ch["components"])
 
 
+def doubled_comps(cut=None):
+    """A comp that a def and its parent both name stands twice on the thing, and each load of a save that holds one writes
+    "Tried to register the same load ID twice" (56 lines in one walk, 2026-12-31). -> the defs that repeat one. cut: a planted def."""
+    docs = [ET.parse(f).getroot() for f in glob.glob(os.path.join(HERE, "Defs", "**", "*.xml"), recursive=True)]
+    defs = [d for t in docs for d in t.findall("ThingDef")] + ([ET.fromstring(cut)] if cut else [])
+    named = {d.get("Name"): d for d in defs if d.get("Name")}
+    once = ("CompProperties_Forbiddable", "CompProperties_Styleable", "CompColorable", "CompQuality")
+
+    def own(d):
+        c = d.find("comps")
+        return (set() if c is None else {li.get("Class") or li.findtext("compClass") for li in c}), c is not None and c.get("Inherit") == "False"
+
+    bad = []
+    for d in defs:
+        (mine, stop), x = own(d), named.get(d.get("ParentName"))
+        while x is not None and not stop:
+            (its, stop), x = own(x), named.get(x.get("ParentName"))
+            bad += ["%s: %s" % (d.get("Name") or d.findtext("defName"), c) for c in once if c in mine and c in its]
+    return bad
+
+
 def main():
+    check("no apparel def repeats a comp that its parent gives", doubled_comps() == [], doubled_comps())
+    check("a planted repeat is caught", doubled_comps('<ThingDef ParentName="guy762_apparelbase"><defName>x</defName><comps><li Class='
+                                                      '"CompProperties_Styleable"/></comps></ThingDef>') == ["x: CompProperties_Styleable"])
     m = V.melee_targets()
     check("the generated melee patch parses (>= 15 weapons, >= 40 tool powers; 18/49 on 2026-10-03)",
           len(m) >= 15 and sum(len(v) for v in m.values()) >= 40, (len(m), sum(len(v) for v in m.values())))

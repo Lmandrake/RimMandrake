@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 CS = os.path.join(HERE, "JawaBench.BridgeTools")
 CORE = "JawaBenchStationPostsCore.cs"
 PROJ = os.path.join(HERE, "StationPostsSelfTest", "StationPostsSelfTest.csproj")
-N_UNITS = 39
+N_UNITS = 46
 
 # (planted fault: old -> new in the core, the unit that must go red)
 PLANTS = [
@@ -63,6 +63,14 @@ PLANTS = [
     ("float c = cost(b);", "float c = 0f;", "place_goes_round_a_creature"),
     ("float c = cost(b);", "float c = cost(b) >= Never ? Never : 0f;", "place_prefers_ground_to_a_building"),
     ("public bool Clear => Cost < Never;", "public bool Clear => true;", "place_none_is_said"),
+    (".OrderBy(m => m.Stops.First(s => !s.IsBoard).Number)", ".OrderBy(m => m.MapId == 1 ? 0 : 1)", "tour_maps_go_by_their_lowest_station"),
+    ("if (tour.Count < 2 || i + 1 < here.Stops.Count)", "if (true)", "tour_last_station_leads_to_the_next_mods_board"),
+    ("if (at == 0) return null;", "return null;", "tour_back_from_a_board_is_the_mod_before"),
+    ("i != 0 || at + 1 >= tour.Count ? null", "at + 1 >= tour.Count ? null", "tour_a_board_passes_its_mod"),
+    ("if (tour.Count < 2 || i + 1", "if (i + 1", "one_walk_goes_as_it_always_did"),
+    ("if (m.Value.Count == 0) continue;\n                lines.Add(MapHead + m.Key.ToString(System.Globalization.CultureInfo.InvariantCulture));",
+     "if (lines.Count == 0) lines.Add(MapHead + m.Key);", "sign_file_of_several_maps_comes_back"),
+    ("if (maps.Count == 0) maps.Add(new KeyValuePair<int?, List<string>>(null", "if (maps.Count == 0) maps.Add(new KeyValuePair<int?, List<string>>(0", "sign_file_of_old_still_reads"),
     ("if (hadSide < 0) return best;", "return best;", "place_stays_while_it_is_clear"),
 ]
 
@@ -76,6 +84,8 @@ WIRING = [
     (POSTS, "a post under a window does not answer", r"GetWindowAt\(", True),
     (POSTS, "a key with a window that takes all input does nothing", r"AnyWindowAbsorbingAllInput", True),
     (POSTS, "the keys are asked against the game's own bindings", r"KeyPrefs\.KeyPrefsData\.keyPrefs", True),
+    (POSTS, "a stop on another map puts that map in view", r"Current\.Game\.CurrentMap = other;\s*Refresh\(other\);", True),
+    (LABELS, "a save keeps the signs of every map", r"JawaBenchStationPostsCore\.SignFile\(", True),
     (POSTS, "nothing is selected, ordered, paused or spawned", r"\.Select\(\s*(?:pawn|thing|t)\b|ClearSelection|TickManager|GenSpawn|\.Destroy\(|TryTakeOrderedJob|StartJob|Scribe", False),
 ]
 

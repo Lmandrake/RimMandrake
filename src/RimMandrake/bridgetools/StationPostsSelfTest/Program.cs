@@ -80,6 +80,34 @@ namespace JawaBench.BridgeTools
                 Is(C.NextText(new C.Stop { Number = 5, Name = "A haboob" }) + "|" + C.NextText(new C.Stop { Number = 0, Name = "the board" }) + "|"
                    + C.NextText(new C.Stop { Number = 9, Name = "" }) + "|" + C.BackText(new C.Stop { Number = 3, Name = "x" }),
                    "Next: S5  A haboob|Next: the board|Next: S9|Back: S3"));
+            // a tour: three walks on three maps of one game, the numbers run on; map 7 holds other signs
+            C.Leg Leg(int id, string board, params int[] numbers) => new C.Leg { MapId = id, Mod = C.ModOf(board),
+                Stops = C.Stops(new[] { S(board) }.Concat(numbers.Select(k => S("S" + k + " n" + k))).ToList()) };
+            var tour = C.Tour(new[] { Leg(7, "orange"), Leg(1, "GRAFFITI 0.3.9: THIS WALK, answer", 4, 5), Leg(0, "JAWA PEOPLE 1.3.8: THIS WALK", 1, 2, 3), Leg(3, "KEPT: THIS WALK", 6) });
+            string Way(C.Way w) => w == null ? "none" : w.Leg.MapId + ":" + w.Stop.Short + " '" + w.Text + "'";
+            U("tour_maps_go_by_their_lowest_station", () => Is(string.Join(" ", tour.Select(l => l.MapId + "=" + l.Mod)), "0=JAWA PEOPLE 1=GRAFFITI 3=KEPT"));
+            U("tour_last_station_leads_to_the_next_mods_board", () =>
+                Is(Way(C.NextWay(tour, 0, 2)) + " " + Way(C.NextWay(tour, 0, 3)) + " " + Way(C.NextWay(tour, 2, 1)),
+                   "0:S3 'Next: S3  n3' 1:the board 'Next mod: GRAFFITI' 0:the board 'To the first mod: JAWA PEOPLE'"));
+            U("tour_back_from_a_board_is_the_mod_before", () =>
+                Is(Way(C.BackWay(tour, 1, 0)) + " " + Way(C.BackWay(tour, 1, 1)) + " " + Way(C.BackWay(tour, 0, 0)), "0:S3 'Back: S3' 1:the board 'Back: the board' none"));
+            U("tour_a_board_passes_its_mod", () =>
+                Is(Way(C.PassWay(tour, 0, 0)) + " " + Way(C.PassWay(tour, 0, 1)) + " " + Way(C.PassWay(tour, 2, 0)),
+                   "1:the board 'Pass this mod, go to: GRAFFITI' none none"));
+            U("one_walk_goes_as_it_always_did", () =>
+            {
+                var one = C.Tour(new[] { Leg(4, "X 1.0: THIS WALK", 1, 2) });
+                return Is(Way(C.NextWay(one, 0, 2)) + " " + Way(C.BackWay(one, 0, 0)) + " " + Way(C.PassWay(one, 0, 0)), "4:the board 'Next: the board' none none");
+            });
+            U("sign_file_of_several_maps_comes_back", () =>
+            {
+                var file = C.SignFile(new[] { new KeyValuePair<int, List<string>>(2, new List<string> { "1|1|a", "2|2|b" }), new KeyValuePair<int, List<string>>(5, new List<string>()),
+                                              new KeyValuePair<int, List<string>>(3, new List<string> { "3|3|c" }) });
+                return Is(string.Join(";", C.ReadSignFile(file).Select(m => m.Key + ">" + string.Join(",", m.Value))), "2>1|1|a,2|2|b;3>3|3|c");
+            });
+            U("sign_file_of_old_still_reads", () =>
+                Is(string.Join(";", C.ReadSignFile(new[] { "# map 1", "1|1|a\r", "", "# a note", "2|2|b" }).Select(m => m.Key + ">" + string.Join(",", m.Value)))
+                   + " " + string.Join(";", C.ReadSignFile(new[] { "1|1|a" }).Select(m => (m.Key == null ? "here" : "?") + ">" + string.Join(",", m.Value))), "1>1|1|a,2|2|b here>1|1|a"));
             var row = C.Stops(new[] { S("A: THIS WALK", 10, 10), S("S1 a", 50, 10), S("S2 b", 60, 10), S("S3 c", 120, 10) });
             int At(float x, float z, int jumped, int nearestAtJump) => C.At(row, x, z, jumped, ref nearestAtJump);      // one look
             U("at_the_nearest_sign", () => At(118, 12, -1, -1) == 3 && At(9, 9, -1, -1) == 0 ? null : "at " + At(118, 12, -1, -1));
