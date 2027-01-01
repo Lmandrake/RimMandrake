@@ -1,0 +1,1 @@
+A planet save loaded with ignoreModCompatibility on a list that lacks its mods draws a globe with no land (WorldDrawLayer_Terrain throws): put the save's own modIds into the list first. A flat picture that the globe shows at a tenth of its size looks fatter and paler than the offline still, because the mips blur it: sharpen it in the baker and give the sample a negative bias.
