@@ -56,6 +56,13 @@ def t_signs_go_on_a_map_that_is_not_in_view():
                   ("add does not use that map", r"AddOp\(map, line, tag\)"), ("clear does not use that map", r"L\.RemoveAll\([^;]*l\.MapId == map\.uniqueID"))
 
 
+def t_the_camera_shows_the_scene_that_the_plan_names():
+    return (unit("scene_that_the_plan_names_is_taken_as_it_stands")
+            + source("JawaBenchReviewLabels.cs", ("the format key scene= is not read", r'k == "scene"[^}]*l\.Scene = JawaBenchStationPostsCore\.NamedScene\(v\)'),
+                     ("a bad scene is not refused", r"if \(l\.Scene == null\) return"))
+            + source("JawaBenchStationPosts.cs", ("the camera does not take the named scene", r"Core\.Box scene = LabelOf\(stop\)\?\.Scene \?\? Core\.Scene\(")))
+
+
 def t_only_the_map_in_view_runs(text=None):
     return source("JawaBenchMapRest.cs",
                   ("the rest does not end with the loaded game", r"g == Current\.Game"),

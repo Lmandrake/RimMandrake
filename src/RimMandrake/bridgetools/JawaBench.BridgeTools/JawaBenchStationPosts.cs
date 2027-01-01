@@ -383,7 +383,7 @@ namespace JawaBench.BridgeTools
             Strip strip = StripOf(i, true);
             // the strip finds its place above or below the sign: room for it on both sides
             float w = Mathf.Max(sign.x, strip.W), h = sign.y + 2f * (strip.H + Core.Gap);
-            Core.Box scene = Core.Scene(sx, sz, SceneThings(map, i));
+            Core.Box scene = LabelOf(stop)?.Scene ?? Core.Scene(sx, sz, SceneThings(map, i));
             float half = UI.screenHeight / 2f;
             var view = Core.Fit(scene, sx, sz, new Core.Box(-w / 2f, -h / 2f, w, h), UI.screenWidth, UI.screenHeight, EdgeLeft, EdgeRight, EdgeTop,
                 Find.Selector.NumSelected > 0 ? EdgeBottomSelected : EdgeBottom, half / cam.config.sizeRange.max, half / cam.config.sizeRange.min);

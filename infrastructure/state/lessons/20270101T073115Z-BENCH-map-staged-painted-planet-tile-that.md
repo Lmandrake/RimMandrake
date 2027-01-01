@@ -1,0 +1,1 @@
+A map staged on a painted-planet tile that lies 63 to 117 degrees of arc from the sun point (lat 0, lon 0) gets One Light's permanent Terminator front: wind streaks, lightning and a letter on every map. Pick a day-side tile (arc 50 to 60 degrees) for any staged scene.

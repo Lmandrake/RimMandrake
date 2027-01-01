@@ -1,0 +1,1 @@
+A Windows-python bridge client refuses a mutating call from a caller that holds the game lock by pid only: run the script under 'game_lock.py run' (the generation is inherited) or from the clone that took the lock.

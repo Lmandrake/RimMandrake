@@ -21,10 +21,12 @@ sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 CS = os.path.join(HERE, "JawaBench.BridgeTools")
 CORE = "JawaBenchStationPostsCore.cs"
 PROJ = os.path.join(HERE, "StationPostsSelfTest", "StationPostsSelfTest.csproj")
-N_UNITS = 46
+N_UNITS = 47
 
 # (planted fault: old -> new in the core, the unit that must go red)
 PLANTS = [
+    ("n[2] - n[0] + 1, n[3] - n[1] + 1)", "n[2] - n[0], n[3] - n[1])", "scene_that_the_plan_names_is_taken_as_it_stands"),
+    ("if (n[2] < n[0] || n[3] < n[1]) return null;", "", "scene_that_the_plan_names_is_taken_as_it_stands"),
     (r"(?:>>\s*)?(?:S|STATION\s+)", r"(?:S|STATION\s+)", "title_every_form_of_the_walk_signs"),
     (r"(?=$|[\s:,.(\-])(.*)$", "(.*)$", "title_that_is_no_station"),
     ("NameMax ? rest : rest.Substring(0, NameMax - 3).TrimEnd() + \"...\"", "NameMax ? rest : rest", "title_name_is_cut_to_the_limit"),

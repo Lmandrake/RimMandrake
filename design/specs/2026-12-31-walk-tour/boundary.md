@@ -33,6 +33,8 @@ Offline tests: `selftest_tour_maps.py` (each promise by its name), `selftest_sta
 - **one-map-works-as-before.** A walk of one map gets the two posts that it always had.
 - **the-signs-of-every-map-come-back-with-the-save.** A file that an older companion wrote for one map is read as before.
 - **signs-go-on-a-map-that-is-not-in-view.** `mapId` of `jawa/review_label`; the map he looks at stays in view.
+- **the-camera-shows-the-scene-that-the-plan-names.** `scene=x1,z1,x2,z2` in the format of a sign: "Next" brings these cells on the
+  screen with the sign. Without it the posts look for things near the sign, as before. A bad scene is refused, never ignored.
 - **only-the-map-in-view-runs.** With `jawa/map_rest` on: things, people, weather, plants and mod parts of the other maps stay as they
   stand. Off is the default, and a load ends it.
 

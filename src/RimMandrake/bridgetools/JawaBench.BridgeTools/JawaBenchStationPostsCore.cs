@@ -243,6 +243,17 @@ namespace JawaBench.BridgeTools
         internal const float SceneMaxW = 84f, SceneMaxH = 48f;    // a whole colony is no scene: the view stays near the sign
         internal const float MinHalfW = 9f, MinHalfH = 6f;        // a scene of ground or plants alone: this much around the sign
 
+        /// <summary>A scene that the walk plan names: "x1,z1,x2,z2", its lower left and upper right cell. Null when it is no such text.</summary>
+        internal static Box? NamedScene(string text)
+        {
+            string[] p = (text ?? "").Split(',');
+            var n = new int[4];
+            if (p.Length != 4) return null;
+            for (int i = 0; i < 4; i++) if (!int.TryParse(p[i].Trim(), System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out n[i])) return null;
+            if (n[2] < n[0] || n[3] < n[1]) return null;
+            return new Box(n[0], n[1], n[2] - n[0] + 1, n[3] - n[1] + 1);
+        }
+
         /// <summary>The cells of a sign's scene: the things that stand near it and near each other, grown from the sign.</summary>
         internal static Box Scene(float signX, float signZ, IEnumerable<Box> things)
         {

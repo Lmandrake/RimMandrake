@@ -140,6 +140,13 @@ namespace JawaBench.BridgeTools
                 return s.xMax == 118 ? null : s.x + ".." + s.xMax;
             });
             // FlowWorks walk, S27: the fountains stand nearer to the board's sign than to the sign of their own station
+            // the first tour: pits that stand 20 cells above their sign, and a blue floor that is ground only
+            U("scene_that_the_plan_names_is_taken_as_it_stands", () =>
+            {
+                Func<string, string> named = t => { var b = C.NamedScene(t); return b == null ? "none" : b.Value.x + "," + b.Value.y + "," + b.Value.w + "," + b.Value.h; };
+                return Is(named("35,138,80,147") + " " + named(" 4, 5 ,4,5") + " " + named("35,138,80") + " " + named("80,138,35,147") + " " + named("35,147,80,138")
+                          + " " + named("a,1,2,3") + " " + named(null), "35,138,46,10 4,5,1,1 none none none none none");
+            });
             U("scene_things_never_belong_to_the_board", () =>
                 C.Nearest(row, 20, 10) == 0 && C.Nearest(row, 20, 10, true) == 1 ? null : C.Nearest(row, 20, 10) + " " + C.Nearest(row, 20, 10, true));
             string Patches(Func<int, int, int> kind, int max) => string.Join(" ", C.Patches(10, 20, 30, 10, kind, max).Select(b => b.x + "," + b.y + "," + b.w));

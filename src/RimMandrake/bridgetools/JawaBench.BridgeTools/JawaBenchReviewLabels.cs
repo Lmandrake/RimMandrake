@@ -49,10 +49,12 @@ namespace JawaBench.BridgeTools
         public GameFont Font;
         // Format (op field 8, 'key=value;key=value'; every key optional, so an op without it draws as before):
         // align = center (default, the old look) | left | right, for the title and the sub lines;
-        // bg = #rrggbb[aa] box fill; sub = #rrggbb sub-line colour; title = tiny|small|medium title font (else size).
+        // bg = #rrggbb[aa] box fill; sub = #rrggbb sub-line colour; title = tiny|small|medium title font (else size);
+        // scene = x1,z1,x2,z2: the cells that the "Next" posts bring on the screen with this sign (without it they look for things near it).
         public string FmtRaw;
         public TextAnchor TitleAnchor = TextAnchor.UpperCenter, SubAnchor = TextAnchor.UpperCenter;
         public Color? BgColor, SubTextColor;
+        public JawaBenchStationPostsCore.Box? Scene;
         private readonly System.WeakReference<Game> _game = new System.WeakReference<Game>(null);
         public Game Game          // map uniqueIDs restart per game
         {
@@ -170,7 +172,12 @@ namespace JawaBench.BridgeTools
                     else if (vl == "medium") l.Font = GameFont.Medium;
                     else return "title must be tiny/small/medium";
                 }
-                else return "unknown format key '" + k + "' (align, bg, sub, title)";
+                else if (k == "scene")
+                {
+                    l.Scene = JawaBenchStationPostsCore.NamedScene(v);
+                    if (l.Scene == null) return "scene must be x1,z1,x2,z2 (lower left and upper right cell), not " + v;
+                }
+                else return "unknown format key '" + k + "' (align, bg, scene, sub, title)";
             }
             l.FmtRaw = fmt;
             return null;
@@ -412,7 +419,7 @@ namespace JawaBench.BridgeTools
             Description = "DEV ONLY (human review maps). Floating text labels pinned to map cells, drawn every frame " +
                 "over the current map until cleared. action=add: ops is newline-separated label lines " +
                 "'x|z|text[|sub[|#rrggbb[|tiny,small,medium[|tag[|format]]]]]]' (sub = a smaller second line; default colour " +
-                "#ffd27f, size medium; format = 'key=value;...' with align=left|center|right (default center), bg=#rrggbb[aa], " +
+                "#ffd27f, size medium; format = 'key=value;...' with align=left|center|right (default center), bg=#rrggbb[aa], scene=x1,z1,x2,z2 (the cells the Next posts show with the sign), " +
                 "sub=#rrggbb (sub-line colour), title=tiny|small|medium; an unknown key or value is refused). action=clear: removes the labels of the current map whose tag equals 'tag' (all " +
                 "of this map's labels when tag is empty). action=list: returns them. action=show/hide toggles drawing. " +
                 "Labels live in process memory only: NOT saved into the savegame, gone after a restart or a load (re-add " +
