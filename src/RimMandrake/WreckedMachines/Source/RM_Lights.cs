@@ -261,13 +261,16 @@ namespace RimMandrake.WreckedMachines
             if (rot.IsHorizontal && parent.Graphic != null && !parent.Graphic.ShouldDrawRotated && parent.def.graphicData.graphicClass != typeof(Graphic_Single))
                 size = new Vector2(size.y, size.x);
             Vector3 off = parent.Graphic != null ? parent.Graphic.DrawOffset(rot) : Vector3.zero;
+            // west lamps borrowed from the east, on a picture the game flips (the fire layers flip with their mesh)
+            bool mirror = RM_WreckedMachinesLights.MirrorsSpots(parent.def.rotatable && rot == Rot4.West, Props.spotsWest.Count > 0,
+                parent.Graphic != null && parent.Graphic.WestFlipped);
             for (int i = 0; i < spots.Count; i++)
             {
                 RM_LightSpot sp = spots[i];
                 float s = RM_WreckedMachinesLights.Strength(style, state, t, seed, sp.channel, sp.fire);
                 if (s < 0.01f) continue;
                 Vector3 pos = basePos + off + Altitudes.AltIncVect;
-                pos.x += (sp.at.x - 0.5f) * size.x;
+                pos.x += (RM_WreckedMachinesLights.SpotX(sp.at.x, mirror) - 0.5f) * size.x;
                 pos.z += (0.5f - sp.at.y) * size.y;
                 // above 1 the glow swells a little as well as brightening
                 float swell = 1f + 0.35f * Mathf.Clamp01(s - 1f);
@@ -276,7 +279,7 @@ namespace RimMandrake.WreckedMachines
                 c.a *= Mathf.Min(s, 1.4f) / 1.4f + 0.0001f;
                 Block.Clear();
                 Block.SetColor(ShaderPropertyIDs.Color, c);
-                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, Quaternion.AngleAxis(sp.angle, Vector3.up), scale), GlowMat, 0, null, 0, Block);
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, Quaternion.AngleAxis(RM_WreckedMachinesLights.SpotAngle(sp.angle, mirror), Vector3.up), scale), GlowMat, 0, null, 0, Block);
             }
         }
 

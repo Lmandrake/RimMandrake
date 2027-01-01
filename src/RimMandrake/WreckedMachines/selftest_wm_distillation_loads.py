@@ -18,7 +18,9 @@ row that becomes distillable, or a Kludged level as fast as the Refurbished one 
                        rain; a FlowWorks with no foul rain, as src holds on 2026-12-31, leaves that process without work)
   config_rules         FlowWorks' own ConfigErrors rules for the converter hold (a product for distillsAny, the Rare ticker)
   rate_per_grade       each working level makes fresh water at its own rate (litres of input a day x tierRate x output per
-                       input, FlowWorks' defaults where a field is not written). PASS when 0 < Kludged < Refurbished
+                       input, FlowWorks' defaults where a field is not written). The tierRate is the one the game runs by: the
+                       level's shipped ratio (kludgedRatio, refurbishedRatio in Source/WreckedMachinesMod.cs), which
+                       RM_GradeText.Apply writes over the XML value. PASS when 0 < Kludged < Refurbished
   refuses_named        no FlowWorks LiquidDef whose name is tar, oil, fuel, propane or slime is distillable, no level names a
                        process that such a liquid's conversions use, at least one other liquid is distillable, and the product
                        is not one of them. The rows found must include tar, a fuel and a slime (sanity probe)
@@ -112,11 +114,25 @@ def converter_defaults():
     raise CouldNotLook("FlowWorks' Source holds no CompLiquidConverter.cs")
 
 
+def shipped_ratios():
+    """level defName -> the tierRate the game gives it: RM_GradeText.Apply writes the level's ratio over the XML value."""
+    src = os.path.join(HERE, "Source")
+    if not re.search(r'GetField\("tierRate"\)\??\.SetValue\(conv,\s*RM_ProcessLists\.RatioOf\(d\)\)', _read(os.path.join(src, "RM_Grades.cs"))):
+        raise CouldNotLook("RM_Grades.cs no longer writes the level's ratio over tierRate: read what rate the game runs by now")
+    mod, out = _read(os.path.join(src, "WreckedMachinesMod.cs")), {}
+    for lv, field in zip(WORKING, ("kludgedRatio", "refurbishedRatio")):
+        m = re.search(r"public\s+static\s+float\s+%s\s*=\s*([\d.]+)f?\s*;" % field, mod)
+        if not m:
+            raise CouldNotLook("WreckedMachinesMod.cs holds no shipped value of %s" % field)
+        out[lv] = float(m.group(1))
+    return out
+
+
 def _levels(root):
     return {(d.findtext("defName") or "").strip(): d for d in root.findall("ThingDef")}
 
 
-def clause_rows(root, liquids, defaults):
+def clause_rows(root, liquids, defaults, ratios):
     """What the module makes, what it refuses and what it draws. -> [(row, ok, detail)]"""
     rows, defs = [], _levels(root)
 
@@ -132,6 +148,7 @@ def clause_rows(root, liquids, defaults):
         except ValueError as e:
             why.append("%s: a rate field is no number (%s)" % (lv, e))
             continue
+        v["tierRate"] = ratios[lv]
         rate[lv] = (v["inputLitresPerDay"] * v["tierRate"] * v["distillOutputLitres"] / v["distillInputLitres"]
                     if v["distillInputLitres"] > 0 else 0.0)
     k, r = rate.get(WORKING[0]), rate.get(WORKING[1])
@@ -346,7 +363,7 @@ def _child(parent, tag):
     return node if node is not None else ET.SubElement(parent, tag)
 
 
-def _clause_plant(root, liquids, how):
+def _clause_plant(root, liquids, how, ratios):
     """One fault in a copy of the clause rows' inputs. -> (root, liquids). A field that the shipped def leaves out is made."""
     r, liq = copy.deepcopy(root), dict(liquids)
     defs = _levels(r)
@@ -358,8 +375,15 @@ def _clause_plant(root, liquids, how):
                 conv[LEVELS[1]].remove(node)
             if conv[LEVELS[2]].find(k) is not None:
                 ET.SubElement(conv[LEVELS[1]], k).text = conv[LEVELS[2]].findtext(k)
+        # the Kludged level takes in so much more that its smaller ratio makes up the difference
+        litres = float(conv[LEVELS[2]].findtext("inputLitresPerDay")) * ratios[LEVELS[2]] / ratios[LEVELS[1]]
+        _child(conv[LEVELS[1]], "inputLitresPerDay").text = repr(litres)
     elif how == "rate_zero":
-        _child(conv[LEVELS[1]], "tierRate").text = "0"
+        _child(conv[LEVELS[1]], "inputLitresPerDay").text = "0"
+    elif how == "rate_reversed_by_input":     # the XML tierRates read ordered; the game overwrites them, and Kludged is faster
+        for lv, litres, tier in ((LEVELS[1], "400", "0.2"), (LEVELS[2], "100", "1")):
+            _child(conv[lv], "inputLitresPerDay").text = litres
+            _child(conv[lv], "tierRate").text = tier
     elif how in ("tar", "slime", "fuel"):
         dn = sorted(d for d in liq if refused_word(d) == how)[0]
         liq[dn] = (True, liq[dn][1])
@@ -376,7 +400,7 @@ def _clause_plant(root, liquids, how):
     return r, liq
 
 
-CLAUSE_PLANTS = (("rate_equal", "rate_per_grade"), ("rate_zero", "rate_per_grade"), ("tar", "refuses_named"),
+CLAUSE_PLANTS = (("rate_equal", "rate_per_grade"), ("rate_reversed_by_input", "rate_per_grade"), ("rate_zero", "rate_per_grade"), ("tar", "refuses_named"),
                  ("slime", "refuses_named"), ("fuel", "refuses_named"), ("process", "refuses_named"),
                  ("picture_gone", "own_pictures"), ("picture_shared", "own_pictures"), ("vanilla_picture", "own_pictures"))
 
@@ -387,12 +411,12 @@ def main():
         classes, enums = flowworks_classes()
         root = ET.fromstring(_read(LEVEL_FILE))
         line_roots = [ET.fromstring(_read(f)) for f in LINE_FILES]
-        liquids, defaults = flowworks_liquids(), converter_defaults()
+        liquids, defaults, ratios = flowworks_liquids(), converter_defaults(), shipped_ratios()
     except (CouldNotLook, ET.ParseError) as e:
         print("T_DISTILLATION_LOADS: COULD NOT LOOK: %s" % e)
         return 2
     rows, n = rows_for(root, line_roots, pid, shipped, classes, enums, liquids)
-    rows += clause_rows(root, liquids, defaults)
+    rows += clause_rows(root, liquids, defaults, ratios)
     for row, ok, detail in rows:
         print("%-18s %-4s %s" % (row, "PASS" if ok else "FAIL", detail))
     bad = [r for r, ok, _ in rows if not ok]
@@ -408,8 +432,8 @@ def main():
         if dict((r, ok) for r, ok, _ in prow)[want]:
             blind.append("%s did not turn %s red" % (how, want))
     for how, want in CLAUSE_PLANTS if plantable else ():
-        p_root, p_liquids = _clause_plant(root, liquids, how)
-        if dict((r, ok) for r, ok, _ in clause_rows(p_root, p_liquids, defaults))[want]:
+        p_root, p_liquids = _clause_plant(root, liquids, how, ratios)
+        if dict((r, ok) for r, ok, _ in clause_rows(p_root, p_liquids, defaults, ratios))[want]:
             blind.append("%s did not turn %s red" % (how, want))
     total = len(PLANTS) + len(CLAUSE_PLANTS)
     print("planted faults: %d of %d caught%s" % (total - len(blind) if plantable else 0, total, "; " + "; ".join(blind) if blind else ""))

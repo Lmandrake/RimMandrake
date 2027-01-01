@@ -127,6 +127,18 @@ namespace RimMandrake.WreckedMachines
             }
         }
 
+        // ── A lamp on a flipped picture. ──
+
+        /// <summary>A rotatable machine that faces west with no lamps authored for the west borrows the east ones; when its west
+        /// picture is the east one flipped, the borrowed lamps are flipped with it.</summary>
+        public static bool MirrorsSpots(bool facingWest, bool westAuthored, bool westFlipped) => facingWest && !westAuthored && westFlipped;
+
+        /// <summary>A spot's place across the picture (0..1), on the flipped picture when mirrored.</summary>
+        public static float SpotX(float x, bool mirrored) => mirrored ? 1f - x : x;
+
+        /// <summary>A spot's turn in degrees, on the flipped picture when mirrored.</summary>
+        public static float SpotAngle(float angle, bool mirrored) => mirrored ? -angle : angle;
+
         // ── The wealth rule (bar "A relic brings no raids"). ──
 
         /// <summary>A machine of a line at Wrecked, Kludged or Refurbished is a relic: its value is left out of the colony wealth

@@ -104,6 +104,17 @@ namespace RimMandrake.WreckedMachines.SelfTest
             }
             Check("wealth: Wrecked, Kludged and Refurbished of a line are left out; the Original, other things and switch-off count", wealth);
 
+            // 4. a lamp borrowed from the east picture follows the flip
+            bool only = true;
+            foreach (bool west in new[] { false, true })
+                foreach (bool own in new[] { false, true })
+                    foreach (bool flipped in new[] { false, true })
+                        only &= RM_WreckedMachinesLights.MirrorsSpots(west, own, flipped) == (west && !own && flipped);
+            Check("lamps are mirrored only facing west, with none authored for the west, on a flipped picture", only);
+            float x = RM_WreckedMachinesLights.SpotX(0.8f, true), turn = RM_WreckedMachinesLights.SpotAngle(30f, true);
+            Check("a mirrored lamp at 0.8 turned 30 sits at 0.2 turned -30", Math.Abs(x - 0.2f) < 0.0001f && turn == -30f, x + " / " + turn);
+            Check("an unmirrored lamp stays", RM_WreckedMachinesLights.SpotX(0.8f, false) == 0.8f && RM_WreckedMachinesLights.SpotAngle(30f, false) == 30f);
+
             Console.WriteLine(fails == 0 ? "T_LIGHTS_WEALTH: PASS" : "T_LIGHTS_WEALTH: FAIL (" + fails + ")");
             return fails == 0;
         }
