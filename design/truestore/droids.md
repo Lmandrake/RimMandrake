@@ -84,6 +84,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - Simple droids do the dangerous work for the Jawa: "go do dangerous things for me, you can be fixed if you get mauled, I can't." They wander the desert and poke with probes for water. It is "a driving force in our design" (2026-12-27). [DROIDWORKSANSWERS:111]
 - One or two droids older than anyone can date turn up in a campaign as nameless relics. The other droids of the old games leave the build, and their pictures are kept (his card of 2026-12-27). [DROIDWORKSANSWERS:122]
 - A droid part keeps one size on every body it is fitted to; a head is never shrunk for a larger body: "we're just welding things together, not making smaller versions of them" (his words of 2026-12-31). [SAID:3435]
+- He commissions a great hauler droid of two by two cells "for REALLY big things that's all about industrial-scale hauling". It has "effectively built-in shelving units that could be loaded with very heavy things (inventory equivalent)", or it lifts and drags one thing like anybody. Beasts of burden "should work this way too". Not built. (2026-12-31) [SAID:3722]
 
 ## War droids
 

@@ -850,6 +850,17 @@
    }
   },
   {
+   "statement": "He commissions a great hauler droid of two by two cells \"for REALLY big things that's all about industrial-scale hauling\". It has \"effectively built-in shelving units that could be loaded with very heavy things (inventory equivalent)\", or it lifts and drags one thing like anybody. Beasts of burden \"should work this way too\". Not built. (2026-12-31) [SAID:3722]",
+   "sources": {
+    "SAID:3722": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2027-01-01T02:18:16Z\", \"eid\": \"S20270101T021816Z-e63f\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20270101T021816Z-e63f\", \"session\": \"158fc1e2-be66-40f5-86fa-595a25005f0c\", \"source\": \"typed\", \"words\": \"I would also like to commission a 2x2 large hauler droid for REALLY big things that's all about industrial-scale hauling. It would have effectively built-in shelving units that could be loaded with very heavy things (inventory equivalent) or or it can just do the lift/drag solution like normal. Study this concept for feasibility and if it looks good, send it to Droidworks please and give it a pseudo Star Wars background. Look in canon to see if there's anything like that already there. Of course this isn't that different than a beast of burden really... and they should work this way too. Do we have Giddyup as part of our mod research exploration? That seems like it might interact with Gimme a Hand fairly strongly.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "\"Combat droids should be virtually impossible to takeover. They tend to blow up. So their parts are rare and the heads are essentially impossible.\" A rare frame or limb is the prize, and a goofy repair droid's head on a combat frame is \"gold\" (his card of 2026-12-27). [DROIDWORKSANSWERS:120-121]",
    "sources": {
     "DROIDWORKSANSWERS:120-121": {
