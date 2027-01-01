@@ -56,6 +56,9 @@
     <!-- floating creatures: bob, drift, tilt and their shadow -->
     <Compile Include="RM_FloatMotionMath.cs" />
     <Compile Include="RM_Floating.cs" />
+    <!-- the shadow of an animal larger than any of the game's -->
+    <Compile Include="RM_LargeShadowMath.cs" />
+    <Compile Include="RM_LargeShadowPatch.cs" />
     <Compile Include="RM_AmbushJobPolicy.cs" />
     <Compile Include="RM_WorldStarsMath.cs" />
     <Compile Include="RM_WorldStarsPatch.cs" />

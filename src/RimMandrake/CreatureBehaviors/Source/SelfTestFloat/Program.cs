@@ -181,6 +181,29 @@ public static class Program
             settledRise = Math.Max(settledRise, At(RM_FloatMedium.Air, 3, tick, 0.7f, settle: 1f).rise);
         Check("settled pose tightens shadow via negative rise", settledRise < -0.5f && settledRise >= -1f, "max rise " + settledRise.ToString("0.000"));
 
+        // The shadow of a large beast: drawn beasts of 64 x 64, two legs under a body whose tail stands high above the middle.
+        {
+            const int N = 64;
+            float[] px = new float[N * N];
+            void Box(int x0, int x1, int y0, int y1) { for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++) px[y * N + x] = 1f; }
+            Box(20, 26, 8, 20); Box(44, 50, 8, 20); Box(18, 56, 20, 32); Box(4, 10, 30, 60);   // feet, body, tail
+            RM_LargeShape shape = RM_LargeShadowMath.Read(px, N);
+            foreach (float d in new[] { 5f, 10.18f, 16.38f })
+            {
+                RM_LargeShadow g = RM_LargeShadowMath.Of(shape, d, false, 0f, 0f);
+                float foot = (8f / N - 0.5f) * d, cell = d / N;
+                Check("large shadow " + d + ": touches the feet", g.z - g.deep / 2 < foot && g.z + g.deep / 2 > foot && g.z < foot + 12 * cell,
+                    "foot " + foot.ToString("0.00") + " middle " + g.z.ToString("0.00") + " deep " + g.deep.ToString("0.00"));
+                Check("large shadow " + d + ": as wide as the feet stand, and under them", g.wide > 30 * cell && g.wide < 38 * cell
+                    && Math.Abs(g.x - (35f / N - 0.5f) * d) < cell, "wide " + g.wide.ToString("0.00") + " x " + g.x.ToString("0.00"));
+                Check("large shadow " + d + ": a mirrored picture mirrors it", Math.Abs(g.x + RM_LargeShadowMath.Of(shape, d, true, 0f, 0f).x) < 1e-4f);
+                RM_LargeShadow up = RM_LargeShadowMath.Of(shape, d, false, 0.6f, 1f);
+                Check("large shadow " + d + ": in the air under the whole body and paler", up.wide > 34 * cell && up.z < foot - 0.6f
+                    && up.alpha < g.alpha && up.alpha > 0f, "wide " + up.wide.ToString("0.00") + " z " + up.z.ToString("0.00"));
+            }
+            Check("large shadow: an empty picture gives none", RM_LargeShadowMath.Of(RM_LargeShadowMath.Read(new float[N * N], N), 8f, false, 0f, 0f).alpha == 0f);
+        }
+
         // Cost: 200 floaters, one pose each per frame. Danger guarded: a frame at 60 a second has 16.7 ms.
         float sink = 0f; RM_FloatTuning air = RM_FloatTuning.Default(RM_FloatMedium.Air);
         for (int i = 0; i < 20000; i++) sink += RM_FloatMotion.Pose(air, i, i, 1f, 1f, 1f, 0f, 0f).dz;

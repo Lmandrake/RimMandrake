@@ -990,7 +990,8 @@
    "item": "",
    "flipbook": "locked",
    "sets": [
-    "Tibidee"
+    "Tibidee",
+    "TibideeVariant"
    ],
    "tex": "swanimals/Tibidee/Tibidee",
    "static": {

@@ -331,6 +331,8 @@ namespace RimMandrake.CreatureBehaviors
     //  48. floatEnabled / floatStrength — RM_Floating.cs. Off: a race carrying
     //      RM_FloatExtension is drawn on its cell with the game's own shadow. The
     //      dial scales the bob, the drift and the tilt, never the height. Purely visual.
+    //      largeShadowEnabled — RM_LargeShadowPatch.cs. Off: an animal of 4.9 squares or more has the
+    //      game's own shadow, a box of one square at the middle of its picture. Purely visual.
     //  48. perceivedBeautyEnabled / perceivedBeautyMultiplier — RM_PerceivedBeautyPatches.cs
     //      (OLLOPOM_OUTDOOR_BEAUTY). A race carrying RM_PerceivedBeautyExtension adds its beautyOutdoors
     //      (× the multiplier) to its own cell's beauty while that cell is psychologically outdoors. Off: no
@@ -529,6 +531,7 @@ namespace RimMandrake.CreatureBehaviors
         public static bool sandBuriedGraphicEnabled = true;
         public static bool floatEnabled = true;
         public static float floatStrength = 1f;
+        public static bool largeShadowEnabled = true;
         // RM_CompSandSwimActs.cs (0.3.4). Off: a body in the sand ends in a level line with the heap in front, as before.
         public static bool sandEdgeEnabled = true;
         // OLLOPOM_OUTDOOR_BEAUTY — RM_PerceivedBeautyPatches.cs. Off: creatures add nothing to perceived beauty (vanilla).
@@ -789,6 +792,7 @@ namespace RimMandrake.CreatureBehaviors
             Scribe_Values.Look(ref rollTracksEnabled, "rollTracksEnabled", true);
             Scribe_Values.Look(ref sandBuriedGraphicEnabled, "sandBuriedGraphicEnabled", true);
             Scribe_Values.Look(ref floatEnabled, "floatEnabled", true);
+            Scribe_Values.Look(ref largeShadowEnabled, "largeShadowEnabled", true);
             Scribe_Values.Look(ref floatStrength, "floatStrength", 1f);
             Scribe_Values.Look(ref sandEdgeEnabled, "sandEdgeEnabled", true);
             Scribe_Values.Look(ref perceivedBeautyEnabled, "perceivedBeautyEnabled", true);
@@ -1443,6 +1447,13 @@ namespace RimMandrake.CreatureBehaviors
                     list.Label("  How far they move: " + floatStrength.ToStringPercent() + " (0%: they hang still)");
                     floatStrength = Mathf.Round(list.Slider(floatStrength, 0f, 2f) * 20f) / 20f;
                 }
+                list.GapLine();
+            }
+            if (Group(list, "Shadows of large beasts", new[] { "largeShadowEnabled" }, new string[0]))
+            {
+                list.CheckboxLabeled("A large beast's shadow lies at its feet", ref largeShadowEnabled,
+                    "An animal larger than a thrumbo casts a soft shadow as wide as its feet stand, and a large flier casts one under its "
+                  + "whole body. Off: each has the game's own shadow, which is one square or less. Purely visual.");
                 list.GapLine();
             }
             if (Group(list, "Pretty creatures outdoors", new[] { "perceivedBeautyEnabled", "perceivedBeautyMultiplier" }, new[] { "PerceivedBeauty" }))

@@ -46,9 +46,12 @@ def run(reply) -> tuple[int, str]:
         def __exit__(self, *_a):
             return False
 
-        def call(self, _tool, _args):
+        def call(self, _tool, args):
             if isinstance(reply, Exception):
                 raise reply
+            if not args.get("deep"):       # the real tool: an object field is a word, not its numbers (Steve1, 2027-01-01)
+                return {"defs": [dict(d, fields={"defaultGraphicData": "(object GraphicData; pass deep=true)"})
+                                 if d.get("fields") else d for d in reply["defs"]]}
             return reply
 
     stub = types.ModuleType("rimbridge_client")

@@ -268,18 +268,25 @@ namespace RimMandrake.CreatureBehaviors
             bool shallow = shallowWater == null || ground.affordances != null && ground.affordances.Contains(shallowWater);
             if (!RM_FloatMotion.CastsShadow(ext.medium, ground.IsWater, shallow)) return;
             float alpha = RM_FloatMotion.ShadowAlpha(ext.Tuning.shadow, s.pose.rise, s.aloft);
-            int shade = Mathf.Clamp(Mathf.RoundToInt(alpha * 64f), 0, 64);
             Graphic body = pawn.Drawer.renderer.BodyGraphic;
-            if (shade == 0 || body == null) return;
+            if (alpha <= 0f || body == null) return;
             // The ground under the body: where the picture's lowest painted part would touch it with no lift at all. The shadow
             // drifts sideways with the body and never up or down.
             RM_SilMask shape = RM_SilhouetteMasks.Of(body.MatAt(pawn.Rotation, pawn)?.mainTexture);
             float wide = RM_FloatMotion.ShadowWidth((shape.u1 - shape.u0) * body.drawSize.x * 1.15f, s.pose.rise);
             float foot = drawLoc.z - s.pose.dz - FlightLift * Flight(pawn) + (shape.v0 - 0.5f) * body.drawSize.y;
-            Vector3 at = new Vector3(drawLoc.x, AltitudeLayer.Shadows.AltitudeFor(), foot + wide * 0.12f);
+            DrawDisc(new Vector3(drawLoc.x, 0f, foot + wide * 0.12f), wide, wide * 0.45f, alpha);
+        }
+
+        /// <summary>One soft shadow on the ground, its middle at `at`.</summary>
+        internal static void DrawDisc(Vector3 at, float wide, float deep, float alpha)
+        {
+            int shade = Mathf.Clamp(Mathf.RoundToInt(alpha * 64f), 0, 64);
+            if (shade == 0) return;
+            at.y = AltitudeLayer.Shadows.AltitudeFor();
             Material mat = shadowMats[shade] ?? (shadowMats[shade] = MaterialPool.MatFrom(ShadowDisc(), ShaderDatabase.Transparent,
                 new Color(1f, 1f, 1f, shade / 64f)));
-            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, new Vector3(wide, 1f, wide * 0.45f)), mat, 0);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, new Vector3(wide, 1f, deep)), mat, 0);
         }
 
         /// <summary>A soft black disc. Not the game's Things/Skyfaller/SkyfallerShadowCircle: that picture is nearly transparent

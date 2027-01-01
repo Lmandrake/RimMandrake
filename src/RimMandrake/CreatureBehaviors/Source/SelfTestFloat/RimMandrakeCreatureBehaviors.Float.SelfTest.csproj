@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <Compile Include="..\RM_FloatMotionMath.cs" />
+    <Compile Include="..\RM_LargeShadowMath.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
 

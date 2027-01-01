@@ -53,7 +53,7 @@ def main(argv: list[str]) -> int:
         host, port, token = resolve_endpoint()
         with RimBridge(host, port, token) as rb:
             reply = rb.call("jawa/get_defs", {"defs": ";".join(f"GraphicStateDef/{n}" for _, _, n in rows),
-                                              "fields": "defaultGraphicData", "limit": len(rows) + 10})
+                                              "fields": "defaultGraphicData", "deep": True, "limit": len(rows) + 10})
     except Exception as e:  # noqa: BLE001 - any bridge fault is a could-not-look, named
         print(f"UNMEASURED: bridge call failed: {type(e).__name__}: {e}")
         return 2

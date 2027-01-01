@@ -27,7 +27,8 @@ TAGS = ("flyingAnimationFramePathPrefix", "flyingAnimationFramePathPrefixFemale"
 VANILLA = {"Things/Pawn/Animal/Chicken/Chicken_Flying_": "Core Chicken flip-book (RM_Kirruk)"}
 # Sets that must be seen, so a blind scan fails loudly instead of passing empty.
 MUST_SEE = ("swanimals/Brezak/Brezak_Flying_", "swanimals/Drexl/Drexl_Flying_", "swanimals/Thranta/Thranta_Flying_",
-            "swanimals/Tibidee/Tibidee_Flying_", "swanimals/Beldon/BeldonC_Flying_")
+            "swanimals/Tibidee/Tibidee_Flying_", "swanimals/Tibidee/TibideeVariant_Flying_",
+            "swanimals/Beldon/BeldonC_Flying_")
 
 
 def mod_root(p: Path) -> Path:

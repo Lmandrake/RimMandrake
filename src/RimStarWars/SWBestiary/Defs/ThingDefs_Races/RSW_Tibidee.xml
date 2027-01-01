@@ -189,6 +189,8 @@
     <ecoSystemWeight>0.2</ecoSystemWeight>
     <wildGroupSize>1~2</wildGroupSize>
     <flyingAnimationFramePathPrefix>swanimals/Tibidee/Tibidee_Flying_</flyingAnimationFramePathPrefix>
+    <!-- The brown look is the female's. As an alternateGraphics entry it turned white in the air: the game gives those one flip-book. -->
+    <flyingAnimationFramePathPrefixFemale>swanimals/Tibidee/TibideeVariant_Flying_</flyingAnimationFramePathPrefixFemale>
     <flyingAnimationFrameCount>4</flyingAnimationFrameCount>
     <flyingAnimationTicksPerFrame>10</flyingAnimationTicksPerFrame>
     <flyingAnimationDrawSize>1.0</flyingAnimationDrawSize>
@@ -204,6 +206,14 @@
             <offset>(0,0,-0.2)</offset>
           </shadowData>
         </bodyGraphicData>
+        <femaleGraphicData>
+          <texPath>swanimals/Tibidee/TibideeVariant</texPath>
+          <drawSize>2.735</drawSize>
+          <shadowData>
+            <volume>(0.4, 0.3, 0.3)</volume>
+            <offset>(0,0,-0.2)</offset>
+          </shadowData>
+        </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Tibidee/Tibidee_Dessicated</texPath>
           <drawSize>2.735</drawSize>
@@ -218,6 +228,14 @@
             <offset>(0,0,-0.25)</offset>
           </shadowData>
         </bodyGraphicData>
+        <femaleGraphicData>
+          <texPath>swanimals/Tibidee/TibideeVariant</texPath>
+          <drawSize>8.205</drawSize>
+          <shadowData>
+            <volume>(0.6, 0.45, 0.45)</volume>
+            <offset>(0,0,-0.25)</offset>
+          </shadowData>
+        </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Tibidee/Tibidee_Dessicated</texPath>
           <drawSize>8.205</drawSize>
@@ -232,16 +250,19 @@
             <offset>(0,0,-0.3)</offset>
           </shadowData>
         </bodyGraphicData>
+        <femaleGraphicData>
+          <texPath>swanimals/Tibidee/TibideeVariant</texPath>
+          <drawSize>10.94</drawSize>
+          <shadowData>
+            <volume>(0.8, 0.6, 0.6)</volume>
+            <offset>(0,0,-0.3)</offset>
+          </shadowData>
+        </femaleGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/Tibidee/Tibidee_Dessicated</texPath>
           <drawSize>10.94</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>
-    <!-- EXTRA_LOOKS_WIRE_AS_THEY_TRICKLE_IN: the commissioned colour variant (commission.csv) -->
-    <alternateGraphicChance>0.35</alternateGraphicChance>
-    <alternateGraphics>
-      <li><texPath>swanimals/Tibidee/TibideeVariant</texPath></li>
-    </alternateGraphics>
   </PawnKindDef>
 </Defs>
