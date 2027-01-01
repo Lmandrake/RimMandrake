@@ -247,7 +247,9 @@ def take(a):
         tiles = sorted(groups[key])
         random.Random("%s/%s/%s" % (key + (a.seed,))).shuffle(tiles)
         jobs += [(key, t) for t in tiles[:a.per]]
-    if a.tiles:
+    if a.layer:     # the tile tools read the surface alone: the biomes come from --only, on tiles far apart
+        jobs = [((b, 1), 500 + 97 * i) for i, b in enumerate(b for b in a.only.split(",") for _ in range(a.per))]
+    elif a.tiles:
         jobs = [(world[t][:2], t) for t in map(int, a.tiles.split(","))]
     k, n = map(int, a.shard.split("/"))
     jobs = [j for i, j in enumerate(jobs) if i % n == k and j[1] not in done]
@@ -256,7 +258,10 @@ def take(a):
     home = call("jawa/map_info").get("mapId")
     for (biome, hills), tile in jobs:
         t0 = time.time()
-        g = call("jawa/world_tile_map_generate", tile=tile, suggestedMapParent="Camp", _rimBridgeTimeoutMs=CALL_S * 1000)
+        where = {"layer": a.layer, "suggestedMapParent": "RM_SeabedSite", "biome": biome} if a.layer else {"suggestedMapParent": "Camp"}
+        if a.size:
+            where.update(sizeX=a.size, sizeZ=a.size)
+        g = call("jawa/world_tile_map_generate", tile=tile, _rimBridgeTimeoutMs=CALL_S * 1000, **where)
         if g.get("mapId") is None:
             print("COULD NOT LOOK %s %s tile %d: %s" % (biome, HILLS.get(hills), tile, str(g.get("message") or g)[:200]), flush=True)
             continue
@@ -274,7 +279,7 @@ def take(a):
             call("jawa/set_current_map", mapId=home)
         call("jawa/map_drop", mapIndex=g.get("mapIndex"), notifyPlayer=False)
         for o in call("jawa/world_objects_get", tiles=str(tile)).get("objects") or []:
-            if o.get("def") == "Camp":
+            if o.get("def") in ("Camp", "RM_SeabedSite"):
                 call("jawa/world_objects_remove", ids=str(o["id"]))
     return 0 if written == len(jobs) else 2
 
@@ -408,6 +413,8 @@ def main(argv):
     t.add_argument("--per", type=int, default=1, help="maps for each biome and kind of ground")
     t.add_argument("--arrive", action="store_true", help="also ask for the place that an arriving ship gets, which opens a hollow where there is none")
     t.add_argument("--only", help="biomes, by comma")
+    t.add_argument("--layer", help="RM_SeabedLayer: maps of the sea floor, of the floor biomes that --only names")
+    t.add_argument("--size", type=int, help="cells of a side; none: as the planet has it (the campaign's planet: 325)")
     t.add_argument("--tiles", help="these tiles and no others, by comma: to make one map again")
     t.add_argument("--shard", default="0/1", help="k/n: this game makes every n-th map from the k-th")
     t.add_argument("--seed", default="1")

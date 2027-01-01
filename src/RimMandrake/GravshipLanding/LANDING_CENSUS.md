@@ -6,7 +6,7 @@ A share is the part of all positions and turns that the mod's judge accepts; two
 "Rule before": a trunk refuses from 6 cells wide, all mountain rock refuses. "Rule now": a trunk refuses from 12 cells
 wide, and rock up to 5 cells thick with no thick roof is crushed. The last column is one map of each kind, asked with
 `--arrive`: where a ship that arrives is put. "A hollow" is ground opened in the rock with a ragged edge, on a map that has
-no place. No sea and no seabed is measured here, but The Chill, whose open water stands in the table.
+no place. Of the open seas only The Chill stands in the table.
 
 | biome | ground | maps | lands, rule before | lands, rule now | what stops it now | a ship that arrives |
 |---|---|---|---|---|---|---|
@@ -92,3 +92,9 @@ no place. No sea and no seabed is measured here, but The Chill, whose open water
 155 maps: 74 had no place under the rule before, 34 have none now, all but the open water of The Chill for mountain rock, mountain
 roof, great trunks or lava. Of the 77 maps that were asked for an arrival, 77 gave a place that the judge accepts: 59 on
 ground as it grew, 18 in a hollow.
+
+The four sea floors (Twilight Sea, Grey Sea, The Scald, The Chill; one map each of 325 by 325 cells on a test planet, `--layer
+RM_SeabedLayer`) have nothing on them that stops the ship: every position and turn inside the map's edge lands.
+
+The lone island of tile 8890 (Cauldron, large hills) was measured again after its cleared landing square was taken out: about 3,000
+positions on each turn let the ship down.
