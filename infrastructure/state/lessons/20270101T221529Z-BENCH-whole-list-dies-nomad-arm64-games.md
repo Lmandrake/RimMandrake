@@ -1,0 +1,3 @@
+The user's whole mod list (307 mods) does not load on the headless games of Nomad (NomadH1 to NomadH6). Three starts on NomadH6, 2027-01-01, ended about 15 seconds into the load with signal 7 (SIGBUS, container exit 135) on the main thread in compiled code, with 4.5 GB of memory free; game_instance.py says only 'ended during its load', link record GAME_ENDED. Leaving out the two mods that came next did not help: the game died one mod earlier. Nomad's virtual machine is arm64, Guardian's games are x86. A list of 50 mods loads there. Send a whole-list load to SteveH1 or SteveH2, and do not spend 20 minutes on copying 900 MB to Nomad first. Cause not found.
+item: NONE
+home: infrastructure/stevedesktop/RUNBOOK.md

@@ -1,0 +1,3 @@
+A recipe or mass change that must come after every other mod belongs in the mod's own code (LongEventHandler.ExecuteWhenFinished, rows in a Def of the mod), not in an XML patch that asks to be last in the load order. True Weight 0.2.0 does this for 231 designed things: it reads right at place 8 of 50 mods, a row for a missing mod is skipped with no red line, and a settings switch can put the old recipe back. An XML patch can do none of the three. After the costs change, write the recipe of the bench again too: the game made that RecipeDef from the old cost list.
+item: NONE
+home: skills/rimworld-modding
