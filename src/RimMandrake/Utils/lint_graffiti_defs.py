@@ -114,8 +114,12 @@ def main(argv):
         if inherited(d, "category") != "Filth":
             E("gr-class", "%s: category is %r, not Filth" % (tag, inherited(d, "category")))
         awful = (ext.findtext("awfulTexPath") or "").strip()
-        if awful and not glob.glob(os.path.join(mod, "Textures", awful.replace("/", os.sep), "*.png")):
-            E("gr-ext", "%s: awfulTexPath %s holds no png (an awful mark would draw nothing)" % (tag, awful))
+        if awful:
+            sub = awful.replace("/", os.sep)
+            pics = glob.glob(os.path.join(mod, "Textures", sub, "*.png"))
+            pics += [p for p in glob.glob(os.path.join(REPO, "src", "*", "*", "Textures", sub, "*.png")) if not p.startswith(real)]
+            if not pics:
+                E("gr-ext", "%s: awfulTexPath %s holds no png (an awful mark would draw nothing)" % (tag, awful))
         if (ext.findtext("sigilTierA") or "").strip().lower() == "true":
             tex = (ext.findtext("sigilFrameTexPath") or "").strip()
             try:
