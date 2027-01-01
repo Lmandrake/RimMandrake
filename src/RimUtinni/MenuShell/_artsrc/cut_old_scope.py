@@ -6,8 +6,8 @@ wires), glass.png and parts.png as Codex painted them (they are large and stay o
 _artsrc/old_scope/, which is in the repository, so that gen_skin.py runs with no painting at hand. Run it again only after a
 new painting; the boxes below belong to the paintings of 2026-12-31.
 """
+import argparse
 import os
-import sys
 
 import numpy as np
 from PIL import Image, ImageEnhance, ImageFilter
@@ -49,6 +49,6 @@ def main(src):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    main(sys.argv[1])
+    ap = argparse.ArgumentParser(description="Cuts Codex's paintings into the materials that gen_skin.py reads.")
+    ap.add_argument("sheets", help="the folder with scope_housing.png, lie.png, glass.png and parts.png")
+    main(ap.parse_args().sheets)

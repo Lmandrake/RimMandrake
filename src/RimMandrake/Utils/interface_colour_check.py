@@ -108,7 +108,7 @@ def changed_files(root):
     def git(*a):
         r = subprocess.run(["git", "-C", root] + list(a), capture_output=True, text=True, timeout=600)   # danger: a git that waits on a lock for ever
         if r.returncode:
-            raise CouldNotLook("git %s: %s" % (a[0], (r.stderr or "").strip()[:200]))
+            raise CouldNotLook("git %s: %s" % (a[0], (r.stderr or "").strip()))
         return r.stdout.split("\0")
     base = git("merge-base", "HEAD", "origin/main")[0].strip()
     names = set(git("diff", "--name-only", "-z", base, "--", "src/*.cs")) | set(git("ls-files", "-o", "-z", "--exclude-standard", "--", "src/*.cs"))
