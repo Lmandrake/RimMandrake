@@ -17,6 +17,9 @@ namespace RimMandrake.Wreckage
     {
         public static bool salvageLoot = true;
         public static float lootGenerosity = 1f;      // PROVISIONAL range 0.25-3 (design §6)
+        // What careful salvage pays, in metal and in loot: 2 makes a day of salvage worth a day on the road
+        // (the ECONOMY's LOCATION_PRICES.md section 3; it ships with The Bazaar's prices by place). 1: as before.
+        public static float salvagePay = 2f;
         public static bool skillScalesRare = true;
         public static bool wreckFields = true;
         public static float wreckDensity = 1f;        // PROVISIONAL range 0-3 (design §6), new maps only
@@ -66,6 +69,7 @@ namespace RimMandrake.Wreckage
             base.ExposeData();
             Scribe_Values.Look(ref salvageLoot, "salvageLoot", true);
             Scribe_Values.Look(ref lootGenerosity, "lootGenerosity", 1f);
+            Scribe_Values.Look(ref salvagePay, "salvagePay", 2f);
             Scribe_Values.Look(ref skillScalesRare, "skillScalesRare", true);
             Scribe_Values.Look(ref wreckFields, "wreckFields", true);
             Scribe_Values.Look(ref wreckDensity, "wreckDensity", 1f);
@@ -164,10 +168,12 @@ namespace RimMandrake.Wreckage
             // Scopes audited per read site: loot, generosity, skill scaling and hazards are read each time a wreck is salvaged (now);
             // fields, density and the per-field switches are read by the wreck-field GenStep while a map generates; the fresh-wreck
             // incident gate is read whenever that incident is rolled.
-            if (Group(list, "Salvage loot", RimMandrake.Shared.SettingScope.Now, new[] { "salvageLoot", "lootGenerosity", "skillScalesRare" }))
+            if (Group(list, "Salvage loot", RimMandrake.Shared.SettingScope.Now, new[] { "salvageLoot", "salvagePay", "lootGenerosity", "skillScalesRare" }))
             {
                 list.CheckboxLabeled("RM_Wreckage_Setting_SalvageLoot".Translate(), ref salvageLoot,
                     "RM_Wreckage_Setting_SalvageLoot_Tip".Translate());
+                list.Label("RM_Wreckage_Setting_SalvagePay".Translate(salvagePay.ToStringPercent()), -1f, "RM_Wreckage_Setting_SalvagePay_Tip".Translate());
+                salvagePay = Mathf.Round(list.Slider(salvagePay, 1f, 4f) * 20f) / 20f;
                 list.Label("RM_Wreckage_Setting_Generosity".Translate(lootGenerosity.ToStringPercent()));
                 lootGenerosity = Mathf.Round(list.Slider(lootGenerosity, 0.25f, 3f) * 20f) / 20f;
                 list.CheckboxLabeled("RM_Wreckage_Setting_SkillScales".Translate(), ref skillScalesRare,

@@ -3,6 +3,8 @@
   <RM_Wreckage_SettingsCategory>Wreckage</RM_Wreckage_SettingsCategory>
   <RM_Wreckage_Setting_SalvageLoot>Salvage loot on deconstruct</RM_Wreckage_Setting_SalvageLoot>
   <RM_Wreckage_Setting_SalvageLoot_Tip>When a colonist carefully deconstructs a wreck, it gives up extra parts on top of its normal materials. Off: wrecks give only their normal deconstruction materials, like a vanilla ship chunk. Smashing a wreck never gives loot either way.</RM_Wreckage_Setting_SalvageLoot_Tip>
+  <RM_Wreckage_Setting_SalvagePay>What careful salvage pays: {0}</RM_Wreckage_Setting_SalvagePay>
+  <RM_Wreckage_Setting_SalvagePay_Tip>A wreck taken apart with care gives this much of its metal and its parts. At 200% a day of salvage earns about as much as a day on the road with a full wagon; about half of it is heavy metal, which needs a cart to reach a buyer. At 100% salvage pays half as much. A smashed wreck gives no more either way.</RM_Wreckage_Setting_SalvagePay_Tip>
   <RM_Wreckage_Setting_Generosity>Loot generosity: {0}</RM_Wreckage_Setting_Generosity>
   <RM_Wreckage_Setting_SkillScales>Skill improves rare finds</RM_Wreckage_Setting_SkillScales>
   <RM_Wreckage_Setting_SkillScales_Tip>A skilled salvager is far more likely to recover a rare part intact (Construction skill for now). Off: every salvager has the same chance.</RM_Wreckage_Setting_SkillScales_Tip>

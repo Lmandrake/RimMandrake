@@ -113,6 +113,13 @@ namespace RimMandrake.Wreckage.SelfTest
                         if (lim <= 1) Check(s2 == stack, "an unstackable item's count was changed");
                         else if (Math.Abs(gen - 1f) < 1e-6f) Check(s2 == stack, "generosity 1 changed a stack");
                         else { Check(s2 >= 1 && s2 <= lim, $"stack {stack} x {gen} -> {s2} outside 1..{lim}"); double ex = stack * (double)gen; if (ex >= 1 && ex <= lim) Check(Math.Abs(s2 - ex) <= 0.5 + 1e-4, $"stack {stack} x {gen} = {ex} rounded to {s2}, not to the nearest"); }
+                        // salvage pay: with what the game drops (cost x fraction) the extra metal makes pay times as much, and pay 1 adds nothing
+                        int cost = r.Next(0, 300); float frac = F(r, 0f, 1f), pay = r.Next(3) == 0 ? 2f : F(r, 1f, 4f);
+                        int extra = RM_WreckageKernel.ExtraMetal(cost, frac, pay);
+                        Check(Math.Abs(cost * (double)frac + extra - cost * (double)frac * pay) <= 0.5 + 1e-3, $"{cost} x {frac} at pay {pay} gave {extra} more");
+                        Check(RM_WreckageKernel.ExtraMetal(cost, frac, 1f) == 0 && RM_WreckageKernel.ExtraMetal(cost, frac, 0.5f) == 0, "pay 1 or less added metal");
+                        Check(RM_WreckageKernel.ExtraMetal(cost, 0f, pay) == 0 && RM_WreckageKernel.ExtraMetal(0, frac, pay) == 0, "metal out of nothing");
+                        Check(RM_WreckageKernel.ExtraMetal(30, 1f, 2f) == 30, "a hull of 30 steel did not pay double");
                         float sev = F(r, 0f, 1f), res = F(r, -0.5f, 1.5f);
                         float d1 = RM_WreckageKernel.HazardDose(sev, true, res), d0 = RM_WreckageKernel.HazardDose(sev, false, res);
                         Check(d0 == sev, "a non-toxic dose was scaled by resistance");

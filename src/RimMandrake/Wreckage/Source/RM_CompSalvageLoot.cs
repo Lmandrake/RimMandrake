@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -80,6 +81,7 @@ namespace RimMandrake.Wreckage
             }
             Pawn salvager = RM_SalvageContext.Salvager;
             ApplyHazard(salvager);
+            PayMetal(previousMap);
             if (Props.noLoot || !RM_WreckageSettings.SalvageLootActive)
             {
                 return;
@@ -102,11 +104,34 @@ namespace RimMandrake.Wreckage
                 loot.AddRange(Props.extraLoot.root.Generate());
             }
 
-            float generosity = RM_WreckageSettings.lootGenerosity;
+            float generosity = RM_WreckageSettings.lootGenerosity * RM_WreckageSettings.salvagePay;
             foreach (Thing t in loot)
             {
                 t.stackCount = RM_WreckageKernel.ScaleStack(t.stackCount, t.def.stackLimit, generosity);
                 GenPlace.TryPlaceThing(t, cell, previousMap, ThingPlaceMode.Near);
+            }
+        }
+
+        // Salvage pays by the wreck's own metal too. The game drops the cost list times the fraction and never more, so what the
+        // pay adds is laid beside it. A picked wreck has little metal left (its fraction is low), so it adds little.
+        private void PayMetal(Map map)
+        {
+            float pay = RM_WreckageSettings.salvagePay;
+            List<ThingDefCountClass> costs = pay > 1f && RM_WreckageSettings.SalvageLootActive ? parent.def.CostListAdjusted(parent.Stuff, false) : null;
+            if (costs == null)
+            {
+                return;
+            }
+            foreach (ThingDefCountClass c in costs)
+            {
+                int left = RM_WreckageKernel.ExtraMetal(c.count, parent.def.resourcesFractionWhenDeconstructed, pay);
+                while (left > 0)
+                {
+                    Thing t = ThingMaker.MakeThing(c.thingDef);
+                    t.stackCount = Mathf.Min(left, c.thingDef.stackLimit);
+                    left -= t.stackCount;
+                    GenPlace.TryPlaceThing(t, parent.Position, map, ThingPlaceMode.Near);
+                }
             }
         }
 
@@ -190,6 +215,58 @@ namespace RimMandrake.Wreckage
         private static string OneIn(float chance)
         {
             return Mathf.Max(1, Mathf.RoundToInt(1f / chance)).ToString();
+        }
+    }
+
+    // What a live proof reads and stages. Changes no rule.
+    public static class RM_SalvageReadout
+    {
+        private static Dictionary<ThingDef, int> Items(Map map)
+        {
+            var n = new Dictionary<ThingDef, int>();
+            foreach (Thing t in map.listerThings.AllThings)
+            {
+                if (t.def.category != ThingCategory.Item) continue;
+                int had;
+                n.TryGetValue(t.def, out had);
+                n[t.def] = had + t.stackCount;
+            }
+            return n;
+        }
+
+        /// <summary>Strips so many wrecks of one def with care at this salvage pay, and says what lies there after: "def count;... value=silver".</summary>
+        public static string Strip(string defName, string wrecks, string pay)
+        {
+            ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+            Map map = Find.CurrentMap;
+            if (d == null || map == null) return "no def or no map: " + defName;
+            float keep = RM_WreckageSettings.salvagePay;
+            Dictionary<ThingDef, int> before = Items(map);
+            int stripped = 0;
+            try
+            {
+                RM_WreckageSettings.salvagePay = float.Parse(pay, System.Globalization.CultureInfo.InvariantCulture);
+                for (int i = int.Parse(wrecks); i > 0; i--)
+                {
+                    IntVec3 at;
+                    if (!CellFinder.TryFindRandomCell(map, c => GenAdj.OccupiedRect(c, Rot4.North, d.size).ExpandedBy(3).InBounds(map)
+                        && GenAdj.OccupiedRect(c, Rot4.North, d.size).Cells.All(x => x.Standable(map) && x.GetEdifice(map) == null), out at)) continue;
+                    GenSpawn.Spawn(d, at, map, Rot4.North).Destroy(DestroyMode.Deconstruct);
+                    stripped++;
+                }
+            }
+            finally { RM_WreckageSettings.salvagePay = keep; }
+            string said = "";
+            float value = 0f;
+            foreach (KeyValuePair<ThingDef, int> k in Items(map))
+            {
+                int had;
+                before.TryGetValue(k.Key, out had);
+                if (k.Value == had) continue;
+                said += k.Key.defName + " " + (k.Value - had) + ";";
+                value += (k.Value - had) * k.Key.BaseMarketValue;
+            }
+            return "stripped=" + stripped + " pay=" + pay + " value=" + value.ToString("0") + " " + said;
         }
     }
 }

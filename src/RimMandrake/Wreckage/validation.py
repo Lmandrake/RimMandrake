@@ -25,7 +25,7 @@ sys.path.insert(0, HERE)
 import selftest_wreck_shade  # noqa: E402
 SCALD = os.path.join(HERE, "..", "TerminalBiomes", "Defs", "ThingDefs_Buildings", "RM_ScaldWrecks.xml")
 suite = Suite("Wreckage")
-suite.toggles = ["salvageLoot", "lootGenerosity", "skillScalesRare", "wreckFields", "wreckDensity", "disabledFields", "wreckFalls", "wreckHazards", "noAncientLitter", "wreckShade",
+suite.toggles = ["salvageLoot", "salvagePay", "lootGenerosity", "skillScalesRare", "wreckFields", "wreckDensity", "disabledFields", "wreckFalls", "wreckHazards", "noAncientLitter", "wreckShade",
                  "noAncientDangers", "noWallScraps", "mechanitorRelic"]
 
 TIERS = ("Scrap", "Hull", "Tank", "Carapace", "Sealed")

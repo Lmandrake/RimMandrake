@@ -182,6 +182,24 @@
           <count>1</count>
         </li>
 
+        <!-- THE FIRST CART AND ITS BEAST (the Conductor's pick of 2027-01-01, on "Cap it, raise salvage pay"; HanSolo
+             LOCATION_PRICES.md section 3): a heavy good costs its road, and half of salvage is heavy, so a clan without wheels
+             runs dry. One light wagon, packed, and one dalgo. The freight wagon is the first big purchase.
+             Why a dalgo: 938 kg on hooves pulls this wagon with about a ton on a road, the small cart that the season was
+             reckoned with (an eopie pulls 225 kg of load); it is a beast of burden that lives on this planet, in the Pyrelands.
+             MayRequire: True Weight owns the wagon. The beast comes only with it, hence both ids. -->
+        <li Class="ScenPart_StartingThing_Defined" MayRequire="mandrake.rm.trueweight">
+          <def>StartingThing_Defined</def>
+          <thingDef>RM_WagonLight</thingDef>
+          <count>1</count>
+        </li>
+        <li Class="ScenPart_StartingAnimal" MayRequire="mandrake.rm.trueweight,mandrake.rsw.swbestiary">
+          <def>StartingAnimal</def>
+          <animalKind>RSW_Dalgo</animalKind>
+          <count>1</count>
+          <bondToRandomPlayerPawnChance>0</bondToRandomPlayerPawnChance>
+        </li>
+
         <!-- Already aboard the hull, not falling out of the sky. -->
         <li Class="ScenPart_PlayerPawnsArriveMethod">
           <def>PlayerPawnsArriveMethod</def>

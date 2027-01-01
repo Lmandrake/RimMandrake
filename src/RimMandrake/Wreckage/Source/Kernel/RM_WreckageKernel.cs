@@ -87,6 +87,13 @@ namespace RimMandrake.Wreckage
             return stack;
         }
 
+        /// <summary>The metal that careful salvage gives on top of what the game drops: the game never drops more than the cost list, so pay above 1 is laid beside it.</summary>
+        public static int ExtraMetal(int cost, float fraction, float pay)
+        {
+            fraction = fraction < 0f ? 0f : fraction > 1f ? 1f : fraction;
+            return cost <= 0 || pay <= 1f ? 0 : (int)Math.Round(cost * fraction * (pay - 1f));
+        }
+
         /// <summary>The salvager's hazard dose: the weathering's severity, cut by toxic resistance when the hediff is vanilla toxic buildup.</summary>
         public static float HazardDose(float severity, bool toxic, float toxicResistance)
         {
