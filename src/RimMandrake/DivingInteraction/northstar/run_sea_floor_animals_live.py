@@ -85,6 +85,34 @@ def read_floor(rb, sea, size, tile, seed=None):
             "weight_wanted": round(density * floor_factor(sea) * size * size / 10000.0, 2)}
 
 
+def hungry_ones(rb, many=8):
+    """{pawn id: (kind, is a hunter, share of its stomach that is full)} of some wild animals of the open map that eat."""
+    wild = [p for p in floors.call(rb, "jawa/list_pawns", limit=5000)["pawns"] if not p.get("faction") and not p.get("dead")]
+    step = max(1, len(wild) // (3 * many))
+    r = floors.call(rb, "jawa/thing_read", thingIds=",".join(p["id"] for p in wild[::step]),
+                    members="def.defName,def.race.predator,needs.food.CurLevelPercentage")
+    got = {q["id"]: tuple(q["values"].values()) for q in r["rows"]}
+    eat = {i: (k, h == "True", float(f)) for i, (k, h, f) in got.items() if f not in (None, "null")}
+    return dict(list(eat.items())[:many])
+
+
+def water_feeds(rb, row, ticks=400):
+    """Empties the stomach of some animals of the row's floor, runs a little, and says which ones the water did not feed. A
+    hunter must stay hungry: it is the control that the feeding is the water's and not a gift to everybody."""
+    floors.call(rb, "jawa/set_current_map", mapId=row["mapId"])
+    before = hungry_ones(rb)
+    if not before:
+        raise floors.CouldNotLook("no animal of %s eats" % row["sea"])
+    for i in before:
+        floors.call(rb, "jawa/pawn_need", pawn=i, action="need", need="Food", level=0)
+    floors.call(rb, "jawa/safe_advance", ticks=ticks, stopOn="colony_loss", frameBudgetMs=200)
+    r = floors.call(rb, "jawa/thing_read", thingIds=",".join(before), members="needs.food.CurLevelPercentage")
+    after = {q["id"]: float(q["values"]["needs.food.CurLevelPercentage"]) for q in r["rows"]}
+    bad = ["%s: a %s with an empty stomach is %d%% full after %d ticks in the water" % (floors.floor_of(row["sea"]), k, 100 * after[i], ticks)
+           for i, (k, hunter, _) in before.items() if i in after and (after[i] < 0.5) != hunter]
+    return {"emptied": sorted(k for k, _, _ in before.values()), "full_after": {i: after.get(i) for i in before}}, bad
+
+
 def live_on(rb, rows, ticks):
     """One run of the clock for all the open floors; then each is counted again."""
     done = 0

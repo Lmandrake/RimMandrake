@@ -102,6 +102,8 @@
       <li>AnimalCommon</li>
     </tradeTags>
     <modExtensions>
+      <!-- It swims above the floor and never touches the spines that stand on it (sphere plant, brine crown). -->
+      <li Class="RimMandrake.EnvironmentalHazards.ContactVenomImmunity" MayRequire="mandrake.rm.biomes" />
       <li Class="RimMandrake.CreatureBehaviors.RM_FloatExtension" MayRequire="mandrake.rm.creaturebehaviors"><medium>Water</medium></li>
     </modExtensions>
   </ThingDef>

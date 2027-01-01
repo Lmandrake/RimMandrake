@@ -55,6 +55,7 @@
     <Compile Include="RM_Alerts_DangerClock.cs" />
     <Compile Include="Patch_SeabedLayerCoplanarHide.cs" />
     <Compile Include="RM_SharedSphereKernel.cs" />
+    <Compile Include="RM_SeaFloorFeedsItsLife.cs" />
     <Compile Include="Patch_SeabedDescentFuel.cs" />
     <Compile Include="Patch_ChillAirPumpPowerMode.cs" />
     <Compile Include="RM_SeabedDescentKernel.cs" />

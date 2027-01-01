@@ -217,6 +217,8 @@ namespace RimMandrake.DivingInteraction
         public static bool seabedFloorLifeEnabled = true;
         // How full of animals a sea floor is, at its start and when it refills: 1 is the sea's density x the floor factor.
         public static float seaFloorAnimalsFactor = 1f;
+        // The water of a sea floor feeds its own beasts before they starve (RM_SeaFloorFeedsItsLife.cs).
+        public static bool seaFloorFeedsItsLife = true;
         // SEABED_DESCENT_ASCENT_1. A gravship flying between a sea tile and the sea-floor layer below it pays chemfuel
         // for the water column, the same both ways: depth (metres, from the floor tile's elevation) x fuel per metre,
         // on top of the vanilla price. PROVISIONAL first-guess number (owner ruling 2026-10-03: first-guess numbers
@@ -274,6 +276,7 @@ namespace RimMandrake.DivingInteraction
             Scribe_Values.Look(ref scaldReturnGalleryEnabled, "scaldReturnGalleryEnabled", true);
             Scribe_Values.Look(ref chillReturnCombEnabled, "chillReturnCombEnabled", true);
             Scribe_Values.Look(ref seaFloorAnimalsFactor, "seaFloorAnimalsFactor", 1f);
+            Scribe_Values.Look(ref seaFloorFeedsItsLife, "seaFloorFeedsItsLife", true);
             Scribe_Values.Look(ref seabedFloorContentEnabled, "seabedFloorContentEnabled", true);
             Scribe_Values.Look(ref seabedFloorLifeEnabled, "seabedFloorLifeEnabled", true);
             Scribe_Values.Look(ref realFowCompatEnabled, "realFowCompatEnabled", true);
@@ -376,6 +379,15 @@ namespace RimMandrake.DivingInteraction
                     seabedDescentFuelPerMeter = RM_SeabedDescentKernel.FuelPerMeter(list.Slider(seabedDescentFuelPerMeter,
                         RM_SeabedDescentKernel.MinFuelPerMeter, RM_SeabedDescentKernel.MaxFuelPerMeter));
                 }
+                list.GapLine();
+            }
+
+            if (Group(list, "Sea-floor animals", RimMandrake.Shared.SettingScope.Now, new[] { "seaFloorFeedsItsLife" }))
+            {
+                list.CheckboxLabeled("The water feeds the animals of the sea floors", ref seaFloorFeedsItsLife,
+                    "Shipped default: ON. On a sea floor the animals of that sea pick their food out of what rains down through "
+                  + "the water, so they never starve there. Hunters still have to hunt. Off: they must find plants or meat, "
+                  + "and most of a full floor starves or leaves within a day.");
                 list.GapLine();
             }
 

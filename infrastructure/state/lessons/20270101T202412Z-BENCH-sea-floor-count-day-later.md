@@ -1,0 +1,2 @@
+Count the animals of a generated map a day later too, not only at its start. A beast of 0.05 body size empties its stomach in some hours, and the engine walks a starving wild animal off the map (Animal think tree, LeaveIfStarving), so it leaves no corpse: a full Scald floor fell from 97 animals to 34 in one day because its plants are inedible. Run src/RimMandrake/DivingInteraction/northstar/run_sea_floor_animals_live.py with --ticks 60000.
+home: skills/rimworld-modding/references/project-engine-facts.md

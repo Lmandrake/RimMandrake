@@ -604,14 +604,19 @@ def sea_floors_teem_with_their_animals(t):
             return t.bridge_call(tool, **params)
 
     rows = {}
+    unfed = []
     with t.component("four_floors_made_and_run", beyond_toggle=True):
         if _live(t):
             tile = 963
             for sea in animals.floors.SEAS:
                 tile = animals.floors.free_tile(Bridge, tile + 37)
                 rows[sea] = animals.read_floor(Bridge, sea, 150, tile)
+                unfed += animals.water_feeds(Bridge, rows[sea])[1]
             # advance-for: an hour in the water of the floors; the boil of the Scald must not kill its own cast
             animals.live_on(Bridge, list(rows.values()), 2500)
+    with t.component("the_water_feeds_them", beyond_toggle=True):
+        if _live(t) and unfed:
+            raise ExpectationFailed("; ".join(unfed))
     for sea in animals.floors.SEAS:
         with t.component("animals_of_" + sea[3:], beyond_toggle=True):
             if _live(t):

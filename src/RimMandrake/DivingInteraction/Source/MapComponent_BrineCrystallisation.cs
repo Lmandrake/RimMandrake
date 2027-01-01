@@ -29,11 +29,14 @@ namespace RimMandrake.DivingInteraction
     // fictionally tidy and mechanically ruinous: RM_Essarn and RM_Oomal are
     // waterSeeker animals on this very floor, they path into standing water
     // by design, and within a season the basin would be a wall of jackets
-    // that also walls the loot in. So a wild animal that enters a pool simply
-    // dies of it — which is still "everything that enters dies", the sheet's
-    // §3 line — and the statuary the player finds is the one the map
-    // generator placed (GenStep_GreySeaFloorDressing's jacket ring), not a
-    // live accumulation.
+    // that also walls the loot in. So an animal from elsewhere that enters a
+    // pool simply dies of it, and the statuary the player finds is the one the
+    // map generator placed (GenStep_GreySeaFloorDressing's jacket ring), not a
+    // live accumulation. The animals of this sea itself live with its brine:
+    // the essarn cruises above the pools and the giant wears the salt. MEASURED
+    // 2027-01-01: the engine draws every water seeker to the only water of the
+    // map, which is the pools, and in a day 45 of 56 essarn and the one
+    // reefback were dead.
     //
     // ════════════════════════════════════════════════════════════════════
     // SCOPE AND COST
@@ -83,6 +86,8 @@ namespace RimMandrake.DivingInteraction
             }
             ThingDef chimneyDef = DefDatabase<ThingDef>.GetNamedSilentFail("RM_SaltChimney");
 
+            BiomeDef home = RM_SeaFloorIdentity.SeaBiomeOf(map) ?? map.Biome;
+
             // Copy: encasing despawns a pawn, which mutates the live list.
             tmpPawns.Clear();
             tmpPawns.AddRange(map.mapPawns.AllPawnsSpawned);
@@ -102,11 +107,11 @@ namespace RimMandrake.DivingInteraction
                     continue;
                 }
 
-                // Wildlife is killed by the brine, never jacketed — see the
-                // header for why this is deliberate.
+                // Wildlife is never jacketed; the brine kills it, unless this
+                // sea is its home. See the header.
                 if (!p.RaceProps.Humanlike && !p.RaceProps.IsMechanoid)
                 {
-                    if (inPool)
+                    if (inPool && home.CommonalityOfAnimal(p.kindDef) <= 0f)
                     {
                         p.Kill(null);
                     }

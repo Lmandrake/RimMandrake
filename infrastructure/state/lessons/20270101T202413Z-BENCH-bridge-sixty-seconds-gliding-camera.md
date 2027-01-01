@@ -1,0 +1,2 @@
+One bridge operation ends at 60 s whatever timeout the caller gives, so advance a full animal map 1000 ticks a call, not 5000. And after jawa/set_current_map the camera still glides: take the picture only when the camera state reads the wanted mapPosition and root size (shoot() in src/RimMandrake/DivingInteraction/northstar/shoot_sea_floors.py does this), or the picture shows the middle of the map.
+home: skills/rimbridge

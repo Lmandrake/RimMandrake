@@ -177,6 +177,10 @@
     <tradeTags>
       <li>AnimalCommon</li>
     </tradeTags>
+    <modExtensions>
+      <!-- It swims above the floor and never touches the spines that stand on it (sphere plant, brine crown). -->
+      <li Class="RimMandrake.EnvironmentalHazards.ContactVenomImmunity" MayRequire="mandrake.rm.biomes" />
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
