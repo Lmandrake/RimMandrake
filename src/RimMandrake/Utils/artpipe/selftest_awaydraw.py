@@ -56,6 +56,13 @@ sys.path.insert(0, %r)
 sys.argv[0] = %r
 runpy.run_path(sys.argv[0], run_name="__main__")
 """ % (str(HERE), str(SA.MOCK_WORKER))
+# The service with a clock for its housekeeping that runs an hour each second; the age of a file is still the real one.
+FAST_HOURS = """import sys, time, types
+sys.path.insert(0, sys.argv.pop(1))
+import awaydraw
+awaydraw.time = types.SimpleNamespace(time=time.time, sleep=time.sleep, monotonic=lambda: time.monotonic() * 3600)
+sys.exit(awaydraw.main())
+"""
 
 
 class Scene(SA.Queue):
@@ -82,10 +89,11 @@ class Scene(SA.Queue):
                         CALLS=str(self.calls), ARTPIPE_MOCK_CONTROL=str(tmp / "control.json"),
                         ARTPIPE_LEGIBILITY_THRESHOLDS="", ARTPIPE_HOUSEKEEPING_S="0.3", ARTPIPE_PREFLIGHT_RECHECK_S="1")
         self.service = None
+        self.program = [str(HERE / "awaydraw.py")]
 
     def serve(self, offers: int, *extra):
         self.service = subprocess.Popen(
-            [sys.executable, str(HERE / "awaydraw.py"), "serve", "--offers", str(offers), "--port", str(self.port),
+            [sys.executable, *self.program, "serve", "--offers", str(offers), "--port", str(self.port),
              "--work-dir", str(self.root / "away_work"), "--worker-script", str(self.worker), "--codex-home",
              str(self.away_home), *extra], env=self.env, stdout=subprocess.DEVNULL, stderr=open(self.root / "serve.log", "a"))
         wait(lambda: self.ask({"ask": "ready"}), "the service never answered: " + (self.root / "serve.log").read_text())
@@ -265,13 +273,14 @@ def t_a_lost_caller_ends_its_drawing():
     # races with live writes (ENOTEMPTY) and leaves draw_* behind after SIGKILL.
     with scene() as q:
         q.worker.write_text(
-            "import json, os\n"
+            "import json, os, subprocess, sys\n"
+            "child = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(600)'])\n"
             "door = os.environ['GPT_DOOR_SCRATCH']\n"
             "os.makedirs(door, exist_ok=True)\n"
             "for i in range(400):\n"
             "    open(os.path.join(door, 'f%d' % i), 'wb').close()\n"
             "with open(os.environ['CALLS'], 'a') as f:\n"
-            "    f.write(json.dumps({'pid': os.getpid()}) + '\\n')\n"
+            "    f.write(json.dumps({'pid': os.getpid(), 'child': child.pid}) + '\\n')\n"
             "i = 0\n"
             "while True:\n"
             "    os.makedirs(door, exist_ok=True)\n"
@@ -285,10 +294,15 @@ def t_a_lost_caller_ends_its_drawing():
         s, f = q.connect()
         f.write(json.dumps(draw_request("busy")).encode() + b"\n")
         f.flush()
-        pid = wait(q.rows, "the busy drawing never started")[0]["pid"]
+        row = wait(q.rows, "the busy drawing never started")[0]
         f.close()
         s.close()
-        wait(lambda: not alive(pid), "the busy drawing went on for nobody", 10)
+        try:
+            wait(lambda: not alive(row["pid"]), "the busy drawing went on for nobody", 10)
+            wait(lambda: not alive(row["child"]), "what the worker started went on for nobody", 10)
+        finally:
+            if alive(row["child"]):
+                os.kill(row["child"], signal.SIGKILL)
         wait(lambda: not list((q.root / "away_work").iterdir()), "its folder stayed while the worker was writing", 10)
 
 
@@ -336,10 +350,15 @@ def t_old_codex_files_do_not_fill_the_work_disk():
             f.write_text("x")
         for f in (old, other):
             os.utime(f, (time.time() - awaydraw.KEEP_S - 60,) * 2)
+        q.program = ["-c", FAST_HOURS, str(HERE)]
         q.serve(1, "--codex-files", str(kept))
         wait(lambda: not old.exists(), "a file older than KEEP_S stayed")
         eq((new.exists(), old.parent.exists(), (kept / "sessions").is_dir(), other.exists()), (True, False, True, True),
            "a new file, the mounted folders and every other folder stay")
+        late = kept / "sessions/late.jsonl"         # grows old while the service runs
+        late.write_text("x")
+        os.utime(late, (time.time() - awaydraw.KEEP_S - 60,) * 2)
+        wait(lambda: not late.exists(), "a file that grew old after the start stayed")
 
 
 def t_the_index_keeps_no_row_of_a_deleted_session():
@@ -367,8 +386,15 @@ def t_the_index_keeps_no_row_of_a_deleted_session():
         fill(fast)
         fill(q.away_home)
         q.env["CODEX_SQLITE_HOME"] = str(fast)
+        q.program = ["-c", FAST_HOURS, str(HERE)]
         q.serve(1, "--codex-files", str(q.root / "codex"))
         wait(lambda: ids(fast) == (kept, kept), "the index still holds a session older than KEEP_S: %r" % (ids(fast),))
+        late = thread(awaydraw.KEEP_S + 120)        # grows old while the service runs
+        for name, table in (("state_5", "threads"), ("thread_history_1", "thread_items")):
+            with contextlib.closing(sqlite3.connect(fast / (name + ".sqlite"), timeout=30)) as db:
+                db.execute("insert into %s values (?, 'x')" % table, (late,))
+                db.commit()
+        wait(lambda: ids(fast) == (kept, kept), "a session that grew old after the start stayed: %r" % (ids(fast),))
         eq(ids(q.away_home), (both, both), "the sign-in folder's own index stays whole")
         awaydraw.prune_index(q.away_home, time.time() - awaydraw.KEEP_S, q.away_home)
         eq(ids(q.away_home), (both, both), "also when a unit names the sign-in folder as the index")
