@@ -7,7 +7,7 @@ using Verse;
 namespace RimMandrake.CreatureBehaviors
 {
     /// <summary>
-    /// The shadow of an animal drawn on 4.9 squares or more. The game gives each animal one box of at most a square at the middle
+    /// The shadow of a mod's animal drawn on 2.4 squares or more, and of the game's own from 4.9 (RM_LargeShadowMath.Takes). The game gives each animal one box of at most a square at the middle
     /// of its picture, and a flier one dot of 0.75 square: under a beast of ten squares that is a small grey box above its back,
     /// and a dot beside it in the air. Here the shadow comes from the picture itself: it lies at the feet, as wide as they stand,
     /// and under the whole body in flight, so a size that a def changes needs no new shadow numbers.
@@ -42,7 +42,7 @@ namespace RimMandrake.CreatureBehaviors
             Pawn pawn = ___pawn;
             if (!RM_CreatureBehaviorsSettings.largeShadowEnabled || !pawn.Spawned || pawn.RaceProps.Humanlike) return true;
             Graphic body = pawn.Drawer.renderer.BodyGraphic;
-            if (body == null || body.drawSize.x < RM_LargeShadowMath.Least || RM_Floating.OwnsShadow(pawn)
+            if (body == null || !RM_LargeShadowMath.Takes(body.drawSize.x, pawn.def.modContentPack?.IsOfficialMod ?? false) || RM_Floating.OwnsShadow(pawn)
                 || pawn.def.race.specialShadowData != null) return true;
             bool flying = pawn.Flying;
             // The game's own cases with no shadow.

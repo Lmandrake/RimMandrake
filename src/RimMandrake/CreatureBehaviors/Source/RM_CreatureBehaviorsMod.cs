@@ -331,7 +331,7 @@ namespace RimMandrake.CreatureBehaviors
     //  48. floatEnabled / floatStrength — RM_Floating.cs. Off: a race carrying
     //      RM_FloatExtension is drawn on its cell with the game's own shadow. The
     //      dial scales the bob, the drift and the tilt, never the height. Purely visual.
-    //      largeShadowEnabled — RM_LargeShadowPatch.cs. Off: an animal of 4.9 squares or more has the
+    //      largeShadowEnabled — RM_LargeShadowPatch.cs. Off: a large animal (RM_LargeShadowMath.Takes) has the
     //      game's own shadow, a box of one square at the middle of its picture. Purely visual.
     //  48. perceivedBeautyEnabled / perceivedBeautyMultiplier — RM_PerceivedBeautyPatches.cs
     //      (OLLOPOM_OUTDOOR_BEAUTY). A race carrying RM_PerceivedBeautyExtension adds its beautyOutdoors
@@ -1450,10 +1450,10 @@ namespace RimMandrake.CreatureBehaviors
                 }
                 list.GapLine();
             }
-            if (Group(list, "Shadows of large beasts", new[] { "largeShadowEnabled" }, new string[0], noDefs: "Used by: any animal drawn 4.9 squares or more"))
+            if (Group(list, "Shadows of large beasts", new[] { "largeShadowEnabled" }, new string[0], noDefs: "Used by: any mod's animal drawn 2.4 squares or more, and the game's own from 4.9"))
             {
                 list.CheckboxLabeled("A large beast's shadow lies at its feet", ref largeShadowEnabled,
-                    "An animal larger than a thrumbo casts a soft shadow as wide as its feet stand, and a large flier casts one under its "
+                    "A modded animal of 2.4 squares or more, or any larger than a thrumbo, casts a soft shadow as wide as its feet stand, and a flier casts one under its "
                   + "whole body. Off: each has the game's own shadow, which is one square or less. Purely visual.");
                 list.GapLine();
             }

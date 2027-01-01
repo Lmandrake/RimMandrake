@@ -14,9 +14,12 @@ namespace RimMandrake.CreatureBehaviors
     // is RM_LargeShadowPatch.cs.
     public static class RM_LargeShadowMath
     {
-        /// <summary>Squares. The game's own shadow is a box of at most one square at the middle of the picture, right for its own
-        /// animals (the largest that lives on a map by itself, the thrumbo, is drawn on 4.8 squares).</summary>
-        public const float Least = 4.9f;
+        /// <summary>The game's own shadow is a box of at most one square near the middle of the picture, and a dot of 0.75 square
+        /// in flight. The game's own animals have boxes set by hand to their pictures (the thrumbo, its largest on a map, is drawn
+        /// on 4.8 squares). Of a mod's animal the box hangs above the feet, and the dot is lost in flight, from about 2.4 squares
+        /// (seen live: bogwing 3.4, thranta 4, bulwark 2.5).</summary>
+        public const float LeastOfTheGame = 4.9f, Least = 2.4f;
+        public static bool Takes(float squares, bool gamesOwn) => squares >= (gamesOwn ? LeastOfTheGame : Least);
         /// <summary>The share of the beast's height that counts as its feet.</summary>
         public const float FeetShare = 0.2f;
         public const float Standing = 0.42f, Aloft = 0.30f;

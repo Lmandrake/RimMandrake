@@ -201,6 +201,10 @@ public static class Program
                 Check("large shadow " + d + ": in the air under the whole body and paler", up.wide > 34 * cell && up.z < foot - 0.6f
                     && up.alpha < g.alpha && up.alpha > 0f, "wide " + up.wide.ToString("0.00") + " z " + up.z.ToString("0.00"));
             }
+            Check("large shadow: a mod's bogwing (3.4), thranta (4) and bulwark (2.5) have it", RM_LargeShadowMath.Takes(3.423f, false)
+                && RM_LargeShadowMath.Takes(4f, false) && RM_LargeShadowMath.Takes(2.5f, false));
+            Check("large shadow: the game's thrumbo (4.8) and a mod's small beast (1.8) keep the game's box",
+                !RM_LargeShadowMath.Takes(4.8f, true) && !RM_LargeShadowMath.Takes(1.8f, false) && RM_LargeShadowMath.Takes(6f, true));
             Check("large shadow: an empty picture gives none", RM_LargeShadowMath.Of(RM_LargeShadowMath.Read(new float[N * N], N), 8f, false, 0f, 0f).alpha == 0f);
         }
 
