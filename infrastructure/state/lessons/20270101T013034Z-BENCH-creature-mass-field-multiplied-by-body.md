@@ -1,0 +1,3 @@
+A pawn's Mass in a ThingDef is multiplied by its body size by the game (StatPart_BodySize), so a creature def that holds its real weight in kilograms reads far too heavy or too light in play: RM_Oommok (mass field 90000, body size 36) reads 3,240,000 kg, and RSW_Mynock reads 4 g. Measured 2026-12-31 from the def capture: 106 of our 670 creature defs are off the rule 60 kg x body size^1.3 by more than two times; the base game has 1 of 158. Write 60 in a creature's Mass field and let body size do the rest. The table: ~/hansolo/concepts/GimmeAHand/tables/mass_against_rule.csv.
+item: RIMMANDRAKE_DESIGN_GIMME_A_HAND_EVERYBODY_LIFTS_EVERYTHING_WEIGHS
+home: skills/rimworld-modding/references/project-engine-facts.md
