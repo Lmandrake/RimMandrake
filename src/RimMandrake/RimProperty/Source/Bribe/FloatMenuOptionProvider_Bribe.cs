@@ -60,6 +60,8 @@ namespace RimMandrake.Bribe
             if (!(clickedThing is Pawn targetPawn)) return null;
             if (targetPawn == actor) return null;
             if (!targetPawn.Spawned) return null;
+            // There a mouth is closed one by one, by the town's own talk.
+            if (PropertyTownBridge.KeepsLaw(targetPawn.Map)) return null;
 
             // A bribe/bought-round is a payment to a FACTION's own people to
             // cool off what they've told their own faction — a faction-less
@@ -100,7 +102,7 @@ namespace RimMandrake.Bribe
             {
                 return new FloatMenuOption(
                     "Cannot buy " + targetPawn.LabelShort
-                    + " a round: not enough silver (need " + fee + ", have " + carried + ")", null);
+                    + " a round: not enough carried silver (need " + fee + ", have " + carried + ")", null);
             }
 
             Faction targetFaction = targetPawn.Faction;

@@ -556,6 +556,7 @@ MODS = {
     }, ()),
     "RimProperty": ("PropertySettings.cs", "RM_Property.csproj", {
         "Getting caught": "Now",
+        "Word of a thing": "Now",
         "Claim memory": "Now",
         "Animal theft": "Now",
         "Theft Hauler": "Now",

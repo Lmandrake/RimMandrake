@@ -11,7 +11,7 @@
 
 Beskar is salvage. Your colony wears it as found, and no colony bill can consume it; smelting it gives steel and slag. Free a captured Blackstar Mandalorian, or break one out of an Imperial detention post, and the Armorer sends coordinates to her covert in orbit. Reach it by gravship, carry your beskar up, and she melts it (keeping one part in five for the foundlings) and reforges it into the gear you choose. Return whenever you like. Raise a hand there and the covert is lost for good, and Blackstar comes for you at once.
 
-Beskar taken from a fallen Mandalorian is another matter. When your colony wears it, carries it or stores it, every Mandalorian the Blackstar can send comes at once and asks for it back. Carry it out to them, set it down, and it is even. Refuse, shoot, or let the time run out, and they all attack. What the Armorer forged for you is yours, and nobody comes for it. Mod Settings has a switch and the numbers.
+Beskar taken from a fallen Mandalorian is another matter. Keep it at home or fight in it far from any town, and nobody hears of it. But wear it into a town, wear it while dealing with a trader, or offer it for sale, and word travels. About a day later every Mandalorian the Blackstar can send comes at once and asks for it back. (The RimProperty mod carries the word. Without it, nobody comes.) Carry it out to them, set it down, and it is even. Refuse, shoot, or let the time run out, and they all attack. What the Armorer forged for you is yours, and nobody comes for it. Mod Settings has a switch and the numbers.
 
 Design: design/RimMandrake/beskar_armorer_quest_design_2026-10-09.md</description>
   <modDependencies>
@@ -44,5 +44,6 @@ Design: design/RimMandrake/beskar_armorer_quest_design_2026-10-09.md</descriptio
     <li>OskarPotocki.VanillaFactionsExpanded.Core</li>
     <li>mandrake.rsw.armoury</li>
     <li>mandrake.rut.patches</li>
+    <li>mandrake.rm.property</li>
   </loadAfter>
 </ModMetaData>

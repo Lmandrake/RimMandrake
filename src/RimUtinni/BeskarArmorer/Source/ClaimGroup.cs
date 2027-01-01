@@ -86,7 +86,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
 
         public override void UpdateAllDuties()
         {
-            foreach (Pawn p in lord.ownedPawns)
+            foreach (Pawn p in lord.ownedPawns.ToList())
             {
                 if (p.mindState == null) continue;
                 DutyDef want = attack ? ClaimDefOf.RUT_BeskarAssault : ClaimDefOf.RUT_BeskarStandOff;
@@ -201,8 +201,10 @@ namespace RimMandrake.Utinni.BeskarArmorer
                     yield return Option_Close;
                     yield break;
                 }
-                yield return new DiaOption("Hand it over") { resolveTree = true, action = () => { RM_BeskarClaim.Get?.Agree(); Find.LetterStack.RemoveLetter(this); } };
-                yield return new DiaOption("Refuse") { resolveTree = true, action = () => { RM_BeskarClaim.Get?.Refuse(); Find.LetterStack.RemoveLetter(this); } };
+                RM_BeskarClaim claim = RM_BeskarClaim.Get;
+                if (claim.asksWho) yield return new DiaOption("Tell them: \"" + claim.whoHas + "\"") { resolveTree = true, action = () => { RM_BeskarClaim.Get?.Answer(); Find.LetterStack.RemoveLetter(this); } };
+                else yield return new DiaOption("Hand it over") { resolveTree = true, action = () => { RM_BeskarClaim.Get?.Agree(); Find.LetterStack.RemoveLetter(this); } };
+                yield return new DiaOption(claim.asksWho ? "Refuse to say" : "Refuse") { resolveTree = true, action = () => { RM_BeskarClaim.Get?.Refuse(); Find.LetterStack.RemoveLetter(this); } };
                 if (lookTargets.IsValid()) yield return Option_JumpToLocationAndPostpone;
                 yield return Option_Postpone;
             }
@@ -229,7 +231,9 @@ namespace RimMandrake.Utinni.BeskarArmorer
         {
             RM_BeskarClaim c = RM_BeskarClaim.Get;
             if (c == null) return "";
-            return "They want the beskar that the clan holds: " + ClaimPieces.Names(c.held) + ".\n\n"
+            if (c.asksWho)
+                return "They want to know who has the beskar now: " + c.named + ".\n\nTell them in their letter, or select a Jawa and right-click one of them. When the time is over, all of them attack.";
+            return "They want the beskar that they know of: " + ClaimPieces.Names(c.held) + ".\n\n"
                 + "Set it down in front of them and it is even. Select a Jawa and right-click one of them, or open their letter. When the time is over, all of them attack.";
         }
     }
@@ -244,7 +248,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
         {
             RM_BeskarClaim c = RM_BeskarClaim.Get;
             if (c == null || c.phase != ClaimPhase.Asking || !c.group.Contains(clickedPawn)) return null;
-            return new FloatMenuOption("Hand over the beskar", c.Agree);
+            return c.asksWho ? new FloatMenuOption("Tell them who has the beskar: \"" + c.whoHas + "\"", c.Answer) : new FloatMenuOption("Hand over the beskar", c.Agree);
         }
     }
 

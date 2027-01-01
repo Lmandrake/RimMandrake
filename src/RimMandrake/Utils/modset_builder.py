@@ -438,6 +438,13 @@ TIERS = {
         "want": [BRIDGE, "mandrake.rut.beskararmorer"],
         "dlc": True,
     },
+    "beskar_word": {
+        "why": "Prove that the Mandalorians come for beskar only when word of it reaches them "
+               "(src/RimUtinni/BeskarArmorer/prove_beskar_claim.py): the Property mod carries the word. The tier beskar_armorer "
+               "is the same list without it, where nobody comes.",
+        "want": [BRIDGE, "mandrake.rut.beskararmorer", "mandrake.rm.property"],
+        "dlc": True,
+    },
     "bacta": {
         "why": "Prove BACTA_TANK_CORE_1's live healing loop (tuned-rate heal, "
                "scar erasure, organ-heals-but-doesn't-regrow, brain untouched, "

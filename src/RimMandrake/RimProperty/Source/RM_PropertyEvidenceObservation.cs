@@ -1,3 +1,4 @@
+// NOT-COMPILED: fixture edge that needs Environmental Hazards, which this build does not reference.
 using System;
 using System.Collections.Generic;
 using System.Linq;

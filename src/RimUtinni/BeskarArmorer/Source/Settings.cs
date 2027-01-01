@@ -150,7 +150,9 @@ namespace RimMandrake.Utinni.BeskarArmorer
             if (Group(list, "Beskar in the clan's hands", SettingScope.Now, new[] { "claimEnabled", "claimPerTown", "claimLeast", "claimWaitHours", "claimReturnDays", "claimRefillDays" }))
             {
                 list.CheckboxLabeled("The Mandalorians come for their beskar", ref claimEnabled,
-                    "When the clan takes, wears, stores or carries beskar, every Mandalorian of the Blackstar comes at once and asks for it back. They attack if they do not get it. Nobody comes for what the Armorer made for the clan. Off: nobody comes.");
+                    "They come when word of it reaches them: after one of yours wore or openly carried beskar in a town, wore it while dealing with a trader, or offered it for sale. Then every Mandalorian of the Blackstar comes at once and asks for the beskar they heard of, or that they see. They attack if they do not get it. Beskar in your store, or worn far from any town, brings nobody, and nobody comes for what the Armorer made for the clan. Off: nobody comes.");
+                list.Label(ClaimWord.Carried ? "How fast word travels is a setting of the Property mod (\"Word of a thing\")."
+                    : "The Property mod is not loaded. It carries the word, so without it nobody hears and nobody comes.");
                 IntSlider(list, "Mandalorians for each Blackstar town", ref claimPerTown, 1, 15,
                     "All of them means this many for each town that the Blackstar still holds. Four towns send 20. The wealth of the clan does not count. Shipped: 5.");
                 IntSlider(list, "Never fewer than", ref claimLeast, 1, 20, "When the Blackstar has few towns or none. Shipped: 4.");

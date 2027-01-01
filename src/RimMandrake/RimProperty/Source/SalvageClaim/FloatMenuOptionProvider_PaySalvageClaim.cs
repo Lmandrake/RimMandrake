@@ -43,6 +43,8 @@ namespace RimMandrake.SalvageClaim
             Pawn actor = context.FirstSelectedPawn;
             if (clickedThing == null || clickedThing == actor) return null;
             if (!clickedThing.Spawned) return null;
+            // A town that keeps its own law has its own ways to pay.
+            if (PropertyTownBridge.KeepsLaw(clickedThing.Map)) return null;
 
             // Item point 3, "the powered-down droid case": Pawn IS a Thing
             // (Pawn : ThingWithComps : Thing, traced directly off Verse.Pawn's
@@ -109,7 +111,7 @@ namespace RimMandrake.SalvageClaim
             {
                 return new FloatMenuOption(
                     "Cannot pay salvage claim on " + clickedThing.LabelShort
-                    + ": not enough silver (need " + fee + ", have " + carried + ")", null);
+                    + ": not enough carried silver (need " + fee + ", have " + carried + ")", null);
             }
 
             return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(

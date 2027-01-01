@@ -2193,18 +2193,24 @@
    }
   },
   {
-   "statement": "Beskar can be looted from fallen Mandalorians, and \"It's religious sacriledge for you to have it, so they don't stop coming.\" (2026-12-29) The clan that comes to hold beskar, worn, carried or stored, \"should immediately summon all the mandalorian available at once to ask for it back. Or else. Period.\" (2027-01-01) They come as one group, Mandalorians only, and ask first: the clan carries the beskar out and sets it down, they take it and it is even. A clan that refuses, shoots or lets the time run out is attacked by all of them. A clan that beats them and still holds the beskar sees them again. Beskar that the Armorer forged for the clan is the clan's own, and nobody comes for it. \"Even this doesn't make the Blackstar your enemy.\" (2026-12-29) [HISWORDS:4495] [SAID:3804]",
+   "statement": "Beskar can be looted from fallen Mandalorians, and \"It's religious sacriledge for you to have it, so they don't stop coming.\" (2026-12-29) They come only when word of it reaches them. \"Using beskar by yourself in a distant fight makes no sense to instantly summon Mandalorian. But if a Jawa walks into town wearing it or interacts with a trader wearing it or attempts to sell it, then the gossip network hits and they find out fast.\" (2027-01-01) Beskar that the clan stores at home, or wears where nobody who talks sees it, brings nobody. When the word has arrived, it \"should immediately summon all the mandalorian available at once to ask for it back. Or else. Period.\" (2027-01-01) They come as one group, Mandalorians only, and ask first, for the beskar that they heard of or that they see: the clan carries it out and sets it down, they take it and it is even. A clan that has it no longer is asked who has it. A clan that refuses, shoots or lets the time run out is attacked by all of them. A clan that beats them and still holds the beskar sees them again. Beskar that the Armorer forged for the clan is the clan's own, and nobody comes for it. \"Even this doesn't make the Blackstar your enemy.\" (2026-12-29) [SAID:3821] [SAID:3804] [HISWORDS:4495]",
    "sources": {
-    "HISWORDS:4495": {
-     "file": "design/truestore/his_words/words.jsonl",
+    "SAID:3821": {
+     "file": "infrastructure/state/said/said.jsonl",
      "text": [
-      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:215\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Beskar is simply a nearly indestructible material. Of course it can be looted from fallen Mandalorians, but it makes all of them come at you HARD to get it back. It's religious sacriledge for you to have it, so they don't stop coming. It should result in five raids of increasing challenge with more than one mandalorian coming at you. They offer you the chance to hand over the Beskar and call it even first, each time. Even this doesn't make the Blackstar your enemy. Only attacking their settlement does.\", \"question\": \"Can you get beskar armour by recruiting a captured Mandalorian? Beskar is the best armour metal, and you ruled that it comes only from quests. It cannot be stripped from the dead, but the game lets a recruit or a slave take their armour off, so a captured Mandalorian becomes a free suit.\", \"options\": [[\"Yes, and the capture is the quest\", \"you get a rare, hard prize for taking one alive; you pay with a bend in \\\"only from quests\\\". (my pick: taking one alive is a quest of its own)\"], [\"No, the armour stays locked on\", \"you get beskar that stays rare and proud; you pay with new code to lock it.\"], [\"You may, but you lose the respect of the Blackstar bounty hunters\", \"you get beskar at a price; you pay with one more rule the game must tell you about.\"]], \"subjects\": [\"factions\", \"technology_and_arms\"], \"about\": \"beskar can be looted from fallen Mandalorians, and five raids come to take it back\"}"
+      "{\"at\": \"2027-01-01T15:09:05Z\", \"eid\": \"S20270101T150905Z-7af2\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20270101T150905Z-7af2\", \"session\": \"b11f534c-a43c-4a7e-bf3b-5dc1b95e6704\", \"source\": \"typed\", \"words\": \"Is the gender works mod in the way harming us or useful? Make that call. We can remove it. It was only here if it helps. As for beskar we will use the property mod that wr have not well made yet to control it and whether the Mandalorian find out about beskar. Using beskar by yourself in a distant fight makes no sense to instantly summon Mandalorian. But if a Jawa walks into town wearing it or interacts with a trader wearing it or attempts to sell it, then the gossip network hits and they find out fast.\"}"
      ]
     },
     "SAID:3804": {
      "file": "infrastructure/state/said/said.jsonl",
      "text": [
       "{\"at\": \"2027-01-01T09:02:48Z\", \"eid\": \"S20270101T090248Z-abe0\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20270101T090248Z-abe0\", \"session\": \"972001aa-4ed8-45b9-9efc-91e19ee5af4d\", \"source\": \"typed\", \"words\": \"Bedlam armor should immediately summon all the mandalorian available at once to ask for it back. Or else. Period.\"}"
+     ]
+    },
+    "HISWORDS:4495": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:215\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Beskar is simply a nearly indestructible material. Of course it can be looted from fallen Mandalorians, but it makes all of them come at you HARD to get it back. It's religious sacriledge for you to have it, so they don't stop coming. It should result in five raids of increasing challenge with more than one mandalorian coming at you. They offer you the chance to hand over the Beskar and call it even first, each time. Even this doesn't make the Blackstar your enemy. Only attacking their settlement does.\", \"question\": \"Can you get beskar armour by recruiting a captured Mandalorian? Beskar is the best armour metal, and you ruled that it comes only from quests. It cannot be stripped from the dead, but the game lets a recruit or a slave take their armour off, so a captured Mandalorian becomes a free suit.\", \"options\": [[\"Yes, and the capture is the quest\", \"you get a rare, hard prize for taking one alive; you pay with a bend in \\\"only from quests\\\". (my pick: taking one alive is a quest of its own)\"], [\"No, the armour stays locked on\", \"you get beskar that stays rare and proud; you pay with new code to lock it.\"], [\"You may, but you lose the respect of the Blackstar bounty hunters\", \"you get beskar at a price; you pay with one more rule the game must tell you about.\"]], \"subjects\": [\"factions\", \"technology_and_arms\"], \"about\": \"beskar can be looted from fallen Mandalorians, and five raids come to take it back\"}"
      ]
     }
    }
@@ -2489,7 +2495,7 @@
    }
   },
   {
-   "statement": "They dump severe toxic waste into the dead sarlacc called the Gaping Doom, the throat in the middle of the foul Stenchlands, and sell the right to dump there. The build-up threatens the world. [FWORDS:223-225] [HISWORDS:4530]",
+   "statement": "They dump severe toxic waste into the dead sarlacc called the Gaping Doom, the throat in the middle of the foul Stenchlands, and sell the right to dump there. The build-up threatens the world. [FWORDS:223-225] [HISWORDS:4531]",
    "sources": {
     "FWORDS:223-225": {
      "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
@@ -2499,7 +2505,7 @@
       "  exotic energies.\" (ledger, `GAPING_DOOM_SITE_1`)"
      ]
     },
-    "HISWORDS:4530": {
+    "HISWORDS:4531": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01Jub4qhxmW2tRAyELq8xDnN#3\", \"at\": \"2027-01-01T08:47:39Z\", \"kind\": \"card\", \"words\": \"One place, two names (Recommended)\", \"question\": \"The Junkers dump deadly waste into a dead sarlacc and sell others the right to dump there. We have it under two names from you: the Gaping Doom (Sep 8) and the Stenchlands (Sep 29). Are they the same place?\", \"picked\": [[\"One place, two names (Recommended)\", \"Keeps one unforgettable spot. The Stenchlands are the foul land, and the Gaping Doom is the throat in the middle. You get: both names and one strong place. You pay: only one such dump on the planet. Why I pick it: both of your descriptions tell the same story.\"]], \"options\": [[\"One place, two names (Recommended)\", \"Keeps one unforgettable spot. The Stenchlands are the foul land, and the Gaping Doom is the throat in the middle. You get: both names and one strong place. You pay: only one such dump on the planet. Why I pick it: both of your descriptions tell the same story.\"], [\"Two dead sarlaccs\", \"Makes the Junkers' trade look bigger. One is the old full pit, the other is the one they fill now. You get: two places to visit and a growing threat. You pay: the second needs its own look and events, or it feels like a copy.\"]], \"subjects\": [\"biome_wastes\", \"factions\"], \"about\": \"the Stenchlands are the foul land and the Gaping Doom is the throat in the middle: one place\"}"

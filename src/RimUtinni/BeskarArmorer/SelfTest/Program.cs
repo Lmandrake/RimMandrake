@@ -21,6 +21,12 @@ namespace RimMandrake.Utinni.BeskarArmorer.SelfTest
                 laid = laid, back = back, asked = asked, ticksLeft = left, carrying = carrying });
         }
 
+        private static ClaimStep Who(bool answered = false, bool refused = false, bool shot = false, int left = 1000, int clan = 3, ClaimPhase phase = ClaimPhase.Asking)
+        {
+            return BeskarClaimKernel.Decide(phase, new ClaimReading { on = true, standing = 12, asksWho = true, answered = answered, refused = refused,
+                shotAt = shot, ticksLeft = left, clanStanding = clan });
+        }
+
         /// <summary>The Mandalorian answer to stolen beskar: who comes, when, and what ends it.</summary>
         private static void Claim()
         {
@@ -35,12 +41,19 @@ namespace RimMandrake.Utinni.BeskarArmorer.SelfTest
             Eq(5f, BeskarClaimKernel.Refill(20f, 5, 60, 15f), "a lost town takes its own away");
             Eq(20f, BeskarClaimKernel.Refill(0f, 20, 1, 0f), "zero days: full at once");
             // when
-            Eq(true, BeskarClaimKernel.MayCome(true, true, 100, 0, 20f), "held beskar brings them at once");
-            Eq(false, BeskarClaimKernel.MayCome(false, true, 100, 0, 20f), "switched off");
-            Eq(false, BeskarClaimKernel.MayCome(true, false, 100, 0, 20f), "nothing held, nobody comes");
-            Eq(false, BeskarClaimKernel.MayCome(true, true, 100, 101, 20f), "beaten: not before their day");
-            Eq(true, BeskarClaimKernel.MayCome(true, true, 101, 101, 20f), "beaten: again on their day");
-            Eq(false, BeskarClaimKernel.MayCome(true, true, 100, 0, 0.9f), "nobody left to send");
+            Eq(true, BeskarClaimKernel.MayCome(true, true, true, false, 100, 0, 20f), "the clan holds what the word named");
+            Eq(false, BeskarClaimKernel.MayCome(true, false, false, false, 100, 0, 20f), "no word: nobody comes, whatever the clan holds");
+            Eq(true, BeskarClaimKernel.MayCome(true, false, true, false, 100, 0, 20f), "the clan holds it no longer: they come and ask who has it");
+            Eq(false, BeskarClaimKernel.MayCome(true, false, true, true, 100, 0, 20f), "it is on its way in a pod: they wait until it lands");
+            Eq(false, BeskarClaimKernel.MayCome(false, true, true, false, 100, 0, 20f), "switched off");
+            Eq(false, BeskarClaimKernel.MayCome(true, true, true, false, 100, 101, 20f), "beaten: not before their day");
+            Eq(true, BeskarClaimKernel.MayCome(true, true, false, false, 101, 101, 20f), "beaten: again on their day, with no new word");
+            Eq(false, BeskarClaimKernel.MayCome(true, true, true, false, 100, 0, 0.9f), "nobody left to send");
+            // what they ask for
+            Eq(true, BeskarClaimKernel.Known(true, false, false), "named, and now in a chest");
+            Eq(true, BeskarClaimKernel.Known(false, true, true), "worn before their eyes");
+            Eq(false, BeskarClaimKernel.Known(false, true, false), "worn behind a wall");
+            Eq(false, BeskarClaimKernel.Known(false, false, true), "in the pack of one who stands before them");
             // what counts as held
             Eq(true, BeskarClaimKernel.Held(false, true, false, false), "had in hand");
             Eq(true, BeskarClaimKernel.Held(false, false, true, false), "in the clan's store");
@@ -64,6 +77,14 @@ namespace RimMandrake.Utinni.BeskarArmorer.SelfTest
             Eq(ClaimStep.Attack, Ask(back: 60, shot: true), "shot in the back while they leave with it");
             Eq(ClaimStep.Lost, Ask(standing: 0, held: 60), "none of them stands");
             Eq(ClaimStep.Even, Ask(on: false, held: 60), "switched off while they wait: they go");
+            // the clan has it no longer: who has it?
+            Eq(ClaimStep.Stay, Who(), "they wait for the answer");
+            Eq(ClaimStep.Even, Who(answered: true), "answered: they go");
+            Eq(ClaimStep.Attack, Who(refused: true), "the clan will not say");
+            Eq(ClaimStep.Attack, Who(left: 0), "no answer in time");
+            Eq(ClaimStep.Attack, Who(shot: true, answered: true), "shot at, answer or not");
+            Eq(ClaimStep.Stay, Who(phase: ClaimPhase.Attacking), "they fight the clan itself");
+            Eq(ClaimStep.Even, Who(phase: ClaimPhase.Attacking, clan: 0), "nobody of the clan stands: they go");
             // or else
             Eq(ClaimStep.Stay, Ask(held: 60, phase: ClaimPhase.Attacking), "they fight on while the clan holds a piece");
             Eq(ClaimStep.Stay, Ask(laid: 60, phase: ClaimPhase.Attacking), "a piece on the ground is still to be taken");

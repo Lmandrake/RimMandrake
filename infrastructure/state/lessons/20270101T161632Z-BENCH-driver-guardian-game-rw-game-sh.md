@@ -1,0 +1,1 @@
+A driver of a Guardian game (rw_game.sh, modset_builder.py) that is started with nohup from a Bash call which then ends is refused with 'HELD by BENCH': the orphan is no longer in the process tree of the lock's holder. Start it with the Bash tool's run_in_background, which keeps the tree.

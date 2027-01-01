@@ -109,5 +109,8 @@ namespace RimMandrake.Property
         // rounds roughly halve a fresh entry's remaining confidence
         // (0.65^3 ≈ 0.27), a meaningful but not instantly-erasing effect.
         public const float BribeDampenFraction = 0.35f;
+
+        // Word of a thing: how long the talk needs from the one who saw it to the one who wants to hear it.
+        public const float WordDelayDays = 1f;
     }
 }

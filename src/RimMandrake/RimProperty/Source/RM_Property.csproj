@@ -60,10 +60,13 @@
     <Compile Include="WitnessEntry.cs" />
     <Compile Include="FactionRecord.cs" />
     <Compile Include="PerceptionUtility.cs" />
-    <Compile Include="RM_PropertyEvidenceObservation.cs" />
     <Compile Include="PropertyEvents.cs" />
     <Compile Include="PropertyEngine.cs" />
+    <Compile Include="TownLaw/PropertyTownBridge.cs" />
     <Compile Include="GameComponent_PropertyLedger.cs" />
+    <Compile Include="Kernel/RM_WordKernel.cs" />
+    <Compile Include="Word/RM_WordOfAThing.cs" />
+    <Compile Include="Word/RM_GameComponent_Word.cs" />
     <!-- Absorbed from mandrake.rm.property (SETTLEMENT_VERBS_WAVE_1). -->
     <Compile Include="SalvageClaim\FloatMenuOptionProvider_PaySalvageClaim.cs" />
     <Compile Include="SalvageClaim\SalvageClaimFeeUtility.cs" />
@@ -107,10 +110,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="RimMandrake.EnvironmentalHazards">
-      <HintPath>$(MSBuildThisFileDirectory)..\..\EnvironmentalHazards\Assemblies\RimMandrake.EnvironmentalHazards.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
     <Reference Include="Assembly-CSharp">
       <HintPath>$(RimWorldManaged)\Assembly-CSharp.dll</HintPath>
       <Private>false</Private>

@@ -232,6 +232,43 @@ namespace RimMandrake.Property.SelfTest
                 Assert(list.Count == 0, "all foreign: list ends empty");
             });
 
+            // --------------------------------------------------- the word of a thing (WORD_OF_A_THING.md) ------
+            Case("Word_a_town_starts_one_only_when_shown_there_and_somebody_looks", () =>
+            {
+                foreach (bool shown in new[] { false, true }) foreach (bool town in new[] { false, true }) foreach (bool looks in new[] { false, true })
+                    Assert(RM_WordKernel.InTown(shown, town, looks) == (shown && town && looks), $"town {shown} {town} {looks}");
+            });
+            Case("Word_a_trader_must_see_the_wearer_a_voice_on_the_comms_sees_nothing", () =>
+            {
+                Assert(RM_WordKernel.WithTrader(true, false), "worn before the trader's eyes");
+                Assert(!RM_WordKernel.WithTrader(true, true), "worn while speaking over the comms");
+                Assert(!RM_WordKernel.WithTrader(false, false), "nothing shown");
+            });
+            Case("Word_an_offer_counts_whatever_becomes_of_it_and_a_gift_is_no_sale", () =>
+            {
+                Assert(RM_WordKernel.Offered(1, false), "one piece up for sale");
+                Assert(!RM_WordKernel.Offered(0, false), "nothing up for sale");
+                Assert(!RM_WordKernel.Offered(-3, false), "buying is no offer");
+                Assert(!RM_WordKernel.Offered(1, true), "a gift");
+            });
+            Case("Word_arrives_after_its_days_and_not_before", () =>
+            {
+                int due = RM_WordKernel.Due(1000, PropertyTuning.WordDelayDays, 60000);
+                Assert(due == 61000, "one day by default, got " + due);
+                Assert(!RM_WordKernel.Arrives(60999, due) && RM_WordKernel.Arrives(61000, due), "on its tick");
+                Assert(RM_WordKernel.Due(1000, 0f, 60000) == 1000 && RM_WordKernel.Due(1000, -1f, 60000) == 1000, "zero days: at once, never in the past");
+            });
+            Case("Word_says_what_was_seen_and_where", () =>
+            {
+                Assert(RM_WordKernel.Sentence(RM_WordEvent.Town, true, "Mos Eisley") == "You were seen wearing it in Mos Eisley.", "worn in town");
+                Assert(RM_WordKernel.Sentence(RM_WordEvent.Town, false, "Mos Eisley") == "You were seen carrying it in Mos Eisley.", "carried in town");
+                Assert(RM_WordKernel.Sentence(RM_WordEvent.Trader, true, "Kira") == "You wore it when you dealt with Kira.", "trader");
+                Assert(RM_WordKernel.Sentence(RM_WordEvent.Offer, false, "Kira") == "You offered it for sale to Kira.", "offer");
+                Assert(RM_WordKernel.Notice("The trader", false, false, "helmet", null) == "The trader looks a long time at the helmet.", "notice");
+                Assert(RM_WordKernel.Notice("People in Anchorhead", true, false, "helmet", "Kik") == "People in Anchorhead look a long time at the helmet on Kik.", "notice in town");
+                Assert(RM_WordKernel.Notice("The trader", false, true, "helmet", null) == "The trader asks twice about the helmet.", "a voice has no eyes");
+            });
+
             Console.WriteLine($"\n{Pass.Count}/{Pass.Count + Fail.Count} passed");
             return Fail.Count == 0 ? 0 : 1;
         }

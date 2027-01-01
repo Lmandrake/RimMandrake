@@ -122,7 +122,7 @@ namespace RimMandrake.HirePlaceless
             {
                 return new FloatMenuOption(
                     "Cannot hire " + targetPawn.LabelShort
-                    + ": not enough silver (need " + fee + ", have " + carried + ")", null);
+                    + ": not carrying enough silver (need " + fee + ", have " + carried + ")", null);
             }
 
             ClaimantRef actorRef = ClaimantRef.OfPawn(actor);

@@ -34,10 +34,12 @@ namespace RimMandrake.Property
             {
                 case RM_PropertyKernel.WritePurchased:
                     RecordTransfer(evt.Thing, evt.Actor, ClaimBasis.Purchased, 1f, evt.Tick);
+                    PropertyTownBridge.PaidFor?.Invoke(evt.Thing);
                     break;
 
                 case RM_PropertyKernel.WriteClaimFeePaid:
                     RecordTransfer(evt.Thing, evt.Actor, ClaimBasis.ClaimFeePaid, 1f, evt.Tick);
+                    PropertyTownBridge.PaidFor?.Invoke(evt.Thing);
                     break;
 
                 case RM_PropertyKernel.WriteStolenFromPrior:
@@ -78,6 +80,9 @@ namespace RimMandrake.Property
 
         private static void RollPerceptionAndPropagate(TakingEvent evt)
         {
+            // A town with its own law: its people see and tell; nothing is known before that.
+            if (PropertyTownBridge.HandledByTown(evt)) return;
+
             Pawn actorPawn = evt.Actor.Kind == ClaimantKind.Pawn ? evt.Actor.Pawn : null;
             List<Pawn> witnesses = PerceptionUtility.RollWitnesses(evt.Thing, actorPawn, PropertySettings.witnessRadius);
             evt.Witnesses = witnesses;

@@ -2,6 +2,9 @@
 
 The edge returns facts and the actual TakingEvent receipt. The Python protocol
 compares those independent channels; the native edge emits no verdict.
+
+The edge (RM_PropertyEvidenceObservation) is not compiled into RimProperty any more: RimProperty loads without Environmental Hazards. So a
+live run of this station answers UNMEASURED. Only the offline readings of this file are in use.
 """
 import contextlib
 import copy

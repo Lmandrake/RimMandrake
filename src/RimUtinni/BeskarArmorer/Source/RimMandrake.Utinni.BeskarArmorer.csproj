@@ -36,7 +36,9 @@
     <Compile Include="ClaimPiece.cs" />
     <Compile Include="ClaimState.cs" />
     <Compile Include="ClaimGroup.cs" />
+    <Compile Include="ClaimWord.cs" />
     <Compile Include="ClaimProbe.cs" />
+    <Compile Include="ClaimWordProbe.cs" />
     <Compile Include="Settings.cs" />
     <Compile Include="Patches.cs" />
     <Compile Include="Covert.cs" />
@@ -56,6 +58,11 @@
   <ItemGroup>
     <Reference Include="Assembly-CSharp">
       <HintPath>$(RimWorldManaged)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Only ClaimWord.cs uses it, inside one method body: the mod loads without the Property mod. -->
+    <Reference Include="RimMandrakeProperty">
+      <HintPath>$(MSBuildThisFileDirectory)..\..\..\RimMandrake\RimProperty\Assemblies\RimMandrakeProperty.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="0Harmony">

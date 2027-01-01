@@ -67,6 +67,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
             Patch_ArmourySmeltAmounts.TryApply(h);
             GenerateRecipes();
             ApplySettings();
+            ClaimWord.Listen();
         }
 
         public static void ApplySettings()

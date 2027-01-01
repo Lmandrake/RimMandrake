@@ -11,7 +11,6 @@ import tempfile
 import os
 import sys
 import json
-import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = ROOT/'src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessKernel.cs'
@@ -51,22 +50,10 @@ class Program {
 
 def packaging():
     manifest = json.loads((ROOT/'src/RimMandrake/Biomes.compose.json').read_text())
-    owner = manifest['about']['packageId']
     member = next(row for row in manifest['entries'] if row['source']=='EnvironmentalHazards')
-    engine = ET.parse(ROOT/'src/RimMandrake/EnvironmentalHazards/About/About.xml').getroot().findtext('packageId')
-    about = ET.parse(ROOT/'src/RimMandrake/RimProperty/About/About.xml').getroot()
-    deps = {row.findtext('packageId') for row in about.findall('modDependencies/li')}
-    after = {row.text for row in about.findall('loadAfter/li')}
-    project = ET.parse(ROOT/'src/RimMandrake/RimProperty/Source/RM_Property.csproj').getroot()
-    assembly = ET.parse(ROOT/'src/RimMandrake/EnvironmentalHazards/Source/RM_EnvironmentalHazards.csproj').getroot().findtext('PropertyGroup/AssemblyName')
-    reference = project.find("ItemGroup/Reference[@Include='%s']" % assembly)
-    facts = [member['wave']<=manifest['compose_wave'], owner in deps and owner in after,
-             engine not in deps and engine not in after,
-             reference is not None and reference.findtext('HintPath', '').replace('\\','/').endswith('EnvironmentalHazards/Assemblies/'+assembly+'.dll') and reference.findtext('Private')=='false']
     evidence=(ROOT/'src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessEvidence.cs').read_text()
-    consumer=(ROOT/'src/RimMandrake/RimProperty/Source/PerceptionUtility.cs').read_text()
-    facts += ['RM_WitnessKernel.ActAtSource(kind,' in evidence,
-              'evidence.Record("taking", actor, targetPos, witnesses, radius)' in consumer]
+    # RimProperty is no consumer any more (2027-01-01): it rolls its own witnesses and loads without Environmental Hazards.
+    facts = [member['wave']<=manifest['compose_wave'], 'RM_WitnessKernel.ActAtSource(kind,' in evidence]
     faults = sum(not fact for fact in facts)
     print('witness provider worst=%d missing compiled-provider guarantees; limit=0; cases=%d' % (faults,len(facts)))
     return faults

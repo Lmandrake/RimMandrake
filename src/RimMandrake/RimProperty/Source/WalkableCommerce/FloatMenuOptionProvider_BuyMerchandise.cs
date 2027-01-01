@@ -57,6 +57,8 @@ namespace RimMandrake.WalkableCommerce
             Pawn actor = context.FirstSelectedPawn;
             if (clickedThing == null || clickedThing == actor) return null;
             if (!clickedThing.Spawned) return null;
+            // A town that keeps its own law has its own ways to pay.
+            if (PropertyTownBridge.KeepsLaw(clickedThing.Map)) return null;
 
             // Merchandise means portable goods — a live pawn (hiring/
             // indenture) is social-fabric/crime-suite territory (spec item
@@ -90,7 +92,7 @@ namespace RimMandrake.WalkableCommerce
             {
                 return new FloatMenuOption(
                     "Cannot buy " + clickedThing.LabelShort
-                    + ": not enough silver (need " + price + ", have " + carried + ")", null);
+                    + ": not enough carried silver (need " + price + ", have " + carried + ")", null);
             }
 
             return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(

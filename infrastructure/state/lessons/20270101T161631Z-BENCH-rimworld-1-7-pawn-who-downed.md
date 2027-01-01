@@ -1,0 +1,1 @@
+RimWorld 1.7: a pawn who is downed is removed from his lord (Notify_PawnLost Incapped) and never put back when he stands again: he wanders or exits with no lord, so LordJob.Notify_PawnLost ExitedMap does not count him. A mod that counts who came home must put him back with lord.AddPawn.

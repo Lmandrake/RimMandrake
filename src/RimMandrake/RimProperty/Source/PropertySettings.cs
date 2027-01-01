@@ -91,9 +91,15 @@ namespace RimMandrake.Property
         public static float bribeFeeSilver = PropertyTuning.BribeFeeSilver;
         public static float bribeDampenFraction = PropertyTuning.BribeDampenFraction;
 
+        // --- Word of a thing (WORD_OF_A_THING.md) -------------------------------
+        public static bool wordEnabled = true;
+        public static float wordDelayDays = PropertyTuning.WordDelayDays;
+
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Values.Look(ref wordEnabled, "wordEnabled", true);
+            Scribe_Values.Look(ref wordDelayDays, "wordDelayDays", PropertyTuning.WordDelayDays);
             Scribe_Values.Look(ref perceptionEnabled, "perceptionEnabled", true);
             Scribe_Values.Look(ref witnessRadius, "witnessRadius", PropertyTuning.DefaultWitnessRadius);
             Scribe_Values.Look(ref witnessConfidence, "witnessConfidence", PropertyTuning.DefaultWitnessConfidence);
@@ -182,22 +188,30 @@ namespace RimMandrake.Property
             if (Group(list, "Getting caught", RimMandrake.Shared.SettingScope.Now, new[] { "perceptionEnabled", "witnessRadius", "witnessConfidence", "suspicionHalfLifeDays" }))
             {
                 list.CheckboxLabeled("Witnesses notice unauthorized takings", ref perceptionEnabled,
-                    "Off: taking someone else's stuff is never witnessed or reported to their faction. "
-                  + "Claims are still tracked underneath, just never enforced by suspicion.");
+                    "Off: taking someone else's stuff is never witnessed and records no suspicion with any witness's faction. Claims are still tracked underneath.");
                 list.Label("How far a witness can see it happen: " + witnessRadius.ToString("0") + " tiles");
                 witnessRadius = list.Slider(witnessRadius, 5f, 40f);
-                list.Label("Chance a witness's account sticks: " + (witnessConfidence * 100f).ToString("0") + "%");
+                list.Label("Suspicion added per witness: " + (witnessConfidence * 100f).ToString("0") + "%");
                 witnessConfidence = list.Slider(witnessConfidence, 0f, 1f);
                 list.Label("How long suspicion lingers: " + suspicionHalfLifeDays.ToString("0") + " days");
                 suspicionHalfLifeDays = list.Slider(suspicionHalfLifeDays, 5f, 180f);
                 list.GapLine();
             }
 
+            if (Group(list, "Word of a thing", RimMandrake.Shared.SettingScope.Now, new[] { "wordEnabled", "wordDelayDays" }))
+            {
+                list.CheckboxLabeled("Word travels about what your people show", ref wordEnabled,
+                    "Some people want to hear about some things. Word starts when one of yours wears or openly carries such a thing in a town, wears it while dealing with a trader, or offers it for sale, even if the sale comes to nothing. A fight far away, a store at home and the looting itself start no word. Off: nobody talks, and word already on its way is forgotten.");
+                list.Label("Days until word arrives: " + wordDelayDays.ToString("0.0"));
+                wordDelayDays = list.Slider(wordDelayDays, 0f, 15f);
+                list.Label(RM_WordOfAThing.WhoWantsToHear());
+                list.GapLine();
+            }
+
             if (Group(list, "Claim memory", RimMandrake.Shared.SettingScope.Now, new[] { "claimLifetimeMultiplier" }))
             {
                 list.Label("Claim memory: " + claimLifetimeMultiplier.ToString("0.00") + "x");
-                list.Label("How long an ownership claim is remembered before it fades. 1x is the default "
-                  + "(a plain item is forgotten in days, a named/valuable one for years).");
+                list.Label("Scales how long recorded ownership claims last before fading. At 1x, even a plain item stays claimed for about 185 days, and a named or valuable one for up to 3,650 days.");
                 claimLifetimeMultiplier = list.Slider(claimLifetimeMultiplier, 0.25f, 4f);
                 list.GapLine();
             }
@@ -205,8 +219,7 @@ namespace RimMandrake.Property
             if (Group(list, "Animal theft", RimMandrake.Shared.SettingScope.Now, new[] { "animalTheftEnabled", "animalTheftMaxItemMassKg", "animalTheftSearchRadius", "animalTheftFrequencyMultiplier" }))
             {
                 list.CheckboxLabeled("Animal theft", ref animalTheftEnabled,
-                    "Trained pets and wild animals can be prompted or opportunistically grab small "
-                  + "unattended items. Off: animals never do this.");
+                    "Pets trained to steal and certain wild pilferers (such as raccoons) occasionally carry off small unattended items on their own and drop them nearby. Turn off to stop all animal theft.");
                 list.Label("  Heaviest item an animal will grab: " + animalTheftMaxItemMassKg.ToString("0.0") + " kg");
                 animalTheftMaxItemMassKg = list.Slider(animalTheftMaxItemMassKg, 0.5f, 10f);
                 list.Label("  Search range: " + animalTheftSearchRadius.ToString("0") + " tiles");
@@ -220,16 +233,14 @@ namespace RimMandrake.Property
             if (Group(list, "Theft Hauler", RimMandrake.Shared.SettingScope.Now, new[] { "theftHaulerEnabled" }))
             {
                 list.CheckboxLabeled("Theft Hauler (steal and haul away a building)", ref theftHaulerEnabled,
-                    "A pawn with the theft-hauler marker can right-click any building to uninstall and "
-                  + "carry it off. Off: that order never appears.");
+                    "Heavy loaders built for building theft (such as supported loader droids) gain a right-click order to uninstall and haul away any reinstallable building, even one belonging to another faction. Without this checked, no loader gets that order.");
                 list.GapLine();
             }
 
             if (Group(list, "Salvage claim fees", RimMandrake.Shared.SettingScope.Now, new[] { "salvageClaimFeeEnabled", "salvageClaimFeeMultiplier" }))
             {
                 list.CheckboxLabeled("Salvage claim fees (pay off a claim)", ref salvageClaimFeeEnabled,
-                    "Lets a pawn right-click something to pay a fee that settles a lingering ownership "
-                  + "claim on it. Off: that order never appears.");
+                    "Allows a colonist with silver in their inventory to right-click an item, building, or downed mechanoid and pay a fee to clear an old claim or register unclaimed salvage as theirs. Unchecked, salvage cannot be claimed with a silver fee.");
                 list.Label("  Fee amount: " + salvageClaimFeeMultiplier.ToString("0.00") + "x");
                 salvageClaimFeeMultiplier = list.Slider(salvageClaimFeeMultiplier, 0.25f, 3f);
                 list.GapLine();
@@ -238,9 +249,7 @@ namespace RimMandrake.Property
             if (Group(list, "Walkable commerce", RimMandrake.Shared.SettingScope.Now, new[] { "walkableCommerceEnabled", "walkableCommerceMarkup" }))
             {
                 list.CheckboxLabeled("Walkable commerce (buy merchandise on the spot)", ref walkableCommerceEnabled,
-                    "Lets a pawn right-click something someone else already owns to buy it on the spot, "
-                  + "priced off its market value. Records the purchase as a legal provenance record. "
-                  + "Off: that order never appears.");
+                    "Enables buying an owned item on the spot by right-clicking it with a colonist carrying enough silver, priced at its market value times the markup below. Ownership passes to the buyer so taking or hauling the item is not theft, though it stays where it lies until carried. Leave unchecked to disable walk-up purchases.");
                 list.Label("  Price markup: " + walkableCommerceMarkup.ToString("0.00") + "x market value");
                 walkableCommerceMarkup = list.Slider(walkableCommerceMarkup, 0.5f, 3f);
                 list.GapLine();
@@ -259,10 +268,8 @@ namespace RimMandrake.Property
 
             if (Group(list, "Hire the placeless", RimMandrake.Shared.SettingScope.Now, new[] { "hirePlacelessEnabled", "hirePlacelessFeeSilver" }))
             {
-                list.CheckboxLabeled("Hire the placeless (pay a faction-less pawn or droid to work for you)", ref hirePlacelessEnabled,
-                    "Lets a pawn right-click a faction-less wanderer or masterless droid nobody else claims "
-                  + "and pay a flat hiring advance. Records the hire as a legal provenance record — no job, "
-                  + "schedule or following behavior yet. Off: that order never appears.");
+                list.CheckboxLabeled("Hire the placeless (pay an advance to claim a factionless wanderer or droid)", ref hirePlacelessEnabled,
+                    "Lets a colonist pay a flat advance from carried silver to a non-hostile, standing, factionless wanderer or masterless droid nobody else claims. This only records an ownership claim on them so nobody else can hire them; they do not join, take jobs, follow a schedule, or follow the payer. Off: that order never appears.");
                 list.Label("  Hiring advance: " + hirePlacelessFeeSilver.ToString("0") + " silver");
                 hirePlacelessFeeSilver = list.Slider(hirePlacelessFeeSilver, 0f, 100f);
                 list.GapLine();

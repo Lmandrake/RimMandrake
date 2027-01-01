@@ -17,6 +17,15 @@ namespace RimMandrake.Utinni.BeskarArmorer
         public bool forged;      // the Armorer made it for the clan: nobody comes for it
         public bool taken;       // the clan had it in hand, or in its store
         public bool fell;        // it fell with its owner, and nobody touched it since
+        public int seenTick = -1;      // somebody who talks noticed it then; his word may still be on its way
+        public bool known;       // the Mandalorians know that the clan has it
+
+        /// <summary>It is not in the hands of the clan any more.</summary>
+        public void LeftTheClan()
+        {
+            taken = known = false;
+            seenTick = -1;
+        }
 
         /// <summary>The pieces that lie on a map. Static, so RM_BeskarClaim empties it when a game is made or loaded.</summary>
         public static readonly HashSet<CompBeskarPiece> Lying = new HashSet<CompBeskarPiece>();
@@ -48,6 +57,8 @@ namespace RimMandrake.Utinni.BeskarArmorer
             if (o == null) return;
             taken |= o.taken;
             fell &= o.fell;
+            known |= o.known;
+            if (seenTick < 0 || (o.seenTick >= 0 && o.seenTick < seenTick)) seenTick = o.seenTick;
         }
 
         public override void PostSplitOff(Thing piece)
@@ -58,13 +69,15 @@ namespace RimMandrake.Utinni.BeskarArmorer
             o.forged = forged;
             o.taken = taken;
             o.fell = fell;
+            o.known = known;
+            o.seenTick = seenTick;
         }
 
         public override string CompInspectStringExtra()
         {
             if (!BeskarUtil.Carries(parent)) return null;
             if (forged) return "The Armorer made this for the clan.";
-            return taken && RM_BeskarClaim.On ? "The Mandalorians want this back." : null;
+            return known && RM_BeskarClaim.On ? "The Mandalorians want this back." : null;
         }
 
         public override void PostExposeData()
@@ -73,6 +86,8 @@ namespace RimMandrake.Utinni.BeskarArmorer
             Scribe_Values.Look(ref forged, "beskarForged");
             Scribe_Values.Look(ref taken, "beskarTaken");
             Scribe_Values.Look(ref fell, "beskarFell");
+            Scribe_Values.Look(ref known, "beskarKnown");
+            Scribe_Values.Look(ref seenTick, "beskarSeenTick", -1);
         }
     }
 
@@ -106,6 +121,27 @@ namespace RimMandrake.Utinni.BeskarArmorer
             if (p.inventory != null) foreach (Thing t in p.inventory.innerContainer) if (BeskarUtil.Carries(t)) outPieces.Add(t);
             Thing carried = p.carryTracker?.CarriedThing;
             if (carried != null && BeskarUtil.Carries(carried)) outPieces.Add(carried);
+        }
+
+        /// <summary>Worn, in the hand, or on the ground: whoever stands near sees it.</summary>
+        public static bool Open(Thing t)
+        {
+            return t.Spawned || t.ParentHolder is Pawn_ApparelTracker || t.ParentHolder is Pawn_EquipmentTracker || t.ParentHolder is Pawn_CarryTracker;
+        }
+
+        /// <summary>"Mos Eisley has it." Of a piece that the clan holds no longer.</summary>
+        public static string WhoHas(Thing t)
+        {
+            if (t == null || t.Destroyed) return "It is gone.";
+            if (t.Spawned) return "It lies at " + t.Map.Parent.Label + ".";
+            for (IThingHolder h = t.ParentHolder; h != null; h = h.ParentHolder)
+            {
+                if (h is Pawn p) return (p.Faction != null && !string.IsNullOrEmpty(p.Faction.Name) ? p.LabelShortCap + " of " + p.Faction.Name : p.LabelShortCap) + " has it.";
+                if (h is PassingShip ship) return ship.FullTitle.CapitalizeFirst() + " has it.";
+                if (h is Settlement_TraderTracker town) return town.settlement.LabelCap + " has it.";
+                if (h is WorldObject o) return o.LabelCap + " has it.";
+            }
+            return "It is gone.";
         }
 
         public static bool InClanStore(Thing t)

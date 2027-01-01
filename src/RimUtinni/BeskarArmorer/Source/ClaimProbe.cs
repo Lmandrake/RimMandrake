@@ -8,10 +8,11 @@ using RimWorld;
 using RimWorld.Planet;
 using Verse;
 using Verse.AI;
+using Verse.AI.Group;
 
 namespace RimMandrake.Utinni.BeskarArmorer
 {
-    public static class ClaimProbe
+    public static partial class ClaimProbe
     {
         private const string Helmet = "guy762_MandoHelmet_supercom";
         private static RM_BeskarClaim C { get { return RM_BeskarClaim.Get; } }
@@ -40,11 +41,22 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 "ticksLeft", C.TicksLeft, "asked", C.asked, "held", ClaimPieces.Names(C.held), "laid", ClaimPieces.Names(C.laid),
                 "withGroup", C.group.Where(p => p?.inventory != null).Sum(p => p.inventory.innerContainer.Where(BeskarUtil.Carries).Where(t => C.Took(t)).Sum(BeskarUtil.Mass)),
                 "blackstar", RM_BeskarClaim.Blackstar?.PlayerRelationKind, "claimants", Find.FactionManager.FirstFactionOfDef(ClaimDefOf.RUT_BeskarClaimants)?.PlayerRelationKind,
+                "asksWho", C.asksWho, "heard", C.heard, "named", C.named, "whoHas", C.whoHas, "words", ClaimWord.Carried ? WordsOnTheWay() : -1,
                 "spotX", C.spot.x, "spotZ", C.spot.z, "atSpot", here.Count(p => p.Position.InHorDistOf(C.spot, 9f)), "mapSize", m.Size.x, "home", m.IsPlayerHome,
                 "clanStanding", m.mapPawns.FreeColonistsSpawned.Count(p => !p.Downed), "clanHolds", ClanHolds(), "kinds", string.Join(",", here.Select(p => p.kindDef.defName).Distinct()),
                 "nearestClan", here.Count == 0 || m.mapPawns.FreeColonistsSpawnedCount == 0 ? -1 : (int)here.Min(p => m.mapPawns.FreeColonistsSpawned.Min(q => q.Position.DistanceTo(p.Position))),
+                "astray", string.Join("; ", here.Where(p => p.GetLord() == null || p.InMentalState || p.Downed || (C.phase == ClaimPhase.Leaving && p.mindState?.duty?.def != DutyDefOf.ExitMapBest)).Select(p => p.LabelShort
+                    + (p.GetLord() == null ? " no lord" : " " + p.mindState?.duty?.def?.defName) + " " + p.MentalStateDef?.defName + (p.Downed ? " downed" : "") + " " + string.Join(",", p.health.hediffSet.hediffs.Select(d => d.Label)))),
                 "jobs", string.Join(",", here.Select(p => p.CurJobDef?.defName).GroupBy(j => j).Select(g => g.Key + ":" + g.Count())),
                 "clanJobs", string.Join(",", m.mapPawns.FreeColonistsSpawned.Select(p => p.CurJobDef?.defName)), "letters", string.Join("|", Find.LetterStack.LettersListForReading.Select(l => l.Label.ToString())));
+        }
+
+        /// <summary>One of them loses the group, as one who was down for a while does.</summary>
+        public static string Stray()
+        {
+            Pawn p = C.group.First(x => x.Spawned && !x.Downed);
+            p.GetLord().Notify_PawnLost(p, PawnLostCondition.Incapped);
+            return Say("who", p.LabelShort);
         }
 
         private static int ClanHolds()
@@ -57,9 +69,17 @@ namespace RimMandrake.Utinni.BeskarArmorer
         /// <summary>No group, no raider, no beskar on the home map, all colonists well, all Mandalorians ready.</summary>
         public static string Clean()
         {
+            Find.WindowStack.TryRemove(typeof(Dialog_Trade), false);
+            foreach (Map m in Find.Maps.Where(m => !m.IsPlayerHome).ToList()) Current.Game.DeinitAndRemoveMap(m, false);
+            foreach (Caravan c in Find.WorldObjects.Caravans.ToList()) c.Destroy();
+            Current.Game.CurrentMap = Home;
+            foreach (PassingShip ship in Home.passingShipManager.passingShips.ToList()) ship.Depart();
+            if (ClaimWord.Carried) ForgetWords();
+            Difficulty d = Find.Storyteller.difficulty;     // no threat of the game's own: it downs the clan, stops a trade and reads as a fault of the claim
+            d.allowBigThreats = d.allowIntroThreats = d.predatorsHuntHumanlikes = false;
             foreach (Map m in Find.Maps)
             {
-                foreach (Pawn p in m.mapPawns.AllPawnsSpawned.Where(p => p.RaceProps.Humanlike && p.Faction != Faction.OfPlayer).ToList()) p.Destroy();
+                foreach (Pawn p in m.mapPawns.AllPawnsSpawned.Where(p => p.Faction != Faction.OfPlayer && (p.RaceProps.Humanlike || p.HostileTo(Faction.OfPlayer) || p.InAggroMentalState)).ToList()) p.Destroy();
                 foreach (Thing t in m.listerThings.AllThings.Where(t => t is Corpse || (t.def.category == ThingCategory.Item && BeskarUtil.Carries(t))).ToList()) if (!t.Destroyed) t.Destroy();
                 foreach (Pawn p in m.mapPawns.FreeColonistsSpawned.ToList())
                 {
@@ -185,18 +205,6 @@ namespace RimMandrake.Utinni.BeskarArmorer
             C.notBefore -= ticks;
             C.ready = BeskarClaimKernel.Refill(C.ready, RM_BeskarClaim.Full(), ticks, BeskarArmorerSettings.claimRefillDays);
             return Status();
-        }
-
-        /// <summary>Two go out with a pack; the helmet is in the pack.</summary>
-        public static string Caravan()
-        {
-            Map m = Home;
-            List<Pawn> go = m.mapPawns.FreeColonistsSpawned.Take(2).ToList();
-            foreach (Pawn p in go) p.DeSpawn();
-            TileFinder.TryFindPassableTileWithTraversalDistance(m.Tile, 2, 6, out PlanetTile tile, t => !Find.WorldObjects.AnyWorldObjectAt(t));
-            Caravan c = CaravanMaker.MakeCaravan(go, Faction.OfPlayer, tile, true);
-            go[0].inventory.innerContainer.TryAdd(ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed(Helmet)));
-            return Say("caravan", c.Label, "tile", tile);
         }
 
         /// <summary>What a save must bring back: the end of the wait, and the letter that the player can still answer.</summary>

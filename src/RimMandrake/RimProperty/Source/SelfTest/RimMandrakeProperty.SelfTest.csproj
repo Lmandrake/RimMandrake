@@ -89,6 +89,8 @@
          these four have any Fire()/GameComponent_PropertyLedger dependency,
          so there is nothing to stub or work around. -->
     <Compile Include="..\Kernel\RM_PropertyKernel.cs" />
+    <Compile Include="..\Kernel\RM_WordKernel.cs" />
+    <Compile Include="..\Word\RM_WordOfAThing.cs" />
     <Compile Include="..\ClaimantKind.cs" />
     <Compile Include="..\ClaimantRef.cs" />
     <Compile Include="..\ClaimBasis.cs" />

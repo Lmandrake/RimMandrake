@@ -1,0 +1,1 @@
+TradeSession.trader, deal and playerNegotiator are never cleared after a trade; only Find.WindowStack.IsOpen<Dialog_Trade>() says that a trade goes on. A trade pauses the ticks, so look at it in GameComponentUpdate, not in GameComponentTick.

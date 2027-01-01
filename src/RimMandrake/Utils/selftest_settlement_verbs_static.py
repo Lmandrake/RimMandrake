@@ -88,7 +88,7 @@ def compile_gaps(src):
         for f in files:
             if f.endswith(".cs"):
                 rel = os.path.relpath(os.path.join(root, f), src).replace(os.sep, "/")
-                if rel not in listed:
+                if rel not in listed and "NOT-COMPILED" not in open(os.path.join(root, f), encoding="utf-8-sig").readline():
                     gaps.append(rel)
     return gaps
 

@@ -255,25 +255,24 @@
    }
   },
   {
-   "statement": "Armour is three unrelated technologies. Armour of the beskar class comes from quests, and \"it can be looted from fallen Mandalorians\" (2026-12-29), which brings every Mandalorian that the Blackstar can send at once, to ask for it back or else (2027-01-01; `factions.md`, \"The Blackstar Company\"). [ARMS:20-21] [HISWORDS:4495] [SAID:3804]",
+   "statement": "Armour is three unrelated technologies. Armour of the beskar class comes from quests, and \"it can be looted from fallen Mandalorians\" (2026-12-29). When word of looted beskar reaches the Mandalorians, every one that the Blackstar can send comes at once, to ask for it back or else (2027-01-01; `factions.md`, \"The Blackstar Company\"). [SAID:3821] [SAID:3804] [HISWORDS:4495]",
    "sources": {
-    "ARMS:20-21": {
-     "file": "old-designs:design/Jawa/reconciled_lore/07_physics_and_arms.md",
+    "SAID:3821": {
+     "file": "infrastructure/state/said/said.jsonl",
      "text": [
-      "barely exist (L6/L13); armour is three unrelated technologies and beskar-class",
-      "cheats stay quest-gated (L7/L8); ship weapons are a different category of"
-     ]
-    },
-    "HISWORDS:4495": {
-     "file": "design/truestore/his_words/words.jsonl",
-     "text": [
-      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:215\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Beskar is simply a nearly indestructible material. Of course it can be looted from fallen Mandalorians, but it makes all of them come at you HARD to get it back. It's religious sacriledge for you to have it, so they don't stop coming. It should result in five raids of increasing challenge with more than one mandalorian coming at you. They offer you the chance to hand over the Beskar and call it even first, each time. Even this doesn't make the Blackstar your enemy. Only attacking their settlement does.\", \"question\": \"Can you get beskar armour by recruiting a captured Mandalorian? Beskar is the best armour metal, and you ruled that it comes only from quests. It cannot be stripped from the dead, but the game lets a recruit or a slave take their armour off, so a captured Mandalorian becomes a free suit.\", \"options\": [[\"Yes, and the capture is the quest\", \"you get a rare, hard prize for taking one alive; you pay with a bend in \\\"only from quests\\\". (my pick: taking one alive is a quest of its own)\"], [\"No, the armour stays locked on\", \"you get beskar that stays rare and proud; you pay with new code to lock it.\"], [\"You may, but you lose the respect of the Blackstar bounty hunters\", \"you get beskar at a price; you pay with one more rule the game must tell you about.\"]], \"subjects\": [\"factions\", \"technology_and_arms\"], \"about\": \"beskar can be looted from fallen Mandalorians, and five raids come to take it back\"}"
+      "{\"at\": \"2027-01-01T15:09:05Z\", \"eid\": \"S20270101T150905Z-7af2\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20270101T150905Z-7af2\", \"session\": \"b11f534c-a43c-4a7e-bf3b-5dc1b95e6704\", \"source\": \"typed\", \"words\": \"Is the gender works mod in the way harming us or useful? Make that call. We can remove it. It was only here if it helps. As for beskar we will use the property mod that wr have not well made yet to control it and whether the Mandalorian find out about beskar. Using beskar by yourself in a distant fight makes no sense to instantly summon Mandalorian. But if a Jawa walks into town wearing it or interacts with a trader wearing it or attempts to sell it, then the gossip network hits and they find out fast.\"}"
      ]
     },
     "SAID:3804": {
      "file": "infrastructure/state/said/said.jsonl",
      "text": [
       "{\"at\": \"2027-01-01T09:02:48Z\", \"eid\": \"S20270101T090248Z-abe0\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20270101T090248Z-abe0\", \"session\": \"972001aa-4ed8-45b9-9efc-91e19ee5af4d\", \"source\": \"typed\", \"words\": \"Bedlam armor should immediately summon all the mandalorian available at once to ask for it back. Or else. Period.\"}"
+     ]
+    },
+    "HISWORDS:4495": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:concepts/WholeGame/his_answers/2026-12-29_thirty_questions.md:215\", \"at\": \"2026-12-29T21:36:29Z\", \"kind\": \"concept\", \"words\": \"Beskar is simply a nearly indestructible material. Of course it can be looted from fallen Mandalorians, but it makes all of them come at you HARD to get it back. It's religious sacriledge for you to have it, so they don't stop coming. It should result in five raids of increasing challenge with more than one mandalorian coming at you. They offer you the chance to hand over the Beskar and call it even first, each time. Even this doesn't make the Blackstar your enemy. Only attacking their settlement does.\", \"question\": \"Can you get beskar armour by recruiting a captured Mandalorian? Beskar is the best armour metal, and you ruled that it comes only from quests. It cannot be stripped from the dead, but the game lets a recruit or a slave take their armour off, so a captured Mandalorian becomes a free suit.\", \"options\": [[\"Yes, and the capture is the quest\", \"you get a rare, hard prize for taking one alive; you pay with a bend in \\\"only from quests\\\". (my pick: taking one alive is a quest of its own)\"], [\"No, the armour stays locked on\", \"you get beskar that stays rare and proud; you pay with new code to lock it.\"], [\"You may, but you lose the respect of the Blackstar bounty hunters\", \"you get beskar at a price; you pay with one more rule the game must tell you about.\"]], \"subjects\": [\"factions\", \"technology_and_arms\"], \"about\": \"beskar can be looted from fallen Mandalorians, and five raids come to take it back\"}"
      ]
     }
    }

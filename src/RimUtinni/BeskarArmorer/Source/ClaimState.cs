@@ -1,5 +1,8 @@
-// The Mandalorian answer to stolen beskar, part 2: who holds beskar, when the group comes, and what ends it. The rules themselves
-// are in Kernel/BeskarClaimKernel.cs. The group has a hidden faction of its own, so the Blackstar Company never turns into an enemy by it.
+// The Mandalorian answer to stolen beskar, part 2: who holds beskar, what the word said, when the group comes, and what ends it. The rules themselves
+// are in Kernel/BeskarClaimKernel.cs. They come by word only (ClaimWord.cs), and they ask for the pieces that the word named or that they see.
+// When the clan no longer holds a named piece (sold, lost, destroyed), they still come, and ask who has it: one click tells them where it went, or
+// that it is gone, and they go in peace. Refusal, a shot or the end of their wait brings the attack, as with a piece that the clan keeps. They do
+// not go after the new holder: no mod plays that, so the letter does not promise it. The group has a hidden faction of its own, so the Blackstar Company never turns into an enemy by it.
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -36,15 +39,21 @@ namespace RimMandrake.Utinni.BeskarArmorer
         public int deadline;
         public int asked;
         public bool agreed, refused, shotAt;
+        public bool asksWho, answered;     // the clan had none of it when they came
+        public bool unanswered;            // a word has arrived, and they have not been here about it
+        public int heardTick = -1;
+        public string heard = "", named = "", whoHas = "";      // how they heard, what the word named, and who has it if not the clan
         public List<Pawn> group = new List<Pawn>();
 
         // read again at every look
-        public readonly List<Thing> held = new List<Thing>();      // on the map of the group, in the hands or the store of the clan
+        public readonly List<Thing> held = new List<Thing>();      // what they know of, on the map of the group, in the hands or the store of the clan
         public readonly List<Thing> laid = new List<Thing>();      // set down before the group
         private HashSet<Thing> pieces = new HashSet<Thing>();      // every piece that the clan took, wherever it is now
         private readonly List<Thing> tmp = new List<Thing>();
         private bool caravanMapQueued;
         private int back;
+        private bool onTheWay;             // a piece that they know of is between two places
+        private const float SightRadius = 24f;
 
         public RM_BeskarClaim(Game game) { CompBeskarPiece.Lying.Clear(); }
 
@@ -111,6 +120,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
             held.Clear();
             laid.Clear();
             back = 0;
+            onTheWay = false;
             byMap.Clear();
             byCaravan.Clear();
             pieces.RemoveWhere(t =>
@@ -118,14 +128,18 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 PieceAt at = ClaimPieces.Find_(t, group, out Map on, out Caravan with, out Thing root);
                 if (at == PieceAt.Gone) return true;
                 int mass = BeskarUtil.Mass(t);
+                CompBeskarPiece mark = ClaimPieces.Mark(t);
                 on = ClaimPieces.Above(on);
                 if (at == PieceAt.WithOthers || (at == PieceAt.OnMap && !IsPlaceOfClan(on)))
                 {
-                    CompBeskarPiece c = ClaimPieces.Mark(t);
-                    if (c != null) c.taken = false;      // sold, stolen or left behind: the clan does not hold it
+                    mark?.LeftTheClan();      // sold, stolen or left behind: the clan does not hold it
                     return true;
                 }
-                if (at == PieceAt.WithGroup) back += mass;
+                if (at == PieceAt.WithGroup) { back += mass; return false; }
+                if (mark == null) return false;
+                if (!mark.known) mark.known = BeskarClaimKernel.Known(false, ClaimPieces.Open(t), at == PieceAt.OnMap && on == map && InSight(root));
+                if (!mark.known) return false;      // no word of it: it stays the secret of the clan
+                if (at == PieceAt.OnTheWay) onTheWay = true;
                 else if (at == PieceAt.WithCaravan) Add(byCaravan, with, mass);
                 else if (at == PieceAt.OnMap)
                 {
@@ -134,6 +148,36 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 }
                 return false;
             });
+        }
+
+        /// <summary>Does one of the group see it, while they are here for beskar?</summary>
+        private bool InSight(Thing root)
+        {
+            if ((phase != ClaimPhase.Asking && phase != ClaimPhase.Attacking) || root == null || !root.Spawned || root.Map != map) return false;
+            foreach (Pawn p in group)
+                if (Stands(p) && p.Position.InHorDistOf(root.Position, SightRadius) && GenSight.LineOfSight(p.Position, root.Position, map)) return true;
+            return false;
+        }
+
+        // ---- the word (ClaimWord.cs) ----------------------------------------------------------------------------------
+
+        /// <summary>The word has arrived: they know the named pieces, wherever the clan keeps them now.</summary>
+        public void Hear(List<Thing> things, int seenTick, string sentence)
+        {
+            if (!On) return;
+            FindPieces();
+            foreach (Thing t in pieces)
+            {
+                CompBeskarPiece c = ClaimPieces.Mark(t);
+                if (c != null && ((c.seenTick >= 0 && c.seenTick <= seenTick) || things.Contains(t))) c.known = true;
+            }
+            int now = Find.TickManager.TicksGame;
+            heard = heardTick == now && heard != sentence ? heard + " " + sentence : sentence;
+            heardTick = now;
+            named = things.Count > 0 ? ClaimPieces.Names(things) : "beskar";
+            whoHas = ClaimPieces.WhoHas(things.FirstOrDefault(t => !pieces.Contains(t)));
+            unanswered = true;
+            FindPieces();
         }
 
         private readonly Dictionary<Map, int> byMap = new Dictionary<Map, int>();
@@ -149,9 +193,12 @@ namespace RimMandrake.Utinni.BeskarArmorer
 
         private void TryCome()
         {
-            if (caravanMapQueued || !BeskarClaimKernel.MayCome(On, byMap.Count + byCaravan.Count > 0, Find.TickManager.TicksGame, notBefore, ready) || Blackstar == null) return;
+            if (caravanMapQueued || !BeskarClaimKernel.MayCome(On, byMap.Count + byCaravan.Count > 0, unanswered, onTheWay, Find.TickManager.TicksGame, notBefore, ready) || Blackstar == null) return;
             foreach (KeyValuePair<Map, int> kv in byMap.OrderByDescending(k => k.Value).ToList()) if (TryComeTo(kv.Key)) return;
             foreach (KeyValuePair<Caravan, int> kv in byCaravan.OrderByDescending(k => k.Value).ToList()) if (TryComeTo(kv.Key)) return;
+            if (byMap.Count + byCaravan.Count > 0) return;
+            foreach (Map m in Find.Maps.Where(m => m.IsPlayerHome).ToList()) if (TryComeTo(m)) return;
+            foreach (Caravan c in Find.WorldObjects.Caravans.Where(c => c.IsPlayerControlled).ToList()) if (TryComeTo(c)) return;
         }
 
         /// <summary>Nobody walks in from space, and nobody draws a weapon where the Armorer works.</summary>
@@ -241,17 +288,26 @@ namespace RimMandrake.Utinni.BeskarArmorer
             map = m;
             spot = at;
             group = them;
-            agreed = refused = shotAt = false;
-            deadline = Find.TickManager.TicksGame + (int)(BeskarArmorerSettings.claimWaitHours * GenDate.TicksPerHour);
+            agreed = refused = shotAt = answered = unanswered = false;
             LordMaker.MakeNewLord(them[0].Faction, new LordJob_BeskarClaim(at), m, them);
             FindPieces();
+            asksWho = held.Count + laid.Count == 0;
+            Ask();
+        }
+
+        private void Ask()
+        {
+            deadline = Find.TickManager.TicksGame + (int)(BeskarArmorerSettings.claimWaitHours * GenDate.TicksPerHour);
             asked = held.Sum(BeskarUtil.Mass) + laid.Sum(BeskarUtil.Mass);
-            ChoiceLetter_BeskarAsked letter = (ChoiceLetter_BeskarAsked)LetterMaker.MakeLetter("Give back the beskar",
-                them.Count + " Mandalorians have come for the beskar in the clan's hands: " + ClaimPieces.Names(held.Concat(laid).ToList()) + ".\n\n"
-                + "\"That is ours. Set it down in front of us and we are even.\"\n\n"
-                + "They wait " + BeskarArmorerSettings.claimWaitHours.ToString("0.#") + " hours. Refuse, shoot, or let the time run out, and all of them attack.",
-                ClaimDefOf.RUT_BeskarAsked, new LookTargets(them), them[0].Faction);
-            Find.LetterStack.ReceiveLetter(letter);
+            int n = group.Count(Stands);
+            string wait = "They wait " + BeskarArmorerSettings.claimWaitHours.ToString("0.#") + " hours. ";
+            string text = asksWho
+                ? n + " Mandalorians have come about beskar: " + named + ". The clan has it no longer.\n\n\"" + heard + " Who has it now?\"\n\n" + wait
+                    + "Tell them, and they go. Refuse to say, shoot, or let the time run out, and all of them attack."
+                : n + " Mandalorians have come for the beskar in the clan's hands: " + ClaimPieces.Names(held.Concat(laid).ToList()) + ".\n\n\"" + heard
+                    + " That is ours. Set it down in front of us and we are even.\"\n\n" + wait + "Refuse, shoot, or let the time run out, and all of them attack.";
+            Find.LetterStack.ReceiveLetter((ChoiceLetter_BeskarAsked)LetterMaker.MakeLetter(asksWho ? "Who has the beskar?" : "Give back the beskar", text,
+                ClaimDefOf.RUT_BeskarAsked, new LookTargets(group), group[0].Faction));
         }
 
         // ---- what ends it ---------------------------------------------------------------------------------------------
@@ -261,18 +317,44 @@ namespace RimMandrake.Utinni.BeskarArmorer
         private void Step()
         {
             if (map == null || !Find.Maps.Contains(map)) { MapIsGone(); return; }
+            if (asksWho && phase == ClaimPhase.Asking && held.Count + laid.Count > 0)
+            {
+                asksWho = false;      // they came to ask who has it, and now they see another piece on the clan
+                heard = "We see it on you.";
+                Ask();
+            }
+            Rejoin();
             int holdsNow = held.Sum(BeskarUtil.Mass), laidNow = laid.Sum(BeskarUtil.Mass);
             if (phase == ClaimPhase.Asking) asked = System.Math.Max(asked, holdsNow + laidNow + back);
             ClaimReading now = new ClaimReading
             {
                 on = On, refused = refused, shotAt = shotAt, standing = group.Count(Stands), held = holdsNow, laid = laidNow, back = back,
                 asked = asked, ticksLeft = TicksLeft, carrying = map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer).Any(IsHandingOver),
+                asksWho = asksWho, answered = answered, clanStanding = map.mapPawns.FreeColonistsSpawned.Count(p => !p.Downed),
             };
             ClaimStep step = BeskarClaimKernel.Decide(phase, now);
             if (step == ClaimStep.Attack) Attack(BeskarClaimKernel.Cause(now));
             else if (step == ClaimStep.Even) GoHome();
             else if (step == ClaimStep.Lost) Finish();
             else if (phase == ClaimPhase.Asking && agreed) SendCarriers(false);
+        }
+
+        /// <summary>Two of the game's own ways leave a man behind. One who was down and stands again has lost his group, and wanders off uncounted.
+        /// And when the group is told to go, the one who stands at the edge leaves at once, which shifts the list that the game is walking: the next
+        /// man never gets the order and waits on the map for good. Both take their place again, at every look.</summary>
+        private void Rejoin()
+        {
+            Lord lord = map.lordManager.lords.FirstOrDefault(l => l.LordJob is LordJob_BeskarClaim);
+            List<Pawn> strays = group.Where(p => Stands(p) && !p.InMentalState && p.GetLord() == null).ToList();
+            if (strays.Count > 0 && lord != null) foreach (Pawn p in strays) lord.AddPawn(p);
+            else if (strays.Count > 0)
+            {
+                lord = LordMaker.MakeNewLord(strays[0].Faction, new LordJob_BeskarClaim(spot), map, strays);
+                if (phase == ClaimPhase.Attacking) lord.ReceiveMemo(LordJob_BeskarClaim.MemoAttack);
+                else if (phase == ClaimPhase.Leaving) lord.ReceiveMemo(LordJob_BeskarClaim.MemoGo);
+            }
+            foreach (Pawn p in strays) p.jobs?.EndCurrentJob(JobCondition.InterruptForced);      // on his own he was on his way off the map
+            if (phase == ClaimPhase.Leaving && lord != null && lord.ownedPawns.Any(p => p.mindState.duty?.def != DutyDefOf.ExitMapBest)) lord.CurLordToil.UpdateAllDuties();
         }
 
         private void Attack(ClaimCause cause)
@@ -283,7 +365,8 @@ namespace RimMandrake.Utinni.BeskarArmorer
             Find.LetterStack.ReceiveLetter("The Mandalorians attack",
                 (cause == ClaimCause.ClanShot ? "The clan shot first. " : cause == ClaimCause.ClanRefused ? "The clan refused. "
                     : cause == ClaimCause.AllGone ? "The beskar is gone. " : cause == ClaimCause.SomeGone ? "Some of the beskar is gone. " : "The time is over. ")
-                + "All of them attack. They take the beskar that they reach, and they go when they have all of it.",
+                + (asksWho ? "All of them attack, and they go when nobody of the clan stands."
+                    : "All of them attack. They take the beskar that they reach, and they go when they have all of it."),
                 LetterDefOf.ThreatBig, new LookTargets(group.Where(Stands)), group[0].Faction);
         }
 
@@ -295,14 +378,15 @@ namespace RimMandrake.Utinni.BeskarArmorer
                 // theirs again: if one of them falls on the way out, his load lies untouched like the armour of any fallen man
                 if (ClaimPieces.Find_(t, group, out _, out _, out _) != PieceAt.WithGroup) continue;
                 CompBeskarPiece c = ClaimPieces.Mark(t);
-                if (c != null) { c.taken = false; c.fell = true; }
+                if (c != null) { c.LeftTheClan(); c.fell = true; }
             }
             pieces.RemoveWhere(t => !(ClaimPieces.Mark(t)?.taken ?? false));
             phase = ClaimPhase.Leaving;
             notBefore = 0;
             Claimants();
             map.lordManager.lords.FirstOrDefault(l => l.LordJob is LordJob_BeskarClaim)?.ReceiveMemo(LordJob_BeskarClaim.MemoGo);
-            if (gotIt) Messages.Message("The Mandalorians have their beskar. They leave, and it is even.", new LookTargets(group.Where(Stands)), MessageTypeDefOf.PositiveEvent);
+            if (asksWho) Messages.Message("The Mandalorians have heard what they wanted to know. They leave.", new LookTargets(group.Where(Stands)), MessageTypeDefOf.NeutralEvent);
+            else if (gotIt) Messages.Message("The Mandalorians have their beskar. They leave, and it is even.", new LookTargets(group.Where(Stands)), MessageTypeDefOf.PositiveEvent);
         }
 
         private void Finish()
@@ -333,7 +417,7 @@ namespace RimMandrake.Utinni.BeskarArmorer
             map = null;
             spot = IntVec3.Invalid;
             asked = 0;
-            agreed = refused = shotAt = false;
+            agreed = refused = shotAt = asksWho = answered = false;
             group = new List<Pawn>();
         }
 
@@ -346,6 +430,9 @@ namespace RimMandrake.Utinni.BeskarArmorer
             pieces.Clear();
             ready = -1f;
             notBefore = 0;
+            unanswered = false;
+            heardTick = -1;
+            heard = named = whoHas = "";
         }
 
         /// <summary>One of them walked off the map: the Blackstar can send him again.</summary>
@@ -355,9 +442,12 @@ namespace RimMandrake.Utinni.BeskarArmorer
 
         public void Refuse() { if (phase == ClaimPhase.Asking) refused = true; }
 
+        /// <summary>The clan says who has it.</summary>
+        public void Answer() { if (phase == ClaimPhase.Asking && asksWho) answered = true; }
+
         public void Agree()
         {
-            if (phase != ClaimPhase.Asking) return;
+            if (phase != ClaimPhase.Asking || asksWho) return;
             agreed = true;
             FindPieces();
             SendCarriers(true);
@@ -430,6 +520,13 @@ namespace RimMandrake.Utinni.BeskarArmorer
             Scribe_Values.Look(ref agreed, "agreed");
             Scribe_Values.Look(ref refused, "refused");
             Scribe_Values.Look(ref shotAt, "shotAt");
+            Scribe_Values.Look(ref asksWho, "asksWho");
+            Scribe_Values.Look(ref answered, "answered");
+            Scribe_Values.Look(ref unanswered, "unanswered");
+            Scribe_Values.Look(ref heardTick, "heardTick", -1);
+            Scribe_Values.Look(ref heard, "heard", "");
+            Scribe_Values.Look(ref named, "named", "");
+            Scribe_Values.Look(ref whoHas, "whoHas", "");
             Scribe_Collections.Look(ref group, "group", LookMode.Reference);
             Scribe_Collections.Look(ref pieces, "pieces", LookMode.Reference);      // one in a chest is in nobody's hand and on no ground
             if (Scribe.mode != LoadSaveMode.PostLoadInit) return;

@@ -334,7 +334,7 @@ namespace RimMandrake.Property.Fuzz
                                     fee = RM_PropertyKernel.ConfiguredFee(w.bribeFee);
                                 }
                                 Check(fee >= 1, "a fee below one silver");
-                                if (!RM_PropertyKernel.CanPay((int)w.Carried(p), fee)) break;   // "not enough silver" option, nothing to click
+                                if (!RM_PropertyKernel.CanPay((int)w.Carried(p), fee)) break;   // the "not enough carried silver" option, nothing to click
                                 w.menu = new Menu { kind = kind, actor = p, target = kind == 2 ? other : ti, fee = fee };
                                 break;
                             }

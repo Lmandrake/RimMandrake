@@ -57,6 +57,7 @@ class Reload(unittest.TestCase):
         """The rows by name, and whether the loaded game was the one up when the hand-over began."""
         handed = []
         with mock.patch.object(proof, "ROWS", []), mock.patch.object(proof.time, "sleep"), mock.patch("builtins.print"), \
+                mock.patch.object(proof, "tell"), \
                 mock.patch.object(proof, "hand_over", lambda h, name, s: handed.append(h.loaded)):
             proof.sc_reload(h)
             return {r["row"]: r["result"] for r in proof.ROWS}, handed
