@@ -11,7 +11,7 @@
    "why": "art only again: the one design job of his order of 9:54 AM Dec 31 has started; the week reads 100% since his larger plan"
   }
  ],
- "last_act_at": 1798832825.055288,
+ "last_act_at": 1798840969.114452,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -29,14 +29,6 @@
    "mod": "MachineLooks",
    "said": "the mod needs an interactive design pass with the user before any build (his words of 8:43 AM PST 2026-12-15); a lift at the one-day default would start work on an undesigned mod"
   },
-  "Pyrelands": {
-   "act": "ct_001232",
-   "at_pacific": "2026-12-18 02:01:12 PM PST",
-   "control": true,
-   "date": "2026-12-18",
-   "mod": "Pyrelands",
-   "said": "HanSolo takes Pyrelands 0.3.0 and the Deep Desert Tribes 0.1.0 as one solo run on ArchSmall (lukas account); two systems must not drive one mod"
-  },
   "StoneBelow": {
    "act": "ct_001463",
    "at_pacific": "2026-12-31 08:38:36 AM PST",
@@ -47,10 +39,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1479,
+ "rev": 1480,
  "schema": 1,
- "sent_at": 1798833399.8726664,
- "sent_at_utc": "2027-01-01T19:56:39Z",
+ "sent_at": 1798841461.4831648,
+ "sent_at_utc": "2027-01-01T22:11:01Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -923,17 +915,6 @@
    "scope": "mod:MachineLooks",
    "until": null,
    "why": "the mod needs an interactive design pass with the user before any build (his words of 8:43 AM PST 2026-12-15); a lift at the one-day default would start work on an undesigned mod"
-  },
-  {
-   "act": "ct_001232",
-   "at_pacific": "2026-12-18 02:01:12 PM PST",
-   "date": "2026-12-18",
-   "extra": "{\"temporary_stop\": {\"what\": \"new starts on mod:Pyrelands\", \"why\": \"HanSolo takes Pyrelands 0.3.0 and the Deep Desert Tribes 0.1.0 as one solo run on ArchSmall (lukas account); two systems must not drive one mod\", \"expected_end\": \"the HanSolo Pyrelands run writes DONE\", \"expected_end_at\": null, \"ages_out_at\": 1798840872.384951, \"started_at\": 1797631272.384951, \"stated_by\": \"user\", \"owner_words\": \"What happens to the pipeline Pyrelands work? -> Stand it down for Pyrelands (Recommended) [card 2026-12-18 ~2:00 PM PST]\", \"targets\": [\"mod:Pyrelands\"], \"missing\": [\"what\"]}}",
-   "layer": "control",
-   "said": "What happens to the pipeline Pyrelands work? -> Stand it down for Pyrelands (Recommended) [card 2026-12-18 ~2:00 PM PST]",
-   "scope": "mod:Pyrelands",
-   "until": 1798840872.384951,
-   "why": "HanSolo takes Pyrelands 0.3.0 and the Deep Desert Tribes 0.1.0 as one solo run on ArchSmall (lukas account); two systems must not drive one mod"
   },
   {
    "act": "ct_001463",
