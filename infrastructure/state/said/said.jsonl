@@ -3756,3 +3756,4 @@
 {"at": "2027-01-01T04:05:37Z", "by": "BENCH", "eid": "S20270101T040302Z-0866-a", "ev": "answered", "key": "S20270101T040302Z-0866", "why": ""}
 {"at": "2027-01-01T04:07:23Z", "by": "BENCH", "eid": "S20270101T040527Z-caa7-b-8e3952", "ev": "bind", "key": "S20270101T040527Z-caa7", "to": ["item:RIMMANDRAKE_STILL_PICTURE_OF_THE_RUST_CATHEDRAL_FROM_ORBIT"]}
 {"at": "2027-01-01T04:13:53Z", "eid": "S20270101T041353Z-b205", "ev": "said", "host": "Archmagi", "key": "S20270101T041353Z-b205", "session": "83675d60-78c8-428f-ac68-f3d00b19083d", "source": "typed", "words": "Yup. That's why archon is allowing the rust cathedral to get rusty. It's a disguise and preservation of his resources."}
+{"at": "2027-01-01T04:14:10Z", "by": "BENCH", "eid": "S20270101T041353Z-b205-b-431b7b", "ev": "bind", "key": "S20270101T041353Z-b205", "to": ["item:RIMMANDRAKE_STILL_PICTURE_OF_THE_RUST_CATHEDRAL_FROM_ORBIT"]}
