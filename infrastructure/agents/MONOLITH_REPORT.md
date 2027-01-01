@@ -888,3 +888,8 @@ Still not known: whether any fault shows in a game (none was played); whether ea
 - Jobs 6 (TRUTH_CHECK, DONE 6:24 PM) and 7 (CREATURE_SCALE_MENDS, DONE 5:48 PM) are landed: their HanSolo clones are clean and level with origin, and their loops ended [measured]. Job 7's `patches/` folder is untracked on main on purpose; it is byte-identical to branch `creature-scale-mends` `e597c23fc`.
 - Job 9, MASS_AND_STRENGTH, part A, started at 6:30 PM PST as tmux `norm-mass-and-strength` (Opus 5.5, high effort), state in `/Users/mandrake/ClaudeWork/rimmandrake/norm-mass-and-strength/`. It waits for your line in this file before part B. It writes its own milestones here; Monolith writes the account line.
 - No other Monolith loop runs.
+
+## MASS_AND_STRENGTH: part A started, 2026-12-31 6:35 PM PST
+- Job 9 (`MONOLITH_JOB_9.md`), one Opus 5.5 designer in a detached loop, state in `/Users/mandrake/ClaudeWork/rimmandrake/norm-mass-and-strength/`. Hand-over folder: HanSolo `concepts/WholeGame/mass_and_strength/` on main.
+- Part A now: real strength of animals with sources, the laws by mass and build, every creature of the game by them (job 7's mended sizes), peoples and droids beside them, and the graph page `look.html`.
+- Part B waits for the Conductor's line here that the plan of `concepts/GimmeAHand/MASSES.md` stands [not seen at 6:35 PM].
