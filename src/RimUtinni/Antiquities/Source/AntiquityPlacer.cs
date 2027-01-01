@@ -80,7 +80,7 @@ namespace RimMandrake.Utinni.Antiquities
         public static void MapGoes(Map map)
         {
             AntiquityLedger ledger = AntiquityLedger.Current;
-            if (ledger == null) return;
+            if (ledger == null || map.IsPocketMap || !map.Tile.Valid || map.Tile.LayerDef.isSpace) return;
             foreach (SiteKind kind in new[] { SiteKind.Ruin, SiteKind.Vault })
             {
                 string key = KeyOf(map, kind);
@@ -269,6 +269,19 @@ namespace RimMandrake.Utinni.Antiquities
             if (map == null) return;
             try { AntiquityPlacer.MapGoes(map); }
             catch (Exception e) { Log.Error("[Antiquities] the pieces left on tile " + map.Tile + " were not counted: " + e); }
+        }
+    }
+
+    // A sarcophagus holding a grave-good (no corpse) still draws closed until opened.
+    [HarmonyPatch(typeof(Building_Grave), nameof(Building_Grave.Graphic), MethodType.Getter)]
+    [PatchFeature("Sarcophagi holding grave-goods draw closed")]
+    internal static class Patch_GraveGraphic_Pieces
+    {
+        [HarmonyPostfix]
+        public static void Postfix(Building_Grave __instance, ref Graphic __result)
+        {
+            if (__instance.HasCorpse || !__instance.HasAnyContents || __instance.def.building?.fullGraveGraphicData == null) return;
+            __result = __instance.def.building.fullGraveGraphicData.GraphicColoredFor(__instance);
         }
     }
 }

@@ -115,9 +115,26 @@ def traders(supply):
     return bad
 
 
+def placer(supply):
+    """MapGoes ignores pocket/space maps, and a sarcophagus holding a grave-good draws closed."""
+    import winbuild
+    proj = os.path.join(MOD, "Source", "SelfTest", "Placer", "AntiquityPlacer.SelfTest.csproj")
+    rc, rec = winbuild.stage_build(proj, stage_name="SelfTest_antiquity_placer")
+    if rc:
+        raise SystemExit("COULD NOT LOOK: the placer self-test did not build (%s)" % rc)
+    p = supply.run([supply.dotnet, "run", "--project", winbuild.staged_win(rec, proj), "-c", "Release", "--no-build"],
+                   capture_output=True, text=True)
+    if p.returncode == 0:
+        return []
+    lines = [l[5:].strip() for l in p.stdout.splitlines() if l.startswith("FAIL ")]
+    if lines:
+        return lines
+    raise SystemExit("COULD NOT LOOK: placer self-test ended %d\n%s%s" % (p.returncode, p.stdout[-1500:], p.stderr[-1500:]))
+
+
 def main():
     supply = Supply()
-    bad = worlds(supply) + traders(supply)
+    bad = worlds(supply) + traders(supply) + placer(supply)
     sys.path.insert(0, os.path.join(MOD, "tools"))
     import urn_pace
     bad += urn_pace.check(supply)
