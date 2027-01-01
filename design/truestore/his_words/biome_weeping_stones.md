@@ -1,49 +1,60 @@
 # His own words: The Weeping Stones
 
-38 messages and card answers of the user, letter for letter, the newest first. `../biome_weeping_stones.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+39 messages and card answers of the user, letter for letter, the newest first. `../biome_weeping_stones.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 48: 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
-- line 58: 2026-12-22: Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine
-- line 72: 2026-12-22: Weeping Stones: eels do not escape the fish pen
-- line 82: 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
-- line 88: 2026-11-20: the Weeping Stones' signature is the truce at the water
-- line 98: 2026-11-10: use the existing animal tools, no new screens
-- line 106: 2026-11-10: the sheltering crab must leave a usable exit and water
-- line 114: 2026-11-10: the walking oasis spares only buildings and built floors
-- line 122: 2026-11-10: pen animals are cared for automatically and harvested only on orders
-- line 128: 2026-10-20: Weeping Stones: secret wet shade; a sick oasis breeds something wrong
-- line 134: 2026-10-19: The talvessar belongs in Weeping Stones.
-- line 142: 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
-- line 150: 2026-10-10: Ambrosia has softly glowing golden fruit.
-- line 156: 2026-10-07: whether the net hits depends on how fast they are
-- line 164: 2026-10-03: Condensers can be repaired by scavengers.
-- line 172: 2026-10-02: Said of the rite of the Refused Toll, for the god of debt and trade, at the Weeping Stones. (REPLACED)
-- line 182: 2026-10-02: none of these ideas, close misses
-- line 190: 2026-10-02: Said of the huge old crab of the Weeping Stones, which carries an ancient water machine in its shell (the condenser crab).
-- line 198: 2026-10-02: the Refused Toll rite of the Weeping Stones is cool, do it (REPLACED)
-- line 208: 2026-09-24: moisture farmers who raise nasty, active fish and alien beasts
-- line 216: 2026-09-24: ancient machines that slowly make oases near shaded rocks (REPLACED)
-- line 224: 2026-09-24: the summit crab becomes a canyon-filling crab of the Weeping Stones
-- line 230: 2026-09-24: a scarce, scraggly tree casts long terrible shadows from rock rims
-- line 238: 2026-09-24: scraggly hardy trees throw long terrible shadows from the rock rims
-- line 246: 2026-09-24: the dewgourd grows slowly, feeds many and keeps long
-- line 254: 2026-09-24: animals punish anyone who fights near the water
-- line 260: 2026-09-11: The flora assignment sheet records his Weeping Stones notes.
-- line 269: 2026-09-10: The fauna assignment sheet records his notes on oases.
-- line 280: date not recorded: Ollopom have a small beauty bonus.
-- line 288: date not recorded: Steamfrond gives a unique cuisine spice.
-- line 296: date not recorded: the vellak: less camel, a furred snake for neck and head
-- line 304: date not recorded: the tirbak's wind intakes drain moisture and howl low
-- line 312: date not recorded: the loomu sits in water and sings out what it hears
-- line 320: date not recorded: the murrin: fast colorful fish with comb-fins and hand-like fins
-- line 328: date not recorded: the skarrin: silver knife-eel with suction mouth and cutting fins, delicious
-- line 336: date not recorded: the huldu: alien otter with gripping arms and whale tail
-- line 344: date not recorded: the vhakk: low water lurker, flounder crossed with badger
-- line 352: date not recorded: at the water the truce holds completely, even for the Jawa
+- line 49: 2027-01-01: a wild pool that stands empty goes dull and breeds something wrong; killing that heals it
+- line 59: 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
+- line 69: 2026-12-22: Weeping Stones: no water rites, pilgrims with gifts or pool-growing machine
+- line 83: 2026-12-22: Weeping Stones: eels do not escape the fish pen
+- line 93: 2026-11-20: the one signature of the Slime, the Sump, the Warscar and the Weeping Stones
+- line 99: 2026-11-20: the Weeping Stones' signature is the truce at the water
+- line 109: 2026-11-10: use the existing animal tools, no new screens
+- line 117: 2026-11-10: the sheltering crab must leave a usable exit and water
+- line 125: 2026-11-10: the walking oasis spares only buildings and built floors
+- line 133: 2026-11-10: pen animals are cared for automatically and harvested only on orders
+- line 139: 2026-10-20: Weeping Stones: secret wet shade; a sick oasis breeds something wrong
+- line 145: 2026-10-19: The talvessar belongs in Weeping Stones.
+- line 153: 2026-10-10: the dewglider: alien comb-flier gliding on moist updraft to drink
+- line 161: 2026-10-10: Ambrosia has softly glowing golden fruit.
+- line 167: 2026-10-07: whether the net hits depends on how fast they are
+- line 175: 2026-10-03: Condensers can be repaired by scavengers.
+- line 183: 2026-10-02: Said of the rite of the Refused Toll, for the god of debt and trade, at the Weeping Stones. (REPLACED)
+- line 193: 2026-10-02: none of these ideas, close misses
+- line 201: 2026-10-02: Said of the huge old crab of the Weeping Stones, which carries an ancient water machine in its shell (the condenser crab).
+- line 209: 2026-10-02: the Refused Toll rite of the Weeping Stones is cool, do it (REPLACED)
+- line 219: 2026-09-24: moisture farmers who raise nasty, active fish and alien beasts
+- line 227: 2026-09-24: ancient machines that slowly make oases near shaded rocks (REPLACED)
+- line 235: 2026-09-24: the summit crab becomes a canyon-filling crab of the Weeping Stones
+- line 241: 2026-09-24: a scarce, scraggly tree casts long terrible shadows from rock rims
+- line 249: 2026-09-24: scraggly hardy trees throw long terrible shadows from the rock rims
+- line 257: 2026-09-24: the dewgourd grows slowly, feeds many and keeps long
+- line 265: 2026-09-24: animals punish anyone who fights near the water
+- line 271: 2026-09-11: The flora assignment sheet records his Weeping Stones notes.
+- line 280: 2026-09-10: The fauna assignment sheet records his notes on oases.
+- line 291: date not recorded: Ollopom have a small beauty bonus.
+- line 299: date not recorded: Steamfrond gives a unique cuisine spice.
+- line 307: date not recorded: the vellak: less camel, a furred snake for neck and head
+- line 315: date not recorded: the tirbak's wind intakes drain moisture and howl low
+- line 323: date not recorded: the loomu sits in water and sings out what it hears
+- line 331: date not recorded: the murrin: fast colorful fish with comb-fins and hand-like fins
+- line 339: date not recorded: the skarrin: silver knife-eel with suction mouth and cutting fins, delicious
+- line 347: date not recorded: the huldu: alien otter with gripping arms and whale tail
+- line 355: date not recorded: the vhakk: low water lurker, flounder crossed with badger
+- line 363: date not recorded: at the water the truce holds completely, even for the Jawa
+
+### 2027-01-01: a wild pool that stands empty goes dull and breeds something wrong; killing that heals it
+
+Asked: At the Weeping Stones, animals share the water under a truce, and nobody may hunt there. But your crew can still hunt the animals on their way to the water, outside the truce. If so few come that a pool stands empty, should the pool go bad?
+
+> He picked: Yes, and you can heal it
+
+The option "Yes, and you can heal it" said: Makes the animals part of the water. An empty pool turns dull, then breeds something wrong; kill that and the animals return in days. You get: a price for greed and a place to restore. You pay: lawful hunting can harm the map. Why I pick it: the damage is slow and can be undone.
+
+a card answer, 2027-01-01, 1:02 AM PST, `toolu_01LaAgrvdwZfcD1iFCLCcpJa#4`; also in `creatures.md`
 
 ### 2026-12-24: a village lives on the Weeping Stones green: moisture farmers seeking peace
 

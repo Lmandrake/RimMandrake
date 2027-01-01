@@ -1,6 +1,16 @@
 # His own words: The Cracked Lands
 
-23 messages and card answers of the user, letter for letter, the newest first. `../biome_cracked_lands.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+24 messages and card answers of the user, letter for letter, the newest first. `../biome_cracked_lands.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+### 2027-01-01: a crew may take the flood chimes down and sell them; travellers who depend on the warning get angry
+
+Asked: In the Cracked Lands, bronze chimes hang over the canyons. They ring before a flood comes, and that warning keeps your crew alive. Your line for the place is "Listen for the chimes". May the crew take the chimes down and sell them?
+
+> He picked: Yes, and others get angry
+
+The option "Yes, and others get angry" said: Makes it a crime as well. Travellers use the same road and depend on the warning. You get: a real moral price. You pay: lost goodwill, and more rules for who notices.
+
+a card answer, 2027-01-01, 1:02 AM PST, `toolu_01LaAgrvdwZfcD1iFCLCcpJa#2`; also in `factions.md`, `trade_fuel_and_water.md`
 
 ### 2026-12-23: Cracked Lands: the flood mostly hurts, few die
 

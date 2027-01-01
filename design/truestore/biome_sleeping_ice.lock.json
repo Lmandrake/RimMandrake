@@ -180,6 +180,17 @@
    }
   },
   {
+   "statement": "The ice never sinks or melts round a crew that stays warm: it is \"ground you can trust\". The hunters under the ice are danger enough. What lies in the ice stays there unless the crew digs (his card of 2027-01-01). [HISWORDS:4532]",
+   "sources": {
+    "HISWORDS:4532": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01LaAgrvdwZfcD1iFCLCcpJa#1\", \"at\": \"2027-01-01T09:02:10Z\", \"kind\": \"card\", \"words\": \"No, the hunters are enough\", \"question\": \"On the Sleeping Ice, the frozen night side, hunters already follow your ship's warmth. One idea adds a second clock. Warmth that spills onto open ice slowly melts it, layer by layer, and each old layer wakes what it holds. Your ship's own floor never sinks.  Should the ice sink around a crew that stays warm?\", \"picked\": [[\"No, the hunters are enough\", \"Keeps one clear danger. You get: a simple place and ground you can trust. You pay: the ice is only a cold floor, and what lies in it stays there unless you dig.\"]], \"options\": [[\"Yes, slowly (Recommended)\", \"Lets you see why nobody stays here. Over days the ship ends up standing on a pillar of ice, with old things waking below. You get: a strong picture and a reason to leave. You pay: long stays grow harder, even for a careful crew. Why I pick it: you watch your welcome run out.\"], [\"Yes, but it freezes back\", \"Rewards care. Keep the heat indoors for a while and the ice closes again. You get: a danger you can manage. You pay: a skilled crew can stay as long as it likes, so the place loses some of its threat.\"], [\"No, the hunters are enough\", \"Keeps one clear danger. You get: a simple place and ground you can trust. You pay: the ice is only a cold floor, and what lies in it stays there unless you dig.\"]], \"subjects\": [\"biome_sleeping_ice\"], \"about\": \"the ice does not sink or melt round a crew that stays warm; what lies in it stays there unless the crew digs\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, salvage in mint condition, the best on the planet for its weight. [VISIT:34]",
    "sources": {
     "VISIT:34": {
@@ -428,7 +439,7 @@
    }
   },
   {
-   "statement": "DELEGATED: frissim are insects as small as a fingernail that sleep in the bubbles of the ice until a thaw frees them, and they never fly. Wyrmlets, the young of the great worm, come up to eat them, so they are the sign that its country is here. [DRAFT:97-125]",
+   "statement": "DELEGATED: frissim are insects as small as a fingernail that sleep in the bubbles of the ice until somebody digs into it, and they never fly. Wyrmlets, the young of the great worm, come up to eat them, so they are the sign that its country is here. [DRAFT:97-125] [HISWORDS:4532]",
    "sources": {
     "DRAFT:97-125": {
      "file": "old-designs:design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md",
@@ -462,6 +473,12 @@
       "  them within an hour, eat them, and go back under. They bite only if cornered. Seeing them is the",
       "  letter-free warning that the map is dhorrumak country. Killable, and their bodies are a rare",
       "  scale-plate yield."
+     ]
+    },
+    "HISWORDS:4532": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01LaAgrvdwZfcD1iFCLCcpJa#1\", \"at\": \"2027-01-01T09:02:10Z\", \"kind\": \"card\", \"words\": \"No, the hunters are enough\", \"question\": \"On the Sleeping Ice, the frozen night side, hunters already follow your ship's warmth. One idea adds a second clock. Warmth that spills onto open ice slowly melts it, layer by layer, and each old layer wakes what it holds. Your ship's own floor never sinks.  Should the ice sink around a crew that stays warm?\", \"picked\": [[\"No, the hunters are enough\", \"Keeps one clear danger. You get: a simple place and ground you can trust. You pay: the ice is only a cold floor, and what lies in it stays there unless you dig.\"]], \"options\": [[\"Yes, slowly (Recommended)\", \"Lets you see why nobody stays here. Over days the ship ends up standing on a pillar of ice, with old things waking below. You get: a strong picture and a reason to leave. You pay: long stays grow harder, even for a careful crew. Why I pick it: you watch your welcome run out.\"], [\"Yes, but it freezes back\", \"Rewards care. Keep the heat indoors for a while and the ice closes again. You get: a danger you can manage. You pay: a skilled crew can stay as long as it likes, so the place loses some of its threat.\"], [\"No, the hunters are enough\", \"Keeps one clear danger. You get: a simple place and ground you can trust. You pay: the ice is only a cold floor, and what lies in it stays there unless you dig.\"]], \"subjects\": [\"biome_sleeping_ice\"], \"about\": \"the ice does not sink or melt round a crew that stays warm; what lies in it stays there unless the crew digs\"}"
      ]
     }
    }
@@ -618,7 +635,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the deep pass of 2026-12-23): nothing here is ever erased; it is only covered, and warmth is the one thing that uncovers it. Frost keeps the years: it grows a little each year on all that is left alone, so its height says how long ago a place was disturbed. Lines keep the journeys: every traveller left one, and each kind left a different one. [DEEP:40-47]",
+   "statement": "PROPOSED (the deep pass of 2026-12-23, without the sinking ice that he refused on 2027-01-01): nothing here is ever erased; it is only covered, and digging is what uncovers it. Frost keeps the years: it grows a little each year on all that is left alone, so its height says how long ago a place was disturbed. Lines keep the journeys: every traveller left one, and each kind left a different one. [DEEP:40-47] [HISWORDS:4532]",
    "sources": {
     "DEEP:40-47": {
      "file": "/home/mandrake/hansolo/concepts/SleepingIce/DEEP_PASS.md",
@@ -631,6 +648,12 @@
       "- **Frost keeps the years.** It grows a little each year on everything that is left alone. Its height says how",
       "  long ago a place was disturbed.",
       "- **Lines keep the journeys.** Every traveller left a line, and each kind of traveller left a different one."
+     ]
+    },
+    "HISWORDS:4532": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01LaAgrvdwZfcD1iFCLCcpJa#1\", \"at\": \"2027-01-01T09:02:10Z\", \"kind\": \"card\", \"words\": \"No, the hunters are enough\", \"question\": \"On the Sleeping Ice, the frozen night side, hunters already follow your ship's warmth. One idea adds a second clock. Warmth that spills onto open ice slowly melts it, layer by layer, and each old layer wakes what it holds. Your ship's own floor never sinks.  Should the ice sink around a crew that stays warm?\", \"picked\": [[\"No, the hunters are enough\", \"Keeps one clear danger. You get: a simple place and ground you can trust. You pay: the ice is only a cold floor, and what lies in it stays there unless you dig.\"]], \"options\": [[\"Yes, slowly (Recommended)\", \"Lets you see why nobody stays here. Over days the ship ends up standing on a pillar of ice, with old things waking below. You get: a strong picture and a reason to leave. You pay: long stays grow harder, even for a careful crew. Why I pick it: you watch your welcome run out.\"], [\"Yes, but it freezes back\", \"Rewards care. Keep the heat indoors for a while and the ice closes again. You get: a danger you can manage. You pay: a skilled crew can stay as long as it likes, so the place loses some of its threat.\"], [\"No, the hunters are enough\", \"Keeps one clear danger. You get: a simple place and ground you can trust. You pay: the ice is only a cold floor, and what lies in it stays there unless you dig.\"]], \"subjects\": [\"biome_sleeping_ice\"], \"about\": \"the ice does not sink or melt round a crew that stays warm; what lies in it stays there unless the crew digs\"}"
      ]
     }
    }

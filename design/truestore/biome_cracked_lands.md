@@ -29,8 +29,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The river fills the open bed from wall to wall. When it drops, the wetted bed is soft, dark and fertile for a short time, and a fresh line of salvage lies where the water left it. [DESIGN:150-156]
 - The witnessed flood of the campaign (2026-09-10): a Moisture Farmer invites the crew by letter, and the crew may decline; a new letter comes until the crew has seen one flood. It happens at one fixed, hand-made place in the Cracked Lands, and the first landing of the ship within range starts it. [WITNESS:310-316] [QUEST:85-105]
 - The first stop always meets the flood (his card of 2026-11-19). [DESIGN:434-437]
-- PROPOSED: no natural flood comes to a map of the player before the witnessed one. After it, floods are a rare standing event, always with the full warning. [WITNESS:172-184]
+- PROPOSED: no natural flood comes to a map of the player before the witnessed one. After it, floods are a rare standing event, with the full warning as long as the chimes hang. [WITNESS:172-184] [HISWORDS:4533]
 - The little open water of the slots has no truce between hunter and hunted, because nothing can see anything come in a slot. [DESIGN:132-134]
+- A crew may take the chimes down and sell them, and it is a crime too: other travellers use the same road and depend on the warning, so the crew loses goodwill, "a real moral price". Each chime taken makes the warning of the flood fainter and later, for everybody on the road (his card of 2027-01-01). [HISWORDS:4533]
 
 ## What lives and grows here
 

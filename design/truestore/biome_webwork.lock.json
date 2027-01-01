@@ -63,7 +63,7 @@
    }
   },
   {
-   "statement": "The hunters are the ollathrix: spiders as wide as an elephant that hunt together, and their coordination is convincing. They are enough for the killing of giants too: no other creature is needed. [WORDS:17-18] [HISWORDS:2494]",
+   "statement": "The hunters are the ollathrix: spiders as wide as an elephant that hunt together, and their coordination is convincing. They are enough for the killing of giants too: no other creature is needed. [WORDS:17-18] [HISWORDS:2844]",
    "sources": {
     "WORDS:17-18": {
      "file": "/home/mandrake/hansolo/concepts/Webwork/WORDS.md",
@@ -72,7 +72,7 @@
       "  hunting together ... coordination must be convincing.\""
      ]
     },
-    "HISWORDS:2494": {
+    "HISWORDS:2844": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/Webwork/rewrite_choices.md:259.1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The existing ollathrix are enough ... coordination must be convincing\", \"subjects\": [\"biome_webwork\", \"creatures\"], \"about\": \"the existing giant spiders suffice for the Webwork's giant kills\", \"context\": \"Whether giant kills in the Webwork need another creature than the ollathrix.\"}"
@@ -81,13 +81,19 @@
    }
   },
   {
-   "statement": "It is quiet only for those who walk in. A ship that lands in it surely gets a response. [WORDS:8-9]",
+   "statement": "It is quiet only for those who walk in. A ship that lands in it surely gets a response. [WORDS:8-9] The quiet web is the one exception: no spider answers there (his card of 2027-01-01). [HISWORDS:4534]",
    "sources": {
     "WORDS:8-9": {
      "file": "/home/mandrake/hansolo/concepts/Webwork/WORDS.md",
      "text": [
       "- 2026-10-22, on landing (`design.md`): \"Landing a ship into a webwork will surely get a response it's only",
       "  quiet if you walk into it.\""
+     ]
+    },
+    "HISWORDS:4534": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01LaAgrvdwZfcD1iFCLCcpJa#3\", \"at\": \"2027-01-01T09:02:10Z\", \"kind\": \"card\", \"words\": \"Yes, the Old One ate them\", \"question\": \"The Webwork is the forest of giant spiders. One idea is a single quiet place there. Every line sags, no spider answers, and your crew can walk a whole web safely and collect silk. Should it exist, and do we say why it is quiet?\", \"picked\": [[\"Yes, the Old One ate them\", \"Points to something worse. Her huge single line crosses the place, for players who look. You get: a clue to the oldest spider. You pay: a little less mystery.\"]], \"options\": [[\"Yes, never explained (Recommended)\", \"Lets dread do the work. You get: a safe first visit that still feels wrong. You pay: some players will want an answer and never get one. Why I pick it: wondering is worth more than the answer.\"], [\"Yes, the Old One ate them\", \"Points to something worse. Her huge single line crosses the place, for players who look. You get: a clue to the oldest spider. You pay: a little less mystery.\"], [\"Yes, but it isn't empty\", \"Turns safety into a trap. They are all there, asleep, and taking too much silk wakes them. You get: a great scare for greed. You pay: no gentle first visit, and players will trust no quiet place again.\"], [\"No quiet place\", \"Keeps the forest dangerous everywhere. You get: one less place to build. You pay: new players meet the spiders with no soft start.\"]], \"subjects\": [\"biome_webwork\", \"creatures\"], \"about\": \"a quiet web: the Old One ate its spiders, and her one huge line crosses the place\"}"
      ]
     }
    }
@@ -117,7 +123,7 @@
    }
   },
   {
-   "statement": "The spiders lay siege to a home: they come in and spin webs over the map as their kind of raid. They come only where there is shade. Cutting the webs gives thrixweave. A colonist whom they wrap in a cocoon dies after a day if nobody cuts the cocoon open. The webs stay until somebody cuts or burns them. [SIEGE:11-17] [WORDS:23-24] [OFF:42] [HISWORDS:2113]",
+   "statement": "The spiders lay siege to a home: they come in and spin webs over the map as their kind of raid. They come only where there is shade. Cutting the webs gives thrixweave. A colonist whom they wrap in a cocoon dies after a day if nobody cuts the cocoon open. The webs stay until somebody cuts or burns them. [SIEGE:11-17] [WORDS:23-24] [OFF:42] [HISWORDS:2460]",
    "sources": {
     "SIEGE:11-17": {
      "file": "old-designs:design/RimMandrake/webwork_spider_siege_2026-10-22.md",
@@ -144,7 +150,7 @@
       "- **Stays:** sivvern circles above nests; spider siege of a home; tavrosk moonshine as fuel."
      ]
     },
-    "HISWORDS:2113": {
+    "HISWORDS:2460": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792688222219733101:byCard\", \"at\": \"2026-10-22T16:57:02Z\", \"kind\": \"ledger\", \"words\": \"spider siege questions → shaded only / yields thrixweave / dies after a day / stays until cut\", \"subjects\": [\"biome_webwork\", \"creatures\"], \"about\": \"the spider siege: only shaded, yields thrixweave, dies after a day, webs stay until cut\", \"ticket\": \"WEB_SIEGE_DESIGN_SPIDERS_BRING_SHADE\"}"
@@ -224,9 +230,9 @@
    }
   },
   {
-   "statement": "The wyyyschokk has a blue-grey body, a yellow-orange cross on the abdomen, spiky bristles, blue-black legs and clustered black eyes. [HISWORDS:867]",
+   "statement": "The wyyyschokk has a blue-grey body, a yellow-orange cross on the abdomen, spiky bristles, blue-black legs and clustered black eyes. [HISWORDS:1131]",
    "sources": {
-    "HISWORDS:867": {
+    "HISWORDS:1131": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/RimStarWars/canon_references/wyyyschokk/description.md:44.1\", \"at\": \"2026-09-13T20:00:00Z\", \"kind\": \"concept\", \"words\": \"blue-grey body, yellow-orange abdomen cross, spiky bristle tufts, blue-black legs, clustered black eyes\", \"subjects\": [\"creatures\", \"art_and_look\"], \"about\": \"the wyyyschokk is blue-grey with a yellow-orange cross and bristle tufts\", \"context\": \"He was speaking of the wyyyschokk, a giant spider.\"}"
@@ -261,7 +267,7 @@
    }
   },
   {
-   "statement": "There is a nest on every map (his card of 2026-09-24). A living nest lays eggs again while an owner lives. [NEST:374-375] [DESIGN:216-222]",
+   "statement": "There is a nest on every map (his card of 2026-09-24), but in the quiet web no spider is alive to keep one (his card of 2027-01-01). A living nest lays eggs again while an owner lives. [NEST:374-375] [DESIGN:216-222] [HISWORDS:4534]",
    "sources": {
     "NEST:374-375": {
      "file": "old-designs:design/Jawa/worldbuilding/biomes/webwork_owner_and_nest_2026-09-23.md",
@@ -281,11 +287,17 @@
       "  a guaranteed Ollathrix sits — every other one on the map is a roll.\"* Wounding a guardian is its own alarm:",
       "  the nest's defenders turn out to attack whoever did it and stand down only after a quiet spell."
      ]
+    },
+    "HISWORDS:4534": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01LaAgrvdwZfcD1iFCLCcpJa#3\", \"at\": \"2027-01-01T09:02:10Z\", \"kind\": \"card\", \"words\": \"Yes, the Old One ate them\", \"question\": \"The Webwork is the forest of giant spiders. One idea is a single quiet place there. Every line sags, no spider answers, and your crew can walk a whole web safely and collect silk. Should it exist, and do we say why it is quiet?\", \"picked\": [[\"Yes, the Old One ate them\", \"Points to something worse. Her huge single line crosses the place, for players who look. You get: a clue to the oldest spider. You pay: a little less mystery.\"]], \"options\": [[\"Yes, never explained (Recommended)\", \"Lets dread do the work. You get: a safe first visit that still feels wrong. You pay: some players will want an answer and never get one. Why I pick it: wondering is worth more than the answer.\"], [\"Yes, the Old One ate them\", \"Points to something worse. Her huge single line crosses the place, for players who look. You get: a clue to the oldest spider. You pay: a little less mystery.\"], [\"Yes, but it isn't empty\", \"Turns safety into a trap. They are all there, asleep, and taking too much silk wakes them. You get: a great scare for greed. You pay: no gentle first visit, and players will trust no quiet place again.\"], [\"No quiet place\", \"Keeps the forest dangerous everywhere. You get: one less place to build. You pay: new players meet the spiders with no soft start.\"]], \"subjects\": [\"biome_webwork\", \"creatures\"], \"about\": \"a quiet web: the Old One ate its spiders, and her one huge line crosses the place\"}"
+     ]
     }
    }
   },
   {
-   "statement": "Nobody tames the owner, trades with it or bargains with it. There is no safe place under dense canopy, and no time of grace for a crew on foot (his card of 2026-10-22). [DESIGN:481] [DESIGN:493]",
+   "statement": "Nobody tames the owner, trades with it or bargains with it. There is no safe place under dense canopy, and no time of grace for a crew on foot (his card of 2026-10-22); only the quiet web is a safe walk (his card of 2027-01-01). [DESIGN:481] [DESIGN:493] [HISWORDS:4534]",
    "sources": {
     "DESIGN:481": {
      "file": "old-designs:design/concepts/Webwork/design.md",
@@ -297,6 +309,23 @@
      "file": "old-designs:design/concepts/Webwork/design.md",
      "text": [
       "- An attack-free grace period on foot (rejected by his card of 2026-10-22)."
+     ]
+    },
+    "HISWORDS:4534": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01LaAgrvdwZfcD1iFCLCcpJa#3\", \"at\": \"2027-01-01T09:02:10Z\", \"kind\": \"card\", \"words\": \"Yes, the Old One ate them\", \"question\": \"The Webwork is the forest of giant spiders. One idea is a single quiet place there. Every line sags, no spider answers, and your crew can walk a whole web safely and collect silk. Should it exist, and do we say why it is quiet?\", \"picked\": [[\"Yes, the Old One ate them\", \"Points to something worse. Her huge single line crosses the place, for players who look. You get: a clue to the oldest spider. You pay: a little less mystery.\"]], \"options\": [[\"Yes, never explained (Recommended)\", \"Lets dread do the work. You get: a safe first visit that still feels wrong. You pay: some players will want an answer and never get one. Why I pick it: wondering is worth more than the answer.\"], [\"Yes, the Old One ate them\", \"Points to something worse. Her huge single line crosses the place, for players who look. You get: a clue to the oldest spider. You pay: a little less mystery.\"], [\"Yes, but it isn't empty\", \"Turns safety into a trap. They are all there, asleep, and taking too much silk wakes them. You get: a great scare for greed. You pay: no gentle first visit, and players will trust no quiet place again.\"], [\"No quiet place\", \"Keeps the forest dangerous everywhere. You get: one less place to build. You pay: new players meet the spiders with no soft start.\"]], \"subjects\": [\"biome_webwork\", \"creatures\"], \"about\": \"a quiet web: the Old One ate its spiders, and her one huge line crosses the place\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A quiet web exists: one place where every line sags and no spider answers, so that a crew can walk a whole web in safety and take a first hold of silk. It is quiet because the Old One, the oldest spider, ate the spiders there, and her one huge line crosses the place, for players who look (his card of 2027-01-01). [HISWORDS:4534]",
+   "sources": {
+    "HISWORDS:4534": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01LaAgrvdwZfcD1iFCLCcpJa#3\", \"at\": \"2027-01-01T09:02:10Z\", \"kind\": \"card\", \"words\": \"Yes, the Old One ate them\", \"question\": \"The Webwork is the forest of giant spiders. One idea is a single quiet place there. Every line sags, no spider answers, and your crew can walk a whole web safely and collect silk. Should it exist, and do we say why it is quiet?\", \"picked\": [[\"Yes, the Old One ate them\", \"Points to something worse. Her huge single line crosses the place, for players who look. You get: a clue to the oldest spider. You pay: a little less mystery.\"]], \"options\": [[\"Yes, never explained (Recommended)\", \"Lets dread do the work. You get: a safe first visit that still feels wrong. You pay: some players will want an answer and never get one. Why I pick it: wondering is worth more than the answer.\"], [\"Yes, the Old One ate them\", \"Points to something worse. Her huge single line crosses the place, for players who look. You get: a clue to the oldest spider. You pay: a little less mystery.\"], [\"Yes, but it isn't empty\", \"Turns safety into a trap. They are all there, asleep, and taking too much silk wakes them. You get: a great scare for greed. You pay: no gentle first visit, and players will trust no quiet place again.\"], [\"No quiet place\", \"Keeps the forest dangerous everywhere. You get: one less place to build. You pay: new players meet the spiders with no soft start.\"]], \"subjects\": [\"biome_webwork\", \"creatures\"], \"about\": \"a quiet web: the Old One ate its spiders, and her one huge line crosses the place\"}"
      ]
     }
    }
@@ -717,7 +746,7 @@
    }
   },
   {
-   "statement": "The Webwork is the only source of thrixweave (his card of 2026-10-22). The rare traders who resell it ask a steep price. [DESIGN:328-329] [HISWORDS:2112]",
+   "statement": "The Webwork is the only source of thrixweave (his card of 2026-10-22). The rare traders who resell it ask a steep price. [DESIGN:328-329] [HISWORDS:2459]",
    "sources": {
     "DESIGN:328-329": {
      "file": "old-designs:design/concepts/Webwork/design.md",
@@ -726,7 +755,7 @@
       "  do so *\"at a steep price\"*."
      ]
     },
-    "HISWORDS:2112": {
+    "HISWORDS:2459": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1792687846112055454:byCard\", \"at\": \"2026-10-22T16:50:46Z\", \"kind\": \"ledger\", \"words\": \"Webwork Q8 → sole source, rare traders resell dearly\", \"subjects\": [\"biome_webwork\", \"trade_fuel_and_water\"], \"about\": \"the Webwork is the only source of thrixweave; rare traders resell it dearly\", \"ticket\": \"THRIXWEAVE_RESELL_BUILD_DEARLY_SOLD\"}"
@@ -765,9 +794,9 @@
    }
   },
   {
-   "statement": "A black-market trader, probably of the Hutts or the bounty hunters, deals in the eggs, and some quests have an immoral way out: plant an egg in a person's room, and it hatches in the night (2026-09-23). [HISWORDS:1130]",
+   "statement": "A black-market trader, probably of the Hutts or the bounty hunters, deals in the eggs, and some quests have an immoral way out: plant an egg in a person's room, and it hatches in the night (2026-09-23). [HISWORDS:1406]",
    "sources": {
-    "HISWORDS:1130": {
+    "HISWORDS:1406": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/webwork_owner_and_nest_2026-09-23.md:376.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Totally add the black market trader (likely hutt / bounty hunter faction related) and some quests that have opyionalnimmoral solutions to adsassinate someone by planting an egg in their room to hatch in the night.\", \"subjects\": [\"biome_webwork\", \"factions\", \"creatures\"], \"about\": \"black-market spider eggs, and quests to kill with an egg\", \"context\": \"He was speaking of the eggs of the Webwork's giant spiders.\"}"
@@ -789,9 +818,9 @@
    }
   },
   {
-   "statement": "The Wildsteam pay a bounty for the eggs, to have them destroyed. They pay openly, and less than the black market. They do not learn of a sale on the black market. [HISWORDS:1152] [EGGS:311-312] [CHOICES:539]",
+   "statement": "The Wildsteam pay a bounty for the eggs, to have them destroyed. They pay openly, and less than the black market. They do not learn of a sale on the black market. [HISWORDS:1428] [EGGS:311-312] [CHOICES:539]",
    "sources": {
-    "HISWORDS:1152": {
+    "HISWORDS:1428": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"concept:CampaignQuests/WORDS:89.w1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"the Wildsteam pay an egg BOUNTY — they pay to destroy eggs, the same shape as the mandible bounty. A second, lower-paying legal outlet beside the smugglers' jackpot.\", \"subjects\": [\"factions\", \"trade_fuel_and_water\"], \"about\": \"the Wildsteam pay a bounty to destroy eggs\", \"context\": \"He decided this on a question card about the thrixweave spider eggs; the follow-up said that virtue pays less.\"}"
@@ -907,9 +936,9 @@
    }
   },
   {
-   "statement": "The fangs are worn as pendants that show bravery among the Wildsteam, Blackstar and the Deep Tribe. To others they are a trade good. [HISWORDS:872]",
+   "statement": "The fangs are worn as pendants that show bravery among the Wildsteam, Blackstar and the Deep Tribe. To others they are a trade good. [HISWORDS:1136]",
    "sources": {
-    "HISWORDS:872": {
+    "HISWORDS:1136": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/WYYYSCHOKK_FANG_PENDANT_1.md:3.w1\", \"at\": \"2026-09-13T20:00:00Z\", \"kind\": \"concept\", \"words\": \"add this awesome concept to the game for the Wildsteam/Blackstar/Deep Tribe factions, as they all have a concept of respected hunting: Wyyyschokk fangs on a tribal pendant showing the bravery of the person. These should have social consequences for being worn by implying the person is quite brave (with those factions), and be a trade good elsewhere on planet regardless.\", \"subjects\": [\"factions\", \"faces_hair_and_clothes\", \"trade_fuel_and_water\", \"creatures\", \"biome_webwork\"], \"about\": \"Wyyyschokk fang pendants show bravery to the hunting factions\"}"
@@ -918,9 +947,9 @@
    }
   },
   {
-   "statement": "The Wildsteam sometimes sell very small amounts of the silk, and the Hutts do so more rarely. [HISWORDS:1549]",
+   "statement": "The Wildsteam sometimes sell very small amounts of the silk, and the Hutts do so more rarely. [HISWORDS:1861]",
    "sources": {
-    "HISWORDS:1549": {
+    "HISWORDS:1861": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"ledger:OWNER:1791355097931631194:ownerSaid\", \"at\": \"2026-10-07T06:38:17Z\", \"kind\": \"ledger\", \"words\": \"I actually don't mind very small amounts of Shokkweave appearing in the stock of the Wildsteam faction, and even more rare ones in the Hutt's. That's ok.\", \"subjects\": [\"technology_and_arms\", \"factions\"], \"about\": \"very little Shokkweave may be sold by Wildsteam and Hutts\", \"ticket\": \"SHOKKWEAVE_SOLE_SOURCE_1\"}"
@@ -940,9 +969,9 @@
    }
   },
   {
-   "statement": "The falling silk itself stays as weather, only to look at (2026-10-12 and his card of 2026-12-22). [HISWORDS:3397]",
+   "statement": "The falling silk itself stays as weather, only to look at (2026-10-12 and his card of 2026-12-22). [HISWORDS:3753]",
    "sources": {
-    "HISWORDS:3397": {
+    "HISWORDS:3753": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01T8C2xEFq9y91Y7XiyDkeJ1#1\", \"at\": \"2026-12-22T15:07:53Z\", \"kind\": \"card\", \"words\": \"Herding beetles through webs, Falling silk spoils aim\", \"subjects\": [\"biome_webwork\", \"creatures\"], \"about\": \"Webwork: no herding beetles through webs, no falling silk that spoils aim\", \"question\": \"Webwork behaviour of spiders and small animals. Which of these should go OFF?\", \"picked\": [[\"Herding beetles through webs\", \"You lead beetles to eat a silent path through the web. Off: beetles still make gaps on their own. Lost: a sneaky plan for a patient thief.\"], [\"Falling silk spoils aim\", \"Drifting silk lowers everyone's shooting accuracy. Off: the silk is only to look at. Lost: a reason to rob rather than shoot.\"]], \"options\": [[\"Circling bird marks a nest (Recommended)\", \"The sivvern circles above spider nests. The bird stays. Off: a sign that nobody would guess goes. Lost: a way to find or avoid a nest from far away.\"], [\"Spider siege of a home\", \"Spiders besiege a colony beside the Webwork and spin silk toward it. You ordered it on Oct 22, and it failed live. Off: spiders stay in their jungle. Lost: a big siege, though a travelling ship would rarely meet it.\"], [\"Herding beetles through webs\", \"You lead beetles to eat a silent path through the web. Off: beetles still make gaps on their own. Lost: a sneaky plan for a patient thief.\"], [\"Falling silk spoils aim\", \"Drifting silk lowers everyone's shooting accuracy. Off: the silk is only to look at. Lost: a reason to rob rather than shoot.\"]]}"
@@ -963,9 +992,9 @@
    }
   },
   {
-   "statement": "The pellareth are small flowers as on a graveyard, \"a sober ceremony to the death of this biome\", and need no new machinery (2026-10-07). [HISWORDS:1553]",
+   "statement": "The pellareth are small flowers as on a graveyard, \"a sober ceremony to the death of this biome\", and need no new machinery (2026-10-07). [HISWORDS:1865]",
    "sources": {
-    "HISWORDS:1553": {
+    "HISWORDS:1865": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/webwork_flora_roster_2026-09-23.md:124.1\", \"at\": \"2026-10-07T20:00:00Z\", \"kind\": \"concept\", \"words\": \"This needs a full redo. Small graveyard-like flowers meant to be a sober ceremony to the death of this biome. No need for new state machine building.\", \"subjects\": [\"biome_webwork\", \"art_and_look\"], \"about\": \"small graveyard flowers are a sober ceremony for the dying Webwork\", \"context\": \"He was speaking of the pale flower called pellareth.\"}"

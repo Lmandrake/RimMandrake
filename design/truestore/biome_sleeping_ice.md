@@ -18,6 +18,7 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 - The full dark gives a ship one step of cover from orbit, and this place has no other cover (his card of 2026-11-19). [DESIGN:78-82]
 - PROPOSED (the design of 2026-11-18): ice as hard as quartzite lies on the highest ground of the night, white with everything that the sky ever dropped, under stars and aurora and with no wind. Nothing grows and there is no water in any form. Sensing here is by heat, and the crew is the loudest thing on the hemisphere: a camp that is insulated and runs cold draws nothing, and a warm one is a flare on a dark plain. Everything that ever landed here is still where it landed, and nothing rusts. [DESIGN:35-38] [DESIGN:46-47] [DESIGN:58-59]
 - On the map of the world the Sleeping Ice and the Blue Desert do not lie as closed rings round the Auroral Umbra: "No, break it up a bit" (2026-12-29). [HISANSWER:52]
+- The ice never sinks or melts round a crew that stays warm: it is "ground you can trust". The hunters under the ice are danger enough. What lies in the ice stays there unless the crew digs (his card of 2027-01-01). [HISWORDS:4532]
 
 ## What a crew takes away
 
@@ -42,7 +43,7 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 - The hessarund is the ridge: one living thing that never moves, wakes or answers, and that is mined like stone for a rose-grey crust. [DESIGN:120-122] [WORDS:13]
 - The tauntaun and the wampa are strays and never natives. The tauntaun wanders in from the edge, gives off heat that it cannot afford, and feeds the hunters; the wampa follows it (his ruling of 2026-09-10). [ROSTER:143-151]
 - DELEGATED (the judging of 2026-11-03): the sohl is a low mound that lunges once at the warmest thing near it, and then lies where it stopped for ever. [DRAFT:55-68]
-- DELEGATED: frissim are insects as small as a fingernail that sleep in the bubbles of the ice until a thaw frees them, and they never fly. Wyrmlets, the young of the great worm, come up to eat them, so they are the sign that its country is here. [DRAFT:97-125]
+- DELEGATED: frissim are insects as small as a fingernail that sleep in the bubbles of the ice until somebody digs into it, and they never fly. Wyrmlets, the young of the great worm, come up to eat them, so they are the sign that its country is here. [DRAFT:97-125] [HISWORDS:4532]
 - DELEGATED: the dhorrumak is the great worm of the ice, blind and plated. It comes when a crew stays warm for days, or when somebody takes its eggs, and it does not cross a floor. [DRAFT:135-146]
 - DELEGATED: neshkoll is frost whose plumes all lean toward the leak that feeds them, and nobody can say whether it is alive; hoarfrost is only frost, and stands straight. [DRAFT:247-257] [DRAFT:297-300]
 - DELEGATED: the dead of the ice lie whole under clear panes, alone or as a party roped together, and a crew can cut them out with their gear. [DRAFT:271-283]
@@ -52,7 +53,7 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 
 ## Proposed: the plain that forgets nothing
 
-- PROPOSED (the deep pass of 2026-12-23): nothing here is ever erased; it is only covered, and warmth is the one thing that uncovers it. Frost keeps the years: it grows a little each year on all that is left alone, so its height says how long ago a place was disturbed. Lines keep the journeys: every traveller left one, and each kind left a different one. [DEEP:40-47]
+- PROPOSED (the deep pass of 2026-12-23, without the sinking ice that he refused on 2027-01-01): nothing here is ever erased; it is only covered, and digging is what uncovers it. Frost keeps the years: it grows a little each year on all that is left alone, so its height says how long ago a place was disturbed. Lines keep the journeys: every traveller left one, and each kind left a different one. [DEEP:40-47] [HISWORDS:4532]
 
 ## The hunters and the ship
 

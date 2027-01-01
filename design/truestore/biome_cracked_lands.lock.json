@@ -341,7 +341,7 @@
    }
   },
   {
-   "statement": "PROPOSED: no natural flood comes to a map of the player before the witnessed one. After it, floods are a rare standing event, always with the full warning. [WITNESS:172-184]",
+   "statement": "PROPOSED: no natural flood comes to a map of the player before the witnessed one. After it, floods are a rare standing event, with the full warning as long as the chimes hang. [WITNESS:172-184] [HISWORDS:4533]",
    "sources": {
     "WITNESS:172-184": {
      "file": "old-designs:design/Jawa/worldbuilding/flood_witness_event_design.md",
@@ -360,6 +360,12 @@
       "   ladder take the consequences (§6 ban 8 exists because the floor is where",
       "   things die). Impact and drowning can kill in an ordinary flood."
      ]
+    },
+    "HISWORDS:4533": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01LaAgrvdwZfcD1iFCLCcpJa#2\", \"at\": \"2027-01-01T09:02:10Z\", \"kind\": \"card\", \"words\": \"Yes, and others get angry\", \"question\": \"In the Cracked Lands, bronze chimes hang over the canyons. They ring before a flood comes, and that warning keeps your crew alive. Your line for the place is \\\"Listen for the chimes\\\". May the crew take the chimes down and sell them?\", \"picked\": [[\"Yes, and others get angry\", \"Makes it a crime as well. Travellers use the same road and depend on the warning. You get: a real moral price. You pay: lost goodwill, and more rules for who notices.\"]], \"options\": [[\"Yes, and they sell well (Recommended)\", \"Offers the most Jawa temptation there is. Each chime you take makes the warning fainter and later. You get: good money and a story about greed. You pay: a player can silence the place's best feature. Why I pick it: wind and ticking stones still warn a crew that listens.\"], [\"Yes, and others get angry\", \"Makes it a crime as well. Travellers use the same road and depend on the warning. You get: a real moral price. You pay: lost goodwill, and more rules for who notices.\"], [\"No, they stay\", \"Protects the signature of the place. You get: every visitor hears the chimes, always. You pay: a scavenger sees valuable bronze and can't touch it, which feels odd.\"]], \"subjects\": [\"biome_cracked_lands\", \"factions\", \"trade_fuel_and_water\"], \"about\": \"a crew may take the flood chimes down and sell them; travellers who depend on the warning get angry\"}"
+     ]
     }
    }
   },
@@ -372,6 +378,17 @@
       "- **The patient ones.** Ambushers at the seep and the shade line, and a plant with fangs. There is *\"no truce",
       "  here and there cannot be\"*: the little open water this country has is *\"the planet's ONE lethal water\"*, because",
       "  nothing can see anything coming in a slot."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A crew may take the chimes down and sell them, and it is a crime too: other travellers use the same road and depend on the warning, so the crew loses goodwill, \"a real moral price\". Each chime taken makes the warning of the flood fainter and later, for everybody on the road (his card of 2027-01-01). [HISWORDS:4533]",
+   "sources": {
+    "HISWORDS:4533": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01LaAgrvdwZfcD1iFCLCcpJa#2\", \"at\": \"2027-01-01T09:02:10Z\", \"kind\": \"card\", \"words\": \"Yes, and others get angry\", \"question\": \"In the Cracked Lands, bronze chimes hang over the canyons. They ring before a flood comes, and that warning keeps your crew alive. Your line for the place is \\\"Listen for the chimes\\\". May the crew take the chimes down and sell them?\", \"picked\": [[\"Yes, and others get angry\", \"Makes it a crime as well. Travellers use the same road and depend on the warning. You get: a real moral price. You pay: lost goodwill, and more rules for who notices.\"]], \"options\": [[\"Yes, and they sell well (Recommended)\", \"Offers the most Jawa temptation there is. Each chime you take makes the warning fainter and later. You get: good money and a story about greed. You pay: a player can silence the place's best feature. Why I pick it: wind and ticking stones still warn a crew that listens.\"], [\"Yes, and others get angry\", \"Makes it a crime as well. Travellers use the same road and depend on the warning. You get: a real moral price. You pay: lost goodwill, and more rules for who notices.\"], [\"No, they stay\", \"Protects the signature of the place. You get: every visitor hears the chimes, always. You pay: a scavenger sees valuable bronze and can't touch it, which feels odd.\"]], \"subjects\": [\"biome_cracked_lands\", \"factions\", \"trade_fuel_and_water\"], \"about\": \"a crew may take the flood chimes down and sell them; travellers who depend on the warning get angry\"}"
      ]
     }
    }

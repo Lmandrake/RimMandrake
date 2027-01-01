@@ -35,9 +35,9 @@
    }
   },
   {
-   "statement": "Timber is scarce. The rockfinger is very scraggly and hardy, and it throws long, terrible shadows from the rims of tall rocks (2026-09-24). The other tree is the talvessar, with leaves the colour of embers; he placed it here on 2026-10-19. [HISWORDS:1164] [DESIGN:173-175]",
+   "statement": "Timber is scarce. The rockfinger is very scraggly and hardy, and it throws long, terrible shadows from the rims of tall rocks (2026-09-24). The other tree is the talvessar, with leaves the colour of embers; he placed it here on 2026-10-19. [HISWORDS:1440] [DESIGN:173-175]",
    "sources": {
-    "HISWORDS:1164": {
+    "HISWORDS:1440": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/weeping_stones_flora_roster_2026-09-24.md:15.w1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Yes scarce but rename to Rimclaw due to its tendency to cast long terrible shadows from the rims of tall rocks. Make it look very scraggly and hardy.\", \"subjects\": [\"biome_weeping_stones\", \"art_and_look\"], \"about\": \"a scarce, scraggly tree casts long terrible shadows from rock rims\", \"context\": \"He was speaking of the tree of the Weeping Stones; he then changed its name to Rockfinger.\"}"
@@ -54,9 +54,9 @@
    }
   },
   {
-   "statement": "A village of moisture farmers who seek peace lives on the green around the pools, with its hunters and without a wall: hunter and hunted eat side by side. A crew can fly a runaway out, or lure one off the green for a hunter (his card of 2026-12-24). [HISWORDS:3769]",
+   "statement": "A village of moisture farmers who seek peace lives on the green around the pools, with its hunters and without a wall: hunter and hunted eat side by side. A crew can fly a runaway out, or lure one off the green for a hunter (his card of 2026-12-24). [HISWORDS:4125]",
    "sources": {
-    "HISWORDS:3769": {
+    "HISWORDS:4125": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_0173jzLxvqdRi2rChz1Ns1gy#2\", \"at\": \"2026-12-24T23:28:39Z\", \"kind\": \"card\", \"words\": \"Yes the first option and it should be the moisture farmers seeking peace.\", \"subjects\": [\"biome_weeping_stones\", \"factions\"], \"about\": \"a village lives on the Weeping Stones green: moisture farmers seeking peace\", \"question\": \"In the Weeping Stones, animals at a pool attack anyone who strikes a blow on the green ground around it. A runaway is safe there, and a hunter can only wait outside. You once turned down these pools as a place for peace talks; this has no talks. May people live on the green because of that rule?\", \"options\": [[\"Yes, a village and its hunters (Recommended)\", \"Why: a law of nature becomes a town. Buys: a village with no wall, where hunter and hunted eat side by side. You can fly a runaway out, or lure one off the green for a hunter. Costs: the pools get busier. My pick: no other land could hold this place.\"], [\"People only pass through\", \"Why: the pools stay mostly wild. You meet people fetching water, some of them hunted. Costs: no village, and less reason to come back.\"], [\"Animals only\", \"Why: one quiet place in a loud world. Buys: stillness, and nothing to build. Costs: the best use of that rule goes unseen.\"]]}"
@@ -91,7 +91,7 @@
    }
   },
   {
-   "statement": "The wild pools are gentle; the pen breeds the nastiness (his card of 2026-09-24). [POOL:5-8]",
+   "statement": "A wild pool is gentle while animals drink at it; the pen breeds the nastiness (his card of 2026-09-24). A wild pool that stands empty breeds something wrong too (his card of 2027-01-01). [POOL:5-8] [HISWORDS:4535]",
    "sources": {
     "POOL:5-8": {
      "file": "old-designs:design/Jawa/worldbuilding/biomes/weeping_stones_stocked_pool_2026-09-24.md",
@@ -100,6 +100,12 @@
       "   2026-09-18 gentle six-species wild table stands untouched; nastiness is",
       "   what STOCKED pools breed. Domestication concentrates them and turns them",
       "   mean: the shore line stays serene, the pens are where the trouble lives."
+     ]
+    },
+    "HISWORDS:4535": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01LaAgrvdwZfcD1iFCLCcpJa#4\", \"at\": \"2027-01-01T09:02:10Z\", \"kind\": \"card\", \"words\": \"Yes, and you can heal it (Recommended)\", \"question\": \"At the Weeping Stones, animals share the water under a truce, and nobody may hunt there. But your crew can still hunt the animals on their way to the water, outside the truce. If so few come that a pool stands empty, should the pool go bad?\", \"picked\": [[\"Yes, and you can heal it (Recommended)\", \"Makes the animals part of the water. An empty pool turns dull, then breeds something wrong; kill that and the animals return in days. You get: a price for greed and a place to restore. You pay: lawful hunting can harm the map. Why I pick it: the damage is slow and can be undone.\"]], \"options\": [[\"Yes, and you can heal it (Recommended)\", \"Makes the animals part of the water. An empty pool turns dull, then breeds something wrong; kill that and the animals return in days. You get: a price for greed and a place to restore. You pay: lawful hunting can harm the map. Why I pick it: the damage is slow and can be undone.\"], [\"Yes, and for good\", \"Makes greed final. A dead pool stays dead for as long as that map lasts. You get: a heavy lesson. You pay: one mistake can ruin the place, maybe before the player understands it.\"], [\"No, pools stay healthy\", \"Keeps the water simple and lovely. You get: no hidden rule and nothing to repair. You pay: a crew can hunt every visitor and the water never notices.\"]], \"subjects\": [\"biome_weeping_stones\", \"creatures\"], \"about\": \"a wild pool that stands empty goes dull and breeds something wrong; killing that heals it\"}"
      ]
     }
    }
@@ -124,9 +130,9 @@
    }
   },
   {
-   "statement": "The vhakk is low and lurking: it lies in the water and watches, like a cross between a flounder and a badger, with its eyes on short stalks. It drinks in turn like all the others, and it hunts on the ways to the water, never at the water. [HISWORDS:143] [FAUNA:169-170]",
+   "statement": "The vhakk is low and lurking: it lies in the water and watches, like a cross between a flounder and a badger, with its eyes on short stalks. It drinks in turn like all the others, and it hunts on the ways to the water, never at the water. [HISWORDS:156] [FAUNA:169-170]",
    "sources": {
-    "HISWORDS:143": {
+    "HISWORDS:156": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:353.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Make something low and lurking that lays in the water and watches, same niche as an alligator but looking more like a cross between a flounder and a badger. Eyes on short stalks. New description, same name.\", \"subjects\": [\"creatures\", \"biome_weeping_stones\", \"art_and_look\"], \"about\": \"the vhakk: low water lurker, flounder crossed with badger\", \"context\": \"The vhakk of the Weeping Stones, on the art sheet.\"}"
@@ -142,9 +148,9 @@
    }
   },
   {
-   "statement": "The huldu is an alien otter with gripping arms, a tail like a whale's and a splendid fur that is a trade good. The skarrin is a thin silver eel like a knife, with a mouth that sucks and fins that cut, and it is delicious. The murrin is a fast, odd, colourful fish with two comb fins on its back and small fins like hands near its head. [HISWORDS:144-146]",
+   "statement": "The huldu is an alien otter with gripping arms, a tail like a whale's and a splendid fur that is a trade good. The skarrin is a thin silver eel like a knife, with a mouth that sucks and fins that cut, and it is delicious. The murrin is a fast, odd, colourful fish with two comb fins on its back and small fins like hands near its head. [HISWORDS:157-159]",
    "sources": {
-    "HISWORDS:144-146": {
+    "HISWORDS:157-159": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:354.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"an alien otter-equivalent with gripping arms and a whale-like tail, covering in luxurious fur. Hunts in the water but can drag itself onto land as needed ... Very beautiful fur that is a trading commodity.\", \"subjects\": [\"creatures\", \"biome_weeping_stones\", \"art_and_look\"], \"about\": \"the huldu: alien otter with gripping arms and whale tail\", \"context\": \"The huldu of the Weeping Stones, on the art sheet.\"}",
@@ -155,9 +161,9 @@
    }
   },
   {
-   "statement": "The tirbak's wind intakes draw water from the damp in the air and howl low in a strong gust; it is a pack animal. The vellak has a neck and head like a furred snake and is sometimes a pack animal. [HISWORDS:148-149]",
+   "statement": "The tirbak's wind intakes draw water from the damp in the air and howl low in a strong gust; it is a pack animal. The vellak has a neck and head like a furred snake and is sometimes a pack animal. [HISWORDS:161-162]",
    "sources": {
-    "HISWORDS:148-149": {
+    "HISWORDS:161-162": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:358.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Flexible wind intakes constantly drain moisture from any dampness in the breeze and make a low howling sound in a strong gust. Pack animal.\", \"subjects\": [\"creatures\", \"biome_weeping_stones\", \"art_and_look\", \"sound\"], \"about\": \"the tirbak's wind intakes drain moisture and howl low\", \"context\": \"The tirbak of the Weeping Stones, on the art sheet.\"}",
@@ -182,9 +188,9 @@
    }
   },
   {
-   "statement": "The sky is not empty. The dewglider is an alien flier with trailing combs on its wings; it drinks as it glides on the moist updraft, and it soars along the tall stone. [HISWORDS:1634] [FAUNA:23-26]",
+   "statement": "The sky is not empty. The dewglider is an alien flier with trailing combs on its wings; it drinks as it glides on the moist updraft, and it soars along the tall stone. [HISWORDS:1952] [FAUNA:23-26]",
    "sources": {
-    "HISWORDS:1634": {
+    "HISWORDS:1952": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:352.1\", \"at\": \"2026-10-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"an alien comb-flier, slotted trailing teeth-like combs that flow from its 'wings' as it glides on the moist updraft to drink. Quasi-avian bird thing\", \"subjects\": [\"creatures\", \"biome_weeping_stones\", \"art_and_look\"], \"about\": \"the dewglider: alien comb-flier gliding on moist updraft to drink\", \"context\": \"The dewglider of the Weeping Stones, on the art sheet.\"}"
@@ -222,9 +228,9 @@
    }
   },
   {
-   "statement": "The loomu sits in the water and sings out what it hears, with very strange sounds (his words, no date). [HISWORDS:147]",
+   "statement": "The loomu sits in the water and sings out what it hears, with very strange sounds (his words, no date). [HISWORDS:160]",
    "sources": {
-    "HISWORDS:147": {
+    "HISWORDS:160": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:357.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"it sits in the water and sings out what it hears. Should have very strange sound work.\", \"subjects\": [\"creatures\", \"biome_weeping_stones\", \"sound\"], \"about\": \"the loomu sits in water and sings out what it hears\", \"context\": \"The loomu of the Weeping Stones, on the art sheet.\"}"
@@ -233,9 +239,9 @@
    }
   },
   {
-   "statement": "The moisture farmers here specialise in raising these fish and beasts (2026-09-24). [HISWORDS:1190]",
+   "statement": "The moisture farmers here specialise in raising these fish and beasts (2026-09-24). [HISWORDS:1466]",
    "sources": {
-    "HISWORDS:1190": {
+    "HISWORDS:1466": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:infrastructure/state/items/closed/WEEPING_STONES_FISH_HUSBANDRY_1.md:3.w1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"love it. Moisture farmers specializing in fish. Ripe possibilities for rimcuisine stuff too. Make the fish nasty and way too active. And some shouldn't be fish but alien beasts you really wonder if we should be eating.\", \"subjects\": [\"biome_weeping_stones\", \"trade_fuel_and_water\", \"creatures\", \"factions\"], \"about\": \"moisture farmers who raise nasty, active fish and alien beasts\", \"context\": \"He was speaking of an idea for fish farming in the Weeping Stones.\"}"
@@ -266,9 +272,9 @@
    }
   },
   {
-   "statement": "The crab is as big as a whole canyon: \"a whole canyon filling crab\" (2026-09-24). [HISWORDS:1177]",
+   "statement": "The crab is as big as a whole canyon: \"a whole canyon filling crab\" (2026-09-24). [HISWORDS:1453]",
    "sources": {
-    "HISWORDS:1177": {
+    "HISWORDS:1453": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:345.1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Summit crab should be adapted into the weeping stones as a whole canyon filling crab\", \"subjects\": [\"biome_weeping_stones\", \"creatures\"], \"about\": \"the summit crab becomes a canyon-filling crab of the Weeping Stones\"}"
@@ -277,9 +283,9 @@
    }
   },
   {
-   "statement": "When the walking oasis passes, it leaves only buildings and built floors as they are (2026-11-10). [HISWORDS:2495]",
+   "statement": "When the walking oasis passes, it leaves only buildings and built floors as they are (2026-11-10). [HISWORDS:2845]",
    "sources": {
-    "HISWORDS:2495": {
+    "HISWORDS:2845": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:279.1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Buildings and built floors only\", \"subjects\": [\"biome_weeping_stones\", \"creatures\"], \"about\": \"the walking oasis spares only buildings and built floors\", \"context\": \"What the walking oasis of the Weeping Stones leaves untouched.\"}"
@@ -288,9 +294,9 @@
    }
   },
   {
-   "statement": "If a crew keeps the crab, a usable exit and the promised access to water fulfil the promise to it (2026-11-10). [HISWORDS:2496]",
+   "statement": "If a crew keeps the crab, a usable exit and the promised access to water fulfil the promise to it (2026-11-10). [HISWORDS:2846]",
    "sources": {
-    "HISWORDS:2496": {
+    "HISWORDS:2846": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:280.1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"A usable exit and the promised access to water fulfil the promise\", \"subjects\": [\"biome_weeping_stones\", \"creatures\"], \"about\": \"the sheltering crab must leave a usable exit and water\", \"context\": \"When the giant crab's protection at the Weeping Stones becomes captivity.\"}"
@@ -408,6 +414,17 @@
       "   pilgrims navigate the last miles by ear ... A dead oasis is silent — the first thing a traveler notices, and",
       "   the worst.\"* Never ratified, never built, and the cheapest beauty in the biome. 0.2.0.",
       "7. **The oasis-maker.** His own redirect, built, 1,400 lines, and by his own words *\"not very important for the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The animals are part of the water. A crew may hunt them on their way to the water, outside the truce; if so few come that a pool stands empty, the pool turns dull, then breeds something wrong. Kill that, and the animals return in days (his card of 2027-01-01). [HISWORDS:4535]",
+   "sources": {
+    "HISWORDS:4535": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01LaAgrvdwZfcD1iFCLCcpJa#4\", \"at\": \"2027-01-01T09:02:10Z\", \"kind\": \"card\", \"words\": \"Yes, and you can heal it (Recommended)\", \"question\": \"At the Weeping Stones, animals share the water under a truce, and nobody may hunt there. But your crew can still hunt the animals on their way to the water, outside the truce. If so few come that a pool stands empty, should the pool go bad?\", \"picked\": [[\"Yes, and you can heal it (Recommended)\", \"Makes the animals part of the water. An empty pool turns dull, then breeds something wrong; kill that and the animals return in days. You get: a price for greed and a place to restore. You pay: lawful hunting can harm the map. Why I pick it: the damage is slow and can be undone.\"]], \"options\": [[\"Yes, and you can heal it (Recommended)\", \"Makes the animals part of the water. An empty pool turns dull, then breeds something wrong; kill that and the animals return in days. You get: a price for greed and a place to restore. You pay: lawful hunting can harm the map. Why I pick it: the damage is slow and can be undone.\"], [\"Yes, and for good\", \"Makes greed final. A dead pool stays dead for as long as that map lasts. You get: a heavy lesson. You pay: one mistake can ruin the place, maybe before the player understands it.\"], [\"No, pools stay healthy\", \"Keeps the water simple and lovely. You get: no hidden rule and nothing to repair. You pay: a crew can hunt every visitor and the water never notices.\"]], \"subjects\": [\"biome_weeping_stones\", \"creatures\"], \"about\": \"a wild pool that stands empty goes dull and breeds something wrong; killing that heals it\"}"
      ]
     }
    }
@@ -568,9 +585,9 @@
    }
   },
   {
-   "statement": "The dewgourd is a large gourd like a melon: it takes a long time to grow, then it gives a lot of food and keeps for a long time (2026-09-24). [HISWORDS:1162]",
+   "statement": "The dewgourd is a large gourd like a melon: it takes a long time to grow, then it gives a lot of food and keeps for a long time (2026-09-24). [HISWORDS:1438]",
    "sources": {
-    "HISWORDS:1162": {
+    "HISWORDS:1438": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/weeping_stones_flora_roster_2026-09-24.md:10.w1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Yes and it should be a large melon like gourd that takes a long time to grow but is then worth a lot of food and keeps for a long time.\", \"subjects\": [\"biome_weeping_stones\", \"trade_fuel_and_water\"], \"about\": \"the dewgourd grows slowly, feeds many and keeps long\", \"context\": \"He was speaking of the farmed crop of the Weeping Stones, now named dewgourd.\"}"

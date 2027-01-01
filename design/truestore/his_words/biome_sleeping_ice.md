@@ -1,6 +1,16 @@
 # His own words: The Sleeping Ice
 
-16 messages and card answers of the user, letter for letter, the newest first. `../biome_sleeping_ice.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+17 messages and card answers of the user, letter for letter, the newest first. `../biome_sleeping_ice.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+
+### 2027-01-01: the ice does not sink or melt round a crew that stays warm; what lies in it stays there unless the crew digs
+
+Asked: On the Sleeping Ice, the frozen night side, hunters already follow your ship's warmth. One idea adds a second clock. Warmth that spills onto open ice slowly melts it, layer by layer, and each old layer wakes what it holds. Your ship's own floor never sinks. Should the ice sink around a crew that stays warm?
+
+> He picked: No, the hunters are enough
+
+The option "No, the hunters are enough" said: Keeps one clear danger. You get: a simple place and ground you can trust. You pay: the ice is only a cold floor, and what lies in it stays there unless you dig.
+
+a card answer, 2027-01-01, 1:02 AM PST, `toolu_01LaAgrvdwZfcD1iFCLCcpJa#1`
 
 ### 2026-12-24: why a crack in the ice shows a timer of 18 hours
 

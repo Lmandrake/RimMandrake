@@ -1,38 +1,49 @@
 # His own words: The Webwork
 
-27 messages and card answers of the user, letter for letter, the newest first. `../biome_webwork.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
+28 messages and card answers of the user, letter for letter, the newest first. `../biome_webwork.md` states the facts. Where two differ, the newer one holds; one that is replaced says so. The heading of each is ours, and so is the text of an option that he picked. Written by `src/RimMandrake/Utils/truestore_words.py`; never edit it by hand.
 
 ## The list
 
 Read this list, then each text that concerns your job, at its line.
 
-- line 37: 2026-12-22: Webwork: no noon rite, silk gutters, or its spiders on other maps
-- line 53: 2026-12-22: Webwork: no shade cloth lesson, bone reading or collapsing skeleton
-- line 67: 2026-12-22: Webwork: no herding beetles through webs, no falling silk that spoils aim
-- line 79: 2026-11-10: Webwork: prepared escape route, major windfall, existing packs for giant kills
-- line 87: 2026-11-10: the existing giant spiders suffice for the Webwork's giant kills
-- line 95: 2026-11-10: surviving the Webwork pays a major windfall
-- line 103: 2026-11-10: prepare and guard an escape route in the Webwork
-- line 111: 2026-11-10: elephant-wide ollathrix hunt together, with convincing coordination
-- line 119: 2026-10-22: keep the egg market and caravan, cut the shokkweave economy
-- line 125: 2026-10-22: Webwork: a landing ship gets a response, walking in is quiet
-- line 131: 2026-10-22: webs do not creep; spiders make them
-- line 137: 2026-10-22: the spider siege: only shaded, yields thrixweave, dies after a day, webs stay until cut
-- line 143: 2026-10-22: the Webwork is the only source of thrixweave; rare traders resell it dearly
-- line 149: 2026-10-22: spiders besiege neighbouring biomes by coming in and spinning webs (REPLACED)
-- line 157: 2026-10-22: the creeping web front of the Webwork is deleted
-- line 163: 2026-10-22: A neighbouring giant fights giant spiders.
-- line 169: 2026-10-20: the Webwork: terrible quiet, treasure, it eats all and comes
-- line 177: 2026-10-12: a jungle with thick cables of web and big shade patches
-- line 183: 2026-10-07: small graveyard flowers are a sober ceremony for the dying Webwork
-- line 191: 2026-10-02: the traction lance can come from two places
-- line 199: 2026-09-23: black-market spider eggs, and quests to kill with an egg
-- line 207: 2026-09-13: Wyyyschokk fang pendants show bravery to the hunting factions
-- line 213: 2026-09-11: the Shokk becomes its own mod, the rest stays with Utinni
-- line 221: 2026-09-11: cutting border web may spawn an emergent Shokk (REPLACED)
-- line 231: 2026-09-11: no lamp has the effect of this planet's terrible sun
-- line 239: 2026-09-10: The fauna assignment sheet records his Webwork notes.
-- line 249: 2026-09-02: a mirror shield reflects heat outward, but inner heat slowly climbs
+- line 38: 2027-01-01: a quiet web: the Old One ate its spiders, and her one huge line crosses the place
+- line 48: 2026-12-22: Webwork: no noon rite, silk gutters, or its spiders on other maps
+- line 64: 2026-12-22: Webwork: no shade cloth lesson, bone reading or collapsing skeleton
+- line 78: 2026-12-22: Webwork: no herding beetles through webs, no falling silk that spoils aim
+- line 90: 2026-11-10: Webwork: prepared escape route, major windfall, existing packs for giant kills
+- line 98: 2026-11-10: the existing giant spiders suffice for the Webwork's giant kills
+- line 106: 2026-11-10: surviving the Webwork pays a major windfall
+- line 114: 2026-11-10: prepare and guard an escape route in the Webwork
+- line 122: 2026-11-10: elephant-wide ollathrix hunt together, with convincing coordination
+- line 130: 2026-10-22: keep the egg market and caravan, cut the shokkweave economy
+- line 136: 2026-10-22: Webwork: a landing ship gets a response, walking in is quiet
+- line 142: 2026-10-22: webs do not creep; spiders make them
+- line 148: 2026-10-22: the spider siege: only shaded, yields thrixweave, dies after a day, webs stay until cut
+- line 154: 2026-10-22: the Webwork is the only source of thrixweave; rare traders resell it dearly
+- line 160: 2026-10-22: spiders besiege neighbouring biomes by coming in and spinning webs (REPLACED)
+- line 168: 2026-10-22: the creeping web front of the Webwork is deleted
+- line 174: 2026-10-22: A neighbouring giant fights giant spiders.
+- line 180: 2026-10-20: the Webwork: terrible quiet, treasure, it eats all and comes
+- line 188: 2026-10-12: a jungle with thick cables of web and big shade patches
+- line 194: 2026-10-07: small graveyard flowers are a sober ceremony for the dying Webwork
+- line 202: 2026-10-02: the traction lance can come from two places
+- line 210: 2026-09-23: black-market spider eggs, and quests to kill with an egg
+- line 218: 2026-09-13: Wyyyschokk fang pendants show bravery to the hunting factions
+- line 224: 2026-09-11: the Shokk becomes its own mod, the rest stays with Utinni
+- line 232: 2026-09-11: cutting border web may spawn an emergent Shokk (REPLACED)
+- line 242: 2026-09-11: no lamp has the effect of this planet's terrible sun
+- line 250: 2026-09-10: The fauna assignment sheet records his Webwork notes.
+- line 260: 2026-09-02: a mirror shield reflects heat outward, but inner heat slowly climbs
+
+### 2027-01-01: a quiet web: the Old One ate its spiders, and her one huge line crosses the place
+
+Asked: The Webwork is the forest of giant spiders. One idea is a single quiet place there. Every line sags, no spider answers, and your crew can walk a whole web safely and collect silk. Should it exist, and do we say why it is quiet?
+
+> He picked: Yes, the Old One ate them
+
+The option "Yes, the Old One ate them" said: Points to something worse. Her huge single line crosses the place, for players who look. You get: a clue to the oldest spider. You pay: a little less mystery.
+
+a card answer, 2027-01-01, 1:02 AM PST, `toolu_01LaAgrvdwZfcD1iFCLCcpJa#3`; also in `creatures.md`
 
 ### 2026-12-22: Webwork: no noon rite, silk gutters, or its spiders on other maps
 
