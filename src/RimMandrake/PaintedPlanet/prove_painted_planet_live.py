@@ -43,7 +43,7 @@ def compare(g, want):
     if n != len(want["tile"]):
         return ["the planet has %d tiles, Ash'karr has %d" % (n, len(want["tile"]))], {}
     places = g.places()
-    own = {p["tile"] for p in places if "Player" in str(p.get("faction"))}
+    own = {p["tile"] for p in places if p.get("layer") != "Orbit" and "Player" in str(p.get("faction"))}
     have = {}
     for a in range(0, n, 2000):
         for line in g.call("jawa/world_state_get", range="%d-%d" % (a, min(n, a + 2000) - 1))["lines"]:
@@ -67,10 +67,21 @@ def compare(g, want):
     stations = [p["name"] for p in places if "ettlement" in str(p.get("def")) and p.get("layer") == "Orbit"]
     if stations:
         bad["stations in orbit, which Ash'karr has not"] += stations
+    rock_rows = [(int(f[0]), urllib.parse.unquote(f[1])) for f in (x.split("|") for x in want["rock"])]
+    rock_defs = sorted({d for _, d in rock_rows})
+    loaded = ({d["defName"] for d in g.call("jawa/get_defs", defs=";".join("WorldObjectDef/" + d for d in rock_defs), fields="defName", limit=max(len(rock_defs), 1))["defs"] if d.get("found")}
+              if rock_defs else set())
+    rocks = {(t, d) for t, d in rock_rows if d in loaded}
+    own_orbit = {p["tile"] for p in places if p.get("layer") == "Orbit" and "Player" in str(p.get("faction"))}
+    in_orbit = {(p["tile"], p.get("def")) for p in places if p.get("layer") == "Orbit" and p["tile"] not in own_orbit and "ettlement" not in str(p.get("def"))}
+    if rock_rows and not rocks:
+        bad["asteroids"].append("none of the planet's asteroid defs are loaded in the game")
+    for what, odd in (("missing", {(t, d) for t, d in rocks if t not in own_orbit} - in_orbit), ("not on Ash'karr", in_orbit - rocks)):
+        bad["asteroids"] += ["%s: %d (%s)" % (what, t, d) for t, d in sorted(odd)]
     names = sorted(urllib.parse.unquote(x.split("|")[2]) for x in want["region"])
     if sorted(r["name"] for r in g.regions()) != names:
         bad["names of the lands"].append("the game has %d, Ash'karr %d" % (len(g.regions()), len(names)))
-    counts = {"tiles": n, "the player's own tiles": len(own), "towns": len(towns & there), "lands": len(g.regions()), "asteroids": sum("steroid" in str(p.get("def")) for p in places)}
+    counts = {"tiles": n, "the player's own tiles": len(own), "towns": len(towns & there), "lands": len(g.regions()), "asteroids": len(rocks & in_orbit)}
     return ["%s: %d, the first: %s" % (k, len(v), v[:3]) for k, v in sorted(bad.items()) if v], counts
 
 

@@ -34,14 +34,14 @@ def listing(path, ids):
     return path
 
 
-def run(*args, **env):
+def run(*args, ref="HEAD", **env):
     """-> (exit, all that it said)"""
     out, was = io.StringIO(), dict(os.environ)
     os.environ.pop("RM_PAINTED_PLANET", None)
     os.environ.update(env)
     try:
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-            rc = PP.main([*args, "--repo", REPO, "--ref", "HEAD"])
+            rc = PP.main([*args, "--repo", REPO, "--ref", ref])
     finally:
         os.environ.clear()
         os.environ.update(was)
@@ -116,11 +116,32 @@ def t_no_other_list_changes(t):
 
 
 def t_a_build_that_fails_puts_nothing_in(t):
-    other, _ = game(t)
+    other, old = game(t)
     bare = listing(os.path.join(t, "bare.xml"), WALK[1:])
     text = raw(bare)
     rc, said = run("install", other, bare)
-    check("a list that cannot hold the planet stays as it was, and the reason is said", rc == 3 and raw(bare) == text and "Harmony" in said, (rc, said))
+    check("a list that cannot hold the planet stays as it was, and the reason is said",
+          rc == 3 and raw(bare) == text and not os.listdir(other) and "Harmony" in said, (rc, said, os.listdir(other)))
+    old_text = raw(old)
+    ref_mods = os.path.join(t, "Mods_ref")
+    os.makedirs(ref_mods)
+    rc, said = run("install", ref_mods, old, ref="no-such-ref")
+    check("a missing ref puts nothing into the game or the list and says why",
+          rc == 3 and raw(old) == old_text and not os.listdir(ref_mods) and "NOT PUT IN" in said, (rc, said, os.listdir(ref_mods)))
+    build_mods = os.path.join(t, "Mods_build")
+    os.makedirs(build_mods)
+    was_build = PP.build
+
+    def broken_build(*_a, **_k):
+        raise PP.Refused("planted build fault")
+
+    PP.build = broken_build
+    try:
+        rc, said = run("install", build_mods, old, RM_PAINTED_PLANET_STORE=os.path.join(t, "empty_store"))
+    finally:
+        PP.build = was_build
+    check("a build that fails puts nothing into the game or the list and says why",
+          rc == 3 and raw(old) == old_text and not os.listdir(build_mods) and "planted build fault" in said, (rc, said, os.listdir(build_mods)))
     # a planet painted with a biome that no dump names: a refusal, and never a map with desert in its place
     main = PP.Main(REPO, "HEAD")
     text = main.read(PP.planet_save(main)).decode("utf-8")

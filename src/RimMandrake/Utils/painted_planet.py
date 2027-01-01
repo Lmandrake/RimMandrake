@@ -494,9 +494,12 @@ def install(main, mods, config, log=print):
         log("painted planet: off (RM_PAINTED_PLANET=0), the list is as it was")
         return True
     import every_list_mods as E
-    if WHOLE in {E._norm(p) for p in active(config)[2]}:
+    pids = {E._norm(p) for p in active(config)[2]}
+    if WHOLE in pids:
         log("painted planet: the list loads Baroque Biomes, which draws the planet by itself")
         return True
+    if E.HARMONY not in pids:
+        raise Refused("the list has no Harmony, so it cannot hold the painted planet")
     home = built(main, log)
     copied = put(home, mods)
     named = name_it(config)
