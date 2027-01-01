@@ -164,13 +164,14 @@ def t_words_that_only_the_ledger_holds_are_told():
         return json.dumps({"event": "note", "ts": ts, "tsn": tsn, field: said_}, ensure_ascii=False) + "\n"
     root, store = tree(events=ev("The Hutts pay in salt, and never in water.", tsn=1)
                        + ev("They sing → On the hull of the ship.", field="byCard", tsn=2)
-                       + ev("the Jawa eat at night, always", tsn=3) + ev("An old word of September.", ts="2026-09-01T00:00:00Z", tsn=4))
+                       + ev("the Jawa eat at night, always", tsn=3) + ev("An old word of September.", ts="2026-09-01T00:00:00Z", tsn=4)
+                       + ev("Do they trade? → Only for brass.", field="byCard", tsn=6))
     write(root, TW.SAID, text(root, TW.SAID) + said("S20261227T080000Z-cccc", "The Jawa eat at noon every day"))
     write(root, TW.EVENTS + "/OWNER.jsonl", text(root, TW.EVENTS + "/OWNER.jsonl")
           + ev("The Jawa eat at noon every day except Friday", tsn=5))
     ids = [r["id"] for r in TW.owed(root, store)[0]]
     chk("ledger:OWNER:5:ownerSaid" in ids, "a ledger-only exception to a typed message is owed")
-    chk("ledger:OWNER:1:ownerSaid" in ids, "words that no message and no card hold are owed: %r" % ids)
+    chk("ledger:OWNER:1:ownerSaid" in ids and "ledger:OWNER:6:byCard" in ids, "words that no message and no card hold are owed: %r" % ids)
     chk(not any(":%d:" % n in i for i in ids for n in (2, 3, 4)), "a repeated answer, a repeated message and an old event are not")
 
 
@@ -250,6 +251,7 @@ def t_the_files_say_what_the_store_says():
 def t_a_long_file_starts_with_its_list():
     root, store = tree()
     place_all(root, store)
+    chk(TW.LISTED_FROM == 25, "the list begins at 25 texts")
     chk("## The list" not in text(root), "a short file has no list")
     with patch.object(TW, "LISTED_FROM", 4):
         TW.render(root)
