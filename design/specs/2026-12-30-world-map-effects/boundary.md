@@ -34,6 +34,8 @@ bring back the rings. We had a mod that added beautiful rings."
 - The clock is `RM_WorldSeaLooks.Now`: the real clock, so the effects move while the game is paused.
 - Order of drawing: lava, fire and glow lie on the ground under landforms (3512), rivers and roads (3540); ash, sand, storm and
   steam lie under roads; the lights of towns (3541), the aurora, the clouds, the shadow of the rings and the rings (3545) lie over roads. Settlement marks (3550) and names (3610) lie over all.
+- No effect lies on the biome `RM_RustCathedral`: that land must look looted and worthless (the user's words and the test:
+  `design/specs/2026-12-29-world-map-look/boundary.md`, promise nothing-on-the-cathedral-shines). The glints of metal that lay there went on 2026-12-31.
 
 ## ACCEPTS
 
@@ -59,8 +61,6 @@ bring back the rings. We had a mod that added beautiful rings."
 - **the-clock-and-strength-reach-each-shader.** Each shader reads the clock (but for the shadow of the rings, which stands still), and its output goes through `fxOut`, which holds the strength.
 - **marks-and-names-stay-on-top.** No row is drawn at 3546 or later, and no shader writes depth.
 - **no-undefined-ramps.** No `smoothstep` of an effect runs downward: OpenGL and Vulkan leave that undefined.
-- **no-effect-on-the-rust-cathedral.** No effect lies on the biome `RM_RustCathedral`: that land must look looted and worthless (the user's words: `design/specs/2026-12-29-world-map-look/boundary.md`).
-  The glints of metal that lay there went on 2026-12-31. Test: `t_nothing_on_the_cathedral_shines` of `selftest_world_map_looks.py`.
 - **night-only.** The aurora, the glowing life and the lights of towns multiply by `fxNight`.
 - **no-window-over-water.** The lights of a town go out where the tile is water.
 - **one-sky.** Our clouds and the clouds of the game are never drawn together, ours thin away when the camera comes down, and their picture is in

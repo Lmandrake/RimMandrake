@@ -123,7 +123,10 @@ def avenue():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["words"]:
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("what", nargs="?", default="bake", choices=("bake", "words"), help="bake the three pictures, or print the words of the mount")
+    if ap.parse_args().what == "words":
         print(WORDS)
         sys.exit()
     import numpy as np
