@@ -17,8 +17,8 @@ THE ORDER OF ASKING
   neither NotJudged, naming both causes. No verdict exists then: a caller records "did not run", never a pass.
 
 The judge works in a new folder that holds the pictures and nothing else, named in the order given (01_..., 02_...).
-Exit codes: 0 answered; 5 NOT JUDGED (no judge gave an answer); 2 a bad call (no picture file). The last line of stderr is
-always `[picture_judge] VERDICT=... exit=...`.
+Exit codes: 0 answered; 5 NOT JUDGED (no judge gave an answer); 2 a bad call (no picture file), or an answer that was
+printed but could not be written to --out. The last line of stderr is always `[picture_judge] VERDICT=... exit=...`.
 """
 from __future__ import annotations
 
@@ -215,7 +215,9 @@ def ask_claude(prompt, images, *, name, model=None, schema=None, runner=subproce
             Path(room, f).write_bytes(Path(p).read_bytes())
         cmd = [str(HERE / "claude_routed.sh"), "-p", "--output-format", "json", "--model", model,
                "--dangerously-skip-permissions", *effort.effort_args(model), *JT.title_args("Picture judge", name),
-               "--allowed-tools", "Read"]
+               # --tools takes every other built-in tool away and --strict-mcp-config every MCP server; --allowed-tools
+               # only pre-approves, and the skip flag above approves whatever is left
+               "--tools", "Read", "--strict-mcp-config", "--allowed-tools", "Read"]
         r = runner(cmd, input=whole_prompt(prompt, names, schema), cwd=room, capture_output=True, text=True,
                    env=dict(os.environ, CLAUDE_CODE_TMPDIR=own), timeout=time_budget.JUDGE_S)
     try:
@@ -281,11 +283,15 @@ def main(argv=None):
     except (ValueError, OSError) as e:
         print("[picture_judge] %s\n[picture_judge] VERDICT=BAD_CALL exit=2" % e, file=sys.stderr)
         return 2
-    if a.out:
-        Path(a.out).write_text(text + "\n", encoding="utf-8")
-    print(text)
+    print(text)             # before --out: an answer already paid for is never lost to a file that cannot be written
     if text.passed_over:
         print("[picture_judge] %s" % text.passed_over, file=sys.stderr)
+    if a.out:
+        try:
+            Path(a.out).write_text(text + "\n", encoding="utf-8")
+        except OSError as e:
+            print("[picture_judge] --out not written: %s\n[picture_judge] VERDICT=OUT_NOT_WRITTEN exit=2" % e, file=sys.stderr)
+            return 2
     print("[picture_judge] VERDICT=ANSWERED by %s model %s in %.0fs exit=0" % (text.provider, text.model, text.seconds),
           file=sys.stderr)
     return 0

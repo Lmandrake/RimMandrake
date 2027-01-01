@@ -217,6 +217,20 @@ def t_no_judge_is_no_verdict():
 
 
 
+def t_an_unwritable_out_keeps_the_answer():
+    out, std, err = TMP / "no-such-dir" / "answer.md", io.StringIO(), io.StringIO()
+    rc = None
+    with mock.patch.object(PJ, "ask", return_value=good), contextlib.redirect_stdout(std), contextlib.redirect_stderr(err):
+        try:
+            rc = PJ.main(["q", "-i", str(A), "--out", str(out)])
+        except OSError as e:
+            rc = repr(e)
+    check("an --out that cannot be written: the answer is still printed, the exit is 2 and the last line says so",
+          rc == 2 and std.getvalue() == good + "\n" and err.getvalue().splitlines()[-1:] ==
+          ["[picture_judge] VERDICT=OUT_NOT_WRITTEN exit=2"], (rc, std.getvalue(), err.getvalue()))
+
+
+
 def t_a_missing_picture_asks_nobody():
     for bad in ([TMP / "absent.png"], [Path(__file__)]):
         try:
@@ -264,6 +278,11 @@ def t_pictures_in_order():
     a = PJ.ask_claude("which?", [A, B], name="n", model="opus", runner=claude)
     check("pictures-in-order: Claude's room holds the same files, with the Read tool only", a == "KEEP" and a.model == "claude-x"
           and seen["files"] == ["01_a_b.png", "02_b.webp"] and seen["argv"][seen["argv"].index("--allowed-tools") + 1] == "Read", seen)
+    # --allowed-tools only pre-approves, and the skip flag approves the rest: --tools is what takes the others away
+    argv = seen["argv"]
+    has = argv[argv.index("--tools") + 1:] if "--tools" in argv else []
+    check("pictures-in-order: Claude has no tool but Read, and no MCP server",
+          has[:1] == ["Read"] and all(x.startswith("--") for x in has[1:2]) and "--strict-mcp-config" in argv, argv)
 
 
 
@@ -337,6 +356,7 @@ def main():
                  t_claude_when_no_room,
                  t_claude_when_gemini_fails,
                  t_no_judge_is_no_verdict,
+                 t_an_unwritable_out_keeps_the_answer,
                  t_a_missing_picture_asks_nobody,
                  t_claude_leaves_no_session_folder,
                  t_pictures_in_order,
