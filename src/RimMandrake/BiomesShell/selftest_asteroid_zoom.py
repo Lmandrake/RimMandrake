@@ -24,7 +24,7 @@ from rmpaths import rm_str  # noqa: E402
 from prove_asteroid_zoom_live import LARGE, SEEN  # noqa: E402
 from selftest_world_settlements import CSPROJ, bare, read  # noqa: E402
 
-KERNEL, ZOOM, ROCKS, TOWNS, FRAG = "RM_WorldZoomKernel.cs", "RM_WorldZoom.cs", "RM_WorldAsteroids.cs", "RM_WorldSettlements.cs", "RM_WorldAsteroid.frag.glsl"
+KERNEL, ZOOM, ROCKS, TOWNS, FRAG, PROVE = "RM_WorldZoomKernel.cs", "RM_WorldZoom.cs", "RM_WorldAsteroids.cs", "RM_WorldSettlements.cs", "RM_WorldAsteroid.frag.glsl", "prove_asteroid_zoom_live.py"
 SHADER = os.path.join(os.path.dirname(HERE), "TerminalBiomes", "1.7", "Shaders", FRAG)
 NARROW = 0.54                                                       # the narrowest view of the ten shapes of the sheet, as a share of the way to the farthest point
 ORBIT, HIGH = 130.0, 1080.0
@@ -75,7 +75,7 @@ for lon_, lat_ in ((90, 0), (88, 25), (-90, -50), (120, 60), (5, 3)):
 
 
 def run(f, dotnet, where):
-    q = ["space %r" % (h - ORBIT) for h in STEPS] + ["hold %r %r %r %r %r %r %r %r %r" % ((x / FOCAL, y / FOCAL, float(h), ORBIT) + p + (pitch, math.radians(85))) for p, (x, y), h, pitch in HOLDS]
+    q = ["space %r" % (h - ORBIT) for h in STEPS] + ["space %r" % (OPENS - ORBIT)] + ["hold %r %r %r %r %r %r %r %r %r" % ((x / FOCAL, y / FOCAL, float(h), ORBIT) + p + (pitch, math.radians(85))) for p, (x, y), h, pitch in HOLDS]
     for name, text in (("Zoom.cs", f[KERNEL]), ("Harness.cs", HARNESS), ("Zoom.csproj", CSPROJ), ("in.txt", "\n".join(q))):
         with open(os.path.join(where, name), "w", encoding="utf-8") as h:
             h.write(text)
@@ -87,7 +87,7 @@ def run(f, dotnet, where):
     say = [[float(x) for x in l.split()] for l in r.stdout.replace("\r", "").split("\n") if l.strip()]
     if len(say) != len(q):
         raise RuntimeError("the kernel gave %d answers to %d questions" % (len(say), len(q)))
-    return dict(steps=list(zip(STEPS, say)), holds=say[len(STEPS):])
+    return dict(steps=list(zip(STEPS, say)), opens=say[len(STEPS)], holds=say[len(STEPS) + 1:])
 
 
 def half(size, height):
@@ -113,7 +113,7 @@ def t_goes_only_after(k, f):
     band = [s for s in show if 0.003 < s < 0.999]
     if show[0] != 1 or show[-1] != 0 or not 1 <= len(band) <= 3:
         bad.append("it takes %d steps of the wheel to go" % len(band))
-    if any(s > 0 for h, (s, _) in k["steps"] if h <= OPENS):
+    if k["opens"][0] > 0 or any(s > 0 for h, (s, _) in k["steps"] if h <= OPENS):
         bad.append("a rock hides the ground where the game opens the planet")
     return bad
 
@@ -203,9 +203,97 @@ def t_no_hole_in_the_stone(f):
     return [] if way >= 2 else ["a ray along a ridge ends after %.2f of 2, and the light behind the rock shines through there" % way]
 
 
+def t_live_proof_handles_vanished_and_errors(f):
+    """prove_asteroid_zoom_live.py reports FAIL on a vanished rock or stagnant step instead of crashing, and restores clock, layer and mouse on GameSays."""
+    import contextlib, csv, io, types
+    from PIL import Image
+    root = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+    with open(os.path.join(root, "world", "world_orbit_tiles_sub5.csv"), encoding="utf-8") as fh:
+        tile = next(int(r["tile"]) for r in csv.DictReader(fh)
+                    if abs(math.cos(math.radians(float(r["long"]))) * math.cos(math.radians(float(r["lat"])))) < 0.2 and abs(float(r["lat"])) < 50)
+    ns = {"__file__": os.path.join(HERE, PROVE), "__name__": "prove_zoom_test"}
+    exec(compile(f[PROVE], ns["__file__"], "exec"), ns)
+    bad = []
+
+    def run_case(fail_wheel):
+        calls, state_ = [], {"height": 1000.0, "stalled": False}
+
+        class GameSays(Exception):
+            pass
+
+        class FakeGame:
+            def __init__(self, folder):
+                pass
+            def __enter__(self):
+                return self
+            def __exit__(self, *a):
+                return False
+            def look(self, *a, **kw):
+                pass
+            def picture(self, path):
+                Image.new("RGB", (16, 16)).save(path)
+            def call(self, endpoint, **kw):
+                if endpoint == "jawa/world_selection":
+                    return {"objects": []}
+                t, m, args = kw.get("type", ""), kw.get("method", ""), kw.get("args", "")
+                calls.append((t, m, args))
+                if t == "UnityEngine.Screen":
+                    return {"result": "1920" if m == "get_width" else "1080"}
+                if t.endswith("RM_WorldAsteroids"):
+                    if m == "Info":
+                        return {"result": "%d 0.0 0\n" % tile}
+                    if args.startswith("where|"):
+                        return {"result": "x=500 y=400 half=0 show=0 hidden=True"}
+                    if args.startswith("find|"):
+                        return {"result": "%d | -1 | -1" % tile}
+                    return {"result": "ok"}
+                if t.endswith("RM_WorldZoom"):
+                    if args == "wheel|-1":
+                        if fail_wheel:
+                            raise GameSays("wheel failed")
+                        if not state_["stalled"]:
+                            state_["stalled"] = True
+                        else:
+                            state_["height"] = 130.0
+                    elif args == "wheel|1":
+                        state_["height"] = 1000.0
+                    return {"result": "layer=Surface height=%.1f wanted=%.1f" % (state_["height"], state_["height"])}
+                return {"result": "ok"}
+
+        fake = types.SimpleNamespace(Game=FakeGame, GameSays=GameSays, use_game=lambda _: None)
+        old_mod, old_argv, old_sleep, old_run = sys.modules.get("game"), sys.argv, ns["time"].sleep, ns["subprocess"].run
+        try:
+            with tempfile.TemporaryDirectory() as td, contextlib.redirect_stdout(io.StringIO()):
+                sys.modules["game"] = fake
+                sys.argv = [PROVE, "--game", "Fake", "--pictures", td, "--only", "pointer"]
+                ns["time"].sleep = lambda _: None
+                ns["subprocess"].run = lambda *a, **kw: types.SimpleNamespace(stdout="1", returncode=0)
+                return ns["main"](), calls, None
+        except Exception as e:
+            return None, calls, "%s: %s" % (type(e).__name__, e)
+        finally:
+            if old_mod is None:
+                sys.modules.pop("game", None)
+            else:
+                sys.modules["game"] = old_mod
+            sys.argv, ns["time"].sleep, ns["subprocess"].run = old_argv, old_sleep, old_run
+
+    rc, calls, err = run_case(False)
+    if err or rc != 1:
+        bad.append("vanished pointer rock returned rc=%r err=%s (expected rc=1 FAIL, no crash)" % (rc, err))
+    rc2, calls2, err2 = run_case(True)
+    needed = [("RimMandrake.Biomes.RM_WorldZoom", "Switch", "layer|Surface"),
+              ("RimMandrake.Biomes.RM_WorldSeaLooks", "Switch", "clock|-1"),
+              ("UnityEngine.InputSystem.InputSystem", "QueueMouseMove", "-1,-1")]
+    if err2 or rc2 != 2 or calls2[-3:] != needed:
+        bad.append("GameSays during walk left game unrestored: rc=%r err=%s tail=%s" % (rc2, err2, calls2[-3:]))
+    return bad
+
+
 KERNEL_MUTANTS = (
     (t_grows_to_a_rock, KERNEL, "WholeTo = 52.0", "WholeTo = 85.0"),
     (t_goes_only_after, KERNEL, "SpaceGone = 30.0", "SpaceGone = 5.0"),
+    (t_goes_only_after, KERNEL, "SpaceGone = 30.0", "SpaceGone = 29.0"),
     (t_goes_only_after, KERNEL, "Smooth((depth - SpaceGone) / (WholeTo - SpaceGone));", "depth > WholeTo ? 1.0 : 0.0;"),
     (t_found_while_seen, KERNEL, "=> shown > SeenFrom;", "=> shown > 0.5;"),
     (t_stays_under_the_mouse, KERNEL, "(b - Math.Sqrt(d)) / a", "(b + Math.Sqrt(d)) / a"),
@@ -229,12 +317,17 @@ MUTANTS = (
     (t_no_hole_in_the_stone, FRAG, "i < 72;", "i < 48;"),
     (t_no_hole_in_the_stone, FRAG, "0.0016 * max", "0.0001 * max"),
     (t_the_wheel_holds_it, ZOOM, "|| Quaternion.Angle(__instance.sphereRotation, heldTurn) > 0.3f", ""),
+    (t_live_proof_handles_vanished_and_errors, PROVE, 'n["half"] > 0 and ', ""),
+    (t_live_proof_handles_vanished_and_errors, PROVE, "worst = max(off, key=lambda v: v[1]) if off else None", "worst = max(off, key=lambda v: v[1])"),
+    (t_live_proof_handles_vanished_and_errors, PROVE, "for i, s in enumerate(into[1:], 1) if s[\"show\"] <= 0.97 and max(q[\"half\"] for q in into[:i])", "for p, s in zip(into, into[1:]) if s[\"show\"] <= 0.97 and max(q[\"half\"] for q in into[:into.index(s)])"),
+    (t_live_proof_handles_vanished_and_errors, PROVE, "            finally:\n                for call in", "            except ZeroDivisionError:\n                for call in"),
 )
 
 
 def main():
     f = {n: read(os.path.join(SRC, n)) for n in (KERNEL, ZOOM, ROCKS, TOWNS)}
     f[FRAG] = read(SHADER)
+    f[PROVE] = read(os.path.join(HERE, PROVE))
     try:
         dotnet = winbuild.dotnet_exe()
     except SystemExit as e:
@@ -249,7 +342,7 @@ def main():
         return run(files, dotnet, where)
 
     on_kernel = (t_grows_to_a_rock, t_goes_only_after, t_found_while_seen, t_stays_under_the_mouse)
-    checks = (t_one_strength, t_the_ground_keeps_its_picks, t_stays_chosen, t_the_wheel_holds_it, t_clicked_on_its_stone, t_no_hole_in_the_stone)
+    checks = (t_one_strength, t_the_ground_keeps_its_picks, t_stays_chosen, t_the_wheel_holds_it, t_clicked_on_its_stone, t_no_hole_in_the_stone, t_live_proof_handles_vanished_and_errors)
     k = ask(f)
     bad = [(c.__name__, w) for c in on_kernel for w in c(k, f)] + [(c.__name__, w) for c in checks for w in c(f)]
     if not bad:

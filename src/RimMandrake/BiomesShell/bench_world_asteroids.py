@@ -245,12 +245,13 @@ def main():
     for f in ("lineup", "compile", "time", "check"): a.add_argument("--" + f, action="store_true")
     a.add_argument("--px", type=int, default=260); a.add_argument("--shader", default="RM_WorldAsteroid.frag.glsl")
     o = a.parse_args(); VIEWS.update({k: tuple(float(x) for x in v.split(",")) for k, v in (t.split("=") for t in o.at)}); o.views += [t.split("=")[0] for t in o.at]
+    shader = os.path.abspath(o.shader) if os.path.exists(o.shader) else o.shader
     if o.compile:
         import moderngl
-        program(moderngl.create_standalone_context(backend="egl", require=450), o.shader); print("the shader compiles"); return
+        program(moderngl.create_standalone_context(require=450, **({} if os.name == "nt" else {"backend": "egl"})), shader); print("the shader compiles"); return
     from PIL import Image
     import numpy as np
-    b = Bench(o.sheets, os.path.abspath(o.shader) if os.path.exists(o.shader) else o.shader)
+    b = Bench(o.sheets, shader)
     if o.check: print(json.dumps(b.check())); return
     if o.belt: b.belt(o.belt, o.pieces); b.veil = tuple(float(x) for x in o.veil.split(","))
     size = tuple(int(x) for x in o.size.split("x")); os.makedirs(o.out, exist_ok=True)

@@ -44,6 +44,7 @@ def load():
     f["rows"] = read(os.path.join(V17, "Defs", "WorldAsteroids", "RM_AsteroidLooks.xml"))
     f["def"] = read(os.path.join(V17, "Defs", "ShaderDefs", "RM_WorldAsteroid.xml"))
     f[LIVE] = read(os.path.join(HERE, LIVE))
+    f["bench"] = read(BENCH)
     return f
 
 
@@ -259,13 +260,70 @@ def t_octahedral_seams(python):
     return json.loads(r.stdout.strip().splitlines()[-1])
 
 
+def t_bench_compile(f):
+    """bench_world_asteroids.py --compile omits backend='egl' on Windows and resolves an existing relative --shader path."""
+    import contextlib, io, types
+    ns = {"__file__": BENCH, "__name__": "bench_compile_test"}
+    exec(compile(f["bench"], BENCH, "exec"), ns)
+    bad = []
+
+    def run_compile(argv, fake_nt=False, cwd=None):
+        got = {"ctx_kw": None, "frag": None}
+
+        class FakeCtx:
+            def program(self, vertex_shader, fragment_shader):
+                got["frag"] = fragment_shader
+                return object()
+
+        def make_ctx(**kw):
+            got["ctx_kw"] = kw
+            if fake_nt and "backend" in kw:
+                raise ValueError("backend %r not available on Windows" % kw["backend"])
+            return FakeCtx()
+
+        fake_gl = types.SimpleNamespace(create_standalone_context=make_ctx)
+        old_gl, old_argv, old_name, old_cwd = sys.modules.get("moderngl"), sys.argv, ns["os"].name, os.getcwd()
+        try:
+            sys.modules["moderngl"] = fake_gl
+            sys.argv = argv
+            if fake_nt:
+                ns["os"].name = "nt"
+            if cwd:
+                os.chdir(cwd)
+            with contextlib.redirect_stdout(io.StringIO()):
+                ns["main"]()
+            return got, None
+        except Exception as e:
+            return got, "%s: %s" % (type(e).__name__, e)
+        finally:
+            if old_gl is None:
+                sys.modules.pop("moderngl", None)
+            else:
+                sys.modules["moderngl"] = old_gl
+            sys.argv = old_argv
+            ns["os"].name = old_name
+            os.chdir(old_cwd)
+
+    got_nt, err_nt = run_compile([BENCH, "--compile"], fake_nt=True)
+    if err_nt or (got_nt["ctx_kw"] or {}).get("backend") == "egl":
+        bad.append("--compile on Windows passed egl or failed: kw=%r err=%s" % (got_nt["ctx_kw"], err_nt))
+    with tempfile.TemporaryDirectory() as td:
+        rel = "local_copy.frag.glsl"
+        with open(os.path.join(td, rel), "w", encoding="utf-8") as fh:
+            fh.write("// sentinel_relative_shader\n")
+        got_rel, err_rel = run_compile([BENCH, "--compile", "--shader", rel], cwd=td)
+        if err_rel or "sentinel_relative_shader" not in (got_rel["frag"] or ""):
+            bad.append("--compile with relative --shader failed: err=%s" % err_rel)
+    return bad
+
+
 def t_dll_built_from_source():
     rows = [l.split() for l in read(DLL + ".srchash").splitlines() if l.strip()]
     with open(DLL, "rb") as fh:
         if [r[2] for r in rows if r[:2] == ["#", "dll:"]] != [hashlib.sha256(fh.read()).hexdigest()]:
             return ["the committed DLL is not the one its .srchash stamped"]
     have, bad = {os.path.basename(r[1]): r[0] for r in rows if r[0] != "#"}, []
-    for n in (CODE, MOD, LOOK, LINE, FX):
+    for n in (CODE, MOD, LOOK, LINE, FX, "RM_WorldZoom.cs", "RM_WorldZoomKernel.cs"):
         with open(os.path.join(SRC, n), "rb") as fh:
             if have.get(n) != hashlib.sha256(fh.read()).hexdigest():
                 bad.append("the DLL was not built from this %s: run winbuild.py" % n)
@@ -397,13 +455,15 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_the_sheets_ship, CODE, 'Sheet("Shape")', 'Sheet("Shapes")'),
     (t_the_sheets_ship, CODE, "linear: true", "linear: false"),
     (t_live_proof_restores_belt, LIVE, 'ask(BELT, "Switch", "on", "true")', ""),
+    (t_bench_compile, "bench", 'require=450, **({} if os.name == "nt" else {"backend": "egl"})', 'backend="egl", require=450'),
+    (t_bench_compile, "bench", ')), shader); print("the shader compiles")', ')), o.shader); print("the shader compiles")'),
 )
 
 
 def main():
     f = load()
     checks = (t_the_game_keeps_its_own, t_ships_on_and_switches, t_the_line_stands_still, t_the_same_rock_after_a_load, t_one_set_of_numbers, t_a_row_is_whole,
-              t_drawn_in_its_place, t_comes_with_the_height, t_none_over_the_ground, t_the_sheets_ship, t_live_proof_restores_belt)
+              t_drawn_in_its_place, t_comes_with_the_height, t_none_over_the_ground, t_the_sheets_ship, t_live_proof_restores_belt, t_bench_compile)
     bad = [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
     if not bad:
         for check, name, old, new in MUTANTS:
