@@ -573,6 +573,9 @@ namespace RimMandrake.Graffiti
 
         private static ConditionalWeakTable<Pawn, Dictionary<int, Texture2D>> Portraits = new ConditionalWeakTable<Pawn, Dictionary<int, Texture2D>>();
 
+        /// <summary>Does the cache hold a painted head of this pawn? (RM_GraffitiFixProof A-F10 reads it; the table has no count.)</summary>
+        internal static bool HoldsPortraitOf(Pawn pawn) => pawn != null && Portraits.TryGetValue(pawn, out _);
+
         /// <summary>Fix pass A-F10: a new or loaded game starts with no painted heads.</summary>
         internal static void ClearPortraits()
         {

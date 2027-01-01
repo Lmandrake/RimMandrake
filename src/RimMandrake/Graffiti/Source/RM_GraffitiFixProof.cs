@@ -151,10 +151,10 @@ namespace RimMandrake.Graffiti
             Run("A-F10", () =>
             {
                 WallPlane.PaintedPortrait(a, 0);
-                var cache = (System.Collections.IDictionary)GetS(typeof(WallPlane), "Portraits");
-                int before = cache.Count;
+                bool before = WallPlane.HoldsPortraitOf(a);
                 AccessTools.Method(typeof(GraffitiSocial), "ResetForGame").Invoke(null, null);
-                return Line("A-F10", cache.Count == 0, "painted heads cached " + before + " -> after a new game's reset " + cache.Count);
+                bool after = WallPlane.HoldsPortraitOf(a);
+                return Line("A-F10", before && !after, "painted head cached " + before + " -> after a new game's reset " + after);
             });
 
             Run("A-F11", () =>
