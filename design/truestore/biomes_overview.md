@@ -43,6 +43,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - A huge plant keeps its room: "Huge Things "reserves" the space around a plant to prevent a sea of massive things one square each nested together" (2026-12-29). Nothing grows in its trunk, only low growth stands under its crown, and two huge plants stand apart by the width of their crowns. Every plant of ours drawn 3 cells wide or wider is signed up for it. A biome may set its own distance: the jungle of the Greentide stays dense. [SAID:2905]
 - DELEGATED (2026-12-30, for his words that near the terminator "the sun isn't strong enough to power" the high-energy jungles and forests): the Greentide, the Fever Wood and the Webwork stand on no ground more than 60 degrees from the point under the sun. The Contagion is not bound by this; heat and cloud bind it. [SAID:3113]
 - The sound of a biome is a score of many parts, never one loop: "a rich symphony of calls, wind, rattles, etc. unique to that place" that must "tell you a lot about a place". A biome is never "just a slightly windy sound" (2026-12-31). [SAID:3536]
+- PROPOSED (the build of 2026-12-31): each sound of a biome comes from a real thing on the map (an animal, the wind, a liquid), and the acoustics of the biome change it by distance: "separate source from acoustics. Let the sources speak for themselves, let the acoustics modify those sources appropriately." Only things that nobody can see are added by hand. [SAID:3673]
 
 ## The four poisoned places, and what divides them
 

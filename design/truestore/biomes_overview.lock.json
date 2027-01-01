@@ -538,6 +538,17 @@
    }
   },
   {
+   "statement": "PROPOSED (the build of 2026-12-31): each sound of a biome comes from a real thing on the map (an animal, the wind, a liquid), and the acoustics of the biome change it by distance: \"separate source from acoustics. Let the sources speak for themselves, let the acoustics modify those sources appropriately.\" Only things that nobody can see are added by hand. [SAID:3673]",
+   "sources": {
+    "SAID:3673": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-31T23:10:13Z\", \"eid\": \"S20261231T231013Z-3e2a\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261231T231013Z-3e2a\", \"session\": \"158fc1e2-be66-40f5-86fa-595a25005f0c\", \"source\": \"typed\", \"words\": \"I think for soundscapes per biome, it should be a function of the real wind, but the sound of that wind should be unique to the Biome: that's where you get the echoing of the trees, the shifting of sand, the raw ripping around bare rock, or the flapping of cloth in a settlement. The beasts make their sounds, but how they sound when they're far away vs. close again is unique to the biome's acoustics. That's it: separate source from acoustics. Let the sources speak for themselves, let the acoustics modify those sources appropriately. OF course there will be some layer of sound we DO manually add, we're not simulating everything, but it should make it much easier. The proximity to water produces water sounds, but again they may be unique to the liquids of that biome, etc.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "**The Wastes: drying.** Water flows in, never leaves and evaporates. What stays is salt, plain, exotic, heavy and radioactive. All heavy metals and all radiation of the land belong here, and so does the rad-storm. [RULINGS:160-162]",
    "sources": {
     "RULINGS:160-162": {
