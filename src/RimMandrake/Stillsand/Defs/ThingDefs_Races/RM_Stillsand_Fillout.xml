@@ -87,7 +87,7 @@
     </comps>
     <modExtensions>
       <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
-        <meanSeconds>110</meanSeconds>
+        <meanSeconds>75</meanSeconds>
         <answerSeconds>4~9</answerSeconds>
         <answerReach>200</answerReach>
         <carry>4</carry>
@@ -367,7 +367,7 @@
     </tradeTags>
     <modExtensions>
       <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
-        <meanSeconds>100</meanSeconds>
+        <meanSeconds>75</meanSeconds>
         <answerChance>0.2</answerChance>
         <answerSeconds>4~9</answerSeconds>
         <answerReach>200</answerReach>

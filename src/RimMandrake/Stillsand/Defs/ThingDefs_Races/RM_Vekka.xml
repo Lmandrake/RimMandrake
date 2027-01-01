@@ -142,7 +142,7 @@
          take funnel + letter). The kit adds its own comp; this extension is the whole wiring. -->
     <modExtensions>
       <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
-        <meanSeconds>90</meanSeconds>
+        <meanSeconds>60</meanSeconds>
         <answerChance>0.5</answerChance>
         <carry>1.6</carry>
       </li>

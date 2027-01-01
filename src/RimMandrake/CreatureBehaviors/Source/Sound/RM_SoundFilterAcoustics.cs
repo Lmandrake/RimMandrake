@@ -26,7 +26,7 @@ namespace RimMandrake.CreatureBehaviors
             public SoundDef def;
             public AudioLowPassFilter tones;
             public AudioReverbFilter ring;
-            public float ownTones, ownNear, ownFar;
+            public float ownTones;
         }
 
         private static readonly List<Lasting> lasting = new List<Lasting>();
@@ -75,7 +75,7 @@ namespace RimMandrake.CreatureBehaviors
 
         internal static void SetUp(RM_SoundFilterAcoustics f, AudioSource source)
         {
-            if (!f.sub.onCamera && source.rolloffMode != AudioRolloffMode.Linear) source.rolloffMode = AudioRolloffMode.Linear;   // a pooled source: undo our last use of it
+            if (!f.sub.onCamera) source.rolloffMode = AudioRolloffMode.Linear;   // a pooled source: undo our last use of it (the engine lets nobody read it)
             if (Current.ProgramState != ProgramState.Playing || WorldRendererUtility.WorldSelected) return;
             RM_BiomeSoundExtension place = RM_BiomeSoundExtension.Of(Find.CurrentMap);
             if (place == null) return;
@@ -86,7 +86,7 @@ namespace RimMandrake.CreatureBehaviors
             if (!voice && !(On && RM_CreatureBehaviorsSettings.biomeAcousticsAllSounds)) return;
             float outside = OutsideBy(source.transform.position);
             RM_SoundForm form = FormAt(place, outside, voice ? carry : 1f);
-            if (voice) Carry(source, form.gain);
+            float near = voice ? Carry(source, form.gain) : f.sub.distRange.min;
             if (form.far)
             {
                 SetTones(source, form.lowPass);
@@ -100,7 +100,7 @@ namespace RimMandrake.CreatureBehaviors
                 if (form.ring > 0.03f) SetRing(source, form.ring, place.acoustics);
             }
             if (voiceCarry > 0f) { lastSource = source; lastForm = form; }
-            RM_BiomeSoundLog.Sound(f.def, source, outside, form, voice);
+            RM_BiomeSoundLog.Sound(f.def, source, near, outside, form, voice);
         }
 
         // ---- loops ----
@@ -110,7 +110,7 @@ namespace RimMandrake.CreatureBehaviors
             AudioLowPassFilter tones = source.gameObject.GetComponent<AudioLowPassFilter>();
             float own = tones != null && tones.enabled ? tones.cutoffFrequency : RM_BiomeSoundKernel.AllTones;
             if (tones == null) { tones = source.gameObject.AddComponent<AudioLowPassFilter>(); tones.cutoffFrequency = own; }
-            Lasting l = new Lasting { source = source, def = f.def, tones = tones, ownTones = own, ownNear = source.minDistance, ownFar = source.maxDistance };
+            Lasting l = new Lasting { source = source, def = f.def, tones = tones, ownTones = own };
             if (!f.sub.onCamera && place.CarryOf(f.def) > 0f && place.acoustics.ring > 0f && source.gameObject.GetComponent<AudioReverbFilter>() == null)
                 l.ring = SetRing(source, 0.001f, place.acoustics);
             lasting.Add(l);
@@ -151,11 +151,13 @@ namespace RimMandrake.CreatureBehaviors
         // ---- one voice ----
 
         /// <summary>Gives the voice this loudness here; from now on it follows the camera by the engine's own distance rule.</summary>
-        private static void Carry(AudioSource source, float gain)
+        private static float Carry(AudioSource source, float gain)
         {
             source.rolloffMode = AudioRolloffMode.Logarithmic;
-            source.minDistance = RM_BiomeSoundKernel.NearFieldFor(gain, Vector3.Distance(source.transform.position, Find.Camera.transform.position));
+            float near = RM_BiomeSoundKernel.NearFieldFor(gain, Vector3.Distance(source.transform.position, Find.Camera.transform.position));
+            source.minDistance = near;
             source.maxDistance = 10000f;
+            return near;
         }
 
         private static T On1<T>(AudioSource source) where T : Behaviour

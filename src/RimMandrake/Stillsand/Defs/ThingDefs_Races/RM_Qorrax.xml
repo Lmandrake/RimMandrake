@@ -350,7 +350,7 @@
          extension; the duumma is never hidden (RM_SandBuriedGraphicExtension shows its still dome). -->
     <modExtensions>
       <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
-        <meanSeconds>85</meanSeconds>
+        <meanSeconds>60</meanSeconds>
         <answerChance>0.3</answerChance>
       </li>
       <li Class="RimMandrake.CreatureBehaviors.RM_SandSwimExtension">

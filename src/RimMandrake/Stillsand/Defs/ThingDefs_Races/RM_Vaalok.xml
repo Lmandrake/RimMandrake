@@ -100,7 +100,7 @@
     </tradeTags>
     <modExtensions>
       <li Class="RimMandrake.CreatureBehaviors.RM_VoiceExtension">
-        <meanSeconds>90</meanSeconds>
+        <meanSeconds>60</meanSeconds>
         <carry>2.5</carry>
       </li>
     </modExtensions>

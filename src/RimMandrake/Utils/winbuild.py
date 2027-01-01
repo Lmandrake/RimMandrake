@@ -576,6 +576,19 @@ def staged_win(record, repo_path):
     return win(os.path.join(record["stage"], os.path.relpath(os.path.realpath(repo_path), ROOT)))
 
 
+def missing_engine_members(dlls):
+    """One line for each member of Unity that these DLLs call and the engine of RimWorld 1.7 does not hold: such a call throws at its
+    first use in the game, after a clean load (lint_engine_members.py). [] also where the engine or dnfile is not on this machine."""
+    import lint_engine_members as L
+    try:
+        members, bases = L.engine_members(L.ENGINE)
+    except (ImportError, OSError) as e:
+        print("engine members: UNMEASURED (%s)" % e, file=sys.stderr)
+        return []
+    return ["NOT IN THE GAME'S ENGINE: %s calls %s.%s. Use another call, then build again." % (os.path.basename(d), t, m)
+            for d in dlls for t, m, n in L.missing(d, members, bases) if (os.path.basename(d), t, m) not in L.ASKED_ON_PURPOSE]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -606,6 +619,10 @@ def main(argv=None):
         if rel.endswith(".dll"):
             print("BUILT %s (source %s%s)" % (rel, rec["source_sha"][:12],
                                               "+dirty" if rec["dirty"] else ""))
+    missing = missing_engine_members([os.path.join(ROOT, rel) for rel in rec["outputs"] if rel.endswith(".dll")])
+    if missing:
+        print("\n".join(missing), file=sys.stderr)
+        return 4
     try:  # telemetry `build` event (TELEMETRY_BUILD_EVERY_TICK_ACCOUNTED); never fails the build
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "telemetry"))
         from telemetry_emit import emit_change

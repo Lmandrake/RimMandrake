@@ -108,6 +108,7 @@ namespace RimMandrake.CreatureBehaviors
             }
             costMs += (Stopwatch.GetTimestamp() - start) * 1000.0 / Stopwatch.Frequency;
             costFrames++;
+            if (RM_BiomeSoundLog.on) RM_BiomeSoundLog.Listen();
         }
 
         public override void MapRemoved()
@@ -132,11 +133,12 @@ namespace RimMandrake.CreatureBehaviors
             if (now >= nextKinds) { nextKinds = now + KindsEvery; WhoIsHere(now); }
             if (hushed)
             {
-                if (!wasHushed) LastCry();
+                if (!wasHushed) { LastCry(); RM_BiomeSoundLog.Note("hush", ""); }
                 wasHushed = true;
                 answers.Clear();
                 return;
             }
+            if (wasHushed) RM_BiomeSoundLog.Note("hush-over", "");
             wasHushed = false;
             Alarms(now);
             for (int i = answers.Count - 1; i >= 0; i--)
@@ -330,9 +332,7 @@ namespace RimMandrake.CreatureBehaviors
                 RM_GroundVoice v = g.voice;
                 bool on = v.wind ? RM_CreatureBehaviorsSettings.biomeWindEnabled : RM_CreatureBehaviorsSettings.biomeLiquidsEnabled;
                 float byWind = v.wind ? Mathf.Max(0f, v.byWind.Evaluate(wind)) * (1f - Mathf.Clamp01(shelter)) : 1f;
-                g.nearness = 0f;
-                g.tones = RM_BiomeSoundKernel.AllTones;
-                if (!on || byWind <= 0f) { g.want = 0f; continue; }
+                if (!on || byWind <= 0f) { g.want = g.nearness = 0f; g.tones = RM_BiomeSoundKernel.AllTones; continue; }
                 if (v.Everywhere) g.nearness = 1f; else Survey(g, c);
                 g.want = byWind * g.nearness * v.volume * (v.wind ? RM_CreatureBehaviorsSettings.biomeWindVolume : RM_CreatureBehaviorsSettings.biomeLiquidsVolume);
                 if (v.Loop) RM_BiomeSoundLog.Loop(v.sound, g.loudness, wind, g.nearness, g.tones);
@@ -343,11 +343,13 @@ namespace RimMandrake.CreatureBehaviors
         {
             RM_GroundVoice v = g.voice;
             RM_GroundCount count = new RM_GroundCount(v.reach);
-            int reach = Mathf.CeilToInt(v.reach), shiftX = random.Next(LookEvery), shiftZ = random.Next(LookEvery);
+            int reach = Mathf.CeilToInt(v.reach);
             float nearest = float.MaxValue, weight = 0f;
-            for (int dx = -reach + shiftX; dx <= reach; dx += LookEvery)
-                for (int dz = -reach + shiftZ; dz <= reach; dz += LookEvery)
+            for (int blockX = -reach; blockX <= reach; blockX += LookEvery)
+                for (int blockZ = -reach; blockZ <= reach; blockZ += LookEvery)
                 {
+                    // one cell of each block, another one each time: a fixed step would miss every wall of a house, or meet them all
+                    int dx = blockX + random.Next(LookEvery), dz = blockZ + random.Next(LookEvery);
                     float d2 = dx * dx + dz * dz;
                     if (d2 >= v.reach * v.reach) continue;
                     IntVec3 at = new IntVec3(c.x + dx, 0, c.z + dz);
@@ -361,11 +363,11 @@ namespace RimMandrake.CreatureBehaviors
                     weight += w;
                     if (random.NextDouble() * weight < w) g.cell = at;
                 }
-            if (nearest == float.MaxValue) return;
-            // of the wind: how much of what it meets is this; of a liquid: how near it is
-            g.nearness = v.wind ? Mathf.Sqrt(count.Share) : count.Nearness;
+            // of the wind: how much of what it meets is this; of a liquid: how near it is. The mean of some looks, as each sees a part.
+            g.nearness = Mathf.Lerp(g.nearness, v.wind ? Mathf.Sqrt(count.Share) : count.Nearness, 0.35f);
+            if (nearest == float.MaxValue) { if (g.nearness < 0.02f) g.nearness = 0f; return; }
             float outside = Mathf.Max(0f, nearest - 0.5f * Mathf.Min(Find.CameraDriver.CurrentViewRect.Width, Find.CameraDriver.CurrentViewRect.Height));
-            g.tones = RM_Acoustics.FormAt(place, outside, 1f).lowPass;
+            g.tones = Mathf.Lerp(g.tones, RM_Acoustics.FormAt(place, outside, 1f).lowPass, 0.5f);
         }
 
         private bool Is(RM_GroundVoice v, IntVec3 c)
@@ -461,7 +463,7 @@ namespace RimMandrake.CreatureBehaviors
                     + ",\"nearness\":" + x.nearness.ToString("0.###") + ",\"tones\":" + x.tones.ToString("0") + ",\"playing\":" + (x.loop != null && !x.loop.Ended ? "true" : "false") + "}";
             int beasts = 0, can = 0;
             foreach (Kind k in h.kindList) foreach (Pawn p in k.beasts) { beasts++; if (MayCall(p)) can++; }
-            return "{\"place\":true,\"biome\":\"" + h.map.Biome.defName + "\",\"wind\":" + h.map.windManager.WindSpeed.ToString("0.###") + ",\"hushed\":" + (h.Hushed ? "true" : "false")
+            return "{\"place\":true,\"biome\":\"" + h.map.Biome.defName + "\",\"wind\":" + h.map.windManager.WindSpeed.ToString("0.###") + ",\"hour\":" + (GenLocalDate.DayPercent(h.map) * 24f).ToString("0.##") + ",\"hushed\":" + (h.Hushed ? "true" : "false")
                 + ",\"calls\":" + h.calls + ",\"farCalls\":" + h.farCalls + ",\"alarms\":" + h.alarms + ",\"answers\":" + h.answersGiven + ",\"stoppedDead\":" + h.stoppedDead
                 + ",\"kinds\":" + h.kindList.Count + ",\"beasts\":" + beasts + ",\"mayCall\":" + can + ",\"msPerFrame\":" + (h.costFrames == 0 ? 0 : h.costMs / h.costFrames).ToString("0.#####")
                 + ",\"frames\":" + h.costFrames + ",\"filters\":" + RM_Acoustics.filtersAdded + ",\"padded\":" + RM_Acoustics.paddedClips + ",\"unreadable\":" + RM_Acoustics.unreadableClips

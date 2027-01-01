@@ -27,7 +27,7 @@
             <clipPath>Ambience/Jungle Ambience Night B</clipPath>
           </li>
         </grains>
-        <volumeRange>20~20</volumeRange>
+        <volumeRange>13~13</volumeRange>
         <pitchRange>1~1</pitchRange>
         <sustainAttack>4</sustainAttack>
         <sustainRelease>4</sustainRelease>
