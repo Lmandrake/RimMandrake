@@ -6,6 +6,7 @@
 The pictures of `shoot.py --page` stand at one picture pixel for one screen pixel, also on a screen that Windows enlarges. He clicks each
 thing that he sees, then asks for all the answers at the end; the end gives what he found at each size beside what the judges found.
 """
+import argparse
 import base64
 import json
 import sys
@@ -88,5 +89,9 @@ document.getElementById('go').onclick=e=>{e.target.disabled=true;D.forEach(answe
 </script></html>"""
 
 if __name__ == "__main__":
-    Path(sys.argv[3]).write_text(build(Path(sys.argv[1]), Path(sys.argv[2])), encoding="utf-8")
-    print(sys.argv[3])
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    for name in ("page_scenes", "scenes", "out"):
+        ap.add_argument(name, type=Path)
+    o = ap.parse_args()
+    o.out.write_text(build(o.page_scenes, o.scenes), encoding="utf-8")
+    print(o.out)

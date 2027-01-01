@@ -7,8 +7,8 @@ It writes <Mods>/RM_ItemSizeTest and ships nowhere. The longest visible side of 
 drawSize IS the longest visible side of the item in squares. 1 foot = 0.2003 square: a person is drawn 1.15 squares for 1.75 m.
 Page: design/RimMandrake/item_true_size_rule.md.
 """
+import argparse
 import shutil
-import sys
 from pathlib import Path
 
 from PIL import Image
@@ -67,4 +67,6 @@ def write(mods: Path) -> Path:
 
 
 if __name__ == "__main__":
-    print(write(Path(sys.argv[1])))
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("mods", type=Path, help="the Mods folder of the game that the test mod is written into")
+    print(write(ap.parse_args().mods))
