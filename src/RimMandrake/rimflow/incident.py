@@ -606,12 +606,14 @@ def item_acted(events, items, since):
 REPAIRED = ("close", "implemented")     # a drop or supersede is not a repair: the incident waits on its readings
 
 
-def repaired(events, items, since):
+def repaired(events, items, since, last_red=None):
     """Every named item closed (close / implemented) at or after iso `since` -> {item: event ts}, else None.
-    OPSWATCH_BUILD_ALARMS_KEYED_BY_CAUSE: an incident row closes with its repair."""
+    OPSWATCH_BUILD_ALARMS_KEYED_BY_CAUSE: an incident row closes with its repair. `last_red`: {item: iso time of its last
+    signal}. An event metric has no reading that says it is bad now, so a close older than its item's last red is none."""
     done = {}
     for e in events or ():
-        if e.get("id") in items and e.get("event") in REPAIRED and str(e.get("ts") or "") >= since:
+        if e.get("id") in items and e.get("event") in REPAIRED and str(e.get("ts") or "") >= max(
+                since, (last_red or {}).get(e["id"], "")):
             done.setdefault(e["id"], e.get("ts"))
     return done if items and set(items) <= set(done) else None
 
@@ -679,6 +681,10 @@ def step(table, rows, status, now, cursor=0, events=None, standing=None, handoff
         kind = r.get("metric") or r.get("kind")
         if i >= cursor and kind:
             fired[kind] = {"class": r.get("class"), "item": r.get("item"), "ack": None, "event": True}
+    last_red = {}
+    for _, r in signals:
+        if r.get("item"):
+            last_red[r["item"]] = max(last_red.get(r["item"], ""), str(r.get("told_at") or ""))
     groups = {}
     for metric, b in sorted(dict(bad, **fired).items()):
         rt = route_of(table, metric) or {"route": "role", "reader": "Operations", "cause": "unrouted"}
@@ -775,7 +781,7 @@ def step(table, rows, status, now, cursor=0, events=None, standing=None, handoff
                      recover_by_t=now + pol["recover_min"] * 60, recover_by=iso(now + pol["recover_min"] * 60))
         if inc["items"] and events is not None and not any(m in bad or m in fired for m in inc["metrics"]):
             # its repair item(s) closed and no metric reads bad now: closed with the repair, not after sustain_min
-            done = repaired(events(), inc["items"], inc["told_at"])
+            done = repaired(events(), inc["items"], inc["told_at"], last_red)
             if done:
                 emit("closed", inc, state="closed", closed_t=now, closed_by="repair", repaired=done)
                 continue
@@ -1135,14 +1141,16 @@ def write_line(iid, seat, line, path=None, now=None):
     return row
 
 
-def signal(sch, kind, why, now, path=None):
-    """A Dispatcher alarm that fired -> a signal row, unless the table contains it. -> True when written."""
+def signal(sch, kind, why, now, path=None, item=None):
+    """A Dispatcher alarm that fired -> a signal row, unless the table contains it. -> True when written. `item`: the
+    ticket that repairs it, whose claim acks the incident and whose close closes it."""
     if not (sch.get("incident") or {}).get("enabled"):
         return False
     table = load_table()
     rt = route_of(table, kind)
     if rt is None or rt["route"] != "program":
-        append([{"kind": kind, "metric": kind, "why": str(why), "told_at": iso(now), "class": (rt or {}).get("class")}], path)
+        row = {"kind": kind, "metric": kind, "why": str(why), "told_at": iso(now), "class": (rt or {}).get("class")}
+        append([dict(row, item=item) if item else row], path)
         return True
     return False
 

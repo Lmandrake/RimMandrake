@@ -1970,6 +1970,8 @@ def t_tip_check_shares_ledger_reads():
         ok(replays.call_count == 1 and ancestry.call_count == 1 and signal.call_count == 1 and cli.call_count == 1,
            "alarm shares the ticket record and stale decision while signaling and filing: %d %d" %
            (replays.call_count, ancestry.call_count))
+        ok(signal.call_args.kwargs.get("item") == TC.fix_item(names[0]),
+           "the incident names the fix ticket, so it closes with its repair: %s" % (signal.call_args,))
         replays.reset_mock()
         state = {"new_reds": dict.fromkeys(names, "red"), "alarmed": {t: TC.fix_item(t) for t in names}}
         starts = []
@@ -2001,7 +2003,7 @@ def t_tip_check_shares_ledger_reads():
                 state="done", closed_sha="closed", built_sha=None), "UNRELATED": unused})
 
         with mock.patch.object(M, "replay", side_effect=snapshot), \
-                mock.patch.object(INC, "signal", side_effect=lambda *a: retained.append(refs[-1]() is not None)):
+                mock.patch.object(INC, "signal", side_effect=lambda *a, **k: retained.append(refs[-1]() is not None)):
             TC.alarm(top, names[0], "red", None, tip="tip")
         print("MEASURE unrelated ledger item retained during incident signal: %s" % retained)
         ok(retained == [False], "one-item alarm releases unrequested ledger objects before external effects")
@@ -2249,7 +2251,7 @@ def t_tip_check_does_not_reopen_for_stale_tip():
             stack.enter_context(mock.patch.object(P, "kept_root", return_value=ROOT))
             stack.enter_context(mock.patch.object(P, "refresh_reds", return_value=refresh or {}))
             stack.enter_context(mock.patch.object(INC, "signal",
-                                                  side_effect=lambda cfg, subj, text, ts: signals.append((subj, text))))
+                                                  side_effect=lambda cfg, subj, text, ts, item=None: signals.append((subj, text))))
             stack.enter_context(mock.patch.object(M, "read", return_value=[]))
             stack.enter_context(mock.patch.object(M, "replay", return_value=fake_world))
             stack.enter_context(mock.patch.object(TC.subprocess, "run", side_effect=fake_subproc))

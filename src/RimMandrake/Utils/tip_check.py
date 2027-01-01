@@ -140,10 +140,10 @@ def ticket(top, test, text, say=print, tip=None, record=None, close_checked=Fals
 
 
 def alarm(top, test, why, revert, say=print, tip=None):
-    """incident.signal tip:red:<test>, then the one fix ticket (spawn, or a note on it when it exists). When `tip`
-    strictly predates the closing fix commit of that check's closed ticket (tip_check_does_not_reopen_for_stale_tip),
-    skip the incident and the reopen so a stale pinned pass never charges a landed fix a false death. -> why the alarm
-    could not be recorded, or None."""
+    """incident.signal tip:red:<test>, which names the one fix ticket, then that ticket (spawn, or a note on it when it
+    exists). When `tip` strictly predates the closing fix commit of that check's closed ticket
+    (tip_check_does_not_reopen_for_stale_tip), skip the incident and the reopen so a stale pinned pass never charges a
+    landed fix a false death. -> why the alarm could not be recorded, or None."""
     if os.environ.get("RM_UNDER_SELFTEST") or not P.holds_the_door(top) or P.kept_root(top) is None:
         return None
     item = fix_item(test)
@@ -159,7 +159,7 @@ def alarm(top, test, why, revert, say=print, tip=None):
     import incident
     text = "%s; offered revert: %s" % (why, revert or "none found (no commit of the range touches the check)")
     try:
-        incident.signal({"incident": {"enabled": True}}, "tip:red:" + test, text, time.time())
+        incident.signal({"incident": {"enabled": True}}, "tip:red:" + test, text, time.time(), item=item)
     except (OSError, RuntimeError, ValueError) as e:
         return "could not record the tip check incident for %s: %s" % (test, e)
     try:

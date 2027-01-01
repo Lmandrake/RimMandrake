@@ -64,6 +64,9 @@ plan with no trigger line). Each promise has a test of its name in `src/RimMandr
 - **an-event-metric-reads-its-signals.** A `tip:red:<test>` metric, and any metric the incident holds as an event, has
   no status point. A clause on it reads the number of its signal rows since `acked_t`, so no new signal is held, never
   "could not be read", and a new signal crosses `> 0`. A status point of the same name wins.
+- **an-event-incident-closes-with-its-repair.** A signal may name the ticket that repairs it (`signal(item=)`; the tip
+  check names its fix ticket). The incident carries every such ticket: a seat's claim of one acks it, and it closes on
+  the first tick after all of them closed. A close older than that ticket's last red signal is no repair.
 - **a-plan-with-no-trigger-keeps-its-model-revisit-and-is-asked-for-one.** An incident whose plan has no trigger line
   is graded by `revisit_news` as before (moved readings buy a run); its `revisited` and `revisit_quiet` rows carry
   `trigger_owed: true`, and the run's ring asks for a `--trigger` line.

@@ -363,6 +363,51 @@ def t_an_event_metric_reads_its_signals():
               and "could not be read" not in news, "%s: %s" % (name, want), got)
 
 
+def t_an_event_incident_closes_with_its_repair():
+    """21 tip_red incidents to 2027-01-01 opened with no item, so none closed with its repair: each stood 7 h of quiet and
+    climbed to a model run after its fix was proven (tip_red-20270101065824)."""
+    p = "an-event-incident-closes-with-its-repair"
+    path = os.path.join(TMP, "signal_item.jsonl")
+    sch = {"incident": {"enabled": True}}
+    a, b = "tip:red:src/x/selftest_a.py", "tip:red:src/x/selftest_b.py"
+
+    def act(iid, ev, t):
+        return {"id": iid, "event": ev, "seat": "BENCH", "ts": IN.iso(t)}
+
+    def tick(now, ledger, cursor):
+        res = IN.step(table(), IN.read_rows(path), status(now), now, cursor=cursor, events=lambda: ledger)
+        IN.append(res["rows"], path)
+        return res, len(IN.read_rows(path))
+
+    def closed(res):
+        return [x.get("closed_by") for x in res["rows"] if x["ev"] == "closed"]
+
+    try:
+        IN.signal(sch, a, "red", T0, path=path, item="FIX_A")
+        IN.signal(sch, b, "red", T0, path=path, item="FIX_B")
+    except TypeError as e:
+        check(p, False, "a signal names the ticket that repairs it", str(e))
+        return
+    res, cur = tick(T0 + M, [], 0)
+    opened = [x for x in res["rows"] if x["ev"] == "opened"]
+    check(p, len(opened) == 1 and opened[0]["items"] == ["FIX_A", "FIX_B"], "the incident names its repair items", opened)
+    led = [act("FIX_A", "claim", T0 + 2 * M)]
+    res, cur = tick(T0 + 3 * M, led, cur)
+    check(p, [(x["ack_by"], x["auto_ack"]) for x in res["rows"] if x["ev"] == "acked"] == [("BENCH", True)],
+          "the fixer's claim acks it", res["rows"])
+    led.append(act("FIX_A", "close", T0 + 10 * M))
+    res, cur = tick(T0 + 11 * M, led, cur)
+    check(p, not closed(res), "one of two repairs closes nothing", res["rows"])
+    IN.signal(sch, a, "red again", T0 + 20 * M, path=path, item="FIX_A")
+    res, cur = tick(T0 + 21 * M, led, cur)
+    led.append(act("FIX_B", "close", T0 + 30 * M))
+    res, cur = tick(T0 + 31 * M, led, cur)
+    check(p, not closed(res), "a close older than its item's last red is no repair", res["rows"])
+    led.append(act("FIX_A", "close", T0 + 40 * M))
+    res, cur = tick(T0 + 41 * M, led, cur)
+    check(p, closed(res) == ["repair"], "both repaired: closed on the next tick", res["rows"])
+
+
 def main():
     t_a_trigger_line_is_parsed_or_refused()
     t_a_held_trigger_writes_the_no_change_row_and_pushes_the_revisit()
@@ -374,8 +419,9 @@ def main():
     t_a_reading_made_before_the_ack_crosses_nothing()
     t_a_cleared_nightly_group_reads_zero()
     t_an_event_metric_reads_its_signals()
+    t_an_event_incident_closes_with_its_repair()
     t_an_acked_incident_buys_no_alarm_run()
-    n = 11
+    n = 12
     print("selftest_incident_clerk: %d of %d promises pass%s" % (n - len(FAILED), n,
                                                                  "" if not FAILED else " (FAIL: %s)" % ", ".join(sorted(FAILED))))
     return 1 if FAILED else 0
