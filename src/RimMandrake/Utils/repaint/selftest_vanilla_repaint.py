@@ -619,6 +619,22 @@ def t_an_expansion_that_is_absent_costs_nothing():
     check("a mod with no picture is not clean", M.faults(ROOM / "none", set())[0].startswith("COULD NOT LOOK"))
 
 
+
+def t_a_wait_of_the_caller_never_reaches_the_bridge():
+    """repaint_live.py gives its long calls `_timeout`. The bridge refuses a parameter that a tool does not declare
+    (UnknownParameterError), so with it in the call no map was ever made (2027-01-01, Steve2)."""
+    import io
+    sys.path.insert(0, str(V.HERE.parents[1] / "SouthDrawsFront"))
+    import stage_draw_order_live as S
+    g = S.Game("Steve2")
+    class P:                                        # a bridge client that answers each call
+        stdin, stdout = io.StringIO(), iter(['\x01{"success": true}\n'])
+        poll = staticmethod(lambda: None)
+    g.p = P
+    said = g.call("rimworld/start_debug_game_ready", _timeout=280, pauseIfNeeded=True)
+    sent = json.loads(P.stdin.getvalue())["args"]
+    check("the wait of the caller is not sent to the bridge", said == {"success": True} and sent == {"pauseIfNeeded": True}, str(sent))
+
 def t_a_picture_counts_once():
     sys.path.insert(0, str(V.HERE.parents[1] / "Repaint"))
     import repaint_live as R
@@ -837,6 +853,7 @@ def main() -> int:
         t_the_review_save_stands_at_noon()
         t_both_looks_have_one_ground_and_one_light()
         t_each_age_of_a_pawn_has_its_own_look()
+        t_a_wait_of_the_caller_never_reaches_the_bridge()
         no_test_is_forgotten()
     finally:
         shutil.rmtree(ROOM, ignore_errors=True)

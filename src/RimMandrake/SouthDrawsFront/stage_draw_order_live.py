@@ -82,6 +82,7 @@ class Game:
     def call(self, tool, **args):
         if self.p is None or self.p.poll() is not None:
             self._open()
+        args.pop("_timeout", None)      # the caller's own word for a long call: the client waits 300 s for each, and the bridge refuses a parameter it does not know
         self.p.stdin.write(json.dumps({"tool": tool, "args": args}) + "\n")
         self.p.stdin.flush()
         for line in self.p.stdout:
