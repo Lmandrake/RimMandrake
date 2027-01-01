@@ -2,7 +2,8 @@
 """Live proof of the settlements of the world map, and their pictures. Page: design/specs/2026-12-30-world-map-settlements/boundary.md.
 
   every-settlement-is-drawn    the mod says that it draws, and counts as many settlements as the bridge does.
-  the-game-finds-the-picture   for each settlement in view the game's own search under a mouse on our picture finds that settlement.
+  the-game-finds-the-picture   for each settlement in view the game's own search under a mouse on our picture finds that settlement, first or
+                               right behind an asteroid that stands before it (the next click goes on to it).
   seals-apart                  no two seals touch and none hangs over the rim. From afar one seal stands for its neighbours: only what is seen is asked.
   signs-beside-the-seals       no sign of a marked place lies on a seal.
   switch-gives-the-icons-back  off: another picture; on again: the first picture, with the clock held.
@@ -89,7 +90,7 @@ def main():
 
             def unselect():
                 try:
-                    g.call("jawa/world_selection", select=-1)
+                    g.call("jawa/world_selection", select=0)   # -1 only reads
                 except G.GameSays:
                     pass
 

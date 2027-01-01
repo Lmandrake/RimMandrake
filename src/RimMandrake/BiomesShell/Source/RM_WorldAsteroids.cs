@@ -42,7 +42,6 @@ namespace RimMandrake.Biomes
         // the planet has a radius of 100, the asteroids stand at 130
         public static float sizeSmall = 4.2f, sizeLarge = 6.4f;       // from the middle of a rock to its farthest point
         public static float leastPixels = 11.5f;                       // it is never drawn smaller than this, half its width, in points of the interface
-        public static float mostPixels = 20f;                         // from the ground, where an asteroid is only a faint mark: half its width
         public static float leastClick = 15f;                         // half the width of the place that the mouse finds: that of a small icon of the game
         public static float markDay = 0.10f, markNight = 0.95f;       // among the rubble of the belt the light of the night on each has the colour of its ore: seen from its day side, from its night side
         public static float turnSeconds = 420f;                       // one that has left the line turns once in this time
@@ -61,7 +60,7 @@ namespace RimMandrake.Biomes
             public Color stone, ore;
             public float shine, much;
             // for this camera
-            public float depth, half;                                 // half = half its width on the screen, in pixels
+            public float depth, half, seen, show;                     // half = from its middle to its farthest point, seen = half its width as it is turned now, in pixels; show = how strong it is, 0 to 1
         }
 
         static readonly Dictionary<WorldObject, Rock> rocks = new Dictionary<WorldObject, Rock>();
@@ -77,6 +76,7 @@ namespace RimMandrake.Biomes
         static float frameMs;
         static string state = "never drawn", sheets = "";
         static Texture2D shapeSheet, groundSheet;
+        static Vector3[][] outline = new Vector3[0][];                // points on the ground of each shape: how wide a rock is hangs on the side that it shows, 0.54 to 0.96 of its farthest point
 
         static readonly List<Vector3> V = new List<Vector3>();
         static readonly List<Color> C = new List<Color>();
@@ -88,7 +88,7 @@ namespace RimMandrake.Biomes
         /// <summary>An asteroid: the two of the game's generator and the one of the mining quest. A wreck, a platform or a satellite keeps its icon.</summary>
         static bool IsRock(WorldObject o) => (o is BasicAsteroidMapParent || o is ResourceAsteroidMapParent) && o.Tile.Valid && o.Tile.LayerDef.isSpace;
 
-        static bool Ours(WorldObject o) => On && IsRock(o);
+        internal static bool Ours(WorldObject o) => On && IsRock(o);
 
         // ---------------------------------------------------------------- patches
         public static void Patch(Harmony h)
@@ -126,7 +126,7 @@ namespace RimMandrake.Biomes
         static void IconRectPostfix(WorldObject o, float factor, ref Rect __result)
         {
             if (!Ours(o) || !rocks.TryGetValue(o, out Rock r) || r.half <= 0f) return;
-            float s = 2f * Mathf.Max(leastClick, r.half * 0.92f / Prefs.UIScale) * factor;
+            float s = 2f * Mathf.Max(leastClick, r.seen * 0.92f / Prefs.UIScale) * factor;
             __result = new Rect(__result.center.x - s / 2f, __result.center.y - s / 2f, s, s);
         }
 
@@ -135,7 +135,7 @@ namespace RimMandrake.Biomes
         {
             if (!Ours(obj) || !rocks.TryGetValue(obj, out Rock r) || r.half <= 0f) return true;
             Texture2D tex = SelectionDrawerUtility.SelectedTexGUI;
-            float s = Mathf.Max(35f, 2.05f * r.half / Prefs.UIScale);
+            float s = Mathf.Max(35f, 2.2f * r.seen / Prefs.UIScale);
             Vector2 mid = obj.ScreenPos();
             SelectionDrawerUtility.CalculateSelectionBracketPositionsUI(bracket, obj, new Rect(mid.x - s / 2f, mid.y - s / 2f, s, s),
                 WorldSelectionDrawer.SelectTimes, new Vector2(tex.width, tex.height) * 0.4f, 25f);
@@ -157,11 +157,53 @@ namespace RimMandrake.Biomes
             var t = new Texture2D(file.width, file.height, TextureFormat.RGBA32, mipChain: true, linear: true) { name = "RM_Asteroids_" + name };
             t.wrapMode = TextureWrapMode.Clamp;
             t.filterMode = FilterMode.Trilinear;
-            t.SetPixels32(file.GetPixels32());
+            Color32[] numbers = file.GetPixels32();
+            if (name == "Shape") outline = Outlines(numbers, t.width, t.height);
+            t.SetPixels32(numbers);
             t.Apply(updateMipmaps: true, makeNoLongerReadable: true);
             UnityEngine.Object.Destroy(file);
             sheets += " " + name + "=" + t.width + "x" + t.height + " with " + t.mipmapCount + " sizes";
             return t;
+        }
+
+        const int Cell = 512, Gutter = 8, Across = 5, Points = 160;     // the first three and Low: the same numbers as in bake_asteroids.py
+        const float Low = 0.15f;
+
+        /// <summary>Points on the ground of each shape of the sheet, spread evenly over all directions. The way from a direction to its place on the sheet is that of the shader (placeOf).</summary>
+        static Vector3[][] Outlines(Color32[] sheet, int wide, int high)
+        {
+            var all = new Vector3[Across * (high / Cell)][];
+            for (int k = 0; k < all.Length; k++)
+            {
+                all[k] = new Vector3[Points];
+                for (int i = 0; i < Points; i++)
+                {
+                    float z = 1f - (2f * i + 1f) / Points, flat = Mathf.Sqrt(1f - z * z), turn = i * 2.3999632f;
+                    var d = new Vector3(flat * Mathf.Cos(turn), flat * Mathf.Sin(turn), z);
+                    float sum = Mathf.Abs(d.x) + Mathf.Abs(d.y) + Mathf.Abs(d.z), px = d.x / sum, py = d.y / sum;
+                    if (d.z < 0f) (px, py) = ((1f - Mathf.Abs(py)) * (px >= 0f ? 1f : -1f), (1f - Mathf.Abs(px)) * (py >= 0f ? 1f : -1f));
+                    int x = k % Across * Cell + Gutter + (int)((px * 0.5f + 0.5f) * (Cell - 2 * Gutter)), y = k / Across * Cell + Gutter + (int)((py * 0.5f + 0.5f) * (Cell - 2 * Gutter));
+                    all[k][i] = d * Mathf.Lerp(Low, 1f, sheet[(high - 1 - y) * wide + x].a / 255f);         // the numbers begin with the lowest row of the picture, the shader with the highest
+                }
+            }
+            return all;
+        }
+
+        /// <summary>Half the width of a rock as it is seen, as a share of the way to its farthest point: the middle of how far it reaches to eight sides.</summary>
+        static float Wide(Rock r, Quaternion q, Vector3 right, Vector3 up)
+        {
+            if (r.shape >= outline.Length) return 0.75f;
+            Quaternion back = Quaternion.Inverse(q);
+            Vector3 a = back * right, b = back * up, c = (a + b) * 0.70710678f, d = (a - b) * 0.70710678f;
+            float a1 = 0f, a2 = 0f, b1 = 0f, b2 = 0f, c1 = 0f, c2 = 0f, d1 = 0f, d2 = 0f;
+            foreach (Vector3 p in outline[(int)r.shape])
+            {
+                float v = Vector3.Dot(p, a); if (v > a1) a1 = v; else if (v < a2) a2 = v;
+                v = Vector3.Dot(p, b); if (v > b1) b1 = v; else if (v < b2) b2 = v;
+                v = Vector3.Dot(p, c); if (v > c1) c1 = v; else if (v < c2) c2 = v;
+                v = Vector3.Dot(p, d); if (v > d1) d1 = v; else if (v < d2) d2 = v;
+            }
+            return (a1 - a2 + b1 - b2 + c1 - c2 + d1 - d2) / 8f;
         }
 
         /// <summary>Gives a material of the rock shader the two sheets. The belt of RM_WorldBelt.cs wears the same ones.</summary>
@@ -258,30 +300,32 @@ namespace RimMandrake.Biomes
             Vector3 sun = GenCelestial.CurSunPositionInWorldSpace().normalized;
             Dialog_WorldSearch search = Find.WindowStack.WindowOfType<Dialog_WorldSearch>();
             V.Clear(); C.Clear(); A.Clear(); B.Clear(); D.Clear(); E.Clear(); T.Clear();
-            // over the ground they are faint and small, as the game's icons are; they grow to whole just before the wheel changes to the orbit, so nothing jumps there
-            float orbital = RM_WorldZoom.Orbit(RM_WorldZoom.Height);
             foreach (Rock r in order)
             {
-                r.half = 0f;
-                float share = ExpandableWorldObjectsUtility.TransitionPct(r.o), near = r.o.Tile.Layer == PlanetLayer.Selected ? 1f : orbital;
-                float show = (share > 0f ? Mathf.Lerp(share, 1f, near) : 0f) * Mathf.InverseLerp(8f, 40f, r.depth);
+                r.half = r.seen = 0f;
+                // whichever layer is chosen, it is whole and grows until the camera is about to go through it (RM_WorldZoom), so nothing jumps where the wheel changes the layer
+                float share = ExpandableWorldObjectsUtility.TransitionPct(r.o), show = Mathf.Min(share, (float)RM_WorldZoomKernel.Space(r.depth));
                 Color halo = Halo(r.o, targeter, search);
-                // a faint rock over a sea looks like a stain or an island: from the ground it is seen beside the globe only, unless it is called for by its light
-                if (halo.a <= 0f) show *= Mathf.Lerp(Mathf.InverseLerp(100f, 106f, Vector3.Cross((r.at - eye).normalized, eye).magnitude), 1f, near);
-                if (show <= 0.003f) continue;                                                               // the camera stands under the orbit
+                // A faint rock over a sea looks like a stain or an island. The game makes it faint while a target is picked on the ground: then it is seen beside the globe
+                // only, unless it is called for by its light.
+                if (halo.a <= 0f && share < 0.5f) show *= Mathf.InverseLerp(100f, 106f, Vector3.Cross((r.at - eye).normalized, eye).magnitude);
+                r.show = show;
+                if (show <= 0.003f) continue;
                 float size = Mathf.Max(r.size, leastPixels * (r.size / sizeLarge + 0.25f) * Prefs.UIScale * r.depth / focal);   // far off, a small one is still the smaller
-                if (near < 1f) size = Mathf.Lerp(Mathf.Min(size, mostPixels * Prefs.UIScale * r.depth / focal), size, near);
                 r.half = size * focal / r.depth;
                 bool marked = halo.a <= 0f && RM_BiomesSettings.asteroidBelt;
                 if (marked) halo = Mark(r, Vector3.Dot((eye - r.at).normalized, sun));
                 Quaternion q = r.loose ? Quaternion.AngleAxis(clock / turnSeconds * 360f % 360f, r.axis) * r.turn : r.turn;
                 if (q.w < 0f) q = new Quaternion(-q.x, -q.y, -q.z, -q.w);
-                float reach = size * (halo.a > 0f && !marked ? 1.76f : 1.10f);
+                r.seen = r.half * Wide(r, q, right, up);
+                bool lit = halo.a > 0f && !marked;
+                if (lit) halo.a *= show;                                                                    // the light goes before the rock does
+                float reach = size * (lit || r.half > 9f ? 1.76f : 1.10f);                                  // room for its light, and for its shadow on the ground
                 int at = V.Count;
                 var ball = new Vector4(r.at.x, r.at.y, r.at.z, size);
                 var turn = new Vector4(q.x, q.y, q.z, show);
                 var stone = new Vector4(r.stone.r, r.stone.g, r.stone.b, r.shape + r.shine * 0.8f);          // the fraction carries the shine: under 1
-                var ore = new Vector4(r.ore.r, r.ore.g, r.ore.b, r.much * 0.98f + (r.lamp ? 2f : 0f) + (marked ? 4f : 0f));
+                var ore = new Vector4(r.ore.r, r.ore.g, r.ore.b, r.much * 0.98f + (r.lamp ? 2f : 0f) + (marked ? 4f : 0f) + 8f);                    // 8: it throws a shadow on the ground, which the rubble does not
                 for (int k = 0; k < 4; k++)
                 {
                     V.Add(r.at + (right * (k == 0 || k == 3 ? -1f : 1f) + up * (k < 2 ? -1f : 1f)) * reach);
@@ -316,17 +360,20 @@ namespace RimMandrake.Biomes
             return c;
         }
 
+        /// <summary>The mouse is on an asteroid, which lies before everything on the ground.</summary>
+        public static bool UnderMouse => On && under != null && Time.frameCount - underFrame < 6;
+
         static void Mouse()
         {
             if (Time.frameCount - underFrame < 3 && Time.frameCount >= underFrame) return;                   // the search of the game looks at each object of the world
             underFrame = Time.frameCount;
             under = null;
-            if (PlanetLayer.Selected == null || !PlanetLayer.Selected.Def.isSpace || Find.WindowStack.GetWindowAt(UI.MousePositionOnUIInverted) != null) return;
+            if (PlanetLayer.Selected == null || Find.WindowStack.GetWindowAt(UI.MousePositionOnUIInverted) != null) return;
             Vector2 m = UI.MousePositionOnUIInverted;
             float near = float.MaxValue;
             foreach (Rock r in order)
             {
-                if (r.half <= 0f || r.depth >= near || !ExpandableWorldObjectsUtility.ExpandedIconScreenRect(r.o).Contains(m) || r.o.HiddenBehindTerrainNow()) continue;
+                if (r.half <= 0f || r.depth >= near || !ExpandableWorldObjectsUtility.IsExpanded(r.o) || !ExpandableWorldObjectsUtility.ExpandedIconScreenRect(r.o).Contains(m) || r.o.HiddenBehindTerrainNow()) continue;
                 under = r.o; near = r.depth;
             }
         }
@@ -344,9 +391,9 @@ namespace RimMandrake.Biomes
             {
                 Vector3 sun = GenCelestial.CurSunPositionInWorldSpace().normalized;
                 Transform cam = Find.WorldCamera.transform;
-                return string.Format(CultureInfo.InvariantCulture, "x={0:0.0} y={1:0.0} half={2:0.0} sunx={3:0.000} suny={4:0.000} hidden={5} shape={6} loose={7} name={8}",
+                return string.Format(CultureInfo.InvariantCulture, "x={0:0.0} y={1:0.0} half={2:0.0} sunx={3:0.000} suny={4:0.000} hidden={5} shape={6} loose={7} show={8:0.000} seen={9:0.0} name={10}",
                     at.center.x * Prefs.UIScale, at.center.y * Prefs.UIScale, r.half, Vector3.Dot(sun, cam.right), Vector3.Dot(sun, cam.up), r.o.HiddenBehindTerrainNow(), r.shape,
-                    r.loose, r.o.LabelCap);
+                    r.loose, r.show, r.seen, r.o.LabelCap);
             }
             if (what == "select") { Find.WorldSelector.ClearSelection(); Find.WorldSelector.Select(r.o, playSound: false); return "selected " + r.o.LabelCap; }
             if (what != "find") return "no such switch: " + what + ". " + Info();

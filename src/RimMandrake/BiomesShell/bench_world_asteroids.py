@@ -149,10 +149,10 @@ class Bench:
         if self.kinds and not timed: self.draw_belt(eye)
         verts, tris = [], []
         for k in sorted(rocks, key=lambda k: float((k["at"] - eye) @ n)):
-            depth = -float((k["at"] - eye) @ n); R = max(k["size"], k.get("least", number("leastPixels") * (k["size"] / number("sizeLarge") + .25)) * depth / focal); g = 1.10 * R * (1.6 if k["halo"][3] and not k.get("mark") else 1); l = k["look"]
+            depth = -float((k["at"] - eye) @ n); R = max(k["size"], k.get("least", number("leastPixels") * (k["size"] / number("sizeLarge") + .25)) * depth / focal); g = 1.10 * R * (1.6 if k["halo"][3] and not k.get("mark") or k.get("shadow") else 1); l = k["look"]
             i = len(verts); tris += [i, i + 1, i + 2, i, i + 2, i + 3]
             for x, y in ((-g, -g), (g, -g), (g, g), (-g, g)):
-                verts.append([*(k["at"] + np.array(right) * x + np.array(up) * y), *k["halo"], *k["at"], R, *k["turn"], k.get("show", 1), *l["stone"], k["shape"] + l["shine"] * .8, *l["ore"], l["much"] * .98 + 2 * k["lamp"] + 4 * k.get("mark", 0)])
+                verts.append([*(k["at"] + np.array(right) * x + np.array(up) * y), *k["halo"], *k["at"], R, *k["turn"], k.get("show", 1), *l["stone"], k["shape"] + l["shine"] * .8, *l["ore"], l["much"] * .98 + 2 * k["lamp"] + 4 * k.get("mark", 0) + 8 * k.get("shadow", 0)])
         if not verts: return np.frombuffer(fb.read(components=3), "u1").reshape(h, w, 3)[::-1].copy()
         vb, ib = self.ctx.buffer(np.array(verts, "f4").tobytes()), self.ctx.buffer(np.array(tris, "i4").tobytes())
         names = ["inPosition", "inColor", "inUv0", "inUv1", "inUv2", "inUv3"]
@@ -190,10 +190,10 @@ class Bench:
         return self.draw(rocks, eye, np.array([1., 0, 0]), np.array([0, 1., 0]), (cols * px, len(names) * px), planet=False, focal=focal, sun=sun)
 
 
-    def one(self, at, eye, sun=(0, 0, -1), size=5.0, halo=(0, 0, 0, 0), px=160, shape=3, look="Common", mark=0):
+    def one(self, at, eye, sun=(0, 0, -1), size=5.0, halo=(0, 0, 0, 0), px=160, shape=3, look="Common", mark=0, **more):
         """One rock in the middle of the picture, seen from `eye`; as numbers from 0 to 1, with its half width in pixels = px * 0.4."""
         np = self.np; at, eye = np.array(at, float), np.array(eye, float); n = (eye - at) / np.linalg.norm(eye - at); right = np.cross([0, 1, 0], n); right /= np.linalg.norm(right)
-        rock = dict(at=at, turn=np.array([.3, .5, .1]), look=self.looks[look], shape=shape, size=size, halo=list(halo), lamp=0, least=0, mark=mark)
+        rock = dict(at=at, turn=np.array([.3, .5, .1]), look=self.looks[look], shape=shape, size=size, halo=list(halo), lamp=0, least=0, mark=mark, shadow=more.get("shadow", 0))
         return self.draw([rock], eye, right, np.cross(n, right), (px, px), planet=False, focal=px * .4 / size * np.linalg.norm(eye - at), sun=sun).astype(float).mean(-1) / 255
 
     def check(self):
@@ -225,6 +225,14 @@ class Bench:
         out["marked_past_the_edge"] = max(float(np.abs(i - sky)[d > 1.03].max()) for i in night[1])
         shapes = [self.one(far, [0, 0, 5600.], unit([.5, .5, .7]), shape=k) for k in range(10)]
         out["least_unlike"] = min(float(np.abs(a - b)[d < 1].mean()) for i, a in enumerate(shapes) for b in shapes[:i])
+        # before the globe a rock throws a shadow on the land, away from the sun, and its dark side shows stone. The bench draws no globe here: the shadow darkens the plain sky colour
+        at, eye = [130., 0, 0], [320., 0, 0]; right = unit(np.cross([0, 1, 0], [1, 0, 0])); away = float(np.sign(right[2]))      # the sun stands at 0, 0, -1
+        plain, thrown = (self.one(at, eye, shadow=k) for k in (0, 1)); ring = (d > 1.02) & (d < 1.1)
+        fall = lambda side: float((plain - thrown)[ring & (x * side > h * .5)].mean())
+        out["shadow_on_the_land"] = fall(away) - fall(-away)
+        out["no_shadow_in_the_sky"] = float(np.abs(self.one([0, 130., 0], [0, 130., -400.], shadow=1) - self.one([0, 130., 0], [0, 130., -400.]))[ring].max())
+        shade = (d < .6) & (x * away > h * .25)
+        out["dark_side_over_the_land"] = [float(i[shade].mean()) for i in (plain, thrown)]
         tiny = self.one(far, [0, 0, 5600.], unit([1, 0, .4]), px=26)
         ty, tx = np.mgrid[12.5:-13:-1, -12.5:13]; lit = np.clip(tiny - sky, 0, None); out["lean_tiny"] = float((lit * tx).sum() / lit.sum() / 10.4)
         return out

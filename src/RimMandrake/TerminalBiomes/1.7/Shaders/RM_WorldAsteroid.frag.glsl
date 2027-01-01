@@ -83,17 +83,22 @@ void main()
     else seen *= mix(uMaterial._Veil.y, 1.0, smoothstep(Planet, Planet + max(px * size, 0.15), miss));
     if (seen < 0.003) { outColor = vec4(0.0); return; }
 
+    // A large rock that one can fly to, before the globe: a black one looked like a hole in the land and a red one over the sea like an island. So it throws a soft
+    // shadow away from the sun, and its dark side gets a little light. `land` is 0 beside the globe, for small rocks and for the rubble of the belt.
+    float land = step(8.0, vOre.w) * smoothstep(10.0, 26.0, 1.0 / px) * (1.0 - smoothstep(Planet - 1.0, Planet, miss)) * step(along, toMid);
+    vec3 aside = sun - see * dot(sun, see);                                                  // where the sun stands beside the rock, as the camera sees it
+
     // follow the ray to the ground
     float half_ = 1.0 - dot(o, o), t = -sqrt(max(half_, 0.0)), end = -t, last = t, close = 9.0, where_ = 0.0;
     bool hit = false;
     if (half_ > 0.0)
-        for (int i = 0; i < 48; i++)
+        for (int i = 0; i < 72; i++)                                                           // a ray along a ridge needs many short steps; when they ran out there, the light behind the rock shone through it
         {
             float f = over(o + d * t, level);
             if (f < close) { close = f; where_ = t; }
             if (f <= 0.0) { hit = true; break; }
             last = t;
-            t += max(f * 0.55, 0.004 + 0.25 * px);
+            t += max(f * 0.55, 0.004 + 0.25 * px + 0.0016 * max(float(i) - 20.0, 0.0));
             if (t > end) break;
         }
     if (hit)
@@ -113,14 +118,16 @@ void main()
         vec4 g = textureLod(_Ground, uv, level);
         float nl = dot(n, s), nv = max(dot(n, -d), 0.0);
 
-        // the way to the sun over the ground of the rock
-        float open = smoothstep(-0.02, 0.05, nl);
+        // the way to the sun over the ground of the rock; it is read a little blurred, or the edge of the shadow is black and white noise on a large rock
+        float calm = max(level, 1.5), open;
+        vec3 wide = normalize(textureLod(_Shape, uv, calm).rgb * 2.0 - 1.0);
+        open = smoothstep(-0.02, 0.09, dot(wide, s));
         if (open > 0.0)
         {
             float w = 0.012 + px * 0.5, narrow = 1.0;
             for (int i = 0; i < 18; i++)
             {
-                float f = over(p + n * (0.006 + 0.4 * px) + s * w, level);
+                float f = over(p + n * (0.010 + 0.4 * px) + s * w, calm);
                 narrow = min(narrow, f / w);
                 if (narrow < -0.02 || w > 1.5) break;
                 w += clamp(f * 0.7, 0.012 + 0.10 * w, 0.22);
@@ -146,7 +153,7 @@ void main()
         vec3 glowWay = turnBack(normalize(-up * 0.95 - see * 0.30), turn);
         float side = smoothstep(-0.15, 0.95, dot(n, glowWay));
         vec3 night = vec3(0.115, 0.140, 0.180) * against * (0.08 + 1.05 * side * side);
-        float mark = step(4.0, vOre.w) * vHalo.a;                                              // one that can be flown to, among the rubble of the belt: it takes more of it, in its colour
+        float mark = step(4.0, mod(vOre.w, 8.0)) * vHalo.a;                                              // one that can be flown to, among the rubble of the belt: it takes more of it, in its colour
         night += mix(vHalo.rgb * vHalo.rgb, vec3(0.5), 0.35) * mark * (0.012 + 0.15 * side * side);
 
         // the stone
@@ -168,10 +175,12 @@ void main()
         light += shiny * sunlight * min(glint(n, s, -d, rough), 6.0) * 0.55;
         light += (base * 0.8 + 0.035) * night * hollow * 2.6;
         light += base * shine * hollow * 1.9 + shiny * shine * glint(n, down, -d, max(rough, 0.45)) * 0.6;
-        float rim = pow(1.0 - nv, 3.0);
+        float fill = max(dot(n, turnBack(normalize(-see * 0.45 - aside * 0.9 + 1e-5), turn)), 0.0);
+        light += (base * 0.8 + 0.09) * vec3(0.165, 0.175, 0.19) * fill * fill * hollow * land * (1.0 + 1.8 * against * against);      // more from the night side, where the land is lighter than the rock
+        float brink = 1.0 - max(dot(wide, -d), 0.0), rim = pow(brink, 3.0);              // of the blurred ground too, or the edge breaks into white specks
         light += vec3(0.030, 0.040, 0.056) * rim * mix(1.0, 0.15 + 0.85 * side, against) * (0.35 + 0.9 * (1.0 - lit)) * (0.5 + base * 2.0);
         float through = max(dot(see, sun), 0.0);                                              // against the sun the dust on the edge lights up
-        light += (0.10 + base) * vec3(0.62, 0.55, 0.46) * lit * through * through * 0.6 * pow(1.0 - nv, 4.0) * smoothstep(-0.45, 0.10, nl) * (1.0 - open) * mix(1.0, 0.12 + 0.88 * side, against);
+        light += (0.10 + base) * vec3(0.62, 0.55, 0.46) * lit * through * through * 0.6 * pow(brink, 4.0) * smoothstep(-0.45, 0.10, nl) * (1.0 - open) * mix(1.0, 0.12 + 0.88 * side, against);
 
         light *= 0.80;                                                                         // the film curve: deep dark, soft white
         light = clamp(light * (2.51 * light + 0.03) / (light * (2.43 * light + 0.59) + 0.14), 0.0, 1.0);
@@ -191,12 +200,14 @@ void main()
 
     float alpha = whole;
     light *= whole;
-    if (vHalo.a > 0.003 && vOre.w < 4.0)
+    if (vHalo.a > 0.003 && step(4.0, mod(vOre.w, 8.0)) < 0.5)
     {
         float glow = exp(-away / 0.085) * (1.0 - smoothstep(1.25, 1.62, 1.0 + away)) * vHalo.a;
         light += (1.0 - whole) * vHalo.rgb * glow * 0.95;
         alpha += (1.0 - whole) * glow * 0.45;
     }
+
+    alpha += (1.0 - alpha) * land * 0.62 * (1.0 - smoothstep(0.25, 1.25, length(nearest / size + aside * 0.42)));      // its shadow on the ground
 
     // the rings that lie before it: they are drawn already
     if (uMaterial._Rings.w > 0.003)

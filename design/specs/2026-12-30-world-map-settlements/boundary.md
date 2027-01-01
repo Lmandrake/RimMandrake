@@ -56,6 +56,7 @@ A height is the distance of the camera from the middle of the planet, whose radi
 | 760 to 985 | the seals go one after another, each at the height of its own turn: `RM_WorldZoomKernel.Stays` |
 | 820 to 1000 | the other marks of the ground fade to nothing: `RM_WorldZoom.Ground(height)`, for the names, the signs of marked places and all else that is drawn over the ground |
 | 1000 to 1100 | the clouds of the orbit gather: `RM_WorldZoom.Orbit(height)` |
+| 182 to 160 | an asteroid under the camera, whole until here, fades: `RM_WorldZoomKernel.Space` (`../2026-12-30-asteroid-line/look.md`) |
 | 1100 | the wheel changes from the ground to the orbit on the way out, and from the orbit to the ground on the way in |
 | 1400 | the farthest |
 

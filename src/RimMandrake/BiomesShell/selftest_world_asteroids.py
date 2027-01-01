@@ -165,20 +165,19 @@ def t_drawn_in_its_place(f):
 
 
 def t_comes_with_the_height(f):
-    """The rocks grow to whole on the last stretch below the height where the orbit begins, as the clouds and the belt do."""
-    s = f[CODE]
-    if "float orbital = RM_WorldZoom.Orbit(RM_WorldZoom.Height);" not in s or "near = r.o.Tile.Layer == PlanetLayer.Selected ? 1f : orbital;" not in s \
-            or "if (near < 1f) size = Mathf.Lerp(Mathf.Min(size, mostPixels * Prefs.UIScale * r.depth / focal), size, near);" not in s \
-            or "Mathf.Lerp(share, 1f, near)" not in s:
+    """Below and above the height where the orbit begins a rock has the same size and strength: neither hangs on the chosen layer. The way in itself: selftest_asteroid_zoom.py."""
+    s = body(f, "static void Draw()")
+    if "float share = ExpandableWorldObjectsUtility.TransitionPct(r.o), show = Mathf.Min(share, (float)RM_WorldZoomKernel.Space(r.depth));" not in s or "PlanetLayer.Selected" in s:
         return ["an asteroid jumps in size or strength when the wheel changes from the ground to the orbit"]
     return []
 
 
 def t_none_over_the_ground(f):
+    """A whole rock may lie over the globe, a faint one may not; the game makes them faint while a target is picked on the ground."""
     s = body(f, "static void Draw()")
-    if "if (halo.a <= 0f) show *= Mathf.Lerp(Mathf.InverseLerp(100f, 106f, Vector3.Cross((r.at - eye).normalized, eye).magnitude), 1f, near);" not in s \
-            or s.index("Color halo = Halo(") > s.index("if (halo.a <= 0f) show *="):
-        return ["from the ground a faint rock lies over the sea like a stain"]
+    if "if (halo.a <= 0f && share < 0.5f) show *= Mathf.InverseLerp(100f, 106f, Vector3.Cross((r.at - eye).normalized, eye).magnitude);" not in s \
+            or s.index("Color halo = Halo(") > s.index("if (halo.a <= 0f && share"):
+        return ["a faint rock lies over the sea like a stain"]
     return []
 
 
@@ -254,7 +253,7 @@ def t_octahedral_seams(python):
     """Loose stones and hull blurs wrap across all octahedral edges, corners and gutters."""
     if not python:
         return []
-    r = subprocess.run([python, "-c", SEAM_CHECK, os.path.join(PART, "Tools"), SHEETS], capture_output=True, text=True, timeout=120)
+    r = subprocess.run([python, "-c", SEAM_CHECK, os.path.join(PART, "Tools"), SHEETS], capture_output=True, text=True, timeout=1800)     # danger: a hang holds the suite; 120 s cut it on a busy machine
     if r.returncode:
         return ["seam check failed: " + (r.stderr or r.stdout).strip().splitlines()[-1]]
     return json.loads(r.stdout.strip().splitlines()[-1])
@@ -290,6 +289,9 @@ BARS = (  # (reading, what must hold, what is wrong when it does not)
     ("marked_lighter", lambda v: v > 1.12, "a rock that can be flown to is as dark as the rubble round it"),
     ("marked_past_the_edge", lambda v: v < 0.01, "a rock that can be flown to has a ring of light round it: it looks like an empty ring"),
     ("least_unlike", lambda v: v > 0.04, "two of the shapes look alike"),
+    ("shadow_on_the_land", lambda v: v > 0.015, "a rock before the globe throws no shadow away from the sun: it lies in the land like a hole or an island"),
+    ("no_shadow_in_the_sky", lambda v: v < 0.002, "a rock beside the globe throws a shadow on the sky"),
+    ("dark_side_over_the_land", lambda v: v[1] > 1.6 * v[0] and v[1] < 0.2, "the dark side of a rock over the land is a black hole, or it is no dark side any more"),
 )
 
 
@@ -339,6 +341,10 @@ def t_no_two_alike(v):
     return held(v, "least_unlike")
 
 
+def t_stands_over_the_land(v):
+    return held(v, "shadow_on_the_land", "no_shadow_in_the_sky", "dark_side_over_the_land")
+
+
 LIGHT_MUTANTS = (  # (reading that must go red, old, new)
     ("lean_free", "sun = -normalize(", "sun = normalize("),
     ("lean_turned_camera", "s = turnBack(sun, turn);", "s = turnBack(vec3(0.0, 0.0, 1.0) * r, turn);"),
@@ -351,9 +357,12 @@ LIGHT_MUTANTS = (  # (reading that must go red, old, new)
     ("past_the_edge", "    light *= whole;", "    light *= whole; light += (1.0 - whole) * exp(-away / 0.1) * 0.2;"),
     ("halo", "vHalo.a > 0.003 &&", "false &&"),
     ("night_one_side", "side = smoothstep(-0.15, 0.95, dot(n, glowWay));", "side = 0.7;"),
-    ("marked_lighter", "float mark = step(4.0, vOre.w) * vHalo.a;", "float mark = 0.0;"),
-    ("marked_past_the_edge", " && vOre.w < 4.0)", ")"),
+    ("marked_lighter", "float mark = step(4.0, mod(vOre.w, 8.0)) * vHalo.a;", "float mark = 0.0;"),
+    ("marked_past_the_edge", " && step(4.0, mod(vOre.w, 8.0)) < 0.5)", ")"),
     ("least_unlike", "which = floor(vStone.w)", "which = 0.0"),
+    ("shadow_on_the_land", "aside * 0.42", "aside * -0.42"),
+    ("no_shadow_in_the_sky", "(1.0 - smoothstep(Planet - 1.0, Planet, miss)) * step(along, toMid)", "1.0"),
+    ("dark_side_over_the_land", "* hollow * land * (1.0", "* hollow * 0.0 * (1.0"),
 )
 
 MUTANTS = (  # (the check that must go red, file, old, new)
@@ -382,9 +391,9 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_drawn_in_its_place, FRAG, "sampler2D _Ground;", "sampler2D _Floor;"),
     (t_drawn_in_its_place, FRAG, "        float lit = max(smoothstep(0.975, 1.035, off), step(0.0, day));", "        float a = length(at), lit = day < 0.0 ? 0.0 : 1.0;"),
     (t_drawn_in_its_place, FRAG, "(1.0 - smoothstep(1.25, 1.62, 1.0 + away))", "smoothstep(1.62, 1.25, 1.0 + away)"),
-    (t_comes_with_the_height, CODE, "? 1f : orbital;", "? 1f : 0f;"),
+    (t_comes_with_the_height, CODE, "(float)RM_WorldZoomKernel.Space(r.depth));", "PlanetLayer.Selected == r.o.Tile.Layer ? 1f : 0.3f);"),
     (t_none_over_the_ground, CODE, "InverseLerp(100f, 106f,", "InverseLerp(0f, 1f,"),
-    (t_none_over_the_ground, CODE, "eye).magnitude), 1f, near)", "eye).magnitude), 1f, 1f)"),
+    (t_none_over_the_ground, CODE, "if (halo.a <= 0f && share < 0.5f) show *=", "if (halo.a <= 0f && share < 0.2f) show *="),
     (t_the_sheets_ship, CODE, 'Sheet("Shape")', 'Sheet("Shapes")'),
     (t_the_sheets_ship, CODE, "linear: true", "linear: false"),
     (t_live_proof_restores_belt, LIVE, 'ask(BELT, "Switch", "on", "true")', ""),
@@ -408,7 +417,7 @@ def main():
         print("UNMEASURED t_octahedral_seams: no Python with numpy, scipy and Pillow")
     else:
         bad += [("t_octahedral_seams", w) for w in t_octahedral_seams(bake_python)]
-    of_light = (t_lit_side_to_the_sun, t_dark_side_is_dark, t_shadow_of_the_planet, t_behind_the_planet_is_hidden, t_no_outline, t_solid_at_night, t_no_two_alike)
+    of_light = (t_lit_side_to_the_sun, t_dark_side_is_dark, t_shadow_of_the_planet, t_behind_the_planet_is_hidden, t_no_outline, t_solid_at_night, t_no_two_alike, t_stands_over_the_land)
     readings = None
     if not python or not os.path.exists(os.path.join(SHEETS, "Shape.png")):
         print("UNMEASURED %s: %s; every other check counts" % (", ".join(c.__name__ for c in of_light),

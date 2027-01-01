@@ -609,7 +609,7 @@ namespace RimMandrake.Biomes
         {
             if (forced >= 0) return order.Find(t => t.s.Tile.tileId == forced);
             Vector2 mouse = UI.MousePositionOnUIInverted;
-            if (Find.WindowStack.GetWindowAt(mouse) != null) return null;
+            if (Find.WindowStack.GetWindowAt(mouse) != null || RM_WorldAsteroids.UnderMouse) return null;
             Vector2 m = UI.MousePositionOnUI * Prefs.UIScale - new Vector2(Screen.width, Screen.height) / 2f;
             Town best = null;
             float near = float.MaxValue;
@@ -668,7 +668,8 @@ namespace RimMandrake.Biomes
                 Town t = order.Find(o => o.s.Tile.tileId == int.Parse(value, CultureInfo.InvariantCulture));
                 if (t == null) return "no settlement of ours on tile " + value;
                 Rect r = ExpandableWorldObjectsUtility.ExpandedIconScreenRect(t.s);
-                string At(float x) { List<WorldObject> l = GenWorldUI.WorldObjectsUnderMouse(new Vector2(r.center.x + x * r.width, UI.screenHeight - r.center.y)); return l.Count == 0 ? "nothing" : l[0].LabelCap; }
+                // an asteroid that stands before it takes the first click, and the next click goes on to what lies behind it
+                string At(float x) { List<WorldObject> l = GenWorldUI.WorldObjectsUnderMouse(new Vector2(r.center.x + x * r.width, UI.screenHeight - r.center.y)).Where(o => !RM_WorldZoom.InSpace(o)).ToList(); return l.Count == 0 ? "nothing" : l[0].LabelCap; }
                 return t.s.LabelCap + " | " + At(0f) + " | " + At(0.4f);
             }
             else return "no such switch: " + what + ". " + Info();

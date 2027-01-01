@@ -615,9 +615,10 @@ namespace RimMandrake.Biomes
                     + "effect at once. Needs RimWorld 1.7.");
                 list.CheckboxLabeled("Planet: zoom in and out of orbit at one height [now]", ref RM_BiomesSettings.worldZoomJoined,
                     "When you zoom far out from the planet, the game changes to the view from orbit. With this on, zooming in brings the ground back at the same "
-                    + "height, so a step out and a step in cancel. While an asteroid or another thing in orbit is chosen, or you pick a target, the view from "
-                    + "orbit stays, so you can look at it closely. The buttons that choose the ground or the orbit work as before.\n\nOff: the game's own way, "
-                    + "where the ground comes back only when the planet fills the screen. Default: on. Takes effect at once.");
+                    + "height, so a step out and a step in cancel. Asteroids and other things in orbit stay and grow on the "
+                    + "way in, can be chosen all the while, and go only when you are about to pass them. One under the mouse keeps its place on the screen. While one is "
+                    + "chosen from orbit, or you pick a target there, the view from orbit stays longer. The buttons that choose the ground or the orbit work as "
+                    + "before.\n\nOff: the game's own way, where the ground comes back only when the planet fills the screen. Default: on. Takes effect at once.");
                 list.CheckboxLabeled("Planet: asteroids as real rocks in the sunlight [now]", ref RM_BiomesSettings.worldAsteroids,
                     "On the world map, each asteroid is a solid rock with craters, broken faces and dust. The sun lights one side and leaves the other dark, from "
                     + "wherever you look, and the shadow of the planet falls on those behind it. The stone and the ore in it show what can be mined there. One that "
