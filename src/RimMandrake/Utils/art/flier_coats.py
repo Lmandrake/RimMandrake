@@ -90,10 +90,10 @@ def coats(src: Path | None = None) -> list[Coat]:
 def tracked(src: Path) -> set[str]:
     """Texture paths without .png. From git too: a slim clone holds no pictures, and that is no finding."""
     names = {str(p) for p in src.rglob("*.png")}
-    r = subprocess.run(["git", "-C", str(src), "ls-files", "--full-name", "*.png"], capture_output=True, text=True,
+    r = subprocess.run(["git", "-C", str(src), "ls-files", "-v", "--full-name", "*.png"], capture_output=True, text=True,
                        timeout=600)     # hang guard: the list of a full clone comes in about a second
     if r.returncode == 0:
-        names |= set(r.stdout.split("\n"))
+        names |= {line[2:] for line in r.stdout.split("\n") if line.startswith("S ")}
     return {re.sub(r"^.*/Textures/", "", n)[:-4] for n in names if "/Textures/" in n and n.endswith(".png")}
 
 
@@ -102,11 +102,13 @@ def missing(src: Path | None = None) -> tuple[list[str], list[Coat]]:
     src = src or REPO / "src"
     rows, have, bad = coats(src), tracked(src), []
     for c in rows:
+        if c.kind in EXCUSED:
+            continue
         if not c.own:
             bad.append(f"{c.kind}: the female's picture {c.tex} has no flyingAnimationFramePathPrefixFemale ({c.file})")
             continue
         gone = [f"{n}_{f}" for n in range(1, c.frames + 1) for f in FACINGS if f"{c.own}{n}_{f}" not in have]
-        if gone and c.kind not in EXCUSED:
+        if gone:
             bad.append(f"{c.kind}: the coat {c.tex} has no flight frames {c.own}<{', '.join(gone[:3])}"
                        f"{', ...' if len(gone) > 3 else ''}> ({c.file}); make them: flier_coat_frames.py {c.kind}")
     return bad, rows

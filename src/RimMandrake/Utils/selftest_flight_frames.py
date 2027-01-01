@@ -176,39 +176,47 @@ def t_no_bird_took_off_is_an_allowed_miss():
 
 
 def t_a_second_coat_flies_in_its_own_frames():
-    """a flier in a second coat passes in that coat's own frames (RM_CoatFlight.cs), a flight that changes coat in the air fails,
-    and kind_of reads the coats of a real flyer of ours"""
+    """a flier in a second coat passes in that coat's own frames (RM_CoatFlight.cs), a flight that changes coat in the air
+    or flies in an unlisted coat fails, and kind_of reads the coats of a real flyer of ours"""
     coat = "Things/Pawn/Animal/Chicken/ChickenVariant_Flying_"
     two = dict(CHICKEN, coats=[coat])
     own = F.judge_bird(flight(anim="ChickenFlyEast_Coat0", prefix=coat), two)
     first = F.judge_bird(flight(), two)
+    unlisted = F.judge_bird(flight(anim="ChickenFlyEast_Coat0", prefix=coat), CHICKEN)
     rows = flight(anim="ChickenFlyEast_Coat0", prefix=coat)
     for r in rows:
         if r["state"] == "Flying":
             r["texpath"] = r["texpath"].replace(coat, PREFIX)
     changed = F.judge_bird(rows, two)
     real = F.kind_of("RSW_Shyrack") or {}
-    check(own["verdict"] == F.PASS and first["verdict"] == F.PASS and "TEXPATH" in codes(changed)
+    check(own["verdict"] == F.PASS and first["verdict"] == F.PASS
+          and changed["verdict"] == F.FAIL and "TEXPATH" in codes(changed)
+          and unlisted["verdict"] == F.FAIL and "TEXPATH" in codes(unlisted)
           and real.get("coats") == ["swanimals/Shyrack/ShyrackVariant_Flying_"],
-          "a second coat flies in its own frames", (own["faults"][:1], first["faults"][:1], codes(changed), real.get("coats")))
+          "a second coat flies in its own frames",
+          (own["faults"][:1], first["faults"][:1], codes(changed), codes(unlisted), real.get("coats")))
 
 
 def t_the_asset_audit_names_a_missing_texture():
-    """the asset audit names a missing texture (planted), passes the full set, and passes a real flyer of ours"""
+    """the asset audit names a missing texture (planted, male and female sets), passes the full set, and passes a real flyer of ours"""
     with tempfile.TemporaryDirectory() as tmp:
-        kind = {"prefix": "Things/Pawn/Animal/RM_Test/RM_Test_Flying_", "frames": 4, "tpf": 3}
-        for i in range(1, 5):
-            for d in ("east", "north", "south"):
-                p = os.path.join(tmp, "%s%d_%s.png" % (kind["prefix"], i, d))
-                os.makedirs(os.path.dirname(p), exist_ok=True)
-                open(p, "wb").close()
+        kind = {"prefix": "Things/Pawn/Animal/RM_Test/RM_Test_Flying_",
+                "female": "Things/Pawn/Animal/RM_Test/RM_Test_f_Flying_", "frames": 4, "tpf": 3}
+        for prefix in (kind["prefix"], kind["female"]):
+            for i in range(1, 5):
+                for d in ("east", "north", "south"):
+                    p = os.path.join(tmp, "%s%d_%s.png" % (prefix, i, d))
+                    os.makedirs(os.path.dirname(p), exist_ok=True)
+                    open(p, "wb").close()
         full = F.audit(kind, [tmp])
         os.remove(os.path.join(tmp, kind["prefix"] + "3_north.png"))
+        os.remove(os.path.join(tmp, kind["female"] + "2_south.png"))
         miss = F.audit(kind, [tmp])
     sparse_miss = _audit_in_a_clone_without_pictures(kind)
     real = F.kind_of("RM_Skiralim")
     real_miss = F.audit(real, F.textures_roots(real["mod"])) if real else ["RM_Skiralim not found"]
-    want = ["Things/Pawn/Animal/RM_Test/RM_Test_Flying_3_north.png"]
+    want = ["Things/Pawn/Animal/RM_Test/RM_Test_Flying_3_north.png",
+            "Things/Pawn/Animal/RM_Test/RM_Test_f_Flying_2_south.png"]
     check(full == [] and miss == want and sparse_miss == want and real_miss == [],
           "the asset audit names a missing texture", (full, miss, sparse_miss, real_miss))
 
@@ -223,13 +231,16 @@ def _audit_in_a_clone_without_pictures(kind):
                            check=True, capture_output=True)
         git("init", "-q")
         tex = os.path.join(repo, "Mod", "Textures")
-        for i in range(1, kind["frames"] + 1):
-            for d in ("east", "north", "south"):
-                if (i, d) == (3, "north"):
-                    continue
-                p = os.path.join(tex, "%s%d_%s.png" % (kind["prefix"], i, d))
-                os.makedirs(os.path.dirname(p), exist_ok=True)
-                open(p, "wb").close()
+        for prefix, skip in ((kind["prefix"], (3, "north")), (kind.get("female"), (2, "south"))):
+            if not prefix:
+                continue
+            for i in range(1, kind["frames"] + 1):
+                for d in ("east", "north", "south"):
+                    if (i, d) == skip:
+                        continue
+                    p = os.path.join(tex, "%s%d_%s.png" % (prefix, i, d))
+                    os.makedirs(os.path.dirname(p), exist_ok=True)
+                    open(p, "wb").close()
         open(os.path.join(repo, "a.txt"), "w").close()
         git("add", ".")
         git("commit", "-q", "-m", "t")

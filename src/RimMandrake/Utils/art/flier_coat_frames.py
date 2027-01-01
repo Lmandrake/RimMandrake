@@ -69,7 +69,7 @@ class Coat:
 
     def __init__(self, first: np.ndarray, second: np.ndarray):
         a, b = first[..., 3] > SOLID, second[..., 3] > SOLID
-        self.overlap = float((a & b).sum() / (a | b).sum())
+        self.overlap = float((a & b).sum() / (a | b).sum()) if a.shape == b.shape else 0.0
         if self.overlap < 0.995:
             second = fit_to(second, first)
             b = second[..., 3] > SOLID
@@ -106,9 +106,10 @@ class Coat:
 def make(job) -> str:
     coat, facing, out = job
     c = Coat(load(coat.ground(coat.first, facing)), load(coat.ground(coat.tex, facing)))
+    stem = Path(coat.own).name if coat.own else f"{Path(coat.tex).name}{FC.SUFFIX}"
     for n in range(1, coat.frames + 1):
         a = c.paint(load(coat.first_frame(n, facing)))
-        Image.fromarray(a.round().astype(np.uint8)).save(Path(out) / f"{Path(coat.tex).name}_Flying_{n}_{facing}.png")
+        Image.fromarray(a.round().astype(np.uint8)).save(Path(out) / f"{stem}{n}_{facing}.png")
     return f"{coat.kind} {Path(coat.tex).name} {facing}: error {c.error:.1f} of 255 on unseen ground pixels, overlap {c.overlap:.3f}"
 
 
