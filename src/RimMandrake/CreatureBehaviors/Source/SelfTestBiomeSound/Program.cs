@@ -1,5 +1,5 @@
 // Selftest of RM_BiomeSoundKernel: each promise of design/specs/2026-12-31-sources-and-acoustics/boundary.md that is a
-// number. What needs a map (who may call, what stands near the camera, the hush) is proven live by sound_live.py.
+// number. What needs a map (who may call, what stands near the camera, the hush) is proven live by prove_biome_sound_live.py.
 using System;
 using System.Collections.Generic;
 using System.Linq;

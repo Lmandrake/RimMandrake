@@ -4,6 +4,14 @@ The user's design of 2026-12-31, 3:10 PM: "separate source from acoustics. Let t
 acoustics modify those sources appropriately." The whole message: `design/truestore/his_words/sound.md` and the commit of
 this page.
 
+Code: `src/RimMandrake/CreatureBehaviors/Source/Sound/RM_BiomeSoundKernel.cs`, `src/RimMandrake/CreatureBehaviors/Source/Sound/RM_BiomeSoundExtension.cs`,
+`src/RimMandrake/CreatureBehaviors/Source/Sound/RM_VoiceExtension.cs`, `src/RimMandrake/CreatureBehaviors/Source/Sound/RM_SoundFilterAcoustics.cs`,
+`src/RimMandrake/CreatureBehaviors/Source/Sound/RM_MapComponent_BiomeSound.cs`, `src/RimMandrake/CreatureBehaviors/Source/Sound/RM_BiomeSoundPatches.cs`,
+`src/RimMandrake/CreatureBehaviors/Source/Sound/RM_BiomeSoundLog.cs`, `src/RimMandrake/CreatureBehaviors/prove_biome_sound_live.py`,
+`src/RimMandrake/Utils/sound/voices.py`, `src/RimMandrake/Utils/sound/call_log.py`, `src/RimMandrake/Utils/lint_engine_members.py`.
+Tests: `src/RimMandrake/CreatureBehaviors/selftest_biome_sound.py`, `src/RimMandrake/Utils/sound/selftest_sound_voices.py`,
+`src/RimMandrake/Utils/sound/selftest_call_log.py`, `src/RimMandrake/Utils/selftest_lint_engine_members.py`.
+
 Home of the code: `src/RimMandrake/CreatureBehaviors/Source/Sound/`. Creature Behaviors holds the silence
 (`RM_MapComponent_SilenceCue`), the sound of heat and the hum of near things already, and every biome mod depends on it.
 A biome is data only: one `RM_BiomeSoundExtension` on its BiomeDef, and where a beast needs its own nature, one
@@ -33,31 +41,48 @@ A biome is data only: one `RM_BiomeSoundExtension` on its BiomeDef, and where a 
 
 ## PROMISES
 
-- **a-call-has-a-caller.** Each call comes from the place of a living, spawned animal that is awake and stands. When it dies or
-  leaves the map while it calls, its voice stops.
-- **a-call-follows-nature.** A beast calls in its own hours, not while it sleeps, and answers its own kind. A beast that is hurt,
-  flees or attacks gives its alarm.
+Each has a test of its name in `selftest_biome_sound.py`, with no game.
+
+- **the-data-of-a-biome-is-whole.** Every sound that a biome or a beast names exists; a biome with its own wind lets no wind loop of the base
+  game play beside it; a biome with still air has no voice of wind.
 - **near-is-plain.** A sound from inside the picture is played as recorded.
 - **far-takes-the-form-of-the-biome.** A sound from outside the picture loses its high tones, gains the echo and the ring of the
   biome, and falls in loudness, more with each cell of distance. The same clip is used near and far.
-- **wind-is-the-map's-wind.** The loudness of a wind voice follows `Verse.WindManager.WindSpeed`. In a calm it is silent. Which
-  voice is heard follows what stands near the camera: trees, bare rock, loose sand, buildings.
-- **still-air-has-no-wind.** A biome with `stillAir` has wind speed 0, except beside a machine that makes wind.
-- **liquid-follows-nearness.** The voice of a liquid comes from its own cells and grows as the camera comes near them. With no
-  such cell near, it is silent. Each liquid has its own voice.
-- **hush-stops-the-living.** While `RM_MapComponent_SilenceCue` holds the map silent, no beast calls by itself and no unseen
-  living thing is heard. Wind and liquids go on.
+- **a-beast-calls-in-its-hours.** A beast calls in its own hours, and an empty map is quiet.
+- **the-near-ones-call-more.** Of the beasts of a kind, one near the camera calls more often, and a far one still calls.
 - **a-crowd-is-bearable.** No more calls in a minute than the biome's own number (`callsPerMinute`); a kind of many
   animals calls only a little more than a kind of few. An alarm is heard also when the number is reached.
-- **a-herd-is-heard-when-it-comes.** The wait for the next call of a kind is a part of its mean time, so it shortens as beasts come.
+- **liquid-follows-nearness.** The voice of a liquid comes from its own cells and grows as the camera comes near them. With no
+  such cell near, it is silent. Each liquid has its own voice.
+
+## HELD BY THE LIVE PROOF
+
+These need a map. `prove_biome_sound_live.py` prints a row for each (the row in brackets); no test without a game holds them.
+
+- **a-call-has-a-caller.** Each call comes from the place of a living, spawned animal that is awake and stands. When it dies or
+  leaves the map while it calls, its voice stops. (`calls-from-real-pawns`, `a-dead-caller-is-silent`)
+- **wind-is-the-map's-wind.** The loudness of a wind voice follows `Verse.WindManager.WindSpeed`. In a calm it is silent. Which
+  voice is heard follows what stands near the camera: trees, bare rock, loose sand, buildings. (`wind-follows-the-wind`, `wind-has-its-voice`)
+- **still-air-has-no-wind.** A biome with `stillAir` has wind speed 0, except beside a machine that makes wind. (`still-air`)
+- **hush-stops-the-living.** While `RM_MapComponent_SilenceCue` holds the map silent, no beast calls by itself and no unseen
+  living thing is heard. Wind and liquids go on. (`the-sentinel-silences`, `the-sound-comes-back`)
+- **a-beast-warns-of-the-hush.** A kind with `criesBeforeHush` gives its alarm at the moment when the map falls silent: the ollareth.
+  (`a-beast-warns-of-it`)
 - **a-swimmer-is-heard-in-travel.** A beast under the sand rumbles while it moves and for 2 seconds after, and not while it lies still.
-- **a-beast-warns-of-the-hush.** A kind with `criesBeforeHush` gives its alarm at the moment when the map falls silent (the ollareth).
-- **speed-does-not-change-the-pace.** Calls are paced in the time of the listener, not in ticks, so speed 3 is no din.
+  (`only-a-moving-swimmer`)
 - **costs-little.** The work is in the frame, not in the tick, on the map in view only, and it looks at the animals and at the
-  ground a few times a second.
-- **random-of-the-game-is-untouched.** The pace uses its own random numbers.
+  ground a few times a second. (`cost-is-small`, `a-crowd-is-bearable`)
 - **each-part-has-its-switch.** Mod Settings hold a switch and a volume for creatures, wind, liquids and the acoustics, and a
-  switch for the acoustics on all other sounds of the map. With a part off, the base game's own sound comes back.
+  switch for the acoustics on all other sounds of the map. With a part off, the base game's own sound comes back. (`the-switches-work`
+  turns the switches of the creatures and of the acoustics; the others were read in the code only)
+
+Read in the code, and measured by nothing:
+
+- **an-answer-and-an-alarm.** A beast answers a call of its own kind. A beast that is hurt, flees or attacks gives its alarm. Answers stand in
+  the call logs in `live/`; the alarm of a hurt beast does not.
+- **a-herd-is-heard-when-it-comes.** The wait for the next call of a kind is a part of its mean time, so it shortens as beasts come.
+- **speed-does-not-change-the-pace.** Calls are paced in the time of the listener, not in ticks, so speed 3 is no din.
+- **random-of-the-game-is-untouched.** The pace uses its own random numbers.
 
 ## DOES NOT PROMISE
 
