@@ -14,7 +14,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - FlowWorks makes its own astrofuel, refined from ordinary chemfuel, and matches it to the astrofuel of the Gravship Expanded mod. (2026-12-22) [HISWORDS:3868]
 - Tibanna, the burning gas that leaks out at the Forge, is neither fuel nor ammunition: "We have not developed ammunition for blasters in this game". A crew can suck it aboard into tanks and sell it at a sure profit (2026-12-28). [HISWORDS:4470]
 - "You should always look for solutions that make you say Very Jawa." [ZWORDS:49]
-- A crew may carry the fuel of the Chill away in drums and sell it, and it is risky cargo: "Drums can leak, burn or blow up if a fight reaches them." It is a rich trade late in the game, and it must not become easy money (his card of 2027-01-01; the words are the card's). He passed over a trade in gas ice only, and fuel for the ship only. [HISWORDS:4531]
+- A crew may carry the fuel of the Chill away in drums and sell it, and it is risky cargo: "Drums can leak, burn or blow up if a fight reaches them." It is a rich trade late in the game, and it must not become easy money (his card of 2027-01-01; the words are the card's). He passed over a trade in gas ice only, and fuel for the ship only. [HISWORDS:4532]
 
 ## Trade
 
@@ -25,10 +25,12 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - Protocol droids speak the language of trade droids. Dealing without one is dangerous. [ZWORDS:26-27] [ZWORDS:25]
 - The heart of trade is the finds: sealed crates sold as they are, droids with a secret, and treasure that the trader prices too low. The trader may cheat, so any find may be a treasure or a swindle. Haggling uses tricks from the clan's own crew. (2026-12-23) [ZWORDS:96-97] [HISWORDS:4005]
 - Rare goods show up in traders' stock or as loot, and they are costly. [ZWORDS:50-51]
-- A gift opens the same window, with no bargaining. Places have mild differences of price that stay the same. [ZWORDS:71] [ZWORDS:74]
+- A gift opens the same window, with no bargaining. On a world with no written tags, places get mild differences of price by chance that stay the same; for a heavy good the road decides the price (the line on real masses below). [ZWORDS:71] [ZWORDS:74]
 - The Hutt town has a counter that asks no questions, a shop of live and strange things, a shop of pawned machines, and a water counter. [ZWORDS:55-56]
 - Messages go out from towns that are drying up, offering high barter for water. Bringing water is among the first things a clan can do for profit. [FWORDS:53-54]
 - Too much trade has a price: offers of alliance arrive that are really demands to come and trade or lose standing, and the clan can satisfy only one of three. [FWORDS:59-60]
+- Real masses stay, and a heavy good is worth what it cost to bring it: cheap where it lies, dear where it was carried. A trader who comes to the clan pays little for its stone, and the same stone carried to a settlement is worth much there. "This defines what the price of goods are at different locations, based on how transportable they are." (his card of 2027-01-01) [MONOLITHR:944]
+- The purse of a trader caps what the clan sells in a day, and salvage pay is raised to reach that cap: "Cap it, raise salvage pay". Which work the clan chooses then turns on what else the work gives: water, fuel or food. (his card of 2027-01-01) [MONOLITHR:940]
 
 ## Stolen goods
 

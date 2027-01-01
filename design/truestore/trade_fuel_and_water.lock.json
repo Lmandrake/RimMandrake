@@ -122,9 +122,9 @@
    }
   },
   {
-   "statement": "A crew may carry the fuel of the Chill away in drums and sell it, and it is risky cargo: \"Drums can leak, burn or blow up if a fight reaches them.\" It is a rich trade late in the game, and it must not become easy money (his card of 2027-01-01; the words are the card's). He passed over a trade in gas ice only, and fuel for the ship only. [HISWORDS:4531]",
+   "statement": "A crew may carry the fuel of the Chill away in drums and sell it, and it is risky cargo: \"Drums can leak, burn or blow up if a fight reaches them.\" It is a rich trade late in the game, and it must not become easy money (his card of 2027-01-01; the words are the card's). He passed over a trade in gas ice only, and fuel for the ship only. [HISWORDS:4532]",
    "sources": {
-    "HISWORDS:4531": {
+    "HISWORDS:4532": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01Jub4qhxmW2tRAyELq8xDnN#4\", \"at\": \"2027-01-01T08:47:39Z\", \"kind\": \"card\", \"words\": \"Yes, and it is risky cargo (Recommended)\", \"question\": \"The Chill is the lake of liquid fuel on the night side. Your ship pumps from it through long pipes, and loud pumping can wake the creature of the lake. Nobody has settled whether the clan may also fill drums and sell the fuel elsewhere. May they?\", \"picked\": [[\"Yes, and it is risky cargo (Recommended)\", \"Gives Jawas a great thing to sell. Drums can leak, burn or blow up if a fight reaches them. You get: a rich late trade with real danger on your own deck. You pay: we must keep it from becoming easy money. Why I pick it: profit with a fuse suits Jawas.\"]], \"options\": [[\"Yes, and it is risky cargo (Recommended)\", \"Gives Jawas a great thing to sell. Drums can leak, burn or blow up if a fight reaches them. You get: a rich late trade with real danger on your own deck. You pay: we must keep it from becoming easy money. Why I pick it: profit with a fuse suits Jawas.\"], [\"Yes, but only as gas ice\", \"Ties the trade to the cold. The fuel travels safely only while it is kept frozen; warm it and it is lost. You get: a use for cold rooms on the ship. You pay: less explosive drama, and one more thing to keep cold.\"], [\"No, only for the ship\", \"Keeps the lake about your journey. You fill your tanks and leave. You get: a simple place with no money trick to balance. You pay: players will ask why a scavenger leaves a sea of fuel unsold.\"]], \"subjects\": [\"biome_the_chill\", \"trade_fuel_and_water\"], \"about\": \"the clan may sell the fuel of the Chill in drums, and it is risky cargo\"}"
@@ -233,7 +233,7 @@
    }
   },
   {
-   "statement": "A gift opens the same window, with no bargaining. Places have mild differences of price that stay the same. [ZWORDS:71] [ZWORDS:74]",
+   "statement": "A gift opens the same window, with no bargaining. On a world with no written tags, places get mild differences of price by chance that stay the same; for a heavy good the road decides the price (the line on real masses below). [ZWORDS:71] [ZWORDS:74]",
    "sources": {
     "ZWORDS:71": {
      "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
@@ -281,6 +281,28 @@
      "text": [
       "- 2026-09-02, on too much trade: \"Too many \"offers\" of alliance showing up that are really demands you come and trade with others or",
       "  else suffer lowered faction... and you can only choose one of the three required presences.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Real masses stay, and a heavy good is worth what it cost to bring it: cheap where it lies, dear where it was carried. A trader who comes to the clan pays little for its stone, and the same stone carried to a settlement is worth much there. \"This defines what the price of goods are at different locations, based on how transportable they are.\" (his card of 2027-01-01) [MONOLITHR:944]",
+   "sources": {
+    "MONOLITHR:944": {
+     "file": "infrastructure/agents/MONOLITH_REPORT.md",
+     "text": [
+      "9. Heavy goods under real masses, by card, Jan 1 ~9:35 AM PST, his words whole: \"One correction: don't treat the Shuttle as realistic. It was set for game purposes by the makers. We need to change that too. It's always been FAR too small just to limit the player. This is a vehicle that can get to orbit: it should be able to carry far more than a cargo plane. Look up what cargo planes can carry to compare. (1) and yes, this raises the value of \"cheap\" but heavy goods: you're paying for transport and labor. But that also means a trader won't buy those stones for much at your settlement: they aren't worth much here. But if you carry them to a settlement, they absolutely are. Make sense? This defines what the price of goods are at different locations, based on how transportable they are.\" ((1) was \"Keep it; raise prices\".) So: real masses stay; a heavy good's price depends on where it is, by how hard it is to move there (cheap where it lies, dear where it was carried); the shuttle's hold (massCapacity 2000) is raised past a cargo plane's. A Monolith helper researches cargo plane payloads now."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The purse of a trader caps what the clan sells in a day, and salvage pay is raised to reach that cap: \"Cap it, raise salvage pay\". Which work the clan chooses then turns on what else the work gives: water, fuel or food. (his card of 2027-01-01) [MONOLITHR:940]",
+   "sources": {
+    "MONOLITHR:940": {
+     "file": "infrastructure/agents/MONOLITH_REPORT.md",
+     "text": [
+      "5. The purse cap, after the table of what each work earns (crafting 861, water run 551, hunting 491 uncapped, all capped at ~40 a day; salvage 20): by card, Jan 1 ~8:35 AM PST, \"Cap it, raise salvage pay\". The trader's purse caps a day's selling; salvage is raised to pay up to the cap; the choice of work turns on what else a work gives (water, fuel, food). This closes alignment question 2 and binds the ECONOMY owner. Not yet checked: whether the ~40 a day is the whole stop's purse shared by every Jawa selling (about 8 each with five), which would bind harder."
      ]
     }
    }
