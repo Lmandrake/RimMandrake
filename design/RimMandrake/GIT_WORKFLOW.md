@@ -208,7 +208,8 @@ telemetry: `design/RimMandrake/objstore_trial_2026-10-08.md`.
 **Cost.**
 - Scratch clones cost ~7-14 GB each. Evidence: 18 strays filled 276 GB (2026-10-11).
 - Prefer `land.sh`/`./publish`. If you must clone, use `scratch_clone.py`, `--reference <seat clone>` or
-  `--filter=blob:none`.
+  `--filter=blob:none`, never `--reference` and `--filter` together (the next pull copies the lender's objects in).
+  Enforced by: `.claude/hooks/block_trap_commands.py` (`filter-reference-clone`).
 
 **Reaper** (owner by card 2026-10-18: delete after 24 h if fully pushed).
 - Command: `python3 src/RimMandrake/Utils/scratch_reap.py` (a dry run; `--apply` deletes).

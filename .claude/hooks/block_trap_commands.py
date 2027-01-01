@@ -17,6 +17,10 @@ Refuses (exit 2, reason on stderr):
                   `git clone` of the HanSolo repo with a full checkout. It tracks 10.6 GB under runs/, so each clone is
                   about 11 GB on the root disk (seven clones on 2026-12-22 took root free under its alarm line).
                   A --no-checkout clone filled later in the same command counts: 54 GB on 2026-12-31.
+  filter-reference-clone
+                  `git clone` with both --filter and --reference (any repo). The next fetch that brings new commits copies
+                  the lender's objects into the clone (git 2.53): 14.8 GB of HanSolo on 2026-01-01, root under its alarm
+                  line. A --reference clone without --filter borrows them and stays small.
   pool-hand-clone `git clone` whose new folder is a direct child of a clone pool root (~/rm/runs/clones). Only
                   scratch_clone.py may make one: a hand clone skips the pool's cap, so on 2026-12-24 four HanSolo clones
                   held four of the 16 places, three launches were refused and the pool read 17.
@@ -70,6 +74,8 @@ ROUTE = {
     "hansolo-full-clone": "clone without runs/: git clone --sparse <same arguments>, then git -C <dir> sparse-checkout "
                           "set .claude agents concepts console design field_guide harness recall (one run too: "
                           "sparse-checkout add runs/<name>)",
+    "filter-reference-clone": "drop --filter and keep --reference: the clone already borrows every object from the "
+                              "lender (git clone --reference <lender> --sparse <url> <dir>)",
     "pool-hand-clone": "clone into ~/rm/scratch/<seat>/<name> instead (a RimMandrake clone: python3 "
                        "src/RimMandrake/Utils/scratch_clone.py clone); only scratch_clone.py puts a clone in the pool",
     "find-disk-root": "name the folder the file can be in (find ~/rm /mnt/d/<folder> ...), or bound it: -xdev (stays "
@@ -233,6 +239,18 @@ def hansolo_full_clone(command):
             elif rest[0] in FILLS_TREE and not ("--" in rest and clone_plain(rest[rest.index("--") + 1:])):
                 if rest[0] != "reset" or "--hard" in rest:
                     return True
+    return False
+
+
+def filter_reference_clone(command):
+    """True when one `git clone` both borrows from a lender (--reference) and filters blobs (--filter): git then copies
+    the borrowed objects into the clone at a later fetch."""
+    for words in segments(command):
+        _at, rest = git_words(words)
+        if rest[:1] == ["clone"]:
+            options = {word.split("=", 1)[0] for word in rest[1:]}
+            if "--filter" in options and options & {"--reference", "--reference-if-able"}:
+                return True
     return False
 
 
@@ -470,6 +488,8 @@ def problems(command, cwd=None):
         out.append("tail-mnt")
     if hansolo_full_clone(command):
         out.append("hansolo-full-clone")
+    if filter_reference_clone(command):
+        out.append("filter-reference-clone")
     if pool_hand_clone(command, cwd):
         out.append("pool-hand-clone")
     if find_disk_root(command):

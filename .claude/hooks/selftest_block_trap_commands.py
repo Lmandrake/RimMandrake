@@ -23,6 +23,7 @@ ROUTES = {
     "home-walk": "command find",
     "history-search": "./lore",
     "journal-glob": "--since",
+    "filter-reference-clone": "drop --filter",
 }
 # The pool root under this machine's home, handed to the hook as RM_POOL_ROOT (scratch_clone.pool_root reads it): the
 # test's ~ and $HOME then name the pool on every machine, not only where the home is /home/mandrake.
@@ -58,6 +59,9 @@ RED = [
     ("hansolo-full-clone", "S=/x/h; git clone -q --shared --no-checkout ~/hansolo $S; cd $S; git fetch -q origin main; "
                            "git checkout -q -B main origin/main -- 2>&1 | tail -2"),
     ("hansolo-full-clone", "git clone -n ~/hansolo mine && git -C mine switch main"),
+    # 2026-01-01: the next pull copied the lender's 14.8 GB into the clone
+    ("filter-reference-clone", "D=/x/h; git clone -q --reference ~/hansolo --no-checkout --filter=blob:none \"$U\" $D && cd $D"),
+    ("filter-reference-clone", "git -C /x clone --sparse --filter blob:none --reference-if-able=/x/bench u mine"),
     ("find-disk-root", "find / -name TerrainGrid.cs -not -path '/proc/*' 2>/dev/null"),
     ("find-disk-root", "cd /x && timeout 600 find / -type f \\( -name A.cs -o -name B.cs \\) -not -path '/proc/*'"),
     ("find-disk-root", "find -L // -type d -path '*Data/Core/Defs' | head -3"),
@@ -142,6 +146,9 @@ GREEN = [
     "git clone --no-checkout ~/hansolo mine; git -C ~/rm/bench checkout main",
     "git clone --reference ~/hansolo git@github.com:Lmandrake/Other.git mine",
     "git -C ~/hansolo log --oneline | grep clone",
+    "git clone --sparse --filter=blob:none https://github.com/x/y z",
+    "git clone --reference ~/rm/bench u mine && git -C mine log --grep=--filter",
+    "echo 'git clone --reference a --filter=blob:none u'",
     "echo 'git clone git@github.com:Lmandrake/HanSolo.git x'",
     "find / -xdev -name provision.py",
     "find / -maxdepth 2 -type d -name Defs",
