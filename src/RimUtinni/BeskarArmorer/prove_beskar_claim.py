@@ -153,16 +153,18 @@ def sc_reload(h):
     if not ok:
         return
     was = h.do("Clock")
-    r = h.g.call("rimworld/save_game", saveName="beskar_claim_reload")
-    r = h.g.call("rimworld/load_game", saveName="beskar_claim_reload")
-    for wait in range(60):      # the game answers "game_loaded" while it still reads the save
+    h.g.call("rimworld/save_game", saveName="beskar_claim_reload")
+    h.do("RunOut")      # the running game's deadline now differs from the saved one: only a load brings the saved one back
+    h.g.call("rimworld/load_game", saveName="beskar_claim_reload")
+    for wait in range(60):      # the old game still answers before the load begins, and none answers while the save is read
         try:
             s, now = h.status(), h.do("Clock")
-            break
+            if now["deadline"] == was["deadline"] or wait == 59:
+                break
         except NoReading:
             if wait == 59:
                 raise
-            time.sleep(1)
+        time.sleep(1)
     row("reload.they_still_wait", s["phase"] == "Asking" and s["standing"] == was["standing"] and s["held"] != "", brief(s))
     row("reload.the_same_clock_and_letter", now["deadline"] == was["deadline"] and now["letter"] == was["letter"] == "True", dict(was=was, now=now))
     hand_over(h, "reload", s)
