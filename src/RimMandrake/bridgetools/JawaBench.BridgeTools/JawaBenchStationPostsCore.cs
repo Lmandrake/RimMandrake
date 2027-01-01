@@ -133,10 +133,11 @@ namespace JawaBench.BridgeTools
 
         /// <summary>The stop he is at, for the two keys. After a jump it is the stop he jumped to, until he moves the camera so
         /// far that another sign is the nearest: the camera of a jump stands over the scene, and the nearest sign there can be a
-        /// neighbour's.</summary>
-        internal static int At(IList<Stop> stops, float camX, float camZ, int jumped, int nearestAtJump)
+        /// neighbour's. Then the jump is forgotten (nearestAtJump = -1): back at that neighbour's sign he is at the neighbour.</summary>
+        internal static int At(IList<Stop> stops, float camX, float camZ, int jumped, ref int nearestAtJump)
         {
             int near = Nearest(stops, camX, camZ);
+            if (near != nearestAtJump) nearestAtJump = -1;
             return jumped >= 0 && jumped < stops.Count && near == nearestAtJump ? jumped : near;
         }
 

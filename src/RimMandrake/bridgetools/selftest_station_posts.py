@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 CS = os.path.join(HERE, "JawaBench.BridgeTools")
 CORE = "JawaBenchStationPostsCore.cs"
 PROJ = os.path.join(HERE, "StationPostsSelfTest", "StationPostsSelfTest.csproj")
-N_UNITS = 38
+N_UNITS = 39
 
 # (planted fault: old -> new in the core, the unit that must go red)
 PLANTS = [
@@ -41,6 +41,7 @@ PLANTS = [
     ("if (d < bd) { bd = d; best = i; }", "best = i;", "at_the_nearest_sign"),
     ("&& near == nearestAtJump ? jumped : near", "&& near == jumped ? jumped : near", "at_the_station_jumped_to"),
     ("&& near == nearestAtJump ? jumped : near", "? jumped : near", "at_another_station_after_he_moved_there"),
+    ("if (near != nearestAtJump) nearestAtJump = -1;", "", "at_the_jump_is_forgotten_once_he_left"),
     ("if (!pairs[i].Any(taken)) return i;", "if (!taken(pairs[i][0])) return i;", "keys_first_free_pair"),
     ("if (!r.Grown(SceneGap).Overlaps(left[i])) continue;", "", "scene_grows_through_near_things_only"),
     ("var r = new Box(signX - MinHalfW, signZ - MinHalfH, 2f * MinHalfW, 2f * MinHalfH);", "var r = new Box(signX - 2f, signZ - 2f, 4f, 4f);", "scene_starts_at_the_edge_of_the_drawn_sign"),

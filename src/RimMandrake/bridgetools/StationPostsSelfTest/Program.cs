@@ -81,11 +81,19 @@ namespace JawaBench.BridgeTools
                    + C.NextText(new C.Stop { Number = 9, Name = "" }) + "|" + C.BackText(new C.Stop { Number = 3, Name = "x" }),
                    "Next: S5  A haboob|Next: the board|Next: S9|Back: S3"));
             var row = C.Stops(new[] { S("A: THIS WALK", 10, 10), S("S1 a", 50, 10), S("S2 b", 60, 10), S("S3 c", 120, 10) });
-            U("at_the_nearest_sign", () => C.At(row, 118, 12, -1, -1) == 3 && C.At(row, 9, 9, -1, -1) == 0 ? null : "at " + C.At(row, 118, 12, -1, -1));
+            int At(float x, float z, int jumped, int nearestAtJump) => C.At(row, x, z, jumped, ref nearestAtJump);      // one look
+            U("at_the_nearest_sign", () => At(118, 12, -1, -1) == 3 && At(9, 9, -1, -1) == 0 ? null : "at " + At(118, 12, -1, -1));
             // the camera of the jump to S1 stands over its scene at x 58: S2's sign is nearer there, and the next key still means S2
             U("at_the_station_jumped_to", () =>
-                C.Nearest(row, 58, 10) == 2 && C.At(row, 58, 10, 1, 2) == 1 && C.At(row, 62, 10, 1, 2) == 1 ? null : "at " + C.At(row, 58, 10, 1, 2));
-            U("at_another_station_after_he_moved_there", () => C.At(row, 119, 10, 1, 2) == 3 ? null : "at " + C.At(row, 119, 10, 1, 2));
+                C.Nearest(row, 58, 10) == 2 && At(58, 10, 1, 2) == 1 && At(62, 10, 1, 2) == 1 ? null : "at " + At(58, 10, 1, 2));
+            U("at_another_station_after_he_moved_there", () => At(119, 10, 1, 2) == 3 ? null : "at " + At(119, 10, 1, 2));
+            // he jumped to S1, panned to S3 and then to S2, whose sign was the nearest at the jump: he is at S2
+            U("at_the_jump_is_forgotten_once_he_left", () =>
+            {
+                int nearestAtJump = 2;
+                int far = C.At(row, 119, 10, 1, ref nearestAtJump), back = C.At(row, 60, 10, 1, ref nearestAtJump);
+                return far == 3 && back == 2 ? null : "at " + far + " then " + back;
+            });
             U("keys_first_free_pair", () =>
             {
                 var pairs = new[] { new[] { "Equals", "Minus" }, new[] { "F8", "F7" }, new[] { "F6", "F5" } };

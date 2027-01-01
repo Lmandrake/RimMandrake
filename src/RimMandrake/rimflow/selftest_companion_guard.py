@@ -339,7 +339,10 @@ def install_world(b_hash, fails=False, up=False):
     d = os.path.join(TMP, "install%d" % (len(os.listdir(TMP)) + 1))
     dll, log, scratch = os.path.join(d, "dll", CI.DLL_NAME), os.path.join(d, "log"), os.path.join(d, "scratch")
     os.makedirs(scratch)
-    plant(dll, b_hash)
+    if b_hash == "":            # no companion at all: only its folder, for the stub to write into
+        os.makedirs(os.path.dirname(dll))
+    else:
+        plant(dll, b_hash)
     env = {"RM_COMPANION_REPO": repo.d, "RM_COMPANION_DLL_B": dll, "TEST_BT": BT, "TEST_LOG": log,
            "TEST_WANT": repo.at("HEAD"), "RM_SCRATCH_ROOT": scratch, "TEST_BUILD_FAILS": "1" if fails else ""}
     if b_hash == "want":
@@ -363,6 +366,13 @@ def t_install_puts_the_current_companion_into_an_old_game():
     check(len(need) > 1 and set(need) <= set(guard().EXPORT), "the export has every committed DLL that the builder refers to", need)
 
 
+def t_install_puts_the_companion_into_a_game_that_has_none():
+    rc, said, calls, state, scratch, _r = install_world("")
+    check(rc == 0 and state == "CURRENT", "install on a game with no companion exits 0 and it reads CURRENT", (rc, state, said))
+    check(len(calls) == 1 and "--instance ArchSmall" in calls[0], "build.py deploys once to the game with no companion", calls)
+    check(os.listdir(scratch) == [], "the export for a game with no companion is gone too", os.listdir(scratch))
+
+
 def t_install_on_a_current_game_builds_nothing():
     rc, said, calls, state, _s, _r = install_world("want", up=True)
     check(rc == 0 and calls == [] and "CURRENT" in said, "install on a current game builds nothing, also while it is up", (rc, said, calls))
@@ -383,6 +393,7 @@ def t_an_install_whose_build_fails_says_so_and_cleans_up():
 
 def main():
     for t in (t_install_puts_the_current_companion_into_an_old_game,
+              t_install_puts_the_companion_into_a_game_that_has_none,
               t_install_on_a_current_game_builds_nothing,
               t_install_leaves_a_running_game_alone,
               t_an_install_whose_build_fails_says_so_and_cleans_up,

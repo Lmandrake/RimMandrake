@@ -137,8 +137,6 @@ def judge(f, repo=None, ref=None, fetch=True):
         return dict(out, state=NOT_LIVE, line="%s: %s (no install of it here; nothing to guard)" % (game, NOT_LIVE))
     if f.get("error"):
         return dict(out, state=UNREAD, line="%s: UNREAD %s: %s" % (game, f.get("path"), f["error"]))
-    if f.get("present") is False:
-        return dict(out, state=NONE, line="%s: NONE no companion at %s" % (game, f.get("path")))
     fetched = False
     while True:
         if ref:
@@ -147,6 +145,8 @@ def judge(f, repo=None, ref=None, fetch=True):
             r, commit = current_ref(repo)
         want = CI.srchash_at(repo, commit) if commit else None
         out.update(want=want, ref=r, ref_commit=commit)
+        if f.get("present") is False:       # after `want`: install builds from ref_commit
+            return dict(out, state=NONE, line="%s: NONE no companion at %s" % (game, f.get("path")))
         if want is None:
             return dict(out, state=UNREAD, line="%s: UNREAD the current companion source could not be hashed in %s at %s"
                         % (game, repo, r))

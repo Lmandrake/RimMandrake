@@ -81,10 +81,15 @@ namespace JawaBench.BridgeTools
 
         private static int Jumped => _at < 0 ? -1 : _stops.FindIndex(s => s.Number == _at);
 
-        private static int AtNow()
+        /// <summary>A place of the camera as the game keeps it on the map: a jump and every look after it are compared so.</summary>
+        private static Vector2 OnMap(Map map, float x, float z) =>
+            new Vector2(Mathf.Clamp(x, 2f, map.Size.x - 2f), Mathf.Clamp(z, 2f, map.Size.z - 2f));
+
+        private static int AtNow(Map map)
         {
             Vector3 cam = Find.CameraDriver.MyCamera.transform.position;
-            return Core.At(_stops, cam.x, cam.z, Jumped, _nearestAtJump);
+            Vector2 on = OnMap(map, cam.x, cam.z);
+            return Core.At(_stops, on.x, on.y, Jumped, ref _nearestAtJump);
         }
 
         /// <summary>The sign he jumped to is drawn whole although the camera stands far: its scene needed the far view.</summary>
@@ -156,7 +161,7 @@ namespace JawaBench.BridgeTools
             Vector2 mouse = Event.current.mousePosition;
             Vector3 cam = Find.CameraDriver.MyCamera.transform.position;
             float size = Find.CameraDriver.RootSize;
-            int at = AtNow();
+            int at = AtNow(map);
             foreach (int i in Enumerable.Range(0, _stops.Count).OrderBy(k => k == at ? 0 : 1))     // his own station has the first choice
             {
                 var label = LabelOf(_stops[i]);
@@ -306,7 +311,7 @@ namespace JawaBench.BridgeTools
             ReadKeys();
             if (e.keyCode == KeyCode.None || (e.keyCode != _nextKey && e.keyCode != _backKey) || e.control || e.alt || e.command) return;
             if (Find.WindowStack.AnyWindowAbsorbingAllInput || Find.WindowStack.AnySearchWidgetFocused) return;
-            int at = AtNow(), to = e.keyCode == _nextKey ? Core.Next(_stops.Count, at) : Core.Back(_stops.Count, at);
+            int at = AtNow(map), to = e.keyCode == _nextKey ? Core.Next(_stops.Count, at) : Core.Back(_stops.Count, at);
             e.Use();
             if (to >= 0) Go(_stops[to].Number, "key");
         }
@@ -331,7 +336,8 @@ namespace JawaBench.BridgeTools
             float size = half / view.CellPx;
             cam.SetRootPosAndSize(new Vector3(view.X, cam.transform.position.y, view.Z), size);
             _at = number;
-            _nearestAtJump = Core.Nearest(_stops, Mathf.Clamp(view.X, 2f, map.Size.x - 2f), Mathf.Clamp(view.Z, 2f, map.Size.z - 2f));
+            Vector2 there = OnMap(map, view.X, view.Z);
+            _nearestAtJump = Core.Nearest(_stops, there.x, there.y);
             _wholeSize = size + 0.5f;
             if (by == "key") KeyPresses++; else Clicks++;
             _lastGo = new { to = stop.Short, by, x = view.X, z = view.Z, size, cellPx = view.CellPx, whole = view.Whole,
@@ -385,7 +391,7 @@ namespace JawaBench.BridgeTools
             return new
             {
                 stops = _stops.Select(s => new { number = s.Number, name = s.Name, x = s.X, z = s.Z }).ToList(),
-                at = _stops.Count == 0 ? -1 : _stops[AtNow()].Number,
+                at = _stops.Count == 0 ? -1 : _stops[AtNow(map)].Number,
                 nextKey = _nextKey.ToString(), backKey = _backKey.ToString(), keysText = KeysText(),
                 drawn = !fresh ? null : Hits.Select(h => new
                 {
