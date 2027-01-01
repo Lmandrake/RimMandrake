@@ -1,0 +1,3 @@
+Concept pictures of one creature through the Codex door (the sleeping mother of the Abyss, 2027-01-01): when a blind judge says twice that a body reads as the wrong thing (dragon, tortoise, whale), do not repaint the head again; at least four head edits of the same four-legged, long-tailed body all stayed a wingless dragon. Draw a new body from nothing, attach one picture that already passed, and say in the prompt: take from it only the style, camera, light and materials, and name the body parts that must not appear. The first such draw passed. For a close view, attach the whole-body picture and an enlarged crop of the same body part, and name one joint (an elbow) that must be seen, or a flank reads as a cave wall.
+item: NONE
+home: skills/generating-rimworld-sprites
