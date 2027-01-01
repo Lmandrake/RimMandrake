@@ -4,6 +4,8 @@
   "inputs": [
     "src/RimMandrake/Utils/publish.py",
     "src/RimMandrake/Utils/scratch_clone.py",
+    "src/RimMandrake/Utils/scratch_reap.py",
+    "src/RimMandrake/Utils/disk_grower.py",
     "design/specs/2026-11-25-treecheck-kept-tree/boundary.md"
   ]
 }

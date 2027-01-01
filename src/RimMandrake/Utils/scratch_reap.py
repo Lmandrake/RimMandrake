@@ -4696,6 +4696,34 @@ def prune_orphan_bundles() -> dict:
         return {"error": str(e)}
 
 
+def drop_kept_trees_for_room() -> dict:
+    """OPS_WORKER_CLONE_POOL_RESTORE: ./publish's kept check trees stand for a week unused, and on 2027-01-01 nine of them
+    (71 GB on Archmagi) stood while the pool's floor margin read -5 GB and new worker clones were refused. While the margin
+    is under disk_grower.FALL_GB (the fall that counts as fast growth), publish.drop_idle_kept_for_room drops those idle for
+    scratch_clone.POOL_IDLE_S. Never raises: -> {"margin_gb", "dropped"}, {"error"}, or {} (the trees are on another disk,
+    or there are none)."""
+    try:
+        import disk_grower
+        import publish
+        import scratch_clone
+        pool = scratch_clone.pool_root()
+        root = publish.kept_root(str(pool))
+        if root is None or not os.path.isdir(root) or os.stat(root).st_dev != os.stat(pool).st_dev:
+            return {}
+        d = scratch_clone.pool_reading(risk=False, cached_sizes=True, max_refresh=0)
+        if d["margin_bytes"] is None:
+            return {"error": d["floor_error"]}
+        largest = max((c["bytes"] for c in d["clones"]), default=0)
+
+        def margin():
+            return scratch_clone.floor_reading(largest, pool)["margin_bytes"]
+        dropped = publish.drop_idle_kept_for_room(root, lambda: margin() < disk_grower.FALL_GB * 10**9,
+                                                  scratch_clone.POOL_IDLE_S)
+        return {"dropped": dropped, "margin_gb": round(margin() / 1e9, 2)}
+    except Exception as e:  # noqa: BLE001 - the reap goes on; the record says why no tree was judged
+        return {"error": f"{type(e).__name__}: {e}"}
+
+
 def run(a, sd: Path) -> int:
     global _BEAT_DIR, _ARCHIVE_ROOT, _FIXTURE_DIRS_CACHE
     start = time.time()
@@ -4752,6 +4780,7 @@ def run(a, sd: Path) -> int:
             f.write(json.dumps({"ts": stamp, "apply": a.apply, "summary": tmp, "seat_tmp": seat_tmp,
                                 "rows": tmp_rows}) + "\n")
     orphans = prune_orphan_bundles() if a.apply and os.environ.get("SCRATCH_REAP_ROOTS") is None else {}
+    kept_trees = drop_kept_trees_for_room() if a.apply and os.environ.get("SCRATCH_REAP_ROOTS") is None else {}
     lap("orphans")
     rows = judge_all(ctx)
     lap("judge")
@@ -4796,7 +4825,7 @@ def run(a, sd: Path) -> int:
            "refused_bytes": sum(r["bytes"] or 0 for r in rows if r["verdict"] == "REFUSE"),
            "tmp": dict(tmp, errors=tmp["errors"][:5], before=tmp_before, after=tmp_reading()), "run_tmp": runs_tmp,
            "seat_tmp": dict(seat_tmp, errors=seat_tmp["errors"][:5], failed=seat_tmp["failed"][:5]),
-           "orphan_bundles": orphans, "empty_projects": empty_projects, "phase_s": phase_s,
+           "orphan_bundles": orphans, "kept_trees": kept_trees, "empty_projects": empty_projects, "phase_s": phase_s,
            "archive_root_error": (_ARCHIVE_ROOT or (None, None))[1],
            "borrow_walks": {"n": len(ctx.borrow_walks), "s": round(sum(ctx.borrow_walks), 1),
                             "max_s": max(ctx.borrow_walks, default=0)},
@@ -4818,6 +4847,7 @@ def run(a, sd: Path) -> int:
     else:
         report(rows, a, sd, freed)
         print(f"selftest fixtures: {fixtures}")
+        print(f"kept check trees: {kept_trees}")
         print(f"/tmp backstop: {dict(tmp, errors=tmp['errors'][:3])}")
         print(f"seat TMPDIR backstop: {dict(seat_tmp, errors=seat_tmp['errors'][:3])}")
         for command, timing in rec.get("child_commands", {}).items():

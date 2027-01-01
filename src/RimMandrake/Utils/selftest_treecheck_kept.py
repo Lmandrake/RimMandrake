@@ -830,6 +830,66 @@ def t_a_kept_tree_that_no_lane_uses_is_removed():
           "a-kept-tree-that-no-lane-uses-is-removed: 12 days unused goes; one in use, held, half made or not ours stays (%s)" % have)
 
 
+def t_a_short_disk_drops_idle_kept_trees():
+    """Archmagi, 2027-01-01: nine kept trees, 71 GB, some unused for 3.6 days, stood while the pool's floor margin read
+    -5 GB and new worker clones were refused (OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL)."""
+    import scratch_reap as SR
+    root = Path(BASE, "machine-short-kept")
+
+    def tree(name, hours):
+        d = root / (P.CHECKTREE_PREFIX + name)
+        (d / ".git").mkdir(parents=True)
+        os.utime(d / ".git", (time.time() - hours * 3600,) * 2)
+        return d
+
+    def have():
+        return sorted(n[len(P.CHECKTREE_PREFIX):] for n in os.listdir(root)
+                      if n.startswith(P.CHECKTREE_PREFIX) and not n.endswith(".lock"))
+    for name, hours in (("text-3", 80), ("recovery", 90), ("kept-0", 5), ("refresh", 0), ("tip", 30)):
+        tree(name, hours)
+    (root / (P.CHECKTREE_PREFIX + "half")).mkdir()          # being made: no .git yet
+    held = os.open(str(root / (P.CHECKTREE_PREFIX + "tip.lock")), os.O_CREAT | os.O_RDWR)
+    pool = Path(BASE, "short-pool")
+    pool.mkdir()
+    gb = 10 ** 9
+    free = [250 * gb]                                       # floor 210, no clone: margin 40, then less
+    real_rmtree = P._rmtree_hard
+
+    def rmtree(p):
+        real_rmtree(p)
+        free[0] += 8 * gb
+    patches = [patch.object(SC, "pool_root", lambda: pool), patch.object(SC, "root_free_bytes", lambda path=None: free[0]),
+               patch.object(SC, "pool_floor_bytes", lambda: 210 * gb), patch.object(SC, "state_dir", lambda: pool),
+               patch.object(P, "kept_root", lambda top: str(root)), patch.object(P, "_rmtree_hard", rmtree),
+               patch.dict(sys.modules, {"publish": P, "scratch_clone": SC})]
+    try:
+        fcntl.flock(held, fcntl.LOCK_EX)
+        for x in patches:
+            x.start()
+        r = SR.drop_kept_trees_for_room()
+        check(r.get("dropped") == [] and len(have()) == 6,
+              "a-short-disk-drops-idle-kept-trees: with 40 GB of margin every tree stays (%s, %s)" % (r, have()))
+        free[0] = 225 * gb                                  # margin 15: two trees of 8 GB bring it to 31
+        r = SR.drop_kept_trees_for_room()
+        check(have() == ["half", "kept-0", "refresh", "tip"],
+              "a-short-disk-drops-idle-kept-trees: the longest unused go first and no more than the room needs; a held "
+              "tree stays (%s, %s)" % (r, have()))
+        free[0] = 200 * gb                                  # margin -10: all it may take
+        r = SR.drop_kept_trees_for_room()
+        check(have() == ["half", "refresh", "tip"] and r.get("margin_gb") == -2.0,
+              "a-short-disk-drops-idle-kept-trees: a tree used within the hour, a held one and one with no .git stay, "
+              "and the record reads the margin after (%s, %s)" % (r, have()))
+        with patch.object(SC, "pool_floor_bytes", side_effect=SC.FloorUnreadable("no store")):
+            tree("text", 80)
+            r = SR.drop_kept_trees_for_room()
+        check("no store" in r.get("error", "") and "text" in have(),
+              "a-short-disk-drops-idle-kept-trees: an unreadable floor drops nothing and says so (%s)" % r)
+    finally:
+        for x in reversed(patches):
+            x.stop()
+        os.close(held)
+
+
 def t_a_clone_keeps_no_kept_tree_of_its_own():
     top, a, b = repo("legacy")
     old = os.path.join(top, ".git", KEPT)
@@ -887,6 +947,13 @@ MUTANTS = [
     ("the old per-clone tree stays", "    dropped = _drop_clone_kept(gitdir) if", "    dropped = None if"),
     ("a temp repo writes the machine's trees", '        return os.path.join(RM_ROOT, "treecheck-kept")\n    return None',
      '        return os.path.join(RM_ROOT, "treecheck-kept")\n    return os.path.join(RM_ROOT, "treecheck-kept")'),
+    ("a short disk drops no kept tree", "        if not short():\n            break\n", "        break\n"),
+    ("a short disk drops more than the room needs", "        if not short():\n            break\n", ""),
+    ("a short disk drops the newest first", "sorted((at, n) for at, n in found if at is not None):",
+     "sorted(((at, n) for at, n in found if at is not None), reverse=True):"),
+    ("a short disk drops a tree just used", "time.time() - at > idle_s", "time.time() - at > -1e9"),
+    ("a short disk drops a held tree", "        if fd is None:\n            continue\n        try:\n            at = used(p)",
+     "        fd = fd if fd is not None else os.open(os.devnull, os.O_RDONLY)\n        try:\n            at = used(p)"),
     ("a tree that nothing uses stays", "st_mtime > KEPT_IDLE_S", "st_mtime > 1e12"),
     ("a tree left in the default root stays", "    _drop_extra_kept(old, keep_none=True)\n", "    pass\n"),
     ("a held tree in the default root is removed",
@@ -974,7 +1041,8 @@ def main():
              t_a_repo_outside_rm_root_keeps_its_tree_in_its_own_git_dir,
              t_the_machine_kept_root_serves_only_its_clones, t_a_clone_on_the_large_volume_gets_the_machine_kept_root,
              t_a_fresh_tree_goes_to_the_machine_kept_root,
-             t_a_tree_left_in_the_default_root_is_removed, t_a_kept_tree_that_no_lane_uses_is_removed]
+             t_a_tree_left_in_the_default_root_is_removed, t_a_kept_tree_that_no_lane_uses_is_removed,
+             t_a_short_disk_drops_idle_kept_trees]
     for t in tests:
         try:
             t()

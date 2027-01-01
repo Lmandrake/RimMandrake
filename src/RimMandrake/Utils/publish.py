@@ -3029,6 +3029,41 @@ def _drop_extra_kept(root, keep_none=False, idle_only=False):
             os.close(fd)
 
 
+def drop_idle_kept_for_room(root, short, idle_s):
+    """The disk is short of room (the caller's short()): remove the kept trees under `root` that no check holds and that none
+    used for idle_s, the longest unused first, while short() says so. A dropped tree is made again at its lane's next use.
+    A held tree stays (its flock is tried, never waited for), and so does one with no .git (being made). -> the names
+    removed."""
+    def used(p):
+        try:
+            return os.stat(os.path.join(p, ".git")).st_mtime
+        except OSError:
+            return None
+    try:
+        names = os.listdir(root)
+    except OSError:
+        return []
+    found = [(used(os.path.join(root, n)), n) for n in names
+             if n.startswith(CHECKTREE_PREFIX) and not n.endswith(".lock")]
+    gone = []
+    for _at, n in sorted((at, n) for at, n in found if at is not None):
+        if not short():
+            break
+        p = os.path.join(root, n)
+        fd, _why = _take_kept_lock(p + ".lock")
+        if fd is None:
+            continue
+        try:
+            at = used(p)            # read again under the lock: a check may have used it since the list was made
+            if at is not None and time.time() - at > idle_s:
+                _rmtree_hard(p)
+                if not os.path.lexists(p):
+                    gone.append(n)
+        finally:
+            os.close(fd)
+    return gone
+
+
 def _drop_clone_kept(gitdir):
     """Remove the clone's own kept tree, the layout before the machine's kept trees, when no publish holds it. -> what
     it did, or None."""

@@ -1,6 +1,6 @@
-# BOUNDARY: ./publish keeps one check tree per tree-check slot of the machine and reuses it, Design Version 0.2.0
+# BOUNDARY: ./publish keeps one check tree per tree-check slot of the machine and reuses it, Design Version 0.3.0
 
-Code: `src/RimMandrake/Utils/publish.py` (`full_head_tree`, `_kept_tree_exact`, `_sync_kept_refs`, `_on_term`), and the
+Code: `src/RimMandrake/Utils/publish.py` (`full_head_tree`, `_kept_tree_exact`, `_sync_kept_refs`, `_on_term`, `drop_idle_kept_for_room`), `scratch_reap.py` (`drop_kept_trees_for_room`), and the
 pool's `shed` in `src/RimMandrake/Utils/scratch_clone.py`. Item: `RIMMANDRAKE_REUSE_TREECHECK_TREE_EACH_PUBLISH_WRITES_THREE_GIG`,
 written 2026-11-25; the trees moved from the clone to the machine under `RIMMANDRAKE_SHRINK_STEVEDESKTOP_CLONES_FOUR_FILL_ITS_EIGHTY_GIG`
 the same day. Each promise has a test of its name in `src/RimMandrake/Utils/selftest_treecheck_kept.py`.
@@ -143,9 +143,19 @@ refused a fifth run at its disk floor.
   the tip check until 2026-12-15, and its 7.1 GB tree stood until `~/rmbig` read 0 MB free on 2026-12-27. A lane that comes
   back makes its tree again (53.8 s the same day).
 
+- **a-short-disk-drops-idle-kept-trees.** While the clone pool's floor margin on the kept trees' disk is under
+  `disk_grower.FALL_GB`, each apply run of `scratch_reap.py` removes kept trees that no publish holds and that none used for
+  `scratch_clone.POOL_IDLE_S`, the longest unused first, and stops when the margin is back. A held tree, a tree used since,
+  a tree with no `.git` yet and every tree under an unreadable floor stay. The run's record names what went (`kept_trees`).
+  Evidence: Archmagi, 2027-01-01 3:23 AM PST, nine kept trees held 71 GB (two unused for 3.6 days) and the margin read
+  -5.1 GB, so new worker clones were refused (`OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL`). A dropped tree costs its next
+  user one fresh checkout.
+
 ## LIMITS
 
-- No new limit. The git calls of a reuse are bounded by the existing hang guard `CHECKTREE_GIT_TIMEOUT_S` (1800 s; its
+- A short disk takes idle kept trees: `a-short-disk-drops-idle-kept-trees` uses two numbers that already guard the same
+  danger elsewhere (`disk_grower.FALL_GB`, `scratch_clone.POOL_IDLE_S`). It ends no work.
+- No other new limit. The git calls of a reuse are bounded by the existing hang guard `CHECKTREE_GIT_TIMEOUT_S` (1800 s; its
   danger and evidence are written beside it in `publish.py`).
 
 ## PROOF
