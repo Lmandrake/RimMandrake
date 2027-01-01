@@ -274,6 +274,11 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 - Ship a real Mod Settings screen with plain on/off switches, tuning defaults matching shipped behaviour, and graceful degradation. Full text: `design/RimMandrake/standing_rulings.md` §Every mod ships superb Mod Settings.
 
+### Every interface is of one cloth: the old scope
+
+- Give every window, page, button and settings screen of ours the look "the old scope" (amber lines of light on dark glass, in a grimy housing), and take each colour and picture from the one skin file. Full text: `design/specs/2026-12-31-jawa-interface/one_skin.md` §The law for every window of the whole game.
+- Enforcement: none yet, the run RIMMANDRAKE_PAINT_THE_JAWA_INTERFACE_AS_THE_OLD_SCOPE writes the check.
+
 ### If it flies in the fiction, it flies in the game
 
 - Give touched flyers real flight (`MaxFlightTime`, directional flip-book) verified via `Pawn_FlightTracker`; an agent may run a live flight test, but flight is fast and hard to capture: stills show airborne state, track and speed, not animation smoothness. Full text: `design/RimMandrake/standing_rulings.md` §If it flies in the fiction, it flies in the game.

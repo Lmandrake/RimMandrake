@@ -423,12 +423,12 @@
    }
   },
   {
-   "statement": "The interface of the game looks like the helm of the Utinni: every window, button and bar is a panel of ancient ship controls, \"old and worn but not brown rusted\"; the rusty scavenger look and rusty buttons are out. [HISWORDS:839]",
+   "statement": "Every interface of the whole game is of one cloth, and its look is the old scope: an amber screen in a grimy housing with loose wires, lines of light on dark glass, as at the helm of the Utinni, \"old and worn but not brown rusted\". It covers the game's own windows, the windows of our mods and those of other mods; the rusty scavenger look and rusty buttons are out. His pick of 2026-12-31: \"jawa interface, option (C) all the way!\" [SAID:3731]",
    "sources": {
-    "HISWORDS:839": {
-     "file": "design/truestore/his_words/words.jsonl",
+    "SAID:3731": {
+     "file": "infrastructure/state/said/said.jsonl",
      "text": [
-      "{\"id\": \"doc:design/Jawa/worldbuilding/ui_shell_spec.md:17.w1\", \"at\": \"2026-09-05T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I think the console should be more like the ancient ship controls than the rusty scavenger look. The whole UI should look like you are at the helm of the Utinni. So it can look old and worn but not brown rusted.\", \"subjects\": [\"art_and_look\", \"the_ship\"], \"about\": \"the screens look like the old, worn helm of the Utinni\", \"context\": \"He was speaking of the windows and buttons of the game.\"}"
+      "{\"at\": \"2027-01-01T02:40:26Z\", \"eid\": \"S20270101T024026Z-da37\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20270101T024026Z-da37\", \"session\": \"158fc1e2-be66-40f5-86fa-595a25005f0c\", \"source\": \"typed\", \"words\": \"jawa interface, option (C) all the way!\"}"
      ]
     }
    }

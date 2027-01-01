@@ -12,6 +12,25 @@ The user, 1:00 PM PST Sep 5 2026: "I think the console should be more like the a
 scavenger look. The whole UI should look like you are at the helm of the Utinni. So it can look old and worn but not
 brown rusted."
 
+## The law for every window of the whole game
+
+The user picked look C on 2026-12-31, 6:40 PM PST: "jawa interface, option (C) all the way!" At 6:43 PM PST he made the pick the
+law for every interface: "And we need to capture this for all other UI's we're developing in the game, for the whole game, so
+it's all of one cloth."
+
+Look C is **the old scope**: an amber screen in a grimy housing with loose wires, lines of light on dark glass. Each window,
+page, button, tab, bar, picker and settings screen of ours takes this look.
+
+- Take each colour, frame and lamp from `src/RimUtinni/MenuShell/Textures/Skin/skin.xml`. Write no colour of your own in a window. C# reads the file through `src/RimMandrake/_Shared/Skin/SkinHome.cs`; a drawn mock reads it through `skin_home.py css`.
+- Draw a mock of a new window in this look, never in the plain grey of the game or in a style of its own.
+- The bright amber marks what matters, and the soft amber carries the rest. Long text is calm and sharp. The meaning colours of the game (danger, good, quality) stay readable.
+- No Earth object, no brown rust, and no Aurebesh as interface text.
+- A mod that runs without the Menu Shell falls back to the plain windows of the game.
+- This law wins over an older house look, for example the one in HanSolo `concepts/MenuCraft/DESIGN.md`. That page still holds for layout and for how a window behaves.
+
+Pictures of the look: `D:\ClaudeWork\rimmandrake\art\jawa-interface-2026-12-31\C_scope_droids.png`, `C_scope_bills.png` and `C_scope_bar.png`.
+Enforcement: none yet, no program reads a window's code for a colour of its own; the run RIMMANDRAKE_PAINT_THE_JAWA_INTERFACE_AS_THE_OLD_SCOPE writes that check.
+
 ## What this version is for the player
 
 1. From the first screen on, each window of the game looks like a panel at the helm of the Utinni: worn ship metal, thin
