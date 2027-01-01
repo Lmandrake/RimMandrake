@@ -227,6 +227,27 @@ def t_a_missing_picture_asks_nobody():
 
 
 
+def t_claude_leaves_no_session_folder():
+    """Claude Code makes a folder for each session under CLAUDE_CODE_TMPDIR. In the seat's folder they stayed:
+    2,501 stood in ~/.seat-tmp/BENCH on 2027-01-01, about 1,400 a day, each judged by the reaper before it went."""
+    made = []
+
+    def leaves(argv, **kw):
+        own = Path((kw.get("env") or os.environ)["CLAUDE_CODE_TMPDIR"])
+        inside = own / "claude-1000" / "project" / "session"
+        inside.mkdir(parents=True)
+        made.append((own, Path(kw["cwd"])))
+        return done(argv, out=json.dumps({"result": "KEEP", "modelUsage": {"claude-x": {}}}))
+
+    with mock.patch.dict(os.environ, {"CLAUDE_CODE_TMPDIR": str(TMP / "seat")}):
+        PJ.ask_claude("q", [A], name="n", model="opus", runner=leaves)
+    own, room = made[0]
+    check("claude-leaves-nothing: the session's folder is the call's own, outside the seat's and outside the room",
+          own != TMP / "seat" and room not in own.parents and own != room, (own, room))
+    check("claude-leaves-nothing: and it is gone when the call returns", not own.exists(), own)
+
+
+
 def t_pictures_in_order():
     with mock.patch.object(agy_transport, "local_agy", return_value="/x/agy"):
         a = PJ.ask_gemini("which?", [A, B], name="SECRET round 2", model="gem", runner=local, schema={"type": "object"})
@@ -317,6 +338,7 @@ def main():
                  t_claude_when_gemini_fails,
                  t_no_judge_is_no_verdict,
                  t_a_missing_picture_asks_nobody,
+                 t_claude_leaves_no_session_folder,
                  t_pictures_in_order,
                  t_gemini_over_ssh,
                  t_room_from_the_agy_host,

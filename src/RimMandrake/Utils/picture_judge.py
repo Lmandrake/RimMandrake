@@ -207,14 +207,17 @@ def ask_claude(prompt, images, *, name, model=None, schema=None, runner=subproce
     names = room_names(images)
     model = model or role_models.model("rm-judge")
     t0 = time.monotonic()
-    with tempfile.TemporaryDirectory(prefix="rm-picture-judge-") as room:
+    # Claude Code makes a folder for each session under CLAUDE_CODE_TMPDIR. This call's is its own and goes with it: in
+    # the seat's folder they stayed, about 1,400 a day, for the reaper to judge one at a time (2027-01-01).
+    with tempfile.TemporaryDirectory(prefix="rm-picture-judge-") as room, \
+            tempfile.TemporaryDirectory(prefix="rm-picture-judge-cc-") as own:
         for p, f in zip(images, names):
             Path(room, f).write_bytes(Path(p).read_bytes())
         cmd = [str(HERE / "claude_routed.sh"), "-p", "--output-format", "json", "--model", model,
                "--dangerously-skip-permissions", *effort.effort_args(model), *JT.title_args("Picture judge", name),
                "--allowed-tools", "Read"]
         r = runner(cmd, input=whole_prompt(prompt, names, schema), cwd=room, capture_output=True, text=True,
-                   timeout=time_budget.JUDGE_S)
+                   env=dict(os.environ, CLAUDE_CODE_TMPDIR=own), timeout=time_budget.JUDGE_S)
     try:
         reply = json.loads(r.stdout)
     except ValueError:

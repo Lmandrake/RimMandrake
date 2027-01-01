@@ -4229,6 +4229,24 @@ def run_root_is_ours() -> bool:
     return any(Path(os.path.realpath(r)) in rt.parents for r in roots())
 
 
+def drop_empty_projects() -> int:
+    """<SEAT>/claude-<uid>/<project>/ that is empty and older than the TTL. A session's removal leaves its project folder,
+    and nothing else took it: 7,563 stood in Archmagi's seat folder (2027-01-01). rmdir takes an empty folder alone."""
+    n, now, ttl = 0, time.time(), ttl_s()
+    for r in roots():
+        if r.name not in SEAT_TMP_NAMES:
+            continue
+        for s in glob.glob(str(r / "*" / "claude-*" / "*")):
+            try:
+                st = os.lstat(s)
+                if stat.S_ISDIR(st.st_mode) and now - max(touched(st)) >= ttl:
+                    os.rmdir(s)
+                    n += 1
+            except OSError:         # it holds something, or it went by itself
+                continue
+    return n
+
+
 def sweep_run_tmp(deadline: float = 0) -> dict:
     """Remove the TMPDIRs of runs that are over (rimflow/run_tmp.py): this hourly run is what removes them."""
     try:
@@ -4742,6 +4760,7 @@ def run(a, sd: Path) -> int:
     freed, deferred = 0, 0
     if a.apply:
         freed, deferred = apply_rows(rows, ctx, a.max_seconds, failures, start)
+    empty_projects = drop_empty_projects() if a.apply else 0
     lap("apply")
     rotate(sd / "runs.jsonl")
     with open(sd / "runs.jsonl", "a") as f:
@@ -4777,7 +4796,7 @@ def run(a, sd: Path) -> int:
            "refused_bytes": sum(r["bytes"] or 0 for r in rows if r["verdict"] == "REFUSE"),
            "tmp": dict(tmp, errors=tmp["errors"][:5], before=tmp_before, after=tmp_reading()), "run_tmp": runs_tmp,
            "seat_tmp": dict(seat_tmp, errors=seat_tmp["errors"][:5], failed=seat_tmp["failed"][:5]),
-           "orphan_bundles": orphans, "phase_s": phase_s,
+           "orphan_bundles": orphans, "empty_projects": empty_projects, "phase_s": phase_s,
            "archive_root_error": (_ARCHIVE_ROOT or (None, None))[1],
            "borrow_walks": {"n": len(ctx.borrow_walks), "s": round(sum(ctx.borrow_walks), 1),
                             "max_s": max(ctx.borrow_walks, default=0)},
