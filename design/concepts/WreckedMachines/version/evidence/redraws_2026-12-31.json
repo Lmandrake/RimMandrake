@@ -1,0 +1,471 @@
+{
+ "his_words": "Pass and allow redraws. (2026-12-31, 9:25 PM PST, S20270101T052542Z-7ea7)",
+ "rule": "a redraw goes in only when a blind judge finds it plainly better than the present picture (the words in the pairs name PRESENT, the picture that landed in 30a90b03f94)",
+ "maker": "Codex through the art queue, jobs wm1231_*; TRY_2 of the saw is job ..._e with the stones of job ..._b put back in east; TRY_2 of the oven is job ..._b in east and west and job ..._f in north, brought to the brightness of its south picture, which is not redrawn",
+ "judges": "three fresh Opus judges, each of whom saw only shuffled rows",
+ "grades": {
+  "VanometricPowerCell_Wrecked": {
+   "installed": "TRY_b",
+   "round_1": {
+    "rows": {
+     "A": "Pristine",
+     "B": "PRESENT",
+     "C": "TRY_b",
+     "D": "Kludged",
+     "E": "TRY_a",
+     "F": "Refurbished"
+    },
+    "grades_read_blind": {
+     "A": "Original",
+     "B": "Wrecked",
+     "C": "Wrecked",
+     "D": "Kludged",
+     "E": "Wrecked",
+     "F": "Refurbished"
+    },
+    "ranking": [
+     "TRY_b",
+     "TRY_a",
+     "PRESENT"
+    ],
+    "pairs": {
+     "TRY_b over TRY_a": "a little better: C is ragged everywhere (crumpled top, tilted stub, shards across the bed, hanging clamp); E has two neat matching stubs round a clean straight-edged black slot, which from far can look like an empty bay, though its bitten-off corner breaks the outline better",
+     "TRY_b over PRESENT": "plainly better: in C the crystal is smashed and gone from the middle, dead at one look; in B it is whole and gleaming",
+     "TRY_a over PRESENT": "plainly better: E has a snapped crystal, a black void and a torn-off corner; B is a rusty case round an intact crystal"
+    },
+    "verdicts": {
+     "TRY_b": {
+      "verdict": "PASS",
+      "why": "Dead at a glance: smashed crystal, shards and crumpled case, and still clearly this cell with its caps and front panel.",
+      "faults": [
+       "south/north vs east/west: the top cap and stub are bent over in south but sit straight in east",
+       "all: very dark in the middle, so the shards fade at far size"
+      ]
+     },
+     "TRY_a": {
+      "verdict": "PASS",
+      "why": "Snapped crystal, empty middle and a lost corner read as wrecked at once.",
+      "faults": [
+       "east/west: the torn corner ends in thin 1 px hooks with stair-step edges, rough when zoomed in",
+       "all: the empty middle is a smooth, straight-edged black box, tidier than the rest of the wreck",
+       "south/north: has a second hole in the top-right corner that east/west do not show"
+      ]
+     },
+     "PRESENT": {
+      "verdict": "WEAK",
+      "why": "Rust and torn edges say wrecked, but the whole shining crystal says it still works: 'the wrecked isn't wrecked enough'. Close to FAIL.",
+      "faults": [
+       "all: crystal undamaged, with a bright highlight",
+       "east/west: the outline is almost whole; only one small corner hole shows from far"
+      ]
+     }
+    }
+   }
+  },
+  "VanometricPowerCell_Kludged": {
+   "installed": "TRY_d",
+   "round_1": {
+    "rows": {
+     "A": "Wrecked",
+     "B": "Refurbished",
+     "C": "Pristine",
+     "D": "PRESENT",
+     "E": "TRY_d",
+     "F": "TRY_c"
+    },
+    "grades_read_blind": {
+     "A": "Wrecked",
+     "B": "Refurbished",
+     "C": "Original",
+     "D": "Kludged",
+     "E": "Kludged",
+     "F": "Kludged"
+    },
+    "ranking": [
+     "TRY_d",
+     "TRY_c",
+     "PRESENT"
+    ],
+    "pairs": {
+     "TRY_d over TRY_c": "a little better: E looks barely working (crystal in tilted chunks, crooked lashed sticks, a screw clamp, a split can that leaks black); F holds the same broken crystal in two straight rails with a centred strap, which is tidier, and its can fills in the cut corner of the case",
+     "TRY_d over PRESENT": "plainly better: in E the crystal itself is broken and bodged and one end cap is a cooking pot; in D the crystal, both steel caps and all four clamps are factory-perfect and only the rim is dressed up",
+     "TRY_c over PRESENT": "plainly better: F shows a cracked crystal in a wooden splint with a pot for an end cap; D has a flawless crystal in the middle, which is what the eye goes to from far"
+    },
+    "verdicts": {
+     "TRY_d": {
+      "verdict": "PASS",
+      "why": "Reads loudly as a failing bodge from far, and is still plainly the same long crystal cell with the same front panel.",
+      "faults": [
+       "south/north: the can's cap sits on the cut top-right corner of the case, 1-2 px at the outline; not visible in play",
+       "south/north: busy at far size, the sticks and clamp run together a little"
+      ]
+     },
+     "TRY_c": {
+      "verdict": "PASS",
+      "why": "Cracked crystal in a wooden splint, big red can and hazard plate read as Kludged at once; a little too orderly.",
+      "faults": [
+       "south/north: the red can covers the cut top-right corner of the case and passes the Original outline there by about 3 px (sheet scale)",
+       "east/west: the orange hose comes out from under the splint and joins nothing clear"
+      ]
+     },
+     "PRESENT": {
+      "verdict": "WEAK",
+      "why": "Reads as Kludged only by its rim; the whole core is pristine, so it leans to Refurbished.",
+      "faults": [
+       "all: crystal, end caps and clamps are undamaged and unrepaired",
+       "south/north: the right edge (can, hose) runs 1 px past the Original outline; not visible in play"
+      ]
+     }
+    }
+   }
+  },
+  "AutomatedMachiningBay_Refurbished": {
+   "installed": "TRY_b",
+   "round_1": {
+    "rows": {
+     "A": "PRESENT",
+     "B": "Kludged",
+     "C": "TRY_b",
+     "D": "Pristine",
+     "E": "TRY_a",
+     "F": "Wrecked"
+    },
+    "grades_read_blind": {
+     "A": "Refurbished",
+     "B": "Kludged",
+     "C": "Refurbished",
+     "D": "Original",
+     "E": "Refurbished",
+     "F": "Wrecked"
+    },
+    "ranking": [
+     "TRY_b",
+     "TRY_a",
+     "PRESENT"
+    ],
+    "pairs": {
+     "TRY_b over TRY_a": "a little better: in C every brass pipe joins a cylinder to a clamp block in all four facings; in E the lower elbow in east and west bends away from the block and ends at nothing. From far the two are near equal, and E's copper blocks show slightly more",
+     "TRY_b over PRESENT": "plainly better: C has brass nozzles, copper blocks, brass bands and a patchwork floor; A is the Original's grey and teal machine with a patched rim and small dials",
+     "TRY_a over PRESENT": "plainly better: E's brass and copper show from far; A looks like the Original there"
+    },
+    "verdicts": {
+     "TRY_b": {
+      "verdict": "PASS",
+      "why": "Competent repair in the wrong technology, read at once: brass, copper, rivets, pipes; same machine, same layout.",
+      "faults": [
+       "south: the base knobs are plain steel, while the other three facings have brass handwheels there",
+       "south: the left cylinder carries an extra handwheel that no other facing shows",
+       "west: the lower-left elbow runs tight against the handwheel"
+      ]
+     },
+     "TRY_a": {
+      "verdict": "PASS",
+      "why": "Same loud brass and copper reading as C; spoiled only by two pipes that lead nowhere.",
+      "faults": [
+       "east: the lower-left elbow bends down, away from the clamp block, and ends under the nozzle",
+       "west: the lower-right elbow does the same",
+       "south: the left cylinder has a handwheel where the other facings have a copper patch"
+      ]
+     },
+     "PRESENT": {
+      "verdict": "FAIL",
+      "why": "From far it passes for the Original: same grey blocks, nozzles and teal cylinders, only a patched rim and small dials. 'NONE of them should pass for the Pristine version'.",
+      "faults": [
+       "all: the repair is confined to the rim and to details too small for play zoom",
+       "south: the dial is on the left cylinder and the bases have plain knobs; in the other facings the dials are on the bases"
+      ]
+     }
+    }
+   }
+  },
+  "AutomatedMasonrySaw_Kludged": {
+   "installed": "TRY_2",
+   "round_1": {
+    "rows": {
+     "A": "TRY_b",
+     "B": "Wrecked",
+     "C": "PRESENT",
+     "D": "Refurbished",
+     "E": "Pristine",
+     "F": "TRY_a"
+    },
+    "grades_read_blind": {
+     "A": "Kludged",
+     "B": "Wrecked",
+     "C": "Kludged",
+     "D": "Refurbished",
+     "E": "Original",
+     "F": "Kludged"
+    },
+    "ranking": [
+     "TRY_b",
+     "TRY_a",
+     "PRESENT"
+    ],
+    "pairs": {
+     "TRY_b over TRY_a": "a little better: A's rusty barrel also replaces the big top hood in east and west, so the main shape is bodged in every facing, and its rust and patches are louder; F leaves that hood whole in east and west and stands a cut-off barrel on the floor. F's barrel is the better drawn one in south and north",
+     "TRY_b over PRESENT": "plainly better: A has broken rollers, a chained barrel, boards, holes and an oil leak; C has perfect belts, a whole hood and a clean floor",
+     "TRY_a over PRESENT": "plainly better: F has broken, sack-patched belts, a barrel, boards and a leak; C has one bad arm and a torn grille on an otherwise sound machine"
+    },
+    "verdicts": {
+     "TRY_b": {
+      "verdict": "PASS",
+      "why": "Barely working at one look, and clearly the same saw: grille, belts, arms and stone piles are all in place.",
+      "faults": [
+       "north: the yellow cylinder and the barrel did not change sides; after a half turn they must (cylinder right, barrel left)",
+       "west: the cylinder is still at the bottom and the barrel at the top; turned from south they must be the other way round",
+       "all: the red-white strip and the board jump corners (south: strip right, board left; east and west: strip left, board right; north: as south)",
+       "south: the barrel is bent like a curved sheet, not a round drum",
+       "north: the barrel is cut short behind the button box"
+      ]
+     },
+     "TRY_a": {
+      "verdict": "PASS",
+      "why": "Broken belts, barrel, boards and leak read as Kludged at once; slightly quieter than A in east and west, where the top hood is whole.",
+      "faults": [
+       "all: cylinder, barrel, strip, board and bitten corner keep their place on the screen and do not turn with the machine",
+       "east: the barrel is cut off at a slant and stands half over the belt housing, and looks pasted on",
+       "east/west: the barrel is an extra part on the floor, while in south and north it replaces the right arm"
+      ]
+     },
+     "PRESENT": {
+      "verdict": "WEAK",
+      "why": "Reads as a worn machine with one bad arm: both belts, the hood and the floor are sound, so the state is quiet from far.",
+      "faults": [
+       "all: cylinder and bitten corner keep their place on the screen and do not turn with the machine",
+       "all: belts are perfect, nothing there looks barely working"
+      ]
+     }
+    }
+   },
+   "round_2": {
+    "rows": {
+     "A": "Refurbished",
+     "B": "PRESENT",
+     "C": "Pristine",
+     "D": "Wrecked",
+     "E": "TRY_b",
+     "F": "TRY_2"
+    },
+    "grades_read_blind": {
+     "A": "Refurbished",
+     "B": "Kludged",
+     "C": "Original",
+     "D": "Wrecked",
+     "E": "Kludged",
+     "F": "Kludged"
+    },
+    "ranking": [
+     "TRY_2",
+     "TRY_b",
+     "PRESENT"
+    ],
+    "pairs": {
+     "TRY_2 over TRY_b": "a little better: same south picture and equally loud, but F's barrel, yellow cylinder, tape and boards move round with the machine in north and west, while E keeps cylinder left / barrel right in north and barrel top / cylinder bottom in west; E west also has two see-through holes in the green belt",
+     "TRY_2 over PRESENT": "plainly better: F shouts Kludged from far (chained blue barrel, broken belts, boards, tape, rust holes, oil); B is an even brown machine with one yellow cylinder and sound belts, and its cylinder does not turn",
+     "TRY_b over PRESENT": "plainly better: same loud barrel, broken belts, boards and tape against B's single bodge; both share the fault that the big parts do not turn in north and west"
+    },
+    "verdicts": {
+     "TRY_2": {
+      "verdict": "PASS",
+      "why": "Loud, obviously barely working, same machine, big patches turn correctly in all four facings; only small faults",
+      "faults": [
+       "north: the mesh tear stays on the right while its striped brace moved to the left, so the brace props the whole side",
+       "west: the mesh tear and brace stay on the right; turned they belong at the bottom",
+       "west: one tiny see-through hole (about 4 px on the sheet) beside the lower end of the orange-side housing",
+       "east, west: the bitten corner stays bottom right; it should be top right in east and bottom left in west"
+      ]
+     },
+     "TRY_b": {
+      "verdict": "WEAK",
+      "why": "As loud as F, but the barrel and cylinder do not turn in north and west, and the west belt has see-through holes",
+      "faults": [
+       "north: yellow cylinder still left and barrel still right, as in south; they should have changed sides; board and tape also stay at the bottom",
+       "west: barrel still on top and cylinder still at the bottom, as in east; they should be the other way round",
+       "west: two see-through holes in the green belt, the ground shows through where the other gaps are black",
+       "east: striped tape sits bottom left; it should be top right",
+       "north, west: the mesh tear does not turn"
+      ]
+     },
+     "PRESENT": {
+      "verdict": "WEAK",
+      "why": "Reads as an old rusty machine with one repair, too quiet for 'obviously wrong', and the bodge does not turn",
+      "faults": [
+       "all: quiet from far; belts whole and clean, body even brown, only the cylinder and the torn mesh speak",
+       "north: yellow cylinder still on the left; it should be on the right",
+       "west: yellow cylinder still at the bottom; it should be at the top",
+       "north, west: the mesh tear does not turn",
+       "east, north, west: the bitten corner stays bottom right and shrinks almost to nothing in north"
+      ]
+     }
+    }
+   }
+  },
+  "ConveyorOven_Kludged": {
+   "installed": "TRY_2",
+   "round_1": {
+    "rows": {
+     "A": "TRY_a",
+     "B": "Pristine",
+     "C": "TRY_b",
+     "D": "Wrecked",
+     "E": "PRESENT",
+     "F": "Refurbished"
+    },
+    "grades_read_blind": {
+     "A": "Kludged",
+     "B": "Original",
+     "C": "Kludged",
+     "D": "Wrecked",
+     "E": "Kludged",
+     "F": "Refurbished"
+    },
+    "ranking": [
+     "TRY_b",
+     "TRY_a",
+     "PRESENT"
+    ],
+    "pairs": {
+     "TRY_b over TRY_a": "a little better: C keeps the sacking patch on the third input belt in east and west, as in south; in A that belt is suddenly whole. Against C: its east and west are brighter and harsher than its south, more so than A's. South and north are the same pictures",
+     "TRY_b over PRESENT": "plainly better: in C the tin hood and every patch turn with the machine (hood left in east, right in west); in E the hood stays along the top and the whole patch pile stands upright in all facings",
+     "TRY_a over PRESENT": "plainly better: same reason, hood and patches turn in A and do not in E; A's one missing sacking patch is small beside that"
+    },
+    "verdicts": {
+     "TRY_b": {
+      "verdict": "PASS",
+      "why": "Loudly Kludged from far; hood, chimney, signs, wheel and all three input belts turn correctly from south to east and west.",
+      "faults": [
+       "north: the hood is at the input end and all patches stand as in south, not turned half round (same picture in A, C and E)",
+       "north: the chimney stands over the third input belt and its arrow (same in A, C and E)",
+       "east/west: clearly brighter and more contrasty than south and north, so the machine changes tone when turned",
+       "east/west: the chimney is a bent open pipe; in south and north it has a cone cap"
+      ]
+     },
+     "TRY_a": {
+      "verdict": "WEAK",
+      "why": "Reads just as loudly as C and turns correctly, but one repair vanishes when the machine is turned; WEAK for that, not for quietness.",
+      "faults": [
+       "east: the top input belt is whole; it must carry the sacking patch that south shows on the right",
+       "west: the bottom input belt is whole, same fault",
+       "north: hood and patches are not turned half round (same picture in A, C and E)",
+       "east/west: the chimney is an open pipe; in south and north it has a cone cap",
+       "east/west: somewhat more contrasty than south and north"
+      ]
+     },
+     "PRESENT": {
+      "verdict": "FAIL",
+      "why": "State reads loudly and the tone is even, but the hood lies along the top in east and west, where it must lie along the side: not the same machine turned.",
+      "faults": [
+       "east: hood along the top, must be along the left",
+       "west: hood along the top, must be along the right",
+       "east/west: boards, signs, wheel, grating and chimney stand as in south and do not turn",
+       "east: an extra hose and a knob on the control box that no other facing has",
+       "north: hood and patches are not turned half round (same picture in A, C and E)"
+      ]
+     }
+    }
+   },
+   "round_2": {
+    "rows": {
+     "A": "TRY_2",
+     "B": "Wrecked",
+     "C": "TRY_b",
+     "D": "Pristine",
+     "E": "Refurbished",
+     "F": "PRESENT"
+    },
+    "grades_read_blind": {
+     "A": "Kludged",
+     "B": "Wrecked",
+     "C": "Kludged",
+     "D": "Original",
+     "E": "Refurbished",
+     "F": "Kludged"
+    },
+    "ranking": [
+     "TRY_2",
+     "TRY_b",
+     "PRESENT"
+    ],
+    "pairs": {
+     "TRY_2 over TRY_b": "a little better: same south and same east/west drawing, but A's north is truly turned half round and A keeps one tone; C's north is the upright south pile again, and C's east and west are clearly brighter and harsher than its south and north",
+     "TRY_2 over PRESENT": "a little better: A's sheet, chimney, sign, wheel and boards turn with the machine in all four facings; F shows the same upright pile in every facing, pushed onto the middle hood in east and west. F does keep more of the oven's frame visible",
+     "TRY_b over PRESENT": "a little better: C's pile turns correctly in east and west and is louder there, F's turns in none; but C pays with a jump in tone that F does not have, so the margin is small"
+    },
+    "verdicts": {
+     "TRY_2": {
+      "verdict": "PASS",
+      "why": "Loud from far, even tone, every patch and every blocked output turns correctly in all four facings, nothing notable passes the outline",
+      "faults": [
+       "east, west, north: the pile covers almost all of the oven's hood and frame, so the same-machine reading hangs on the belts and end blocks",
+       "all: the green input arrow is half hidden under the tin sheet"
+      ]
+     },
+     "TRY_b": {
+      "verdict": "WEAK",
+      "why": "Loud, but the set does not hold together: north is not turned and east/west have another tone than south/north",
+      "faults": [
+       "north: pile is upright as in south; sheet and chimney should be at the bottom, sign lower left, wheel right",
+       "north: boarded output is top left and sacking top right; they should be swapped",
+       "north: the chimney covers part of the right output and its arrow",
+       "east, west: visibly brighter, more contrasty and more saturated than south and north",
+       "south, east, west: the green input arrow is half hidden under the tin sheet"
+      ]
+     },
+     "PRESENT": {
+      "verdict": "WEAK",
+      "why": "Reads Kludged, with one tone and the frame best kept, but the scrap pile never turns with the machine",
+      "faults": [
+       "east: pile upright on the middle hood; the tin sheet should be at the left end, sign upper left, wheel at the bottom",
+       "west: same upright pile; the tin sheet should be at the right end, wheel at the top, blue disc at the bottom",
+       "north: pile upright as in south; sheet and chimney should be at the bottom",
+       "north: boarded output is top left and sacking top right; they should be swapped",
+       "north: the chimney covers part of the right output and its arrow",
+       "east, west: pile is smaller and the plain brown body larger, so a little quieter than south",
+       "south: the green input arrow is half hidden under the tin sheet"
+      ]
+     }
+    }
+   },
+   "round_3": {
+    "rows": {
+     "A": "Wrecked",
+     "B": "TRY_2",
+     "C": "Pristine",
+     "D": "Refurbished",
+     "E": "PRESENT"
+    },
+    "better": "TRY_2",
+    "how_much": "plainly better",
+    "why": "In B every patch turns with the machine: tin roof and chimney stay at the intake end, planks and sacking stay on the same two outputs, the sign, drum lid, wheel and grating keep their places. In E the same upright pile of patches is pasted into all four facings, so the roof lies at the intake in south, at the outputs in north and along a long side in east and west.",
+    "verdicts": {
+     "TRY_2": {
+      "verdict": "PASS",
+      "why": "Loud Kludged from far in all four facings, and one and the same object turned; only small drawing faults.",
+      "faults": [
+       "north: the chimney cap points down the picture, so the chimney looks upside down",
+       "east, west: the chimney is an open elbow pipe, but south and north show a conical cap",
+       "east, west: thin bright orange-yellow rim along the top edge; about 1 to 3 px at sheet scale, not visible from far",
+       "east, west: the raised stepped collars of the output end and the raised housing of the Original are flattened, so the ports, arrows and frame carry the likeness",
+       "north: pipes and a vent panel appear behind the outputs, and the oil stain of south is missing"
+      ]
+     },
+     "PRESENT": {
+      "verdict": "FAIL",
+      "why": "Loud Kludged, and each picture alone is good, but the patches do not turn with the machine; side by side the four facings are not one object.",
+      "faults": [
+       "north: roof and chimney sit at the output end; in south they sit at the intake end",
+       "north: sign, drum lid, wheel, grating and wood patch stand in the same places as in south, not turned half round",
+       "north: planks are on the left output and sacking on the right; a half turn puts them the other way round",
+       "north: the chimney covers part of the right output and its arrow",
+       "east: the patch pile is upright as in south, not turned a quarter; the roof lies along the top long side, not at the intake end on the left",
+       "west: the patch pile is the same upright one as in east, not turned; the roof lies along the top long side, not at the intake end on the right",
+       "east, west: the chimney tip stands at the very limit of the Original's outline (a few px at most, not visible from far)"
+      ]
+     }
+    }
+   },
+   "note": "Round 2 called TRY_2 only a little better than PRESENT; round 1 had called its east and west plainly better. The maker then asked one more judge, whose word was to decide: plainly better. The brief of round 3 told the judge that the owner has rejected machines that do not match their own other facings."
+  }
+ }
+}

@@ -5,14 +5,14 @@
  "slots": [
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Kludged/ConveyorOven_east.png",
-   "sha": "cd7027db0b6a177132d6be3710cec41aa9b3e432db38252bc1a19eb29e07d42c",
+   "sha": "f5ca7d3dafcc24bf47d79373e5b3a95453bb8bc2a22904dff737f27a8dbf76d5",
    "tier": "kludged",
    "facing": "east",
    "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Kludged/ConveyorOven_north.png",
-   "sha": "21826e961163f19c9baf711faabb4470e5b2be3d602eb817c759eddb60365740",
+   "sha": "181994ac48ea6ca23f910bf6334020e28282792ccc096f3f9d584d42c317e4b9",
    "tier": "kludged",
    "facing": "north",
    "filled_from": null
@@ -26,7 +26,7 @@
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorOven/Kludged/ConveyorOven_west.png",
-   "sha": "088392ac80da38ab642971895f4e898898a4830663538dfa9fbbf8652295f2e4",
+   "sha": "ce16e453e326918ffade25098896e93091a0ceff83e42e1f0d00978e2fcea9f3",
    "tier": "kludged",
    "facing": "west",
    "filled_from": null
@@ -118,19 +118,25 @@
  ],
  "not_kept": [],
  "judge": {
-  "agent": "a fresh Claude judge of the HanSolo run WreckedMachines-20261220T044944Z, blind first, then labelled (outbox/pick_sheet/judge/ConveyorOven.json)",
+  "agent": "fresh Claude Opus judges of 2026-12-31, blind against the other grades of the same machine (../redraws_2026-12-31.json)",
   "brief": "HanSolo runs/WreckedMachines-20261220T044944Z/tools/judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-12-28T11:56:44.226130+00:00"
+  "judged_at": "2027-01-01T06:33:56.589044+00:00"
  },
  "grades": {
   "Wrecked": "PASS",
-  "Kludged": "WEAK",
+  "Kludged": "PASS",
   "Refurbished": "PASS",
   "Original": "PASS"
  },
  "maker": {
-  "agent": "Codex; some pictures then mended by pixels in the same run (FINDINGS.md of the run)"
+  "agent": "Codex; redraws of 2026-12-31 through the art queue (wm1231_*), installed through art install"
  },
- "reasons": "His words of 2026-12-31, 9:25 PM PST, on phone pictures of all 21 machines: \"Pass and allow redraws.\" The judge called not passing: Kludged (WEAK): Loud junk patching, but the same upright roof-and-scrap cluster is pasted on east and west without turning with the machine, hiding its vertical louvre panel. His pass keeps it until a redraw is plainly better."
+ "reasons": "His words of 2026-12-31, 9:25 PM PST, on phone pictures of all 21 machines: \"Pass and allow redraws.\" Redrawn and installed on that word: Kludged, each PASS and plainly better than the picture before it by a blind judge.",
+ "judge_before_the_redraw": {
+  "agent": "a fresh Claude judge of the HanSolo run WreckedMachines-20261220T044944Z, blind first, then labelled (outbox/pick_sheet/judge/ConveyorOven.json)",
+  "brief": "HanSolo runs/WreckedMachines-20261220T044944Z/tools/judge_brief.md",
+  "made_it": false,
+  "judged_at": "2026-12-28T11:56:44.226130+00:00"
+ }
 }

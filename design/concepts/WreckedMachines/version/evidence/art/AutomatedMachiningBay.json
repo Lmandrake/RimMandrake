@@ -61,28 +61,28 @@
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_east.png",
-   "sha": "974fb307a7048f6bddb139d07576caf1f8e224ae6f22360c3851f43c15c4f0b6",
+   "sha": "fb251d58cc623e55ccc7e0ab10b1cbbf2b82b66cc56642d5972f26fa6daa8a5d",
    "tier": "refurbished",
    "facing": "east",
    "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_north.png",
-   "sha": "8588a515f999cf308537af12b0568937c8a8e5f8d699e027e4f6637891f459b2",
+   "sha": "79c5c8a8a31c8e3f38fcd9aed454110a9dcd88d068ff420e76125666e4032e2b",
    "tier": "refurbished",
    "facing": "north",
    "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_south.png",
-   "sha": "05393faa32005e73392861210bf16739f340e2567db254dd2168915d2ef34a04",
+   "sha": "87b4f73fb3dfd1bacdc960441b95c41d48e3d3b36cb2f90eaf73cee9bc1ed2d1",
    "tier": "refurbished",
    "facing": "south",
    "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMachiningBay/Refurbished/AutomatedMachiningBay_west.png",
-   "sha": "02548bc250ac6024891f32baad557ee6cbcf02f228924d4319bb0cd8fcbc2eba",
+   "sha": "da39951b20f286b1514828a8b2dae750a4fb6b600e7acdbe39f4d2e6ab3312ae",
    "tier": "refurbished",
    "facing": "west",
    "filled_from": null
@@ -118,19 +118,25 @@
  ],
  "not_kept": [],
  "judge": {
-  "agent": "a fresh Claude judge of the HanSolo run WreckedMachines-20261220T044944Z, blind first, then labelled (outbox/pick_sheet/judge/AutomatedMachiningBay.json)",
+  "agent": "fresh Claude Opus judges of 2026-12-31, blind against the other grades of the same machine (../redraws_2026-12-31.json)",
   "brief": "HanSolo runs/WreckedMachines-20261220T044944Z/tools/judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-12-28T11:56:44.223953+00:00"
+  "judged_at": "2027-01-01T06:33:56.589044+00:00"
  },
  "grades": {
   "Wrecked": "PASS",
   "Kludged": "PASS",
-  "Refurbished": "WEAK",
+  "Refurbished": "PASS",
   "Original": "PASS"
  },
  "maker": {
-  "agent": "Codex; some pictures then mended by pixels in the same run (FINDINGS.md of the run)"
+  "agent": "Codex; redraws of 2026-12-31 through the art queue (wm1231_*), installed through art install"
  },
- "reasons": "His words of 2026-12-31, 9:25 PM PST, on phone pictures of all 21 machines: \"Pass and allow redraws.\" The judge called not passing: Refurbished (WEAK): Same teal housings, silver rams and dark belt as Original; only the patched frame, small gauges and brass strips differ, so it reads as Original with trim. His pass keeps it until a redraw is plainly better."
+ "reasons": "His words of 2026-12-31, 9:25 PM PST, on phone pictures of all 21 machines: \"Pass and allow redraws.\" Redrawn and installed on that word: Refurbished, each PASS and plainly better than the picture before it by a blind judge.",
+ "judge_before_the_redraw": {
+  "agent": "a fresh Claude judge of the HanSolo run WreckedMachines-20261220T044944Z, blind first, then labelled (outbox/pick_sheet/judge/AutomatedMachiningBay.json)",
+  "brief": "HanSolo runs/WreckedMachines-20261220T044944Z/tools/judge_brief.md",
+  "made_it": false,
+  "judged_at": "2026-12-28T11:56:44.223953+00:00"
+ }
 }

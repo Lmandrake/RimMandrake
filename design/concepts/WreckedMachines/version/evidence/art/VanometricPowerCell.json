@@ -5,28 +5,28 @@
  "slots": [
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell_east.png",
-   "sha": "1a8a55d901df89c8aac79ab3ae728fbd16eaa68871f90f9c98e2ace12ea6d5d0",
+   "sha": "8fb220413a4dd173795df83ce8cb36a6398e3ef24ee68200abf93d1846759297",
    "tier": "kludged",
    "facing": "east",
    "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell_north.png",
-   "sha": "166cedd733247aaa6e711986ab2ce86c5440351c665056572c530183a143d175",
+   "sha": "ea55b3fcc80d3399fe12684ed8fd0b3546bd2c9894ac52f759b4a61e6ba67f62",
    "tier": "kludged",
    "facing": "north",
    "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell_south.png",
-   "sha": "166cedd733247aaa6e711986ab2ce86c5440351c665056572c530183a143d175",
+   "sha": "ea55b3fcc80d3399fe12684ed8fd0b3546bd2c9894ac52f759b4a61e6ba67f62",
    "tier": "kludged",
    "facing": "south",
    "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Kludged/VanometricPowerCell_west.png",
-   "sha": "77cd708c27b7a89efe6cec8b97a82ab6cda162a7bd56d72cf1394ae93d371ab2",
+   "sha": "19528a60714fd3d6a88bcfa2ecc55f0b06d0ce915e70922cd4b129299b216f14",
    "tier": "kludged",
    "facing": "west",
    "filled_from": null
@@ -89,28 +89,28 @@
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Wrecked/VanometricPowerCell_east.png",
-   "sha": "1fff2366d0d5ecee63231ff1805a7684e4c79f140e285b67c102c84d68e5545d",
+   "sha": "ab55995df1afd59aee2b9db708c6d74f0aecdedadbaf5408fda20b1896b4dd7d",
    "tier": "wrecked",
    "facing": "east",
    "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Wrecked/VanometricPowerCell_north.png",
-   "sha": "ce2ec7863cd4377edb0167c260acfdb28764d6ced79916eb2f802b510061ea81",
+   "sha": "d15cad14cf296515746860a11ec6693693c33f492e7690b56617362315fd1372",
    "tier": "wrecked",
    "facing": "north",
    "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Wrecked/VanometricPowerCell_south.png",
-   "sha": "ce2ec7863cd4377edb0167c260acfdb28764d6ced79916eb2f802b510061ea81",
+   "sha": "d15cad14cf296515746860a11ec6693693c33f492e7690b56617362315fd1372",
    "tier": "wrecked",
    "facing": "south",
    "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/VanometricPowerCell/Wrecked/VanometricPowerCell_west.png",
-   "sha": "50e6715e69429073a2f05a146dd99c5336b8ffb0217df72dba9e280d07578986",
+   "sha": "a90e1261dfbe30973d03dfb07c9a28feb408feeb4cf5d2e947e2d392674b5fac",
    "tier": "wrecked",
    "facing": "west",
    "filled_from": null
@@ -118,19 +118,25 @@
  ],
  "not_kept": [],
  "judge": {
-  "agent": "a fresh Claude judge of the HanSolo run WreckedMachines-20261220T044944Z, blind first, then labelled (outbox/pick_sheet/judge/VanometricPowerCell.json)",
+  "agent": "fresh Claude Opus judges of 2026-12-31, blind against the other grades of the same machine (../redraws_2026-12-31.json)",
   "brief": "HanSolo runs/WreckedMachines-20261220T044944Z/tools/judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-12-28T11:56:44.228898+00:00"
+  "judged_at": "2027-01-01T06:33:56.589044+00:00"
  },
  "grades": {
-  "Wrecked": "FAIL",
-  "Kludged": "WEAK",
+  "Wrecked": "PASS",
+  "Kludged": "PASS",
   "Refurbished": "PASS",
   "Original": "PASS"
  },
  "maker": {
-  "agent": "Codex; some pictures then mended by pixels in the same run (FINDINGS.md of the run)"
+  "agent": "Codex; redraws of 2026-12-31 through the art queue (wm1231_*), installed through art install"
  },
- "reasons": "His words of 2026-12-31, 9:25 PM PST, on phone pictures of all 21 machines: \"Pass and allow redraws.\" The judge called not passing: Wrecked (FAIL): The large central crystal is whole and identical to Original and the case mostly holds; only edge tears, frayed wires and a round black corner hole; Kludged (WEAK): Chain, rope, hazard strip and jerrycan sit on the rim, but the crystal and clamps look sound; reads quietly as barely working. His pass keeps it until a redraw is plainly better."
+ "reasons": "His words of 2026-12-31, 9:25 PM PST, on phone pictures of all 21 machines: \"Pass and allow redraws.\" Redrawn and installed on that word: Wrecked, Kludged, each PASS and plainly better than the picture before it by a blind judge.",
+ "judge_before_the_redraw": {
+  "agent": "a fresh Claude judge of the HanSolo run WreckedMachines-20261220T044944Z, blind first, then labelled (outbox/pick_sheet/judge/VanometricPowerCell.json)",
+  "brief": "HanSolo runs/WreckedMachines-20261220T044944Z/tools/judge_brief.md",
+  "made_it": false,
+  "judged_at": "2026-12-28T11:56:44.228898+00:00"
+ }
 }

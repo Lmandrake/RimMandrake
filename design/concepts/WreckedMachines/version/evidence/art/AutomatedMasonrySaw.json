@@ -5,28 +5,28 @@
  "slots": [
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_east.png",
-   "sha": "4f75a32465757af32f03e5b48f5b8753064fc0d5e1cc28d3a1428a1aa375bac3",
+   "sha": "755ecc5e9e932461a38f3f032139caa9d33d32a91343cca991ddd2d44f543058",
    "tier": "kludged",
    "facing": "east",
    "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_north.png",
-   "sha": "5dc5347a823dc0cfc238e7304035968ebd1d4bdad784395c93e02d61890703f7",
+   "sha": "8902c874443f2eb382f94de39f0a5c1da675ce95900ab80ccb4765600f955483",
    "tier": "kludged",
    "facing": "north",
    "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_south.png",
-   "sha": "b4bf0951f1fb21b5f0ab132097c43ac05d79f67b8b01ca7ed93934bfc0f58257",
+   "sha": "d4e841a1d34b38064a36edb56657f8e7de1d98876ee4a77a498ba7b0f4d463d3",
    "tier": "kludged",
    "facing": "south",
    "filled_from": null
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMasonrySaw/Kludged/AutomatedMasonrySaw_west.png",
-   "sha": "c7cf2bebbaaeca49bc5adb0a75e9f1346d94024cfaad76bd0d67c182529b6a4c",
+   "sha": "7c41cc2fa34fd96efbd545ca28cf0baa521b625de9a2c185e8d2c1e23ff3fffe",
    "tier": "kludged",
    "facing": "west",
    "filled_from": null
@@ -118,19 +118,25 @@
  ],
  "not_kept": [],
  "judge": {
-  "agent": "a fresh Claude judge of the HanSolo run WreckedMachines-20261220T044944Z, blind first, then labelled (outbox/pick_sheet/judge/AutomatedMasonrySaw.json)",
+  "agent": "fresh Claude Opus judges of 2026-12-31, blind against the other grades of the same machine (../redraws_2026-12-31.json)",
   "brief": "HanSolo runs/WreckedMachines-20261220T044944Z/tools/judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-12-28T12:12:07.792464+00:00"
+  "judged_at": "2027-01-01T06:33:56.589044+00:00"
  },
  "grades": {
   "Wrecked": "PASS",
-  "Kludged": "WEAK",
+  "Kludged": "PASS",
   "Refurbished": "PASS",
   "Original": "PASS"
  },
  "maker": {
-  "agent": "Codex; some pictures then mended by pixels in the same run (FINDINGS.md of the run)"
+  "agent": "Codex; redraws of 2026-12-31 through the art queue (wm1231_*), installed through art install"
  },
- "reasons": "His words of 2026-12-31, 9:25 PM PST, on phone pictures of all 21 machines: \"Pass and allow redraws.\" The judge called not passing: Kludged (WEAK): Torn grille, roped yellow ram and hazard board, but both belts are factory-clean and the base plate and housings are sound; reads as a tidy repair more than barely working; the lower-right corner still shows a serrated stepped bite in south, east and west. His pass keeps it until a redraw is plainly better."
+ "reasons": "His words of 2026-12-31, 9:25 PM PST, on phone pictures of all 21 machines: \"Pass and allow redraws.\" Redrawn and installed on that word: Kludged, each PASS and plainly better than the picture before it by a blind judge.",
+ "judge_before_the_redraw": {
+  "agent": "a fresh Claude judge of the HanSolo run WreckedMachines-20261220T044944Z, blind first, then labelled (outbox/pick_sheet/judge/AutomatedMasonrySaw.json)",
+  "brief": "HanSolo runs/WreckedMachines-20261220T044944Z/tools/judge_brief.md",
+  "made_it": false,
+  "judged_at": "2026-12-28T12:12:07.792464+00:00"
+ }
 }
