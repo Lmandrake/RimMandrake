@@ -13,6 +13,7 @@ The cases stand in rank: those that change what a player sees come first. Each r
 | 5 | The name of the Director of the Helix | which name and which person leads the Helix | picked by the run that recorded his cards, 2026-12-27 |
 | 6 | Does a crew that shelters in a sarlacc come out changed | whether a stay in the shelter changes a Jawa for life | picked by the run that recorded his cards, 2026-12-27 |
 | 7 | Does HK-47's rifle keep its name | the name on one trophy | picked by the run that recorded his cards, 2026-12-27 |
+| 8 | Do the game's psychic events still speak of the Force | whether notices name the Force many times in a game that only hints at it | picked by the run that recorded his cards, 2027-01-01 |
 
 Only unresolved cases stand here. Current settled facts stand on their subject pages.
 
@@ -65,3 +66,10 @@ Only unresolved cases stand here. Current settled facts stand on their subject p
 - **The other side.** His card of 2026-12-18: "Hostile, sacred truce", where a rite party in the Pyrelands fights only to defend its fruit (`design/truestore/his_words/words.jsonl`, concept:Pyrelands/WORDS:15.0).
 - **Pick** (picked by the run that recorded his words, 2026-12-26). Both hold. The truce covers a crew that leaves the fruit and the fire alone; a crew that puts out the tribes' own fire breaks it.
 - **The question for him.** Does a crew that puts out a fire that threatens its own home break the truce too?
+
+## Do the game's psychic events still speak of the Force
+
+- **One side.** His order of 2026-09-24: the psychic storms of the game become "disturbances in the force" (`design/truestore/his_words/words.jsonl`, doc:infrastructure/state/items/FORCE_DISTURBANCE_REFLAVOR_1.md:3.w1). A question card of 2026-10-08 approved the wording, and it is built: `src/RimStarWars/StarWarsPatches/Patches/PsychicToForceDisturbance.xml` names the Force in its labels and notices.
+- **The other side.** His card of 2026-12-27: "nobody speaks of the Force", and the hint is "a wink, once or twice, in a line that nobody aboard understands" (toolu_017ex7hhpcELqVnjQMdyWCp6#2). His card of 2027-01-01 gives that wink to an old droid (toolu_011bPoNqwXzM1iDT8y844zpv#4).
+- **Pick** (picked by the run that recorded his cards, 2027-01-01). Nothing changes in the game until he rules: the notices stay as he approved them, and the droid's line comes beside them. The droid's wink is weak while a notice names the Force outright.
+- **The question for him.** In the Jawa campaign, should the notices of psychic events stop naming the Force, so that the old droid is the only one who hints at it?
