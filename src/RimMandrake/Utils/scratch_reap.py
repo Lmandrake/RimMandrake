@@ -1357,13 +1357,19 @@ _BORROWS_PRUNE_HOME = frozenset({
 })
 _BORROWS_PRUNE_GIT_SUB = frozenset({"logs", "refs", "hooks", "rr-cache"})
 _HEX_CHARS = frozenset("0123456789abcdef")
-# Directory reads the borrower walk keeps in flight. One at a time it was 3,366 s of a 3,381 s run on Guardian's hard disk
-# (34 s of processor); 16 readers there read a tree 5 times as fast, 21 against 108 ms a directory (2026-12-31).
+# The borrower walk reads on its own thread while the disk answers at once, and hands directories to WALK_THREADS readers
+# while reads wait for the disk. One reader was 3,366 s of a 3,381 s run on Guardian's hard disk (34 s of processor), and
+# 16 read a tree there 5 times as fast; on Archmagi's NVMe 16 readers took 85 s and 163 s of processor against 20 s and
+# 18 s for one (both 2026-12-31). The disk is timed again after every WALK_BURST directories.
 WALK_THREADS = 16
+WALK_PROBE = 16             # reads timed on the walk's own thread
+WALK_SLOW_S = 0.002         # their mean from which the disk is slow
+WALK_CLIP_S = 0.02          # one read counts at most this much, so one stall does not make a fast disk slow
+WALK_BURST = 2000           # directories the readers take before the disk is timed again
 
 
 def _read_dir(d: str, tracked: bool) -> tuple:
-    """One directory of the borrower walk, read on a worker thread -> (its lstat when tracked, the entries), each an
+    """One directory of the borrower walk -> (its lstat when tracked, the entries), each an
     OSError instead when it could not be read."""
     dst = None
     if tracked:
@@ -1393,8 +1399,8 @@ class Borrows:
     @staticmethod
     def _walk(tops: list[str]) -> tuple[int, bytes, list[str]]:
         """Fast os.scandir borrower walk: skips git working trees without .gitmodules, git internal subdirs,
-        tool caches under HOME, and unchanged >24h empty .seat-tmp/<SEAT>/<entry> subtrees. WALK_THREADS directories are
-        read at once; what is found in one does not depend on the order they are read in."""
+        tool caches under HOME, and unchanged >24h empty .seat-tmp/<SEAT>/<entry> subtrees. On a slow disk WALK_THREADS
+        directories are read at once; what is found in one does not depend on the order they are read in."""
         with child_time("find"):
             if progress_guard.run is not _ORIG_PROGRESS_RUN:
                 p = progress_guard.run(["find", *tops, "(", "-path", "*.git/objects/[0-9a-f][0-9a-f]", "-o", "-path", "*.git/objects/pack",
@@ -1417,18 +1423,36 @@ class Borrows:
             for t in tops:
                 stack.append((t, None))
 
-            def listings():
-                pending: dict = {}
-                while stack or pending:
-                    while stack and len(pending) < WALK_THREADS * 2:
-                        d, trk = stack.pop()
-                        pending[pool.submit(_read_dir, d, trk is not None and len(trk) == 2)] = (d, trk)
-                    ready, _ = futures.wait(pending, return_when=futures.FIRST_COMPLETED)
-                    for f in ready:
-                        d, trk = pending.pop(f)
-                        yield (d, trk, *f.result())
+            pool: list = []         # the readers, made at the first slow reading
+            slow = [False]
 
-            pool = futures.ThreadPoolExecutor(WALK_THREADS)
+            def listings():
+                while stack:
+                    spent, read = 0.0, 0
+                    while stack and read < WALK_PROBE:
+                        d, trk = stack.pop()
+                        began = time.perf_counter()
+                        got = _read_dir(d, trk is not None and len(trk) == 2)
+                        spent += min(time.perf_counter() - began, WALK_CLIP_S)
+                        read += 1
+                        yield (d, trk, *got)
+                    slow[0] = read == WALK_PROBE and spent / read >= WALK_SLOW_S
+                    if not slow[0]:
+                        continue
+                    if not pool:
+                        pool.append(futures.ThreadPoolExecutor(WALK_THREADS))
+                    pending: dict = {}
+                    sent = 0
+                    while pending or (stack and sent < WALK_BURST):
+                        while stack and sent < WALK_BURST and len(pending) < WALK_THREADS * 2:
+                            d, trk = stack.pop()
+                            pending[pool[0].submit(_read_dir, d, trk is not None and len(trk) == 2)] = (d, trk)
+                            sent += 1
+                        ready, _ = futures.wait(pending, return_when=futures.FIRST_COMPLETED)
+                        for f in ready:
+                            d, trk = pending.pop(f)
+                            yield (d, trk, *f.result())
+
             for d, trk, dst, entries in listings():
                 if trk is not None and len(trk) == 2:
                     if isinstance(dst, OSError):
@@ -1474,8 +1498,8 @@ class Borrows:
                 is_tmp_dir = tr_str is not None and d == tr_str
                 is_git = base_d == ".git" or base_d.endswith(".git")
                 is_objs = base_d == "objects"
-                if trk is None and (is_seat_dir or is_tmp_dir):
-                    list(pool.map(_warm_stat, entries))
+                if slow[0] and trk is None and (is_seat_dir or is_tmp_dir):
+                    list(pool[0].map(_warm_stat, entries))
                 for e in entries:
                     try:
                         if not e.is_dir(follow_symlinks=False):
@@ -1520,7 +1544,8 @@ class Borrows:
                                 stack.append((e.path, sub_trk))
                                 continue
                     stack.append((e.path, trk))
-            pool.shutdown()
+            for readers in pool:
+                readers.shutdown()
             for sp, st, sub_trk in trackers:
                 if not sub_trk[0]:
                     _record_seat_tmp_empty(sp, st, os.path.isfile(os.path.join(sp, mark_name)))

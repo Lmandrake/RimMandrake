@@ -5,7 +5,7 @@ own reap roots still sweeps the dead runs' TMPDIRs (RIMMANDRAKE_GUARDIAN_S_SCRAT
 Measured on Guardian 2026-12-31: the walk was 3,366 s of a 3,381 s run, one directory at a time on a hard disk; 16
 readers read the same kind of tree 5 times as fast (21 against 108 ms a directory).
 
-Proves: the walk has more than one read in flight; it finds the same borrowers as before (an alternates file of a clone,
+Proves: on a slow disk the walk has more than one read in flight, and on a fast one it reads on its own thread; it finds the same borrowers as before (an alternates file of a clone,
 of a bare repo, a `.git` file; nothing in a clone's work tree) and still reports a directory it cannot read; a real
 --apply run with SCRATCH_REAP_ROOTS set sweeps the run root that lies inside those roots, and none outside them."""
 import json
@@ -77,6 +77,31 @@ def walk_reads_at_once(base: Path):
     ok(most[0] >= 4, "the walk has several reads in flight at once (most: %d)" % most[0])
 
 
+def fast_disk_reads_on_one_thread(base: Path):
+    """Reads that do not wait for the disk must not be handed between threads: on Archmagi 16 readers made the walk
+    85 s and 163 s of processor, against 20 s and 18 s on one (2026-12-31)."""
+    import scratch_reap as s
+    top = base / "quick"
+    for i in range(20):
+        for j in range(5):
+            (top / f"d{i}" / f"e{j}").mkdir(parents=True)
+    put(top / "d7" / "e1" / "bare.git" / "objects" / "info" / "alternates", "/lender/objects\n")
+    real, readers = os.scandir, []
+
+    def seen(p):
+        readers.append(threading.get_ident())
+        return real(p)
+
+    os.scandir = seen
+    try:
+        _rc, out, errs = s.Borrows._walk([str(top)])
+    finally:
+        os.scandir = real
+    ok(len(readers) > 100 and set(readers) == {threading.get_ident()},
+       "a fast disk is read by the walk's own thread (%d reads, %d threads)" % (len(readers), len(set(readers))))
+    ok(out.count(b"\0") == 1 and not errs, "and finds the borrower")
+
+
 def apply_run(base: Path, roots: Path) -> dict:
     env = {k: v for k, v in os.environ.items() if not k.startswith(("SCRATCH_REAP_", "RM_RUN_TMP"))}
     state = base / ("state-" + roots.name)
@@ -117,6 +142,7 @@ def main():
     base = Path(tempfile.mkdtemp(prefix="selftest_reap_walk_"))
     try:
         walk_reads_at_once(base)
+        fast_disk_reads_on_one_thread(base)
         run_root_is_swept(base)
     finally:
         shutil.rmtree(base, ignore_errors=True)
