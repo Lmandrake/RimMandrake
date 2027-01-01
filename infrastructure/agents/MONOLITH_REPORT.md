@@ -915,3 +915,16 @@ Asked by `MONOLITH_JOB_9.md` §Report at job 9's first graph page. Read with `ac
 - codex: 100% left; resets Thu Jan 7, 5:13 PM.
 - agy gemini: weekly 23% left (resets Sat Jan 2, 5:23 PM), 5-hour 87% left.
 - agy claude+gpt: weekly 100%, 5-hour 100% left.
+
+## MASS_AND_STRENGTH: end, 2026-12-31 8:55 PM PST
+- Done: part A and part B, attacked by a fresh Opus (34 findings, 21 Problem: HanSolo `concepts/WholeGame/mass_and_strength/ATTACK.md`), ruled one by one (`REPAIRS.md`: each finding repaired or not, with why; 2 are records of no fault, 8 are left as polish, pedantic or for the next version) and repaired. Main at HanSolo `c7aa320c1`; part B's rules-and-exceptions data file (`partB/data/MassRules.xml`, its check and its FORMAT.md) on branch `mass-and-strength` at `85bf19756`.
+- Checks [measured]: strength selftest 17/17, masses selftest 27/27 (MASSES.md's 36 examples reproduce), the data file reproduces all 16,197 masses within 1 % with 281 mend exceptions. No game was run.
+- The law after the attack (`LAW_SPEC.md` v0.2): five strengths, each a power law in body mass times a build factor, with a cap per kg of body (a vertebrate lifts at most 3x its mass and pulls at most half its mass all day; an insect 30x and 5x). People pack 35 kg x body size, the caravan number of MASSES.md.
+
+### FOR THE USER
+- Open: `open /Users/mandrake/ClaudeWork/rimmandrake/norm-mass-and-strength/HanSolo/concepts/WholeGame/mass_and_strength/look.html` (7 large pictures; hover a mark for its source).
+- Worth your look [law, proposal, not in the game]: a muffalo packs 216 kg for a day where the game gives it 84, and a horse or muffalo pulls 2,081 kg on a wagon, so every big beast is held by the wagon's 1,500 kg cap (3 granite wall sections): picture 4. A caravan of 4 people and 2 muffalos packs 572 kg against 308 today, but carries 114 steel bars against 616 today, because steel weighs ten times more (`partB/EFFECTS.md`).
+- Worth your look [measured]: canon masses disagree with job 7's mended sizes by more than 2x for the varactyl (1,150 kg canon, 18,870 at body size 6.8), the rancor (1,650 against 12,960) and the kaadu (35 against 202). The body size decides; these want a mend of job 7's kind.
+- Worth your look [measured]: 461 built things weigh over 2x off their recipe; 281 get a mend by a rule of their class, 180 fit no rule and are listed for a designer (`partB/tables/recipe_disagree.csv`; the twenty worst are picture 6).
+- Still not known: no game has loaded `MassRules.xml` and no C# reads it yet; a mechanoid beast under MASSES.md's peoples rule weighs less than its flesh beast (a mechathrumbo at size 10 weighs 1,796 kg, a thrumbo at size 4 weighs 3,840), listed for the Conductor as MAS_NOTE_MECH_BEASTS_ON_PEOPLES_RULE; many real strength points rest on a guessed body mass (marked on each row).
+- No questions for you: nothing here needs your ruling before a build.
