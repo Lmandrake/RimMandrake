@@ -6,9 +6,9 @@
                          "Pass this mod" of a board leads there too, and "Back" from there leads to the last station of the map before.
   a-click-changes-map    each of these three by a mouse click, and the camera stands at the sign. Needs a game that draws (--no-clicks: left out
                          and said to be UNMEASURED).
-  the-others-wait        jawa/map_rest on: while the map in view runs, every creature of another map stays as it was (place, job, hunger); with the rest
-                         off the same seconds change that map (the control).
-  a-load-ends-the-rest   after a load every map runs again.
+  the-others-wait        jawa/map_rest on: while the map in view runs, every creature of another map stays as it was (place, job, hunger), also
+                         after he goes to the other map; with the rest off the same seconds change that map (the control).
+  a-load-ends-the-rest   after a load the rest reads off and every map runs again.
 
 The caller holds the game. --save: a COPY of a save with two or more maps; this proof writes one save of its own beside it (ProveTour).
     python3 src/RimMandrake/bridgetools/prove_tour_maps.py --game NomadH3 --save Tour_t3 [--no-clicks]
@@ -99,11 +99,13 @@ def main():
                 high = int(ask("UnityEngine.Screen", "get_height"))
 
                 def click(start, text):
-                    """Stand at a stop, click the post whose text holds `text` -> (the map in view, the stop) after it."""
-                    label("go", station=start)
-                    time.sleep(1)   # wait-for: the camera stands and a frame is drawn
+                    """Stand at a stop, click the post whose text holds `text` -> (the map in view, the stop) after it. start None: click
+                    the post of the board where the camera stands."""
+                    if start is not None:
+                        label("go", station=start)
+                        time.sleep(1)   # wait-for: the camera stands and a frame is drawn
                     drawn = label("list")["posts"]["drawn"] or []
-                    hit = [d for d in drawn if text in (d.get("text") or "")]
+                    hit = [d for d in drawn if text in (d.get("text") or "") and (start is not None or d.get("from") == 0)]
                     if not hit:
                         return "no post %r among %s" % (text, [d.get("text") for d in drawn]), None
                     ask(P.MOUSE, "QueueMouseMove", "%s,%s" % (hit[0]["px"], high - hit[0]["py"]))
@@ -116,11 +118,13 @@ def main():
                     return g.call("jawa/map_info")["mapId"], p["at"]
 
                 for promise, start, text, where in (("the last station leads on", "2", "Next mod", (two, 0)), ("the board can be passed", "", "Pass this mod", (two, 0)),
-                                                    ("the way back", "3", "Back", (two, 0)), ("the end leads to the start", "3", "first mod", (one, 0))):
+                                                    ("the way back", "3", "Back", (two, 0)),
+                                                    ("back over to the map before", None, "Back", (one, 2)), ("the end leads to the start", "3", "first mod", (one, 0))):
                     got = click(start, text)
                     row("a-click-changes-map", "%s: map and stop %s, wanted %s" % (promise, got, where), tuple(got) == where)
                 ask(P.MOUSE, "QueueMouseMove", "-1,-1")
 
+            view(one)
             g.call("jawa/map_rest", action="on")
             was = scene(two)
             view(one)
@@ -130,13 +134,22 @@ def main():
             stood = scene(two) == was
             row("the-others-wait", "map %s ran for %s s at speed 3: %s; map %s stayed as it was: %s; %s" % (
                 one, a.seconds, ran, two, stood, {k: v for k, v in g.call("jawa/map_rest", action="status").items() if k in ("restedMapTicks", "lastFault")}), ran and stood)
+            home, was = scene(one), scene(two)          # he goes to map two, which stays in view
+            run_some()
+            ran = scene(two) != was
+            stood = scene(one) == home
+            row("the-others-wait", "he went to map %s: it ran: %s; map %s stayed as it was: %s" % (two, ran, one, stood), ran and stood)
             g.call("jawa/map_rest", action="off")
             view(one)
             run_some()
             row("the-others-wait", "the control: with the rest off, map %s changed in the same seconds" % two, scene(two) != was or None)
             g.call("jawa/map_rest", action="on")
             load(OWN)
-            row("a-load-ends-the-rest", "on: %s" % g.call("jawa/map_rest", action="status")["on"], g.call("jawa/map_rest", action="status")["on"] is False)
+            on = g.call("jawa/map_rest", action="status")["on"]
+            was, home = scene(two), scene(one)          # map one stays in view
+            run_some()
+            ran = {m: scene(m) != before for m, before in ((one, home), (two, was))}
+            row("a-load-ends-the-rest", "on: %s; the maps that ran: %s" % (on, ran), on is False and all(ran.values()))
     except G.GameSays as error:
         row("the game", str(error), None)
     got = "FAIL" if "FAIL" in rows else "UNMEASURED" if "UNMEASURED" in rows or not rows else "PASS"
