@@ -3791,3 +3791,4 @@
 {"at": "2027-01-01T08:02:13Z", "eid": "S20270101T080213Z-e36a", "ev": "said", "host": "Archmagi", "key": "S20270101T080213Z-e36a", "session": "972001aa-4ed8-45b9-9efc-91e19ee5af4d", "source": "typed", "words": "All of size changes could trigger repaints due to resolution needs changing."}
 {"at": "2027-01-01T08:03:13Z", "by": "BENCH", "eid": "S20270101T080213Z-e36a-b-f0a958", "ev": "bind", "key": "S20270101T080213Z-e36a", "to": ["item:RIMMANDRAKE_BEASTS_THAT_GREW_GET_SHARPER_PICTURES_LARGER"]}
 {"at": "2027-01-01T08:14:59Z", "eid": "S20270101T081459Z-2f76", "ev": "said", "host": "Archmagi", "key": "S20270101T081459Z-2f76", "session": "972001aa-4ed8-45b9-9efc-91e19ee5af4d", "source": "typed", "words": "Question card me for the phone. Anything."}
+{"at": "2027-01-01T08:28:25Z", "by": "BENCH", "eid": "S20270101T081459Z-2f76-a", "ev": "answered", "key": "S20270101T081459Z-2f76", "why": ""}
