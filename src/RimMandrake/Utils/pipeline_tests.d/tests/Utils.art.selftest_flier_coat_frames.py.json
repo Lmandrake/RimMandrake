@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/art/selftest_flier_coat_frames.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/art/flier_coat_frames.py",
+    "src/RimMandrake/Utils/art/flier_coats.py"
+  ]
+}

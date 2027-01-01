@@ -7,7 +7,8 @@ This program makes them: it reads the colour change from the two ground pictures
 and paints each flight frame of the first coat with it. Shape and alpha stay those of the first coat's frame, so the body
 stays as still as it was.
 
-    python3 src/RimMandrake/Utils/art/flier_coat_frames.py <defName>... --out DIR    writes DIR/<coat>_Flying_<n>_<facing>.png
+    ~/.venvs/rwgfx/bin/python3 src/RimMandrake/Utils/art/flier_coat_frames.py <defName>... --out DIR
+        writes DIR/<coat>_Flying_<n>_<facing>.png (scipy: the system Python has none)
         prints, per facing, the mean error on ground pixels that the map did not see (0-255), and the two coats' overlap
 It installs nothing: art.py install does, after a judge has looked.
 """

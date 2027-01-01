@@ -116,6 +116,26 @@ def synthetic():
     check(any(f.startswith("LIVE AB_Soil in src/M/Defs/L.xml") for f in finds), "a live XML tag is refused", finds)
     check(any(f.startswith("LIVE AB_Soil in src/M/Patches/P.xml") for f in finds), "an xpath step is refused", finds)
 
+    # Huge Things' patches name each picture of a plant by its file name (<texture>): our own file, no reference to the donor
+    def huge(token, picture, tag="texture"):
+        t6, d6, i6 = fake()
+        write(t6, "src/M/Huge/Patches/H.xml", "<Patch><!-- %s 1 cell --><li><%s>%s</%s></li></Patch>" % (token, tag, token, tag))
+        write(t6, picture, "")
+        subprocess.run(["git", "-C", t6, "add", "src"], check=True)
+        os.remove(os.path.join(t6, picture))       # a slim clone: git lists the picture, the disk holds none
+        return run(t6, d6, i6)[1]
+    finds = huge("AB_TreeA", "src/M/Huge/Textures/Things/AB_TreeA.png")
+    check(not finds, "a <texture> that names a picture of the same mod is a file name of ours", finds)
+    finds = huge("AB_Soil", "src/M/Huge/Textures/Things/AB_Soil.png")
+    check(not finds, "a picture of ours that kept a donor def's name is a file name too", finds)
+    finds = huge("AB_TreeA", "src/M/Other/Textures/Things/AB_TreeA.png")
+    check(any(f.startswith("LIVE AB_TreeA") for f in finds) and any(f.startswith("UNDECIDED_TOKEN AB_TreeA") for f in finds),
+          "mutant: a <texture> with no such picture in its own mod is refused", finds)
+    finds = huge("AB_Soil", "src/M/Huge/Textures/Things/AB_Soil.png", tag="plant")
+    check(any(f.startswith("LIVE AB_Soil") for f in finds), "mutant: the same name in any other tag stays a live reference", finds)
+    finds = huge("AB_Filler00", "src/M/Huge/Textures/Things/AB_Filler00.png")
+    check(any(f.startswith("UNDECIDED_TOKEN AB_Filler00") for f in finds), "mutant: a donor def's name still needs its decision", finds)
+
     t3, d3, i4 = fake()
     t4 = dict(d3, tokens=dict(d3["tokens"]))
     t4["live_allowed"] = [{"token": "AB_Soil", "file": "src/M/Source/A.cs"}]

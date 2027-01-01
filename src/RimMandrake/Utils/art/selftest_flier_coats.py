@@ -6,6 +6,7 @@
   RED      on a made-up mod: a second coat with no frames, with one frame missing, and a female with a picture of her own and
            no prefix of her own are each named
   GREEN    a full set passes; a kind with no flip-book needs none; a coat that is the first coat again needs none
+It needs no library, so the system Python decides it. The program that makes the frames: selftest_flier_coat_frames.py.
     python3 src/RimMandrake/Utils/art/selftest_flier_coats.py
 """
 from __future__ import annotations
@@ -17,10 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import flier_coat_frames as FCF  # noqa: E402
 import flier_coats as FC  # noqa: E402
-import numpy as np  # noqa: E402
-from PIL import Image  # noqa: E402
 
 fails = []
 KIND = """<Defs><PawnKindDef><defName>RM_Test</defName>{book}<lifeStages><li><bodyGraphicData><texPath>A/T</texPath></bodyGraphicData>{her}
@@ -80,7 +78,6 @@ def main() -> int:
         finally:
             FC.EXCUSED.pop("RM_Test", None)
     _check_git_tracked(full)
-    _check_coat_frames()
     print(f"{'FAIL' if fails else 'PASS'} flier coats: {len(rows)} second coats looked at, {len(fails)} failed")
     return 1 if fails else 0
 
@@ -112,39 +109,6 @@ def _check_git_tracked(full):
         git("sparse-checkout", "set", "--no-cone", "/*", "!*.png")
         r = FC.missing(src)[0]
         ok("a slim checkout with one frame never committed is named", len(r) == 1 and "2_south" in r[0], r)
-
-
-def _rgba(size, color):
-    a = np.zeros((size, size, 4), dtype=np.float32)
-    m = size // 6
-    a[m:size - m, m:size - m] = color
-    return a
-
-
-def _check_coat_frames():
-    first = _rgba(24, (180, 90, 40, 255))
-    second_big = _rgba(48, (40, 120, 200, 255))
-    try:
-        coat_map = FCF.Coat(first, second_big)
-        painted = coat_map.paint(first)
-        ok("flier_coat_frames fits coats of different canvas sizes",
-           painted.shape == first.shape and painted[12, 12, 2] > painted[12, 12, 0], painted[12, 12])
-    except Exception as e:
-        ok("flier_coat_frames fits coats of different canvas sizes", False, f"{type(e).__name__}: {e}")
-    with tempfile.TemporaryDirectory() as td:
-        root = Path(td)
-        tex = root / "Textures/A"
-        tex.mkdir(parents=True)
-        out = root / "out"
-        out.mkdir()
-        Image.fromarray(first.astype(np.uint8)).save(tex / "T_east.png")
-        Image.fromarray(first.astype(np.uint8)).save(tex / "T_Flying_1_east.png")
-        Image.fromarray(_rgba(24, (40, 120, 200, 255)).astype(np.uint8)).save(tex / "F_east.png")
-        c = FC.Coat("RM_Test", "A/T", "A/F", "A/T_Flying_", 1, root, "A/F_f_Flying_", "k.xml")
-        FCF.make((c, "east", out))
-        ok("flier_coat_frames names female output frames from coat.own",
-           (out / "F_f_Flying_1_east.png").is_file() and not (out / "F_Flying_1_east.png").exists(),
-           sorted(p.name for p in out.iterdir()))
 
 
 if __name__ == "__main__":

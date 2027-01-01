@@ -15,6 +15,8 @@ this tool never writes a decision). Doc: design/RimMandrake/alpha_biomes_census_
   4. every AB_ token in tracked src/ text is known: a category row, or a `tokens` class in the JSON;
   5. no AB_ token is live: XML element text or attribute outside a path and outside About.xml prose, or a C# string
      outside comments. A retired_donor_refs ALLOW row (cited in `live_allowed`) is the one exception.
+A <texture> whose text is the file name of a picture in the same mod's Textures (Huge Things' patches) names our own file:
+it is not live, and it needs a decision only when the donor has a def of that name.
 Exit 0 CLEAN, 1 findings, 2 UNMEASURED (blind: missing or undersized inputs; never a clean zero).
 """
 from __future__ import annotations
@@ -57,6 +59,18 @@ BINARY = (".png", ".dds", ".dll", ".pdb", ".jpg", ".jpeg", ".wav", ".ogg", ".psd
 def tracked(repo, sub="src"):
     out = subprocess.run(["git", "-C", repo, "ls-files", "-z", sub], capture_output=True, text=True, check=True).stdout
     return [f for f in out.split("\0") if f and os.path.isfile(os.path.join(repo, f))]
+
+
+def mod_of(rel):
+    """src/<tier>/<Mod> of a tracked path."""
+    return "/".join(rel.split("/")[:3])
+
+
+def pictures(repo):
+    """(mod, file name without .png) of each tracked mod picture, from git alone: a slim clone holds no picture on disk."""
+    out = subprocess.run(["git", "-C", repo, "ls-files", "-z", "src/*.png"], capture_output=True, text=True,
+                         check=True, timeout=600).stdout     # hang guard: the list of a full clone comes in about a second
+    return {(mod_of(f), os.path.basename(f)[:-4]) for f in out.split("\0") if "/Textures/" in f}
 
 
 def read(repo, rel):
@@ -104,15 +118,17 @@ def cs_live(text):
     return "".join(out)
 
 
-def xml_live_tokens(text):
-    """AB_ tokens that are references: element text, tag or attribute, skipping any value holding a path."""
+def xml_live_tokens(text, ours=frozenset()):
+    """AB_ tokens that are references: element text, tag or attribute, skipping any value holding a path and each
+    <texture> that names a picture in `ours`."""
     try:
         root = ET.fromstring(text.encode("utf-8"))
     except ET.ParseError:
         return None
     hits = set()
     for e in root.iter():
-        vals = [e.text or ""] + list(e.attrib.values()) + [str(e.tag)]
+        named = (e.text or "").strip()
+        vals = ["" if e.tag == "texture" and named in ours else named] + list(e.attrib.values()) + [str(e.tag)]
         for v in vals:
             if "/" in v and "defName=" not in v and e.tag != "xpath":
                 continue
@@ -120,7 +136,7 @@ def xml_live_tokens(text):
     return hits
 
 
-def scan(repo, files):
+def scan(repo, files, pics=frozenset()):
     """token -> set of files (every context), plus the set of (token, file) that are live references."""
     seen, live = {}, set()
     for f in files:
@@ -133,7 +149,7 @@ def scan(repo, files):
             seen.setdefault(t, set()).add(f)
         low = f.lower()
         if low.endswith(".xml") and os.path.basename(low) != "about.xml":
-            for t in xml_live_tokens(s) or ():
+            for t in xml_live_tokens(s, {n for m, n in pics if m == mod_of(f)}) or ():
                 live.add((t, f))
         elif low.endswith(".cs"):
             for t in TOKEN.findall(cs_live(s)):
@@ -178,7 +194,8 @@ def verify(dec, inv, files, repo, donor_root=DONOR):
         return "UNMEASURED", ["categories or donor inventory missing or undersized"], notes
     invn = set(inv["defs"]) | set(inv.get("abstracts", []))
     defs = src_defs(repo, files)
-    seen, live = scan(repo, files)
+    pics = pictures(repo)
+    seen, live = scan(repo, files, pics)
     if len(seen) < MIN_TOKENS:
         return "UNMEASURED", ["scan saw only %d AB_ tokens (floor %d): blind" % (len(seen), MIN_TOKENS)], notes
 
@@ -216,7 +233,7 @@ def verify(dec, inv, files, repo, donor_root=DONOR):
 
     known = known_tokens(dec)
     for t in sorted(set(seen) - known):
-        if all(is_selftest(f) for f in seen[t]):
+        if all(is_selftest(f) or (t not in invn and (mod_of(f), t) in pics) for f in seen[t]):
             continue
         finds.append("UNDECIDED_TOKEN %s in %s" % (t, sorted(seen[t])[0]))
     for t in sorted(set(dec["tokens"]) - set(seen)):
