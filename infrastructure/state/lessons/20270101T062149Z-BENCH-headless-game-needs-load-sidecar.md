@@ -1,0 +1,1 @@
+A headless game draws no frame, so the companion never reads the review-label sidecar after a load: call jawa/review_label with action=load_sidecar on a headless game, and do not read 'no signs' as a fault of the save (NomadH3, Dec 31 2026).
