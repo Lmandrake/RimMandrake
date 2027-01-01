@@ -205,7 +205,7 @@ def main():
     fails = []
     try:
         for t in (t_next_leads_from_the_last_station_of_a_mod_to_the_board_of_the_next, t_a_board_offers_the_next_mod, t_back_leads_the_same_way_back,
-                  t_one_map_works_as_before, t_the_signs_of_every_map_come_back_with_the_save, t_signs_go_on_a_map_that_is_not_in_view, t_only_the_map_in_view_runs,
+                  t_one_map_works_as_before, t_the_signs_of_every_map_come_back_with_the_save, t_signs_go_on_a_map_that_is_not_in_view, t_the_camera_shows_the_scene_that_the_plan_names, t_only_the_map_in_view_runs,
                   t_the_source_check_sees_a_broken_tick, t_the_live_proof_goes_red_on_a_broken_tour):
             bad = t()
             print("%-4s %s %s" % ("FAIL" if bad else "ok", t.__name__, "; ".join(bad)))
