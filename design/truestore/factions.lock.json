@@ -74,15 +74,15 @@
    }
   },
   {
-   "statement": "The planet has 96 settlements: Homestead 27, Hutt 12, Wildsteam 9, Desert Tribes 9, Free Droids 7, Helix 7, Deepwater 6, Geonosians 5, Blackstar 4, Junkers 4, Empire 3, Trade Moot 2, and the player's start. [CANON:365] [CANON:376-389]",
+   "statement": "The planet has 96 settlements: Homestead 27, Hutt 12, Wildsteam 9, Desert Tribes 9, Free Droids 7, Helix 7, Deepwater 6, Geonosians 5, Blackstar 4, Junkers 4, Empire 3, Trade Moot 2, and the player's start. [CANON:367] [CANON:378-391]",
    "sources": {
-    "CANON:365": {
+    "CANON:367": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "  total: 96"
      ]
     },
-    "CANON:376-389": {
+    "CANON:378-391": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "  by_faction:",
@@ -698,6 +698,21 @@
       "  bury the dead first and they never come.",
       "- **Homestead** give you a cup of water they cannot spare. Take it three times and give nothing back, and they stop (`ANSWERS.md`, last line).",
       "- **The Moot**, your own kin, shout at you to go away while others look, and sell to you at family price when nobody does."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On the world map each people has one sign on its seal, in its hologram and in the lists of the game, and no sign shows a thing from Earth. The Deepwater: webbed hands that hold a ball of water. The Wildsteam: a bowcaster. The Junkers: a welded brute helmet. The Hive: the head of a Geonosian. The Helix: three bands round a pearl. The clan of the player: the front of a sandcrawler with its ramp down. [BOUNDARY:30-34]",
+   "sources": {
+    "BOUNDARY:30-34": {
+     "file": "design/specs/2026-12-30-world-map-settlements/boundary.md",
+     "text": [
+      "- Nothing on a seal comes from Earth. No seal shows a plant, animal, vessel or symbol that a person knows from Earth; the signs of Star Wars itself stay. The user,",
+      "  2026-12-31: \"please don't use terrestrial plants, animals, or vessels in these images\". Until then five did: a swordfish (Deepwater), leaves (Wildsteam), a human",
+      "  skull (Junkers), a honeycomb (Hive) and the ladder of DNA (Helix). `method/seals_again.py` holds the words of the new five: webbed hands that hold a ball of water, a",
+      "  bowcaster, a welded brute helmet, the head of a Geonosian, and three bands round a pearl. The settlement of the player's own clan has the front of a",
+      "  sandcrawler with its ramp down (`Patches/UtinniClanIcon.xml` of UtinniPatches): every player faction of the game carries the icon of an Earth house."
      ]
     }
    }

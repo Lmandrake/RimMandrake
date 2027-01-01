@@ -5,7 +5,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 ## All of them
 
 - There are thirteen factions. Twelve hold settlements; the thirteenth, the Forgotten Arsenal, is hidden and holds none. The Unbound Hive was cut as a faction, and its insects remain in the world. [FACTIONS:3-7]
-- The planet has 96 settlements: Homestead 27, Hutt 12, Wildsteam 9, Desert Tribes 9, Free Droids 7, Helix 7, Deepwater 6, Geonosians 5, Blackstar 4, Junkers 4, Empire 3, Trade Moot 2, and the player's start. [CANON:365] [CANON:376-389]
+- The planet has 96 settlements: Homestead 27, Hutt 12, Wildsteam 9, Desert Tribes 9, Free Droids 7, Helix 7, Deepwater 6, Geonosians 5, Blackstar 4, Junkers 4, Empire 3, Trade Moot 2, and the player's start. [CANON:367] [CANON:378-391]
 - On a world with one face always to the sun, every religion is a position on the light. [FACTIONS:12-13]
 - How each people celebrates, guards, shares or shuts away its water defines its settlements more than anything else. Drinking water that nobody defends is very rare in the wild. [FWORDS:50-52]
 - All 95 settlements get their own people's style of house, with three home plans for each people. The towns that were designed by hand stay as they are. (his card of 2026-12-24) [HISWORDS:4145]
@@ -32,6 +32,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - Each faction has one leader, by his table of 2026-08-13. The Hutts: Lord Gorga the Immense. The Empire: Emperor Palpatine. The Homestead: High Marshal Taren Voss, a human. The Tribes: War Chief Torr'gan. The Free Droids: First Speaker R-41 Rell. The Wildsteam: Elder Rroowaak, a Wookiee. The Deepwater: High Warden Neris Cal, a Mon Calamari. The Hive: Archduke Korrik the Shaper. The Helix: the Director. The Blackstar: Captain Jaxen Marr, a Mandalorian. The Trade Moot: First Bargainer Kiknik the Wealthy. The Junkers: Scraplord Tarn Vox the Brutal. The machines are no polity and have no leader. [ROSTER:114-130]
 - PROPOSED (an older reading, which he has not corrected): what each people should feel like after three meetings is written, one paragraph for each. The Moot, for one, still drives the same sandcrawler round that it has driven for two hundred years, and makes the clan feel superior and homesick at once; a Junker's warcasket is that Junker's biography, each plate cut off a body; a Blackstar hunter who was shamed comes back alone, better armed, for the one who did it. [ROSTER:374-456]
 - PROPOSED (the Factions design of 2026-12-23; he has not corrected its pages): each people has one act that only it does. The Tusken take the clan's water and leave. The Hutts send a polite person first, then collectors who carry off goods up to a sum and stop. The Junkers come second, after somebody else's battle, for the wreck and the bodies. The farmers give a cup of water that they cannot spare. The Moot shouts at the clan to go away while others look, and sells at family price when nobody does. [FVISION:17-22]
+- On the world map each people has one sign on its seal, in its hologram and in the lists of the game, and no sign shows a thing from Earth. The Deepwater: webbed hands that hold a ball of water. The Wildsteam: a bowcaster. The Junkers: a welded brute helmet. The Hive: the head of a Geonosian. The Helix: three bands round a pearl. The clan of the player: the front of a sandcrawler with its ramp down. [BOUNDARY:30-34]
 
 ## The Galactic Empire
 
@@ -289,3 +290,4 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 | STRUCT | `old-designs:design/Jawa/bridge/STRUCTURE_TEMPLATE_ENGINE_SPEC.md` |
 | HOIST | `old-designs:design/RimMandrake/ship_cargo_hoist_design_2026-10-01.md` |
 | KILN | `world/map_table/kiln.jsonl` |
+| BOUNDARY | `design/specs/2026-12-30-world-map-settlements/boundary.md` |

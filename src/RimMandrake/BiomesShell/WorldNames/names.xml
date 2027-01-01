@@ -8,7 +8,7 @@
   <name text="The Scald" kind="sea" tier="1" height="1.6" ink="dark" room="6.0 6.0" line="-0.697768,-0.023253,-0.715946 -0.595411,-0.023445,-0.803079 -0.482293,-0.023336,-0.875699"/>
   <name text="Twilight Sea" kind="sea" tier="1" height="1.6" ink="light" room="4.5 5.0" line="-0.923363,0.382927,-0.027695 -0.907744,0.377175,-0.183686 -0.869214,0.363518,-0.335145"/>
   <name text="Grey Sea" kind="sea" tier="1" height="2.0" ink="dark" room="3.0 5.5" line="0.979878,0.101914,-0.171619 0.988835,0.149012,-0.0 0.966283,0.19213,0.171417"/>
-  <name text="The Chill" kind="sea" tier="2" height="0.9" ink="light" room="2.0 2.5" line="0.052806,-5e-06,0.998605 -0.013622,-0.0,0.999907 -0.07999,-1.6e-05,0.996796"/>
+  <name text="The Chill" kind="sea" tier="2" height="0.9" ink="light" room="2.0 2.5" line="0.052805,-8e-06,0.998605 -0.013622,0.0,0.999907 -0.079989,-2.5e-05,0.996796"/>
   <name text="Cloudthief" kind="summit" tier="3" height="0.364" ink="light" room="1.0 0.5" line="-0.062039,-0.326196,-0.943264 -0.051615,-0.359806,-0.931598 -0.041114,-0.39292,-0.918653"/>
   <name text="Rust Cathedral" kind="land" tier="2" height="0.9" ink="light" room="3.5 4.5" line="0.032255,0.022345,-0.99923 0.162363,0.022276,-0.98648 0.289694,0.021066,-0.956887"/>
   <name text="The Scorch" kind="land" tier="2" height="0.711" ink="light" room="1.0 0.0" line="0.156768,0.345383,-0.925275 0.220765,0.30821,-0.925348 0.283722,0.269642,-0.920215"/>
@@ -39,8 +39,8 @@
   <name text="Dry Thunder" kind="land" tier="2" height="1.4" ink="light" room="2.5 4.0" line="-0.228075,-0.969044,-0.094531 0.066082,-0.994419,-0.082245 0.354431,-0.933023,-0.062023"/>
   <name text="Sourwater" kind="land" tier="2" height="1.4" ink="light" room="1.5 2.0" line="-0.86054,-0.458164,0.222615 -0.942679,-0.304349,0.13685 -0.989208,-0.139284,0.045471"/>
   <name text="Frostspine" kind="range" tier="2" height="1.017" ink="light" room="0.5 0.5" line="0.321662,0.582289,0.746641 0.189107,0.586519,0.787549 0.052769,0.580237,0.812737"/>
-  <name text="Ammonia Flats" kind="dark" tier="2" height="1.4" ink="light" room="3.5 2.5" line="0.531964,0.235845,0.81326 0.262036,0.246419,0.933067 -0.030805,0.23592,0.971284"/>
-  <name text="Auroral Umbra" kind="dark" tier="1" height="2.0" ink="light" room="6.0 6.0" line="0.484388,-0.367764,0.7938 0.100438,-0.400365,0.910835 -0.300146,-0.386395,0.87213"/>
+  <name text="Ammonia Flats" kind="dark" tier="2" height="1.4" ink="light" room="3.5 2.5" line="0.531972,0.235699,0.813297 0.262036,0.246419,0.933067 -0.030821,0.236191,0.971218"/>
+  <name text="Auroral Umbra" kind="dark" tier="1" height="2.0" ink="light" room="6.0 6.0" line="0.484383,-0.367788,0.793792 0.100438,-0.400365,0.910835 -0.300142,-0.386391,0.872134"/>
   <name text="The Blue Silence" kind="ice" tier="2" height="0.9" ink="light" room="0.0 0.0" line="0.336644,0.661048,0.670586 0.219798,0.648076,0.729168 0.098375,0.625566,0.773944"/>
   <name text="Shatterfields" kind="ice" tier="2" height="1.126" ink="light" room="4.5 3.0" line="0.515717,-0.711779,0.476872 0.34053,-0.743593,0.57542 0.151543,-0.743882,0.650903"/>
   <name text="The Numb" kind="ice" tier="2" height="0.984" ink="light" room="4.0 4.5" line="-0.591382,-0.247337,0.767523 -0.681981,-0.247312,0.688287 -0.762612,-0.244222,0.598982"/>
