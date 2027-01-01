@@ -1,0 +1,3 @@
+A proposal table that stores a FACTOR on today's value (drawSize x 2) is applied twice when somebody settles the same value in the defs later; on Jan 1 2027 67 of 107 settled beasts carried such a factor. Store the absolute value, read from the defs on main, and compare table and defs in a check (HanSolo BEAST_BODY/tools/settled.py, check_settled.py). Two traps in that read: a race changes with no line of its own in the commit when it inherits baseBodySize from a changed parent (RM_CrimsonOpeeJuv), and a campaign patch can overrule the def (roggwart, CreatureResize_Ashkarr.xml).
+item: NONE
+home: skills/rimworld-modding/SKILL.md

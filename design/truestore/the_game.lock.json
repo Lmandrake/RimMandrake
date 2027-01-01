@@ -434,6 +434,34 @@
    }
   },
   {
+   "statement": "A beast's speed never comes from its size. It comes from how the beast defends itself (does it run?) and how it feeds (does it chase?). (2026-12-31) [HISWORDS:4528]",
+   "sources": {
+    "HISWORDS:4528": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20270101T060619Z-243d\", \"at\": \"2027-01-01T06:06:19Z\", \"kind\": \"typed\", \"words\": \"So I declare then that all things relating to beast size and mass will be first to get fixed as well as speed at the same time. Speed is not a function of size and mass as you noted. It is instead a function of defensive strategy (does it run?) and food source (does it chase?) but so much else is a function of size and mass. I want our original nest rule because that's how volume works. And yes let's check canon sizes at this time however we might. Err on the side of making things large. It's more enjoyable.\", \"subjects\": [\"the_game\", \"creatures\"], \"about\": \"beast size, weight and speed are fixed first: speed comes from defence and food, never size; meat by volume; err on the side of large\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The meat of a beast goes with the volume of its body, not with its length: a truly enormous beast gives an enormous amount, \"because that's how volume works\". (2026-08-11 and 2026-12-31) [HISWORDS:4528] [HISWORDS:325]",
+   "sources": {
+    "HISWORDS:4528": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20270101T060619Z-243d\", \"at\": \"2027-01-01T06:06:19Z\", \"kind\": \"typed\", \"words\": \"So I declare then that all things relating to beast size and mass will be first to get fixed as well as speed at the same time. Speed is not a function of size and mass as you noted. It is instead a function of defensive strategy (does it run?) and food source (does it chase?) but so much else is a function of size and mass. I want our original nest rule because that's how volume works. And yes let's check canon sizes at this time however we might. Err on the side of making things large. It's more enjoyable.\", \"subjects\": [\"the_game\", \"creatures\"], \"about\": \"beast size, weight and speed are fixed first: speed comes from defence and food, never size; meat by volume; err on the side of large\"}"
+     ]
+    },
+    "HISWORDS:325": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"typed:windows:1786512407390\", \"at\": \"2026-08-12T05:26:47Z\", \"kind\": \"typed\", \"words\": \"Oh! Please modify whatever you have to to ensure that huge animals produce STUPID amounts of meat. Like precisely as much as you'd think from their bodysize. If they are x3 as large, that's 3^3=9 times as much meat, and so on. Modify anything needed, this is important. If you DO kill a truly enormous creature, you'll be swimming in perverse quantities of meat. We might even want to look at meat chunks like Anomaly has, just to carry it more efficiently and process it down at the butcher table or something.\", \"subjects\": [\"creatures\", \"trade_fuel_and_water\"], \"about\": \"huge animals give absurd amounts of meat\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Empire is the one military pursuer that escalates, and it searches from orbit. Its detection timer forces the ship off any open-sky tile in under one growing season. [CAMPAIGN:53-55]",
    "sources": {
     "CAMPAIGN:53-55": {

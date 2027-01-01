@@ -38,6 +38,8 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - The start is hard and stays hard. [CAMPAIGN:76-77]
 - Every sound of the game is clean: no white noise, hiss, static, bit crushing or noisy filter, in a droid, an animal, a ship or a machine. "Sound files should be clean unless they actually DO represent wind or waves or something." "Very few technological environments just have ambient growling white noise." The door of the sound record measures each file and refuses a bed of plain noise for a need that names no real noise (`./sound`, `src/RimMandrake/Utils/sound/noise.py`) (2026-12-31). [SAID:3537]
 - Every interface of the whole game is of one cloth, and its look is the old scope: an amber screen in a grimy housing with loose wires, lines of light on dark glass, as at the helm of the Utinni, "old and worn but not brown rusted". It covers the game's own windows, the windows of our mods and those of other mods; the rusty scavenger look and rusty buttons are out. His pick of 2026-12-31: "jawa interface, option (C) all the way!" [SAID:3731]
+- A beast's speed never comes from its size. It comes from how the beast defends itself (does it run?) and how it feeds (does it chase?). (2026-12-31) [HISWORDS:4528]
+- The meat of a beast goes with the volume of its body, not with its length: a truly enormous beast gives an enormous amount, "because that's how volume works". (2026-08-11 and 2026-12-31) [HISWORDS:4528] [HISWORDS:325]
 
 ## The three pressures that keep the clan moving
 
