@@ -1,0 +1,3 @@
+An item's icon and the same item on the map read two different drawSizes: every icon (colonist bar, gear tab, trade, storage list) scales by def.graphicData.drawSize through GenUI.IconDrawScale and only when uiIconPath is empty, while the ground, the hand and a hauler's arms read Graphic.drawSize, a copy that GraphicData.Init makes. A change of graphicData.drawSize alone shrinks the icons too unless uiIconScale is raised by the same factor; a new Graphic with a smaller drawSize shrinks the map only and leaves every icon as it was.
+item: RIMMANDRAKE_WEAPONS_AND_ITEMS_DRAWN_NEAR_THEIR_TRUE_SIZE
+home: skills/rimworld-modding/references/project-engine-facts.md
