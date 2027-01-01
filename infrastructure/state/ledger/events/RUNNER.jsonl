@@ -18782,3 +18782,4 @@
 {"seat":"RUNNER","event":"raise","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","reason":"alarm: first in the BENCH queue","ts":"2027-01-01T00:14:25Z","tsn":1798762465520425785}
 {"seat":"RUNNER","event":"live","id":"OPS_ROOT_GROWER_MEASURE_CAUGHT_WRITING_QMOX","result":"broken","detail":"Ops alarm ROOT_GROWER: pid 2330547 claude-seat-BENCH-rm-detached-bench-rimmandrake-creatures-of-the-fever-wood-1798759427.scope 15.96 GB: /home/mandrake/.local/","ts":"2027-01-01T00:14:38Z","tsn":1798762478276885592}
 {"seat":"RUNNER","event":"raise","id":"OPS_ROOT_GROWER_MEASURE_CAUGHT_WRITING_QMOX","reason":"alarm: first in the BENCH queue","ts":"2027-01-01T00:14:56Z","tsn":1798762496280120788}
+{"seat":"RUNNER","event":"note","id":"OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL","text":"ops_watch: cleared at 2027-01-01T00:33:01Z (disk.load_over_line now 0)","ts":"2027-01-01T00:33:20Z","tsn":1798763600060732857}
