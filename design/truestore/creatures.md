@@ -8,11 +8,12 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - A creature with the body of a bug is never placed in a biome as a resident: "let the bug factions control bugs so we don't break infestations" (2026-09-10). [HISWORDS:1024]
 - A gap in a biome's animals is filled with a new creature, never with a neighbour's. [BIOMES:43]
 - Every biome's own animals are rich enough to stand without any Star Wars name. Star Wars creatures are added on top and never stand in for a poor list. [BIOMES:71]
-- Every country has many more small creatures than large ones: the small ones are at least half of what a crew meets. [CANON:673] [CANON:678-679]
+- Every country has many more small creatures than large ones: the small ones are at least half of what a crew meets. [CANON:678] [CANON:683-684]
 - In each sea, every kind of sea creature lives on the sea floor. Only creatures of the size of a fish can also be caught; giants and hunters are met on the floor only. [BIOMES:49]
 - A native creature in or beside its own biome's water never thirsts from that water. [BIOMES:98]
 - The night side's creatures love the cold and die if they cross to the day; the day's creatures die going the other way. [WORLD:63-65]
 - Life of the hydrocarbon biomes eats only its like, and nothing of ours can eat it. A crew uses it for fuel, materials and trade. [BIOMES:104-106]
+- The bottom of every sea is shockingly alive, with teeming life unlike anywhere else: a sheltered place with water everywhere in a desert world, never a desert itself (2027-01-01). [MONOLITHR:941]
 
 ## What a creature looks like
 
@@ -71,7 +72,7 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - Two things decide a fight with a great beast, by his typed "1+3" on a card of 2026-12-27. The hide: "with the wrong weapon you shoot almost for ever; with the right one the fight is short" (slug guns, mines, the ship's gun). And the size: "Twice the size is about three times the fight, with any weapon." His older ruling that health follows weight is set aside. The great hides also stop a lightsaber, which cuts all other life (`technology_and_arms.md`). [HISWORDS:4418] [HISWORDS:4420]
 - PROPOSED (an agent's guess; no words of his join the two): "The giant Krayt dragon stays as it is" speaks of its look, size and ways. How many shots it takes follows the answer of 2026-12-27. [YWORDS:117-118] [HISWORDS:4418]
 - A very large creature does not care for a thin wall: it goes through it and damages it, and a free-standing wall without a roof breaks more easily than a roofed one. A wall as thick as the creature holds it, and so does a passage through a mountain. A gap at least half its width slows it and does not stop it; it steps over a narrow trench. (2026-10-18) [HISWORDS:2256]
-- The body sizes of three giants, with the length at which a grown one is drawn, in cells: the greater krayt dragon 15 (drawn 7.4 in the campaign), the oommok 36 (drawn 15), the gloomcast 24 (drawn 13.2). A human is 1.0. [KRAYT:158] [RESIZE:146-147] [OOMMOK:137] [OOMMOK:212] [GLOOMCAST:191] [GLOOMCAST:268]
+- The body sizes of three giants, with the length at which a grown one is drawn, in cells: the greater krayt dragon 15 (drawn 7.4 in the campaign), the oommok 36 (drawn 15), the gloomcast 24 (drawn 13.2). A human is 1.0. [KRAYT:158] [RESIZE:123-124] [OOMMOK:137] [OOMMOK:222] [GLOOMCAST:191] [GLOOMCAST:268]
 - The gizka breeds wildly everywhere in the world. One found in the ship is cute at first and then a real problem. [YWORDS:79-80] [YWORDS:88-89]
 - PROPOSED (the Conductor's order of 2026-12-23, not the user's words): the gizka have no hidden ceiling; food is their limit. [YWORDS:154]
 - Brain worms never walk a corpse. A people at war with the Jawa may bring a catapult, hurl worm eggs at the ship, and leave. [YWORDS:71-73]
@@ -137,3 +138,4 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 | RIMPROPER | `old-designs:design/RIMPROPERTY_ANIMAL_THEFT_SPEC.md` |
 | BRAINWORM | `old-designs:design/RimStarWars/brain_worm_spec.md` |
 | ANSWERS | `/home/mandrake/hansolo/concepts/Buried/ANSWERS.md` |
+| MONOLITHR | `infrastructure/agents/MONOLITH_REPORT.md` |

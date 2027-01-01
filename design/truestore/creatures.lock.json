@@ -60,15 +60,15 @@
    }
   },
   {
-   "statement": "Every country has many more small creatures than large ones: the small ones are at least half of what a crew meets. [CANON:673] [CANON:678-679]",
+   "statement": "Every country has many more small creatures than large ones: the small ones are at least half of what a crew meets. [CANON:678] [CANON:683-684]",
    "sources": {
-    "CANON:673": {
+    "CANON:678": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    rule: \"every biome's wildAnimals roster needs small fauna (race.baseBodySize < 1.0) carrying >= 50% of the roster's total commonality (weight = commonality, not def count)\""
      ]
     },
-    "CANON:678-679": {
+    "CANON:683-684": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "      Owner, 2026-09-14: \"So there's a standing rule that all ecosystems must have many",
@@ -121,6 +121,17 @@
       "- Life of the Chill and any other hydrocarbon biome is not food for colonists or day-side animals (no catch, flesh, jelly, bead or corpse is eaten, cooked or digested); hydrocarbon life eats only hydrocarbon life.",
       "- Every race carries `RM_HydrocarbonLife` and butchers to an inedible product; items carry no `<ingestible>`, food parent or food category; corpses fail `CanEverEat`.",
       "- Player use is fuel, materials and trade goods, never food. Water ice and melt water are water, not hydrocarbon life."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The bottom of every sea is shockingly alive, with teeming life unlike anywhere else: a sheltered place with water everywhere in a desert world, never a desert itself (2027-01-01). [MONOLITHR:941]",
+   "sources": {
+    "MONOLITHR:941": {
+     "file": "infrastructure/agents/MONOLITH_REPORT.md",
+     "text": [
+      "6. Sea floors against their seas (alignment question 3), after the walk page's sea-density graph was opened for him on Nomad: by card, Jan 1 ~8:50 AM PST, in his words: \"YES I want teeming life, yes I want it to be totally unlike elsewhere, so I lean towards (3), but we will need to look together to see what ratio of bigger beasts makes sense. YES the bottom of the oceans should be shockingly alive: it's a desert ocean, this is a sheltered place with ubiquitous water. It should NOT be a desert down here.\" ((3) on the card was \"Keep as it is\": the floors at 67, 99 and 331 a map.) So the alignment pick of \"about 3 times\" is refused: the floors stay teeming; the mix of bigger beasts against tiny ones is to be looked at with him. The Scald's floor, which holds none, is against his words."
      ]
     }
    }
@@ -857,7 +868,7 @@
    }
   },
   {
-   "statement": "The body sizes of three giants, with the length at which a grown one is drawn, in cells: the greater krayt dragon 15 (drawn 7.4 in the campaign), the oommok 36 (drawn 15), the gloomcast 24 (drawn 13.2). A human is 1.0. [KRAYT:158] [RESIZE:146-147] [OOMMOK:137] [OOMMOK:212] [GLOOMCAST:191] [GLOOMCAST:268]",
+   "statement": "The body sizes of three giants, with the length at which a grown one is drawn, in cells: the greater krayt dragon 15 (drawn 7.4 in the campaign), the oommok 36 (drawn 15), the gloomcast 24 (drawn 13.2). A human is 1.0. [KRAYT:158] [RESIZE:123-124] [OOMMOK:137] [OOMMOK:222] [GLOOMCAST:191] [GLOOMCAST:268]",
    "sources": {
     "KRAYT:158": {
      "file": "src/RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_GreaterKraytDragon.xml",
@@ -865,7 +876,7 @@
       "      <baseBodySize>15.0</baseBodySize>"
      ]
     },
-    "RESIZE:146-147": {
+    "RESIZE:123-124": {
      "file": "src/RimUtinni/UtinniPatches/Patches/CreatureResize_Ashkarr.xml",
      "text": [
       "          <xpath>Defs/PawnKindDef[defName=\"RSW_GreaterKraytDragon\"]/lifeStages/li[3]/bodyGraphicData/drawSize</xpath>",
@@ -878,7 +889,7 @@
       "      <baseBodySize>36</baseBodySize>"
      ]
     },
-    "OOMMOK:212": {
+    "OOMMOK:222": {
      "file": "src/RimMandrake/Stillsand/Defs/ThingDefs_Races/RM_Oommok.xml",
      "text": [
       "          <drawSize>15</drawSize>"
