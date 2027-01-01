@@ -1352,12 +1352,18 @@
    }
   },
   {
-   "statement": "A sledge is in: \"a sledge makes a great deal of sense\". Rollers \"seem like a pain in the butt (but I'm open to hearing your ideas)\". Pack animals pull a load and never carry it: \"they can't carry, just pull\"; this ability \"belongs in Gimme a Hand\", not in Utility Creatures. (2026-12-31) [SAID:3709]",
+   "statement": "A sledge is in: \"a sledge makes a great deal of sense\". Rollers \"seem like a pain in the butt (but I'm open to hearing your ideas)\". A pack animal never takes a heavy thing up, it pulls it: \"they can't carry, just pull\"; this ability \"belongs in Gimme a Hand\", not in Utility Creatures. Later the same evening, of the great hauler droid that bears heavy things on its shelves or lifts and drags one: a beast of burden \"isn't that different\", \"and they should work this way too\". (2026-12-31) [SAID:3709] [SAID:3722]",
    "sources": {
     "SAID:3709": {
      "file": "infrastructure/state/said/said.jsonl",
      "text": [
       "{\"at\": \"2027-01-01T00:54:21Z\", \"eid\": \"S20270101T005421Z-042a\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20270101T005421Z-042a\", \"session\": \"158fc1e2-be66-40f5-86fa-595a25005f0c\", \"source\": \"typed\", \"words\": \"I agree that it's loud and tiring work to break very heavy things. No mountains or mineral blocks or wood from the greatbole. If a roof is involved there's a risk of causing a small roof collapse in the area (should remove ceiling first). A risk that starts small but increased the fewer other wall segments support the roof. I love the note about room to stand (nobody should help that isn't beneficial), and the slowest one's pace. And I'm not worried about the small colony: they simply don't move huge things. You rarely NEED to move something really big. You still have all the vanilla ways of handling things. You can just butcher in place if you have to rather than drag a muffalo back. But this does mean we need to think about returning MASSIVE corpses to hack apart and what that means. Currently in Huge Things it makes a dead body into a map location. Now one might really be able to drag some of those objects back. OH! And if you're forced to drag (not just half speed, it should be the ratio of the available strength vs. the required mass to move) rather than carry, the object should take damage, JUST like the droids were doing when they drug by a cable too! That's so good! Rollers seem like a pain in the butt (but I'm open to hearing your ideas) but a sledge makes a great deal of sense. Love the dropping penalty. I LOVE THE BEAST PULLING! That's a utility creatures benefit! Pack animals can do this. It works seamlessly into the utility creature concept, but it's not really a new ability for that mod, it belongs in Gimme a Hand. But they can't carry, just pull.\"}"
+     ]
+    },
+    "SAID:3722": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2027-01-01T02:18:16Z\", \"eid\": \"S20270101T021816Z-e63f\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20270101T021816Z-e63f\", \"session\": \"158fc1e2-be66-40f5-86fa-595a25005f0c\", \"source\": \"typed\", \"words\": \"I would also like to commission a 2x2 large hauler droid for REALLY big things that's all about industrial-scale hauling. It would have effectively built-in shelving units that could be loaded with very heavy things (inventory equivalent) or or it can just do the lift/drag solution like normal. Study this concept for feasibility and if it looks good, send it to Droidworks please and give it a pseudo Star Wars background. Look in canon to see if there's anything like that already there. Of course this isn't that different than a beast of burden really... and they should work this way too. Do we have Giddyup as part of our mod research exploration? That seems like it might interact with Gimme a Hand fairly strongly.\"}"
      ]
     }
    }
@@ -1446,6 +1452,17 @@
      "file": "infrastructure/state/said/said.jsonl",
      "text": [
       "{\"at\": \"2027-01-01T01:58:23Z\", \"eid\": \"S20270101T015823Z-935e\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20270101T015823Z-935e\", \"session\": \"158fc1e2-be66-40f5-86fa-595a25005f0c\", \"source\": \"typed\", \"words\": \"All your picks except we do want realistic masses everywhere.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Animals may be ridden when they are faster than the person, and on caravans; fighting from an animal's back is not wanted: \"The idea of using them in battle seems... fraught, with someone on their back in any meaningful way.\" What he wants of the mod Giddy-Up is \"well developed hauling, utility animals, and the ability to ride them around when they're faster than my guys or on convoys\". \"If it's not a big deal for us to recreate it, let's do it.\" Not built. (2026-12-31) [SAID:3727]",
+   "sources": {
+    "SAID:3727": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2027-01-01T02:31:20Z\", \"eid\": \"S20270101T023120Z-e362\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20270101T023120Z-e362\", \"session\": \"158fc1e2-be66-40f5-86fa-595a25005f0c\", \"source\": \"typed\", \"words\": \"Keep the Star Wars Bestiary on please, we need to keep refining the art and get the biome art in order too. We're going to continue the normalization work as well, that's still infrastructure because it lays out the framework all animals and plants make sense within. Yes, Giddyup has caused issues for us in the past, so I'm nervous about it. If it's not a big deal for us to recreate it, let's do it. But it's always better to reuse someone else's well tested code of course. IF it's well tested.  I just don't want to get trapped behind a slow-to-update mod. And all I'm really wanting from it is well developed hauling, utility animals, and the ability to ride them around when they're faster than my guys or on convoys. The idea of using them in battle seems... fraught, with someone on their back in any meaningful way.\"}"
      ]
     }
    }

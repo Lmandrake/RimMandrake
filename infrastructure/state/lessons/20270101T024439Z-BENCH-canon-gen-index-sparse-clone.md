@@ -1,0 +1,2 @@
+design/RimStarWars/canon_references/gen_index.py run in a detached helper's clone writes a false INDEX.md: the clone is sparse and lacks the tracked pictures, so it counted 'donor art 0 / 280' and 5 pictures in place of 159 and 1,069, with no warning. In such a clone put the one new row and the totals in by hand, or run it in a full clone (~/rm/bench).
+home: infrastructure/state/facts/instrument_traps.md
