@@ -3710,3 +3710,4 @@
 {"at": "2027-01-01T00:54:35Z", "eid": "S20270101T005435Z-7ac0", "ev": "said", "host": "Archmagi", "key": "S20270101T005435Z-7ac0", "session": "158fc1e2-be66-40f5-86fa-595a25005f0c", "source": "typed", "words": "S10 pass. S9 pass."}
 {"at": "2027-01-01T00:54:42Z", "by": "BENCH", "eid": "S20270101T005421Z-042a-b-662f74", "ev": "bind", "key": "S20270101T005421Z-042a", "to": ["item:RIMMANDRAKE_DESIGN_GIMME_A_HAND_EVERYBODY_LIFTS_EVERYTHING_WEIGHS"]}
 {"at": "2027-01-01T00:54:54Z", "eid": "S20270101T005454Z-fd07", "ev": "said", "host": "Archmagi", "key": "S20270101T005454Z-fd07", "session": "158fc1e2-be66-40f5-86fa-595a25005f0c", "source": "typed", "words": "I'm done with the walk. Sorry about not releasing it sooner."}
+{"at": "2027-01-01T00:55:27Z", "by": "BENCH", "eid": "S20270101T005435Z-7ac0-b-e19438", "ev": "bind", "key": "S20270101T005435Z-7ac0", "to": ["item:RIMMANDRAKE_BRING_THE_JAWA_WALK_TO_A_GAME_ON_ARCHMAGI"]}
