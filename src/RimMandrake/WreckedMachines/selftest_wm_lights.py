@@ -8,12 +8,16 @@ the glow sits on the wrong side of the machine. The rule is Verse-free (Source/K
 SelfTest/LightsCheck.cs checks it; Source/RM_Lights.cs needs the game, so its three uses of the rule are read as text (comments
 left out) and each is shown able to fail on a planted copy. That the glow lands on the lamp in play is not read here.
 
+A turnable machine whose north picture is its south picture (the power cell) needs its lamps from the north too: with none, one
+that is placed as the game offers it, facing north, never glowed (read live, 2026-12-31: "spots 0").
+
 Exit 0 PASS; 1 FAIL; 2 COULD NOT LOOK (the self-test project did not build).
 """
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "Utils"))  # the shared helpers stay in src/RimMandrake/Utils
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -23,6 +27,7 @@ import winbuild  # noqa: E402
 SELFTEST = os.path.join(REPO, "src", "RimMandrake", "WreckedMachines", "Source", "SelfTest")
 CSPROJ = os.path.join(SELFTEST, "RimMandrakeWreckedMachines.SelfTest.csproj")
 DRAW = os.path.join(HERE, "Source", "RM_Lights.cs")
+LAMPS = os.path.join(HERE, "Patches", "WreckedMachines_Lights.xml")
 
 # (what, the text PostDraw must hold, the planted fault)
 WIRING = (
@@ -41,6 +46,20 @@ def unwired(text):
     return [what for what, need, _ in WIRING if need not in code]
 
 
+def north_dark(xml):
+    """The power cells of the lights patch whose north lamps are not their south lamps."""
+    out, cells = [], 0
+    for op in ET.fromstring(xml).iter("Operation"):
+        name = re.search(r'defName="(\w*PowerCell\w*)"', op.findtext("xpath") or "")
+        for li in op.iter("li") if name else ():
+            if li.get("Class", "").endswith("CompProperties_LevelLights"):
+                cells += 1
+                south, north = ([["".join(f.itertext()) for f in s] for s in li.iterfind(t + "/li")] for t in ("spotsSouth", "spotsNorth"))
+                if not south or south != north:
+                    out.append(name.group(1) + ": its lamps do not show from the north")
+    return out if cells else ["no power cell in the lights patch"]
+
+
 def main():
     with open(DRAW, encoding="utf-8") as f:
         text = f.read()
@@ -49,6 +68,11 @@ def main():
     for what, need, fault in WIRING:
         if what not in bad and what not in unwired(code.replace(need, fault)):
             bad.append("planted fault not seen: " + what)
+    with open(LAMPS, encoding="utf-8") as f:
+        xml = f.read()
+    bad += north_dark(xml)
+    if len(north_dark(re.sub(r"<spotsNorth>.*?</spotsNorth>", "", xml, count=1, flags=re.S))) != len(north_dark(xml)) + 1:
+        bad.append("planted fault not seen: a power cell with no lamps from the north")
     for what in bad:
         print("FAIL " + what)
     stage = "WreckedMachinesFuzzSelfTest"
