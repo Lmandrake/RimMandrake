@@ -71,10 +71,12 @@ namespace RimMandrake.CreatureBehaviors.BiomeSourcesSelfTest
             SoundDef drip = new SoundDef { defName = "RM_Drip" };
             RM_BiomeSoundExtension place = new RM_BiomeSoundExtension();
             place.groundVoices.Add(new RM_GroundVoice { sound = drip, meanSeconds = 0.5f, reach = 36f });
-            IntVec3 camera = new IntVec3(200, 0, 220);
-            Frames(On(place, camera, new CellRect { minX = 175, minZ = 205, maxX = 224, maxZ = 234 }), 60);
+            IntVec3 camera = new IntVec3(120, 0, 120);
+            CellRect view = new CellRect { minX = 40, minZ = 75, maxX = 199, maxZ = 164 };         // wider than 2 * reach, off map center
+            RM_MapComponent_BiomeSound here = On(place, camera, view);
+            Frames(here, 60);
             Case("a ground voice that is heard everywhere comes from near the camera",
-                drip.played.Count > 5 && drip.played.All(c => c.InHorDistOf(camera, 36f)),
+                drip.played.Count > 5 && drip.played.All(c => c.InBounds(here.map) && c.InHorDistOf(camera, 36f)),
                 drip.played.Count + " plays, the first at " + (drip.played.Count > 0 ? drip.played[0].x + "," + drip.played[0].z : "-"));
         }
 
@@ -84,9 +86,12 @@ namespace RimMandrake.CreatureBehaviors.BiomeSourcesSelfTest
             RM_BiomeSoundExtension place = new RM_BiomeSoundExtension();
             place.unseen.Add(new RM_UnseenVoice { sound = wail, meanSeconds = 0.5f, outside = new FloatRange(20f, 20f) });
             CellRect view = new CellRect { minX = 120, minZ = 155, maxX = 279, maxZ = 244 };       // zoomed out: 160 x 90
-            Frames(On(place, view.CenterCell, view), 600);
+            RM_MapComponent_BiomeSound here = On(place, view.CenterCell, view);
+            Frames(here, 600);
             int inside = wail.played.Count(view.Contains);
-            Case("an unseen voice comes from outside the picture", wail.played.Count > 50 && inside == 0, inside + " of " + wail.played.Count + " in the picture");
+            int invalid = wail.played.Count(c => !c.InBounds(here.map) || (c.x == 0 && c.y == 0 && c.z == 0));
+            Case("an unseen voice comes from outside the picture", wail.played.Count > 50 && inside == 0 && invalid == 0,
+                inside + " in the picture, " + invalid + " out of bounds/default of " + wail.played.Count);
         }
     }
 }
