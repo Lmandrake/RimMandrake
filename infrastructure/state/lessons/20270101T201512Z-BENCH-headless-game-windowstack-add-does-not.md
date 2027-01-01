@@ -1,0 +1,1 @@
+In a headless game WindowStack.Add does not run a window's PostOpen (Dialog_FormCaravan.transferables stays null): a proof that reads a window there calls the window's own fill method first (CalculateAndRecacheTransferables).

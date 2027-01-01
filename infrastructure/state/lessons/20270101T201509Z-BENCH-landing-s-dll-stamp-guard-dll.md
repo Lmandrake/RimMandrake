@@ -1,0 +1,1 @@
+The landing's DLL stamp guard (dll_source_stamp.py) does not expand wildcards: a csproj with <Compile Include="*.cs" /> is refused as MISMATCH at every publish, and the automatic rebuild does not help. Name each source file in the csproj.

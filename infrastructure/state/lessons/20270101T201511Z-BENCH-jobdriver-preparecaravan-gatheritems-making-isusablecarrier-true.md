@@ -1,0 +1,1 @@
+JobDriver_PrepareCaravan_GatherItems: making IsUsableCarrier true for a beast with a full pack is half a patch. Pawn_InventoryTracker.TransferCaravanItemsToCarrier still stops at an over-encumbered carrier, and the colonist loops 500 times and logs an error. Patch both.
