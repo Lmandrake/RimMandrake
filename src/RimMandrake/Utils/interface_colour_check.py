@@ -14,7 +14,7 @@ src/RimMandrake/_Shared/Skin/SkinHome.cs.
 
 RED is a colour written in C# inside a class that draws interface: a class that calls Widgets., GUI. or Listing_, or that
 derives from a window, tab, gizmo, settings or alert class of the game. A colour is `new Color(...)`, `new Color32(...)`,
-`new ColorInt(...)`, `GenColor.From...(...)`, `ColorLibrary.X`, or a named Color but white and clear (the game resets GUI.color
+`new ColorInt(...)`, a `new(...)` that is declared as one of the three or given to GUI.color, `GenColor.From...(...)`, `ColorLibrary.X`, or a named Color but white and clear (the game resets GUI.color
 with white). Green is the same colour as the fallback inside `SkinHome.Colour("name", fallback)`: that is the plain look
 for a player without the skin. A colour that is no part of the look (a colour that the player picks, a paint, a sky) says so, on
 its line or the line above:
@@ -44,6 +44,9 @@ DRAWS = re.compile(r"\b(?:Widgets|GUI|GUILayout)\s*\.|\bListing_\w+|\bText\s*\.\
 WINDOWS = re.compile(r"^(?:Window|\w*Window|Dialog_\w+|MainTabWindow\w*|Page\w*|ITab\w*|WITab\w*|InspectTabBase|Gizmo\w*|Command\w*|Mod|ModSettings|Alert\w*|"
                      r"FloatMenu\w*|ChoiceLetter\w*|PawnColumnWorker\w*|MainButtonWorker\w*|Listing\w*)$")
 COLOUR = re.compile(r"\bnew\s+(?:UnityEngine\s*\.\s*|Verse\s*\.\s*)?Color(?:32|Int)?\s*\("
+                    # the target-typed `new(...)`: the type stands on the declaration, or is the type of GUI's own colour
+                    r"|\bColor(?:32|Int)?(?:\s*\?)?\s+\w+\s*(?:\([^()]*\)\s*|\{\s*get\s*(?:;\s*(?:(?:private|protected)\s+)?(?:set\s*;\s*)?\}\s*)?)?=>?\s*new\s*\("
+                    r"|\bGUI\s*\.\s*(?:color|contentColor|backgroundColor)\s*=\s*new\s*\("
                     r"|\bGenColor\s*\.\s*From\w+\s*\("
                     r"|\bColorLibrary\s*\.\s*\w+"
                     r"|(?<![\w.])(?:UnityEngine\s*\.\s*)?Color\s*\.\s*(?:red|green|blue|yellow|cyan|magenta|gray|grey|black)\b")
@@ -69,7 +72,7 @@ def fallback_spans(bare):
 
 def breakers(rel, raw):
     """-> [(line number, the line's text)]: each line of this file that holds a colour of its own in a class that draws."""
-    if "Color" not in raw:
+    if "olor" not in raw:       # `GUI.color = new(...)` names no type
         return []
     s = Source(rel, raw)
     if not s.classes:
@@ -82,11 +85,16 @@ def breakers(rel, raw):
         cls = s.class_at(m.start())
         if not cls or not draws[cls] or any(a <= m.start() < b for a, b in spans):
             continue
-        n = s.line(m.start())
+        n = s.line(m.end() - 1)     # the line of the value, when a declaration goes over two lines
         if any(WHY.search(x) for x in lines[max(0, n - 2):n]):
             continue
         out[n] = " ".join(lines[n - 1].split())
     return sorted(out.items())
+
+
+def skipped(folder):
+    """A folder that holds no window of the game: build output and test code."""
+    return folder.lower() in SKIP_DIRS or folder.lower() in ("tests", "scenario")
 
 
 def cs_files(tops):
@@ -97,7 +105,7 @@ def cs_files(tops):
         if not os.path.isdir(top):
             raise CouldNotLook("no file or folder %s" % top)
         for d, dirs, files in os.walk(top):
-            dirs[:] = sorted(x for x in dirs if x.lower() not in SKIP_DIRS and x.lower() not in ("tests", "scenario"))
+            dirs[:] = sorted(x for x in dirs if not skipped(x))
             for f in sorted(files):
                 if f.endswith(".cs"):
                     yield os.path.join(d, f)
@@ -112,7 +120,8 @@ def changed_files(root):
         return r.stdout.split("\0")
     base = git("merge-base", "HEAD", "origin/main")[0].strip()
     names = set(git("diff", "--name-only", "-z", base, "--", "src/*.cs")) | set(git("ls-files", "-o", "-z", "--exclude-standard", "--", "src/*.cs"))
-    return sorted(p for p in (os.path.join(root, n) for n in names if n) if os.path.isfile(p))
+    names = (n for n in names if n and not any(map(skipped, n.split("/")[:-1])))    # the folders that the whole run skips
+    return sorted(p for p in (os.path.join(root, n) for n in names) if os.path.isfile(p))
 
 
 def scan(tops, root):

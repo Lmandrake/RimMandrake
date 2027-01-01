@@ -17,6 +17,9 @@ FAILS = []
 WINDOW = "using UnityEngine; using Verse;\nnamespace T {\n  public class Dialog_Yard : Window\n  {\n%s\n  }\n}\n"
 DRAW = "    public override void DoWindowContents(Rect r)\n    {\n%s\n      Widgets.Label(r, \"x\");\n    }"
 OWN = WINDOW % (DRAW % "      GUI.color = new Color(0.2f, 0.9f, 0.3f);")
+# no Widgets, GUI or Listing_ here, and its own name is no window's name: only its base class makes it draw
+ALERT = ("using UnityEngine; using RimWorld;\nnamespace T {\n  public class YardWarning : Alert\n  {\n"
+         "    protected override Color BGColor => new Color(1f, 0f, 0f);\n  }\n}\n")
 
 
 def check(name, ok, detail=""):
@@ -63,7 +66,11 @@ def main():
             ("a colour from a hex text", WINDOW % (DRAW % "      GUI.color = GenColor.FromHex(\"7fa37f\");")),
             ("a static helper that draws with Widgets", OWN.replace("Dialog_Yard : Window", "YardParts")),
             ("a second colour beside a fallback on one line", WINDOW % (DRAW % "      GUI.color = on ? SkinHome.Colour(\"ink\", Color.white) : Color.red;")),
-            ("a reason with no words", WINDOW % (DRAW % "      // SKIN_COLOUR_WHY:\n      GUI.color = Color.red;"))):
+            ("a reason with no words", WINDOW % (DRAW % "      // SKIN_COLOUR_WHY:\n      GUI.color = Color.red;")),
+            ("a class that only its base class makes a window", ALERT),
+            ("a target-typed field", WINDOW % (field % "Color Lamp = new(0.2f, 0.9f, 0.3f)")),
+            ("a target-typed property with an arrow", WINDOW % (field.replace("static readonly ", "") % "Color Lamp => new(0.2f, 0.9f, 0.3f)")),
+            ("a target-typed value given to GUI.color", WINDOW % (DRAW % "      GUI.color = new(0.2f, 0.9f, 0.3f);"))):
         rc, out = one(text)
         check("red: " + name, rc == 1 and "Yard.cs:" in out and "REPAIR" in out, (rc, out))
     for name, text in (
@@ -71,6 +78,8 @@ def main():
             ("a fallback over two lines", WINDOW % (DRAW % "      GUI.color = SkinHome.Colour(\"ink\",\n        new Color(0.9f, 0.9f, 0.8f));")),
             ("white, which the game resets with", WINDOW % (DRAW % "      GUI.color = Color.white;")),
             ("a stated reason", WINDOW % (DRAW % "      // SKIN_COLOUR_WHY: the player picks this paint\n      GUI.color = Color.red;")),
+            ("a target-typed fallback of the skin", WINDOW % (field % "Color Lamp = SkinHome.Colour(\"ink\", new(0.9f, 0.9f, 0.8f))")),
+            ("a target-typed value that is no colour", WINDOW % (field % "Vector2 Scroll = new(0f, 0f)")),
             ("a colour in a comment", WINDOW % (DRAW % "      // it was new Color(1f, 0f, 0f)")),
             ("a light in the world, in a class that draws no interface", OWN.replace("Dialog_Yard : Window", "Lamp : ThingComp").replace("Widgets.Label(r, \"x\");", "").replace("GUI.color", "glow"))):
         rc, out = one(text)
@@ -110,6 +119,13 @@ def main():
         git(root, "commit", "-q", "-am", "y")
         rc, out = run(root, "--changed")
         check("--changed reads a commit that is not landed", rc == 1 and "New.cs" in out, (rc, out))
+        for folder in ("tests", "Scenario", "selftest"):
+            p = os.path.join(root, "src/Old/Source", folder, "Probe.cs")
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "w", encoding="utf-8") as fh:
+                fh.write(OWN)
+        rc, out = run(root, "--changed")
+        check("--changed skips the folders that the whole run skips", "New.cs" in out and "Probe.cs" not in out, (rc, out))
     finally:
         shutil.rmtree(root, ignore_errors=True)
     print("interface_colour_check selftest: %s" % ("ALL OK" if not FAILS else "%d FAILED" % len(FAILS)))
