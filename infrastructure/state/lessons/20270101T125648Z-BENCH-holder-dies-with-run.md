@@ -1,0 +1,2 @@
+A process that must outlive a detached run must not carry the run's RM_ROLE_UNIT in its environment: detached_helper.reap_leftovers ends every process with that mark when the run ends, in whatever systemd scope. The holder of the user's first tour on ArchSmall died that way at 12:56 AM PST on 2027-01-01, 17 minutes after it began, and nobody was told. HanSolo walk.of_no_run strips the marks; its tools folder must also be a clone that stays (~/rm/bench), not the run's .det clone, which is removed.
+item: RIMMANDRAKE_FLOWWORKS_WITH_ITS_RIVERS_AND_GIMME_A_HAND_STAND
