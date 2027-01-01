@@ -61,9 +61,30 @@ def main():
         time.sleep(1.0)
         return bool(r.get("success", True)) if isinstance(r, dict) else False
 
+    def missing_proof(row_name, text):
+        if text.startswith("ERROR"):
+            row(row_name, "FAIL", answer=text)
+        else:
+            row(row_name, "UNMEASURED", cause="SkinReach.Proof answered nothing", answer=text)
+
+    def counters(k):
+        return int(k.get("framed", "0")), int(k.get("lined", "0"))
+
+    def record_delta(bucket, label, p0, t0, p1, t1):
+        if p0 and p1:
+            f0, l0 = counters(p0)
+            f1, l1 = counters(p1)
+            bucket[label] = (f1 - f0, l1 - l0)
+        else:
+            err = next((t for k, t in ((p0, t0), (p1, t1)) if not k and t.startswith("ERROR")), t0 if not p0 else t1)
+            delta_errors.append((label, err))
+
     kv, text = proof("read")
     if not kv:
-        row("proof_answers", "UNMEASURED", cause="SkinReach.Proof answered nothing: the Menu Shell's DLL is not loaded", answer=text)
+        if text.startswith("ERROR"):
+            row("proof_answers", "FAIL", answer=text)
+        else:
+            row("proof_answers", "UNMEASURED", cause="SkinReach.Proof answered nothing: the Menu Shell's DLL is not loaded", answer=text)
     else:
         ok = kv.get("problem") == "none" and kv.get("source") != "NONE" and kv.get("skipped") == "0" and kv.get("now_skin") == kv.get("fields") != "0"
         row("home_read_and_every_field_holds_the_skin", "PASS" if ok else "FAIL", **kv)
@@ -71,12 +92,19 @@ def main():
             patched=kv.get("patched"), frame=kv.get("frame"))
     shot("menu")
     before = int(kv.get("windows_drawn", "0")) if kv else 0
+    roomy_deltas = {}
+    tight_deltas = {}
+    delta_errors = []
     for name, wtype in (("options", "RimWorld.Dialog_Options"), ("modspage", "RimWorld.Page_ModsConfig")):
+        p0, t0 = proof("read") if name == "options" else (None, "")
         w = call("rimworld/open_window_by_type", windowType=wtype)
         shot(name)
+        p1, t1 = proof("read") if name == "options" else (None, "")
         call("rimworld/close_window", windowType=wtype)
         if not (isinstance(w, dict) and w.get("success")):
             row("open_" + name, "UNMEASURED", cause=str(w)[:200])
+        elif name == "options":
+            record_delta(roomy_deltas, name, p0, t0, p1, t1)
     # The settings window of each mod named with --settings: our own, and a window that another mod draws.
     for mod in a.settings:
         w = call("rimworld/open_mod_settings", modId=mod)
@@ -92,6 +120,9 @@ def main():
         # window (seen 2026-12-31). The reach draws whole tiles, so no coordinate may pass 1.
         tiles, top = int(kv2.get("face_tiles", "0")), float(kv2.get("face_coord_max", "9"))
         row("the_face_is_drawn_as_tiles_inside_the_picture", "PASS" if tiles >= 1 and top <= 1.0005 else "FAIL", face_tiles=tiles, face_coord_max=top)
+    else:
+        missing_proof("the_prefix_drew_the_ground_of_open_windows", text2)
+        missing_proof("the_face_is_drawn_as_tiles_inside_the_picture", text2)
     if not a.no_map:
         g = call("rimworld/start_debug_game_ready", readiness="visual", timeoutMs=300000)
         if not (isinstance(g, dict) and g.get("success")):
@@ -102,30 +133,49 @@ def main():
             cols = call("rimworld/list_colonists")
             people = (cols.get("colonists") or cols.get("pawns") or []) if isinstance(cols, dict) else []
             if people:
-                call("rimworld/select_pawn", pawnId=str(people[0].get("pawnId") or people[0].get("id") or ""), pawnName=str(people[0].get("name") or ""))
+                p0, t0 = proof("read")
+                sel = call("rimworld/select_pawn", pawnId=str(people[0].get("pawnId") or people[0].get("id") or ""), pawnName=str(people[0].get("name") or ""))
                 shot("inspect")
+                p1, t1 = proof("read")
+                if not isinstance(sel, dict) or sel.get("success", True):
+                    record_delta(tight_deltas, "inspect", p0, t0, p1, t1)
             tabs = call("rimworld/list_main_tabs")
             tl = (tabs.get("tabs") or tabs.get("mainTabs") or []) if isinstance(tabs, dict) else []
             print("main tabs: " + ", ".join(str(t.get("defName") or t.get("id")) for t in tl), flush=True)
+            tight_tabs = ("Architect", "Work", "Assign")
             for t in tl:
                 d = str(t.get("defName") or "")
                 if d in ("Architect", "Research", "Work", "Assign", "History") or not str(t.get("modPackageId") or t.get("packageId") or "ludeon").startswith("ludeon"):
+                    measure = d in tight_tabs
+                    p0, t0 = proof("read") if measure else (None, "")
                     r = call("rimworld/open_main_tab", mainTabId=str(t.get("id") or d))
                     shot("tab_" + (d or "x"))
+                    p1, t1 = proof("read") if measure else (None, "")
                     call("rimworld/close_main_tab")
                     if not (isinstance(r, dict) and r.get("success")):
                         row("open_tab_" + d, "UNMEASURED", cause=str(r)[:200])
-    kv4, text4 = proof("read")
-    if kv4 and not a.no_map:
-        # Danger guarded: the frame's band drawn over the content of a window that lays out to its edge (the inspect
-        # pane, the architect tab, a pawn table; seen 2026-12-31). Such a window gets the thin line; the options get the frame.
-        framed, lined = int(kv4.get("framed", "0")), int(kv4.get("lined", "0"))
-        row("windows_with_room_get_the_frame_and_tight_windows_get_the_line", "PASS" if framed > 0 and lined > 0 else "FAIL", framed=framed, lined=lined)
+                    elif measure:
+                        record_delta(tight_deltas, d, p0, t0, p1, t1)
+            # Danger guarded: the frame's band drawn over the content of a window that lays out to its edge (the inspect
+            # pane, the architect tab, a pawn table; seen 2026-12-31). Such a window gets the thin line; the options get the frame.
+            if delta_errors:
+                err_text = next((txt for _, txt in delta_errors if txt.startswith("ERROR")), delta_errors[0][1])
+                missing_proof("windows_with_room_get_the_frame_and_tight_windows_get_the_line", err_text)
+            elif not roomy_deltas or not tight_deltas:
+                row("windows_with_room_get_the_frame_and_tight_windows_get_the_line", "UNMEASURED",
+                    cause="need both a roomy window and a tight-margin window measured", roomy=roomy_deltas, tight=tight_deltas)
+            else:
+                roomy_ok = all(df > 0 and dl == 0 for df, dl in roomy_deltas.values())
+                tight_ok = all(dl > 0 and df == 0 for df, dl in tight_deltas.values())
+                row("windows_with_room_get_the_frame_and_tight_windows_get_the_line",
+                    "PASS" if roomy_ok and tight_ok else "FAIL", roomy=roomy_deltas, tight=tight_deltas)
     kv3, text3 = proof("toggle")
     if kv3:
         ok = kv3.get("off_own") == kv3.get("fields") and kv3.get("off_active") == "False" and kv3.get("on_skin") == kv3.get("fields") and kv3.get("on_active") == "True"
         row("the_switch_gives_the_games_own_values_back_and_sets_the_skin_again", "PASS" if ok else "FAIL",
             off_own=kv3.get("off_own"), on_skin=kv3.get("on_skin"), fields=kv3.get("fields"))
+    else:
+        missing_proof("the_switch_gives_the_games_own_values_back_and_sets_the_skin_again", text3)
     failed = [n for n, r in ROWS if r == "FAIL"]
     blind = [n for n, r in ROWS if r not in ("PASS", "FAIL")]
     print("%d rows: %d passed%s%s" % (len(ROWS), len(ROWS) - len(failed) - len(blind),
