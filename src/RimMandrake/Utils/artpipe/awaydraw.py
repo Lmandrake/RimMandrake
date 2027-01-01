@@ -36,7 +36,7 @@ import image_skills  # noqa: E402
 PORT = 47631
 MAX_OFFER = 32          # the daemon's thread pool has room for this many; the service refuses to offer more
 KEEP_S = 6 * 3600        # danger: 250 pictures an hour of 1.5 MB fill the fast disk, where every test of Guardian runs, in 5 days
-VACUUM_PAGES = 10000     # 40 MB of 4 KB pages in one write, so that a drawing waits for no long one
+VACUUM_FREE_PAGES = 1000   # 4 MB of 4 KB pages: less is not worth a write lock, and the next drawings fill it
 READY_S = 60            # danger: a hung ssh stops the daemon's claims, which wait on this answer; a measured one takes 0.3 s
 ALIVE = ("-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=8")
 
@@ -157,12 +157,11 @@ def prune(folder: Path, older_than: float) -> None:
 
 
 def give_back(db: sqlite3.Connection) -> None:
-    """Return the free pages of an incremental-vacuum index to the disk; Codex never does. Danger: 3.9 GB of the 4.0 GB of
-    Guardian's thread history were free pages (2027-01-01), on the disk where every test runs. A few pages in each write."""
-    if db.execute("pragma auto_vacuum").fetchone()[0] != 2:
-        return
-    for _ in range(0, db.execute("pragma freelist_count").fetchone()[0], VACUUM_PAGES):
-        db.executescript("pragma incremental_vacuum(%d);" % VACUUM_PAGES)
+    """Return the free pages of an index to the disk; Codex never does. Danger: 3.9 GB of the 4.0 GB of Guardian's thread
+    history were free pages (2027-01-01), on the disk where every test runs. VACUUM writes only the live rows (132 MB in
+    1.6 s there); incremental_vacuum costs by the free pages: 10000 of them held the write lock about 30 s."""
+    if db.execute("pragma freelist_count").fetchone()[0] > VACUUM_FREE_PAGES:
+        db.execute("vacuum")
 
 
 def prune_index(folder: Path, older_than: float, home: Path) -> int:

@@ -376,25 +376,26 @@ def t_the_index_keeps_no_row_of_a_deleted_session():
 
 def t_the_index_gives_the_room_of_old_rows_back_to_the_disk():
     # Codex's index is auto_vacuum=incremental and nothing runs the vacuum: 4.0 GB on Guardian held 3.9 GB of free pages (2027-01-01).
-    with tempfile.TemporaryDirectory() as d:
-        root = Path(d)
-        index, home = root / "sqlite", root / "home"
-        index.mkdir()
-        home.mkdir()
-        f = index / "thread_history_1.sqlite"
-        with contextlib.closing(sqlite3.connect(f, isolation_level=None)) as db:     # stays open: a drawing holds the index
-            db.execute("pragma auto_vacuum=incremental")
-            db.execute("pragma journal_mode=wal")
-            db.execute("create table thread_items (thread_id text, words blob)")
-            for _ in range(64):
-                db.execute("insert into thread_items values ('no-codex-id', zeroblob(262144))")
-            db.execute("delete from thread_items")                                   # free pages that an earlier prune left
-            db.execute("pragma wal_checkpoint(truncate)")
-            full = f.stat().st_size
-            awaydraw.prune_index(index, time.time() - awaydraw.KEEP_S, home)
-            db.execute("pragma wal_checkpoint(passive)")
-            eq((db.execute("pragma freelist_count").fetchone()[0], f.stat().st_size < full // 10), (0, True),
-               "free pages and a smaller file (%d -> %d bytes)" % (full, f.stat().st_size))
+    for mode in ("incremental", "none"):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            index, home = root / "sqlite", root / "home"
+            index.mkdir()
+            home.mkdir()
+            f = index / "thread_history_1.sqlite"
+            with contextlib.closing(sqlite3.connect(f, isolation_level=None)) as db:     # stays open: a drawing holds the index
+                db.execute("pragma auto_vacuum=%s" % mode)
+                db.execute("pragma journal_mode=wal")
+                db.execute("create table thread_items (thread_id text, words blob)")
+                for _ in range(64):
+                    db.execute("insert into thread_items values ('no-codex-id', zeroblob(262144))")
+                db.execute("delete from thread_items")                                   # free pages that an earlier prune left
+                db.execute("pragma wal_checkpoint(truncate)")
+                full = f.stat().st_size
+                awaydraw.prune_index(index, time.time() - awaydraw.KEEP_S, home)
+                db.execute("pragma wal_checkpoint(passive)")
+                eq((db.execute("pragma freelist_count").fetchone()[0], f.stat().st_size < full // 10), (0, True),
+                   "auto_vacuum=%s: free pages and a smaller file (%d -> %d bytes)" % (mode, full, f.stat().st_size))
 
 
 def t_the_unit_draws_on_the_work_disk_and_comes_back():
