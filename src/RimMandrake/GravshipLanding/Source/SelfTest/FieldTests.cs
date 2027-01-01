@@ -304,6 +304,12 @@ namespace RimMandrake.GravshipLanding.SelfTest
                 AreaRects a = AreaRects.Of(green, w, h, 0, red);
                 for (int i = 0; i < a.edges.Count; i += 4) length += a.edges[i + 2] - a.edges[i] + a.edges[i + 3] - a.edges[i + 1];
                 True(length == 5 + 5 + 6 + 2, "the line is " + length + " long, 18 wanted (22 round the area, 4 of them along red)");
+                // Red moved one cell away, over a strip that is neither: the widened red takes the line beside it away too.
+                for (int z = 1; z < 5; z++) red[z * w + 6] = false;
+                a = AreaRects.Of(green, w, h, 0, AreaRects.Wider(red, w, h));
+                length = 0;
+                for (int i = 0; i < a.edges.Count; i += 4) length += a.edges[i + 2] - a.edges[i] + a.edges[i + 3] - a.edges[i + 1];
+                True(length == 5 + 5 + 6 + 1, "one cell beside red the line is " + length + " long, 17 wanted");
             });
             t("a map of 325 by 325 is answered for the size of the Utinni in half a second", () =>
             {

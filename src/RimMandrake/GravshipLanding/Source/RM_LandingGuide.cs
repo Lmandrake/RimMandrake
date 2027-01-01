@@ -20,9 +20,45 @@ namespace RimMandrake.GravshipLanding
     {
         public FieldAnswer field;
         public AreaRects green, red;
-        public List<float> bars;
-        public Mesh greenFill, redFill, redBars;
-        public readonly Mesh[] greenCase = new Mesh[RM_LandingGuide.Widths.Length], greenLine = new Mesh[RM_LandingGuide.Widths.Length], redLine = new Mesh[RM_LandingGuide.Widths.Length];
+        public Shape greenFill, redFill, redBars;
+        public readonly Shape[] greenCase = new Shape[RM_LandingGuide.Widths.Length], greenLine = new Shape[RM_LandingGuide.Widths.Length], redLine = new Shape[RM_LandingGuide.Widths.Length];
+
+        public IEnumerable<Shape> Shapes { get { return new[] { greenFill, redFill, redBars }.Concat(greenCase).Concat(greenLine).Concat(redLine); } }
+    }
+
+    /// <summary>Many shapes of four corners in one mesh. The numbers are made on the worker thread; the main one only hands them to the graphics card.</summary>
+    public sealed class Shape
+    {
+        private Vector3[] v;
+        private int[] tri;
+        private Mesh mesh;
+
+        /// <param name="corners">x and z of each corner, clockwise, four corners to a shape.</param>
+        public Shape(List<float> corners)
+        {
+            v = new Vector3[corners.Count / 2];
+            tri = new int[corners.Count / 8 * 6];
+            for (int i = 0; i < v.Length; i++) v[i] = new Vector3(corners[i * 2], 0f, corners[i * 2 + 1]);
+            for (int a = 0, b = 0; b < tri.Length; a += 4, b += 6)
+            {
+                tri[b] = a; tri[b + 1] = a + 1; tri[b + 2] = a + 2; tri[b + 3] = a; tri[b + 4] = a + 2; tri[b + 5] = a + 3;
+            }
+        }
+
+        public Mesh Mesh
+        {
+            get
+            {
+                if (mesh == null && v != null)
+                {
+                    mesh = new Mesh { name = "RM_LandingGuide", indexFormat = IndexFormat.UInt32, vertices = v, triangles = tri };     // the bounds come with the triangles
+                    v = null; tri = null;
+                }
+                return mesh;
+            }
+        }
+
+        public void Drop() { if (mesh != null) UnityEngine.Object.Destroy(mesh); mesh = null; v = null; tri = null; }
     }
 
     public static class RM_LandingGuide
@@ -136,9 +172,17 @@ namespace RimMandrake.GravshipLanding
                 var red = new bool[codes.Length];
                 // Deep water stops the ship only beyond the overhang: where the hull may reach over the shore, the water is green.
                 for (int c = 0; c < red.Length; c++) red[c] = resists[c] || (lakes[c] && !a.field.cover[c]);
-                a.green = AreaRects.Of(a.field.cover, w, h, QuietHole, red);
+                a.green = AreaRects.Of(a.field.cover, w, h, QuietHole, AreaRects.Wider(red, w, h));
                 a.red = AreaRects.Of(red, w, h);
-                a.bars = AreaRects.Bars(red, w, h, 4, 2);
+                a.greenFill = new Shape(AreaRects.Corners(a.green.fill));
+                a.redFill = new Shape(AreaRects.Corners(a.red.fill));
+                a.redBars = new Shape(AreaRects.Bars(red, w, h, 4, 2));
+                for (int k = 0; k < Widths.Length; k++)
+                {
+                    a.greenCase[k] = new Shape(AreaRects.Corners(AreaRects.Lines(a.green.edges, Widths[k] * CaseWider)));
+                    a.greenLine[k] = new Shape(AreaRects.Corners(AreaRects.Lines(a.green.edges, Widths[k])));
+                    a.redLine[k] = new Shape(AreaRects.Corners(AreaRects.Lines(a.red.edges, Widths[k])));
+                }
                 all[turn] = a;
             }
             return all;
@@ -238,12 +282,6 @@ namespace RimMandrake.GravshipLanding
             float cellsPerPixel = 2f * Find.Camera.orthographicSize / Mathf.Max(1, Screen.height);
             int k = 0;
             while (k < Widths.Length - 1 && Widths[k] < 2.6f * cellsPerPixel) k++;
-            if (t.greenFill == null) t.greenFill = Shapes(Corners(t.green.fill));
-            if (t.redFill == null) t.redFill = Shapes(Corners(t.red.fill));
-            if (t.redBars == null) t.redBars = Shapes(t.bars);
-            if (t.greenCase[k] == null) t.greenCase[k] = Shapes(Corners(AreaRects.Lines(t.green.edges, Widths[k] * CaseWider)));
-            if (t.greenLine[k] == null) t.greenLine[k] = Shapes(Corners(AreaRects.Lines(t.green.edges, Widths[k])));
-            if (t.redLine[k] == null) t.redLine[k] = Shapes(Corners(AreaRects.Lines(t.red.edges, Widths[k])));
             float y = AltitudeLayer.MetaOverlays.AltitudeFor() - 0.02f;      // under the ghost of the ship
             Put(t.greenFill, greenFillMat, y);
             Put(t.redFill, redFillMat, y + 0.001f);
@@ -253,42 +291,12 @@ namespace RimMandrake.GravshipLanding
             Put(t.redLine[k], redLineMat, y + 0.003f);
         }
 
-        private static void Put(Mesh mesh, Material mat, float y) { Graphics.DrawMesh(mesh, Matrix4x4.Translate(new Vector3(0f, y, 0f)), mat, 0); }
-
-        private static List<float> Corners(IList<float> rects)
-        {
-            var q = new List<float>(rects.Count * 2);
-            for (int i = 0; i < rects.Count; i += 4)
-            {
-                float x0 = rects[i], z0 = rects[i + 1], x1 = rects[i + 2], z1 = rects[i + 3];
-                q.Add(x0); q.Add(z0); q.Add(x0); q.Add(z1); q.Add(x1); q.Add(z1); q.Add(x1); q.Add(z0);
-            }
-            return q;
-        }
-
-        /// <summary>One mesh of many shapes of four corners, clockwise: x and z of each corner.</summary>
-        private static Mesh Shapes(List<float> corners)
-        {
-            int n = corners.Count / 8;
-            var v = new Vector3[n * 4]; var uv = new Vector2[n * 4]; var tri = new int[n * 6];
-            for (int i = 0; i < v.Length; i++) { v[i] = new Vector3(corners[i * 2], 0f, corners[i * 2 + 1]); uv[i] = new Vector2(0.5f, 0.5f); }
-            for (int i = 0; i < n; i++)
-            {
-                int a = i * 4, b = i * 6;
-                tri[b] = a; tri[b + 1] = a + 1; tri[b + 2] = a + 2; tri[b + 3] = a; tri[b + 4] = a + 2; tri[b + 5] = a + 3;
-            }
-            var m = new Mesh { name = "RM_LandingGuide", indexFormat = IndexFormat.UInt32 };
-            m.vertices = v; m.uv = uv; m.triangles = tri;
-            m.RecalculateBounds();
-            return m;
-        }
+        private static void Put(Shape shape, Material mat, float y) { Graphics.DrawMesh(shape.Mesh, Matrix4x4.Translate(new Vector3(0f, y, 0f)), mat, 0); }
 
         private static void Drop(TurnAnswer[] old)
         {
             if (old == null) return;
-            foreach (TurnAnswer t in old)
-                foreach (Mesh m in new[] { t.greenFill, t.redFill, t.redBars }.Concat(t.greenCase).Concat(t.greenLine).Concat(t.redLine))
-                    if (m != null) UnityEngine.Object.Destroy(m);
+            foreach (Shape shape in old.SelectMany(t => t.Shapes)) shape.Drop();
         }
     }
 }

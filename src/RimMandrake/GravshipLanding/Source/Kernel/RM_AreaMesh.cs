@@ -68,6 +68,29 @@ namespace RimMandrake.GravshipLanding
 
         private static bool At(bool[] on, int w, int h, int x, int z) { return x >= 0 && z >= 0 && x < w && z < h && on[z * w + x]; }
 
+        /// <summary>The cells that are on and the eight round each of them. Given as `otherLine` it also takes away the short pieces of line one cell
+        /// beside the other area.</summary>
+        public static bool[] Wider(bool[] on, int w, int h)
+        {
+            var wide = new bool[on.Length];
+            for (int z = 0; z < h; z++) for (int x = 0; x < w; x++)
+                if (on[z * w + x])
+                    for (int nz = z > 0 ? z - 1 : 0; nz <= z + 1 && nz < h; nz++) for (int nx = x > 0 ? x - 1 : 0; nx <= x + 1 && nx < w; nx++) wide[nz * w + nx] = true;
+            return wide;
+        }
+
+        /// <summary>The four corners of each rectangle, clockwise: x and z of each.</summary>
+        public static List<float> Corners(IList<float> rects)
+        {
+            var q = new List<float>(rects.Count * 2);
+            for (int i = 0; i < rects.Count; i += 4)
+            {
+                float x0 = rects[i], z0 = rects[i + 1], x1 = rects[i + 2], z1 = rects[i + 3];
+                q.Add(x0); q.Add(z0); q.Add(x0); q.Add(z1); q.Add(x1); q.Add(z1); q.Add(x1); q.Add(z0);
+            }
+            return q;
+        }
+
         /// <summary>Slanted bars over the cells that are on: the points where (x + z) modulo `period` is less than `bar`. Shapes of four corners,
         /// x and z of each: made of the ground itself, so the pattern is there at every zoom and on every graphics card.</summary>
         public static List<float> Bars(bool[] on, int w, int h, int period, int bar)
