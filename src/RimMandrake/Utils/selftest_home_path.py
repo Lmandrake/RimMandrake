@@ -142,6 +142,12 @@ def t_a_killed_ssh_leaves_no_process():
     pid = MARK.read_text().split()[0]
     check(got == b"SSH-2.0-HOME\r\n" and gone(pid), "a-killed-ssh-leaves-no-process", "process %s ended after the socket closed" % pid)
     check(took < SLOW_S, "a-killed-ssh-leaves-no-process", "the caller reads stderr to its end in %.1f s" % took)
+    ours, theirs = socket.socketpair()
+    ours.close()
+    p = subprocess.Popen([sys.executable, "-c", DRIVER % (str(HERE), fake_exe(deaf)), str(DEAD_PORT)], stdout=theirs)
+    theirs.close()
+    check(p.wait(SLOW_S * 2) == 1 and gone(MARK.read_text().split()[0]), "a-killed-ssh-leaves-no-process",
+          "an ssh that was killed while the ways raced leaves none")
     quits = WORKS.split("while True:")[0] + "os.write(1, c.recv(99))\ntime.sleep(0.3)\n"
     ours, theirs = socket.socketpair()
     p = subprocess.Popen([sys.executable, "-c", DRIVER % (str(HERE), fake_exe(quits)), str(DEAD_PORT)], stdout=theirs)

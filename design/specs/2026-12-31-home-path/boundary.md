@@ -1,7 +1,8 @@
 # BOUNDARY: ssh between the two Linux sides takes the home network, Design Version 0.1.0
 
-Code: `src/RimMandrake/Utils/home_path.py`, and in `src/RimMandrake/Utils/deadman_check.py` the call of `home_path.arm()` and
-the arm list `QUIET_ARMS`, and `infrastructure/stevedesktop/ssh_ready/`. Item: `RIMMANDRAKE_ROUTE_GUARDIAN_SSH_OFF_THE_SLOW_RELAY`. Tests:
+Code: `src/RimMandrake/Utils/home_path.py`, `infrastructure/stevedesktop/ssh_ready/hold_files.py`,
+`infrastructure/stevedesktop/ssh_ready/install.sh`, and in `src/RimMandrake/Utils/deadman_check.py` the call of `home_path.arm()`
+and the arm list `QUIET_ARMS`. Item: `RIMMANDRAKE_ROUTE_GUARDIAN_SSH_OFF_THE_SLOW_RELAY`. Tests:
 `src/RimMandrake/Utils/selftest_home_path.py`.
 
 The danger guarded: ssh from Archmagi's Linux to Guardian's Linux (and back) goes through Tailscale's relay in Los Angeles.

@@ -225,8 +225,13 @@ def connect(host, port):
                 way = "home unread"
                 print("rm-home-path: Windows' own path was not read: %s: %s" % (type(e).__name__, e), file=sys.stderr)
         print("rm-home-path: %s by %s copy=%s" % (host, way, copy_mark()), file=sys.stderr, flush=True)
-    with socket.socket(fileno=os.dup(1)) as to_ssh:
-        socket.send_fds(to_ssh, [b"\0"], [s.fileno()])
+    try:
+        with socket.socket(fileno=os.dup(1)) as to_ssh:
+            socket.send_fds(to_ssh, [b"\0"], [s.fileno()])
+    except OSError:          # ssh was killed while the ways raced: nobody is there to take the connection
+        if proc:
+            proc.kill()
+        return 1
     s.close()
     if proc:
         end_with_ssh(proc)
