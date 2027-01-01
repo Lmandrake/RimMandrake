@@ -133,7 +133,18 @@ def main() -> int:
     with mock.patch.object(I, "picture", lambda *a: Image.new("RGBA", (512, 512), (200, 200, 200, 255))):
         made = {r[0] for r in I.every()}
     check("icons: the one-body Hutt is left alone, a head people is not", "Hutt" not in made and "Duros" in made, sorted(made))
-    check("icons: the defs of the Hutt still point at its signs", any(p.endswith("Xeno_Hutt") for p in I.icon_paths().values()))
+    with tempfile.TemporaryDirectory() as td:
+        O.TEX = Path(td)
+        try:
+            for path in (f"{I.XENO_DIR}/Xeno_Hutt", f"{I.GENE_DIR}/Gene_HuttHead"):
+                f = O.TEX / f"{path}.png"
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_bytes(b"x")
+            check("icons: the defs of the Hutt still point at its signs",
+                  any(p.endswith("Xeno_Hutt") for p in I.icon_paths().values())
+                  and I.gene_paths().get("RSW_Head_hutt") == f"{I.GENE_DIR}/Gene_HuttHead")
+        finally:
+            O.TEX = real_tex
     # --- a talking frame lands where the shipped head stands: the move is read back from the two closed pictures
     raw = Image.new("RGBA", (512, 512))
     ImageDraw.Draw(raw).ellipse((100, 120, 400, 440), fill=(180, 180, 180, 255))

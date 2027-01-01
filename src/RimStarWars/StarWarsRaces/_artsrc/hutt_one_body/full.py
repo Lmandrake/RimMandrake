@@ -14,15 +14,17 @@ IRIS=dict(amber=(.95,.50,.05),orange=(.93,.27,.02))
 P={**BODY,**{'m_'+k:v for k,v in MOUTH.items()},**{'b_'+k:v for k,v in BROW.items()},**{'l_'+k:v for k,v in LID.items()}}
 if __name__=='__main__':
     only=sys.argv[2].split(',') if len(sys.argv)>2 else list(P)
+    poses=[k for k in only if k!='eyes']
     if sys.argv[1]=='mesh':
-        for k in only:
+        os.makedirs('m',exist_ok=True)
+        for k in poses:
             for t,tail in (('e','east'),('s','fore'))+((('n','curl'),) if k in BODY else ()):
                 subprocess.run([sys.executable,'hutt_mesh.py',json.dumps(dict(P[k],tail=tail,**(dict(noface=1) if t=='n' else {}))),f'm/{k}_{t}.npz',str(H)],check=True,stdout=subprocess.DEVNULL)
             print(k,flush=True)
     else:
         J=[]; os.makedirs('f',exist_ok=True)
         ir=IRIS['orange']
-        for k in only:
+        for k in poses:
             eyes=k not in('sleep','dead','dried') and not k.startswith('l_')
             for v in ('east','south')+(('north',) if k in BODY else ()):
                 J.append(dict(mesh=f"m/{k}_{v[0]}.npz",view=v,out=f'f/{k}_{v}.png',size=SIZE,samples=SAM,eyes=eyes and v!='north',iris=ir,dried=k=='dried'))

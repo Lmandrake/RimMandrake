@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """The Hutt is one picture from head to tail, and everything that hangs on a human stays off it.
 The harm (seen live 2027-01-01): the Hutt was a round head, a fat body and a tail of three pictures with outlines of their own: "You have it three body segments and a chin"."""
+import json
 import re
+import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -38,7 +41,6 @@ for side in ("South", "East", "North"):
         p = MOD / "Textures" / f"{path}_{side.lower()}.png"
         if not p.exists():
             # a slim clone holds no media: git still lists the file, and ./publish checks a full checkout
-            import subprocess
             listed = subprocess.run(["git", "-C", str(MOD), "ls-files", "--", str(p)], capture_output=True, text=True).stdout.strip()
             check(f"{p.name} is there", bool(listed), p)
             continue
@@ -65,8 +67,32 @@ for side in ("South", "East", "North"):
             for r in rects:
                 held |= (wx >= r[0]) & (wx < r[0] + r[2]) & (wz >= r[1]) & (wz < r[1] + r[3])
             check(f"{side}: the click area lies on the drawn body", (held & a).sum() / a.sum() > .88 and (held & a).sum() / held.sum() > .78, ((held & a).sum() / a.sum(), (held & a).sum() / held.sum()))
+    eyes_path = e.findtext("eyes")
+    ep = MOD / "Textures" / f"{eyes_path}_{side.lower()}.png" if eyes_path else None
+    if ep is None or not ep.exists():
+        listed = ep is not None and bool(subprocess.run(["git", "-C", str(MOD), "ls-files", "--", str(ep)], capture_output=True, text=True, timeout=60).stdout.strip())
+        check(f"{ep.name if ep else 'eyes'} is there", listed, ep or eyes_path)
+    elif side != "North":
+        from PIL import Image
+        import numpy as np
+        im = Image.open(ep).convert("RGBA")
+        a = np.asarray(im)[..., 3] > 127
+        check(f"{ep.name}: fine enough for a body of {canvas:g} squares", im.size[0] / canvas >= 256, im.size)
+        check(f"{ep.name}: not cut off at the edge of the picture", not (a[0].any() or a[-1].any() or a[:, 0].any() or a[:, -1].any()))
+    else:
+        check(f"{ep.name} is there", True)
 tree = ET.parse(MOD / "Patches/RSW_OneBody.xml").getroot()
-named = {li.text.split(".")[-1] for li in tree.iter("li") if (li.text or "").startswith("RimMandrake.StarWars.Races.")}
+named = {el.text.split(".")[-1] for el in tree.iter() if (el.text or "").startswith("RimMandrake.StarWars.Races.")}
 check("every worker that the patch hangs on the tree is in the C#", named and all(re.search(rf"class {n}\b", src) for n in named), named)
+full_py = MOD / "_artsrc/hutt_one_body/full.py"
+with tempfile.TemporaryDirectory() as td:
+    td_path = Path(td)
+    (td_path / "hutt_mesh.py").write_text("import pathlib, sys\npathlib.Path(sys.argv[2]).write_bytes(b'ok')\n", encoding="utf-8")
+    r_mesh = subprocess.run([sys.executable, str(full_py), "mesh", "rest"], cwd=td_path, capture_output=True, text=True, timeout=60)
+    check("full.py mesh creates m/ in a clean directory", r_mesh.returncode == 0 and (td_path / "m/rest_e.npz").is_file(), (r_mesh.returncode, r_mesh.stderr.strip()))
+    r_eyes = subprocess.run([sys.executable, str(full_py), "jobs", "eyes"], cwd=td_path, capture_output=True, text=True, timeout=60)
+    jobs = json.loads((td_path / "jf.json").read_text(encoding="utf-8")) if r_eyes.returncode == 0 and (td_path / "jf.json").is_file() else []
+    bad_jobs = [j for j in jobs if j.get("only") != "eyes" or "m/eyes_" in j.get("mesh", "")]
+    check("full.py jobs eyes emits only eye jobs and no bogus m/eyes_* mesh", r_eyes.returncode == 0 and bool(jobs) and not bad_jobs, (r_eyes.returncode, bad_jobs[:3]))
 print("%d fault(s)" % len(fails))
 sys.exit(1 if fails else 0)
