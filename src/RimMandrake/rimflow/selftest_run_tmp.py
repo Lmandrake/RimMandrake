@@ -311,6 +311,21 @@ def main():
             ok(not [b for b in blind if b.startswith("pid %d " % kid)], "a zombie is not a blind process (%s)" % blind[:2])
         finally:
             os.waitpid(kid, 0)
+
+        # Past the deadline no further removal starts: the run-dir loop alone, then with a crash's pin (the pin loop
+        # returns early, so one fixture cannot prove both).
+        keep_root = os.environ["RM_RUN_TMP_ROOT"]
+        os.environ["RM_RUN_TMP_ROOT"] = os.path.join(base, "late")
+        try:
+            late = run_tmp.prepare("rm-late-g1")
+            out = run_tmp.sweep(now=LATER(), deadline=time.time() - 1, runner=fake_systemctl({}))
+            ok(os.path.isdir(late) and not out["removed"], "past the deadline a dead run's dir stays (%s)" % out["removed"])
+            latepin = os.path.join(run_tmp.root(), ".reaping-999999999-late")
+            os.makedirs(latepin)
+            out = run_tmp.sweep(now=LATER(), deadline=time.time() - 1, runner=fake_systemctl({}))
+            ok(os.path.isdir(latepin) and not out["removed"], "past the deadline a crash's pin stays (%s)" % out["removed"])
+        finally:
+            os.environ["RM_RUN_TMP_ROOT"] = keep_root
     finally:
         subprocess.run(["rm", "-rf", base])
     print("%d FAIL" % len(FAILS) if FAILS else "ALL PASS")

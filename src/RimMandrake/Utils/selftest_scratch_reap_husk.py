@@ -39,6 +39,10 @@ def main():
         os.symlink("/nowhere", linked / "design" / "link")
         gitfile = husk(root / "d" / "gitfilehusk")
         (gitfile / ".git" / "ORIG_HEAD").write_text("0" * 40 + "\n")
+        # A link to a real folder: os.walk and a following is_dir() both call it a directory.
+        (base / "outside" / "sub").mkdir(parents=True)
+        dirlinked = husk(root / "e" / "dirlinkhusk")
+        os.symlink(base / "outside", dirlinked / "design" / "link")
         (base / "empty" / "infrastructure" / "state" / "ledger" / "events").mkdir(parents=True)
         (base / "empty" / "infrastructure" / "state" / "items").mkdir()
         env = {k: v for k, v in os.environ.items() if not k.startswith(("SCRATCH_REAP_", "RM_RUN_TMP"))}
@@ -52,11 +56,12 @@ def main():
         ok((filed / "src" / "deep" / "work.txt").exists(), "a husk holding a file stays")
         ok(os.path.islink(linked / "design" / "link"), "a husk holding a link stays")
         ok((gitfile / ".git" / "ORIG_HEAD").exists(), "a husk holding a file inside .git stays")
+        ok(os.path.islink(dirlinked / "design" / "link"), "a husk holding a link to a folder stays")
         if FAILS:
             print((r.stdout + r.stderr)[-3000:])
         else:
             rec = json.loads((base / "state" / "last_run.json").read_text())
-            ok(rec["counts"] == {"DELETED": 1, "REFUSE": 3}, "one removed, three refused (%r)" % rec["counts"])
+            ok(rec["counts"] == {"DELETED": 1, "REFUSE": 4}, "one removed, four refused (%r)" % rec["counts"])
     finally:
         shutil.rmtree(base, ignore_errors=True)
     print("%d failed" % len(FAILS))
