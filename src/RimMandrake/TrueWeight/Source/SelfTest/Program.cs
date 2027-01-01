@@ -145,6 +145,24 @@ namespace RimMandrake.TrueWeight.SelfTest
             Check("a count of stuff needs a thing that takes stuff", !byName["AM_GreatPyramid"].Fits(g => true, false)); Check("a row with no recipe asks nothing", rows.First(r => !r.recipe).Fits(g => false, false));
             var plain = new RM_MassKernel(rules);                // rule 1 leaves the three goods at the mass that the design gives them
             foreach (RM_DesignedRow r in rows.Where(r => r.good)) { plain.AddGood(new RM_Good { name = r.defName, mass = r.massKg }); Near("unit " + r.defName, plain.UnitMass(r.defName), r.massKg); }
+            // a designed thing with no recipe, with "Sandbag" in its name, or with a floor under statedMinKg keeps its design
+            RM_MassKernel special = Kernel(new[] { "Designed_Wreck", "Designed_SandbagBarrier", "Designed_LightRug" });
+            Near("designed no-recipe wreck keeps its designed mass", special.BuiltMass(new RM_ThingIn { name = "Designed_Wreck", kind = RM_ThingKind.Built, cellsX = 4, cellsZ = 2, impassable = true, fill = 1f, massToday = 1500f, massAuthored = 1500f }, null), 1500);
+            Near("designed sandbag barrier keeps its designed mass", special.BuiltMass(new RM_ThingIn { name = "Designed_SandbagBarrier", kind = RM_ThingKind.Built, cellsX = 1, cellsZ = 1, costList = new List<KeyValuePair<string, int>> { new KeyValuePair<string, int>("Cloth", 20) }, massToday = 50f, massAuthored = 50f }, null), 50);
+            Near("designed light rug keeps its floor below statedMinKg", special.BuiltMass(new RM_ThingIn { name = "Designed_LightRug", kind = RM_ThingKind.Built, cellsX = 1, cellsZ = 1, costList = new List<KeyValuePair<string, int>> { new KeyValuePair<string, int>("Cloth", 20) }, massToday = 4f, massAuthored = 4f }, null), 4);
+            // bench bills whose designed recipe adds, removes, swaps or reorders goods rebuild ingredients and filters
+            string Goods(RM_BillPlan p) => p == null ? "null" : string.Join(";", p.goods.Select(g => g.good + ":" + g.count));
+            RM_BillPlan added = byName["Armchair"].PlanBill(true, 110, new string[0], 1, 1);
+            Check("bench bill adding Steel to Armchair rebuilds ingredients", added != null && added.hasStuff && added.reuseStuffFilter && added.stuffCount == 110 && Goods(added) == "Steel:5" && added.disallow.Count == 0, Goods(added));
+            RM_BillPlan removed = byName["AM_Pyramid"].PlanBill(true, 50, new[] { "Steel" }, 2, 1);
+            Check("bench bill removing Steel from a pyramid drops Steel", removed != null && removed.hasStuff && removed.stuffCount == 1800 && Goods(removed) == "" && string.Join(";", removed.disallow) == "Steel", Goods(removed));
+            RM_BillPlan swapped = new RM_DesignedRow { recipe = true, cost = new List<RM_DesignedCost> { new RM_DesignedCost { good = "WoodLog", count = 20 } } }.PlanBill(false, 0, new[] { "Steel" }, 1, 1);
+            Check("bench bill swapping Steel for WoodLog updates filter and disallows Steel", swapped != null && !swapped.hasStuff && Goods(swapped) == "WoodLog:20" && string.Join(";", swapped.disallow) == "Steel", Goods(swapped));
+            RM_BillPlan reordered = byName["VFES_Complex_Hmg"].PlanBill(true, 5, new[] { "ComponentIndustrial", "Steel" }, 3, 2);
+            Check("bench bill reordering goods keeps each count on its own good (bulk x2)", reordered != null && reordered.stuffCount == 10 && Goods(reordered) == "Steel:40;ComponentIndustrial:12" && reordered.disallow.Count == 0, Goods(reordered));
+            Check("bench bill rewritten by another mod is left alone", byName["Armchair"].PlanBill(true, 110, new string[0], 3, 1) == null);
+            RM_BillPlan dropStuff = new RM_DesignedRow { recipe = true, stuff = 0, cost = new List<RM_DesignedCost> { new RM_DesignedCost { good = "Steel", count = 20 } } }.PlanBill(true, 50, new string[0], 1, 1);
+            Check("bench bill removing stuff from a stuffable thing drops old stuff filter", dropStuff != null && !dropStuff.hasStuff && dropStuff.dropOldStuff && Goods(dropStuff) == "Steel:20", Goods(dropStuff));
             Console.WriteLine("designed: " + rows.Count + " rows, " + rows.Count(r => r.recipe) + " recipes, " + halves + " would weigh wrong by the plain rules");
         }
 

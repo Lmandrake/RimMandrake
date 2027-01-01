@@ -7,6 +7,15 @@ namespace RimMandrake.TrueWeight
 {
     public class RM_DesignedCost { public string good; public int count; }
 
+    /// <summary>What a bench bill (Make_X / Make_XBulk) needs after a designed recipe replaces costStuffCount and costList.</summary>
+    public class RM_BillPlan
+    {
+        public bool hasStuff, reuseStuffFilter, dropOldStuff;
+        public int stuffCount;
+        public List<RM_DesignedCost> goods = new List<RM_DesignedCost>();
+        public List<string> disallow = new List<string>();
+    }
+
     /// <summary>One thing with its whole design. The recipe and the mass are one row, so that neither is ever used without the other.</summary>
     public class RM_DesignedRow
     {
@@ -19,5 +28,26 @@ namespace RimMandrake.TrueWeight
 
         /// <summary>Can this game build the thing so? A recipe may name a good of a third mod; without that mod the whole row is left alone.</summary>
         public bool Fits(Func<string, bool> hasGood, bool takesStuff) => !recipe || cost.All(c => hasGood(c.good)) && (stuff <= 0 || takesStuff);
+
+        /// <summary>Plans the rewritten ingredients and filter changes of one bench bill, or null when another mod wrote the bill anew.</summary>
+        public RM_BillPlan PlanBill(bool madeFromStuff, int oldStuff, IReadOnlyList<string> oldGoods, int billCount, int adjustedCount)
+        {
+            if (!recipe) return null;
+            int hadStuff = madeFromStuff && oldStuff > 0 ? 1 : 0;
+            int had = hadStuff + (oldGoods?.Count ?? 0);
+            if (billCount != had) return null;
+            int n = Math.Max(1, adjustedCount);
+            bool wantStuff = madeFromStuff && stuff > 0;
+            var keep = new HashSet<string>(cost.Select(c => c.good));
+            return new RM_BillPlan
+            {
+                hasStuff = wantStuff,
+                reuseStuffFilter = wantStuff && hadStuff > 0,
+                dropOldStuff = !wantStuff && hadStuff > 0,
+                stuffCount = wantStuff ? stuff * n : 0,
+                goods = cost.Select(c => new RM_DesignedCost { good = c.good, count = c.count * n }).ToList(),
+                disallow = oldGoods == null ? new List<string>() : oldGoods.Where(g => g != null && !keep.Contains(g)).Distinct().ToList()
+            };
+        }
     }
 }

@@ -73,7 +73,7 @@ namespace RimMandrake.TrueWeight
         public readonly Dictionary<string, RM_Good> goods = new Dictionary<string, RM_Good>();
         private readonly Dictionary<string, string> mend = new Dictionary<string, string>();
         private readonly Regex machineComp, machineClass, machineName, structureSuffix, nameHeavy, nameHeavyNot;
-        private readonly HashSet<string> heavyCats, keep;
+        private readonly HashSet<string> heavyCats, keep, asIs;
         private float wallCellKg = -1f;
 
         /// <summary>asTheyAre: things whose recipe is taken as it stands, whatever the rules file says of them.</summary>
@@ -83,8 +83,9 @@ namespace RimMandrake.TrueWeight
             machineComp = new Regex(R.machineCompRegex); machineClass = new Regex(R.machineClassRegex); machineName = new Regex(R.machineNameRegex);
             structureSuffix = new Regex(R.structureNameSuffixRegex); nameHeavy = new Regex(R.nameHeavyRegex); nameHeavyNot = new Regex(R.nameHeavyNotRegex);
             heavyCats = new HashSet<string>(R.heavyCategories); keep = new HashSet<string>(R.keepUnits);
+            asIs = asTheyAre == null ? new HashSet<string>() : new HashSet<string>(asTheyAre);
             foreach (RM_MassException e in R.exceptions) if (e.kind == "mend" && R.mendRulesOfClass.Contains(e.value)) mend[e.defName] = e.value;
-            if (asTheyAre != null) foreach (string n in asTheyAre) mend[n] = "5";
+            foreach (string n in asIs) mend[n] = "5";
         }
 
         // ---- rule 1: what one unit weighs ----
@@ -169,8 +170,9 @@ namespace RimMandrake.TrueWeight
         /// <summary>What a built thing of this stuff weighs: the sum of what went into it, or the game's own number where that is higher.</summary>
         public float BuiltMass(RM_ThingIn t, string stuff)
         {
-            float own = t.massAuthored >= R.statedMinKg ? t.massAuthored : 0f;
-            if (t.name.Contains("Sandbag")) return R.sandbagsKgPerCell * t.Cells;
+            bool designed = asIs.Contains(t.name);
+            float own = designed || t.massAuthored >= R.statedMinKg ? t.massAuthored : 0f;
+            if (!designed && t.name.Contains("Sandbag")) return R.sandbagsKgPerCell * t.Cells;
             string body = BodyStuff(stuff);
             if (t.costList.Count > 0 || t.costStuff > 0 && body != null)
             {
@@ -178,7 +180,7 @@ namespace RimMandrake.TrueWeight
                 foreach (KeyValuePair<string, int> p in CostList(t)) sum += p.Value * UnitMass(p.Key);
                 return Math.Max(sum, own);
             }
-            if (t.rockInPlace) return t.massToday;
+            if (designed || t.rockInPlace) return t.massToday;
             float fill = t.impassable ? 1f : t.fill;
             if (fill <= R.noRecipeKeepFill) return t.massToday;
             if (wallCellKg < 0f) wallCellKg = R.wallUnitsPerCell * (Stony(R.noRecipeWallStuff) ? R.stoneMultiplier : 1) * UnitMass(R.noRecipeWallStuff);
