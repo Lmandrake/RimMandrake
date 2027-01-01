@@ -1,6 +1,8 @@
 # Card: a walk with him, or a staged look
 
 Read before a walk or a staged look. A HanSolo walk has its own manual: `hansolo.md` §Games and walks, `~/hansolo/SOLOWALK.md`.
+Its tools keep the game for the walk from the set-up to `walk.py end`, held or not. Never release a set-up's hold by hand: run
+`walk.py begin` inside it. Enforced by: `game_lock.py` (`keep --walk`, `run --hand-over`).
 Rules: `CLAUDE.md` §Mod development runs on small lists and §There are several live games.
 
 ## Before
