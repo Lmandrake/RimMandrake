@@ -41,6 +41,8 @@ We need to skip all this "preparing a walk for you" waiting. I notice Asteroids:
 - It copies the world map's code, shaders, pictures and looks as they are. For the biomes, mutators, landmarks and peoples that stand on the planet it
   writes bare defs: the words, the picture and the world map's fields, with no plant, animal, raid, caravan or code of their mods.
 - The mod stands in front of our first mod in the list. A def of a later mod wins, so a run's own biome, people or mutator is the real one.
+- A list that loads Baroque Biomes needs the mod too, for a debug colony there stands on a random planet. `LoadFolders.xml` then leaves out the world map's
+  code, its shaders and its marks, which Baroque Biomes brings, and the mod puts in the planet alone.
 - The mod is kept by the hash of the files that it is made of. With nothing new on main a start builds nothing and copies nothing.
 - In a debug game the mod sets the size of the globe (coverage 1, 7 subdivisions, 21,872 tiles), then writes each tile, road, river, landmark, name,
   town and asteroid before the game counts its paths.
@@ -51,10 +53,11 @@ We need to skip all this "preparing a walk for you" waiting. I notice Asteroids:
 
 - **a-walk-list-that-lacks-the-planet-is-red.** `painted_planet.py check <ModsConfig.xml>` ends 1 on a list that does not show the planet, and the start
   of a walk says it. A list that cannot be read ends 3.
-- **the-mods-of-the-list-win-over-the-planet.** The mod stands behind the game and in front of our first mod.
+- **the-mods-of-the-list-win-over-the-planet.** The mod stands behind the game and in front of our first mod. Beside Baroque Biomes it brings no second
+  world map code.
 - **a-start-with-nothing-new-copies-nothing.** No file of the game and no list is written again.
 - **the-start-of-a-walk-brings-the-planet-up-to-date.** `refresh` puts the newest planet of main into a game whose list names it.
-- **no-other-list-changes.** A list that loads Baroque Biomes, a list with the switch off and, at `refresh`, a list without the mod stay as they are.
+- **no-other-list-changes.** A list with the switch off and, at `refresh`, a list without the mod stay as they are.
 - **a-build-that-fails-puts-nothing-in.** It says why, leaves the game and the list, and does not stop the deploy of a run.
 - **each-def-on-the-planet-comes-with-the-mod.** Each biome, mutator, landmark and people of ours that stands on a tile has a def, and no def asks for the
   code of a mod that is not in the list.

@@ -33,7 +33,8 @@ for _p in (HERE, os.path.join(HERE, "maptable")):
         sys.path.insert(0, _p)
 
 PID = "mandrake.rm.paintedplanet"
-WHOLE = "mandrake.rm.biomes"                # Baroque Biomes draws the planet by itself
+WHOLE = "mandrake.rm.biomes"                # Baroque Biomes brings the world map code itself, and a debug colony in it stands on a random planet all the same
+ALONE = "WithoutBaroqueBiomes/"             # the parts that Baroque Biomes brings; LoadFolders.xml takes them in a list without it
 FOLDER = "PaintedPlanet"
 # danger: a git or a copy that hangs holds the game of a run for ever. The longest copy measured took under 10 s.
 HANGS_S = 1800
@@ -44,9 +45,9 @@ LANDFORMS = "design/specs/2026-12-29-world-map-look/landform_sheets.json"
 LOOK = "Orbit"                              # RM_BiomesSettings.DefaultMapLook; a look without its pictures shows grey in Mod Settings
 COPIED = [                                  # (the path on main, its place in the mod)
     (RM + FOLDER + "/About/", "About/"), (RM + FOLDER + "/Assemblies/", "Assemblies/"),
-    (SHELL + "Assemblies/", "Assemblies/"), (SHELL + "WorldNames/", "WorldNames/"), (SHELL + "WorldLooks/looks.xml", "WorldLooks/looks.xml"),
+    (SHELL + "Assemblies/", ALONE + "Assemblies/"), (SHELL + "WorldNames/", "WorldNames/"), (SHELL + "WorldLooks/looks.xml", "WorldLooks/looks.xml"),
     (SHELL + "Textures/World/Looks/" + LOOK + "/", "WorldLooks/" + LOOK + "/"),
-    (SEAS + "1.7/", "1.7/"), (SEAS + "Defs/AsteroidLine/", "Defs/AsteroidLine/"),
+    (SEAS + "1.7/", "1.7/"), (SEAS + "Defs/AsteroidLine/", ALONE + "Defs/AsteroidLine/"),
     (UTINNI + "Defs/WorldMap/RUT_SettlementLooks.xml", "Defs/RUT_SettlementLooks.xml"), (SW + "Defs/DonorPackPort/RSW_SarlaccMarks.xml", "Defs/RSW_SarlaccMarks.xml"),
     (ICONS + "Patches/", "Patches/"),
 ]
@@ -357,7 +358,7 @@ def build(main, out):
         biomes_compose._write_xml(biomes_compose.landforms_xml(os.path.join(tmp, "l.json")), os.path.join(out, "WorldLooks", "landforms.xml"))
     for base, _d, files in os.walk(out):
         for f in files:
-            if f.endswith(".xml") and os.path.relpath(base, out).split(os.sep)[0] in ("Defs", "1.7"):
+            if f.endswith(".xml") and os.path.relpath(base, out).split(os.sep)[0] in ("Defs", "1.7", ALONE.strip("/")):
                 no_guards(os.path.join(base, f))
     known = {}
     for p in sorted(main.blob):
@@ -388,9 +389,9 @@ def build(main, out):
     for el in ET.fromstring(main.read(marked)):
         if el.tag != "LandmarkDef":
             kinds.append(el)
-    biomes_compose._write_xml(kinds, os.path.join(out, "Defs", "RM_MarkKinds.xml"))
+    biomes_compose._write_xml(kinds, os.path.join(out, ALONE, "Defs", "RM_MarkKinds.xml"))
     biomes_compose._write_xml(ET.fromstring("<biomes/>"), os.path.join(out, "Biomes.roster.xml"))
-    biomes_compose._write_xml(ET.fromstring("<loadFolders><v1.7><li>/</li><li>1.7</li></v1.7></loadFolders>"), os.path.join(out, "LoadFolders.xml"))
+    biomes_compose._write_xml(ET.fromstring('<loadFolders><v1.7><li>/</li><li IfModNotActive="%s">1.7</li><li IfModNotActive="%s">%s</li></v1.7></loadFolders>' % (WHOLE, WHOLE, ALONE.strip("/"))), os.path.join(out, "LoadFolders.xml"))
     return {"planet": key, "save": save, "tiles": sum(l.startswith("tile|") for l in lines), "towns": sum(l.startswith("town|") for l in lines),
             "asteroids": sum(l.startswith("rock|") for l in lines), "lands": sum(l.startswith("region|") for l in lines), "defs": len(root), "no words for": silent}
 
@@ -460,9 +461,9 @@ def active(config):
 
 
 def shows(pids):
-    """Does a game with these mods show the painted planet? Its own mod, or Baroque Biomes, which holds the whole of it."""
+    """Does a debug game with these mods stand on the painted planet? Baroque Biomes alone does not do it: it draws the random planet of the game."""
     import every_list_mods as E
-    return bool({PID, WHOLE} & {E._norm(p) for p in pids})
+    return PID in {E._norm(p) for p in pids}
 
 
 def off():
@@ -495,9 +496,6 @@ def install(main, mods, config, log=print):
         return True
     import every_list_mods as E
     pids = {E._norm(p) for p in active(config)[2]}
-    if WHOLE in pids:
-        log("painted planet: the list loads Baroque Biomes, which draws the planet by itself")
-        return True
     if E.HARMONY not in pids:
         raise Refused("the list has no Harmony, so it cannot hold the painted planet")
     home = built(main, log)

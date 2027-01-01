@@ -74,6 +74,12 @@ def t_a_walk_list_that_lacks_the_planet_is_red(t):
     check("the walk list is then green", run("check", cfg)[0] == 0)
     rc, said = run("check", os.path.join(t, "none.xml"))
     check("a list that cannot be read is no finding about the list", rc == 3 and "COULD NOT LOOK" in said, (rc, said))
+    # Baroque Biomes draws a world map, but a debug colony in it stands on a random planet of 119,904 tiles
+    whole = listing(os.path.join(t, "whole.xml"), WALK[:4] + ["mandrake.rm.flowworks", PP.WHOLE])
+    check("a walk list with Baroque Biomes and no planet is red too", run("check", whole)[0] == 1)
+    rc, said = run("install", mods, whole)
+    ids = PP.active(whole)[2]
+    check("the install names the planet in front of Baroque Biomes", rc == 0 and PP.PID in ids and ids.index(PP.PID) < ids.index(PP.WHOLE) and run("check", whole)[0] == 0, (rc, said, ids))
 
 
 def t_the_mods_of_the_list_win_over_the_planet(t):
@@ -82,6 +88,15 @@ def t_the_mods_of_the_list_win_over_the_planet(t):
     ids = PP.active(cfg)[2]
     check("the planet stands behind the game and in front of our first mod, so the run's own biome wins",
           [i for i in ids if i != PP.PID] == WALK and ids.index(PP.PID) == WALK.index("mandrake.rm.flowworks"), ids)
+    # the world map code twice in one game would patch the game twice: each part that Baroque Biomes brings loads only without it
+    home = os.path.join(mods, PP.FOLDER)
+    folders = {f.text: f.get("IfModNotActive") for f in ET.parse(os.path.join(home, "LoadFolders.xml")).getroot().iter("li")}
+    always = [f for f, no in folders.items() if no != PP.WHOLE]
+    inside = lambda f, what: sorted(os.listdir(os.path.join(home, f.strip("/"), what))) if os.path.isdir(os.path.join(home, f.strip("/"), what)) else []
+    check("beside Baroque Biomes the mod brings its own DLL and its bare defs, and no second world map code",
+          always == ["/"] and inside("/", "Assemblies") == ["RimMandrake.PaintedPlanet.dll"] and not {"RM_MarkKinds.xml", "AsteroidLine"} & set(inside("/", "Defs")), (folders, inside("/", "Assemblies"), inside("/", "Defs")))
+    other = [f for f, no in folders.items() if no == PP.WHOLE]
+    check("without Baroque Biomes the mod brings the world map code itself", any("RimMandrake.Biomes.dll" in inside(f, "Assemblies") for f in other), folders)
 
 
 def t_a_start_with_nothing_new_copies_nothing(t):
@@ -110,9 +125,6 @@ def t_no_other_list_changes(t):
     text = raw(old)
     check("the start of an old walk leaves its list and its game alone", run("refresh", other, old)[0] == 0 and raw(old) == text and not os.listdir(other))
     check("RM_PAINTED_PLANET=0 leaves the list alone", run("install", other, old, RM_PAINTED_PLANET="0")[0] == 0 and raw(old) == text and not os.listdir(other))
-    whole = listing(os.path.join(t, "whole.xml"), WALK[:4] + [PP.WHOLE])
-    text = raw(whole)
-    check("a list with Baroque Biomes shows the planet and is left alone", run("install", other, whole)[0] == 0 and raw(whole) == text and not os.listdir(other) and run("check", whole)[0] == 0)
 
 
 def t_a_build_that_fails_puts_nothing_in(t):

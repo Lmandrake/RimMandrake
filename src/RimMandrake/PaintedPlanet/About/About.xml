@@ -10,7 +10,7 @@
 
 A game that starts as a debug colony stands on a random planet. With this mod it stands on Ash'karr: each tile, road, river, landmark, name, settlement and asteroid of the planet on main, drawn as Baroque Biomes draws it. A small mod list shows the world map of the campaign with this mod, without the biomes themselves.
 
-The folder is built by a program (src/RimMandrake/Utils/painted_planet.py) from the planet and the world map code on origin/main. It loads before our other mods, so that a biome in the list keeps its own build.</description>
+The folder is built by a program (src/RimMandrake/Utils/painted_planet.py) from the planet and the world map code on origin/main. It loads before our other mods, so that a biome in the list keeps its own build. Beside Baroque Biomes it brings the planet alone, and Baroque Biomes draws it.</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
@@ -27,7 +27,7 @@ The folder is built by a program (src/RimMandrake/Utils/painted_planet.py) from 
     <li>Ludeon.RimWorld.Anomaly</li>
     <li>Ludeon.RimWorld.Odyssey</li>
   </loadAfter>
-  <incompatibleWith>
+  <loadBefore>
     <li>mandrake.rm.biomes</li>
-  </incompatibleWith>
+  </loadBefore>
 </ModMetaData>

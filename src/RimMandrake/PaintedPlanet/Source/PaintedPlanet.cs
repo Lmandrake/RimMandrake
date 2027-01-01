@@ -63,7 +63,7 @@ namespace RimMandrake.PaintedPlanet
                     h.Patch(AccessTools.Method(line, "SunPoint"), prefix: My(nameof(SunPoint)));
                 }
                 // the crowns of great trees are a look of maps, not of the globe: a walk keeps the look that its own mods give
-                AccessTools.Field(AccessTools.TypeByName("RimMandrake.Biomes.RM_BiomesSettings"), "canopyEnabled")?.SetValue(null, false);
+                if (!ModsConfig.IsActive("mandrake.rm.biomes")) AccessTools.Field(AccessTools.TypeByName("RimMandrake.Biomes.RM_BiomesSettings"), "canopyEnabled")?.SetValue(null, false);
                 Log.Message(Log_ + "ready: planet " + file.key + ", " + file.tiles.Count + " tiles");
             }
             catch (Exception e)
