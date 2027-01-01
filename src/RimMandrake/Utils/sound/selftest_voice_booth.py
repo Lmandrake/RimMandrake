@@ -27,6 +27,7 @@ import numpy as np  # noqa: E402
 from scipy import signal  # noqa: E402
 import booth_animals  # noqa: E402
 import booth_dsp as D  # noqa: E402
+import voices  # noqa: E402
 
 SR = D.SR
 
@@ -180,10 +181,26 @@ class Animals(unittest.TestCase):
         chain = dict(self.data, also=dict(self.data["also"], **{b: "RM_Krellik"}))
         self.assertEqual(every, booth_animals.animals(self.src, chain)[1])
 
+    def test_an_animal_with_a_stand_in_still_needs_a_voice(self):
+        """A stand-in of the sound roster plays only until the user records: its animal stays on the page."""
+        with tempfile.TemporaryDirectory() as tmp:
+            needs = Path(tmp) / "infrastructure" / "sound" / "needs"
+            needs.mkdir(parents=True)
+            for need, why in (("RM_A_Call", voices.STANDIN + ", until the user records or picks another"), ("RM_B_Call", "his pick")):
+                (needs / (need + ".json")).write_text(json.dumps({"lock_by": {"why": why}}))
+            self.assertEqual([True, False, False, False], [booth_animals.stand_in(Path(tmp), n) for n in ("RM_A_Call", "RM_B_Call", "RM_C_Call", None)])
+        own = dict(self.src["RM_Krellik"], sounds={"soundCall": "RM_Krellik_Call"})
+        self.assertTrue(booth_animals.needs_voice("RM_Krellik", dict(own, stand_in=True), self.src))
+        self.assertFalse(booth_animals.needs_voice("RM_Krellik", dict(own, stand_in=False), self.src))
+        for dn, r in self.src.items():
+            self.assertEqual(booth_animals.stand_in(booth_animals.REPO, r["sounds"].get("soundCall")), r["stand_in"], dn)
+
     def test_refused_animals_first_then_the_most_heard(self):
         rows, _ = booth_animals.animals(self.src, self.data)
-        self.assertEqual(["RM_FurnaceBeast", "RM_FireHawk", "RM_Chellow", "RM_Krellik", "RM_Muurrok"], [r["id"] for r in rows[:5]])
-        heard = [r["heard"] for r in rows[5:]]
+        refused = ["RM_FurnaceBeast", "RM_FireHawk", "RM_Chellow", "RM_Krellik", "RM_Muurrok"]
+        first = [a for a in refused if booth_animals.needs_voice(a, self.src[a], self.src)]     # one that he has voiced leaves the page
+        self.assertEqual(first, [r["id"] for r in rows[:len(first)]])
+        heard = [r["heard"] for r in rows[len(first):]]
         self.assertEqual(sorted(heard, reverse=True), heard)
 
 

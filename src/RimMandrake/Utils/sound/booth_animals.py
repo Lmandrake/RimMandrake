@@ -5,7 +5,8 @@
     booth_animals.py build DEST      write DEST/animals.json and DEST/pictures/<id>.png
 
 Read from our own source (src/**/Defs, ParentName followed) and booth_animals.txt (kinds, hints, lines, shared voices).
-An animal needs a voice when the game would play nothing for it, or a sound of the base game (Pawn_<Animal>_Call).
+An animal needs a voice when the game would play nothing for it, a sound of the base game (Pawn_<Animal>_Call), or a
+stand-in of the sound roster (infrastructure/sound/needs/).
 Design: design/specs/2026-12-31-voice-booth/boundary.md. Checks: selftest_voice_booth.py.
 Exit 0 done; 1 an animal has no kind in booth_animals.txt, or a name there is no animal of ours; 2 a bad call.
 """
@@ -20,6 +21,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.append(str(HERE))
+from voices import STANDIN  # noqa: E402  (the mark that voices.py puts on the lock of a stand-in)
+
 REPO = Path(os.environ.get("SOUND_REPO") or HERE.parents[3])
 DATA = HERE / "booth_animals.txt"
 # budget: danger=a hung git holds the build for good; longest=1 s
@@ -73,6 +77,14 @@ def read_data(path=DATA):
         else:
             raise ValueError(f"{Path(path).name} line {n}: unknown fact {what!r}")
     return d
+
+
+def stand_in(repo, need):
+    """True when the sound roster plays a stand-in for this sound: it plays until the user records or picks another."""
+    path = repo / "infrastructure" / "sound" / "needs" / f"{need}.json"
+    if not need or not path.is_file():
+        return False
+    return json.loads(path.read_text(encoding="utf-8")).get("lock_by", {}).get("why", "").startswith(STANDIN)
 
 
 def read_source(repo=REPO):
@@ -130,7 +142,7 @@ def read_source(repo=REPO):
         adult = next((c.findall("lifeStages/li")[-1] for c in kch if c.findall("lifeStages/li")), None)
         group = [float(v) for e2 in kch[:1] for x in [e2.find("wildGroupSize")] if x is not None
                  for v in re.findall(r"[\d.]+", " ".join(x.itertext()))] or [1.0]       # "3~8", or min and max as two tags
-        out[dn] = dict(name=text(ch, "label") or dn, desc=re.sub(r"\\n|\s+", " ", text(ch, "description") or "").strip(),
+        out[dn] = dict(stand_in=stand_in(repo, sounds.get("soundCall")), name=text(ch, "label") or dn, desc=re.sub(r"\\n|\s+", " ", text(ch, "description") or "").strip(),
                        size=float(text(ch, "race/baseBodySize") or 1), sounds=sounds, file=path, group=sum(group) / len(group),
                        tex=adult.findtext("bodyGraphicData/texPath") if adult is not None else None,
                        draw=adult.findtext("bodyGraphicData/drawSize") if adult is not None else None)
@@ -143,9 +155,9 @@ def read_source(repo=REPO):
 
 
 def needs_voice(dn, r, all_of_them):
-    """True when the game plays nothing, or a sound of the base game, for this animal."""
+    """True when the game plays nothing, a sound of the base game, or a stand-in, for this animal."""
     call = r["sounds"].get("soundCall")
-    if call and not call.startswith(("Pawn_", "Mech_")):
+    if call and not call.startswith(("Pawn_", "Mech_")) and not r.get("stand_in"):
         return False
     twin = dn.startswith("RSW_") and "RM_" + dn[4:] in all_of_them       # the sea beasts stand twice in the source
     return not twin and not re.search(r"Juv$|Placeholder", dn)

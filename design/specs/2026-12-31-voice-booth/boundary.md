@@ -12,8 +12,8 @@ each call. After a take the user hears it raw and then changed in three or four 
 
 - **one-user-one-window.** One person, in Chrome on the machine that serves the folder.
 - **a-take.** WAV, 48000 Hz, one channel, 16 or 24 bit, at most two minutes. The page makes it.
-- **our-animals.** The races of `src/**/Defs` that the game would let sound like nothing, or like an animal of the base
-  game. `booth_animals.txt` names the kind of each one.
+- **our-animals.** The races of `src/**/Defs` that the game would let sound like nothing, like an animal of the base
+  game, or like a stand-in of the sound roster. `booth_animals.txt` names the kind of each one.
 
 ## PROMISES
 
@@ -28,7 +28,7 @@ each call. After a take the user hears it raw and then changed in three or four 
 - **three-or-four-changes.** Each kind of animal has three or four different changes, each with a title and one line.
 - **every-animal-is-there.** Each animal that needs a voice is on the page, shares the voice of a named one, or is named as
   mute. A new animal with no kind makes `build` exit 1 and name it.
-- **order.** The five animals whose sounds the user refused on 2026-12-31 come first, then the most heard.
+- **order.** The animals whose sounds the user refused on 2026-12-31 come first, then the most heard.
 - **take-is-on-the-disk-at-once.** The server writes a take as it was sent, with its animal and call, before it answers.
   It is still there after the server is killed. A take with a lost record is found again.
 - **take-is-never-overwritten.** Another sound under the same name is refused. Hiding a take keeps the file.
