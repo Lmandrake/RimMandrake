@@ -1,0 +1,1 @@
+A mod added to the list of an old save can move the short hash of another def, and compressed things and terrain then load as the wrong def with no error: Droidworks' Frame_RSW_DW_ChargeNimbus changed 7 things on the Watchers walk map. Compare the hashes before you join a mod to an old save.

@@ -62,6 +62,7 @@ WIRING = [
     (BUTTONS, "a button that is off says so and is not pressed", r"if \(c\.Disabled\) return[\s\S]{0,200}c\.ProcessInput\(", True),
     (BUTTONS, "a sign under a window does not answer", r"GetWindowAt\(", True),
     (BUTTONS, "a chosen order or a debug tool keeps its click", r"SelectedDesignator != null[\s\S]{0,160}IsTargeting[\s\S]{0,160}curTool != null", True),
+    (BUTTONS, "a reset made of steps shows the picture and the words of a reset", r"bool putsBack = b\.Resets \|\| b\.Label\.StartsWith\(\"Reset\"[\s\S]*defaultDesc = \(putsBack \?[\s\S]*Get\(putsBack \?", True),
     (BUTTONS, "the buttons are the game's own commands", r"GizmoGridDrawer\.DrawGizmoGrid\(", True),
     (BUTTONS, "the place of an action is given back after the press", r"finally\s*\{\s*_cell = null;", True),
     (BUTTONS, "no setting is written to his settings file", r"\.Write\(\)|WriteSettings", False),

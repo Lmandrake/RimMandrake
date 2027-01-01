@@ -1,0 +1,1 @@
+The headless games lack the five gene Workshop mods (2910172297, 2884115974, 2925432336, 2920751126, 2922457045), so a save with Star Wars xenotypes loads wrong there until their folders are copied in.

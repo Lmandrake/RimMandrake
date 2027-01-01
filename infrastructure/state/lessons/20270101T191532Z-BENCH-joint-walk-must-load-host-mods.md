@@ -1,0 +1,1 @@
+A joint walk must load the host mods of each walk save at the exact builds of that walk's run (its tools/hosts.sh): LongShade 1.0.3 in place of the run's build gave 445 plant errors on the Watchers save.

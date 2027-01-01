@@ -321,14 +321,18 @@ namespace JawaBench.BridgeTools
         private static List<Command_Action> Commands(JawaReviewLabel label)
         {
             if (label.Commands != null) return label.Commands;
-            return label.Commands = label.Buttons.Select((b, i) => new Command_Action
+            return label.Commands = label.Buttons.Select((b, i) =>
             {
-                defaultLabel = b.Label,
-                defaultDesc = (b.Resets ? "Puts this station back as it stood when the map was loaded." : "Starts what this station shows.") + "\n\n" + label.Text,
-                icon = ContentFinder<Texture2D>.Get(b.Resets ? "UI/Widgets/RotLeft" : "UI/TimeControls/TimeSpeedButton_Normal", false) ?? BaseContent.WhiteTex,
-                Order = i,
-                groupable = false,
-                action = () => Say(label, b, Press(label, b, out string back), back)
+                bool putsBack = b.Resets || b.Label.StartsWith("Reset", StringComparison.Ordinal);      // a reset made of steps has no ground of its own
+                return new Command_Action
+                {
+                    defaultLabel = b.Label,
+                    defaultDesc = (putsBack ? "Puts this station back as it stood when the map was loaded." : "Starts what this station shows.") + "\n\n" + label.Text,
+                    icon = ContentFinder<Texture2D>.Get(putsBack ? "UI/Widgets/RotLeft" : "UI/TimeControls/TimeSpeedButton_Normal", false) ?? BaseContent.WhiteTex,
+                    Order = i,
+                    groupable = false,
+                    action = () => Say(label, b, Press(label, b, out string back), back)
+                };
             }).ToList();
         }
 
