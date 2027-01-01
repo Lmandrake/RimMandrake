@@ -1,0 +1,755 @@
+{
+ "judge": "rm-judge agent (claude-opus-5-6), a fresh one that did not make the art",
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md",
+ "subject": "sharper pictures of the beasts that grew: group flyers; old beside new at the new size and beside canon",
+ "item": "RIMMANDRAKE_BEASTS_THAT_GREW_GET_SHARPER_PICTURES_LARGER",
+ "verdicts": [
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/Beldon_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same design, clearly sharper, no drawn outline. A few loose tendril wisps on south (largest 24 px of the source): not visible in play.",
+   "picture_sha256": "7eaacccdc1812d2a17378460abd7c473f0729e466ff2e4dd7fbe3b923baa0774"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/Beldon_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same design, clearly sharper, no drawn outline. A few loose tendril wisps on south (largest 24 px of the source): not visible in play.",
+   "picture_sha256": "1bc7ada8e3c7f7b0a7c7f0667ffdc9f0ea605ed063f5f1c39282a1dae74f9021"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/Beldon_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same design, clearly sharper, no drawn outline. A few loose tendril wisps on south (largest 24 px of the source): not visible in play.",
+   "picture_sha256": "466a96f6b48fecadab044c04585602ab1bcc00d08c7033c5aa8980755d46f8ff"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/BeldonC_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as the male in rose, so the sexes now fit each other (B3); OLD was an outlined cartoon. Colour is a design choice of OLD: note only.",
+   "picture_sha256": "703392cf30a1ef9f2da0dfbc0b2683bf47f1439b267c3c873a8d3920dd6d3bf9"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/BeldonC_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as the male in rose, so the sexes now fit each other (B3); OLD was an outlined cartoon. Colour is a design choice of OLD: note only.",
+   "picture_sha256": "33145874b7c1fa9f49a2fb94a2578f47ec9e5697f1bf198e0fb4dc7360754acf"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/BeldonC_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as the male in rose, so the sexes now fit each other (B3); OLD was an outlined cartoon. Colour is a design choice of OLD: note only.",
+   "picture_sha256": "2d1e1fada4bea95fe094248146dc4cd4040f033213b398500734ba01540ba6cd"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/BeldonYoung_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same design, sharper. Tendrils a little lighter and redder; small gaps in the fins read as ragged membrane.",
+   "picture_sha256": "05288928019812c3c59a56eb1783c4c1f33cb50b61480a1f9396819260e65a20"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/BeldonYoung_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same design, sharper. Tendrils a little lighter and redder; small gaps in the fins read as ragged membrane.",
+   "picture_sha256": "4d94d4dcf62deb198f34558743ce7c302c7e487004862a8e60327a6ccedd9932"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/BeldonYoung_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same design, sharper. Tendrils a little lighter and redder; small gaps in the fins read as ragged membrane.",
+   "picture_sha256": "18da1a364fb5db9e41b73853eefd13199506af18f1b1fb6fb7238d463a77e6a0"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/Beldon_Flying_1_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as grounded; body holds still, fins move, no cut edges.",
+   "picture_sha256": "291296ab22e6dd8710eb8cc0d8c3e764a7830d946b3104325fbf788d637c9f4e"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/Beldon_Flying_1_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as grounded; body holds still, fins move, no cut edges.",
+   "picture_sha256": "569b90f7bf5823393909d4e34cac9e468c6c280e6fb168b7d36546dd61f3b855"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/Beldon_Flying_1_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as grounded; body holds still, fins move, no cut edges.",
+   "picture_sha256": "f845c1ef2912e16c8d0b007d1b7f61fe8b83016b995ee8456c2b0942894cbf5e"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/Beldon_Flying_2_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as grounded; body holds still, fins move, no cut edges.",
+   "picture_sha256": "953e6e44ee007ce8f0380233cda3b420807428019b3ce48add2b3070d88612ca"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/Beldon_Flying_2_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as grounded; body holds still, fins move, no cut edges.",
+   "picture_sha256": "59101808c23a149cc01ea054044fb74e507fb908c704ce2ab632a4d015d14158"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/Beldon_Flying_2_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as grounded; body holds still, fins move, no cut edges.",
+   "picture_sha256": "c0e3e32baf410fa95b62aa24e14f527ec81418a832d27ecc8525a2310572e892"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/Beldon_Flying_3_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as grounded; body holds still, fins move, no cut edges.",
+   "picture_sha256": "bbce3661396ef61a30f4053abfc6574d9a265a5cb2db15faab282f2758a7a6fd"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/Beldon_Flying_3_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as grounded; body holds still, fins move, no cut edges.",
+   "picture_sha256": "3a590e03ad7058246423730eafd8358d23e7b0bcfc6241cf77302512aa66f781"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/Beldon_Flying_3_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as grounded; body holds still, fins move, no cut edges.",
+   "picture_sha256": "eab827b09ffc3168677349f36e2c52d578708bd6b5fc7ec4e4fff599659204d9"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/BeldonC_Flying_1_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as the grounded female; body holds still, fins move. Replaces an outlined cartoon.",
+   "picture_sha256": "109f9751ecfcec69d379405734a7a30251d4ceb99c6ca8051387a84f9ab6f7d4"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/BeldonC_Flying_1_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as the grounded female; body holds still, fins move. Replaces an outlined cartoon.",
+   "picture_sha256": "b03e78c4623f4bf68d97e1d4bef0f328a623bc939ead9d5911a45976fc19f390"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/BeldonC_Flying_1_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as the grounded female; body holds still, fins move. Replaces an outlined cartoon.",
+   "picture_sha256": "cc5c6ae7618885dccc5239212258e46313e2383735545962b3babcec7bde6e23"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/BeldonC_Flying_2_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as the grounded female; body holds still, fins move. Replaces an outlined cartoon.",
+   "picture_sha256": "5a5ee8f95d94d4e367d1ca2bea497cc2ed4352ced030096168796425209798a2"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/BeldonC_Flying_2_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as the grounded female; body holds still, fins move. Replaces an outlined cartoon.",
+   "picture_sha256": "cd21ca073c923fe0c901bf5aab6cc0eef8fbbc1b2a25d63643e7a5c6a9c43fb2"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/BeldonC_Flying_2_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as the grounded female; body holds still, fins move. Replaces an outlined cartoon.",
+   "picture_sha256": "3174e759b8d6376c8d412d722caaa24970e812e3ea793ae427016eb5e665d652"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/BeldonC_Flying_3_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as the grounded female; body holds still, fins move. Replaces an outlined cartoon.",
+   "picture_sha256": "e186cfa7e1a28962fb93668aa7e1d8176a81c40384e648e363de0e713155ef93"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/BeldonC_Flying_3_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as the grounded female; body holds still, fins move. Replaces an outlined cartoon.",
+   "picture_sha256": "de7381481c99a6dec1aad239cd3bcd18906995d158a20b0f4519efb596159710"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon/BeldonC_Flying_3_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same animal as the grounded female; body holds still, fins move. Replaces an outlined cartoon.",
+   "picture_sha256": "8d5f760073a36e662b6c69909b87bee1430bd47c521a309847e07e3a1c437501"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Bogwing/Bogwing_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same pose, sharper. Polish: skin slightly scaly against the canon's smooth skin; tail bands stronger than in OLD.",
+   "picture_sha256": "28c4c4b8340713a0c9af5b5471d8a6487acc29f2d455a33c59d9ea4e4ecdecf7"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Bogwing/Bogwing_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same pose, sharper. Polish: skin slightly scaly against the canon's smooth skin; tail bands stronger than in OLD.",
+   "picture_sha256": "50acfbcb0cf6ff284f52be8272cc92f18e470a2e84fbab5a7533fce5d0733500"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Bogwing/Bogwing_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same pose, sharper. Polish: skin slightly scaly against the canon's smooth skin; tail bands stronger than in OLD.",
+   "picture_sha256": "de39db7f6921505e7d31b077d27b29ecae95058862c60fff1a6c7a101c66cf95"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Bogwing/Bogwing_Flying_1_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Body and head hold still. Polish: east frame 3 (wings level) has a flat straight top edge at the back and the far wing is a small stub before the chest; OLD east frame 3 was worse (specks, serration). South frame 3 has small membrane notches.",
+   "picture_sha256": "02bfca3f53540cc5b0920311c47045f526fa6fcf701bfe49effd87d685176f39"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Bogwing/Bogwing_Flying_1_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Body and head hold still. Polish: east frame 3 (wings level) has a flat straight top edge at the back and the far wing is a small stub before the chest; OLD east frame 3 was worse (specks, serration). South frame 3 has small membrane notches.",
+   "picture_sha256": "d0dcfe49abe820236cfe62213d951d1208179a1ce977d26744596efda08b25ac"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Bogwing/Bogwing_Flying_1_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Body and head hold still. Polish: east frame 3 (wings level) has a flat straight top edge at the back and the far wing is a small stub before the chest; OLD east frame 3 was worse (specks, serration). South frame 3 has small membrane notches.",
+   "picture_sha256": "09b35e30f9eff6068aff9188fdd15e3d05522c747e22680d64dfac9f109fbc39"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Bogwing/Bogwing_Flying_2_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Body and head hold still. Polish: east frame 3 (wings level) has a flat straight top edge at the back and the far wing is a small stub before the chest; OLD east frame 3 was worse (specks, serration). South frame 3 has small membrane notches.",
+   "picture_sha256": "395e0f3e57fc51d637b4ceb37d7b749525b4059d0a493bb675bd8f436829d1df"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Bogwing/Bogwing_Flying_2_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Body and head hold still. Polish: east frame 3 (wings level) has a flat straight top edge at the back and the far wing is a small stub before the chest; OLD east frame 3 was worse (specks, serration). South frame 3 has small membrane notches.",
+   "picture_sha256": "9a55905e6721840bb4e6e5faacfb16514dd43b37f12d5c14fda20f6dc24f81dc"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Bogwing/Bogwing_Flying_2_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Body and head hold still. Polish: east frame 3 (wings level) has a flat straight top edge at the back and the far wing is a small stub before the chest; OLD east frame 3 was worse (specks, serration). South frame 3 has small membrane notches.",
+   "picture_sha256": "47259d5530977da082484021de306d21fe542086cca8f46f311afcfdbba6643e"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Bogwing/Bogwing_Flying_3_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Body and head hold still. Polish: east frame 3 (wings level) has a flat straight top edge at the back and the far wing is a small stub before the chest; OLD east frame 3 was worse (specks, serration). South frame 3 has small membrane notches.",
+   "picture_sha256": "186952cb4cf5875e88193967234f4249ce8309e39d8956272decf84e631fb565"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Bogwing/Bogwing_Flying_3_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Body and head hold still. Polish: east frame 3 (wings level) has a flat straight top edge at the back and the far wing is a small stub before the chest; OLD east frame 3 was worse (specks, serration). South frame 3 has small membrane notches.",
+   "picture_sha256": "6ed38cf8806ffb7718ce91594d6d9cc55a47f8a21d59290a5decc378be4719ec"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Bogwing/Bogwing_Flying_3_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Body and head hold still. Polish: east frame 3 (wings level) has a flat straight top edge at the back and the far wing is a small stub before the chest; OLD east frame 3 was worse (specks, serration). South frame 3 has small membrane notches.",
+   "picture_sha256": "7ee88512282942943b91b723be64d988ff9879b9619f6ac4924cad586b506a04"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Bogwing/Bogwing_Flying_4_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Body and head hold still. Polish: east frame 3 (wings level) has a flat straight top edge at the back and the far wing is a small stub before the chest; OLD east frame 3 was worse (specks, serration). South frame 3 has small membrane notches.",
+   "picture_sha256": "395e0f3e57fc51d637b4ceb37d7b749525b4059d0a493bb675bd8f436829d1df"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Bogwing/Bogwing_Flying_4_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Body and head hold still. Polish: east frame 3 (wings level) has a flat straight top edge at the back and the far wing is a small stub before the chest; OLD east frame 3 was worse (specks, serration). South frame 3 has small membrane notches.",
+   "picture_sha256": "9a55905e6721840bb4e6e5faacfb16514dd43b37f12d5c14fda20f6dc24f81dc"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Bogwing/Bogwing_Flying_4_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Body and head hold still. Polish: east frame 3 (wings level) has a flat straight top edge at the back and the far wing is a small stub before the chest; OLD east frame 3 was worse (specks, serration). South frame 3 has small membrane notches.",
+   "picture_sha256": "47259d5530977da082484021de306d21fe542086cca8f46f311afcfdbba6643e"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Brezak/Brezak_Flying_1_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "South repaired: crest 0.25 of the canvas width against 0.26 on flying north, tail leaf 0.11 against 0.12, trunk slim, dark red spine stripe and pointed leaf tail as on north, face to the camera; head and body hold still and the flaps are whole in all frames. North and east unchanged and good. Polish: tiny loose flap corners in east frames 2 and 3.",
+   "picture_sha256": "7154fde1bc50d9e02da441d1144ac9ee79e93ae5912087020a304d4374451c7b"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Brezak/Brezak_Flying_1_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "South repaired: crest 0.25 of the canvas width against 0.26 on flying north, tail leaf 0.11 against 0.12, trunk slim, dark red spine stripe and pointed leaf tail as on north, face to the camera; head and body hold still and the flaps are whole in all frames. North and east unchanged and good. Polish: tiny loose flap corners in east frames 2 and 3.",
+   "picture_sha256": "ddbe26544d3a81dc1c2b297740cdb63d4b69649ef9b90749c0959e9364dde349"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Brezak/Brezak_Flying_1_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "South repaired: crest 0.25 of the canvas width against 0.26 on flying north, tail leaf 0.11 against 0.12, trunk slim, dark red spine stripe and pointed leaf tail as on north, face to the camera; head and body hold still and the flaps are whole in all frames. North and east unchanged and good. Polish: tiny loose flap corners in east frames 2 and 3.",
+   "picture_sha256": "04350d4abe0f1b61d789e62b9d031fa2095317d764e342f3a94a6b412976e839"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Brezak/Brezak_Flying_2_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "South repaired: crest 0.25 of the canvas width against 0.26 on flying north, tail leaf 0.11 against 0.12, trunk slim, dark red spine stripe and pointed leaf tail as on north, face to the camera; head and body hold still and the flaps are whole in all frames. North and east unchanged and good. Polish: tiny loose flap corners in east frames 2 and 3.",
+   "picture_sha256": "4d5a2539d47491731774bbeb3a4fcbe48ecd0c2330fa0b2b42b8de307c3795ca"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Brezak/Brezak_Flying_2_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "South repaired: crest 0.25 of the canvas width against 0.26 on flying north, tail leaf 0.11 against 0.12, trunk slim, dark red spine stripe and pointed leaf tail as on north, face to the camera; head and body hold still and the flaps are whole in all frames. North and east unchanged and good. Polish: tiny loose flap corners in east frames 2 and 3.",
+   "picture_sha256": "d1f90f8946ef4cdf80320280f5d2b15615a7e7ecd6a32362b764fa89fd9865e2"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Brezak/Brezak_Flying_2_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "South repaired: crest 0.25 of the canvas width against 0.26 on flying north, tail leaf 0.11 against 0.12, trunk slim, dark red spine stripe and pointed leaf tail as on north, face to the camera; head and body hold still and the flaps are whole in all frames. North and east unchanged and good. Polish: tiny loose flap corners in east frames 2 and 3.",
+   "picture_sha256": "966bdc43a2a11c1998d5be419ceea184928e0af671d920943cae19d83be3e327"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Brezak/Brezak_Flying_3_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "South repaired: crest 0.25 of the canvas width against 0.26 on flying north, tail leaf 0.11 against 0.12, trunk slim, dark red spine stripe and pointed leaf tail as on north, face to the camera; head and body hold still and the flaps are whole in all frames. North and east unchanged and good. Polish: tiny loose flap corners in east frames 2 and 3.",
+   "picture_sha256": "0acdbc796926749777952de179f1898dcc15288dcc21189afb918e99387a2135"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Brezak/Brezak_Flying_3_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "South repaired: crest 0.25 of the canvas width against 0.26 on flying north, tail leaf 0.11 against 0.12, trunk slim, dark red spine stripe and pointed leaf tail as on north, face to the camera; head and body hold still and the flaps are whole in all frames. North and east unchanged and good. Polish: tiny loose flap corners in east frames 2 and 3.",
+   "picture_sha256": "ca2166c38fd2db0b90d93ef5d2aa0cb0c8c5635388fcd2347e5f0244f6b09377"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Brezak/Brezak_Flying_3_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "South repaired: crest 0.25 of the canvas width against 0.26 on flying north, tail leaf 0.11 against 0.12, trunk slim, dark red spine stripe and pointed leaf tail as on north, face to the camera; head and body hold still and the flaps are whole in all frames. North and east unchanged and good. Polish: tiny loose flap corners in east frames 2 and 3.",
+   "picture_sha256": "89f0c3b49620a286aaae1b252ddd36755c39a4fda9d5166ff005428d7b84c99e"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Brezak/Brezak_Flying_4_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "South repaired: crest 0.25 of the canvas width against 0.26 on flying north, tail leaf 0.11 against 0.12, trunk slim, dark red spine stripe and pointed leaf tail as on north, face to the camera; head and body hold still and the flaps are whole in all frames. North and east unchanged and good. Polish: tiny loose flap corners in east frames 2 and 3.",
+   "picture_sha256": "4d5a2539d47491731774bbeb3a4fcbe48ecd0c2330fa0b2b42b8de307c3795ca"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Brezak/Brezak_Flying_4_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "South repaired: crest 0.25 of the canvas width against 0.26 on flying north, tail leaf 0.11 against 0.12, trunk slim, dark red spine stripe and pointed leaf tail as on north, face to the camera; head and body hold still and the flaps are whole in all frames. North and east unchanged and good. Polish: tiny loose flap corners in east frames 2 and 3.",
+   "picture_sha256": "d1f90f8946ef4cdf80320280f5d2b15615a7e7ecd6a32362b764fa89fd9865e2"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Brezak/Brezak_Flying_4_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "South repaired: crest 0.25 of the canvas width against 0.26 on flying north, tail leaf 0.11 against 0.12, trunk slim, dark red spine stripe and pointed leaf tail as on north, face to the camera; head and body hold still and the flaps are whole in all frames. North and east unchanged and good. Polish: tiny loose flap corners in east frames 2 and 3.",
+   "picture_sha256": "966bdc43a2a11c1998d5be419ceea184928e0af671d920943cae19d83be3e327"
+  },
+  {
+   "picture": "Brezak_Flying",
+   "verdict": "REDO",
+   "look": "first",
+   "redo": [
+    {
+     "facing": "south",
+     "violated": "C2",
+     "quote": "Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO.",
+     "seen": "Head crest is about 200 px wide at a 480 px view against about 100 px on the grounded south and a body to match, so the beast looks twice as large when it takes off or turns from east; the tail ends in a blunt rounded stump where east, north and the grounded facings have a pointed leaf tail.",
+     "redo_brief": "Redraw flying south with the head and trunk at the scale of the grounded south and flying east (head crest about 0.22 of the canvas width), flaps spread, and a pointed flat leaf tail; then make the 4 frames again."
+    },
+    {
+     "facing": "north",
+     "violated": "C2",
+     "quote": "Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO.",
+     "seen": "Head crest is about 190 px wide at a 480 px view against about 125 px on the grounded north, so the body looks about 1.5 times as large as on the ground and as on flying east.",
+     "redo_brief": "Same drawing, scaled to about 0.7 on the canvas so that the head and trunk match the grounded north; then make the 4 frames again."
+    }
+   ],
+   "repaired_by": "a redraw of that facing (or, for the west files, the mirror of the new east), judged KEEP at the second look"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dactillion/Dactillion_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same pose, colours and beak prongs, sharper. North shows the beak turned to the side with no eye; OLD has it too: note only.",
+   "picture_sha256": "515c0294f7a3f72899d9bb9281e6ad8b9ee915a8371f3cc24ce849196787292c"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dactillion/Dactillion_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same pose, colours and beak prongs, sharper. North shows the beak turned to the side with no eye; OLD has it too: note only.",
+   "picture_sha256": "92841188d3bc7bcb12e50fb5807fc22824cf23170c061e56c7388be58fe34258"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dactillion/Dactillion_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same pose, colours and beak prongs, sharper. North shows the beak turned to the side with no eye; OLD has it too: note only.",
+   "picture_sha256": "038cafa1f869278b0b281fa1dd9d4d67bff9207853d0290b7c9fd40c8e8fccb5"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dactillion/Dactillion_Flying_1_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "The same animal as the grounded picture, so the user's note on the old flyer art is met; head and body hold still. Polish: a small red peak at the shoulder in east frame 3.",
+   "picture_sha256": "71d9b59ec9e68bf7d0f99ffd6649433889ff1261585ae816fc57bed568b4605d"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dactillion/Dactillion_Flying_1_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "The same animal as the grounded picture, so the user's note on the old flyer art is met; head and body hold still. Polish: a small red peak at the shoulder in east frame 3.",
+   "picture_sha256": "1695fe5b1dbd88f47aecbfe4193ba0394d6698b61faf49debbe65498aa7a1729"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dactillion/Dactillion_Flying_1_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "The same animal as the grounded picture, so the user's note on the old flyer art is met; head and body hold still. Polish: a small red peak at the shoulder in east frame 3.",
+   "picture_sha256": "9d6d5b86011629c3be3ccea343e0bf51e03629f8736b2a9706c35733faba6bc6"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dactillion/Dactillion_Flying_2_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "The same animal as the grounded picture, so the user's note on the old flyer art is met; head and body hold still. Polish: a small red peak at the shoulder in east frame 3.",
+   "picture_sha256": "5e9f356e28b174e41a31d5838649ba3be16a663e461cfa4ec433ff1dee875151"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dactillion/Dactillion_Flying_2_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "The same animal as the grounded picture, so the user's note on the old flyer art is met; head and body hold still. Polish: a small red peak at the shoulder in east frame 3.",
+   "picture_sha256": "8112fc161c043fd0136d72474b2939d4aaef70e03370482772c0aed1f93558d7"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dactillion/Dactillion_Flying_2_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "The same animal as the grounded picture, so the user's note on the old flyer art is met; head and body hold still. Polish: a small red peak at the shoulder in east frame 3.",
+   "picture_sha256": "cd447bce2d3de35fa252893cf0033d510984592b108d7e50c47fd4d8f0a0b793"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dactillion/Dactillion_Flying_3_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "The same animal as the grounded picture, so the user's note on the old flyer art is met; head and body hold still. Polish: a small red peak at the shoulder in east frame 3.",
+   "picture_sha256": "3b599ac3583a7c6fbeaaa0493dbfc11e67e14a7d927570f7c7b21163add32119"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dactillion/Dactillion_Flying_3_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "The same animal as the grounded picture, so the user's note on the old flyer art is met; head and body hold still. Polish: a small red peak at the shoulder in east frame 3.",
+   "picture_sha256": "1eb9c136892dce838221933f605fecf4be22ac4726a51ab60f5344486dc1fdc5"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dactillion/Dactillion_Flying_3_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "The same animal as the grounded picture, so the user's note on the old flyer art is met; head and body hold still. Polish: a small red peak at the shoulder in east frame 3.",
+   "picture_sha256": "efb6be00356e4f2dd8f72833f2732d47ece57b2e1000bdfd98f130f1a50ffd91"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dactillion/Dactillion_Flying_4_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "The same animal as the grounded picture, so the user's note on the old flyer art is met; head and body hold still. Polish: a small red peak at the shoulder in east frame 3.",
+   "picture_sha256": "5e9f356e28b174e41a31d5838649ba3be16a663e461cfa4ec433ff1dee875151"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dactillion/Dactillion_Flying_4_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "The same animal as the grounded picture, so the user's note on the old flyer art is met; head and body hold still. Polish: a small red peak at the shoulder in east frame 3.",
+   "picture_sha256": "8112fc161c043fd0136d72474b2939d4aaef70e03370482772c0aed1f93558d7"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Dactillion/Dactillion_Flying_4_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "The same animal as the grounded picture, so the user's note on the old flyer art is met; head and body hold still. Polish: a small red peak at the shoulder in east frame 3.",
+   "picture_sha256": "cd447bce2d3de35fa252893cf0033d510984592b108d7e50c47fd4d8f0a0b793"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Drexl/Drexl_Flying_1_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole with its spines, both wings complete with roots behind the shoulder, no streaks, cuts or specks in any frame. South and north still good. Polish: south frames 2 and 3 leave a small horn-like sliver beside one wing root; south frame 3 has a thin bent inner finger.",
+   "picture_sha256": "33a391deada3e4dd3c410306bcbb37bcdec014b2b9c2a6e0d2d9ce6f147d3726"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Drexl/Drexl_Flying_1_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole with its spines, both wings complete with roots behind the shoulder, no streaks, cuts or specks in any frame. South and north still good. Polish: south frames 2 and 3 leave a small horn-like sliver beside one wing root; south frame 3 has a thin bent inner finger.",
+   "picture_sha256": "8d20e84a0aab109fe168e308c02e3c32d718af52330254b6b18890eeb1bde64c"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Drexl/Drexl_Flying_1_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole with its spines, both wings complete with roots behind the shoulder, no streaks, cuts or specks in any frame. South and north still good. Polish: south frames 2 and 3 leave a small horn-like sliver beside one wing root; south frame 3 has a thin bent inner finger.",
+   "picture_sha256": "af491d2912e1da5a436db7f36ee55a42036205f649f222e84277328d60ccefb0"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Drexl/Drexl_Flying_2_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole with its spines, both wings complete with roots behind the shoulder, no streaks, cuts or specks in any frame. South and north still good. Polish: south frames 2 and 3 leave a small horn-like sliver beside one wing root; south frame 3 has a thin bent inner finger.",
+   "picture_sha256": "198b94d7d99bc9ae9c2a9989505b05b09802d6d31e05fa18edc0c60e70b00603"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Drexl/Drexl_Flying_2_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole with its spines, both wings complete with roots behind the shoulder, no streaks, cuts or specks in any frame. South and north still good. Polish: south frames 2 and 3 leave a small horn-like sliver beside one wing root; south frame 3 has a thin bent inner finger.",
+   "picture_sha256": "b6a88b06766965bcd0047f5acd41d0b3ae8230b030f54c9346fa251d076a0a98"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Drexl/Drexl_Flying_2_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole with its spines, both wings complete with roots behind the shoulder, no streaks, cuts or specks in any frame. South and north still good. Polish: south frames 2 and 3 leave a small horn-like sliver beside one wing root; south frame 3 has a thin bent inner finger.",
+   "picture_sha256": "5c8425b9ea5e8e51989b8361071f8c16dfbeb4671e4012226ff58cf91b703343"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Drexl/Drexl_Flying_3_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole with its spines, both wings complete with roots behind the shoulder, no streaks, cuts or specks in any frame. South and north still good. Polish: south frames 2 and 3 leave a small horn-like sliver beside one wing root; south frame 3 has a thin bent inner finger.",
+   "picture_sha256": "b57e8380941a541f272087348ea0aa16c08093cd64639b75271c5a3b9120afde"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Drexl/Drexl_Flying_3_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole with its spines, both wings complete with roots behind the shoulder, no streaks, cuts or specks in any frame. South and north still good. Polish: south frames 2 and 3 leave a small horn-like sliver beside one wing root; south frame 3 has a thin bent inner finger.",
+   "picture_sha256": "19de366582836f844ea71935cccabf6d9d56e0021ebdd18e4c8be6c70eceeb33"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Drexl/Drexl_Flying_3_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole with its spines, both wings complete with roots behind the shoulder, no streaks, cuts or specks in any frame. South and north still good. Polish: south frames 2 and 3 leave a small horn-like sliver beside one wing root; south frame 3 has a thin bent inner finger.",
+   "picture_sha256": "97d9b0ebf40ca90fca83f241daad18c7514e5026343d1da406998fb8884bf62a"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Drexl/Drexl_Flying_4_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole with its spines, both wings complete with roots behind the shoulder, no streaks, cuts or specks in any frame. South and north still good. Polish: south frames 2 and 3 leave a small horn-like sliver beside one wing root; south frame 3 has a thin bent inner finger.",
+   "picture_sha256": "198b94d7d99bc9ae9c2a9989505b05b09802d6d31e05fa18edc0c60e70b00603"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Drexl/Drexl_Flying_4_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole with its spines, both wings complete with roots behind the shoulder, no streaks, cuts or specks in any frame. South and north still good. Polish: south frames 2 and 3 leave a small horn-like sliver beside one wing root; south frame 3 has a thin bent inner finger.",
+   "picture_sha256": "b6a88b06766965bcd0047f5acd41d0b3ae8230b030f54c9346fa251d076a0a98"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Drexl/Drexl_Flying_4_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole with its spines, both wings complete with roots behind the shoulder, no streaks, cuts or specks in any frame. South and north still good. Polish: south frames 2 and 3 leave a small horn-like sliver beside one wing root; south frame 3 has a thin bent inner finger.",
+   "picture_sha256": "5c8425b9ea5e8e51989b8361071f8c16dfbeb4671e4012226ff58cf91b703343"
+  },
+  {
+   "picture": "Drexl_Flying",
+   "verdict": "REDO",
+   "look": "first",
+   "redo": [
+    {
+     "facing": "east",
+     "violated": "C5a",
+     "quote": "No wing breaks into specks where it turns edge-on. No body pixels leave with a lifted wing. Every part of a facing has its art.",
+     "seen": "Frames 2 and 4: the far wing ends in a hard vertical cut with torn bits beside the gap, and the near wing root shows a streaked smear on the back. Frame 3: the far wing is a thin sliver behind the head horn, the back has a straight cut with the same streaks, a shoulder spine stands loose and specks float above the back.",
+     "redo_brief": "Redo east frames 2, 3 and 4: a complete far wing with its root behind the shoulder, the back painted whole under the near wing (no streaks), the spines on the body layer, and no loose bits; keep frame 1."
+    }
+   ],
+   "repaired_by": "a redraw of that facing (or, for the west files, the mirror of the new east), judged KEEP at the second look"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Tibidee/Tibidee_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same pose, claws and eyes, much sharper. Polish: the east tail is browner with black bands while south and north tails are pale grey segments, and it is thicker than in OLD; OLD east had dark rings too.",
+   "picture_sha256": "09ceb5ebefc409fe43e979f855dfd4becf086d79984fb8106c65e3b0ccf36358"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Tibidee/Tibidee_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same pose, claws and eyes, much sharper. Polish: the east tail is browner with black bands while south and north tails are pale grey segments, and it is thicker than in OLD; OLD east had dark rings too.",
+   "picture_sha256": "99d69b8c55d869ea38874672d784735215746934f8c6557627dfaca98b9066eb"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Tibidee/Tibidee_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same pose, claws and eyes, much sharper. Polish: the east tail is browner with black bands while south and north tails are pale grey segments, and it is thicker than in OLD; OLD east had dark rings too.",
+   "picture_sha256": "57e12057eb520eccff5cc738188b6c7c9be75a89b96d43102b65d4ae0012edb9"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Tibidee/TibideeVariant_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same drawing as Tibidee in tan with dark red membrane, so it fits its sibling (B3). Same polish note on the east tail.",
+   "picture_sha256": "72047d135eca9090acda7b579a52ae81e2e2c3e4ef8bbe9d30fa6306f8bc6b43"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Tibidee/TibideeVariant_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same drawing as Tibidee in tan with dark red membrane, so it fits its sibling (B3). Same polish note on the east tail.",
+   "picture_sha256": "4b40b0f31025cf7f5c97320ea1bbc40f394ad35f8ea4071b96ee8dd13898f211"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Tibidee/TibideeVariant_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same drawing as Tibidee in tan with dark red membrane, so it fits its sibling (B3). Same polish note on the east tail.",
+   "picture_sha256": "a1739ad7aece94642cb704039ea92735d5e28b4d2910d515d63a10de17fa26ee"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Tibidee/Tibidee_Flying_1_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole from the collar to the tail fin, tail and fin joined to the trunk, no slit under the wing root in frames 2 and 4. South and north still good. Polish: east frame 3 has a thin pale thread where the red membrane folds; south frame 3 still has a small grey smear beside the tail root.",
+   "picture_sha256": "1d75d9ec29a407dc2cc4909e20242f04dd777b53785dac65c6eb0c4503f87d4a"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Tibidee/Tibidee_Flying_1_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole from the collar to the tail fin, tail and fin joined to the trunk, no slit under the wing root in frames 2 and 4. South and north still good. Polish: east frame 3 has a thin pale thread where the red membrane folds; south frame 3 still has a small grey smear beside the tail root.",
+   "picture_sha256": "1ba3d3c4c7bfb21089cd23b3ebc9398830704a473efbf1dd1a5ee80bb7bd928a"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Tibidee/Tibidee_Flying_1_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole from the collar to the tail fin, tail and fin joined to the trunk, no slit under the wing root in frames 2 and 4. South and north still good. Polish: east frame 3 has a thin pale thread where the red membrane folds; south frame 3 still has a small grey smear beside the tail root.",
+   "picture_sha256": "fdd3aa7ae6dd835e2aa9b2e5c5adf51381d1edd49562dae81a38a5c021dbaaf8"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Tibidee/Tibidee_Flying_2_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole from the collar to the tail fin, tail and fin joined to the trunk, no slit under the wing root in frames 2 and 4. South and north still good. Polish: east frame 3 has a thin pale thread where the red membrane folds; south frame 3 still has a small grey smear beside the tail root.",
+   "picture_sha256": "1f20cd3099884e1b498218f8b77de001c5a1461677f556cf48f177938311780f"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Tibidee/Tibidee_Flying_2_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole from the collar to the tail fin, tail and fin joined to the trunk, no slit under the wing root in frames 2 and 4. South and north still good. Polish: east frame 3 has a thin pale thread where the red membrane folds; south frame 3 still has a small grey smear beside the tail root.",
+   "picture_sha256": "247d83ad35bebb958800a75fcb03d2cca19aa6106d75b4f8e582fa0bb651cd48"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Tibidee/Tibidee_Flying_2_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole from the collar to the tail fin, tail and fin joined to the trunk, no slit under the wing root in frames 2 and 4. South and north still good. Polish: east frame 3 has a thin pale thread where the red membrane folds; south frame 3 still has a small grey smear beside the tail root.",
+   "picture_sha256": "df0d5628a5ded420e0010a87db9a8d1acef734ad38b61a7397856178437a5a3b"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Tibidee/Tibidee_Flying_3_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole from the collar to the tail fin, tail and fin joined to the trunk, no slit under the wing root in frames 2 and 4. South and north still good. Polish: east frame 3 has a thin pale thread where the red membrane folds; south frame 3 still has a small grey smear beside the tail root.",
+   "picture_sha256": "ffe6c926d62ff7d50f63f0413b9b7f1da68feda37a166c63d40e364f171d568b"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Tibidee/Tibidee_Flying_3_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole from the collar to the tail fin, tail and fin joined to the trunk, no slit under the wing root in frames 2 and 4. South and north still good. Polish: east frame 3 has a thin pale thread where the red membrane folds; south frame 3 still has a small grey smear beside the tail root.",
+   "picture_sha256": "7957aeecbb25490338b65d332e87eb2436cf524a454c572c0e0c336a219b5058"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Tibidee/Tibidee_Flying_3_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole from the collar to the tail fin, tail and fin joined to the trunk, no slit under the wing root in frames 2 and 4. South and north still good. Polish: east frame 3 has a thin pale thread where the red membrane folds; south frame 3 still has a small grey smear beside the tail root.",
+   "picture_sha256": "380e17633dad87c2ff87896cc1a8eefee48fa383b101404d301a9dfe47e61ef5"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Tibidee/Tibidee_Flying_4_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole from the collar to the tail fin, tail and fin joined to the trunk, no slit under the wing root in frames 2 and 4. South and north still good. Polish: east frame 3 has a thin pale thread where the red membrane folds; south frame 3 still has a small grey smear beside the tail root.",
+   "picture_sha256": "1f20cd3099884e1b498218f8b77de001c5a1461677f556cf48f177938311780f"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Tibidee/Tibidee_Flying_4_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole from the collar to the tail fin, tail and fin joined to the trunk, no slit under the wing root in frames 2 and 4. South and north still good. Polish: east frame 3 has a thin pale thread where the red membrane folds; south frame 3 still has a small grey smear beside the tail root.",
+   "picture_sha256": "247d83ad35bebb958800a75fcb03d2cca19aa6106d75b4f8e582fa0bb651cd48"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Tibidee/Tibidee_Flying_4_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East repaired: back whole from the collar to the tail fin, tail and fin joined to the trunk, no slit under the wing root in frames 2 and 4. South and north still good. Polish: east frame 3 has a thin pale thread where the red membrane folds; south frame 3 still has a small grey smear beside the tail root.",
+   "picture_sha256": "df0d5628a5ded420e0010a87db9a8d1acef734ad38b61a7397856178437a5a3b"
+  },
+  {
+   "picture": "Tibidee_Flying",
+   "verdict": "REDO",
+   "look": "first",
+   "redo": [
+    {
+     "facing": "east",
+     "violated": "C5a",
+     "quote": "No wing breaks into specks where it turns edge-on. No body pixels leave with a lifted wing. Every part of a facing has its art.",
+     "seen": "Frame 3: the whole upper back behind the collar leaves with the wing, which leaves a stepped cut edge at the shoulder, a flat straight line across the body and the tail and fin cut from the trunk by a vertical edge, held only by red membrane. Frames 2 and 4: a straight see-through slit under the wing root between the membrane and the belly.",
+     "redo_brief": "Redo east frames 2, 3 and 4: paint the back whole from the collar to the tail fin on the body layer, and warp only the wing over it, with no slit at the wing root; keep frame 1."
+    }
+   ],
+   "repaired_by": "a redraw of that facing (or, for the west files, the mirror of the new east), judged KEEP at the second look"
+  }
+ ],
+ "proposals": []
+}

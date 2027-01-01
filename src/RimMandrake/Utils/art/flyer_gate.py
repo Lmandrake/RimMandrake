@@ -60,7 +60,7 @@ DEF_SETS = {"RSW_Sketto": ["Sketto"], "RSW_PekoPeko": ["PekoPeko_f", "PekoPeko_m
             "RM_FeverSwarm": ["FeverSwarm"], "RM_Dustflutter": ["Dustflutter"],
             "RSW_Strill": ["Strill"], "RM_Pirrik": ["Pirrik"], "RSW_CanCell": ["CanCell"],
             "RM_Kirruk": ["Kirruk"], "RM_BloodropMoth": ["BloodropMoth"],
-            "RM_Grimewing": ["Grimewing"]}
+            "RM_Grimewing": ["Grimewing"], "RSW_Tibidee": ["Tibidee"], "RSW_Drexl": ["Drexl"], "RSW_Brezak": ["Brezak"]}
 # def -> (the owner's ruling that takes it out of the body lock, the check that decides its flip-book instead). Its
 # frames move the whole body on purpose (flyer_flutter.py) or are redrawn poses that he accepted (RM_Soorrak), so
 # flipbook_rc would refuse them for doing what he asked.

@@ -627,22 +627,20 @@
    "frames": "4"
   },
   "RSW_Beldon": {
-   "tier": 1,
-   "item": "RIMMANDRAKE_ASK_KEPT_FLIGHT_FRAMES_REPLACE_BY_BODY_LOCK",
-   "flipbook": "unannotated",
+   "tier": 0,
+   "item": "",
+   "flipbook": "locked",
    "sets": [
     "Beldon",
     "BeldonC"
    ],
    "tex": "swanimals/Beldon/Beldon",
    "static": {
-    "g1": 0.738,
-    "g2": 0.97,
-    "g4": 0.887
+    "g1": 0.711,
+    "g2": 0.966,
+    "g4": 0.764
    },
-   "static_fails": [
-    "G4 body width 0.886719 > 0.85"
-   ],
+   "static_fails": [],
    "provenance": "generated/ours",
    "frames": "3"
   },
@@ -672,21 +670,21 @@
    ],
    "tex": "swanimals/Bogwing/Bogwing",
    "static": {
-    "g1": 0.442,
-    "g2": 0.545,
-    "g4": 0.398
+    "g1": 0.508,
+    "g2": 0.544,
+    "g4": 0.412
    },
-   "static_fails": [
-    "G1 body share 0.442261 < 0.5"
-   ],
+   "static_fails": [],
    "provenance": "generated/ours",
    "frames": "4"
   },
   "RSW_Brezak": {
-   "tier": 4,
-   "item": "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING",
-   "flipbook": "unannotated",
-   "sets": [],
+   "tier": 0,
+   "item": "",
+   "flipbook": "locked",
+   "sets": [
+    "Brezak"
+   ],
    "tex": "swanimals/Brezak/Brezak",
    "static": {
     "g1": 0.677,
@@ -741,19 +739,21 @@
    ],
    "tex": "swanimals/Dactillion/Dactillion",
    "static": {
-    "g1": 0.668,
+    "g1": 0.658,
     "g2": 0.614,
-    "g4": 0.578
+    "g4": 0.581
    },
    "static_fails": [],
    "provenance": "generated/ours",
    "frames": "4"
   },
   "RSW_Drexl": {
-   "tier": 4,
-   "item": "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING",
-   "flipbook": "unannotated",
-   "sets": [],
+   "tier": 0,
+   "item": "",
+   "flipbook": "locked",
+   "sets": [
+    "Drexl"
+   ],
    "tex": "swanimals/Drexl/Drexl",
    "static": {
     "g1": 0.723,
@@ -984,19 +984,19 @@
    "frames": "4"
   },
   "RSW_Tibidee": {
-   "tier": 4,
-   "item": "FLYER_TIER_FOUR_REBUILD_UNRULED_AT_SITTING",
-   "flipbook": "unannotated",
-   "sets": [],
+   "tier": 0,
+   "item": "",
+   "flipbook": "locked",
+   "sets": [
+    "Tibidee"
+   ],
    "tex": "swanimals/Tibidee/Tibidee",
    "static": {
-    "g1": 0.31,
-    "g2": 0.996,
-    "g4": 0.684
+    "g1": 0.586,
+    "g2": 0.974,
+    "g4": 0.73
    },
-   "static_fails": [
-    "G1 body share 0.30963 < 0.5"
-   ],
+   "static_fails": [],
    "provenance": "generated/ours",
    "frames": "4"
   },

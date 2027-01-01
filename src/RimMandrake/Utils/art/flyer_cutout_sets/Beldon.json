@@ -2,7 +2,7 @@
  "set": "Beldon",
  "folder": "src/RimStarWars/SWBestiary/Textures/swanimals/Beldon",
  "prefix": "Beldon_Flying_",
- "note": "RSW_Beldon's male set, 3 frames (the def's frame count, shared with the female BeldonC set). Masters are the def's grounded statics (swanimals/Beldon/Beldon_<facing>); the side fins are the moving layers, bladders and tendrils stay in the plate. BeldonC (female) is a donor cartoon whose north/south draw no fin to move: it needs a painted master first.",
+ "note": "RSW_Beldon's male set, 3 frames (the def's frame count, shared with the female BeldonC set). Frame 1 is the grounded static (swanimals/Beldon/Beldon_<facing>); the side fins are the moving layers, bladders and tendrils stay in the plate.",
  "facings": {
   "north": {
    "master": 1,
@@ -10,44 +10,44 @@
    "protect": [
     [
      [
-      110,
-      90
-     ],
-     [
-      200,
-      30
-     ],
-     [
-      310,
-      30
+      220,
+      180
      ],
      [
       400,
-      90
+      60
      ],
      [
-      410,
-      200
+      620,
+      60
      ],
      [
-      380,
-      262
+      800,
+      180
      ],
      [
-      330,
-      300
+      820,
+      400
      ],
      [
-      180,
-      300
+      760,
+      524
      ],
      [
-      130,
-      262
+      660,
+      600
      ],
      [
-      100,
-      200
+      360,
+      600
+     ],
+     [
+      260,
+      524
+     ],
+     [
+      200,
+      400
      ]
     ]
    ],
@@ -56,32 +56,32 @@
      "poly": [
       [
        0,
-       200
+       400
       ],
       [
-       150,
-       200
+       300,
+       400
       ],
       [
-       200,
-       280
+       400,
+       560
       ],
       [
-       205,
-       300
+       410,
+       600
       ],
       [
-       190,
-       370
+       380,
+       740
       ],
       [
        0,
-       370
+       740
       ]
      ],
      "hinge": [
-      172,
-      272
+      344,
+      544
      ],
      "sign": 1,
      "poses": [
@@ -102,33 +102,33 @@
     {
      "poly": [
       [
-       512,
-       200
+       1024,
+       400
       ],
       [
-       362,
-       200
+       724,
+       400
       ],
       [
-       312,
-       280
+       624,
+       560
       ],
       [
-       307,
-       300
+       614,
+       600
       ],
       [
-       322,
-       370
+       644,
+       740
       ],
       [
-       512,
-       370
+       1024,
+       740
       ]
      ],
      "hinge": [
-      340,
-      272
+      680,
+      544
      ],
      "sign": -1,
      "poses": [
@@ -154,36 +154,36 @@
    "protect": [
     [
      [
-      150,
-      40
+      300,
+      80
      ],
      [
-      360,
-      40
+      720,
+      80
      ],
      [
-      400,
-      110
+      800,
+      220
      ],
      [
-      410,
-      180
+      820,
+      360
      ],
      [
-      400,
-      300
+      800,
+      600
      ],
      [
-      110,
-      300
+      220,
+      600
      ],
      [
-      100,
-      180
+      200,
+      360
      ],
      [
-      112,
-      110
+      224,
+      220
      ]
     ]
    ],
@@ -192,24 +192,24 @@
      "poly": [
       [
        0,
-       110
+       220
       ],
       [
-       106,
-       110
+       212,
+       220
       ],
       [
-       106,
-       285
+       212,
+       570
       ],
       [
        0,
-       285
+       570
       ]
      ],
      "hinge": [
-      104,
-      200
+      208,
+      400
      ],
      "sign": 1,
      "poses": [
@@ -230,25 +230,25 @@
     {
      "poly": [
       [
-       402,
-       110
+       804,
+       220
       ],
       [
-       512,
-       110
+       1024,
+       220
       ],
       [
-       512,
-       285
+       1024,
+       570
       ],
       [
-       402,
-       285
+       804,
+       570
       ]
      ],
      "hinge": [
-      404,
-      200
+      808,
+      400
      ],
      "sign": -1,
      "poses": [
@@ -274,36 +274,36 @@
    "protect": [
     [
      [
-      200,
-      40
+      400,
+      80
      ],
      [
-      470,
-      40
+      940,
+      80
      ],
      [
-      512,
-      150
+      1024,
+      300
      ],
      [
-      512,
-      330
+      1024,
+      660
      ],
      [
-      420,
-      400
+      840,
+      800
      ],
      [
-      240,
-      380
+      480,
+      760
      ],
      [
-      200,
-      280
+      400,
+      560
      ],
      [
-      195,
-      150
+      390,
+      300
      ]
     ]
    ],
@@ -312,28 +312,28 @@
      "poly": [
       [
        0,
-       130
+       260
       ],
       [
-       215,
-       130
+       430,
+       260
       ],
       [
-       230,
-       270
+       460,
+       540
       ],
       [
-       210,
-       360
+       420,
+       720
       ],
       [
        0,
-       380
+       760
       ]
      ],
      "hinge": [
-      222,
-      273
+      444,
+      546
      ],
      "sign": 1,
      "poses": [

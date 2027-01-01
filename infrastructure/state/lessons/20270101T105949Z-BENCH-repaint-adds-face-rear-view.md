@@ -1,0 +1,3 @@
+When the image model repaints a beast's north (rear) view for a larger size from its old picture, the repaint often adds eyes, teeth or a mouth that the old rear view does not have: 8 of the redrawn north views did (RIMMANDRAKE_BEASTS_THAT_GREW_GET_SHARPER_PICTURES_LARGER). A general prompt 'same animal, more detail' is not enough, and a words list that names teeth and eyes makes it worse. Say in the prompt that this is the back of the animal, and name what is not there ('the sides of the jaw are closed blue hide, no teeth, no eyes'); then look at each north view at full size before the judge does.
+item: NONE
+home: skills/generating-rimworld-sprites/SKILL.md

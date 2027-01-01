@@ -1,0 +1,307 @@
+{
+ "judge": "rm-judge agent (claude-opus-5-6), a fresh one that did not make the art",
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md",
+ "subject": "sharper pictures of the beasts that grew: group land; old beside new at the new size and beside canon",
+ "item": "RIMMANDRAKE_BEASTS_THAT_GREW_GET_SHARPER_PICTURES_LARGER",
+ "verdicts": [
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Dewback/Dewback_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Single scales, eye and claws are crisp on all three facings; same pose, size and colour; the soft dark edge of OLD is gone; the north has no face.",
+   "picture_sha256": "48e053b88bdbaf338736883849efd1c489ffceb8bcdb21f27fb4f3cebe07948e"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Dewback/Dewback_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Single scales, eye and claws are crisp on all three facings; same pose, size and colour; the soft dark edge of OLD is gone; the north has no face.",
+   "picture_sha256": "14d6dd51ac2f7beeb378a33cf82029f6269658199eefdeec9dd84d7a0f35cf83"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/Dewback/Dewback_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Single scales, eye and claws are crisp on all three facings; same pose, size and colour; the soft dark edge of OLD is gone; the north has no face.",
+   "picture_sha256": "c897e7b4ebe98c2ae7a96864b8a00a492db31e2ed161367599a42e3757cbb808"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Mastmot/Mastmot_m_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Long shaggy fur reads clearly; same pose, horns, ears and tusks; no outline. Polish: the tusks have cross cracks that look a little like brickwork close up.",
+   "picture_sha256": "78dad704e71f4170dd7bf00e4c48d231b08eebde2bd1138fd606b68cc52be997"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Mastmot/Mastmot_m_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Long shaggy fur reads clearly; same pose, horns, ears and tusks; no outline. Polish: the tusks have cross cracks that look a little like brickwork close up.",
+   "picture_sha256": "a71727a812f1ff83287f57ab546ddf209012573feb50f92a52edc9cdff3104f4"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Mastmot/Mastmot_m_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Long shaggy fur reads clearly; same pose, horns, ears and tusks; no outline. Polish: the tusks have cross cracks that look a little like brickwork close up.",
+   "picture_sha256": "16da91ea08118e2b7637583098fa2b0b3a555e0ad0772c927a70824c82773682"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Mastmot/Mastmot_f_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "OLD was soft; fur, face and horns are now crisp. Fits the male: same build and fur.",
+   "picture_sha256": "59be6c3f639f2f9b1eaaaa6f777a207410312cd747065fbbb6e16674113cabbb"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Mastmot/Mastmot_f_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "OLD was soft; fur, face and horns are now crisp. Fits the male: same build and fur.",
+   "picture_sha256": "f2d511741840e62a18c3ba1eee2ce7fcff72a5e7a49ac704c1f492f211a40aff"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Mastmot/Mastmot_f_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "OLD was soft; fur, face and horns are now crisp. Fits the male: same build and fur.",
+   "picture_sha256": "804561d57d82a29cd1f48614e88c5058a041f0f398275f244fce44df83c497f4"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Narglatch/Narglatch_m_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Far sharper than the 256 px OLD; the north has no face. Polish: a thin dark edge line on south and north (OLD has it too; not a heavy keyline); the eye is pale blue on east and yellow on south, not visible at play zoom.",
+   "picture_sha256": "eb981fe936f4d1ac4eaa6f636a8175d192115cdc0c746e9e444ca82853202828"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Narglatch/Narglatch_m_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Far sharper than the 256 px OLD; the north has no face. Polish: a thin dark edge line on south and north (OLD has it too; not a heavy keyline); the eye is pale blue on east and yellow on south, not visible at play zoom.",
+   "picture_sha256": "062695b5697d39832dc8e7527b986890264a53e6b19ffed13a6e74ec0899adc1"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Narglatch/Narglatch_m_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Far sharper than the 256 px OLD; the north has no face. Polish: a thin dark edge line on south and north (OLD has it too; not a heavy keyline); the eye is pale blue on east and yellow on south, not visible at play zoom.",
+   "picture_sha256": "f4bed0703997637532d8b2f5feabafaef24909eb71be95470a879a04cae4266b"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Skalder/Skalder_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "North repaired: the side bulges are plain wrinkled hide, no eyes.",
+   "picture_sha256": "715c8739d425578d81a77d5b3b2cfc6b02d76c5e8ffa73c41ae86fb1182ea7ee"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Skalder/Skalder_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "North repaired: the side bulges are plain wrinkled hide, no eyes.",
+   "picture_sha256": "6299afc0e77e6be7fd05ad1318cf7e091dd7a3ec7129e00149cb33ee3cf414e2"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Skalder/Skalder_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "North repaired: the side bulges are plain wrinkled hide, no eyes.",
+   "picture_sha256": "91fde89de39ee017827c7e12810f9d616f12f6c8c6ab42a506060fcddcc8df71"
+  },
+  {
+   "picture": "Skalder",
+   "verdict": "REDO",
+   "look": "first",
+   "redo": [
+    {
+     "facing": "north",
+     "violated": "C1",
+     "quote": "North is the creature's rear (no face, no eyes)",
+     "seen": "Two dark eyes with pupil, lid and glint on the side bulges of the head; OLD has plain hide there.",
+     "redo_brief": "Paint out both eyes on the side bulges of the north head with plain wrinkled hide as in OLD; change nothing else."
+    }
+   ],
+   "repaired_by": "a redraw of that facing (or, for the west files, the mirror of the new east), judged KEEP at the second look"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Skalder/SkalderVariant_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "North repaired, same as Skalder in pale green.",
+   "picture_sha256": "35041994309200e8019b382971f2d47e9556803b59272c1891ce08c9893710f5"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Skalder/SkalderVariant_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "North repaired, same as Skalder in pale green.",
+   "picture_sha256": "0d7908571b79ecc9501a3bbddbe1db2a5a4c649a213d296e6a4d2ed35874abe6"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Skalder/SkalderVariant_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "North repaired, same as Skalder in pale green.",
+   "picture_sha256": "a11377fee7af9e34a0b82f3f0d97d0519fc86941c5da3b6735518b3fe90a6895"
+  },
+  {
+   "picture": "SkalderVariant",
+   "verdict": "REDO",
+   "look": "first",
+   "redo": [
+    {
+     "facing": "north",
+     "violated": "C1",
+     "quote": "North is the creature's rear (no face, no eyes)",
+     "seen": "Two dark eyes with pupil, lid and glint on the side bulges of the head; OLD has plain hide there.",
+     "redo_brief": "Recolour again from the repaired Skalder north (no eyes); change nothing else."
+    }
+   ],
+   "repaired_by": "a redraw of that facing (or, for the west files, the mirror of the new east), judged KEEP at the second look"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Skalder/Skalder_Swimming_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "North repaired: no eyes; clean water cut.",
+   "picture_sha256": "300b5ad740d105e318206bf0c1f2c5429986063af5143dfd956974c85f8a75d5"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Skalder/Skalder_Swimming_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "North repaired: no eyes; clean water cut.",
+   "picture_sha256": "7a2e377064741fc92347dd584d4f2cbfaf248b6ac866b8aca2a6ddf548ee8e1b"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Skalder/Skalder_Swimming_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "North repaired: no eyes; clean water cut.",
+   "picture_sha256": "8b85907888315c19c193f01915774ae2e95808c8a56a2a72782f895cb2fbe36f"
+  },
+  {
+   "picture": "Skalder_Swimming",
+   "verdict": "REDO",
+   "look": "first",
+   "redo": [
+    {
+     "facing": "north",
+     "violated": "C1",
+     "quote": "North is the creature's rear (no face, no eyes)",
+     "seen": "Two dark eyes with pupil, lid and glint on the side bulges of the head; OLD has plain hide there. (OLD swimming north has none either.)",
+     "redo_brief": "Cut again from the repaired Skalder north (no eyes); same cut line; change nothing else."
+    }
+   ],
+   "repaired_by": "a redraw of that facing (or, for the west files, the mirror of the new east), judged KEEP at the second look"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Skalder/SkalderYoung_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "The gain is modest but visible: hide grain, stripe edges, eye and outline edge are sharper; same picture, pose and colour; the north has plain bulges and no eyes.",
+   "picture_sha256": "d1f88730f45763380cc8acf06c69f680cc82260fb221aca071a2c7fea6abca95"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Skalder/SkalderYoung_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "The gain is modest but visible: hide grain, stripe edges, eye and outline edge are sharper; same picture, pose and colour; the north has plain bulges and no eyes.",
+   "picture_sha256": "4e02638f6754ec4ebbc210fbb6f8923365037fa1b0db8278bf279aa51a395acc"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Skalder/SkalderYoung_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "The gain is modest but visible: hide grain, stripe edges, eye and outline edge are sharper; same picture, pose and colour; the north has plain bulges and no eyes.",
+   "picture_sha256": "76fa51c3fcd319ca066534e959c005566216930ab2fb350236e0c25f6d96e095"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Varactyl/Varactyl_f_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Single scales, feathers and a clear eye in place of a blur; same pose and colours; the north shows the back of the crest and a beak tip, no eyes, as OLD. Polish: small bumps like teeth inside the lower beak on the east, visible only close up.",
+   "picture_sha256": "39a1c6e0fa75c7dc405925e9325af57adbd3cc4d15a60ed03510daa5d582d499"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Varactyl/Varactyl_f_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Single scales, feathers and a clear eye in place of a blur; same pose and colours; the north shows the back of the crest and a beak tip, no eyes, as OLD. Polish: small bumps like teeth inside the lower beak on the east, visible only close up.",
+   "picture_sha256": "8e8981efbccb07581e9a9e32b6cf62c6f6821c528384e97bb5d3dec21bc8db9c"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Varactyl/Varactyl_f_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Single scales, feathers and a clear eye in place of a blur; same pose and colours; the north shows the back of the crest and a beak tip, no eyes, as OLD. Polish: small bumps like teeth inside the lower beak on the east, visible only close up.",
+   "picture_sha256": "bb158d40e7f9045763ed9d0009522d7de4e30cc0168d81dfb603c495caa57329"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Varactyl/VaractylV_E_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Plainly better scales, feathers and eye; same pose. Note: the north is seen from above (C1 'never a top-down view rotated'), a design of OLD, so no REDO.",
+   "picture_sha256": "f6490d2cf8d653044a8726ef37f6707715676bc56b430c833e8d873c4643bd22"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Varactyl/VaractylV_E_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Plainly better scales, feathers and eye; same pose. Note: the north is seen from above (C1 'never a top-down view rotated'), a design of OLD, so no REDO.",
+   "picture_sha256": "92ca3a8d13f0c6b07347fb53507383b6a970826ccb38ec6f2f2bbdddea1be623"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Varactyl/VaractylV_E_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Plainly better scales, feathers and eye; same pose. Note: the north is seen from above (C1 'never a top-down view rotated'), a design of OLD, so no REDO.",
+   "picture_sha256": "1af0fcb22b83ba67a67aa6704b4eb7e618698d2a5293c2e3a5014882048cebf0"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Varactyl/VaractylV_F_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Plainly better scales, feathers and beak (OLD beak was blotched); same pose. Note: the north is seen from above (C1 'never a top-down view rotated'), a design of OLD, so no REDO.",
+   "picture_sha256": "92e0d6aee0483a7d5cae1ce8e48c29c14d1d17a55d3de26ddbd62ec1f3d4d083"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Varactyl/VaractylV_F_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Plainly better scales, feathers and beak (OLD beak was blotched); same pose. Note: the north is seen from above (C1 'never a top-down view rotated'), a design of OLD, so no REDO.",
+   "picture_sha256": "a6a080eeac2e9d64927b3debfc5d93f6d2a9a59325ea997e890fb4eb477c9fd3"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Varactyl/VaractylV_F_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Plainly better scales, feathers and beak (OLD beak was blotched); same pose. Note: the north is seen from above (C1 'never a top-down view rotated'), a design of OLD, so no REDO.",
+   "picture_sha256": "be4406a0e32ac92d3a5f80b5a41f7d2ffc5634b51f245c0db6a486c07293f397"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Varactyl/Varactyl_fYoung_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "OLD was soft; feathers, scales and eyes are now crisp; same pose and colours; fits the adult. The north shows the beak tip and no eyes, as OLD; no visible specks at the feather fringe.",
+   "picture_sha256": "589fc959e4f3ad742d8fa820d644ba2bec1bfb7216946089eea431cf348dd9b1"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Varactyl/Varactyl_fYoung_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "OLD was soft; feathers, scales and eyes are now crisp; same pose and colours; fits the adult. The north shows the beak tip and no eyes, as OLD; no visible specks at the feather fringe.",
+   "picture_sha256": "b8b7dfe43cce2c230d5d8e72cca55b687677c35ade43f00f48acb077aa9bc7a5"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Varactyl/Varactyl_fYoung_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "OLD was soft; feathers, scales and eyes are now crisp; same pose and colours; fits the adult. The north shows the beak tip and no eyes, as OLD; no visible specks at the feather fringe.",
+   "picture_sha256": "d0ca5179ae77c16d06ea0411eb3de9b93d251bf65f7ceec05511e5119bc7a764"
+  }
+ ],
+ "proposals": []
+}

@@ -1,0 +1,336 @@
+{
+ "judge": "rm-judge agent (claude-opus-5-6), a fresh one that did not make the art",
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md",
+ "subject": "sharper pictures of the beasts that grew: group sea; old beside new at the new size and beside canon",
+ "item": "RIMMANDRAKE_BEASTS_THAT_GREW_GET_SHARPER_PICTURES_LARGER",
+ "verdicts": [
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/OpeeSeaKiller/OpeeSeaKiller_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "North repaired: closed armour, no mouth, no eyes, same pose and size as OLD; fits east and south.",
+   "picture_sha256": "d1e446487b06db489461624d2e258d9a16ed1a3bd7b1c5c59b9129f0624f4879"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/OpeeSeaKiller/OpeeSeaKiller_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "North repaired: closed armour, no mouth, no eyes, same pose and size as OLD; fits east and south.",
+   "picture_sha256": "c433e774d30edae1181d609c1b43fe5814af7eaa444cb8da94155c26a4d10ade"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/OpeeSeaKiller/OpeeSeaKiller_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "North repaired: closed armour, no mouth, no eyes, same pose and size as OLD; fits east and south.",
+   "picture_sha256": "c1eb56f6fa0fb250daa15c85f32a709aa3bb8b16adfa41ca56f53e63267b3820"
+  },
+  {
+   "picture": "OpeeSeaKiller",
+   "verdict": "REDO",
+   "look": "first",
+   "redo": [
+    {
+     "facing": "west",
+     "violated": "C2",
+     "quote": "Facings agree on size, proportions and palette.",
+     "seen": "OpeeSeaKiller_west.png stays at 256 px and is an older, different drawing (speckled, stockier, soft), not the mirror of east. At 13 squares the beast changes its look when it turns west.",
+     "redo_brief": "Mirror NEW east over OpeeSeaKiller_west.png, or delete the west file so the game mirrors east."
+    }
+   ],
+   "repaired_by": "a redraw of that facing (or, for the west files, the mirror of the new east), judged KEEP at the second look"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/ColoClawFish/ColoClawFish_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East, south and north are KEEP: same pose and colours, far crisper, north closed. The REDO is the west file only; the fault is older than this work.",
+   "picture_sha256": "caaf20cff96ccc66f0c08b2ccfc30cc4d902d5d845e1870cdbf0d94c6155ee95"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/ColoClawFish/ColoClawFish_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East, south and north are KEEP: same pose and colours, far crisper, north closed. The REDO is the west file only; the fault is older than this work.",
+   "picture_sha256": "1bc01ebad98a97f88ac15de5872e63e89c6323c3dfe2b6161057aadc7cc68fe9"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/ColoClawFish/ColoClawFish_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "East, south and north are KEEP: same pose and colours, far crisper, north closed. The REDO is the west file only; the fault is older than this work.",
+   "picture_sha256": "8962226db9b7ad6146a1c8ea27464b6490a0b321b2c64e4f871497bdf624d59a"
+  },
+  {
+   "picture": "ColoClawFish",
+   "verdict": "REDO",
+   "look": "first",
+   "redo": [
+    {
+     "facing": "west",
+     "violated": "C2",
+     "quote": "Facings agree on size, proportions and palette.",
+     "seen": "ColoClawFish_west.png (512) shows the pale white-purple V_A animal, not the olive-brown colo: facing west it turns into another creature.",
+     "redo_brief": "Mirror NEW ColoClawFish_east over ColoClawFish_west.png, or delete the west file."
+    }
+   ],
+   "repaired_by": "the west file is the mirror of the new east"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/ColoClawFish/ColoClawFishV_A_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same pale animal, crisper, no new fault. WEST OWED (note): the clone's ColoClawFishV_A_west.png (512) is the mirror of the OLD east and is used when the beast faces west, so that side stays soft beside the new east. Mirror NEW east over it, or delete it.",
+   "picture_sha256": "367a9e5c272cfed2edeb4ebd2d130da01e0b2d797cc0bcce448d0dee183f5b99"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/ColoClawFish/ColoClawFishV_A_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same pale animal, crisper, no new fault. WEST OWED (note): the clone's ColoClawFishV_A_west.png (512) is the mirror of the OLD east and is used when the beast faces west, so that side stays soft beside the new east. Mirror NEW east over it, or delete it.",
+   "picture_sha256": "ba05371baa3ae0f92fb0707cd1806abcfe32d6c38b1a576f3402ca929cc0490f"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/ColoClawFish/ColoClawFishV_A_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same pale animal, crisper, no new fault. WEST OWED (note): the clone's ColoClawFishV_A_west.png (512) is the mirror of the OLD east and is used when the beast faces west, so that side stays soft beside the new east. Mirror NEW east over it, or delete it.",
+   "picture_sha256": "a432a98924bd5ef012b33362c8797a76858a0cb07ddd73a3a53b48e03b53496b"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Crisper, and the heavy dark line on north is gone. Front and back are small beside the long east, the same as OLD. WEST OWED (note): the clone's AbyssalColo_west.png (512) is the mirror of the OLD east and is used when the beast faces west, so that side stays soft beside the new east. Mirror NEW east over it, or delete it.",
+   "picture_sha256": "affee486ec2af20d2420c3f6e8502967bff57ef37b14e85d7dbac69aff4ec740"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Crisper, and the heavy dark line on north is gone. Front and back are small beside the long east, the same as OLD. WEST OWED (note): the clone's AbyssalColo_west.png (512) is the mirror of the OLD east and is used when the beast faces west, so that side stays soft beside the new east. Mirror NEW east over it, or delete it.",
+   "picture_sha256": "ea59deea4b81ee25510c74d31b9e13d8a0ea43792b0106aee86a8edd621cc012"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Crisper, and the heavy dark line on north is gone. Front and back are small beside the long east, the same as OLD. WEST OWED (note): the clone's AbyssalColo_west.png (512) is the mirror of the OLD east and is used when the beast faces west, so that side stays soft beside the new east. Mirror NEW east over it, or delete it.",
+   "picture_sha256": "974bdfd25862ed59a6b079a7c9d6f3a293bf6dea9dff66443cc570cccd1759b0"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/ThornbackColo/ThornbackColo_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Crisper, and the heavy dark line on north is gone; same parts and size. Polish: a few hair-thin purple threads hang by the upper fins on north. WEST OWED (note): the clone's ThornbackColo_west.png (512) is the mirror of the OLD east and is used when the beast faces west, so that side stays soft beside the new east. Mirror NEW east over it, or delete it.",
+   "picture_sha256": "74f13e5d421a1e7be2a12e0e68cfbfd8f5ea1afb420b93587c15edca3ce8871b"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/ThornbackColo/ThornbackColo_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Crisper, and the heavy dark line on north is gone; same parts and size. Polish: a few hair-thin purple threads hang by the upper fins on north. WEST OWED (note): the clone's ThornbackColo_west.png (512) is the mirror of the OLD east and is used when the beast faces west, so that side stays soft beside the new east. Mirror NEW east over it, or delete it.",
+   "picture_sha256": "2a63a8156d396cb51b653f0e1649e4578be4f86397e4c47d0b73addc90ff2f24"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/ThornbackColo/ThornbackColo_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Crisper, and the heavy dark line on north is gone; same parts and size. Polish: a few hair-thin purple threads hang by the upper fins on north. WEST OWED (note): the clone's ThornbackColo_west.png (512) is the mirror of the OLD east and is used when the beast faces west, so that side stays soft beside the new east. Mirror NEW east over it, or delete it.",
+   "picture_sha256": "3b2e8d4e97b121ac87d62f59a0ede63b46c09c300dcfdbc1ea0727973bfb196a"
+  },
+  {
+   "picture": "src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same pictures, crisper; north closed, no eyes. WEST OWED (note): the clone's RM_AbyssalColo_west.png (512) is the mirror of the OLD east and is used when the beast faces west, so that side stays soft beside the new east. Mirror NEW east over it, or delete it.",
+   "picture_sha256": "1eaeb375e450e8bafd6bb93eb9e4a913d6ea57703c6ec86b48d0feb22784456b"
+  },
+  {
+   "picture": "src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same pictures, crisper; north closed, no eyes. WEST OWED (note): the clone's RM_AbyssalColo_west.png (512) is the mirror of the OLD east and is used when the beast faces west, so that side stays soft beside the new east. Mirror NEW east over it, or delete it.",
+   "picture_sha256": "239975a23cc908a1c157211a90f173003460d90f0e2bf5c7ef9030e41c3aa931"
+  },
+  {
+   "picture": "src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same pictures, crisper; north closed, no eyes. WEST OWED (note): the clone's RM_AbyssalColo_west.png (512) is the mirror of the OLD east and is used when the beast faces west, so that side stays soft beside the new east. Mirror NEW east over it, or delete it.",
+   "picture_sha256": "deede3edb28c508f49c7ae54190d93d7e9d9b7efd2c49942b8a446258ccaf43e"
+  },
+  {
+   "picture": "src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/ThornbackColo/ThornbackColo_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same pictures, crisper. Small teeth tips at the sides of the head on north are in OLD too. WEST OWED (note): the clone's RM_ThornbackColo_west.png (512) is the mirror of the OLD east and is used when the beast faces west, so that side stays soft beside the new east. Mirror NEW east over it, or delete it.",
+   "picture_sha256": "74d49cdf1111a27fe966f391f40eff0d47995ca55d63a309e14423df610beafc"
+  },
+  {
+   "picture": "src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/ThornbackColo/ThornbackColo_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same pictures, crisper. Small teeth tips at the sides of the head on north are in OLD too. WEST OWED (note): the clone's RM_ThornbackColo_west.png (512) is the mirror of the OLD east and is used when the beast faces west, so that side stays soft beside the new east. Mirror NEW east over it, or delete it.",
+   "picture_sha256": "6e95cfb196961393b5f702f67066ee0821f7e15b106648f73fc0e6902e136326"
+  },
+  {
+   "picture": "src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/ThornbackColo/ThornbackColo_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "Same pictures, crisper. Small teeth tips at the sides of the head on north are in OLD too. WEST OWED (note): the clone's RM_ThornbackColo_west.png (512) is the mirror of the OLD east and is used when the beast faces west, so that side stays soft beside the new east. Mirror NEW east over it, or delete it.",
+   "picture_sha256": "32982b4df2b11ef53cc9b89f9a010a3e46b2218fc823e452468204948d933146"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeAlbino/DragonsnakeAlbino_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "North repaired: no gums, no fangs, no eyes; closed pale jaw edge. Polish: thin drool strands stay.",
+   "picture_sha256": "83bf82d83f8a9fb0dd1d27050b039a380ebdb0b6fe5298c443beed9a91172709"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeAlbino/DragonsnakeAlbino_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "North repaired: no gums, no fangs, no eyes; closed pale jaw edge. Polish: thin drool strands stay.",
+   "picture_sha256": "441e94dec1e6054337e0805711faaa748249ae7f98feeebfd05dc7f33997878b"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeAlbino/DragonsnakeAlbino_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "North repaired: no gums, no fangs, no eyes; closed pale jaw edge. Polish: thin drool strands stay.",
+   "picture_sha256": "5cc5c0bd9293735777012ef9bd5891abb82e4cd4de5a2e0edd12d4d70779d31b"
+  },
+  {
+   "picture": "DragonsnakeAlbino",
+   "verdict": "REDO",
+   "look": "first",
+   "redo": [
+    {
+     "facing": "north",
+     "violated": "C1",
+     "quote": "North is the creature's rear (no face, no eyes)",
+     "seen": "OLD has thin green drool at the jaw corners. NEW has two long fangs and bright red gums there, hanging back beside the neck behind the eye sockets, where no teeth can be. They show at play zoom as red spots with tusks.",
+     "redo_brief": "Keep NEW north. Repaint only the two jaw corners: closed pale jaw edge, no red gum, no fangs, thin green drool strands as in OLD."
+    }
+   ],
+   "repaired_by": "a redraw of that facing (or, for the west files, the mirror of the new east), judged KEEP at the second look"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeAlbino/DragonsnakeAlbino_Swimming_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "North repaired: no gums, no fangs; closed folds at the jaw corners. Polish: the thin drool is clear where OLD was greenish.",
+   "picture_sha256": "f0eb315569813f0f4b076316c2f817b58302211296eaa06f7ba0a1e750f06c19"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeAlbino/DragonsnakeAlbino_Swimming_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "North repaired: no gums, no fangs; closed folds at the jaw corners. Polish: the thin drool is clear where OLD was greenish.",
+   "picture_sha256": "8fa952d8602658d0990bb64a56f5ed1cd13182bc71e6b251907ae4144c016d0f"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/RimStarWars/SWBestiary/DragonsnakeAlbino/DragonsnakeAlbino_Swimming_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "North repaired: no gums, no fangs; closed folds at the jaw corners. Polish: the thin drool is clear where OLD was greenish.",
+   "picture_sha256": "955e9e41cbd4036b8ca100c2b53fc278492e2367cbb916513023cb6e4d691e7b"
+  },
+  {
+   "picture": "DragonsnakeAlbino_Swimming",
+   "verdict": "REDO",
+   "look": "first",
+   "redo": [
+    {
+     "facing": "north",
+     "violated": "C1",
+     "quote": "North is the creature's rear (no face, no eyes)",
+     "seen": "OLD has thin green drool strands under the jaw corners. NEW turned them into rows of long fangs in red gums, hanging back beside the neck.",
+     "redo_brief": "Keep NEW north. Repaint only the two jaw corners: closed pale jaw edge, no red gum, no fangs, thin green drool strands as in OLD."
+    }
+   ],
+   "repaired_by": "a redraw of that facing (or, for the west files, the mirror of the new east), judged KEEP at the second look"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Blixus/Blixus_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "NEW north replaces a tiny flat cartoon with the same animal as east and south: five tentacles, six legs, no face. Its body size, tentacle fall and ring of suckers fit the unchanged Blixus_south. Polish: south keeps a thin dark edge and faceted legs, and the fine thorns on east and north read slightly hairy.",
+   "picture_sha256": "732f6a4e897b841f86132978361595667b7bd6a424c746549775caeb05e5a209"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Blixus/Blixus_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "NEW north replaces a tiny flat cartoon with the same animal as east and south: five tentacles, six legs, no face. Its body size, tentacle fall and ring of suckers fit the unchanged Blixus_south. Polish: south keeps a thin dark edge and faceted legs, and the fine thorns on east and north read slightly hairy.",
+   "picture_sha256": "9488ac179bac639c07fd03398500a86c4ef5ca221df23ee8ec4196178ac5a57b"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Blixus/Blixus_Swimming_east.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "NEW east is pixel-identical to the standing east. It replaces a flat cartoon with no legs that did not fit the other two, and now all three swim facings are one animal; swim south and north show the standing pose in OLD too. South and north: same pose, crisper.",
+   "picture_sha256": "732f6a4e897b841f86132978361595667b7bd6a424c746549775caeb05e5a209"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Blixus/Blixus_Swimming_north.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "NEW east is pixel-identical to the standing east. It replaces a flat cartoon with no legs that did not fit the other two, and now all three swim facings are one animal; swim south and north show the standing pose in OLD too. South and north: same pose, crisper.",
+   "picture_sha256": "52c59238b2386ff724075930f4a19f3c39e30b3f558f3381c42474ee786692f8"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/swanimals/Blixus/Blixus_Swimming_south.png",
+   "verdict": "KEEP",
+   "plainly_better": true,
+   "notes": "NEW east is pixel-identical to the standing east. It replaces a flat cartoon with no legs that did not fit the other two, and now all three swim facings are one animal; swim south and north show the standing pose in OLD too. South and north: same pose, crisper.",
+   "picture_sha256": "2a7223c34c18d57d87dc3537191278e1c6c8b3e1c8a44062e9ebf05d3f939cce"
+  },
+  {
+   "picture": "src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo_west.png",
+   "picture_sha256": "1615532e6513897a46383d56c6811eba809e57a5749e41d048ee59ff00fe6ee9",
+   "verdict": "KEEP",
+   "notes": "the mirror of the new east, as the judge asked at the first look"
+  },
+  {
+   "picture": "src/RimMandrake/TerminalBiomes/Textures/Things/Pawn/Animal/SeaBeasts/ThornbackColo/ThornbackColo_west.png",
+   "picture_sha256": "094d18eef9704af1ccf2fc957d179668c7bc5f156de2b62549dd26e4eb73f03c",
+   "verdict": "KEEP",
+   "notes": "the mirror of the new east, as the judge asked at the first look"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/AbyssalColo/AbyssalColo_west.png",
+   "picture_sha256": "36714c345d36349bdf152eda80fa4182a1ed54ea02f615ef803a1ab576262e30",
+   "verdict": "KEEP",
+   "notes": "the mirror of the new east, as the judge asked at the first look"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/ColoClawFish/ColoClawFishV_A_west.png",
+   "picture_sha256": "fa6dbfe82cf15c3bea9b1dee97d940695f25a99c76dc17c03887c0d4fe5df48c",
+   "verdict": "KEEP",
+   "notes": "the mirror of the new east, as the judge asked at the first look"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/ColoClawFish/ColoClawFish_west.png",
+   "picture_sha256": "ad1d3f01447501da1ac309d3939f4a50e0d2663775d7a457620625bf5103a7a5",
+   "verdict": "KEEP",
+   "notes": "the mirror of the new east, as the judge asked at the first look"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/OpeeSeaKiller/OpeeSeaKiller_west.png",
+   "picture_sha256": "c899c591ae148552c624a4de8ec464643629a5c62835e8bb6571213739b39e95",
+   "verdict": "KEEP",
+   "notes": "the mirror of the new east, as the judge asked at the first look"
+  },
+  {
+   "picture": "src/RimStarWars/SWBestiary/Textures/Things/Pawn/Animal/SeaBeasts/ThornbackColo/ThornbackColo_west.png",
+   "picture_sha256": "bfe2b3f57bdb6523acdb00674a7edc9a8cc47f80dfbebeced8fdbb99c51a4299",
+   "verdict": "KEEP",
+   "notes": "the mirror of the new east, as the judge asked at the first look"
+  }
+ ],
+ "proposals": []
+}

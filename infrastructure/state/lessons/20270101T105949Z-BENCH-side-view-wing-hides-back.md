@@ -1,0 +1,3 @@
+A side-view flip-book cut from a static whose wing stands over the back tears the back open when the wing beats: the cut-out has no pixels for the hide under the wing, and the 'underfill' of flyer_cutout.py only smears colour into it. Ask the image model for the same picture with the wings taken away (it kept the rest of the body within 1 px at 1024), lay it on the static by a small shift and scale fit, and use it as a body layer: wings in 'wing_src' layers, the wingless body as an 'under' layer with the pose 1.0 in every frame, 'protect' only on parts that no wing ever covers, with some of it near the hinge. Examples: Tibidee.json and Drexl.json in src/RimMandrake/Utils/art/flyer_cutout_sets.
+item: NONE
+home: skills/generating-rimworld-sprites/SKILL.md
