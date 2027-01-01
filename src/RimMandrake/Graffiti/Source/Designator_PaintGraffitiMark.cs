@@ -21,6 +21,8 @@ namespace RimMandrake.Graffiti
         private ThingDef chosenMark;
         private Pawn chosenSubject;
         private Faction chosenFaction;
+        /// <summary>Run 2: this designator's orders are painted in luminous pigment (Designator_PaintLuminousMark).</summary>
+        protected bool luminousOrder;
         public Designator_PaintGraffitiMark()
         {
             // Plain string literals, matching this mod's existing
@@ -28,7 +30,7 @@ namespace RimMandrake.Graffiti
             // Languages/ keyed-string infra exists here yet to route
             // .Translate() through.
             defaultLabel = "Paint graffiti here";
-            defaultDesc = "Mark a wall cell for a colonist to paint graffiti on, next time one is free.";
+            defaultDesc = "Choose a mark, or let the painter pick, then place the order on open floor directly south of a wall for a colonist doing Art work to paint.";
             icon = ContentFinder<Texture2D>.Get("Things/Filth/Art/RM_Graffiti_Vandal/vandal_0", reportFailure: false);
             useMouseIcon = true;
             soundDragSustain = SoundDefOf.Designate_DragStandard;
@@ -39,12 +41,16 @@ namespace RimMandrake.Graffiti
 
         protected override DesignationDef Designation => RMGraffitiDefOf.RM_PaintGraffitiHere;
 
+        // Fix pass A-F20: with painting switched off nobody takes an order, so none is offered.
+        public override bool Visible => RM_GraffitiSettings.paintingEnabled && base.Visible;
+
         public override AcceptanceReport CanDesignateCell(IntVec3 loc)
         {
             if (!loc.InBounds(Map))
             {
                 return false;
             }
+            if (!RM_GraffitiSettings.paintingEnabled) return "Graffiti painting is switched off in Mod Settings.";
             if (Map.designationManager.DesignationAt(loc, RMGraffitiDefOf.RM_PaintGraffitiHere) != null)
             {
                 return false;
@@ -57,11 +63,18 @@ namespace RimMandrake.Graffiti
             // (a wall merely "nearby" accepted orders that painted open floor)
             if (!loc.Standable(Map) || !GraffitiJobUtility.HasCardinalWall(loc, Map))
             {
-                return "Mark a floor cell right against a wall.";
+                return "Select an open floor cell directly south of a wall.";
             }
+            if (GraffitiJobUtility.FaceTooShort(loc, Map)) return RM_GraffitiKernel.StubRefusal;     // 0.3.7 (review 036 R4)
             if (!GraffitiJobUtility.OnFace(loc, Map))
             {
                 return "Paint goes on a wall's face: stand south of the wall, where its face is in view.";
+            }
+            // 0.3.8 (review 037 N3): a cross-out order whose mark is already crossed out was taken, used up and nothing said
+            if (chosenMark == RMGraffitiDefOf.RM_Graffiti_CrossOut)
+            {
+                Filth_Mark struck = JobDriver_PaintGraffiti.MarkStruckFrom(loc, Map);
+                if (struck != null && struck.defaced) return RM_GraffitiKernel.AlreadyCrossedRefusal;
             }
             // Bar player_orders: the player gets exactly the marks ordered. Two orders whose marks would overlap on the wall cannot both be
             // painted: the second goes over the first (Filth_Mark.MakeMark), so three orders side by side left one mark (visit 1 on ArchBig,
@@ -78,6 +91,8 @@ namespace RimMandrake.Graffiti
                     return "Too close to another paint order: the two marks would cover each other.";
                 }
             }
+            // 0.2.3 (review C6): luminous pigment is a colonist's lasting work; an order beside it is refused rather than painting over it
+            if (GraffitiJobUtility.CoversLuminousBeside(loc, Map, mine)) return "This would paint over a luminous mark beside it.";
             return true;
         }
 
@@ -97,9 +112,18 @@ namespace RimMandrake.Graffiti
                     base.ProcessInput(ev);
                 })
             };
+            // Fix pass A-F21: a mark nobody on this map may paint (a faith's glyph none of them holds, a crossed-out crown) is shown greyed with
+            // the reason, not taken as an order that would wait for good.
+            List<Pawn> hands = Map?.mapPawns.FreeColonistsSpawned.ToList() ?? new List<Pawn>();
             foreach (ThingDef d in GraffitiPool.AllDesignatorEligible().OrderBy(d => d.label))
             {
                 ThingDef local = d;
+                if (hands.Count > 0 && !hands.Any(p => GraffitiPool.PainterMayPaint(local, p)))
+                {
+                    string why = GraffitiPool.WhyNot(local, hands[0]);
+                    options.Add(new FloatMenuOption(local.LabelCap + " (" + (string.IsNullOrEmpty(why) ? "nobody here would paint it" : "nobody here: " + why) + ")", null, local));
+                    continue;
+                }
                 options.Add(new FloatMenuOption(local.LabelCap, delegate
                 {
                     chosenMark = local;
@@ -136,7 +160,7 @@ namespace RimMandrake.Graffiti
             })).ToList();
             if (options.Count == 0)
             {
-                options.Add(new FloatMenuOption("Nobody to paint", null));
+                options.Add(new FloatMenuOption("Nobody to paint about (a memorial needs a dead colonist)", null));
             }
             Find.WindowStack.Add(new FloatMenu(options));
         }
@@ -158,7 +182,7 @@ namespace RimMandrake.Graffiti
         public override void DesignateSingleCell(IntVec3 c)
         {
             Map.designationManager.AddDesignation(new Designation(c, RMGraffitiDefOf.RM_PaintGraffitiHere));
-            MapComponent_GraffitiOrders.For(Map)?.SetOrder(c, chosenMark, chosenSubject, chosenFaction);
+            MapComponent_GraffitiOrders.For(Map)?.SetOrder(c, chosenMark, chosenSubject, chosenFaction, luminousOrder);
         }
     }
 }

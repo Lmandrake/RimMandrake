@@ -481,6 +481,7 @@ namespace RimMandrake.Graffiti
             {
                 for (int coat = piece.onTop ? 1 : FaceCoats; coat > 0; coat--) Emit(layer.GetSubMesh(mat), piece.poly, anchor.x, anchor.z, y, null);
             }
+            if (CaptureFor == mark && mark != null) Capture(mark, pieces, anchor);
             if (through <= 0f) return;
             foreach (RM_MarkPiece piece in pieces)
             {
@@ -493,6 +494,47 @@ namespace RimMandrake.Graffiti
                 Vector2 off = new Vector2((links % 4) * 0.25f + 1f / 32f, (links / 4) * 0.25f + 1f / 32f);
                 Emit(layer.GetSubMesh(over), piece.poly, anchor.x, anchor.z, y + 0.002f, v => new Vector2(off.x + (v.x - ax * piece.k) * 0.1875f, off.y + (v.z - az * piece.k) * 0.1875f));
             }
+        }
+
+        /// <summary>Run 2, luminous marks: the mark whose next Print keeps its shape (world polygons and UVs) for LuminousDraw's glow.</summary>
+        [System.ThreadStatic] internal static Filth_Mark CaptureFor;
+
+        private static void Capture(Filth_Mark mark, List<RM_MarkPiece> pieces, IntVec3 anchor)
+        {
+            var verts = new List<Vector3>();
+            var uvs = new List<Vector2>();
+            var tris = new List<int>();
+            foreach (RM_MarkPiece piece in pieces)
+            {
+                int start = verts.Count;
+                foreach (RM_PlaneVert v in piece.poly)
+                {
+                    verts.Add(new Vector3(anchor.x + v.x, 0f, anchor.z + v.z));
+                    uvs.Add(new Vector2(v.u, v.v));
+                }
+                for (int i = 1; i + 1 < piece.poly.Count; i++) { tris.Add(start); tris.Add(start + i + 1); tris.Add(start + i); }
+            }
+            mark.glowVerts = verts;
+            mark.glowUVs = uvs;
+            mark.glowTris = tris;
+        }
+
+        /// <summary>Where a point of a mark's wall plane (s along, t up) is in the world (y left 0). False where the wall shows nothing there.</summary>
+        internal static bool WorldOf(Filth_Mark mark, float s, float t, out Vector3 world)
+        {
+            world = default(Vector3);
+            Map map = mark.Map;
+            int face = RM_GraffitiKernel.FaceOfSide(mark.wallSide);
+            if (map == null || face == RM_GraffitiKernel.FaceHidden) return false;
+            IntVec3 anchor = mark.Position + new Rot4(mark.wallSide).FacingCell;
+            Geom geom = GeomOf(AtlasOf(anchor, map));
+            RM_GraffitiKernel.AlongOf(face, out int ax, out int az);
+            List<RM_MarkPiece> pieces = RM_GraffitiKernel.MarkPieces(k => LinksAt(anchor + new IntVec3(ax * k, 0, az * k), map), face, geom.crease, geom.side, 0.06f, 0.06f, s, 0f, 0f, false, t);
+            if (pieces.Count == 0 || pieces[0].poly.Count == 0) return false;
+            float cx = 0f, cz = 0f;
+            foreach (RM_PlaneVert v in pieces[0].poly) { cx += v.x; cz += v.z; }
+            world = new Vector3(anchor.x + cx / pieces[0].poly.Count, 0f, anchor.z + cz / pieces[0].poly.Count);
+            return true;
         }
 
         /// <summary>The far side of a wall can't be seen. An old save's mark there keeps only the paint that caught the cap's far edge.</summary>
@@ -529,7 +571,14 @@ namespace RimMandrake.Graffiti
 
         // ---------------------------------------------------------------- someone's head, painted
 
-        private static readonly ConditionalWeakTable<Pawn, Dictionary<int, Texture2D>> Portraits = new ConditionalWeakTable<Pawn, Dictionary<int, Texture2D>>();
+        private static ConditionalWeakTable<Pawn, Dictionary<int, Texture2D>> Portraits = new ConditionalWeakTable<Pawn, Dictionary<int, Texture2D>>();
+
+        /// <summary>Fix pass A-F10: a new or loaded game starts with no painted heads.</summary>
+        internal static void ClearPortraits()
+        {
+            // not destroyed: a mark of the loaded game may already hold one in its material; the next paint makes fresh ones
+            Portraits = new ConditionalWeakTable<Pawn, Dictionary<int, Texture2D>>();   // net472 has no Clear()
+        }
 
         /// <summary>A colonist's head as a hand would put it on a wall: one can through one card cut from the game's own portrait. The lights are
         /// solid paint, the middle values a thin dusting, and every dark (the game's outline, the eyes, the shadows) bare wall, so hair, face and

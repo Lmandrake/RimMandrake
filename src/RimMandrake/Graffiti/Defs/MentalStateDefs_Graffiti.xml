@@ -30,7 +30,7 @@
     <maxTicksBeforeRecovery>30000</maxTicksBeforeRecovery>
     <recoveryMtbDays>0.033</recoveryMtbDays>
     <nameColor>(0.5, 0.9, 0.5)</nameColor>
-    <beginLetter>{0} is on a graffiti painting spree.\n\n[PAWN_pronoun] will cover the walls in [PAWN_possessive] so-called art for a while.</beginLetter>
+    <beginLetter>{0} has taken paint to the walls in a frenzy.\n\n[PAWN_pronoun] will tag and scrawl down every stretch [PAWN_pronoun] can reach, painting straight over other people's work and putting up cruelties about anyone [PAWN_pronoun] cannot abide. The makers whose walls [PAWN_pronoun] ruins will remember it. Until sleep or exhaustion settles [PAWN_possessive] temper, the household can expect a great deal of fresh paint and very little politeness.</beginLetter>
     <beginLetterDef>NegativeEvent</beginLetterDef>
     <moodRecoveryThought>Catharsis</moodRecoveryThought>
     <recoveryMessage>{0} is no longer on a graffiti painting spree.</recoveryMessage>
@@ -65,7 +65,7 @@
     <recoveryMtbDays>0.1</recoveryMtbDays>
     <nameColor>(0.55, 0.75, 0.95)</nameColor>
     <beginLetterLabel>compulsive scrubbing</beginLetterLabel>
-    <beginLetter>{0} can't stand the paint on the walls any longer.\n\n[PAWN_pronoun] will scrub every mark [PAWN_pronoun] can reach, whoever painted it and whatever it meant: tributes, memorials, the colony's own signs, even marks meant to lure raiders. People who loved what [PAWN_pronoun] scrubs will hold it against [PAWN_objective].</beginLetter>
+    <beginLetter>{0} can endure the paint on the walls no longer.\n\n[PAWN_pronoun] has set out to scrub down the home walls until the urge passes or a handful of marks are gone. Tributes, memorials, warning signs and the colony's own work all look like dirt to [PAWN_objective] now, though even in this state [PAWN_pronoun] leaves raiders' blood lures untouched. Those who painted or cherished what [PAWN_pronoun] wipes away will not forgive [PAWN_objective] quickly.</beginLetter>
     <beginLetterDef>NegativeEvent</beginLetterDef>
     <moodRecoveryThought>Catharsis</moodRecoveryThought>
     <recoveryMessage>{0} has stopped scrubbing the walls.</recoveryMessage>

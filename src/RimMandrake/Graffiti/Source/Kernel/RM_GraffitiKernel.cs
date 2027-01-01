@@ -260,10 +260,206 @@ namespace RimMandrake.Graffiti
         /// <summary>Sooner mode: a pressured faction returns within this many days at push 1 (a quadrum), divided by the push.</summary>
         public const int SoonerBaseDays = 15;
 
+        // ── the dream (HanSolo run 2): faction memory, raider lures, luminous marks, second looks ──
+
+        /// <summary>How much colder a faction that remembers an insult stays while it stands, in goodwill; and how long the coldness takes to
+        /// ease to nothing once the insult is gone.</summary>
+        public const int MemoryColdDrop = 15;
+        public const int MemoryEaseDays = 3;
+
+        /// <summary>The coldness now: nothing with the switch off or nothing remembered; the full drop while an insult to them stands; after it
+        /// goes (goneTicks since, negative while it stands) it eases in a straight line to nothing over easeTicks.</summary>
+        public static int MemoryDropNow(bool on, bool remembered, int goneTicks, int easeTicks)
+        {
+            if (!on || !remembered) return 0;
+            if (goneTicks < 0) return MemoryColdDrop;
+            if (easeTicks <= 0 || goneTicks >= easeTicks) return 0;
+            return (int)Math.Ceiling(MemoryColdDrop * (1.0 - goneTicks / (double)easeTicks));
+        }
+
+        /// <summary>Is the memory over: the insult gone for the whole easing time (or the feature off)?</summary>
+        public static bool MemoryOver(bool on, int goneTicks, int easeTicks) { return !on || (goneTicks >= 0 && goneTicks >= easeTicks); }
+
+        /// <summary>The ceiling on a faction's goodwill while it is `drop` colder than its base goodwill. Never a ceiling that by itself turns
+        /// a faction hostile (the game's line is -75): a story, not a war. 100 (no ceiling) with no drop.</summary>
+        public static int MemoryMaxGoodwill(int baseGoodwill, int drop)
+        {
+            if (drop <= 0) return 100;
+            int max = baseGoodwill - drop;
+            if (baseGoodwill > -70 && max < -70) max = -70;
+            if (baseGoodwill <= -70) max = baseGoodwill;
+            return max > 100 ? 100 : (max < -100 ? -100 : max);
+        }
+
+        /// <summary>Does a departing raid leave a lure? Only hostile raiders, with painting, exit tagging and lures all on, when that faction has
+        /// no lure standing on this map yet, and on the roll.</summary>
+        public const float LureChance = 0.5f;
+        public static bool LeavesLure(bool paintingOn, bool exitTaggingOn, bool luresOn, bool hostileRaider, int lureStandingOfFaction, float roll)
+        {
+            return paintingOn && exitTaggingOn && luresOn && hostileRaider && lureStandingOfFaction <= 0 && roll < LureChance;
+        }
+
+        /// <summary>Does this lure draw this raid? The lures switch on, the mark still on its wall (a crossed-out lure still draws: the owner,
+        /// 2026-11-07, "a raider wouldn't be fooled because someone crossed out instructions"), and the raid of the faction that painted it.</summary>
+        public static bool LureDraws(bool luresOn, bool markOnWall, bool crossedOut, bool sameFaction)
+        {
+            return luresOn && markOnWall && sameFaction;
+        }
+
+        /// <summary>The edge cell a lured raid arrives by: of the candidates (squared distances to the lure's wall), the nearest; ties by the
+        /// lower tie-break. -1 with none.</summary>
+        public static int NearestIndex(IList<long> distSq, IList<int> ties)
+        {
+            int best = -1;
+            for (int i = 0; i < distSq.Count; i++)
+            {
+                if (best < 0 || distSq[i] < distSq[best] || (distSq[i] == distSq[best] && ties[i] < ties[best])) best = i;
+            }
+            return best;
+        }
+
+        /// <summary>Luminous pigment a mark takes, and the Artistic level a hand needs to work with it.</summary>
+        public const int LuminousPigmentPerMark = 3;
+        public const int LuminousMinArtistic = 6;
+
+        /// <summary>May this mark be luminous? The switch on, a colonist's own hand (never a raider's, never a visitor's), skilled enough, and
+        /// the pigment in hand.</summary>
+        public static bool LuminousAllowed(bool on, bool makerIsColonist, int artistic, int pigmentInHand)
+        {
+            return on && makerIsColonist && artistic >= LuminousMinArtistic && pigmentInHand >= LuminousPigmentPerMark;
+        }
+
+        /// <summary>A luminous mark's beauty from the same mark's in plain paint: always at least LuminousBeautyBonus more, and fine work doubles.
+        /// "Luminous, shimmering, and much more beautiful" (the owner, 2026-11-07).</summary>
+        public const float LuminousBeautyBonus = 8f;
+        public static float LuminousBeauty(float plain) { return plain + LuminousBeautyBonus + (plain > 0f ? plain : 0f); }
+
+        /// <summary>Which of a def's pictures a mark shows: its own, or with second looks off one of the pictures 0.1.0 shipped
+        /// (originals = how many those were; 0 or less: every picture is an original).</summary>
+        public static int LookShown(int variant, int pictures, int originals, bool secondLooksOn)
+        {
+            if (pictures <= 0) return 0;
+            int v = variant < 0 ? 0 : variant % pictures;
+            if (secondLooksOn || originals <= 0 || originals >= pictures) return v;
+            return v % originals;
+        }
+
+        /// <summary>How many pictures a new mark may choose from.</summary>
+        public static int LooksOffered(int pictures, int originals, bool secondLooksOn)
+        {
+            return secondLooksOn || originals <= 0 || originals >= pictures ? pictures : originals;
+        }
+
+        /// <summary>The shimmer of a luminous mark's glint: 0..1, a slow breath with a quick sparkle on top, each glint on its own phase.</summary>
+        public static float Shimmer(double seconds, int seed)
+        {
+            uint h = (uint)seed * 2654435761u + 12345u;
+            double phase = (h & 1023) / 1023.0 * 6.283185307;
+            double period = 2.2 + ((h >> 10) & 255) / 255.0 * 1.8;
+            double breath = 0.5 + 0.5 * Math.Sin(seconds * 6.283185307 / period + phase);
+            double spark = Math.Pow(0.5 + 0.5 * Math.Sin(seconds * 6.283185307 / (period * 0.37) + phase * 1.7), 6);
+            double v = 0.25 + 0.45 * breath + 0.3 * spark;
+            return (float)(v < 0 ? 0 : (v > 1 ? 1 : v));
+        }
+
+        /// <summary>0.2.0: the room a neighbouring paint order leaves a mark `cellsApart` away, when the neighbour's mark will be
+        /// `neighbourWidth` wide: twice the gap from this mark's middle to the neighbour's near edge. Two marks painted to this never
+        /// overlap by WallMarksOverlap's own rule.</summary>
+        public static float OrderRoom(int cellsApart, float neighbourWidth)
+        {
+            float room = 2f * (Math.Abs(cellsApart) - neighbourWidth / 2f);
+            return room < 0f ? 0f : room;
+        }
+
+        /// <summary>0.2.2 (review C-F1): the work giver offers a paint order to a hand unless it is a named mark this hand may not paint.</summary>
+        public static bool GiverOffers(bool namedOrder, bool painterMayPaint)
+        {
+            return !namedOrder || painterMayPaint;
+        }
+
+        /// <summary>0.2.2 (review C-F1): an order whose painter reached the wall and found no mark to paint there. A named order the hand
+        /// may not paint waits for one who may (the giver never offers it to this one again). An "Any mark" order with no room left beside
+        /// its neighbours is spent and the player told: kept, the giver offered it again at once and the job ended at once, ten times a tick.</summary>
+        public static bool SpendOrderWithoutMark(bool namedOrder)
+        {
+            return !namedOrder;
+        }
+
+        /// <summary>0.3.6: a standing paint order is withdrawn when its cell no longer faces a wall front in view (the wall taken down,
+        /// breached or cut to a stub), unless that wall is being rebuilt in place (a blueprint or frame stands): then it waits.</summary>
+        public static bool WithdrawOrderNoFace(bool frontFaceInView, bool wallBeingRebuilt)
+        {
+            return !frontFaceInView && !wallBeingRebuilt;
+        }
+
+        /// <summary>0.3.7 (review 036 R2): a lure's blood has weathered away. The band's claim is gone only if no other lure of theirs
+        /// stands on the map. No numbers (the owner's lure rule).</summary>
+        public static string BloodGoneText(string band, int otherLuresStanding)
+        {
+            string head = "The blood " + (string.IsNullOrEmpty(band) ? "the raiders" : band) + " left on our wall has weathered away.";
+            return otherLuresStanding > 0 ? head + " Their other marks still stand: their claim on this place holds." : head + " Their claim on this place is gone.";
+        }
+
+        /// <summary>0.3.7 (review 036 R3, R4): the one message for the orders a sweep withdrew: `gone` lost their wall, `stub` still have a
+        /// wall cell but too short a face (under two cells) to take paint. Null with nothing withdrawn.</summary>
+        public const string StubRefusal = "Too little wall here: paint needs at least two wall cells side by side.";
+        public static string WithdrawnOrdersText(int gone, int stub)
+        {
+            if (gone < 0) gone = 0;
+            if (stub < 0) stub = 0;
+            int n = gone + stub;
+            if (n == 0) return null;
+            if (stub == 0)
+                return n == 1 ? "The wall a paint order was placed on is gone: nothing there can be painted. The order was withdrawn."
+                    : "The walls " + n + " paint orders were placed on are gone: nothing there can be painted. The orders were withdrawn.";
+            if (gone == 0)
+                return n == 1 ? "Too little wall is left where a paint order was placed: paint needs at least two wall cells side by side. The order was withdrawn."
+                    : "Too little wall is left where " + n + " paint orders were placed: paint needs at least two wall cells side by side. The orders were withdrawn.";
+            return n + " paint orders were withdrawn: their walls are gone, or cut too short to paint on.";
+        }
+
+        /// <summary>0.3.6: a gravship lifts. A mark on one of its walls flies with it only if the mark's own floor cell is on the ship;
+        /// paint on the hull's outer face stands on ground left behind and goes with its wall.</summary>
+        public static bool MarkFliesWithShip(bool wallOnShip, bool markCellOnShip) { return wallOnShip && markCellOnShip; }
+
+        /// <summary>0.3.6: a gravship has landed, maybe turned. A mark stays only on a wall front still in view (the wall now north of it).</summary>
+        public static bool LandedMarkStays(bool north, bool east, bool south, bool west, bool faceRunOk)
+        {
+            return FaceOfSide(WallSide(north, east, south, west)) == FaceFront && faceRunOk;
+        }
+
+        /// <summary>0.2.0: a confrontation starts only with a painter who can answer: not downed, not in a mental state, not drafted, awake.</summary>
+        public static bool ConfrontCanStart(bool painterDowned, bool painterMental, bool painterDrafted, bool painterAsleep)
+        {
+            return !painterDowned && !painterMental && !painterDrafted && !painterAsleep;
+        }
+
+        /// <summary>0.2.0: a push read from a hand-edited config. NaN, an infinity or anything outside the slider's range would reach raid
+        /// points and the return day; it comes back as the shipped value (not a number) or the nearest end of the range.</summary>
+        public static float SanePush(float push)
+        {
+            if (float.IsNaN(push) || float.IsInfinity(push)) return PushDefault;
+            return Clamp(push, PushMin, PushMax);
+        }
+
+        /// <summary>0.2.0: the painting pace from a config, held to the slider's range.</summary>
+        public static int SanePaintInterval(int ticks) { return ticks < 60 ? 60 : (ticks > 1000 ? 1000 : ticks); }
+
+        /// <summary>0.2.0: what weather does to a mark's beauty. Fine work loses worth as it fades (to 40% when nearly gone); ugly work stays
+        /// as ugly as it was painted, because a faded smear is still a smear. Before, fading shrank every number toward 0, and since a scrawl
+        /// weathers faster than a tally an aged scrawl inspected as prettier than an aged tally by the same hand.</summary>
+        public static float WornBeauty(float made, float fade)
+        {
+            if (float.IsNaN(fade) || fade < 0f) fade = 0f;
+            if (fade > 1f) fade = 1f;
+            return made <= 0f ? made : made * (1f - 0.6f * fade);
+        }
+
         /// <summary>The raid factor for a faction: exactly 1 with the switch off or no standing mark, else the push clamped to [1, PushMax].</summary>
         public static float PressureFactor(bool on, int standingMarks, float push)
         {
             if (!on || standingMarks <= 0) return 1f;
+            if (float.IsNaN(push) || float.IsInfinity(push)) return PushDefault;
             return Clamp(push, 1f, PushMax);
         }
 
@@ -1367,5 +1563,711 @@ namespace RimMandrake.Graffiti
             uint h = ((uint)id + (uint)salt * 40503u) * 2654435761u;
             return (int)((h >> 11) % (uint)count);
         }
-    }
+            // ════════════════════════ 0.2.3 (HanSolo review fixes): every decision the review found wrong, Verse-free so the fuzz reads it ════════════════════════
+
+        /// <summary>F1: the room an "Any mark" order has, from what stands on the wall. `bareWithOwn` is GraffitiJobUtility.BareRoom (0 with a
+        /// mark on the order's own cell and face, else twice the gap to the nearest neighbour's near edge plus 0.3, negative when a wide neighbour
+        /// reaches over the order's cell); `bareBesideOwn` the same with the order's own cell left out; `widthOnOwnCell` the widest mark on the
+        /// order's own cell, 0 with none. An order on an old mark goes over that one mark; never over a neighbour.</summary>
+        public static float AnyOrderRoom(float bareWithOwn, float bareBesideOwn, float widthOnOwnCell)
+        {
+            if (widthOnOwnCell > 0f) return Math.Min(widthOnOwnCell, Math.Max(0f, bareBesideOwn));
+            return Math.Max(0f, bareWithOwn);
+        }
+
+        /// <summary>The room BareRoom gives beside a mark `cellsApart` away that is `width` wide (its own formula, for the fuzz).</summary>
+        public static float BareRoomBeside(int cellsApart, float width)
+        {
+            return 2f * (Math.Abs(cellsApart) - width / 2f) + 0.3f;
+        }
+
+        /// <summary>C6: a named order `cellsApart` from a standing mark would paint over it (the order's mark `orderWidth` wide, the standing one
+        /// `markWidth`), and the player must be refused because it is luminous. The order's own cell it goes over on purpose.</summary>
+        public static bool OrderCoversLuminous(int cellsApart, float orderWidth, float markWidth, bool luminous)
+        {
+            return cellsApart != 0 && luminous && WallMarksOverlap(cellsApart, orderWidth / 2f, markWidth / 2f);
+        }
+
+        /// <summary>F2: which arrival mode prices a raid (IncidentWorker_Raid.AdjustedRaidPoints): the one the storyteller rolled, even when a lure
+        /// turned the arrival into an edge walk-in or drop. True: price by the rolled mode.</summary>
+        public static bool PriceByRolledMode(bool inRaidInfo, bool lured, bool askedIsLuredMode)
+        {
+            return inRaidInfo && lured && askedIsLuredMode;
+        }
+
+        /// <summary>P2-1: what a lure does to an arrival worker (by its type name). Keep: the worker uses a spawn centre, set it first; Skip: the
+        /// worker overwrites the centre, so set it and skip the worker; SwapWalk / SwapDrop: no single centre, become an edge walk-in / drop.</summary>
+        public const int LureNone = 0, LureKeep = 1, LureSkip = 2, LureSwapWalk = 3, LureSwapDrop = 4;
+        public static int LureActionOf(string worker)
+        {
+            switch (worker)
+            {
+                case "PawnsArrivalModeWorker_EdgeWalkIn": case "PawnsArrivalModeWorker_EdgeDrop": return LureKeep;
+                case "PawnsArrivalModeWorker_EdgeWalkInDarkness": return LureSkip;
+                case "PawnsArrivalModeWorker_EmergeFromWater": return LureSwapWalk;
+                case "PawnsArrivalModeWorker_EdgeWalkInGroups": case "PawnsArrivalModeWorker_EdgeWalkInDistributed": case "PawnsArrivalModeWorker_EdgeWalkInDistributedGroups": return LureSwapWalk;
+                case "PawnsArrivalModeWorker_EdgeDropGroups": case "PawnsArrivalModeWorker_RandomDrop": case "PawnsArrivalModeWorker_CenterDrop": return LureSwapDrop;
+                default: return LureNone;
+            }
+        }
+
+        /// <summary>F3: a lure says it is one (inspect line, exit taggers keeping off it) only while lures are on; off, it is a plain raider mark.</summary>
+        public static bool LureShown(bool luresOn, bool isLure)
+        {
+            return luresOn && isLure;
+        }
+
+        /// <summary>F4: a mark is permanent now: painted permanent, and if that was luminous pigment, only while the luminous switch is on.</summary>
+        public static bool PermanentNow(bool permanent, bool luminous, bool luminousOn)
+        {
+            return permanent && (!luminous || luminousOn);
+        }
+
+        /// <summary>F5: a visitor reading an insult to its faction is remembered, the switch on, whether or not the faction read it before.</summary>
+        public static bool RemembersAtRead(bool memoryOn, bool insultToThem, bool defaced, bool playerMade, bool firstRead)
+        {
+            return memoryOn && insultToThem && !defaced && playerMade;
+        }
+
+        /// <summary>F6: what a mural means to a viewer: beauty (moving them) only if it was made at least Normal; a poor or awful one means nothing.</summary>
+        public static RM_Meaning MuralMeaning(bool hasCraft, int craft)
+        {
+            return !hasCraft || craft >= Normal ? RM_Meaning.Beauty : RM_Meaning.None;
+        }
+
+        /// <summary>P2-2: a reply in paint is a mockery, so it waits on the same cooldown. 0 paint it, 1 cross the mark out instead, 2 let it go.</summary>
+        public const int ReplyPaint = 0, ReplyDeface = 1, ReplySettle = 2;
+        public static int ReplyNow(bool mockeryDue, bool markStanding, bool mayClean)
+        {
+            return mockeryDue ? ReplyPaint : (markStanding && mayClean ? ReplyDeface : ReplySettle);
+        }
+
+        /// <summary>C2: a grudge's scrub or cross-out is cleaning work: never for a pawn who can't clean or whose Cleaning is set to 0.</summary>
+        public static bool GrudgeCleanAllowed(bool cleaningDisabled, bool hasWorkSettings, bool cleaningActive)
+        {
+            return !cleaningDisabled && (!hasWorkSettings || cleaningActive);
+        }
+
+        /// <summary>Lead (bar 7): a leaving raid paints a lure only on a player's home map.</summary>
+        public static bool LureMapAllowed(bool playerHome)
+        {
+            return playerHome;
+        }
+
+        /// <summary>Lead (bar 3): a grudge against a painter is dropped when they are gone for good or spawned on another map; carried or in
+        /// a container (unspawned), they are still owed it.</summary>
+        public static bool GrudgePainterGone(bool missing, bool dead, bool destroyed, bool spawned, bool sameMap)
+        {
+            return missing || dead || destroyed || (spawned && !sameMap);
+        }
+
+        /// <summary>C1: the painter's signature width on a mark this wide.</summary>
+        public static float SignatureWidth(float markWidth)
+        {
+            // a tag or bubble (1.25 wide or less) got a signature 0.64 of it, "nearly as big as the mark" (review C1): 0.4 there, the 0.2.2 size wider
+            return markWidth <= 1.25f ? markWidth * 0.4f : Math.Min(markWidth * 0.64f, 0.85f);
+        }
+
+        /// <summary>C5: marks held off a wall that is being rebuilt. 0 keep holding, 1 put them back on the new wall, 2 they are lost.</summary>
+        public const int HoldKeep = 0, HoldRestore = 1, HoldLost = 2;
+        public const int RebuildGraceTicks = 60000;
+        public static int HeldMarkFate(bool wallStands, bool rebuildStands, int heldTicks)
+        {
+            if (heldTicks > RebuildGraceTicks) return HoldLost;
+            if (wallStands) return HoldRestore;
+            return rebuildStands ? HoldKeep : HoldLost;
+        }
+
+        /// <summary>C4: the two raider switches, whose names must not both say "lure".</summary>
+        public const string BreachSwitchLabel = "Raiders breach toward warning glyphs and taunt marks";
+        public const string LureSwitchLabel = "Raiders paint lures";
+
+        /// <summary>C3: the advice of the pressure letter: scrub or cross out lifts the push, but never claims a crossed-out lure stops drawing.</summary>
+        public static string PressureAdvice(bool anyLure)
+        {
+            return " Once every mark of theirs is scrubbed away, crossed out, or weathered off the wall, the threat lifts."
+                + (anyLure ? " A lure is different: crossing it out won't stop their next raid coming to it; scrub it or paint over it." : "");
+        }
+            // ════════════ 0.2.4: what a review of 0.2.3 found. Each rule carries its 0.2.3 decision under GRAFFITI_RED_023, so the v024 fuzz
+        // family reads RED built with that symbol and GREEN without it. ════════════
+
+        /// <summary>0.2.4 F1: the wall cells near a leaving raider where the owed lure fits: room for its narrowest fit and no lure within
+        /// reach. Bare cells first, marked ones only when no bare cell fits. Before, the one cell picked for any mark was tried and, at a
+        /// wall's end (room 1), the lure was dropped.</summary>
+        public static List<int> LureCells(IList<float> rooms, IList<bool> marked, IList<bool> lureNear, float need)
+        {
+            var bare = new List<int>();
+            var any = new List<int>();
+#if GRAFFITI_RED_023
+            int only = rooms.Count > 0 ? 0 : -1;     // 0.2.3: the finder's one cell, and nothing else
+            if (only >= 0 && rooms[only] >= need && !lureNear[only]) bare.Add(only);
+            return bare;
+#else
+            for (int i = 0; i < rooms.Count; i++)
+            {
+                if (lureNear[i] || rooms[i] < need) continue;
+                (marked[i] ? any : bare).Add(i);
+            }
+            return bare.Count > 0 ? bare : any;
+#endif
+        }
+
+        /// <summary>0.2.4 F2: a player's "crossed-out tag" order on a cell that holds a mark crosses that mark out (it stays, defaced, and a
+        /// lure keeps drawing: owner 2026-11-07, "Crossing out a lure shouldn't stop it") instead of painting a new mark over it.</summary>
+        public static bool CrossOutOrderActs(bool orderIsCrossOut, bool markThere)
+        {
+#if GRAFFITI_RED_023
+            return false;
+#else
+            return orderIsCrossOut && markThere;
+#endif
+        }
+
+        /// <summary>0.2.4 F3: a mark's worn share of its life after this look. While it is permanent it holds (0 if never reckoned), so a
+        /// luminous mark whose switch goes off starts plain weathering from that moment; a permanent-painted mark never reckoned starts at 0,
+        /// not at its whole age.</summary>
+        public static float WearNow(bool permanentNow, bool permanentPaint, float wear, bool reckoned, float ageDays, float sinceDays, float life)
+        {
+            if (life <= 0f) return 0f;
+#if GRAFFITI_RED_023
+            if (permanentNow) return wear;     // 0.2.3: not kept while permanent
+            if (wear < 0f || !reckoned) return ageDays / life;
+            return wear + sinceDays / life;
+#else
+            bool fresh = wear < 0f || !reckoned;
+            if (permanentNow) return fresh ? 0f : wear;
+            if (fresh) return permanentPaint ? 0f : ageDays / life;
+            return wear + sinceDays / life;
+#endif
+        }
+
+        /// <summary>0.2.4 F4: a luminous order is worked only with the luminous switch on; off, it waits unpainted (before: painted plain by anyone).</summary>
+        public static bool LuminousOrderWorked(bool switchOn, bool luminousOrder)
+        {
+#if GRAFFITI_RED_023
+            return true;
+#else
+            return switchOn || !luminousOrder;
+#endif
+        }
+
+        /// <summary>0.2.4 F5: nobody paints the player's mark about themselves (a self-mockery, a self-tribute).</summary>
+        public static bool GiverOffersAbout(bool painterIsSubject)
+        {
+#if GRAFFITI_RED_023
+            return true;
+#else
+            return !painterIsSubject;
+#endif
+        }
+
+        /// <summary>0.2.4 F7: a raider's lure (lures on) is left by everything but the player's own order: the cleaning rounds, a clean room,
+        /// a cleaning fit. Owner 2026-11-07: "totally cleaning it would [stop it]", the colony's choice, not its cleaners'.</summary>
+        public static bool LureKept(bool playerOrder, bool luresOn, bool isLure)
+        {
+#if GRAFFITI_RED_023
+            return false;
+#else
+            return !playerOrder && LureShown(luresOn, isLure);
+#endif
+        }
+
+        /// <summary>0.2.4 F7: the ambient clean's protection with the lure: kept by LureKept whatever the own/devotional switch, else as before.</summary>
+        public static bool ProtectsFromAutoClean(bool forced, bool settingOn, bool isMark, bool hasExt, bool flagged, bool ownFaction, bool devotional, bool luresOn, bool isLure)
+        {
+            if (isMark && hasExt && LureKept(forced, luresOn, isLure)) return true;
+            return ProtectsFromAutoClean(forced, settingOn, isMark, hasExt, flagged, ownFaction, devotional);
+        }
+
+        /// <summary>0.2.4 F6 and F7: a grudge's answer, given who it is against and what it is about. A colonist doesn't walk out to confront
+        /// a hostile painter: they scrub that painter's mark if it stands, else let it go. A lure is never scrubbed on a grudge (F7): it is crossed out.</summary>
+        public static RM_Answer GrudgeAnswer(RM_Answer answer, bool againstHostile, bool markStanding, bool markKept)
+        {
+#if GRAFFITI_RED_023
+            return answer;
+#else
+            if (againstHostile && answer == RM_Answer.Confront) answer = markStanding ? RM_Answer.Scrub : RM_Answer.None;
+            if (answer == RM_Answer.Scrub && markKept) answer = RM_Answer.Deface;
+            return answer;
+#endif
+        }
+
+        /// <summary>0.2.4 F9: a mark is in its painter's own hand (the same picture and colour each time) only if it is a signature tag: a Tag
+        /// form drawn in pigment. A mockery, tribute, memorial or cross-out is a picture of its own, chosen as any mark's is.</summary>
+        public static bool HandSigned(bool formIsTag, bool pigmented)
+        {
+#if GRAFFITI_RED_023
+            return formIsTag;
+#else
+            return formIsTag && pigmented;
+#endif
+        }
+
+        /// <summary>0.2.4 F10: the pressure letter speaks of a lure only while lures are on (LureShown).</summary>
+        public static string PressureAdviceFor(bool luresOn, bool anyLure)
+        {
+#if GRAFFITI_RED_023
+            return PressureAdvice(anyLure);
+#else
+            return PressureAdvice(LureShown(luresOn, anyLure));
+#endif
+        }
+            // ════════════════════════ 0.3.0: the blood lure (the owner's lure design, 2026-12-18, and its addendum on mild words) ════════════════════════
+        // A raider's lure is written in the blood of the band's victims. It is a trade-off, not a beacon: scrubbing it off costs the cleaner
+        // (kind and squeamish hands most, a psychopath or a bloodlust hand nothing); leaving it makes that band's raids more likely and draws
+        // them to that wall. The blood weathers over days, faster in rain; its pull fades with it. Painting the colony's own mark over it ends it
+        // with no trauma, but the band may take its claim answered as a grudge. Player-facing words never carry a number (LureLookWords).
+
+        /// <summary>Days a lure's blood lasts in dry weather, from fresh to gone.</summary>
+        public const float LureBloodDays = 10f;
+
+        /// <summary>How many times faster the blood goes now: 1 dry or under a roof; rain washes it (up to 4x at full rain); a harsh rain
+        /// (black or acid) half as fast again.</summary>
+        public static float LureRainMult(float rainRate, bool harsh, bool roofed)
+        {
+            if (roofed || !(rainRate > 0f)) return 1f;
+            float r = rainRate > 1f ? 1f : rainRate;
+            float m = 1f + 3f * r;
+            return harsh ? m * 1.5f : m;
+        }
+
+        /// <summary>The blood left after this many days at this rate, 0..1. NaN or a negative span changes nothing.</summary>
+        public static float LureBloodAfter(float blood, float days, float mult)
+        {
+            if (!(blood > 0f)) return 0f;
+            if (blood > 1f) blood = 1f;
+            if (!(days > 0f) || !(mult > 0f)) return blood;
+            float b = blood - days * mult / LureBloodDays;
+            return b > 0f ? b : 0f;
+        }
+
+        /// <summary>A lure counts as going fast for this long after rain last washed it.</summary>
+        public const int LureRapidTicks = 30000;
+
+        /// <summary>How a colonist would judge the blood by eye: 0 fresh and dark, 1 still plain, 2 fading, 3 fading rapidly (washed lately),
+        /// 4 barely visible.</summary>
+        public static int LureLook(float blood, bool washedLately)
+        {
+            if (!(blood >= 0.2f)) return 4;
+            if (blood >= 0.75f) return 0;
+            if (washedLately) return 3;
+            return blood >= 0.45f ? 1 : 2;
+        }
+
+        public static readonly string[] LureLookWords = { "fresh and dark", "still plain to see", "seems to be fading", "seems to be fading rapidly", "barely visible now" };
+
+        /// <summary>The band's claim, as a colonist would read it off the wall. No number, no countdown.</summary>
+        public static string LureClaimWords(float blood)
+        {
+            if (blood >= 0.45f) return "The band seems to have marked this place as their prey.";
+            if (blood >= 0.2f) return "The band's claim on this place seems to be wearing thin.";
+            return "Their claim on this place is barely there any more.";
+        }
+
+        /// <summary>The mood a colonist takes for scrubbing the blood off: -1 none, 0 the plain memory, 1 the heavy one. A psychopath or a
+        /// bloodlust hand takes none; a kind or squeamish hand the heavy one. Blood barely visible any more spares the plain hand and eases
+        /// the heavy one.</summary>
+        public static int ScrubTraumaStage(bool unmoved, bool sensitive, float blood)
+        {
+            if (unmoved) return -1;
+            bool faint = !(blood >= 0.2f);
+            if (sensitive) return faint ? 0 : 1;
+            return faint ? -1 : 0;
+        }
+
+        /// <summary>When a raid's band is left for the storyteller to pick, the chance a lure's band is picked, by its blood.</summary>
+        public static float LureBandPickChance(bool luresOn, float blood)
+        {
+            if (!luresOn || !(blood > 0f)) return 0f;
+            return 0.6f * (blood > 1f ? 1f : blood);
+        }
+
+        /// <summary>The chance, checked once a day, that a lure's band comes back of its own accord, by its blood.</summary>
+        public const float LureRaidChanceMax = 0.25f;
+        public static float LureRaidChancePerDay(bool luresOn, bool bigThreatsAllowed, float blood)
+        {
+            if (!luresOn || !bigThreatsAllowed || !(blood > 0f)) return 0f;
+            return LureRaidChanceMax * (blood > 1f ? 1f : blood);
+        }
+
+        /// <summary>A lure's own call on its band waits this many days after the last raid it brought, or its band's last raid here.</summary>
+        public const float LureRaidGapDays = 4f;
+        public static bool LureRaidMayCome(float daysSinceBandRaid)
+        {
+            return !(daysSinceBandRaid < LureRaidGapDays);
+        }
+
+        /// <summary>Painting the colony's mark over a lure: the band takes the claim answered as a grudge on this roll (goodwill LurePaintOverGoodwill).</summary>
+        public const float LurePaintOverGrudgeChance = 0.5f;
+        public const int LurePaintOverGoodwill = -10;
+
+        /// <summary>A band with a grudge over its answered claim comes harder for this long: its raids on that map at LureGrudgeFactor.</summary>
+        public const float LureGrudgeDays = 12f;
+        public const float LureGrudgeFactor = 1.25f;
+        public static float LureGrudgePoints(float points, bool luresOn, bool grudgeActive)
+        {
+            if (!luresOn || !grudgeActive || float.IsNaN(points) || float.IsInfinity(points) || points <= 0f) return points;
+            return points * LureGrudgeFactor;
+        }
+        public static bool LurePaintOverGrudge(bool luresOn, bool byColonist, bool bandHostile, float roll)
+        {
+            return luresOn && byColonist && bandHostile && roll < LurePaintOverGrudgeChance;
+        }
+            // ════════════ 0.3.1: what a review of 0.3.0 found (inbox 20261219T030002Z_findings_review_030.md) ════════════
+
+        /// <summary>0.3.1 (R2): the step a blood lure is drawn at, 0 fresh to 4 nearly gone, graded with the words a colonist reads
+        /// (LureLook): step 0 is "fresh and dark", steps 3 and 4 are "barely visible now". Before, the paint weathering step drew it,
+        /// and blood the words called barely visible was still plain to see.</summary>
+        public static int LureStep(float blood)
+        {
+            if (!(blood >= 0.1f)) return 4;
+            if (blood < 0.2f) return 3;
+            if (blood < 0.45f) return 2;
+            if (blood < 0.75f) return 1;
+            return 0;
+        }
+
+        /// <summary>0.3.1 (R1, R2): how solid a blood lure is drawn at its step, never quite gone while it stands.</summary>
+        public static readonly float[] LureInkAlpha = { 1f, 0.8f, 0.55f, 0.32f, 0.18f };
+        public static float LureAlpha(int step) { return LureInkAlpha[step < 0 ? 0 : (step > 4 ? 4 : step)]; }
+
+        /// <summary>0.3.1 (R1): the tint over a blood lure's whole picture: blood red going to dried brown with its step. Its pale parts
+        /// read as blood, not paint; no paint colour is added (no sign-off, no pigment).</summary>
+        public static RM_Rgb LureInk(int step)
+        {
+            float t = (step < 0 ? 0 : (step > 4 ? 4 : step)) / 4f;
+            return new RM_Rgb(0.95f - 0.35f * t, 0.42f - 0.12f * t, 0.38f - 0.12f * t);
+        }
+
+        /// <summary>0.3.1 (R3): what one standing mark weighs in its faction's raid pressure: a paint mark all of it, a blood lure as much
+        /// blood as is left (design point 3: its raid pressure fades with it). With lures off a lure is a plain mark.</summary>
+        public static float MarkPressureWeight(bool lureShown, float blood)
+        {
+            if (!lureShown) return 1f;
+            if (!(blood >= 0f)) return blood < 0f ? 1f : 0f;     // -1: not yet reckoned (fresh); NaN: nothing
+            return blood > 1f ? 1f : blood;
+        }
+
+        /// <summary>0.3.1 (R3): the raid factor at a strength (the heaviest standing mark's weight): the push in full at 1, none at 0,
+        /// in between in proportion.</summary>
+        public static float PressureFactorAt(bool on, float strength, float push)
+        {
+            if (!on || !(strength > 0f)) return 1f;
+            float full = PressureFactor(true, 1, push);
+            return 1f + (full - 1f) * (strength > 1f ? 1f : strength);
+        }
+
+        /// <summary>0.3.1 (R4): a crossed-out mark no longer presses, but a crossed-out blood lure is still a claim (the owner's ruling):
+        /// it presses until scrubbed, painted over or weathered away, as its letter says.</summary>
+        public static bool PressureStands(bool defaced, bool lureShown) { return !defaced || lureShown; }
+
+        /// <summary>0.3.1 (R4): the pressure letter speaks only when it says something the lure letter has not: no letter or message when
+        /// the same departure's lure letter just went out, or when every mark of theirs is a lure (its own letter said they will come back).</summary>
+        public static bool PressureNoticeDue(bool luresOn, bool letteredLately, bool allLures)
+        {
+            return !(LureShown(luresOn, allLures) || (luresOn && letteredLately));
+        }
+
+        /// <summary>0.3.1 (R4): the pressure letter in mild words: no number, no countdown, and advice that agrees with the lure's own.</summary>
+        public static string PressureLetterText(string faction, bool oneMark, bool sooner, bool lureAmong)
+        {
+            return faction + " left " + (oneMark ? "its mark" : "their marks") + " on the walls, a promise to come back. "
+                + (sooner ? "So long as any mark of theirs remains, they will not wait long before returning." : "If their claim is left standing, they will arrive in greater force.")
+                + (lureAmong
+                    ? " Their painted marks lose their hold once scrubbed or crossed out. A mark in blood is less obliging. Crossing it out changes nothing, and it holds until it is scrubbed, painted over, or weathered away."
+                    : " Once every mark of theirs is scrubbed away, crossed out, or weathered off the wall, the threat lifts.");
+        }
+
+        // ════════════ 0.3.2: what a review of 0.3.1 found (inbox 20261219T043020Z_findings_review_031.md) ════════════
+
+        /// <summary>0.3.2 (N3): the chance a lure draws its band's raid to its wall, by its blood: a fresh lure always, a ghost of blood
+        /// hardly ever (design point 3: its pull fades with it). -1 (not yet reckoned) is fresh; NaN is nothing.</summary>
+        public static float LureDrawChance(bool luresOn, float blood)
+        {
+            if (!luresOn) return 0f;
+            if (blood < 0f) return 1f;
+            if (!(blood > 0f)) return 0f;
+            return blood > 1f ? 1f : blood;
+        }
+
+        /// <summary>0.3.2 (N3): does this lure draw this raid, on this roll (one roll per raid and lure, so every hook of one raid agrees)?</summary>
+        public static bool LureDrawsNow(bool luresOn, bool markOnWall, bool crossedOut, bool sameFaction, float blood, float roll)
+        {
+            return LureDraws(luresOn, markOnWall, crossedOut, sameFaction) && roll < LureDrawChance(luresOn, blood);
+        }
+
+        /// <summary>0.3.2 (N1): "Took our wall back" for answering an enemy's mark, but not for scrubbing or crossing out a blood lure: that
+        /// is a grim chore with its own memory (painting over a lure goes by another path and is not touched).</summary>
+        public static bool ReclaimedFor(bool enemyMark, bool lureShown) { return enemyMark && !lureShown; }
+
+        /// <summary>0.3.2 (N1): the scrub warning on a lure's inspect line, graded as ScrubTraumaStage grades the cost: faint blood spares
+        /// a plain hand and troubles only the softer-hearted.</summary>
+        public static string LureScrubWarning(float blood)
+        {
+            if (blood >= 0.2f) return "Whoever scrubs it off will be troubled by it.";
+            return "Scrubbing it off now would trouble only the softer-hearted.";
+        }
+
+        /// <summary>0.3.2 (N2): a blood lure's beauty, whoever smeared it: never beautiful, ugliest fresh, still ugly as it dries.
+        /// By its drawn step (LureStep): -6 fresh (the awful craft value) to -2 barely visible.</summary>
+        public static readonly float[] LureBeautyByStep = { -6f, -5f, -4f, -3f, -2f };
+        public static float LureBeauty(int step) { return LureBeautyByStep[step < 0 ? 0 : (step > 4 ? 4 : step)]; }
+
+        /// <summary>0.3.2 (observation): whose blood the letter guesses at. Nobody of ours fell: nobody can say. One or two: "It may be X's"
+        /// (or Y's). More: the first two and "or another of ours". No number.</summary>
+        public static string LureWhoseBlood(IList<string> fallen)
+        {
+            int n = fallen == null ? 0 : fallen.Count;
+            if (n == 0) return "Whose blood, nobody can say.";
+            if (n == 1) return "It may be " + fallen[0] + "'s.";
+            if (n == 2) return "It may be " + fallen[0] + "'s, or " + fallen[1] + "'s.";
+            return "It may be " + fallen[0] + "'s, or " + fallen[1] + "'s, or that of another of the household.";
+        }
+
+        /// <summary>0.3.2 (observation): a colonist whose body lies on the map counts as fallen to this raid if they died within this long.</summary>
+        public const int LureFallenTicks = 60000;
+        /// <summary>0.3.3 (F4): ...and only if the last harm they took was this band's (they killed or downed them). A colonist dead of
+        /// disease, an animal or another band is not offered as the blood's source.</summary>
+        public static bool FallenToThisRaid(bool ours, bool humanlike, int ticksSinceDeath, bool lastHurtByThisBand)
+        {
+            return ours && humanlike && lastHurtByThisBand && ticksSinceDeath >= 0 && ticksSinceDeath <= LureFallenTicks;
+        }
+
+        /// <summary>0.3.3 (F2): which of a band's lures draws its raid, with ONE roll per raid. Of the lures that may draw (`eligible`, the
+        /// LureDraws gates), the one with the strongest pull (LureDrawChance of its blood; ties to the later, i.e. newer, one) is the
+        /// candidate, and the raid is drawn to it if `roll` comes in under that chance. So a wall of faint lures pulls no harder than its
+        /// freshest one. -1 when none draws.</summary>
+        public static int LureBandPick(bool luresOn, IList<bool> eligible, IList<float> bloods, float roll)
+        {
+            if (!luresOn || bloods == null) return -1;
+            int best = -1;
+            float bestChance = 0f;
+            for (int i = 0; i < bloods.Count; i++)
+            {
+                if (eligible != null && i < eligible.Count && !eligible[i]) continue;
+                float c = LureDrawChance(true, bloods[i]);
+                if (c > 0f && c >= bestChance) { best = i; bestChance = c; }
+            }
+            return best >= 0 && roll < bestChance ? best : -1;
+        }
+
+        /// <summary>0.3.3 (F1): the craft thought (a fine piece / hideous paint) for reading a mark. Not for one's own, not when crossed out,
+        /// and not for a blood lure while lures are on: a smear of blood is not judged as paint (its unease comes from the enemy-mark thoughts).</summary>
+        public static bool CraftThoughtFor(bool hasCraft, bool own, bool defaced, bool lureShown)
+        {
+            return hasCraft && !own && !defaced && !lureShown;
+        }
+
+        /// <summary>0.3.3 (F1, cosmetic): the inspect word for a blood lure's beauty, in blood's terms; never kind.</summary>
+        public static string LureBeautyWord(float beauty)
+        {
+            return beauty <= -5f ? "a smear of blood" : "a stain of old blood";
+        }
+
+        /// <summary>0.3.3 (F3): a lure's label. With lures off it is a raiders' mark like any other (bar 11: off is the 0.1.0 behaviour).</summary>
+        public const string RaidersMarkLabel = "raiders' mark";
+        public static string LureLabel(bool luresOn, bool isLure, string defLabel)
+        {
+            return isLure && !luresOn ? RaidersMarkLabel : defLabel;
+        }
+    
+        // ════════ 0.3.4: what a review of 0.3.3 found (N1-N4) ════════
+
+        /// <summary>0.3.4 (N1): the letter's first sentence. "as they left" only when the band truly turns to go (an exit or a flight);
+        /// a band that turns to kidnap or steal sprays its lure while the fight goes on, so the letter does not say it left.</summary>
+        public static string LureLetterOpening(string raider, string band, bool leaving)
+        {
+            return raider + " of " + band + " smeared a mark on the colony's wall in blood" + (leaving ? " as they left." : ".");
+        }
+
+        /// <summary>0.3.4 (N2): a lure's story head. Its label already says blood ("Raiders' blood lure"): then only the look follows;
+        /// a label without the word (a modded or renamed def) keeps ", in blood".</summary>
+        public static string LureStoryHead(string label, string look)
+        {
+            label = label ?? "";
+            bool saysBlood = label.IndexOf("blood", System.StringComparison.OrdinalIgnoreCase) >= 0;
+            // 0.3.6: two of the looks are verb phrases ("seems to be fading rapidly"); after a comma they had no subject. They hang on "that".
+            if (LureLookIsVerb(look)) return label + (saysBlood ? " that " : ", in blood that ") + look;
+            return label + (saysBlood ? ", " : ", in blood, ") + look;
+        }
+
+        /// <summary>0.3.6: is this look a verb phrase ("seems to be fading"), not an adjective ("fresh and dark")?</summary>
+        public static bool LureLookIsVerb(string look) { return look != null && look.StartsWith("seems "); }
+
+        /// <summary>0.3.6: the letter's sentence on the blood: "The blood is fresh and dark." or "The blood seems to be fading rapidly."
+        /// (it read "The blood is seems to be fading" after rain).</summary>
+        public static string LureBloodSentence(string look) { return "The blood " + (LureLookIsVerb(look) ? "" : "is ") + look + "."; }
+
+        /// <summary>0.3.4 (N3): the wall's own card: a mark's story, one full stop, then its beauty. A story that already ends a sentence
+        /// (a lure's scrub warning) is not given a second stop.</summary>
+        public static string WallPaneLine(string story, string beautyPart)
+        {
+            story = (story ?? "").TrimEnd();
+            while (story.EndsWith(".")) story = story.Substring(0, story.Length - 1);
+            return story + ". " + beautyPart;
+        }
+
+        /// <summary>0.3.4 (N4): a colonist's last hurt counts as this band's for the whose-blood line only if it came within this long
+        /// before the death. A wound weeks old does not name a band for a later death of illness.</summary>
+        public const int LureHurtWindowTicks = 60000;
+        public static bool HurtCountsForDeath(int hurtTick, int deathTick)
+        {
+            int d = deathTick - hurtTick;
+            return d >= 0 && d <= LureHurtWindowTicks;
+        }
+
+        // ──────────── 0.3.5: the owner's fix pass on review 034 ────────────
+
+        /// <summary>0.3.5 (F1): which of the marks a cross-out order's drawing would lie on it strikes (index, -1 with none): a lure first (the
+        /// claim the player sees and means), then the nearest to the order cell, then the widest. A cross-out order never paints over a mark.</summary>
+        public static int CrossOutStrikes(IList<int> offsets, IList<float> widths, IList<bool> lures) { return CrossOutStrikes(offsets, widths, lures, null); }
+
+        /// <summary>0.3.9 (code lead 3 of review 038): a mark already crossed out is struck only if nothing else lies under the cross-out:
+        /// an uncrossed mark first, then as before. So "already crossed out" is said only when every mark the order touches is.</summary>
+        public static int CrossOutStrikes(IList<int> offsets, IList<float> widths, IList<bool> lures, IList<bool> crossed)
+        {
+            int best = -1;
+            for (int i = 0; i < offsets.Count; i++)
+            {
+                if (best < 0) { best = i; continue; }
+                if (crossed != null && crossed[i] != crossed[best]) { if (!crossed[i]) best = i; continue; }
+                if (lures[i] != lures[best]) { if (lures[i]) best = i; continue; }
+                if (offsets[i] != offsets[best]) { if (offsets[i] < offsets[best]) best = i; continue; }
+                if (widths[i] > widths[best]) best = i;
+            }
+            return best;
+        }
+
+        /// <summary>0.3.5 (F2): a lure the band owes (its roll said yes at the turn, but no raider stood within reach of a colony wall) stays owed
+        /// while its lord still has raiders on the map, at most this long; the first raider to pass within reach of a wall sprays it.</summary>
+        public const int LureOwedTicks = 30000;
+        public static bool LureStillOwed(bool luresOn, bool lordOnMap, int ticksSinceTurn, int lureStandingOfFaction)
+        {
+            return luresOn && lordOnMap && ticksSinceTurn >= 0 && ticksSinceTurn <= LureOwedTicks && lureStandingOfFaction <= 0;
+        }
+
+        /// <summary>0.3.5 (owner, question 7: "Always come to the lure"): a raid a lure's own daily call brought makes for that lure, with no
+        /// second roll, if the lure still stands (crossed out or not: crossing out never stops it) and the raid comes within its window.</summary>
+        public const int LureCallWindowTicks = 2 * 60000 + 6 * 2500;
+        public static bool CalledRaidMakesForLure(bool luresOn, bool lureStands, bool sameFaction, int ticksSinceCall)
+        {
+            return luresOn && lureStands && sameFaction && ticksSinceCall >= 0 && ticksSinceCall <= LureCallWindowTicks;
+        }
+
+        /// <summary>0.3.5 (owner, question 8: "15 under the old level"): the remembered insult holds goodwill MemoryColdDrop under where it stood
+        /// before the insult was read, so the one-time charge and the ceiling together sting by that much, not twice. A memory from before
+        /// 0.3.5 (no level kept: NoLevelKept) is measured from the level now.</summary>
+        public const int NoLevelKept = -9999;
+
+        /// <summary>0.3.7 (review 036 R1, bar 6: "it eases when the insult goes"): an insult the faction remembers takes nothing from the
+        /// base goodwill at the read; the whole sting is the ceiling, which eases off when the insult goes, so the number in the Factions
+        /// tab comes back. With memory off (or a faction that cannot remember) the read charges once, as in 0.1.0.</summary>
+        public static int ReadChargeOf(bool remembered, int delta) { return remembered && delta < 0 ? 0 : delta; }
+
+        /// <summary>0.3.7: a memory made by 0.3.5 or 0.3.6 took its one-time charge off the base as well. What to give back to the base, once,
+        /// so that memory too eases in view: what the base lost since the read, at most the cold drop, nothing for a base that did not fall.</summary>
+        public static int OldMemoryRefund(int levelBefore, int baseNow)
+        {
+            if (levelBefore == NoLevelKept) return 0;
+            int lost = levelBefore - baseNow;
+            return lost <= 0 ? 0 : (lost > MemoryColdDrop ? MemoryColdDrop : lost);
+        }
+        /// <summary>0.3.9 (review 038 Q1): the level the ceiling is measured from is the level before the insult, or the base now if that
+        /// has risen above it since. Goodwill earned while the insult stands shows (always held the drop under what they would feel
+        /// without it), so what is held is never more than the drop and the number cannot jump when the memory ends or is switched off.
+        /// A base that fell since is not held a second time: the ceiling stays the drop under the level before (question 8).</summary>
+        public static int MemoryCeilingFrom(int levelBefore, int levelNow) { return levelBefore == NoLevelKept || levelNow > levelBefore ? levelNow : levelBefore; }
+
+        // ──────────── 0.3.8: the steward's fix pass on review 037 ────────────
+
+        /// <summary>0.3.8 (review 037 N1): what the remembered insult really holds off this faction's goodwill now: the base less the
+        /// ceiling. Less than the drop for a faction near hostility (the ceiling never goes under -70), nothing at or under -70.</summary>
+        public static int MemoryHeldNow(int levelBefore, int baseNow, int drop)
+        {
+            if (drop <= 0) return 0;
+            int held = baseNow - MemoryMaxGoodwill(MemoryCeilingFrom(levelBefore, baseNow), drop);
+            return held < 0 ? 0 : held;
+        }
+
+        /// <summary>0.3.8 (N1): the "An insult remembered" letter, written from the amount really held.</summary>
+        public static string MemoryLetterText(string faction, int held)
+        {
+            string head = faction + " will remember the insult painted on these walls. ";
+            if (held <= 0)
+                return head + "They are already too cold for this to cost more: it takes nothing off their goodwill now. An insult alone will not turn them hostile. While the mark stands, their goodwill cannot rise (the Factions tab says why). Once the paint is cleaned off, struck through, or lost to the weather, they will let the slight go over "
+                    + MemoryEaseDays + " days.";
+            return head + "While it stands, they will keep their distance. Their standing is held " + held + " lower, as recorded in the Factions tab"
+                + (held < MemoryColdDrop ? ". They go no colder, for an insult alone never turns a faction hostile" : "")
+                + ". Once the insult is scrubbed, crossed out or weathered away, their goodwill returns over " + MemoryEaseDays + " days.";
+        }
+
+        /// <summary>0.3.8 (N1): the message when the last insult to a remembering faction goes. No comeback is promised when nothing was held.</summary>
+        public static string MemoryEaseText(string faction, int held)
+        {
+            string head = "The insult to " + faction + " is off our walls. ";
+            return held > 0
+                ? head + "Their coldness will ease over the next " + MemoryEaseDays + " days: watch their goodwill come back."
+                : head + "It was holding nothing off their goodwill; they let it go over the next " + MemoryEaseDays + " days.";
+        }
+
+        /// <summary>0.3.8 (N5): "Factions remember insults" switched off while an insult stands remembered: the setting's promise is "a
+        /// visit costs goodwill once". A 0.3.7 memory charged nothing at its read, so what it holds is charged to the base once (never more
+        /// than the cold drop); a memory whose read was charged already (0.3.6 or before), or whose insult is gone, is let go free.</summary>
+        public static int MemoryOffCharge(bool noBaseCharge, bool insultStands, int heldNow)
+        {
+            if (!noBaseCharge || !insultStands || heldNow <= 0) return 0;
+            return heldNow > MemoryColdDrop ? MemoryColdDrop : heldNow;
+        }
+
+        /// <summary>0.3.8 (N5): the old memory's charge is given back only while the feature is on (off, the 0.1.0 rule stands: it cost once).</summary>
+        public static bool OldRefundDue(bool on, bool noBaseCharge) { return on && !noBaseCharge; }
+
+        public static string MemoryOffText(string faction, int charge)
+        {
+            return "Factions no longer remember insults (Mod Settings). The insult to " + faction + " still stands, so the " + charge
+                + " goodwill it was holding is taken once, for good.";
+        }
+
+        /// <summary>0.3.8 (N4): a cross-out order struck a mark that is not centred on the order's cell. It went "beside the order" only if
+        /// the order's cell lies outside that mark's span on the wall; a wide mark centred on a neighbour covers the order's cell.</summary>
+        public static bool CrossOutWentBeside(int cellsApart, float struckWidth)
+        {
+            return Math.Abs(cellsApart) > struckWidth / 2f;
+        }
+
+        /// <summary>0.3.8 (N3, N4, lead 6): what the player is told when a cross-out order is done; null for nothing (the mark under the
+        /// order was struck, as ordered).</summary>
+        public static string CrossOutOrderText(string who, bool alreadyCrossed, bool beside, bool lure)
+        {
+            if (alreadyCrossed) return who + " found the mark at the cross-out order already crossed out: the order was dropped.";
+            if (!beside) return null;
+            return lure
+                ? who + " crossed out the raiders' mark beside the order. Crossed out, it still draws them: scrub it or paint over it to end it."
+                : who + " crossed out the mark beside the order: a cross-out goes on the mark it touches.";
+        }
+        public const string AlreadyCrossedRefusal = "The mark here is already crossed out.";
+
+        /// <summary>0.3.8 (own check: fix037 R5 failed on a map whose nearest edge stretch could not reach the colony): the edge cell a lured
+        /// raid arrives by is the nearest that can walk to the colony. Before, only the 40 nearest were asked, and those are one unbroken
+        /// stretch of one edge: a cut-off pocket that long and the lure drew nothing, silently. Now a cell whose group (its region) has
+        /// already failed is passed over without asking, so the asks reach along the whole edge. -1 with none, or after maxAsks asks.</summary>
+        public const int LureEdgeAsks = 120;
+        public static int NearestReachable(IList<long> distSq, IList<int> ties, IList<int> groups, Func<int, bool> reaches, int maxAsks)
+        {
+            var order = new List<int>(distSq.Count);
+            for (int i = 0; i < distSq.Count; i++) order.Add(i);
+            order.Sort((x, y) => distSq[x] != distSq[y] ? distSq[x].CompareTo(distSq[y]) : (ties[x] != ties[y] ? ties[x].CompareTo(ties[y]) : x.CompareTo(y)));
+            var failed = new HashSet<int>();
+            int asks = 0;
+            foreach (int i in order)
+            {
+                int g = groups[i];
+                if (g >= 0 && failed.Contains(g)) continue;
+                if (asks++ >= maxAsks) break;
+                if (reaches(i)) return i;
+                if (g >= 0) failed.Add(g);
+            }
+            return -1;
+        }
+}
 }

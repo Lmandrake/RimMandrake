@@ -21,7 +21,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>RimMandrakeGraffiti</AssemblyName>
     <RootNamespace>RimMandrake.Graffiti</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.3.10</Version>
 
     <OutputPath>..\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -59,6 +59,9 @@
     <Compile Include="StatPart_GraffitiCraft.cs" />
     <Compile Include="RM_GraffitiStage.cs" />
     <Compile Include="WallLossPatch.cs" />
+    <Compile Include="MarkKeepPatches.cs" />
+    <Compile Include="RM_GraffitiFixProof.cs" />
+    <Compile Include="RM_GraffitiFix022Proof.cs" />
     <Compile Include="WallInspectPatch.cs" />
     <Compile Include="ThoughtDescriptionPatch.cs" />
     <Compile Include="GraffitiSocial.cs" />
@@ -81,6 +84,13 @@
     <Compile Include="WorkGiver_PaintGraffitiDesignated.cs" />
     <Compile Include="WorkGiver_ScrubGraffitiDesignated.cs" />
     <Compile Include="RM_GraffitiMod.cs" />
+    <Compile Include="RM_GraffitiDream.cs" />
+    <Compile Include="RM_GraffitiV020Proof.cs" />
+    <Compile Include="RM_GraffitiLureProof.cs" />
+    <Compile Include="RM_Graffiti036Proof.cs" />
+    <Compile Include="RM_Graffiti037Proof.cs" />
+    <Compile Include="RM_Graffiti038Proof.cs" />
+    <Compile Include="RM_Graffiti039Proof.cs" />
     <Compile Include="RM_GraffitiProof.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitCore.cs" Link="Shared\SettingsKitCore.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitDrawer.cs" Link="Shared\SettingsKitDrawer.cs" />

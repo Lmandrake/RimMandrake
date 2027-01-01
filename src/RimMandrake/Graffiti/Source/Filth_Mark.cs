@@ -68,6 +68,59 @@ namespace RimMandrake.Graffiti
         public bool permanent;
         internal int weatherStep;
 
+        // Run 2: painted in luminous pigment (the player's luminous order, a colonist's trained hand). It is permanent, much more
+        // beautiful (RM_GraffitiKernel.LuminousBeauty) and LuminousDraw glows and glints it. Never true of a mark the colony didn't make.
+        public bool luminous;
+
+        // 0.2.3 (review C5): the tick its wall came down for a rebuild in place (a blueprint or frame of a paintable wall on the cell); -1 not held.
+        // The mark waits RM_GraffitiKernel.RebuildGraceTicks for the new wall (MapComponent_GraffitiSocial.Weather settles it by HeldMarkFate).
+        public int heldTick = -1;
+        public IntVec3 WallCell => Position + new Rot4(wallSide).FacingCell;
+
+        /// <summary>Luminous and counted as such: the pigment is on the wall and the switch is on.</summary>
+        public bool Luminous => luminous && RM_GraffitiSettings.luminousEnabled;
+
+        // What LuminousDraw needs, gathered when the mark is printed (plain data: Print may run off the main thread).
+        internal List<Vector3> glints;
+        internal List<Vector3> glowVerts;
+        internal List<Vector2> glowUVs;
+        internal List<int> glowTris;
+        internal Texture2D glowTex;
+        internal Color glowColor = Color.white;
+        internal Mesh glowMesh;
+
+        /// <summary>On the main thread: the mark's own shape as a mesh, for the glow drawn over it.</summary>
+        internal void BuildGlowMesh()
+        {
+            if (glowVerts == null || glowVerts.Count < 3) return;
+            List<Vector3> verts = glowVerts;
+            List<Vector2> uvs = glowUVs;
+            List<int> tris = glowTris;
+            if (verts == null || uvs == null || tris == null || uvs.Count != verts.Count) return;
+            Mesh mesh = new Mesh { name = "RM_Graffiti_Glow" };
+            mesh.SetVertices(verts);
+            mesh.SetUVs(0, uvs);
+            mesh.SetTriangles(tris, 0);
+            mesh.RecalculateBounds();
+            glowMesh = mesh;
+        }
+
+        /// <summary>A looks switch changed: everything built from the old look is built again at the next print.</summary>
+        internal void LooksChanged()
+        {
+            sigilMatsBuilt = false;
+            glowMesh = null;
+        }
+
+        /// <summary>How many of this def's pictures 0.1.0 shipped (ModExtension_Graffiti.secondLooksFrom), 0 when all are.</summary>
+        private int OriginalLooks => def.GetModExtension<ModExtension_Graffiti>()?.secondLooksFrom ?? 0;
+
+        /// <summary>The picture this mark shows now, of `pictures`: its own, or an original with second looks off.</summary>
+        private int LookShown(int pictures)
+        {
+            return RM_GraffitiKernel.LookShown(variant, pictures, OriginalLooks, RM_GraffitiSettings.secondLooksEnabled);
+        }
+
         // A reply in paint, painted over the mark it answers: the last word. Whoever it's about may scrub it, cross it out or have it out
         // with the painter, but not paint back (live pass 13: Karen and Lark painted a mockery over each other's every four hours, seven
         // messages in seven hours, and nothing ever ended it).
@@ -104,6 +157,12 @@ namespace RimMandrake.Graffiti
                 wallSide = ReadWallSide(Position, map);
             }
             base.SpawnSetup(map, respawningAfterLoad);
+            // A raider's (or any stranger's) mark is never luminous or permanent, whatever a save or another mod says.
+            if (luminous && makerFaction != null && makerFaction != Faction.OfPlayerSilentFail)
+            {
+                luminous = false;
+                permanent = false;
+            }
             weatherStep = WeatherStepNow(out _);
             if (placedTick < 0 && !respawningAfterLoad)
             {
@@ -112,6 +171,33 @@ namespace RimMandrake.Graffiti
             // Materials wait for Print: this can run on the loading thread, and painting an icon needs the main one.
             sigilMatsBuilt = false;
             MapComponent_GraffitiSocial.For(map)?.marks.Add(this);
+        }
+
+        /// <summary>Proof read-outs (this process): marks a lifting gravship carried, kept on landing, and lost on landing.</summary>
+        public static int ShipCarried, ShipLandedKept, ShipLandedLost;
+
+        /// <summary>0.3.6: a gravship has set this mark down with its wall, maybe turned. The mark looks at its wall again: still on a front
+        /// face in view, it stays (with the side as it is now); on a face turned edge-on or away from view, the paint can no longer be seen
+        /// and the mark goes quietly, as every other rule here keeps paint only where it shows.</summary>
+        public override void PostSwapMap()
+        {
+            base.PostSwapMap();
+            if (!Spawned) return;
+            int side = ReadWallSide(Position, Map);
+            if (!GraffitiJobUtility.OnFace(Position, Map))
+            {
+                ShipLandedLost++;
+                GraffitiSocial.Trace(def.defName.Replace("RM_Graffiti_", "") + "@" + Position + " no longer on a face in view after the landing (side " + side + "): gone");
+                SkipCleanNotice();
+                Destroy();
+                return;
+            }
+            ShipLandedKept++;
+            if (side != wallSide)
+            {
+                wallSide = side;
+                Map.mapDrawer.MapMeshDirty(Position, MapMeshFlagDefOf.Things, regenAdjacentCells: true, regenAdjacentSections: true);
+            }
         }
 
         public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
@@ -159,7 +245,7 @@ namespace RimMandrake.Graffiti
                 if (ext.meaning == RM_Meaning.Tribute && subject != null && subject.Dead) return RM_Meaning.Memorial;
                 if (ext.meaning != RM_Meaning.None) return ext.meaning;
                 if (ext.sigilTierA || !ext.requiresAnyMeme.NullOrEmpty()) return RM_Meaning.Devotion;
-                if (ext.category == GraffitiCategory.Mural) return RM_Meaning.Beauty;
+                if (ext.category == GraffitiCategory.Mural) return RM_GraffitiKernel.MuralMeaning(hasCraft, craft);
                 if (ext.category == GraffitiCategory.Jest && ext.form != GraffitiForm.Scrawl) return RM_Meaning.Jest;
                 return RM_Meaning.None;
             }
@@ -191,18 +277,75 @@ namespace RimMandrake.Graffiti
         internal int WeatherStepNow(out float fade)
         {
             fade = 0f;
-            if (permanent || placedTick == -1 || !Spawned) return 0;     // -1 is no date; a proof may date a mark back before the game began
+            if (placedTick == -1 || !Spawned) return 0;     // -1 is no date; a proof may date a mark back before the game began
+            bool permanentNow = RM_GraffitiKernel.PermanentNow(permanent, luminous, RM_GraffitiSettings.luminousEnabled);
             ModExtension_Graffiti ext = def.GetModExtension<ModExtension_Graffiti>();
             float life = RM_GraffitiKernel.WeatherDays(ext?.form ?? GraffitiForm.Scrawl, hasCraft ? craft : RM_GraffitiKernel.Normal, !Map.roofGrid.Roofed(Position), thingIDNumber);
-            fade = RM_GraffitiKernel.WeatherFade((Find.TickManager.TicksGame - placedTick) / (float)GenDate.TicksPerDay, life);
+            // Fix pass A-F26: wear is gathered step by step at the rate of the roof over it then (indoor or outdoor life), not the whole age
+            // against the roof of this moment: an indoor mark past half its indoor life was "dead" by the outdoor count the moment its roof
+            // came off, and roofing a nearly gone outdoor mark drew it fresh again. A mark dated anew (painted, repainted, dated by a proof)
+            // starts its wear from its age.
+            // 0.2.4 (F3): the wear is kept while the mark is permanent too (it holds), so a luminous mark whose switch goes off weathers from
+            // that moment, not all at once for its whole age (live: a weeks-old luminous mark was gone within a day of the switch going off).
+            int now = Find.TickManager.TicksGame;
+            // 0.3.0: a raider's lure is blood, not paint. While lures are on, its own clock (BloodNow) is its weathering: fresh, it is drawn
+            // fresh; gone, it is gone. With lures off it weathers as the paint mark it then is.
+            if (RM_GraffitiKernel.LureShown(RM_GraffitiSettings.raiderLuresEnabled, RaiderLure.IsLure(this)))
+            {
+                float b = BloodNow();
+                fade = 1f - b;
+                return RM_GraffitiKernel.LureStep(b);     // 0.3.1 (R2): drawn by the same grades its words use
+            }
+            bloodTick = -1;
+            bool reckoned = wear >= 0f && wearBase == placedTick && wearTick >= 0 && wearTick <= now;
+            wear = RM_GraffitiKernel.WearNow(permanentNow, permanent, wear, reckoned, (now - placedTick) / (float)GenDate.TicksPerDay,
+                reckoned ? (now - wearTick) / (float)GenDate.TicksPerDay : 0f, life);
+            wearBase = placedTick;
+            wearTick = now;
+            if (permanentNow) return 0;
+            fade = RM_GraffitiKernel.WeatherFade(wear * life, life);
             return RM_GraffitiKernel.WeatherStep(fade);
         }
 
+        // 0.3.0: a lure's blood, 1 fresh to 0 gone (-1 until first seen); the tick it was last reckoned at (-1: start the clock now); the last
+        // tick rain washed it (for "fading rapidly").
+        internal float blood = -1f;
+        internal int bloodTick = -1;
+        internal int washedTick = -1;
+        internal int calledTick = -1;     // 0.3.0: the last tick this lure brought its band (a lured raid, or its own call)
+
+        /// <summary>0.3.0: the blood left on this lure now, gathered since the last look at the rate of the weather over it now
+        /// (RM_GraffitiKernel.LureRainMult). The Weather pass looks every hour, so the rain of each hour counts for that hour.</summary>
+        internal float BloodNow()
+        {
+            int now = Find.TickManager.TicksGame;
+            // 0.3.1 (M4): a lure from before 0.3.0 (no blood saved) starts as old as it is, not fresh with a new pull
+            if (blood < 0f) { blood = placedTick >= 0 && placedTick < now ? RM_GraffitiKernel.LureBloodAfter(1f, (now - placedTick) / (float)GenDate.TicksPerDay, 1f) : 1f; bloodTick = now; }
+            if (bloodTick < 0 || bloodTick > now) bloodTick = now;
+            if (!Spawned || now == bloodTick) return blood;
+            float mult = RM_GraffitiKernel.LureRainMult(Map.weatherManager.RainRate, RaiderLure.HarshRain(Map), Map.roofGrid.Roofed(Position));
+            if (mult > 1f) washedTick = now;
+            blood = RM_GraffitiKernel.LureBloodAfter(blood, (now - bloodTick) / (float)GenDate.TicksPerDay, mult);
+            bloodTick = now;
+            return blood;
+        }
+
+        /// <summary>0.3.0: rain washed this lure lately.</summary>
+        internal bool WashedLately => washedTick >= 0 && Find.TickManager.TicksGame - washedTick < RM_GraffitiKernel.LureRapidTicks;
+
+        // A-F26: the share of its life this mark has worn through, gathered at each look (WeatherStepNow); -1 until first worked out.
+        private float wear = -1f;
+        private int wearTick = -1;
+        private int wearBase = int.MinValue;
+
         // The room counts a mark's beauty on the floor cell it was painted from (CellBeauty ignores whatever stands on a wall's own cell), and
         // under a roof it counts filth at 0.3. This undoes that for craft, so a masterwork is worth its table value indoors and out.
+        /// <summary>A raider's blood lure while lures are on (RM_GraffitiKernel.LureShown).</summary>
+        internal bool LureShown => RM_GraffitiKernel.LureShown(RM_GraffitiSettings.raiderLuresEnabled, RaiderLure.IsLure(this));
+
         public override float GetBeauty(bool outside)
         {
-            if (!hasCraft) return base.GetBeauty(outside);
+            if (!hasCraft && !LureShown) return base.GetBeauty(outside);
             float net = NetBeauty;
             return Spawned && Map.roofGrid.Roofed(Position) ? net / 0.3f : net;
         }
@@ -215,14 +358,16 @@ namespace RimMandrake.Graffiti
         {
             get
             {
-                float worn = 1f - 0.6f * Fade;
                 float net;
-                if (!hasCraft) net = this.GetStatValue(StatDefOf.Beauty) * worn;
+                // 0.3.2 (N2): blood is never beautiful, whoever smeared it: its ugliness goes by how fresh it is, not the raider's craft
+                if (LureShown) net = RM_GraffitiKernel.LureBeauty(RM_GraffitiKernel.LureStep(Spawned ? BloodNow() : blood));
+                else if (!hasCraft) net = RM_GraffitiKernel.WornBeauty(Luminous ? RM_GraffitiKernel.LuminousBeauty(this.GetStatValue(StatDefOf.Beauty)) : this.GetStatValue(StatDefOf.Beauty), Fade);
                 else
                 {
                     ModExtension_Graffiti ext = def.GetModExtension<ModExtension_Graffiti>();
                     float made = ext != null ? RM_GraffitiKernel.MarkBeauty(ext.form, craft) : RM_GraffitiKernel.CraftBeauty(craft);
-                    net = (defaced ? System.Math.Min(made, RM_GraffitiKernel.CraftBeauty(RM_GraffitiKernel.Poor)) : made) * worn;
+                    if (Luminous) made = RM_GraffitiKernel.LuminousBeauty(made);
+                    net = RM_GraffitiKernel.WornBeauty(defaced ? System.Math.Min(made, RM_GraffitiKernel.CraftBeauty(RM_GraffitiKernel.Poor)) : made, Fade);
                 }
                 return StatDefOf.Beauty.roundValue ? (float)Mathf.RoundToInt(net) : net;
             }
@@ -272,24 +417,52 @@ namespace RimMandrake.Graffiti
             if (Spawned) Map.mapDrawer.MapMeshDirty(Position, MapMeshFlagDefOf.Things);
         }
 
+        /// <summary>The maker's ideoligion by name, for a mark that is a faith's sign (a tier-A sigil or a meme's glyph); null otherwise
+        /// or when the game is played without ideoligions.</summary>
+        internal string FaithName
+        {
+            get
+            {
+                if (makerIdeo == null || !ModsConfig.IdeologyActive || makerIdeo.classicMode) return null;
+                ModExtension_Graffiti ext = def.GetModExtension<ModExtension_Graffiti>();
+                if (ext == null || !(ext.sigilTierA || ext.form == GraffitiForm.Sigil || !ext.requiresAnyMeme.NullOrEmpty())) return null;
+                return makerIdeo.name;
+            }
+        }
+
         /// <summary>The story of this mark, for whoever inspects its wall.</summary>
         internal string StoryLines()
         {
-            string line = def.LabelCap;
-            if (hasCraft) line += " (" + CraftLabel + ")";
-            if (weatherStep > 0) line += weatherStep >= 3 ? ", nearly weathered away" : ", fading";
+            bool lure = LureShown;
+            // 0.3.2 (M6): with lures switched off a lure is not called one (the 0.2.3 rule): it is a raiders' mark like any other
+            string line = !lure && RaiderLure.IsLure(this) ? "Raiders' mark" : def.LabelCap.ToString();
+            if (hasCraft && !lure) line += " (" + CraftLabel + ")";     // 0.3.2 (N2): a smear of blood has no craft to name
+            if (Luminous) line += ", in luminous pigment";
+            // 0.3.0: the blood is judged by eye (RM_GraffitiKernel.LureLookWords), never by a number
+            // 0.3.4 (N2): the label already says blood; the look follows it without a second "in blood"
+            if (lure) line = RM_GraffitiKernel.LureStoryHead(line, RM_GraffitiKernel.LureLookWords[RM_GraffitiKernel.LureLook(Spawned ? BloodNow() : blood, WashedLately)]);
+            else if (weatherStep > 0) line += weatherStep >= 3 ? ", nearly weathered away" : ", fading";
             if (maker != null) line += ", by " + maker.LabelShort;
             else if (makerFaction != null) line += ", by " + makerFaction.Name;
+            // 0.2.0: a sigil or a creed's glyph says whose faith it is (the gallery's sigils all read alike without it).
+            string faith = FaithName;
+            if (faith != null) line += ", sign of " + faith;
             if (subject != null || !subjectName.NullOrEmpty()) line += ", about " + SubjectName + (subject != null && subject.Dead && def != RMGraffitiDefOf.RM_Graffiti_Memorial ? " (dead since)" : "");
             if (targetFaction != null) line += ", insulting " + targetFaction.Name;
-            if (defaced) line += defacedBy != null ? ". Crossed out by " + defacedBy.LabelShort : ". Crossed out";
-            if (angered + amused + moved > 0)
+            if (defaced) line += (defacedBy != null ? ". Crossed out by " + defacedBy.LabelShort : ". Crossed out") + (lure ? ", but still a claim" : "");     // 0.3.1 (M3): once
+            if (!lure && angered + amused + moved > 0)     // 0.3.2 (N4): a blood lure's line carries no count
             {
                 var felt = new List<string>();
                 if (angered > 0) felt.Add(angered + " angered");
                 if (amused > 0) felt.Add(amused + " amused");
                 if (moved > 0) felt.Add(moved + " moved");
                 line += " (" + string.Join(", ", felt) + ")";
+            }
+            // 0.3.1 (M1): the cost of the scrub order is said where the player gives it, not only in a letter long gone
+            if (lure)
+            {
+                float b = Spawned ? BloodNow() : blood;
+                line += ". " + RM_GraffitiKernel.LureClaimWords(b) + " " + RM_GraffitiKernel.LureScrubWarning(b);     // 0.3.2 (N1): graded
             }
             return line;
         }
@@ -315,7 +488,16 @@ namespace RimMandrake.Graffiti
             Scribe_References.Look(ref makerIdeo, "rmMarkMakerIdeo");
             Scribe_References.Look(ref subject, "rmMarkSubject", saveDestroyedThings: true);
             Scribe_Values.Look(ref placedTick, "rmMarkPlacedTick", -1);
+            Scribe_Values.Look(ref heldTick, "rmMarkHeldTick", -1);
+            Scribe_Values.Look(ref wear, "rmMarkWear", -1f);
+            Scribe_Values.Look(ref wearTick, "rmMarkWearTick", -1);
+            Scribe_Values.Look(ref wearBase, "rmMarkWearBase", int.MinValue);
+            Scribe_Values.Look(ref blood, "rmMarkBlood", -1f);
+            Scribe_Values.Look(ref bloodTick, "rmMarkBloodTick", -1);
+            Scribe_Values.Look(ref washedTick, "rmMarkWashedTick", -1);
+            Scribe_Values.Look(ref calledTick, "rmMarkCalledTick", -1);
             Scribe_Values.Look(ref permanent, "rmMarkPermanent");
+            Scribe_Values.Look(ref luminous, "rmMarkLuminous");
             Scribe_Values.Look(ref lastWord, "rmMarkLastWord");
             Scribe_Values.Look(ref fit, "rmMarkFit", 1f);
             Scribe_Values.Look(ref wallSide, "rmMarkWallSide", RM_GraffitiKernel.NoWall);
@@ -360,7 +542,7 @@ namespace RimMandrake.Graffiti
         // The brush's own check, for every caller: paint goes only where a wall's front face is in view (GraffitiJobUtility.OnFace, the test
         // every cell finder and the designator use), never on a wall's hidden far side nor one seen edge-on, whatever changed since the cell
         // was chosen (RIMMANDRAKE_REFUSE_HIDDEN_FACE_PAINT_ORDER_OUTLIVED_ITS_WALL). `staged` is for the render stages that paint every face on purpose.
-        public static Filth_Mark MakeMark(IntVec3 cell, Map map, ThingDef markDef, Pawn maker, Pawn subject = null, Faction targetFaction = null, bool ordered = false, bool reply = false, float fit = 1f, bool staged = false)
+        public static Filth_Mark MakeMark(IntVec3 cell, Map map, ThingDef markDef, Pawn maker, Pawn subject = null, Faction targetFaction = null, bool ordered = false, bool reply = false, float fit = 1f, bool staged = false, bool luminous = false)
         {
             if (!staged && cell.IsValid && map != null && !GraffitiJobUtility.OnFace(cell, map))
             {
@@ -368,6 +550,7 @@ namespace RimMandrake.Graffiti
                 return null;
             }
             bool repaint = false;
+            Filth_Mark sameMark = null;
             // A mark that sends its own message carries the going-over in it: one act, one line.
             bool tells = subject != null || targetFaction != null;
             var over = new System.Collections.Generic.List<string>();
@@ -384,12 +567,10 @@ namespace RimMandrake.Graffiti
                     }
                     else if (t is Filth_Mark same && same.def == markDef)
                     {
-                        repaint = true;
-                        if (same.maker != null && same.maker != maker)
-                        {
-                            GraffitiSocial.Notify_WentOver(same, maker, tells, reply, same, ordered);    // the same drawing, repainted by this hand
-                            if (!over.Contains(same.maker.LabelShort)) over.Add(same.maker.LabelShort);
-                        }
+                        // Fix pass A-F25: the old maker hears of it once the paint is on (below), not before; and a drawing already five coats
+                        // thick is painted over fresh, as a rival is (the game refuses a sixth coat, and the order waited for good).
+                        if (same.CanBeThickened) { repaint = true; sameMark = same; }
+                        else rivals.Add(same);
                     }
                 }
                 // Going over reaches along the wall: whatever this mark's drawing will lie on top of, on either face of it.
@@ -408,15 +589,35 @@ namespace RimMandrake.Graffiti
             // GRAFFITI_V1_LIVE_PROOF_1 (GPT review): no propagation. Vanilla filth spills onto a neighbour when the cell will not
             // take it; a mark is painted on THIS wall cell or not at all, and a spill elsewhere would let the going-over below erase
             // the rival with nothing painted over it.
-            if (!FilthMaker.TryMakeFilth(cell, map, markDef, out Filth outFilth, 1, FilthSourceFlags.None, false) || outFilth == null
-                || outFilth.Position != cell)
+            // Fix pass A-F17: paint on a wall, not dirt on the floor in front of it. The game's filth rules (a straw mat takes dirt 1 time in 20,
+            // water and marsh take none) refused it, and the painter worked the full time for nothing. Only a cell nobody can stand on or one
+            // open to vacuum refuses it now.
+            if (cell.GetTerrain(map).exposesToVacuum || !cell.WalkableByAny(map))
             {
+                GraffitiSocial.Trace((maker?.LabelShort ?? "nobody") + " found no footing to paint at " + cell);
                 return null;
+            }
+            Filth outFilth;
+            if (sameMark != null && !sameMark.Destroyed)
+            {
+                sameMark.ThickenFilth();
+                outFilth = sameMark;
+            }
+            else
+            {
+                outFilth = (Filth)ThingMaker.MakeThing(markDef);
+                GenSpawn.Spawn(outFilth, cell, map);
+            }
+            if (sameMark != null && sameMark.maker != null && sameMark.maker != maker)
+            {
+                GraffitiSocial.Notify_WentOver(sameMark, maker, tells, reply, sameMark, ordered);    // the same drawing, repainted by this hand
+                if (!over.Contains(sameMark.maker.LabelShort)) over.Add(sameMark.maker.LabelShort);
             }
             foreach (Filth_Mark rival in rivals)
             {
                 if (rival.Destroyed) continue;
                 GraffitiSocial.Notify_WentOver(rival, maker, tells, reply, outFilth as Filth_Mark, ordered);
+                RaiderLure.PaintedOver(rival, maker, outFilth as Filth_Mark);     // 0.3.0: no trauma; the band may take it as a grudge
                 if (rival.maker != null && rival.maker != maker && !over.Contains(rival.maker.LabelShort)) over.Add(rival.maker.LabelShort);
                 rival.SkipCleanNotice();
                 rival.Destroy();
@@ -426,6 +627,9 @@ namespace RimMandrake.Graffiti
                 return null;
             }
             if (repaint) mark.MadeAfresh();
+            // Luminous only from a colonist's hand; a plain repaint of a luminous mark is plain paint again.
+            mark.luminous = luminous && maker != null && maker.Faction == Faction.OfPlayerSilentFail;
+            mark.permanent = mark.luminous;
             mark.fit = fit;
             mark.maker = maker;
             mark.makerFaction = maker?.Faction;
@@ -442,9 +646,10 @@ namespace RimMandrake.Graffiti
             mark.craft = mark.hasCraft ? (int)QualityUtility.GenerateQualityCreatedByPawn(maker, SkillDefOf.Artistic, ordered) : RM_GraffitiKernel.Normal;
             ModExtension_Graffiti form = markDef.GetModExtension<ModExtension_Graffiti>();
             if (form != null) mark.craft = System.Math.Min(mark.craft, RM_GraffitiKernel.CraftCeiling(form.form));
+            // Fix pass B-F3: the look and pigment first; the sigil's frame and colour are built from them (built before, ten fresh sigils were one copy).
+            mark.ChooseLook(cell, map);
             mark.sigilMatsBuilt = false;
             mark.RebuildSigilMats();
-            mark.ChooseLook(cell, map);
             map.mapDrawer.MapMeshDirty(cell, MapMeshFlagDefOf.Things);
             // The room's beauty and impressiveness were worked out when the mark spawned, before its craft was rolled.
             cell.GetRoom(map)?.Notify_ContainedThingSpawnedOrDespawned(mark);
@@ -473,6 +678,7 @@ namespace RimMandrake.Graffiti
                 }
             }
             int count = Graphic is Graphic_Random random ? random.SubGraphicsCount : 1;
+            count = RM_GraffitiKernel.LooksOffered(count, OriginalLooks, RM_GraffitiSettings.secondLooksEnabled);
             variant = RM_GraffitiKernel.PickFree(count, usedVariants, Rand.Value);
             // A pigment the wall would swallow is no choice at all: chalk on marble, soot on slate.
             Color wallColor = WallPlane.FaceColor(cell + new Rot4(wallSide == RM_GraffitiKernel.NoWall ? 0 : wallSide).FacingCell, map);
@@ -483,7 +689,9 @@ namespace RimMandrake.Graffiti
             pigment = RM_GraffitiKernel.PickFree(RM_GraffitiKernel.PigmentCount, usedPigments, Rand.Value);
             // A tag is its writer's: the same hand in the same colour, wherever they go, and one crew's raiders in one colour. So a wall shows
             // whose it is. A colour the wall would swallow falls through to the pick above.
-            bool tag = def.GetModExtension<ModExtension_Graffiti>()?.form == GraffitiForm.Tag;
+            // 0.2.4 (F9): only a signature tag (a Tag drawn in pigment); a mockery, tribute, memorial or cross-out is its own picture.
+            ModExtension_Graffiti handExt = def.GetModExtension<ModExtension_Graffiti>();
+            bool tag = handExt != null && RM_GraffitiKernel.HandSigned(handExt.form == GraffitiForm.Tag, handExt.pigmented);
             int who = maker != null && maker.Faction == Faction.OfPlayer ? maker.thingIDNumber : (makerFaction?.loadID ?? -1);
             if (tag && who >= 0)
             {
@@ -531,12 +739,95 @@ namespace RimMandrake.Graffiti
             return new Color(p.r, p.g, p.b);
         }
 
+        /// <summary>0.3.3 (F1): the beauty word, in blood's terms for a blood lure.</summary>
+        internal string BeautyWordNow(float beauty) { return LureShown ? RM_GraffitiKernel.LureBeautyWord(beauty) : RM_GraffitiKernel.BeautyWord(beauty); }
+
+        /// <summary>0.3.3 (F3): with lures switched off a lure is labelled a raiders' mark (title, hover, inspect pane).</summary>
+        public override string LabelNoCount => RM_GraffitiKernel.LureLabel(RM_GraffitiSettings.raiderLuresEnabled, RaiderLure.IsLure(this), base.LabelNoCount);
+
         public override string GetInspectString()
         {
             string baseText = base.GetInspectString();
-            float beauty = NetBeauty;
-            string line = StoryLines() + "\nBeauty " + beauty.ToString("+0;-0;0") + ": " + RM_GraffitiKernel.BeautyWord(beauty);
+            string line = PaneText();
             return string.IsNullOrEmpty(baseText) ? line : baseText + "\n" + line;
+        }
+
+        /// <summary>The mark by name, with whose hand it was when that is known: "Tally marks by Osk".</summary>
+        internal string NameAndMaker()
+        {
+            string name = LabelNoCount.CapitalizeFirst();
+            string by = maker != null ? maker.LabelShort : makerFaction?.Name;
+            return by.NullOrEmpty() ? name : "RM_Graffiti_NameBy".Translate(name, by).ToString();
+        }
+
+        /// <summary>From this weather step on (of 4) most of the mark is gone.</summary>
+        private const int MostlyGoneStep = 3;
+
+        private bool SubjectIsDead => subject != null && subject.Dead && def != RMGraffitiDefOf.RM_Graffiti_Memorial;
+
+        /// <summary>One thing about the mark, the one a person would notice first. The rest is on the card.</summary>
+        private string PaneText()
+        {
+            string name = NameAndMaker();
+            if (defaced)
+            {
+                string bare = LabelNoCount.CapitalizeFirst();
+                return defacedBy != null ? "RM_Graffiti_Pane_Mark_CrossedBy".Translate(bare, defacedBy.LabelShort) : "RM_Graffiti_Pane_Mark_Crossed".Translate(bare);
+            }
+            if (LureShown)
+            {
+                switch (RM_GraffitiKernel.LureLook(Spawned ? BloodNow() : blood, WashedLately))
+                {
+                    case 0: return "RM_Graffiti_Pane_Blood_Fresh".Translate();
+                    case 1: return "RM_Graffiti_Pane_Blood_Plain".Translate();
+                    case 2: return "RM_Graffiti_Pane_Blood_Fading".Translate();
+                    case 3: return "RM_Graffiti_Pane_Blood_Washed".Translate();
+                    default: return "RM_Graffiti_Pane_Blood_Stain".Translate();
+                }
+            }
+            if (weatherStep >= MostlyGoneStep) return "RM_Graffiti_Pane_Mark_Gone".Translate(LabelNoCount.CapitalizeFirst());
+            if (RaiderLure.IsLure(this)) return "RM_Graffiti_Pane_Blood_Off".Translate();
+            if (targetFaction != null) return "RM_Graffiti_Pane_Mark_Insult".Translate(name, targetFaction.Name);
+            if (SubjectIsDead) return "RM_Graffiti_Pane_Mark_Dead".Translate(name, SubjectName);
+            if (Luminous) return "RM_Graffiti_Pane_Mark_Glows".Translate(name);
+            if (weatherStep > 0) return "RM_Graffiti_Pane_Mark_Fading".Translate(name);
+            return "RM_Graffiti_Pane_Mark_Ordinary".Translate(name, BeautyWordNow(NetBeauty).CapitalizeFirst());
+        }
+
+        private static StatDrawEntry Row(string key, string value, string desc, int priority)
+        {
+            return new StatDrawEntry(StatCategoryDefOf.BasicsImportant, key.Translate(), value, desc, priority);
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            foreach (StatDrawEntry e in base.SpecialDisplayStats()) yield return e;
+            bool lure = LureShown;
+            if (lure)
+            {
+                float b = Spawned ? BloodNow() : blood;
+                string look = RM_GraffitiKernel.LureLookWords[RM_GraffitiKernel.LureLook(b, WashedLately)];
+                yield return Row("RM_Graffiti_Card_Claim_Label", makerFaction != null ? makerFaction.Name : "RM_Graffiti_Card_Claim_Unknown".Translate().ToString(), RM_GraffitiKernel.LureClaimWords(b), 4012);
+                yield return Row("RM_Graffiti_Card_Blood_Label", look, RM_GraffitiKernel.LureBloodSentence(look), 4011);
+                yield return Row("RM_Graffiti_Card_Scrub_Label", (b >= 0.2f ? "RM_Graffiti_Card_Scrub_All" : "RM_Graffiti_Card_Scrub_Soft").Translate(), RM_GraffitiKernel.LureScrubWarning(b), 4010);
+            }
+            else
+            {
+                string by = maker != null ? maker.LabelShort : makerFaction?.Name;
+                if (!by.NullOrEmpty()) yield return Row("RM_Graffiti_Card_Maker_Label", hasCraft ? "RM_Graffiti_Card_Maker_Value".Translate(by, CraftLabel).ToString() : by, "RM_Graffiti_Card_Maker_Desc".Translate(), 4012);
+                else if (hasCraft) yield return Row("RM_Graffiti_Card_Craft_Label", CraftLabel, "RM_Graffiti_Card_Maker_Desc".Translate(), 4012);
+            }
+            float beauty = NetBeauty;
+            yield return Row("RM_Graffiti_Card_Beauty_Label", "RM_Graffiti_Card_Beauty_Value".Translate(beauty.ToString("+0;-0;0"), BeautyWordNow(beauty)), "RM_Graffiti_Card_Beauty_Desc".Translate(), 4009);
+            if (subject != null || !subjectName.NullOrEmpty())
+                yield return Row("RM_Graffiti_Card_About_Label", SubjectIsDead ? "RM_Graffiti_Card_About_Dead".Translate(SubjectName).ToString() : SubjectName, "RM_Graffiti_Card_About_Desc".Translate(), 4008);
+            if (targetFaction != null) yield return Row("RM_Graffiti_Card_Insult_Label", targetFaction.Name, "RM_Graffiti_Card_Insult_Desc".Translate(), 4007);
+            string faith = FaithName;
+            if (faith != null) yield return Row("RM_Graffiti_Card_Faith_Label", faith, "RM_Graffiti_Card_Faith_Desc".Translate(), 4006);
+            if (Luminous) yield return Row("RM_Graffiti_Card_Paint_Label", "RM_Graffiti_Card_Paint_Luminous".Translate(), "RM_Graffiti_Card_Paint_Desc".Translate(), 4005);
+            if (!lure && weatherStep > 0) yield return Row("RM_Graffiti_Card_Wear_Label", (weatherStep >= MostlyGoneStep ? "RM_Graffiti_Card_Wear_Gone" : "RM_Graffiti_Card_Wear_Fading").Translate(), "RM_Graffiti_Card_Wear_Desc".Translate(), 4004);
+            if (defaced) yield return Row("RM_Graffiti_Card_Crossed_Label", defacedBy != null ? defacedBy.LabelShort : "RM_Graffiti_Card_Crossed_Unknown".Translate().ToString(), (lure ? "RM_Graffiti_Card_Crossed_Desc_Blood" : "RM_Graffiti_Card_Crossed_Desc").Translate(), 4003);
+            if (!lure && angered + amused + moved > 0) yield return Row("RM_Graffiti_Card_Felt_Label", "RM_Graffiti_Card_Felt_Value".Translate(angered, amused, moved), "RM_Graffiti_Card_Felt_Desc".Translate(), 4002);
         }
 
         /// <summary>Whose hand: a colonist's own, else their faction's (raiders of one band copy alike), else the mark's own.</summary>
@@ -636,7 +927,15 @@ namespace RimMandrake.Graffiti
                     int own = RM_GraffitiKernel.ContrastingPigment(pigment, sign.r, sign.g, sign.b, wall.r, wall.g, wall.b);
                     if (own >= 0) frame = PigmentOf(own);
                 }
-                cachedFrameMat = MaterialPool.MatFrom(ext.sigilFrameTexPath, ShaderDatabase.Mote, frame);
+                // Second look: the def's folder holds a second frame drawing (name_1 beside name_0), shown by the marks whose look it is.
+                string framePath = ext.sigilFrameTexPath;
+                int looks = Graphic is Graphic_Random frames ? frames.SubGraphicsCount : 1;
+                if (looks > 1 && framePath.EndsWith("_0"))
+                {
+                    string alt = framePath.Substring(0, framePath.Length - 1) + LookShown(looks);
+                    if (ContentFinder<Texture2D>.Get(alt, false) != null) framePath = alt;
+                }
+                cachedFrameMat = MaterialPool.MatFrom(framePath, ShaderDatabase.Mote, frame);
             }
             Texture2D icon = WallPlane.PaintedIcon(makerIdeo.Icon, Hand, Look) ?? makerIdeo.Icon;
             if (icon != null)
@@ -647,15 +946,29 @@ namespace RimMandrake.Graffiti
                 {
                     // A stencil run: one card, sprayed again and again along the wall as the can runs low. Each copy caught the paint its own
                     // way (a copy per hand of the card), and each is thinner than the last.
+                    // Fix pass A-F7: the run's second look is two cans, not one: every other copy in a second pigment that reads on this wall,
+                    // and the run stepping down the wall instead of up (StencilRunSecondLook). Before, look 0 and look 1 drew the same run.
                     cachedIconCopies = new Material[ext.sigilCopies];
+                    bool twoCans = StencilRunSecondLook;
+                    int other = twoCans ? RM_GraffitiKernel.ContrastingPigment(pigment + 1, sign.r, sign.g, sign.b, wall.r, wall.g, wall.b) : -1;
                     for (int k = 0; k < ext.sigilCopies; k++)
                     {
                         Texture2D copy = k == 0 ? icon : (WallPlane.PaintedIcon(makerIdeo.Icon, Hand + k, Look) ?? icon);
-                        Color thin = sign;
+                        Color thin = twoCans && other >= 0 && k % 2 == 1 ? Color.Lerp(PigmentOf(other), new Color(0.45f, 0.42f, 0.38f), 0.2f) : sign;
                         thin.a = 1f - 0.4f * k / (ext.sigilCopies - 1);
                         cachedIconCopies[k] = MaterialPool.MatFrom(new MaterialRequest(copy, ShaderDatabase.Mote, thin));
                     }
                 }
+            }
+        }
+
+        /// <summary>A stencil run (sigilCopies > 1) showing its second look.</summary>
+        private bool StencilRunSecondLook
+        {
+            get
+            {
+                int looks = Graphic is Graphic_Random gr ? gr.SubGraphicsCount : 1;
+                return looks > 1 && (def.GetModExtension<ModExtension_Graffiti>()?.sigilCopies ?? 0) > 1 && LookShown(looks) == 1;
             }
         }
 
@@ -669,7 +982,7 @@ namespace RimMandrake.Graffiti
         private Material ArtMat()
         {
             Graphic g = Graphic;
-            if (g is Graphic_Random random) g = variant >= 0 ? random.SubGraphicAtIndex(variant) : random.SubGraphicFor(this);
+            if (g is Graphic_Random random) g = variant >= 0 ? random.SubGraphicAtIndex(LookShown(random.SubGraphicsCount)) : random.SubGraphicFor(this);
             return g?.MatAt(Rot4.North, this);
         }
 
@@ -724,7 +1037,7 @@ namespace RimMandrake.Graffiti
                 Graphic g = Graphic;
                 if (g is Graphic_Random random)
                 {
-                    g = variant >= 0 ? random.SubGraphicAtIndex(variant) : random.SubGraphicFor(this);
+                    g = variant >= 0 ? random.SubGraphicAtIndex(LookShown(random.SubGraphicsCount)) : random.SubGraphicFor(this);
                 }
                 if (g == null) return;
                 Material mat = g.MatAt(Rot4.North, this);
@@ -743,7 +1056,17 @@ namespace RimMandrake.Graffiti
                     Texture2D run = WallPlane.Dripped(mat.mainTexture, runs, thingIDNumber);
                     if (run != null) mat = MaterialPool.MatFrom(new MaterialRequest(run, g.Shader, mat.color));
                 }
-                if (fade > 0f && mat.mainTexture != null)
+                bool bloodLure = RM_GraffitiKernel.LureShown(RM_GraffitiSettings.raiderLuresEnabled, RaiderLure.IsLure(this));
+                if (bloodLure && mat.mainTexture != null)
+                {
+                    // 0.3.1 (R1, R2): blood, not paint: the whole picture in blood red going to brown, thinning with its step as the words say
+                    // (fresh and dark ... barely visible), worn in patches as paint is.
+                    RM_Rgb ink = RM_GraffitiKernel.LureInk(weatherStep);
+                    Texture2D worn = weatherStep > 0 ? WallPlane.Weathered(mat.mainTexture, weatherStep, thingIDNumber) : null;
+                    mat = MaterialPool.MatFrom(new MaterialRequest(worn ?? (Texture2D)mat.mainTexture, g.Shader,
+                        new Color(ink.r, ink.g, ink.b, mat.color.a * RM_GraffitiKernel.LureAlpha(weatherStep))));
+                }
+                else if (fade > 0f && mat.mainTexture != null)
                 {
                     // Worn in patches, not thinned all over (WallPlane.Weathered): what's left is still paint.
                     // A pigment on a pale drawing chalks the way the drawing's own colours do in Weathered: paler in its hue, not thinner
@@ -766,20 +1089,49 @@ namespace RimMandrake.Graffiti
                         -slope, lift - 0.04f * smear, flip && cachedHeadMat == null, 0f, 0.0005f);
                 }
                 // A portrait can't flip with its frame: a mark about someone keeps their face the right way round.
-                WallPlane.Print(layer, this, mat, width, height, slide, slope, lift, flip && cachedHeadMat == null, through, 0.001f);
+                bool lum = Luminous;
+                glints = null; glowVerts = null; glowMesh = null; glowTex = null;
+                if (lum && mat.mainTexture is Texture2D lumTex)
+                {
+                    // Luminous pigment: a pale aura sprayed wider under the paint, less wall through it, and the shape kept for LuminousDraw.
+                    Material aura = MaterialPool.MatFrom(new MaterialRequest(lumTex, mat.shader, new Color(0.62f, 1f, 0.86f, 0.6f)) { renderQueue = mat.renderQueue - 2 });
+                    WallPlane.Print(layer, this, aura, width * 1.16f, height * 1.16f, slide, slope, lift, flip && cachedHeadMat == null, 0f, 0.0003f, WallPlane.CenterT(this, width, height, slope, lift));
+                    through = Mathf.Min(through, 0.1f);
+                    glowTex = lumTex;
+                    glowColor = mat.color;
+                    WallPlane.CaptureFor = this;
+                }
+                try { WallPlane.Print(layer, this, mat, width, height, slide, slope, lift, flip && cachedHeadMat == null, through, 0.001f); }
+                finally { WallPlane.CaptureFor = null; }
+                if (lum) GatherGlints(mat, width, height, slide, slope, lift, flip && cachedHeadMat == null);
                 if (smear > 0f && RM_GraffitiStage.smearOver)
                 {
                     WallPlane.Print(layer, this, mat, width * (1f + 0.12f * smear), height * (1f - 0.18f * smear), slide + 0.09f * smear * width,
                         -slope, lift - 0.04f * smear, flip && cachedHeadMat == null, Mathf.Clamp(through + 0.22f, 0.04f, 0.6f), 0.0015f);
                 }
-                if (!defaced && fade < 0.5f && !string.IsNullOrEmpty(g.path)) PrintSkill(layer, g, mat, look, width, height, slide, slope, lift, flip && cachedHeadMat == null);
-                PrintSignature(layer, ext, WallPlane.PaintColor(mat), width, height, slide, slope, lift, through, mat.renderQueue + 2);
+                if (!defaced && fade < 0.5f && !bloodLure && !string.IsNullOrEmpty(g.path)) PrintSkill(layer, g, mat, look, width, height, slide, slope, lift, flip && cachedHeadMat == null);
+                if (!bloodLure) PrintSignature(layer, ext, WallPlane.PaintColor(mat), width, height, slide, slope, lift, through, mat.renderQueue + 2);
                 PrintCrossOut(layer, width, height, slide, slope, lift);
                 return;
             }
+            // Fix pass A-F3: a luminous sigil glows as a luminous piece does: a pale aura under its frame (or its icon), that shape kept for
+            // LuminousDraw, and glints on it. Before, the sigil branch had none of it and a luminous sigil looked like plain paint.
+            glints = null; glowVerts = null; glowMesh = null; glowTex = null;
+            bool sigilLum = Luminous;
+            Material lead = cachedFrameMat ?? cachedIconMat ?? (cachedIconCopies != null && cachedIconCopies.Length > 0 ? cachedIconCopies[0] : null);
+            if (sigilLum && lead != null && lead.mainTexture is Texture2D sigilTex)
+            {
+                if (cachedFrameMat != null) through = Mathf.Min(through, 0.1f);
+                glowTex = sigilTex;
+                glowColor = lead.color;
+            }
             if (cachedFrameMat != null)
             {
-                WallPlane.Print(layer, this, cachedFrameMat, width, height, slide, slope, lift, flip, cachedIconMat == null ? through : 0f);
+                if (sigilLum && glowTex != null) LuminousAura(layer, cachedFrameMat, width, height, slide, slope, lift, flip, WallPlane.CenterT(this, width, height, slope, lift));
+                if (sigilLum && glowTex != null) WallPlane.CaptureFor = this;
+                try { WallPlane.Print(layer, this, cachedFrameMat, width, height, slide, slope, lift, flip, cachedIconMat == null ? through : 0f); }
+                finally { WallPlane.CaptureFor = null; }
+                if (sigilLum && glowTex != null) GatherGlints(cachedFrameMat, width, height, slide, slope, lift, flip);
             }
             if (cachedIconCopies != null)
             {
@@ -788,21 +1140,60 @@ namespace RimMandrake.Graffiti
                 float iconH = height * 0.6f, iconW = iconH * 0.8f;
                 float step = Mathf.Min(iconW * 0.92f, (width - iconW) / (n - 1));
                 float tc = WallPlane.CenterT(this, width, height, slope, lift);
-                float climb = (flip ? -1f : 1f) * 0.06f * height;
+                float climb = (flip ? -1f : 1f) * (StencilRunSecondLook ? -1f : 1f) * 0.06f * height;
                 for (int k = 0; k < n; k++)
                 {
                     float along = (k - (n - 1) / 2f) * step;
-                    WallPlane.Print(layer, this, cachedIconCopies[k], iconW, iconH, slide + along, slope * (1f + 0.5f * k), lift, false, through, 0.001f + 0.0002f * k, tc + (k - (n - 1) / 2f) * climb);
+                    float tk = tc + (k - (n - 1) / 2f) * climb;
+                    bool leadCopy = sigilLum && glowTex != null && cachedFrameMat == null && k == 0;
+                    if (sigilLum && glowTex != null) LuminousAura(layer, cachedIconCopies[k], iconW, iconH, slide + along, slope * (1f + 0.5f * k), lift, false, tk);
+                    if (leadCopy) WallPlane.CaptureFor = this;
+                    try { WallPlane.Print(layer, this, cachedIconCopies[k], iconW, iconH, slide + along, slope * (1f + 0.5f * k), lift, false, through, 0.001f + 0.0002f * k, tk); }
+                    finally { WallPlane.CaptureFor = null; }
+                    if (leadCopy) GatherGlints(cachedIconCopies[k], iconW, iconH, slide + along, slope * (1f + 0.5f * k), lift, false);
                 }
             }
             else if (cachedIconMat != null)
             {
                 // The icon's square in the wall's plane, centred in its frame. An icon may have text-like symmetry, so no flip.
                 float iconH = height * 0.78f;
-                WallPlane.Print(layer, this, cachedIconMat, iconH * 0.8f, iconH, slide, slope, lift, false, through, 0.001f, WallPlane.CenterT(this, width, height, slope, lift));
+                float tcI = WallPlane.CenterT(this, width, height, slope, lift);
+                bool leadIcon = sigilLum && glowTex != null && cachedFrameMat == null;
+                if (sigilLum && glowTex != null) LuminousAura(layer, cachedIconMat, iconH * 0.8f, iconH, slide, slope, lift, false, tcI);
+                if (leadIcon) WallPlane.CaptureFor = this;
+                try { WallPlane.Print(layer, this, cachedIconMat, iconH * 0.8f, iconH, slide, slope, lift, false, through, 0.001f, tcI); }
+                finally { WallPlane.CaptureFor = null; }
+                if (leadIcon) GatherGlints(cachedIconMat, iconH * 0.8f, iconH, slide, slope, lift, false);
             }
             PrintSignature(layer, ext, WallPlane.PaintColor(cachedFrameMat ?? cachedIconMat), width, height, slide, slope, lift, through, (cachedIconMat ?? cachedFrameMat).renderQueue + 2);
             PrintCrossOut(layer, width, height, slide, slope, lift);
+        }
+
+        /// <summary>The pale aura sprayed wider under a luminous shape (as under a luminous piece).</summary>
+        private void LuminousAura(SectionLayer layer, Material shape, float width, float height, float slide, float slope, float lift, bool flip, float centerT)
+        {
+            if (!(shape?.mainTexture is Texture2D tex)) return;
+            Material aura = MaterialPool.MatFrom(new MaterialRequest(tex, shape.shader, new Color(0.62f, 1f, 0.86f, 0.6f)) { renderQueue = shape.renderQueue - 2 });
+            WallPlane.Print(layer, this, aura, width * 1.16f, height * 1.16f, slide, slope, lift, flip, 0f, 0.0003f, centerT);
+        }
+
+        /// <summary>Where a luminous mark's glints sit, in the world: on the top edges of its paint (ShinePoints), or spread over it.</summary>
+        private void GatherGlints(Material paint, float width, float height, float slide, float slope, float lift, bool flip)
+        {
+            var found = new List<Vector3>();
+            float[] grid = WallPlane.AlphaGrid(paint.mainTexture, out int cols, out int rows);
+            List<float[]> points = grid != null ? RM_GraffitiKernel.ShinePoints(grid, cols, rows, 6, thingIDNumber) : new List<float[]>();
+            if (points.Count < 4)
+            {
+                // a drawing with no clean top edges still glints: a few fixed places across its middle
+                for (int k = points.Count; k < 5; k++) points.Add(new[] { 0.18f + 0.16f * k, 0.35f + 0.3f * ((thingIDNumber >> k) & 1) });
+            }
+            foreach (float[] p in points)
+            {
+                WallPlane.PointOn(this, width, height, slide, slope, lift, flip, p[0], p[1], out float s, out float t);
+                if (WallPlane.WorldOf(this, s, t, out Vector3 w)) found.Add(w);
+            }
+            glints = found;
         }
 
         /// <summary>A skilled hand's piece stands off the wall: its block shadow under the paint, down and along, in the paint's own darkest
@@ -853,7 +1244,7 @@ namespace RimMandrake.Graffiti
             int ink = RM_GraffitiKernel.ContrastingPigment(RM_GraffitiKernel.HandChoice(who, RM_GraffitiKernel.PigmentCount, 2), paint.r, paint.g, paint.b, wall.r, wall.g, wall.b);
             if (ink < 0) return;
             Material mat = MaterialPool.MatFrom(new MaterialRequest((Texture2D)hand.MatSingle.mainTexture, ShaderDatabase.Mote, PigmentOf(ink)) { renderQueue = queue });
-            float tw = Mathf.Min(width * 0.64f, 0.85f), th = tw * 0.62f;
+            float tw = RM_GraffitiKernel.SignatureWidth(width), th = tw * 0.62f;
             float tc = WallPlane.CenterT(this, width, height, slope, lift) - height * 0.26f;
             WallPlane.Print(layer, this, mat, tw, th, slide + width * 0.5f - tw * 0.48f, 0.1f - slope * 0.5f, lift, false, through, 0.002f, tc);
         }
@@ -873,8 +1264,9 @@ namespace RimMandrake.Graffiti
         }
 
         /// <summary>A wall is gone: every mark painted on it goes too.</summary>
-        internal static void Notify_WallGone(IntVec3 wall, Map map)
+        internal static void Notify_WallGone(IntVec3 wall, Map map, bool shipLifting = false)
         {
+            RimWorld.Planet.Gravship ship = shipLifting ? Current.Game?.Gravship : null;
             for (int i = 0; i < 4; i++)
             {
                 Rot4 side = new Rot4(i);
@@ -884,12 +1276,44 @@ namespace RimMandrake.Graffiti
                 {
                     if (t is Filth_Mark m && m.wallSide == i && !m.Destroyed)
                     {
+                        if (RM_GraffitiKernel.MarkFliesWithShip(ship != null, ship != null && ship.Things.Contains(m)))
+                        {
+                            GraffitiSocial.Trace(m.def.defName.Replace("RM_Graffiti_", "") + "@" + m.Position + " flies with its ship wall at " + wall);
+                            ShipCarried++;
+                            continue;
+                        }
+                        if (RebuildStands(wall, map))
+                        {
+                            m.heldTick = Find.TickManager.TicksGame;
+                            GraffitiSocial.Trace(m.def.defName.Replace("RM_Graffiti_", "") + "@" + m.Position + " held for the wall rebuilt at " + wall);
+                            continue;
+                        }
                         GraffitiSocial.Trace(m.def.defName.Replace("RM_Graffiti_", "") + "@" + m.Position + " went with its wall at " + wall);
                         m.SkipCleanNotice();
                         m.Destroy();
                     }
                 }
             }
+        }
+
+        /// <summary>0.2.3 (C5): a blueprint or frame of a paintable wall stands on this cell: the wall is being rebuilt in place.</summary>
+        internal static bool RebuildStands(IntVec3 wall, Map map)
+        {
+            if (!wall.InBounds(map)) return false;
+            foreach (Thing t in wall.GetThingList(map))
+            {
+                ThingDef built = (t as Blueprint_Build)?.def.entityDefToBuild as ThingDef ?? (t as Frame)?.def.entityDefToBuild as ThingDef;
+                if (built != null && GraffitiJobUtility.IsPaintableWall(built)) return true;
+            }
+            return false;
+        }
+
+        /// <summary>0.2.3 (C5): a paintable wall stands on this cell.</summary>
+        internal static bool WallStands(IntVec3 wall, Map map)
+        {
+            if (!wall.InBounds(map)) return false;
+            Building b = wall.GetEdifice(map);
+            return b != null && GraffitiJobUtility.IsPaintableWall(b.def);
         }
 
         /// <summary>Marks whose drawing overlaps a width centred on `wall`, a wall cell: looked for along the wall's line, on this one face.

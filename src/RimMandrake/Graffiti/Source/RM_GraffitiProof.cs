@@ -228,7 +228,10 @@ namespace RimMandrake.Graffiti
             int standing = raiders.Count(p => p.Spawned && !p.Downed);
             raidLord.GotoToil(exit);
             List<Filth_Mark> after = Marks(map).Where(m => m.placedTick >= raidTick && m.maker != null && raiders.Contains(m.maker)).ToList();
-            int eligible = after.Count(m => m.def.GetModExtension<ModExtension_Graffiti>()?.raidExitEligible ?? false);
+            // Fix pass 0.2.2 (review C-F5): since 0.2.0 an exit tag may be the band's lure (RaiderLure, not "eligible" by its def, on purpose); it
+            // is a right exit mark, so it counts here. Before, this probe failed about one run in three on a correct build.
+            int lures = after.Count(m => m.def == RMGraffitiDefOf.RM_Graffiti_RaiderLure);
+            int eligible = lures + after.Count(m => m.def.GetModExtension<ModExtension_Graffiti>()?.raidExitEligible ?? false);
             int onWall = after.Count(m => m.wallSide != RM_GraffitiKernel.NoWall);
             // exterior = outside the built room, unroofed, and in the SAME room as an open reference cell north of the wall (the map's
             // outdoors), so an unroofed courtyard of some other enclosed room near the site never counts
@@ -244,7 +247,7 @@ namespace RimMandrake.Graffiti
             int inside = raiders.Count(p => p.Spawned && !p.Downed && InInterior(p.Position));
             foreach (Pawn p in raiders) Retire(p);
             raiders.Clear();
-            return "EXIT mid " + mid + " | after " + after.Count + " | eligible " + eligible + " | onWall " + onWall
+            return "EXIT mid " + mid + " | after " + after.Count + " | eligible " + eligible + " | lures " + lures + " | onWall " + onWall
                 + " | exterior " + exterior + " | outsideOpen " + B(outdoors != null && outdoors.PsychologicallyOutdoors) + " | interiorClosed " + B(closed && roofedInterior == interiorCells) + " | inside " + inside
                 + " | standing " + standing + " | toil " + before + "->" + exit.GetType().Name;
         }
@@ -413,18 +416,35 @@ namespace RimMandrake.Graffiti
                 .Where(d => GraffitiPool.PainterMayPaint(d, colonist))
                 .OrderBy(d => d.defName).Take(3).ToList();
             if (chosen.Count < 3) return "REFUSED fewer than 3 designator marks this colonist may paint: " + chosen.Count;
+            // Fix pass 0.2.2 (review C, probe note): on a map crowded by earlier probes a paint order or a mark left just outside the site
+            // (the designator measures 6 cells either way) refused one of the three cells. Those are cleared from the site's face row first.
+            int cleared = 0;
+            CellRect near = new CellRect(origin.x - 7, origin.z - 1, W + 14, H + 2).ClipInsideMap(map);
+            foreach (IntVec3 c in near)
+            {
+                if (map.designationManager.DesignationAt(c, RMGraffitiDefOf.RM_PaintGraffitiHere) != null)
+                {
+                    map.designationManager.TryRemoveDesignation(c, RMGraffitiDefOf.RM_PaintGraffitiHere);
+                    MapComponent_GraffitiOrders.For(map)?.Clear(c);
+                    cleared++;
+                }
+                if (System.Math.Abs(c.z - Face(0).z) <= 1)
+                    foreach (Filth_Mark m in c.GetThingList(map).OfType<Filth_Mark>().ToList()) { m.Destroy(DestroyMode.Vanish); cleared++; }
+            }
             var designator = new Designator_PaintGraffitiMark();
             var field = AccessTools.Field(typeof(Designator_PaintGraffitiMark), "chosenMark");
             designated = new List<IntVec3>();
             designatedDefs = new List<ThingDef>();
             int accepted = 0;
+            var refusedWhy = new List<string>();
             // Six cells apart, so no two of the marks overlap; then a fourth order on the cell beside the first must be refused (the bar's
             // "exactly the marks ordered": side by side, the second would go over the first; visit 1, 2026-12-06, painted 1 of 3 at 15,16,17).
             for (int i = 0; i < chosen.Count; i++)
             {
                 IntVec3 c = Face(3 + 6 * i);
                 field.SetValue(designator, chosen[i]);
-                if (!designator.CanDesignateCell(c).Accepted) continue;
+                AcceptanceReport rep = designator.CanDesignateCell(c);
+                if (!rep.Accepted) { refusedWhy.Add(c.x + ":" + rep.Reason); continue; }
                 accepted++;
                 designator.DesignateSingleCell(c);
                 designated.Add(c);
@@ -443,7 +463,8 @@ namespace RimMandrake.Graffiti
                 if (colonist.jobs.TryTakeOrderedJob(job, JobTag.Misc, requestQueueing: ordered > 0)) ordered++;
             }
             return "DESIGNATED " + designated.Count + " | accepted " + accepted + " | ordered " + ordered
-                + " | marks " + string.Join(",", chosen.Select(d => d.defName));
+                + " | marks " + string.Join(",", chosen.Select(d => d.defName)) + " | cleared near " + cleared
+                + (refusedWhy.Count > 0 ? " | refused " + string.Join(" / ", refusedWhy) : "");
         }
 
         private static bool adjacentRefused;

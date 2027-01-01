@@ -12,7 +12,7 @@ Two halves:
   source  the stat a player inspects is Filth_Mark.NetBeauty (Verse, cannot be loaded offline), so a narrow source read: NetBeauty's
           crafted branch takes MarkBeauty of the mark's own form (a def with no Graffiti extension, which no shipped mark is, keeps the
           craft alone); the Beauty StatPart, the mark's
-          inspect line and the wall's inspect line all read NetBeauty, whole (`val = m.NetBeauty;`, not an expression around it).
+          one-click pane, the Beauty row of its information card and the mark's row on the wall's card all read NetBeauty, whole (`val = m.NetBeauty;`, not an expression around it).
           The form passed is the mark's own extension's, bare (`<ext>.form` with <ext> = def.GetModExtension<ModExtension_Graffiti>()):
           a conditional that hands a scrawl over as another form kept the old read green (blind challenge cycle 2,
           RIMMANDRAKE_TIGHTEN_GRAFFITI_UGLINESS_READ_SCRAWL_PASSED_AS_TAG). Four planted source mutants must each turn it red, every run.
@@ -72,7 +72,9 @@ def inspected_rule(sources):
     stat = [b for _, _, b in S.find_method(sources, "TransformValue")]
     if not any(re.search(r"\bval\s*=\s*m\.NetBeauty\s*;", b) for b in stat):
         fails.append("StatPart_GraffitiCraft.TransformValue does not set the Beauty stat to NetBeauty")
-    for name in ("GetInspectString", "Postfix"):
+    if not any(re.search(r"\bBeautyWordNow\(NetBeauty\)", b) for _, _, b in S.find_method(sources, "PaneText")):
+        fails.append("the mark's one-click pane (PaneText) has no beauty word of NetBeauty")
+    for name in ("SpecialDisplayStats", "CardStory"):
         hits = [b for _, _, b in S.find_method(sources, name) if "BeautyWord" in b]
         if not hits:
             fails.append("UNREAD: no %s that writes a Beauty line" % name)
@@ -91,6 +93,8 @@ SOURCE_MUTANTS = [
     ("a scrawl handed over as a tag", "Filth_Mark.cs", re.compile(r"RM_GraffitiKernel\.MarkBeauty\(ext\.form, craft\)"),
      "RM_GraffitiKernel.MarkBeauty(ext.form == GraffitiForm.Scrawl ? GraffitiForm.Tag : ext.form, craft)"),
     ("the stat keeps the def around NetBeauty", "StatPart_GraffitiCraft.cs", re.compile(r"val\s*=\s*m\.NetBeauty;"), "val = m.NetBeauty * 0f + val;"),
+    ("the card's Beauty row reads the def", "Filth_Mark.cs", re.compile(r"float beauty = NetBeauty;"), "float beauty = def.GetStatValueAbstract(StatDefOf.Beauty);"),
+    ("the wall's card reads the craft alone", "WallInspectPatch.cs", re.compile(r"float beauty = m\.NetBeauty;"), "float beauty = RM_GraffitiKernel.CraftBeauty(m.craft);"),
 ]
 
 

@@ -7,7 +7,8 @@ Two halves:
           outlives an open one for every GraffitiForm and craft; alpha (1 - fade) is 1 before 60% of a life and 0 at its end; the fade and
           its drawn step never come back. The family also runs its checks on six planted formula mutants and fails if any survives.
   source  the permanent-mark rule lives in Filth_Mark (Verse, cannot be loaded offline), so it is checked by a narrow source read:
-          WeatherStepNow returns step 0 with fade 0 for a permanent mark before any weather is worked out; every write of weatherStep
+          WeatherStepNow returns step 0 with fade 0 for a mark that is permanent now (RM_GraffitiKernel.PermanentNow: a luminous mark is
+          permanent while its switch is on) before any weather is worked out, a blood lure excepted (it is blood, with its own clock); every write of weatherStep
           comes from WeatherStepNow; the only weathering-away Destroy is gated on WeatherStepNow's fade. And the life WeatherStepNow asks
           the kernel for is the mark's own: WeatherDays' `outdoors` is `!Map.roofGrid.Roofed(Position)` (the kernel proves roofed outlasts
           open, but an inverted argument in the caller turned that round and stayed green: blind challenge cycle 2,
@@ -50,6 +51,15 @@ def permanent_rule(sources):
     if not out:
         return ["UNREAD: WeatherStepNow has no `out float` fade"]
     fv = out.group(1)
+    # a raider's lure is blood with its own clock (BloodNow): its branch, and only a branch behind LureShown(..., IsLure(this)), is set aside
+    lure = re.search(r"\bif\s*\(\s*RM_GraffitiKernel\.LureShown\(RM_GraffitiSettings\.raiderLuresEnabled, RaiderLure\.IsLure\(this\)\)\s*\)\s*\{", body)
+    if lure:
+        end = S._match(body, lure.end() - 1, "{", "}")
+        if end < 0:
+            return ["UNREAD: the lure branch of WeatherStepNow has no end"]
+        body = body[:lure.start()] + body[end + 1:]
+    now_is = re.search(r"\bbool\s+(\w+)\s*=\s*RM_GraffitiKernel\.PermanentNow\(permanent, luminous, RM_GraffitiSettings\.luminousEnabled\)\s*;", body)
+    permanent_terms = ("permanent", "this.permanent") + ((now_is.group(1),) if now_is else ())
     first_fade = re.search(r"\bRM_GraffitiKernel\.WeatherFade\s*\(|\b%s\s*=(?!=)(?!\s*0f\s*;)" % re.escape(fv), body)
     stop = first_fade.start() if first_fade else len(body)
     head = body[:stop]
@@ -61,10 +71,10 @@ def permanent_rule(sources):
         if close < 0:
             continue
         cond = head[m.end():close]
-        if re.match(r"\s*return\s+0\s*;", head[close + 1:]) and any(t in ("permanent", "this.permanent") for t in S.top_level_terms(cond, "||")):
+        if re.match(r"\s*return\s+0\s*;", head[close + 1:]) and any(t in permanent_terms for t in S.top_level_terms(cond, "||")):
             guarded = True
     if not guarded:
-        fails.append("WeatherStepNow has no `if (permanent || ...) return 0;` ahead of the weather: a permanent mark would fade")
+        fails.append("WeatherStepNow has no `if (<permanent now>) return 0;` ahead of the weather: a permanent mark would fade")
     # every write of weatherStep comes from WeatherStepNow (directly, or a local assigned from it in the same method)
     writes = 0
     for f, text in sorted(sources.items()):
@@ -112,8 +122,10 @@ def permanent_rule(sources):
 
 SOURCE_MUTANTS = [
     ("the computed step is overwritten", "GraffitiSocial.cs", "m.weatherStep = step;", "step = 1; m.weatherStep = step;"),
-    ("the guard forgets permanent", "Filth_Mark.cs", "if (permanent || placedTick == -1", "if (placedTick == -1"),
-    ("the guard inverted", "Filth_Mark.cs", "if (permanent || placedTick == -1", "if (!permanent && placedTick == -1"),
+    ("the guard forgets permanent", "Filth_Mark.cs", "if (permanentNow) return 0;", ""),
+    ("the guard inverted", "Filth_Mark.cs", "if (permanentNow) return 0;", "if (!permanentNow) return 0;"),
+    ("plain permanence forgotten beside the luminous switch", "Filth_Mark.cs", "PermanentNow(permanent, luminous,", "PermanentNow(luminous, luminous,"),
+    ("the blood clock of a lure taken by every mark", "Filth_Mark.cs", "if (RM_GraffitiKernel.LureShown(RM_GraffitiSettings.raiderLuresEnabled, RaiderLure.IsLure(this)))\n            {\n                float b", "if (RM_GraffitiSettings.raiderLuresEnabled)\n            {\n                float b"),
     ("a step written from age, not WeatherStepNow", "GraffitiSocial.cs", "m.weatherStep = step;", "m.weatherStep = 4;"),
     ("weathered away by age alone", "GraffitiSocial.cs", "if (fade >= 1f)", "if (Find.TickManager.TicksGame - m.placedTick > 3600000)"),
     ("the roof read the wrong way round", "Filth_Mark.cs", "!Map.roofGrid.Roofed(Position), thingIDNumber", "Map.roofGrid.Roofed(Position), thingIDNumber"),

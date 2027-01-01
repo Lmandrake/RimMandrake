@@ -154,6 +154,9 @@ namespace RimMandrake.Graffiti
             heldSince.Add(now);
         }
 
+        /// <summary>0.3.0: bands whose blood lure the colony painted over and took it as a grudge, by faction load id: the tick it ends.</summary>
+        internal Dictionary<int, int> answeredUntil = new Dictionary<int, int>();
+
         public MapComponent_GraffitiSocial(Map map) : base(map)
         {
         }
@@ -171,10 +174,25 @@ namespace RimMandrake.Graffiti
             foreach (Filth_Mark m in marks.ToList())
             {
                 if (!m.Spawned) continue;
+                if (m.heldTick >= 0)
+                {
+                    int fate = RM_GraffitiKernel.HeldMarkFate(Filth_Mark.WallStands(m.WallCell, map), Filth_Mark.RebuildStands(m.WallCell, map), Find.TickManager.TicksGame - m.heldTick);
+                    if (fate == RM_GraffitiKernel.HoldKeep) continue;
+                    if (fate == RM_GraffitiKernel.HoldLost)
+                    {
+                        GraffitiSocial.Trace(m.def.defName.Replace("RM_Graffiti_", "") + "@" + m.Position + " went: its wall was not rebuilt");
+                        m.SkipCleanNotice();
+                        m.Destroy();
+                        continue;
+                    }
+                    m.heldTick = -1;
+                    GraffitiSocial.Trace(m.def.defName.Replace("RM_Graffiti_", "") + "@" + m.Position + " back on its rebuilt wall");
+                }
                 int step = m.WeatherStepNow(out float fade);
                 if (fade >= 1f)
                 {
                     GraffitiSocial.Trace(m.def.defName.Replace("RM_Graffiti_", "") + "@" + m.Position + " by " + (m.maker?.LabelShort ?? "-") + " weathered away");
+                    if (RM_GraffitiKernel.LureShown(RM_GraffitiSettings.raiderLuresEnabled, RaiderLure.IsLure(m))) RaiderLure.BloodGone(m);
                     m.SkipCleanNotice();
                     m.Destroy();
                     continue;
@@ -190,6 +208,7 @@ namespace RimMandrake.Graffiti
         public override void MapComponentUpdate()
         {
             Filth_Mark.BuildOwedSigils();
+            LuminousDraw.Draw(map, marks);
         }
 
         public override void MapComponentTick()
@@ -200,6 +219,7 @@ namespace RimMandrake.Graffiti
                 MoveOffEdges();
             }
             if (map.IsHashIntervalTick(GenDate.TicksPerHour) && marks.Count > 0) Weather();
+            if (map.IsHashIntervalTick(GenDate.TicksPerDay) && marks.Count > 0) RaiderLure.DailyCall(map);     // 0.3.0
             if (!RM_GraffitiSettings.socialEnabled)
             {
                 // Off means off: what the walls made people feel, and what they meant to do about it, goes the moment the switch does.
@@ -243,6 +263,23 @@ namespace RimMandrake.Graffiti
         internal void AddGrudge(Pawn pawn, Filth_Mark mark, Pawn against, RM_Answer answer, Filth_Mark wentUnder = null)
         {
             if (answer == RM_Answer.None || pawn == null || !GraffitiSocial.Answers(pawn)) return;
+            // 0.2.4 (F6): nobody walks out to have it out with a hostile painter (live: a colonist went to "confront" a raider and fled on
+            // arrival); they scrub that raider's mark instead. (F7) A lure is never scrubbed on a grudge, only crossed out: scrubbing it is the
+            // player's order.
+            Filth_Mark their = mark ?? wentUnder;
+            bool standing = their != null && their.Spawned && !their.Destroyed;
+            // 0.3.1 (review 0.3.0): nobody answers a blood lure unasked. Crossing it out fools nobody and hid its fading; scrubbing it or
+            // painting over it is the player's order.
+            if (standing && RM_GraffitiKernel.LureKept(false, RM_GraffitiSettings.raiderLuresEnabled, RaiderLure.IsLure(their))) return;
+            RM_Answer was = answer;
+            answer = RM_GraffitiKernel.GrudgeAnswer(answer, against != null && against.HostileTo(pawn), standing,
+                standing && RM_GraffitiKernel.LureKept(false, RM_GraffitiSettings.raiderLuresEnabled, RaiderLure.IsLure(their)));
+            if (answer == RM_Answer.None) return;
+            if (was == RM_Answer.Confront && answer != RM_Answer.Confront && mark == null)
+            {
+                mark = their;
+                wentUnder = null;
+            }
             int now = Find.TickManager.TicksGame;
             lastAnswered.TryGetValue(pawn.thingIDNumber, out int last);
             if (last > 0 && now - last < RM_GraffitiKernel.AnswerCooldownTicks) return;
@@ -267,7 +304,7 @@ namespace RimMandrake.Graffiti
                 bool markGone = g.aboutMark && (g.mark == null || g.mark.Destroyed || !g.mark.Spawned);
                 bool dead = g.pawn == null || g.pawn.Dead || now > g.until || markGone
                     || ((g.answer == RM_Answer.Scrub || g.answer == RM_Answer.Deface) && (g.mark == null || g.mark.defaced))
-                    || ((g.answer == RM_Answer.Reply || g.answer == RM_Answer.Confront) && (g.against == null || g.against.Dead || !g.against.Spawned || g.against.Map != map));
+                    || ((g.answer == RM_Answer.Reply || g.answer == RM_Answer.Confront) && (g.against == null || RM_GraffitiKernel.GrudgePainterGone(false, g.against.Dead, g.against.Destroyed, g.against.Spawned, g.against.Map == map) || (!g.against.Spawned && g.against.MapHeld != map)));
                 if (dead)
                 {
                     grudges.RemoveAt(i);
@@ -329,11 +366,16 @@ namespace RimMandrake.Graffiti
         {
             base.ExposeData();
             Scribe_Collections.Look(ref grudges, "rmGrudges", LookMode.Deep);
+            // Fix pass A-F16: the one-time edge repair (for saves from before pass 17, which no released build made) is done once per map, not
+            // at every load: unsaved, it took a standing mark off a wall that had become a stub, or moved it, at each load. A save without
+            // the key counts as repaired.
+            Scribe_Values.Look(ref movedOffEdges, "rmMovedOffEdges", true);
             Scribe_Collections.Look(ref lastAnswered, "rmLastAnswered", LookMode.Value, LookMode.Value);
             Scribe_Values.Look(ref lastRaidMessage, "rmLastRaidMessage", -99999);
             Scribe_Collections.Look(ref visitStart, "rmVisitStart", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref visitLost, "rmVisitLost", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref visitGained, "rmVisitGained", LookMode.Value, LookMode.Value);
+            Scribe_Collections.Look(ref answeredUntil, "rmLureAnsweredUntil", LookMode.Value, LookMode.Value);
             if (Scribe.mode == LoadSaveMode.Saving) scrubbedHold.RemoveAll(kv => Find.TickManager.TicksGame - kv.Value >= ScrubHoldTicks);
             Scribe_Collections.Look(ref scrubbedHold, "rmScrubbedHold", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref heldStretches, "rmHeldStretches", LookMode.Value);
@@ -347,6 +389,7 @@ namespace RimMandrake.Graffiti
                 grudges = grudges ?? new List<RM_Grudge>();
                 lastAnswered = lastAnswered ?? new Dictionary<int, int>();
                 visitStart = visitStart ?? new Dictionary<int, int>();
+                answeredUntil = answeredUntil ?? new Dictionary<int, int>();
                 visitLost = visitLost ?? new Dictionary<int, int>();
                 visitGained = visitGained ?? new Dictionary<int, int>();
                 grudges.RemoveAll(g => g == null || g.pawn == null);
@@ -394,7 +437,22 @@ namespace RimMandrake.Graffiti
         {
             if ((mark.Position - viewer.Position).LengthHorizontalSquared > RM_GraffitiKernel.SightRadiusSq) return false;
             if (mark.Position.Fogged(map) || mark.Position.GetRoom(map) != room) return false;
-            if (visitor && mark.FactionHasRead(viewer.Faction)) return false;
+            if (visitor && mark.FactionHasRead(viewer.Faction))
+            {
+                // Run 2: a faction that remembers an insult remarks on it at later visits, while it stands.
+                GameComponent_GraffitiMemory memory = GameComponent_GraffitiMemory.Get;
+                // F5: the faction read this insult while memory was off (or before 0.2.3 remembered at a re-read); reading it again, it remembers
+                if (memory != null && memory.Of(viewer.Faction) == null && mark.Meaning == RM_Meaning.Insult
+                    && RM_GraffitiKernel.RemembersAtRead(RM_GraffitiSettings.factionMemoryEnabled, mark.targetFaction == viewer.Faction, mark.defaced, mark.makerFaction == Faction.OfPlayer, false)
+                    && GenSight.LineOfSight(viewer.Position, mark.Position, map, skipFirstCell: true))
+                    memory.Remember(viewer.Faction, mark);
+                if (memory != null && !mark.defaced && mark.targetFaction == viewer.Faction && mark.makerFaction == Faction.OfPlayer && mark.Meaning == RM_Meaning.Insult
+                    && memory.RemarkDue(viewer.Faction) && GenSight.LineOfSight(viewer.Position, mark.Position, map, skipFirstCell: true))
+                {
+                    memory.Remarked(viewer.Faction, viewer, mark);
+                }
+                return false;
+            }
             bool due = !ours || mark.ReadyToBeRead(viewer, now);
             RM_Reaction hurt = RM_Reaction.None;
             if (!due)
@@ -452,7 +510,8 @@ namespace RimMandrake.Graffiti
             float again = first ? 1f : RM_GraffitiKernel.RereadFactor;
             bool did = false;
             // The paint itself, before what it says: a plain tag is still a good or a bad piece of work (personality pass, section 9).
-            if (m.hasCraft && !own && !m.defaced)
+            // 0.3.3 (F1): a blood lure is not judged as paint (no "legendary piece", no "hideous paint"); its unease is the enemy-mark thoughts.
+            if (RM_GraffitiKernel.CraftThoughtFor(m.hasCraft, own, m.defaced, m.LureShown))
             {
                 int stage = RM_GraffitiKernel.CraftStage(m.craft, out bool ugly);
                 if (stage >= 0)
@@ -613,7 +672,7 @@ namespace RimMandrake.Graffiti
                     break;
                 case RM_Reaction.Jealous:
                     Mood(T.RM_Graffiti_JealousOfWall, subject); Regard(T.RM_Graffiti_PaintedSomeoneElse, maker);
-                    line = "Never painted ME."; tone = Tone.Angry; log = "{0} saw {1}'s tribute to " + subjectName + " and said nothing, loudly.";
+                    line = "Never painted ME."; tone = Tone.Angry; log = "{0} saw {1}'s tribute to " + subjectName + " and grew jealous.";
                     break;
                 case RM_Reaction.Scoffs:
                     Regard(T.RM_Graffiti_HonoredMyEnemy, maker);
@@ -685,6 +744,7 @@ namespace RimMandrake.Graffiti
         /// process would carry them from an earlier game into this one (GameComponent_Graffiti calls this).</summary>
         internal static void ResetForGame()
         {
+            WallPlane.ClearPortraits();
             messagesSent = 0;
             messagesKept.Clear();
             lastLogged.Clear();
@@ -740,6 +800,25 @@ namespace RimMandrake.Graffiti
                 // Owed check (pass 13: a Berro Pact visitor was charged for the insult to Hatlencaora): someone else's insult is read and left.
                 if (m.Meaning == RM_Meaning.Insult) Trace(v.LabelShort + " of " + v.Faction.Name + " reads " + m.def.defName.Replace("RM_Graffiti_", "") + "@" + m.Position + ": about " + (m.targetFaction?.Name ?? "nobody") + ", none of theirs, goodwill 0");
                 return false;
+            }
+            // Run 2: an insult to the reader's own faction is remembered past this visit, whatever this visit may still charge.
+            bool remembered = false, letterSent = false;
+            if (m.Meaning == RM_Meaning.Insult && m.targetFaction == v.Faction)
+            {
+                GameComponent_GraffitiMemory memory = GameComponent_GraffitiMemory.Get;
+                letterSent = memory?.Remember(v.Faction, m) == true;
+                remembered = RM_GraffitiSettings.factionMemoryEnabled && memory?.Of(v.Faction) != null;
+            }
+            // 0.3.7 (review 036 R1): a remembered insult costs through the memory's ceiling alone, which eases when the insult goes
+            if (RM_GraffitiKernel.ReadChargeOf(remembered, delta) == 0)
+            {
+                Trace(v.LabelShort + " of " + v.Faction.Name + " reads " + m.def.defName.Replace("RM_Graffiti_", "") + "@" + m.Position + ": remembered, held "
+                    + (GameComponent_GraffitiMemory.Get?.HeldFor(v.Faction) ?? 0) + " colder (no one-time charge)");     // 0.3.8 (N1): what is really held
+                Say(v, "So that's what they think of us.", Tone.Angry);
+                // 0.3.8 (code lead 5): the read that began the memory has its letter; a message beside it said the same thing twice
+                if (RM_GraffitiSettings.socialMessagesEnabled && !letterSent)
+                    Tell(v.LabelShort + " of " + v.Faction.Name + " read the insult on your wall.", WallTarget(m), MessageTypeDefOf.NegativeEvent);
+                return true;
             }
             delta = comp.ChargeVisit(v.Faction, delta);
             if (delta == 0) return false;
@@ -897,9 +976,11 @@ namespace RimMandrake.Graffiti
                 }
             }
             if (painter.Faction != null && painter.Faction.HostileTo(Faction.OfPlayer) && RM_GraffitiSettings.socialMessagesEnabled
+                && !(RaiderLure.IsLure(mark) && RM_GraffitiSettings.raiderLuresEnabled)     // 0.3.1 (R4): the lure has its own letter
+                && !(RM_GraffitiSettings.raiderLuresEnabled && RaiderLure.LetteredLately(painter.Faction))
                 && MapComponent_GraffitiSocial.For(mark.Map)?.RaidMessageDue() == true)
             {
-                Tell(painter.Faction.Name + " left their mark on your walls on the way out.", WallTarget(mark), MessageTypeDefOf.NegativeEvent);
+                Tell(painter.Faction.Name + " left their mark on your walls.", WallTarget(mark), MessageTypeDefOf.NegativeEvent);
             }
         }
 
@@ -1002,7 +1083,9 @@ namespace RimMandrake.Graffiti
             if (!RM_GraffitiSettings.socialEnabled || by == null) return;
             Pawn maker = mark.maker;
             bool enemy = mark.makerFaction != null && by.Faction != null && mark.makerFaction != by.Faction && mark.makerFaction.HostileTo(by.Faction);
-            if (enemy) GraffitiTemperament.Give(by, T.RM_Graffiti_Reclaimed, null);
+            // 0.3.2 (N1): scrubbing blood is a grim chore with its own memory (RaiderLure.Scrubbed), not a proud "Took our wall back".
+            bool lureShown = RM_GraffitiKernel.LureShown(RM_GraffitiSettings.raiderLuresEnabled, RaiderLure.IsLure(mark));
+            if (RM_GraffitiKernel.ReclaimedFor(enemy, lureShown)) GraffitiTemperament.Give(by, T.RM_Graffiti_Reclaimed, null);
             else if (mark.Meaning == RM_Meaning.Mockery || mark.Meaning == RM_Meaning.Insult) GraffitiTemperament.Give(by, T.RM_Graffiti_Answered, null);
             if (maker != null && maker != by && !maker.Dead && maker.needs?.mood != null && maker.Faction == Faction.OfPlayer)
             {
@@ -1030,7 +1113,7 @@ namespace RimMandrake.Graffiti
             string verb = crossedOut ? " crossed out " : " scrubbed away ";
             string whose = enemy ? "the enemy's mark" : (maker != null && maker != by ? maker.LabelShort + "'s mark" : "a mark");
             string about = subject != null && subject != by ? " about " + mark.SubjectName : "";
-            string text = by.LabelShort + verb + whose + about + "." + (rescued ? " " + mark.SubjectName + " won't forget that." : "");
+            string text = by.LabelShort + verb + whose + about + "." + (rescued ? " " + mark.SubjectName + " is grateful to have the mockery gone." : "");
             Trace(text + " @" + mark.Position + (fit ? " (in a cleaning fit)" : chore ? " (a chore)" : ""));
             bool story = !chore || enemy || rescued || fit;
             if (story || FirstChoreToday(by, maker)) Log(by, rescued ? subject : maker, text);
@@ -1042,6 +1125,8 @@ namespace RimMandrake.Graffiti
                 tell = !fitState.told;
                 fitState.told = true;
             }
+            // Fix pass A-F24: cleaning up after a raid is one message a day per enemy band, not one per mark (the rest are in the log).
+            else if (enemy && chore && subject == null) tell = FirstEnemyScrubToday(mark.makerFaction);
             if (RM_GraffitiSettings.socialMessagesEnabled && by.Faction == Faction.OfPlayer && tell)
             {
                 Tell(text, WallTarget(mark), MessageTypeDefOf.SilentInput);
@@ -1049,6 +1134,16 @@ namespace RimMandrake.Graffiti
         }
 
         private static readonly Dictionary<long, int> lastChoreLog = new Dictionary<long, int>();
+        private static readonly Dictionary<int, int> lastEnemyScrubTold = new Dictionary<int, int>();
+
+        private static bool FirstEnemyScrubToday(Faction f)
+        {
+            int key = f?.loadID ?? -1;
+            int now = Find.TickManager.TicksGame;
+            if (lastEnemyScrubTold.TryGetValue(key, out int last) && now - last < GenDate.TicksPerDay && now >= last) return false;
+            lastEnemyScrubTold[key] = now;
+            return true;
+        }
 
         /// <summary>The first chore scrub of this painter's work by this cleaner in a day, so a cleanup is one log line, not thirty.</summary>
         private static bool FirstChoreToday(Pawn by, Pawn maker)
@@ -1089,6 +1184,7 @@ namespace RimMandrake.Graffiti
                 Pawn p = colonists[i];
                 if (p.CurJobDef == JobDefOf.Clean && p.CurJob != null && p.CurJob.targetA.Thing == mark)
                 {
+                    RaiderLure.Scrubbed(mark, p);     // 0.3.0: the blood costs whoever scrubbed it
                     Notify_Answered(mark, p, crossedOut: false, chore: true);
                     return;
                 }
@@ -1158,6 +1254,10 @@ namespace RimMandrake.Graffiti
         // ---------------------------------------------------------------- small hands
 
         /// <summary>Owner's pick: messages point at the wall. The wall cell the mark is drawn on, not the floor in front of it or the reader.</summary>
+        internal static LookTargets WallTargetOf(Filth_Mark m) { return WallTarget(m); }
+
+        internal static void SayAngry(Pawn p, string line) { Say(p, line, Tone.Angry); }
+
         internal static LookTargets WallTarget(Filth_Mark m)
         {
             if (m?.Map == null) return LookTargets.Invalid;
@@ -1167,6 +1267,8 @@ namespace RimMandrake.Graffiti
 
         /// <summary>The last readings and answers, for a live proof to print (RM_GraffitiSocialProof.Ledger). Costs a string per reading.</summary>
         internal static readonly List<string> trace = new List<string>();
+
+        internal static List<string> TraceTail(int n) { return trace.Skip(System.Math.Max(0, trace.Count - n)).ToList(); }
 
         internal static void Trace(string line)
         {

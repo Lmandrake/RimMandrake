@@ -27,20 +27,38 @@ from graffiti_src_read import strip_comments
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 SOURCE = os.path.join(REPO, "src", "RimMandrake", "Graffiti", "Source")
-WINDOW = 9          # lines before a Tell call that must hold its gate
+WINDOW = 9          # lines before a Tell call that must hold its gate (a site may name a wider one, as its 4th field)
 
-# (file, a unique piece of the message text on the call's line or the line after, the gate that must stand before the call)
+# (file, a piece of the message text on the call's line or the line after, the gate that must stand before the call[, window]). A text that
+# the source sends from two places is listed twice, in the order of the source.
 SITES = [
     ("GraffitiSocial.cs", "string.Format(log, v.LabelShort, makerName)", r"MournedAloudToday\(|LoggedToday\("),
-    ("GraffitiSocial.cs", "read the insult on your wall", r"if \(delta == 0\) return false"),
+    ("GraffitiSocial.cs", "read the insult on your wall", r"!letterSent\)"),     # a remembered insult: each faction reads a mark once (NoteFactionRead)
+    ("GraffitiSocial.cs", "read the insult on your wall", r"if \(delta == 0\) return false", 12),
     ("GraffitiSocial.cs", "Tell(painter.LabelShort + what", r"painter\.Faction == Faction\.OfPlayer"),
-    ("GraffitiSocial.cs", "left their mark on your walls on the way out", r"RaidMessageDue\(\)"),
+    ("GraffitiSocial.cs", "left their mark on your walls.", r"RaidMessageDue\(\)"),
     ("GraffitiSocial.cs", "'s spree painted over ", r"spreeOver\.Remove\("),
     ("GraffitiSocial.cs", " painted over \" + maker.LabelShort + \"'s work.\"", r"toldToday = by != null && LoggedToday\(.*\n(?:.*\n)*.*&& !toldToday\)"),
     ("GraffitiSocial.cs", "Tell(text, WallTarget(mark)", r"fitState\.told = true"),
     ("GraffitiSocial.cs", "Tell(blows", r"TryStartMentalState\(MentalStateDefOf\.SocialFighting"),
     ("GraffitiSocial.cs", " confronted \" + painter.LabelShort + \" about\" + where + \".\", about", r"Log\(by, painter, by\.LabelShort \+ \" confronted"),
     ("GraffitiCompulsiveClean.cs", "has calmed down after scrubbing", r"public override void PostEnd\(\)"),
+    # 0.2 to 0.3: an order is told once because the same step takes the order away
+    ("JobDriver_PaintGraffiti.cs", "No room left for a mark at a paint order", r"TryRemoveDesignation\(cell, "),
+    ("JobDriver_PaintGraffiti.cs", "Tell(told, GraffitiSocial.WallTargetOf(struck)", r"CrossOutOrderActs\(", 20),
+    ("MapComponent_GraffitiOrders.cs", "Tell(text, new LookTargets(first, map)", r"if \(text == null\) return"),
+    # the end of a remembered insult, the switch-off charge, a lure's end: each on the one pass that changes the record
+    ("RM_GraffitiDream.cs", "Tell(lastEase", r"mem\.goneSince < 0\)(?:.*\n)*.*mem\.goneSince = now;"),
+    ("RM_GraffitiDream.cs", "Tell(lastOff", r"if \(charge > 0\)", 14),
+    ("RM_GraffitiDream.cs", "painted over the bloody claim", r"internal static void PaintedOver\(", 30),
+    ("RM_GraffitiDream.cs", "Tell(LastGone", r"internal static void BloodGone\("),
+    ("RM_GraffitiDream.cs", "are making for the wall they marked", r"parms\.spawnCenter = edge;"),
+]
+# a one-time event whose message rests on what follows it: (file, the step that tells, the step that must come after it, lines between)
+ENDS = [
+    ("JobDriver_PaintGraffiti.cs", "if (told != null) GraffitiSocial.Tell(told", r"TryRemoveDesignation\(cell, ", 8),
+    ("GraffitiSocial.cs", "RaiderLure.BloodGone(m);", r"m\.Destroy\(\);", 3),
+    ("MapComponent_GraffitiOrders.cs", "FacelessWithdrawn++;", r"TellWithdrawn\(", 4),
 ]
 # the clocks of the periodic gates: (file, method, the comparison its body must hold)
 CLOCKS = [
@@ -75,21 +93,30 @@ def tell_calls(text):
 def check(sources):
     """-> list of failures (empty = every message site holds its gate and every clock its window)."""
     fails, claimed = [], set()
-    for f, piece, gate in SITES:
+    seen = {}
+    for f, piece, gate, *wide in SITES:
         lines = sources[f].splitlines()
         hits = [i for i, _ in tell_calls(sources[f]) if piece in lines[i] or (i + 1 < len(lines) and piece in lines[i + 1])]
-        if len(hits) != 1:
-            fails.append("%s: %d Tell call(s) carry %r, want exactly 1" % (f, len(hits), piece))
+        want = sum(1 for s in SITES if s[:2] == (f, piece))
+        if len(hits) != want:
+            fails.append("%s: %d Tell call(s) carry %r, want exactly %d" % (f, len(hits), piece, want))
             continue
-        i = hits[0]
+        nth = seen.get((f, piece), 0)
+        seen[(f, piece)] = nth + 1
+        i = hits[nth]
         claimed.add((f, i))
-        before = "\n".join(lines[max(0, i - WINDOW):i + 1])
+        before = "\n".join(lines[max(0, i - (wide[0] if wide else WINDOW)):i + 1])
         if not re.search(gate, before):
             fails.append("%s:%d: the message %r has lost its gate /%s/" % (f, i + 1, piece, gate))
     for f in sorted(sources):
         for i, ln in tell_calls(sources[f]):
             if (f, i) not in claimed:
                 fails.append("%s:%d: a Tell call with no gate listed: %s" % (f, i + 1, ln.strip()[:120]))
+    for f, step, after, span in ENDS:
+        lines = sources[f].splitlines()
+        at = [i for i, ln in enumerate(lines) if step in ln]
+        if len(at) != 1 or not re.search(after, "\n".join(lines[at[0]:at[0] + span + 1])):
+            fails.append("%s: %r is not followed by /%s/: the message could repeat" % (f, step, after))
     for f, method, clock in CLOCKS:
         m = re.search(r"\b%s\s*\([^)]*\)\s*\{(.*?)\n        \}" % re.escape(method), sources[f], re.S)
         if not m:
@@ -123,6 +150,13 @@ def plants(sources):
     s["GraffitiSocial.cs"] = s["GraffitiSocial.cs"].replace("bool toldToday = by != null && LoggedToday(maker, by, RM_Reaction.WorkDestroyed);",
                                                             "bool toldToday = false;", 1).replace("&& !spree && !toldToday)", "&& !spree)", 1)
     out.append(("painted-over day gate removed", s))
+    s = dict(sources)
+    s["GraffitiSocial.cs"] = s["GraffitiSocial.cs"].replace("RaiderLure.BloodGone(m);\n                    m.SkipCleanNotice();\n                    m.Destroy();",
+                                                            "RaiderLure.BloodGone(m);", 1)
+    out.append(("a dried lure told and not ended", s))
+    s = dict(sources)
+    s["RM_GraffitiDream.cs"] = s["RM_GraffitiDream.cs"].replace("mem.goneSince = now;", "", 1)
+    out.append(("the end of an insult never recorded", s))
     s = dict(sources)
     f = "RaidExitTagger.cs"
     if f in s:

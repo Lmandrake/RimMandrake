@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- The pane (one click): what a person standing there notices. {0} is the mark, with its maker when known. -->
+  <RM_Graffiti_Pane_Mark_Ordinary>{0}. {1}.</RM_Graffiti_Pane_Mark_Ordinary>
+  <RM_Graffiti_Pane_Mark_Insult>{0}. {1} will not like it.</RM_Graffiti_Pane_Mark_Insult>
+  <RM_Graffiti_Pane_Mark_Dead>{0}. It is about {1}, who is gone.</RM_Graffiti_Pane_Mark_Dead>
+  <RM_Graffiti_Pane_Mark_Glows>{0}. It gives off a little light of its own.</RM_Graffiti_Pane_Mark_Glows>
+  <RM_Graffiti_Pane_Mark_Fading>{0}. The weather has started on it.</RM_Graffiti_Pane_Mark_Fading>
+  <RM_Graffiti_Pane_Mark_Gone>{0}, once. The weather has most of it.</RM_Graffiti_Pane_Mark_Gone>
+  <RM_Graffiti_Pane_Mark_CrossedBy>{0}, with {1}'s line straight through.</RM_Graffiti_Pane_Mark_CrossedBy>
+  <RM_Graffiti_Pane_Mark_Crossed>{0}, with a line straight through.</RM_Graffiti_Pane_Mark_Crossed>
+  <RM_Graffiti_Pane_Blood_Fresh>Dark, fresh blood coats the wall where raiders marked it for their next attack. Scrubbing it off troubles almost anyone you send.</RM_Graffiti_Pane_Blood_Fresh>
+  <RM_Graffiti_Pane_Blood_Plain>The dried blood has gone dull, yet the raiders' sign is still plain enough to draw them back. Cleaners leave it alone, so it takes a scrub order or fresh paint to clear it soon.</RM_Graffiti_Pane_Blood_Plain>
+  <RM_Graffiti_Pane_Blood_Fading>Flaking brown blood still carries the raiders' claim here, though its pull has grown weaker. Weather will finish it, but their raids can still follow it until then.</RM_Graffiti_Pane_Blood_Fading>
+  <RM_Graffiti_Pane_Blood_Washed>Rain has streaked the raiders' bloody smear down the wall, and wet weather strips it fast. While enough of the shape holds, that band has not given up this target.</RM_Graffiti_Pane_Blood_Washed>
+  <RM_Graffiti_Pane_Blood_Stain>Only a faint brown stain remains of the raiders' blood, and their hold here is nearly spent. Ordinary hands can scrub the rest off without flinching, though gentler folk still mind it.</RM_Graffiti_Pane_Blood_Stain>
+  <RM_Graffiti_Pane_Blood_Off>A raiders' mark, dry on the wall.</RM_Graffiti_Pane_Blood_Off>
+  <RM_Graffiti_Pane_Wall_One>{0}, here on the wall.</RM_Graffiti_Pane_Wall_One>
+  <RM_Graffiti_Pane_Wall_Several>{0}, among older marks.</RM_Graffiti_Pane_Wall_Several>
+  <RM_Graffiti_Pane_Wall_Blood>Hostile raiders claimed this wall in blood to bring their band back to it. Crossing it out stops nothing, so it stands until scrubbed, painted over, or lost to weather.</RM_Graffiti_Pane_Wall_Blood>
+  <RM_Graffiti_NameBy>{0} by {1}</RM_Graffiti_NameBy>
+
+  <!-- The information card (the i button): label, value and explanation of each row. -->
+  <RM_Graffiti_Card_Maker_Label>Made by</RM_Graffiti_Card_Maker_Label>
+  <RM_Graffiti_Card_Maker_Value>{0}, {1} work</RM_Graffiti_Card_Maker_Value>
+  <RM_Graffiti_Card_Maker_Desc>Who painted the mark, and how well. Handiwork sets its beauty, how strongly viewers react, and how long it endures; colonists also judge the maker as friend, rival, or hostile raider.</RM_Graffiti_Card_Maker_Desc>
+  <RM_Graffiti_Card_Craft_Label>Handiwork</RM_Graffiti_Card_Craft_Label>
+  <RM_Graffiti_Card_Beauty_Label>Beauty</RM_Graffiti_Card_Beauty_Label>
+  <RM_Graffiti_Card_Beauty_Value>{0}, {1}</RM_Graffiti_Card_Beauty_Value>
+  <RM_Graffiti_Card_Beauty_Desc>Counts toward the beauty of the room or yard around this wall. Painted beauty comes from craft, form, and luminous paint; fine work dims as it ages and drops if crossed out, while ugly paint stays ugly and blood is always an eyesore.</RM_Graffiti_Card_Beauty_Desc>
+  <RM_Graffiti_Card_About_Label>About</RM_Graffiti_Card_About_Label>
+  <RM_Graffiti_Card_About_Dead>{0}, dead since</RM_Graffiti_Card_About_Dead>
+  <RM_Graffiti_Card_About_Desc>The person this mark depicts. Mockeries humiliate them and anger their friends, tributes honour them and can stir jealousy, and memorials move anyone who misses them; a tribute to someone who dies later acts as a memorial.</RM_Graffiti_Card_About_Desc>
+  <RM_Graffiti_Card_Insult_Label>Insults</RM_Graffiti_Card_Insult_Label>
+  <RM_Graffiti_Card_Insult_Desc>Visitors from this faction lose goodwill if they see this standing, and can stay colder toward the colony until every insult to them is gone or crossed out. Other factions pay it no mind.</RM_Graffiti_Card_Insult_Desc>
+  <RM_Graffiti_Card_Faith_Label>Sign of</RM_Graffiti_Card_Faith_Label>
+  <RM_Graffiti_Card_Faith_Desc>Viewers of this faith are uplifted by it, and those of another may take offence, unless an enemy painted it. When the colony painted it, visitors of the same faith warm slightly toward the colony, unless the sign is a taunt.</RM_Graffiti_Card_Faith_Desc>
+  <RM_Graffiti_Card_Paint_Label>Paint</RM_Graffiti_Card_Paint_Label>
+  <RM_Graffiti_Card_Paint_Luminous>luminous</RM_Graffiti_Card_Paint_Luminous>
+  <RM_Graffiti_Card_Paint_Desc>Glows and shimmers in the dark, adds much more beauty than plain paint, and never weathers. It can still be scrubbed off, painted over, or lost with its wall.</RM_Graffiti_Card_Paint_Desc>
+  <RM_Graffiti_Card_Wear_Label>Weather</RM_Graffiti_Card_Wear_Label>
+  <RM_Graffiti_Card_Wear_Fading>fading</RM_Graffiti_Card_Wear_Fading>
+  <RM_Graffiti_Card_Wear_Gone>nearly weathered away</RM_Graffiti_Card_Wear_Gone>
+  <RM_Graffiti_Card_Wear_Desc>Exposed paint wears down twice as fast as roofed work, and skilled handiwork holds on longer. Fading dulls good art until the mark disappears altogether, without angering its maker.</RM_Graffiti_Card_Wear_Desc>
+  <RM_Graffiti_Card_Crossed_Label>Crossed out by</RM_Graffiti_Card_Crossed_Label>
+  <RM_Graffiti_Card_Crossed_Unknown>somebody</RM_Graffiti_Card_Crossed_Unknown>
+  <RM_Graffiti_Card_Crossed_Desc>Once struck through, a painted mark stays on the wall as ruined paint, but no longer moves viewers, offends visiting factions, or adds raider pressure. Only its original maker still cares.</RM_Graffiti_Card_Crossed_Desc>
+  <RM_Graffiti_Card_Crossed_Desc_Blood>Slashing through a blood lure fools nobody. The band still counts it against the colony and keeps coming for this wall until the mark is scrubbed clean, covered with fresh paint, or washed out by time and rain.</RM_Graffiti_Card_Crossed_Desc_Blood>
+  <RM_Graffiti_Card_Felt_Label>People who saw it</RM_Graffiti_Card_Felt_Label>
+  <RM_Graffiti_Card_Felt_Value>{0} angered, {1} amused, {2} moved</RM_Graffiti_Card_Felt_Value>
+  <RM_Graffiti_Card_Felt_Desc>Tallies each colonist or prisoner the first time this mark moves them to anger, amusement, or feeling. First readings shift mood and opinion and can spark grudges; later sightings refresh a milder mood without raising these numbers.</RM_Graffiti_Card_Felt_Desc>
+  <RM_Graffiti_Card_Blood_Label>The blood</RM_Graffiti_Card_Blood_Label>
+  <RM_Graffiti_Card_Claim_Label>Left by</RM_Graffiti_Card_Claim_Label>
+  <RM_Graffiti_Card_Claim_Unknown>raiders</RM_Graffiti_Card_Claim_Unknown>
+  <RM_Graffiti_Card_Scrub_Label>Scrubbing it off</RM_Graffiti_Card_Scrub_Label>
+  <RM_Graffiti_Card_Scrub_All>troubles whoever does it</RM_Graffiti_Card_Scrub_All>
+  <RM_Graffiti_Card_Scrub_Soft>troubles the softer-hearted</RM_Graffiti_Card_Scrub_Soft>
+  <RM_Graffiti_Card_WallCount_Label>Marks on this wall</RM_Graffiti_Card_WallCount_Label>
+  <RM_Graffiti_Card_WallCount_Desc>One row follows for each of them, the newest first.</RM_Graffiti_Card_WallCount_Desc>
+  <RM_Graffiti_Card_WallMark_Label>Mark</RM_Graffiti_Card_WallMark_Label>
+</LanguageData>

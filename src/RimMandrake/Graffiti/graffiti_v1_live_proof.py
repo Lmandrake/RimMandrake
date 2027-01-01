@@ -9,12 +9,12 @@ Exit 0 = the clause holds, 1 = it answered and something is wrong, 2 = UNMEASURE
                marks >= 1 and every one has factionOk and ideoOk (maker/faction/ideo stamped)
   A2 raid      RaidStart closes and roofs the site's south half into a room, spawns 3 enemy pawns outside the wall and 1
                inside the room under LordJob_AssaultColony (marksIn 0), 120 ticks run, RaidExit moves the lord onto its own
-               leaving toil: mid 0 (none on the way in), after >= 1, every tag raidExitEligible, on a wall and exterior
+               leaving toil: mid 0 (none on the way in), after >= 1, every tag raidExitEligible or the band's lure (0.2.0+), on a wall and exterior
                (outside the room by geometry, unroofed, in the outdoors room); interiorClosed False, inside 0 or outsideOpen False is a SITE
                fault (UNMEASURED). "In its faction's mark": the driver then saves the game (RM_GraffitiA2Proof.rws, deleted after)
                and reads every mark placed since RaidStart's tick: factionOk (makerFaction = the RAID line's faction) must cover
                every exit tag; an unreadable save is UNMEASURED
-  A3 sigil     Sigil paints RM_Graffiti_IdeoSigil by a colonist: ideo True, frame halo_0, iconIsIdeo True, tinted True
+  A3 sigil     Sigil paints RM_Graffiti_IdeoSigil by a colonist: ideo True, frame halo_0 or halo_1 (its look), iconIsIdeo True, tinted True
   A4 over      GoingOver: a colonist's Tag_A, then an enemy's ThrowUp_A on the same cell: firstGone True, marksAtCell 1,
                def RM_Graffiti_ThrowUp_A, rivalFaction True
   A5 thought   HostileThought: an enemy's tag 3 cells from a colonist: makerHostile True, worker True, mood True
@@ -43,7 +43,7 @@ CLAUSES = ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9")
 STEP = 250
 HEADS = ("SPREE", "READ", "RAID", "EXIT", "SIGIL", "OVER", "THOUGHT", "CLEANSET", "CLEAN", "DONE", "DESIGNATED", "LOADED", "FARSIDE")
 WANT = {
-    "A3": {"ideo": "True", "frame": "halo_0", "iconIsIdeo": "True", "tinted": "True"},
+    "A3": {"ideo": "True", "frame": "halo_0|halo_1", "iconIsIdeo": "True", "tinted": "True"},
     "A4": {"placed": "True", "firstGone": "True", "marksAtCell": "1", "def": "RM_Graffiti_ThrowUp_A", "rivalFaction": "True"},
     "A5": {"makerHostile": "True", "worker": "True", "mood": "True"},
     "A6": {"unforcedOwn": "False", "unforcedDevotional": "False", "unforcedControl": "True",
@@ -100,7 +100,8 @@ def _int(text, key):
 
 
 def _match(text, want):
-    return ["%s %s (want %s)" % (k, field(text, k), v) for k, v in want.items() if field(text, k) != v]
+    # "a|b": either (A3's frame is the sigil's look 0 or, since 0.2.0's second looks, look 1)
+    return ["%s %s (want %s)" % (k, field(text, k), v) for k, v in want.items() if field(text, k) not in v.split("|")]
 
 
 SAVE_NAME = "RM_GraffitiA2Proof"
@@ -197,8 +198,8 @@ def verdict(clause, text, extra=None):
             return 2, "no FARSIDE line: " + str(extra)[:300]
         if field(setup, "accepted") != "True" or _int(setup, "sideBefore") != 0 or _int(setup, "sideAfter") != 2:
             return 2, "SITE: the order was not placed on a north-wall face or c does not face only a south wall after: " + setup
-        if field(setup, "ordered") != "True":
-            return 2, "SITE: the colonist did not take the paint job: " + setup
+        # 0.3.6: the giver no longer offers an order whose wall is gone (ordered False); the orders component withdraws it. Either way
+        # the read below must show the order spent and nothing painted.
         walls = re.search(r"sides=(\d+),(\d+),(\d+),(\d+)", ln)
         if not walls or field(ln, "pending") not in ("True", "False"):
             return 2, "unreadable far-side read: " + ln
@@ -234,7 +235,8 @@ def log_verdict(log_text, loaded_reply):
     # own continuations - "Full node:", "Context:", "[Ref ...]" - keep coming in new shapes; a false FAIL here costs a
     # look at the named line, a false PASS certifies a broken load)
     hits = [rec[0].strip()[:200] for rec in _records(log_text)
-            if (ERROR_KIND.search(rec[0]) and any(OURS.search(x) for x in rec)) or any(OUR_FRAME.search(x) for x in rec)]
+            if (ERROR_KIND.search(rec[0]) and any(OURS.search(x) for x in rec))
+            or (any(OUR_FRAME.search(x) for x in rec) and " INFO " not in rec[0])]   # 1.7 on Waylith prints a stack under every Log.Message
     lines = log_text.splitlines()
     hits += [l.strip()[:200] for i, l in enumerate(lines)
              if ERROR_KIND.search(l) and any(OURS.search(x) for x in lines[i:i + 1 + WINDOW]) and l.strip()[:200] not in hits]
@@ -374,8 +376,6 @@ def run(clause, rb, R):
         setup = line(s, "FARSIDE")
         if not setup:
             return verdict("A9", s, extra=s)
-        if field(setup, "ordered") != "True":
-            return 2, "SITE: the colonist did not take the paint job: " + setup
         read, ticks = _until(rb, call, "FarSideRead", lambda r: field(line(r, "READ") or "", "pending") == "False", 3000)
         code, why = verdict("A9", read, extra=setup)
         return code, "%s (after %d ticks; %s)" % (why, ticks, setup[:160])

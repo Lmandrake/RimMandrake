@@ -11,11 +11,12 @@ namespace RimMandrake.Graffiti
     {
         public override void TransformValue(StatRequest req, ref float val)
         {
-            if (req.Thing is Filth_Mark m && m.hasCraft) val = m.NetBeauty;
+            if (req.Thing is Filth_Mark m && (m.hasCraft || m.LureShown)) val = m.NetBeauty;
         }
 
         public override string ExplanationPart(StatRequest req)
         {
+            if (req.Thing is Filth_Mark lure && lure.LureShown) return "Smeared in blood: " + lure.NetBeauty.ToString("+0.#;-0.#;0");     // 0.3.2 (N2)
             if (!(req.Thing is Filth_Mark m) || !m.hasCraft) return null;
             bool scrawl = m.def.GetModExtension<ModExtension_Graffiti>()?.form == GraffitiForm.Scrawl;
             return "Painted with " + m.CraftLabel + " craft" + (scrawl ? ", a vandal's scrawl" : "") + (m.defaced ? ", then crossed out" : "") + ": " + m.NetBeauty.ToString("+0.#;-0.#;0");

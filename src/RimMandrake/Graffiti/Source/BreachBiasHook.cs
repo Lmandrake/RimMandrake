@@ -36,6 +36,28 @@ namespace RimMandrake.Graffiti
         }
 
         private static bool addingLurePath;
+        private static readonly AccessTools.FieldRef<BreachingGrid, Verse.AI.Group.Lord> GridLord = AccessTools.FieldRefAccess<BreachingGrid, Verse.AI.Group.Lord>("lord");
+
+        /// <summary>Fix pass A-F6: does this mark draw this breaching raid? A taunt (breachLure) draws any raid while the taunt switch is on;
+        /// a raiders' lure draws only the band that painted it, while the lures switch is on (whatever the taunt switch says).</summary>
+        internal static bool Draws(Thing markThing, ModExtension_Graffiti ext, Faction raid, int lordId)
+        {
+            if (ext == null) return false;
+            if (ext.breachLure && RM_GraffitiSettings.breachBiasEnabled) return true;
+            // 0.3.2 (N3): a lure's pull on the breach fades with its blood, as its pull on the arrival does; one roll per raid's lord and lure.
+            return ext.raiderLure && RM_GraffitiSettings.raiderLuresEnabled && raid != null && markThing is Filth_Mark m && m.Spawned && m.makerFaction == raid
+                && RaiderLure.DrawsBreach(m, raid, lordId);
+        }
+
+        private static int LordIdOf(BreachingGrid grid)
+        {
+            return GridLord(grid)?.loadID ?? 0;
+        }
+
+        private static Faction RaidOf(BreachingGrid grid)
+        {
+            return GridLord(grid)?.faction;
+        }
 
         // The lure must lie ON the breach path. Vanilla's breach path is one
         // A* path from the raid's start to its destination, widened by the
@@ -51,7 +73,7 @@ namespace RimMandrake.Graffiti
         // wall through vanilla's own three gates.
         public static void PathPostfix(BreachingGrid __instance, IntVec3 start, int breachRadius, int walkMargin, bool useAvoidGrid, IntVec3 end)
         {
-            if (addingLurePath || !RM_GraffitiSettings.breachBiasEnabled)
+            if (addingLurePath || !(RM_GraffitiSettings.breachBiasEnabled || RM_GraffitiSettings.raiderLuresEnabled))
             {
                 return;
             }
@@ -60,7 +82,7 @@ namespace RimMandrake.Graffiti
             {
                 return;
             }
-            Building lured = NearestLureWall(map, end);
+            Building lured = NearestLureWall(map, end, RaidOf(__instance), LordIdOf(__instance));
             if (lured == null)
             {
                 return;
@@ -80,7 +102,7 @@ namespace RimMandrake.Graffiti
         // The breachable building beside a lure mark nearest the raid's
         // destination (ties by thing id), with no path gate: the path is
         // what PathPostfix is about to add.
-        private static Building NearestLureWall(Map map, IntVec3 dest)
+        private static Building NearestLureWall(Map map, IntVec3 dest, Faction raid, int lordId)
         {
             var buildings = new List<Building>();
             var distSq = new List<long>();
@@ -88,7 +110,8 @@ namespace RimMandrake.Graffiti
             foreach (Thing markThing in map.listerThings.AllThings)
             {
                 ModExtension_Graffiti ext = markThing.def.GetModExtension<ModExtension_Graffiti>();
-                if (ext == null || !ext.breachLure)
+                // Run 2: a raiders' lure is a breach lure too (crossed out or not), while the lures switch is on.
+                if (!Draws(markThing, ext, raid, lordId))
                 {
                     continue;
                 }
@@ -116,7 +139,7 @@ namespace RimMandrake.Graffiti
 
         public static void Postfix(BreachingGrid __instance, ref Thing __result)
         {
-            if (!RM_GraffitiSettings.breachBiasEnabled)
+            if (!(RM_GraffitiSettings.breachBiasEnabled || RM_GraffitiSettings.raiderLuresEnabled))
             {
                 return;
             }
@@ -147,13 +170,16 @@ namespace RimMandrake.Graffiti
         // original algorithm would have rejected outright.
         private static Building FindLuredBuilding(BreachingGrid grid, Map map, Thing fallback)
         {
+            Faction raid = RaidOf(grid);
+            int lordId = LordIdOf(grid);
             var buildings = new List<Building>();
             var distSq = new List<long>();
             var ties = new List<int>();
             foreach (Thing markThing in map.listerThings.AllThings)
             {
                 ModExtension_Graffiti ext = markThing.def.GetModExtension<ModExtension_Graffiti>();
-                if (ext == null || !ext.breachLure)
+                // Run 2: a raiders' lure is a breach lure too (crossed out or not), while the lures switch is on.
+                if (!Draws(markThing, ext, raid, lordId))
                 {
                     continue;
                 }

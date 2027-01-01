@@ -29,7 +29,7 @@
  "verdicts": {
   "SharedWorkSpots": {"20261217T060000Z": "passed", "20261221T183951Z": "accepted"},
   "ExplosiveKnockback": {"20261221T213937Z": "accepted"},
-  "Graffiti": {"20261217T164500Z": "passed", "20261219T185140Z": "fix asked"},
+  "Graffiti": {"20261217T164500Z": "passed", "20261219T185140Z": "fix asked", "20270101T153327Z": "passed"},
   "MovingDunes": {"20261222T031729Z": "fix asked", "20261222T061107Z": "fix asked", "20261222T183517Z": "fix asked"},
   "FlowWorks": {"20261222T082323Z": "fix asked"},
   "RustCathedral": {"20261224T005043Z": "fix asked"},

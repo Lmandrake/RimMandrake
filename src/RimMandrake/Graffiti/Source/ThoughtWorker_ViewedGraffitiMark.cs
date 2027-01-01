@@ -24,6 +24,9 @@ namespace RimMandrake.Graffiti
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
             if (!RM_GraffitiKernel.ThoughtActive(RM_GraffitiSettings.viewerReactionEnabled, p.Map != null, p.Spawned, true)) return false;
+            // Fix pass A-F14: these feelings are the colony's (its colonists and slaves). A pirate kept prisoner felt "enemy graffiti nearby"
+            // from the colony's own tags, under a text written for colonists.
+            if (p.Faction != Faction.OfPlayer) return false;
             return NearbyMatchingMark(p) != null;
         }
 

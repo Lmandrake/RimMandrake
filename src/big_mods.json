@@ -144,7 +144,7 @@
       "joined": false,
       "description": "Marks, paint, statues and painted clothes.",
       "parts": [
-        {"folder": "RimMandrake/Graffiti", "name": "Graffiti", "note": "His last walk (2026-12-19) asked for one more round of fixes."},
+        {"folder": "RimMandrake/Graffiti", "name": "Graffiti", "walk": {"run": "Graffiti", "verdict": "20270101T153327Z", "build": "0.3.9"}, "note": "He passed it from nine pictures of the running game, not by a walk."},
         {"folder": "RimMandrake/LuminousPigment", "name": "Luminous Pigment"},
         {"folder": "RimMandrake/FlameStatues", "name": "Flame Statues"},
         {"folder": "RimMandrake/PaintedClothes", "name": "Painted Clothes", "note": "The painted garments of the game, and the offer to take the black line off the garments of other mods."}

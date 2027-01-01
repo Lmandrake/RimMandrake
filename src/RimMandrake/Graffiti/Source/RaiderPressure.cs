@@ -56,7 +56,8 @@ namespace RimMandrake.Graffiti
         public static bool IsStanding(Filth_Mark m, Map map)
         {
             Faction f = m?.makerFaction;
-            return m != null && m.Spawned && !m.defaced && f != null && f != Faction.OfPlayer && f.HostileTo(Faction.OfPlayer)
+            // 0.3.1 (R4): a crossed-out blood lure is still a claim and still presses (RM_GraffitiKernel.PressureStands)
+            return m != null && m.Spawned && RM_GraffitiKernel.PressureStands(m.defaced, LureShown(m)) && f != null && f != Faction.OfPlayer && f.HostileTo(Faction.OfPlayer)
                 && map.areaManager.Home[m.Position];
         }
 
@@ -86,10 +87,27 @@ namespace RimMandrake.Graffiti
             return StandingByFaction().TryGetValue(f, out List<Filth_Mark> list) ? list.Count : 0;
         }
 
+        public static bool LureShown(Filth_Mark m) { return RM_GraffitiKernel.LureShown(RM_GraffitiSettings.raiderLuresEnabled, RaiderLure.IsLure(m)); }
+
+        /// <summary>0.3.1 (R3): how hard this faction's standing marks press now, 0..1: the heaviest mark's weight, a blood lure by the blood
+        /// left on it (RM_GraffitiKernel.MarkPressureWeight).</summary>
+        public static float StrengthOf(Faction f)
+        {
+            if (f == null || !StandingByFaction().TryGetValue(f, out List<Filth_Mark> list)) return 0f;
+            float s = 0f;
+            foreach (Filth_Mark m in list)
+            {
+                bool lure = LureShown(m);
+                float w = RM_GraffitiKernel.MarkPressureWeight(lure, lure ? m.BloodNow() : 1f);
+                if (w > s) s = w;
+            }
+            return s;
+        }
+
         /// <summary>The factor a raid of this faction gets right now (1 exactly with no standing mark or the switch off).</summary>
         public static float FactorNow(Faction f)
         {
-            return RM_GraffitiKernel.PressureFactor(RM_GraffitiSettings.raiderPressureEnabled, StandingCount(f), RM_GraffitiSettings.raiderPressurePush);
+            return RM_GraffitiKernel.PressureFactorAt(RM_GraffitiSettings.raiderPressureEnabled, StrengthOf(f), RM_GraffitiSettings.raiderPressurePush);
         }
 
         public override void GameComponentTick()
@@ -103,7 +121,9 @@ namespace RimMandrake.Graffiti
             bool on = RM_GraffitiSettings.raiderPressureEnabled;
             int now = Find.TickManager.TicksGame;
             Dictionary<Faction, List<Filth_Mark>> by = StandingByFaction();
-            entries.RemoveAll(e => e == null || e.faction == null);
+            // Fix pass A-F19: a defeated faction has no claim and sends nobody back.
+            entries.RemoveAll(e => e == null || e.faction == null || e.faction.defeated);
+            foreach (Faction gone in by.Keys.Where(f => f == null || f.defeated).ToList()) by.Remove(gone);
 
             // lifts first: a faction whose last mark is gone, or every faction when the switch is off
             foreach (RM_PressureEntry e in entries.ToList())
@@ -112,7 +132,7 @@ namespace RimMandrake.Graffiti
                 if (RM_GraffitiKernel.PressureChange(true, n, on) != -1) continue;
                 entries.Remove(e);
                 if (!on) continue;   // switching the feature off is not an in-world event: no message
-                lastLift = "The marks of " + e.faction.Name + " are gone from our walls. They have no claim on us now.";
+                lastLift = "The marks of " + e.faction.Name + " no longer stand on your walls, and their raid threat has lifted.";
                 liftsSent++;
                 Messages.Message(lastLift, MessageTypeDefOf.PositiveEvent, historical: true);
             }
@@ -141,15 +161,17 @@ namespace RimMandrake.Graffiti
         private void SendLetter(RM_PressureEntry e, List<Filth_Mark> marks)
         {
             bool sooner = Mode == RM_PressureMode.Sooner;
-            float factor = RM_GraffitiKernel.PressureFactor(true, marks.Count, RM_GraffitiSettings.raiderPressurePush);
-            int days = sooner ? RM_GraffitiKernel.PressureReturnTicks(GenDate.TicksPerDay, true, RM_PressureMode.Sooner, marks.Count,
-                RM_GraffitiSettings.raiderPressurePush) / GenDate.TicksPerDay : 0;
+            bool lureAmong = marks.Any(m => LureShown(m));
             lastLetterLabel = "Marked by " + e.faction.Name;
-            lastLetterText = e.faction.Name + " left " + (marks.Count == 1 ? "its mark" : marks.Count + " marks") + " on our walls: a promise to come back. "
-                + (sooner
-                    ? "While a mark of theirs stands, expect them back within " + days + " days."
-                    : "While a mark of theirs stands, their raids will come about " + factor.ToString("0.#") + " times as strong.")
-                + " Scrub or cross out every one of their marks to lift the threat.";
+            // 0.3.1 (R4): mild words, no number or countdown, advice that agrees with the lure's own (RM_GraffitiKernel.PressureLetterText)
+            lastLetterText = RM_GraffitiKernel.PressureLetterText(e.faction.Name, marks.Count == 1, sooner, lureAmong);
+            // 0.3.1 (R4): nothing at all beside the same departure's "Marked as prey" letter, or when every mark of theirs is a lure (its own
+            // letter already said they will come back); before, one departure gave a letter and two messages, one with a number.
+            if (!RM_GraffitiKernel.PressureNoticeDue(RM_GraffitiSettings.raiderLuresEnabled, RaiderLure.LetteredLately(e.faction), marks.All(m => LureShown(m))))
+            {
+                lastLetterLabel += " (quiet: the lure letter said it)";
+                return;
+            }
             lettersSent++;
             Find.LetterStack.ReceiveLetter(lastLetterLabel, lastLetterText, LetterDefOf.ThreatSmall, new LookTargets(marks.Cast<Thing>()), e.faction);
         }
@@ -159,9 +181,13 @@ namespace RimMandrake.Graffiti
             e.returned = true;
             e.returnTick = -1;
             Map map = e.map;
-            if (map == null || !e.faction.HostileTo(Faction.OfPlayer)) return;
+            if (map == null || e.faction.defeated || !e.faction.HostileTo(Faction.OfPlayer)) return;
             IncidentParms parms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.ThreatBig, map);
             parms.faction = e.faction;
+            // A-F19: with the faction forced, the game skips its own check that the faction can field a band for these points (a poor colony's
+            // 35 points gave a red "No raid strategy found" error). The return comes with at least what the faction needs to send anyone.
+            float least = e.faction.def.MinPointsToGeneratePawnGroup(PawnGroupKindDefOf.Combat);
+            if (parms.points < least) parms.points = least;
             parms.forced = true;
             if (IncidentDefOf.RaidEnemy.Worker.TryExecute(parms)) returnsFired++;
         }
@@ -194,8 +220,8 @@ namespace RimMandrake.Graffiti
         public static void Postfix(Faction faction, IIncidentTarget target, ref float __result)
         {
             if (faction == null || !(target is Map map) || !map.IsPlayerHome || !RM_GraffitiSettings.raiderPressureEnabled) return;
-            __result = RM_GraffitiKernel.PressurePoints(__result, true, GameComponent_RaiderPressure.Mode,
-                GameComponent_RaiderPressure.StandingCount(faction), RM_GraffitiSettings.raiderPressurePush);
+            // 0.3.1 (R3): Larger mode pushes by the marks' strength now, a blood lure's by the blood left on it
+            if (GameComponent_RaiderPressure.Mode == RM_PressureMode.Larger) __result *= GameComponent_RaiderPressure.FactorNow(faction);
         }
     }
 

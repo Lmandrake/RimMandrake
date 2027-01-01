@@ -25,6 +25,8 @@ namespace RimMandrake.Graffiti.SelfTest
 {
     internal static class GraffitiFuzz
     {
+        // The cure is named when the advice says both ways to lift the push, scrub and cross out, in any wording (the text pass of 2026-12-26 reworded it).
+        static bool NamesCure(string s) { string t = s.ToLowerInvariant(); return t.Contains("scrub") && t.Contains("cross"); }
         public static long Cases, Steps, Picks, ZeroFirst, Capped, Fallbacks, Ties;
         private static void Check(bool ok, string msg) { if (!ok) throw new Exception(msg); }
 
@@ -780,6 +782,1347 @@ namespace RimMandrake.Graffiti.SelfTest
             });
         }
 
+        // ════════════════════════ dream (HanSolo run 2: faction memory, lures, luminous, second looks) ════════════════════════
+        // The checks take the rules as arguments so they also run on planted mutants, each of which must go red.
+        private static void DreamOne(Random r, Func<bool, bool, int, int, int> dropNow, Func<int, int, int> maxGood,
+            Func<bool, bool, bool, bool, int, float, bool> leaves, Func<bool, bool, bool, bool, bool> draws,
+            Func<bool, bool, int, int, bool> lumOk, Func<float, float> lumBeauty, Func<int, int, int, bool, int> shown, Func<int, int, bool, int> offered)
+        {
+            Steps++;
+            int ease = RM_GraffitiKernel.MemoryEaseDays * 60000;
+            // bar 6: colder while it stands, eases when gone, ends; off = nothing
+            int gone = r.Next(-5, ease + 5000);
+            int d = dropNow(true, true, gone, ease);
+            Check(dropNow(false, true, gone, ease) == 0, "memory switch off still drops goodwill");
+            Check(dropNow(true, false, gone, ease) == 0, "a faction that remembers nothing is colder");
+            Check(dropNow(true, true, -1, ease) == RM_GraffitiKernel.MemoryColdDrop && RM_GraffitiKernel.MemoryColdDrop > 0, "an insult that stands does not hold the full drop");
+            Check(d >= 0 && d <= RM_GraffitiKernel.MemoryColdDrop, $"drop {d} out of range at gone {gone}");
+            if (gone >= 0)
+            {
+                int later = gone + r.Next(0, 20000);
+                Check(dropNow(true, true, later, ease) <= d, $"coldness grew after the insult went ({gone} -> {later})");
+                Check(dropNow(true, true, ease + r.Next(0, 1000), ease) == 0, "coldness never ends");
+                if (gone > 0 && gone < ease / 2) Check(d > 0, $"coldness gone at once (gone {gone})");
+                if (gone > ease / 2 && gone < ease) Check(d < RM_GraffitiKernel.MemoryColdDrop, $"no easing by half way (gone {gone}, drop {d})");
+            }
+            Check(RM_GraffitiKernel.MemoryOver(true, gone, ease) == (gone >= ease), "MemoryOver disagrees with the easing time");
+            int bg = r.Next(-100, 101);
+            int max = maxGood(bg, d);
+            if (d == 0) Check(max >= 100, "a ceiling with no drop");
+            else
+            {
+                Check(max <= bg, $"ceiling {max} above base {bg}");
+                Check(max >= bg - RM_GraffitiKernel.MemoryColdDrop, $"ceiling {max} takes more than the drop from {bg}");
+                Check(max >= -100, "ceiling under -100");
+                if (bg > -75) Check(max > -75, $"the ceiling alone turns a faction hostile (base {bg}, max {max})");
+                if (bg >= -55) Check(max == bg - d, $"ceiling {max} is not base {bg} less drop {d}");
+            }
+            // bar 7
+            bool pOn = r.Next(4) > 0, tOn = r.Next(4) > 0, lOn = r.Next(4) > 0, hostile = r.Next(4) > 0;
+            int standing = r.Next(3) == 0 ? r.Next(1, 3) : 0;
+            float roll = (float)r.NextDouble();
+            bool lv = leaves(pOn, tOn, lOn, hostile, standing, roll);
+            if (!pOn || !tOn || !lOn || !hostile || standing > 0) Check(!lv, "a lure left with a switch off, by a non-hostile hand, or beside a standing lure of that faction");
+            if (pOn && tOn && lOn && hostile && standing == 0) Check(lv == (roll < RM_GraffitiKernel.LureChance), "the lure roll is not honoured");
+            bool on = r.Next(4) > 0, onWall = r.Next(4) > 0, crossed = r.Next(2) == 0, same = r.Next(3) > 0;
+            bool dr = draws(on, onWall, crossed, same);
+            if (!on || !onWall || !same) Check(!dr, "a lure draws with the switch off, off its wall (scrubbed or painted over), or another faction's raid");
+            else Check(dr, crossed ? "crossing a lure out stopped it (the owner: it must not)" : "a standing lure does not draw its faction");
+            // nearest edge cell
+            int n = r.Next(0, 9);
+            var ds = new List<long>(); var ts = new List<int>();
+            for (int i = 0; i < n; i++) { ds.Add(r.Next(0, 6)); ts.Add(r.Next(0, 4)); }
+            int best = RM_GraffitiKernel.NearestIndex(ds, ts);
+            Check((best < 0) == (n == 0), "NearestIndex none/some");
+            for (int i = 0; i < n && best >= 0; i++) Check(ds[best] < ds[i] || (ds[best] == ds[i] && ts[best] <= ts[i]), "NearestIndex is not the nearest");
+            // bar 8
+            bool lumOn = r.Next(4) > 0, colonist = r.Next(4) > 0; int art = r.Next(0, 21), pig = r.Next(0, 8);
+            bool ok = lumOk(lumOn, colonist, art, pig);
+            if (!colonist) Check(!ok, "a raider's or stranger's mark may be luminous");
+            if (!lumOn) Check(!ok, "luminous with the switch off");
+            if (art < RM_GraffitiKernel.LuminousMinArtistic || pig < RM_GraffitiKernel.LuminousPigmentPerMark) Check(!ok, "luminous without the skill or the pigment");
+            if (lumOn && colonist && art >= RM_GraffitiKernel.LuminousMinArtistic && pig >= RM_GraffitiKernel.LuminousPigmentPerMark) Check(ok, "a trained colonist with pigment refused");
+            float plain = (float)(r.NextDouble() * 60 - 20);
+            float lb = lumBeauty(plain);
+            Check(lb >= plain + 5f, $"luminous {lb} is not much more beautiful than plain {plain}");
+            if (plain >= 4f) Check(lb >= plain * 1.5f, $"fine luminous work {lb} is not much more than plain {plain}");
+            float plain2 = plain + (float)r.NextDouble() * 5f;
+            Check(lumBeauty(plain2) >= lb, "luminous beauty not monotone in the plain mark's");
+            // bars 9 and 11
+            int pics = r.Next(1, 7), orig = r.Next(0, 5), variant = r.Next(-1, 9);
+            foreach (bool sl in new[] { true, false })
+            {
+                int sh = shown(variant, pics, orig, sl);
+                Check(sh >= 0 && sh < pics, $"look {sh} of {pics} does not exist");
+                int of = offered(pics, orig, sl);
+                Check(of >= 1 && of <= pics, $"offered {of} of {pics}");
+                if (!sl && orig > 0 && orig < pics) { Check(sh < orig, "second looks off shows a second look"); Check(of == orig, "second looks off offers a second look"); }
+                if (sl) { Check(of == pics, "second looks on does not offer every picture"); if (variant >= 0 && variant < pics) Check(sh == variant, "second looks on shows another picture than the mark's own"); }
+                if (variant >= 0 && variant < Math.Min(pics, orig > 0 ? orig : pics)) Check(sh == variant, "an original look changed with the switch");
+            }
+            float shim = RM_GraffitiKernel.Shimmer(r.NextDouble() * 5000, r.Next());
+            Check(shim >= 0f && shim <= 1f && !float.IsNaN(shim), $"shimmer {shim}");
+        }
+
+        private static List<string> Dream(int n, int seed)
+        {
+            Func<bool, bool, int, int, int> dn = RM_GraffitiKernel.MemoryDropNow;
+            Func<int, int, int> mg = RM_GraffitiKernel.MemoryMaxGoodwill;
+            Func<bool, bool, bool, bool, int, float, bool> lv = RM_GraffitiKernel.LeavesLure;
+            Func<bool, bool, bool, bool, bool> dr = RM_GraffitiKernel.LureDraws;
+            Func<bool, bool, int, int, bool> lo = RM_GraffitiKernel.LuminousAllowed;
+            Func<float, float> lb = RM_GraffitiKernel.LuminousBeauty;
+            Func<int, int, int, bool, int> sh = RM_GraffitiKernel.LookShown;
+            Func<int, int, bool, int> of = RM_GraffitiKernel.LooksOffered;
+            var fails = Loop("dream", Math.Max(n, 1), seed, r => DreamOne(r, dn, mg, lv, dr, lo, lb, sh, of));
+            // the shimmer must move: over ten seconds a glint is both dim and bright
+            for (int g = 0; g < 50; g++)
+            {
+                float lo2 = 1f, hi2 = 0f;
+                for (int i = 0; i < 400; i++) { float v = RM_GraffitiKernel.Shimmer(i * 0.025, g * 7919); lo2 = Math.Min(lo2, v); hi2 = Math.Max(hi2, v); }
+                if (hi2 - lo2 < 0.4f) fails.Add($"glint {g} does not shimmer (range {lo2}..{hi2})");
+            }
+            var mutants = new (string name, Action<Random> run)[]
+            {
+                ("memory never eases", r => DreamOne(r, (a, b, c, e) => a && b ? RM_GraffitiKernel.MemoryColdDrop : 0, mg, lv, dr, lo, lb, sh, of)),
+                ("memory ignores its switch", r => DreamOne(r, (a, b, c, e) => dn(true, b, c, e), mg, lv, dr, lo, lb, sh, of)),
+                ("memory forgotten the moment it goes", r => DreamOne(r, (a, b, c, e) => c >= 0 ? 0 : dn(a, b, c, e), mg, lv, dr, lo, lb, sh, of)),
+                ("ceiling can turn them hostile", r => DreamOne(r, dn, (b, d) => d <= 0 ? 100 : Math.Max(-100, b - d), lv, dr, lo, lb, sh, of)),
+                ("ceiling takes double", r => DreamOne(r, dn, (b, d) => d <= 0 ? 100 : mg(b, d) - d, lv, dr, lo, lb, sh, of)),
+                ("lure beside a standing lure", r => DreamOne(r, dn, mg, (a, b, c, d, e, f) => lv(a, b, c, d, 0, f), dr, lo, lb, sh, of)),
+                ("lure with lures off", r => DreamOne(r, dn, mg, (a, b, c, d, e, f) => lv(a, b, true, d, e, f), dr, lo, lb, sh, of)),
+                ("crossing out stops a lure", r => DreamOne(r, dn, mg, lv, (a, b, c, d) => a && b && !c && d, lo, lb, sh, of)),
+                ("a scrubbed lure still draws", r => DreamOne(r, dn, mg, lv, (a, b, c, d) => a && d, lo, lb, sh, of)),
+                ("any faction's lure draws", r => DreamOne(r, dn, mg, lv, (a, b, c, d) => a && b, lo, lb, sh, of)),
+                ("raiders paint luminous", r => DreamOne(r, dn, mg, lv, dr, (a, b, c, d) => lo(a, true, c, d), lb, sh, of)),
+                ("luminous without pigment", r => DreamOne(r, dn, mg, lv, dr, (a, b, c, d) => lo(a, b, c, 99), lb, sh, of)),
+                ("luminous is no more beautiful", r => DreamOne(r, dn, mg, lv, dr, lo, p => p + 1f, sh, of)),
+                ("second looks ignore their switch", r => DreamOne(r, dn, mg, lv, dr, lo, lb, (v, p, o, s) => sh(v, p, o, true), of)),
+                ("second looks offered when off", r => DreamOne(r, dn, mg, lv, dr, lo, lb, sh, (p, o, s) => p)),
+            };
+            foreach (var m in mutants)
+            {
+                var hit = Loop("dream mutant", Math.Max(n / 4, 1), seed, m.run);
+                Console.WriteLine($"  dream mutant '{m.name}': {(hit.Count > 0 ? "RED (caught)" : "GREEN (survived)")}");
+                if (hit.Count == 0 && n >= 1000) fails.Add($"dream mutant '{m.name}' survived every check: the family is blind to it");
+            }
+            return fails;
+        }
+
+        // ════════════════════════ v020 (HanSolo run 2: the 0.2.0 repairs) ════════════════════════
+        private static List<string> V020(int n, int seed)
+        {
+            return Loop("v020", Math.Max(n, 1), seed, r =>
+            {
+                Steps++;
+                // bar 5: no push, however bad, makes a raid's size or timing NaN, infinite or out of range
+                float[] bad = { float.NaN, float.PositiveInfinity, float.NegativeInfinity, -1f, 0f, 1e30f, (float)(r.NextDouble() * 10 - 3) };
+                foreach (float b in bad)
+                {
+                    float sane = RM_GraffitiKernel.SanePush(b);
+                    Check(sane >= RM_GraffitiKernel.PushMin && sane <= RM_GraffitiKernel.PushMax, $"SanePush({b}) = {sane} is outside the slider");
+                    int marks = r.Next(1, 5);
+                    float f = RM_GraffitiKernel.PressureFactor(true, marks, b);
+                    Check(!float.IsNaN(f) && f >= 1f && f <= RM_GraffitiKernel.PushMax, $"PressureFactor(push {b}) = {f}");
+                    float pts = RM_GraffitiKernel.PressurePoints(1000f, true, RM_PressureMode.Larger, marks, b);
+                    Check(!float.IsNaN(pts) && pts >= 1000f && pts <= 1000f * RM_GraffitiKernel.PushMax + 0.01f, $"raid points with push {b} = {pts}");
+                    int t = RM_GraffitiKernel.PressureReturnTicks(60000, true, RM_PressureMode.Sooner, marks, b);
+                    Check(t > 0 && t <= RM_GraffitiKernel.SoonerBaseDays * 60000, $"return ticks with push {b} = {t}");
+                }
+                Check(RM_GraffitiKernel.SanePush(float.NaN) == RM_GraffitiKernel.PushDefault, "a NaN push comes back as the shipped push");
+                int iv = RM_GraffitiKernel.SanePaintInterval(r.Next(-5000, 5000));
+                Check(iv >= 60 && iv <= 1000, "paint interval out of the slider");
+
+                // bar 2: at any two ages, a scrawl never inspects as prettier than a tally of the same craft; and fading never makes ugly work prettier
+                int craft = r.Next(0, 7);
+                float fs = (float)r.NextDouble(), ft = (float)r.NextDouble();
+                if (r.Next(4) == 0) fs = 1f; if (r.Next(4) == 0) ft = 0f;
+                int cs = Math.Min(craft, RM_GraffitiKernel.CraftCeiling(GraffitiForm.Scrawl)), ct = Math.Min(craft, RM_GraffitiKernel.CraftCeiling(GraffitiForm.Glyph));
+                float scrawl = RM_GraffitiKernel.WornBeauty(RM_GraffitiKernel.MarkBeauty(GraffitiForm.Scrawl, cs), fs);
+                float tally = RM_GraffitiKernel.WornBeauty(RM_GraffitiKernel.MarkBeauty(GraffitiForm.Glyph, ct), ft);
+                Check(Math.Round(scrawl) < Math.Round(tally), $"craft {craft}: scrawl faded {fs} inspects {scrawl}, tally faded {ft} inspects {tally}");
+                float made = (float)(r.NextDouble() * 40 - 12), f1 = (float)r.NextDouble(), f2 = (float)r.NextDouble();
+                float w1 = RM_GraffitiKernel.WornBeauty(made, Math.Min(f1, f2)), w2 = RM_GraffitiKernel.WornBeauty(made, Math.Max(f1, f2));
+                Check(w2 <= w1 + 1e-5f, $"beauty {made} rose with wear: {w1} -> {w2}");
+                Check(RM_GraffitiKernel.WornBeauty(made, 0f) == made, "fresh paint is worth what it was made");
+                Check(!float.IsNaN(RM_GraffitiKernel.WornBeauty(made, float.NaN)), "NaN fade");
+
+                // bar 1: two marks each painted no wider than OrderRoom leaves them never overlap
+                int apart = r.Next(1, 7);
+                float wa = 1f + r.Next(0, 5) * 0.5f, wb = 1f + r.Next(0, 5) * 0.5f;       // what each order expects of the other (named width, or 1 for Any)
+                float roomA = RM_GraffitiKernel.OrderRoom(apart, wb), roomB = RM_GraffitiKernel.OrderRoom(apart, wa);
+                float paintedA = Math.Min(wa, roomA), paintedB = Math.Min(wb, roomB);
+                // the neighbour is painted no wider than it was expected to be, so A within roomA clears it
+                Check(!RM_GraffitiKernel.WallMarksOverlap(apart, paintedA / 2f, wb / 2f) || paintedA <= 0f, $"orders {apart} apart: A {paintedA} wide lies over B {wb} wide");
+                Check(!RM_GraffitiKernel.WallMarksOverlap(apart, paintedB / 2f, paintedA / 2f) || paintedA <= 0f || paintedB <= 0f, "both painted to their room still overlap");
+                Check(RM_GraffitiKernel.OrderRoom(1, 1f) >= 1f, "two Any orders side by side must each have room for a one-cell mark");
+
+                // review C-F1 (0.2.2): a job the giver offers never ends with the order unchanged (it would be offered again at once, ten times a tick)
+                bool named = r.Next(2) == 0, may = r.Next(2) == 0, fits = r.Next(2) == 0;
+                bool noMark = named ? !may : !fits;
+                if (RM_GraffitiKernel.GiverOffers(named, may) && noMark)
+                    Check(RM_GraffitiKernel.SpendOrderWithoutMark(named), $"an offered order (named {named}, hand may {may}, a mark fits {fits}) found no mark and was kept: the job loops");
+                if (named && !may) Check(!RM_GraffitiKernel.GiverOffers(named, may), "a named order is offered to a hand that may not paint it");
+
+                // bar 3: a confrontation starts only with a painter who can answer
+                bool d = r.Next(2) == 0, m = r.Next(2) == 0, dr = r.Next(2) == 0, a = r.Next(2) == 0;
+                Check(RM_GraffitiKernel.ConfrontCanStart(d, m, dr, a) == !(d || m || dr || a), "ConfrontCanStart");
+            });
+        }
+
+        // ════════════════════════ v023 (HanSolo review of 0.2.2: every fault it found, read as a bar) ════════════════════════
+        // Facts from the 1.7.5028 decompile (PawnsArrivalModeWorker_*.cs, RaidStrategies.xml): worker, used by a raid strategy, Arrive reads
+        // parms.spawnCenter, TryResolveRaidSpawnCenter overwrites it.
+        private static readonly (string worker, bool raid, bool arriveUsesCentre, bool resolveOverwrites)[] ArrivalFacts =
+        {
+            ("PawnsArrivalModeWorker_EdgeWalkIn", true, true, false),
+            ("PawnsArrivalModeWorker_EdgeDrop", true, true, false),
+            ("PawnsArrivalModeWorker_EdgeWalkInGroups", true, false, false),
+            ("PawnsArrivalModeWorker_EdgeDropGroups", true, false, false),
+            ("PawnsArrivalModeWorker_CenterDrop", true, false, false),
+            ("PawnsArrivalModeWorker_RandomDrop", true, false, false),
+            ("PawnsArrivalModeWorker_EmergeFromWater", true, false, true),
+            ("PawnsArrivalModeWorker_EdgeWalkInDarkness", true, true, true),
+            ("PawnsArrivalModeWorker_EdgeWalkInDistributed", true, false, false),
+            ("PawnsArrivalModeWorker_EdgeWalkInDistributedGroups", true, false, false),
+            ("PawnsArrivalModeWorker_EdgeWalkInHateChanters", false, false, false),
+            ("PawnsArrivalModeWorker_ClusterDrop", false, false, false),
+            ("PawnsArrivalModeWorker_SpecificLocationDrop", false, false, false),
+        };
+
+        // Points factor curves of the vanilla modes (Core PawnsArrivalModes.xml, Anomaly), as (points, factor) pairs; none = 1.
+        private static float CurveOf(string worker, float pts)
+        {
+            float Lerp(float x0, float y0, float x1, float y1) { float t = Math.Max(0f, Math.Min(1f, (pts - x0) / (x1 - x0))); return y0 + (y1 - y0) * t; }
+            switch (worker)
+            {
+                case "PawnsArrivalModeWorker_EdgeWalkInGroups": case "PawnsArrivalModeWorker_EdgeDropGroups": return 0.9f;
+                case "PawnsArrivalModeWorker_CenterDrop": return Lerp(0, 0.5f, 5000, 0.3f);
+                case "PawnsArrivalModeWorker_RandomDrop": return Lerp(0, 0.7f, 5000, 0.45f);
+                default: return 1f;
+            }
+        }
+
+        private static readonly (string id, Action<Random> one)[] V023Items =
+        {
+            // F1, bar 1 (no mark goes over a neighbour's unordered): an Any order beside standing marks, painted to its room, never overlaps one.
+            ("F1", r =>
+            {
+                {
+                    int k = r.Next(-4, 5); if (k == 0 && r.Next(2) == 0) k = r.Next(1, 4);
+                    float w = 1f + r.Next(0, 7) * 0.5f;                 // the neighbour's width: 1..4 cells (Piece is 3)
+                    bool own = r.Next(3) == 0; float ownW = 1f + r.Next(0, 3) * 0.5f;
+                    if (k == 0) own = false;                             // the neighbour is the mark on the own cell then: tested as `own`
+                    float beside = RM_GraffitiKernel.BareRoomBeside(k, w);
+                    float withOwn = own ? 0f : beside;
+                    float room = RM_GraffitiKernel.AnyOrderRoom(withOwn, beside, own ? ownW : 0f);
+                    Check(!float.IsNaN(room) && room >= 0f, $"F1: room {room}");
+                    // what is painted: a mark no wider than the room (FitFor squeezes to it, never wider: the pick's narrowest fit must fit)
+                    float painted = room;
+                    if (painted > 0.01f)
+                        Check(!RM_GraffitiKernel.WallMarksOverlap(k, painted / 2f, w / 2f), $"F1: Any order {k} cells from a {w}-wide mark (own mark {own}) painted {painted} wide covers it (room {room}, bare {beside})");
+                }
+            }),
+            // C6: a named order is refused when its mark would reach a luminous mark beside it; one on the luminous mark's own cell goes over on purpose
+            ("C6", r =>
+            {
+                {
+                    int k = r.Next(-4, 5); float ow = 1f + r.Next(0, 7) * 0.5f, mw = 1f + r.Next(0, 5) * 0.5f; bool lum = r.Next(2) == 0;
+                    bool refused = RM_GraffitiKernel.OrderCoversLuminous(k, ow, mw, lum);
+                    bool covers = k != 0 && RM_GraffitiKernel.WallMarksOverlap(k, ow / 2f, mw / 2f);
+                    Check(refused == (lum && covers), $"C6: order {ow} wide {k} cells from a {(lum ? "luminous" : "plain")} {mw}-wide mark: refused {refused}, covers {covers}");
+                }
+            }),
+            // F2, bar 7 side effect: a lure moves a raid, never resizes it. Priced by the rolled mode whenever the lure swapped it.
+            ("F2", r =>
+            {
+                {
+                    var f = ArrivalFacts[r.Next(ArrivalFacts.Length)];
+                    int act = RM_GraffitiKernel.LureActionOf(f.worker);
+                    bool swapped = act == RM_GraffitiKernel.LureSwapWalk || act == RM_GraffitiKernel.LureSwapDrop;
+                    string to = act == RM_GraffitiKernel.LureSwapWalk ? "PawnsArrivalModeWorker_EdgeWalkIn" : "PawnsArrivalModeWorker_EdgeDrop";
+                    float pts = (float)(r.NextDouble() * 9000 + 35);
+                    bool inRaid = r.Next(5) != 0;
+                    bool rolled = RM_GraffitiKernel.PriceByRolledMode(inRaid, swapped, true);
+                    float unlured = pts * CurveOf(f.worker, pts);
+                    float lured = pts * CurveOf(swapped ? (rolled ? f.worker : to) : f.worker, pts);
+                    if (inRaid) Check(Math.Abs(lured - unlured) < 0.01f, $"F2: {f.worker} at {pts:0} points: lured raid priced {lured:0}, unlured {unlured:0}");
+                    // never outside a raid's own pricing, nor for a raid no lure swapped (a quest pricing an edge drop is an edge drop)
+                    Check(!RM_GraffitiKernel.PriceByRolledMode(false, true, true), "F2: a lured price outlived its raid");
+                    Check(!RM_GraffitiKernel.PriceByRolledMode(true, false, true), "F2: an unlured raid priced as if lured");
+                    Check(!RM_GraffitiKernel.PriceByRolledMode(true, true, false), "F2: a price asked for another mode was changed");
+                }
+            }),
+            // P21, bar 7: every arrival a raid strategy can roll is drawn by a lure, the right way for how its worker reads the centre
+            ("P2-1", r =>
+            {
+                foreach (var f in ArrivalFacts)
+                {
+                    int act = RM_GraffitiKernel.LureActionOf(f.worker);
+                    if (!f.raid) continue;
+                    int want = !f.arriveUsesCentre ? -1 : (f.resolveOverwrites ? RM_GraffitiKernel.LureSkip : RM_GraffitiKernel.LureKeep);
+                    if (want == -1) Check(act == RM_GraffitiKernel.LureSwapWalk || act == RM_GraffitiKernel.LureSwapDrop, $"P2-1: {f.worker} ignores a centre but a lure does {act}");
+                    else Check(act == want, $"P2-1: {f.worker}: lure action {act}, wants {want}");
+                    bool drop = f.worker.Contains("Drop");
+                    if (want == -1) Check((act == RM_GraffitiKernel.LureSwapDrop) == drop, $"P2-1: {f.worker} swapped to the wrong kind ({act})");
+                }
+            }),
+            // F3, bar 11 (off means off): with lures off, a lure is not called one
+            ("F3", r =>
+            {
+                {
+                    bool on = r.Next(2) == 0, isLure = r.Next(2) == 0;
+                    Check(RM_GraffitiKernel.LureShown(on, isLure) == (on && isLure), $"F3: lures {on}, a lure {isLure}: shown {RM_GraffitiKernel.LureShown(on, isLure)}");
+                }
+            }),
+            // F4, bar 11: with luminous off a luminous mark weathers like plain paint; a plain permanent mark (none made today) stays so
+            ("F4", r =>
+            {
+                {
+                    bool perm = r.Next(2) == 0, lum = r.Next(2) == 0, on = r.Next(2) == 0;
+                    bool want = perm && (!lum || on);
+                    Check(RM_GraffitiKernel.PermanentNow(perm, lum, on) == want, $"F4: permanent {perm} luminous {lum} switch {on}: permanent now {!want}");
+                }
+            }),
+            // F5, bar 6: an insult to a faction that its visitors read while memory is on is remembered, whether or not they read it before
+            ("F5", r =>
+            {
+                {
+                    bool on = r.Next(2) == 0, them = r.Next(2) == 0, def = r.Next(2) == 0, ours = r.Next(2) == 0, first = r.Next(2) == 0;
+                    Check(RM_GraffitiKernel.RemembersAtRead(on, them, def, ours, first) == (on && them && !def && ours), $"F5: on {on} theirs {them} defaced {def} ours {ours} first {first}");
+                }
+            }),
+            // F6, 0.1.0 bar art_skill: a poor or awful mural moves nobody; Normal or better does
+            ("F6", r =>
+            {
+                {
+                    int craft = r.Next(0, 7); bool has = r.Next(4) != 0;
+                    RM_Meaning m = RM_GraffitiKernel.MuralMeaning(has, craft);
+                    bool moving = m == RM_Meaning.Beauty;
+                    Check(moving == (!has || craft >= RM_GraffitiKernel.Normal), $"F6: mural craft {craft} (has {has}) means {m}");
+                    if (has && craft < RM_GraffitiKernel.Normal)
+                    {
+                        RM_Viewer v = new RM_Viewer { kind = r.Next(2) == 0, opinionOfMaker = r.Next(-100, 101) };
+                        Check(RM_GraffitiKernel.ReactionOf(m, v) != RM_Reaction.Moved, $"F6: an awful mural moved a viewer (craft {craft})");
+                    }
+                }
+            }),
+            // P2-2: one mockery of one person per cooldown, a reply in paint included
+            ("P2-2", r =>
+            {
+                {
+                    bool due = r.Next(2) == 0, standing = r.Next(2) == 0, clean = r.Next(2) == 0;
+                    int act = RM_GraffitiKernel.ReplyNow(due, standing, clean);
+                    if (!due) Check(act != RM_GraffitiKernel.ReplyPaint, "P2-2: a reply painted inside the mockery cooldown");
+                    else Check(act == RM_GraffitiKernel.ReplyPaint, "P2-2: a due reply was not painted");
+                    if (act == RM_GraffitiKernel.ReplyDeface) Check(standing && clean, "P2-2: crossed out a mark that is gone, or by a hand that won't clean");
+                }
+            }),
+            // C2: a grudge's rag or brush is cleaning work, and keeps the player's work settings
+            ("C2", r =>
+            {
+                {
+                    bool dis = r.Next(2) == 0, ws = r.Next(4) != 0, active = r.Next(2) == 0;
+                    Check(RM_GraffitiKernel.GrudgeCleanAllowed(dis, ws, active) == (!dis && (!ws || active)), $"C2: disabled {dis} settings {ws} active {active}");
+                }
+            }),
+            // home, bar 7: lures only on a player's home
+            ("home", r =>
+            {
+                {
+                    bool home = r.Next(2) == 0;
+                    Check(RM_GraffitiKernel.LureMapAllowed(home) == home, $"lead: lure painted on a map that is home {home}");
+                }
+            }),
+            // unspawned, bar 3: a confrontation waits for a painter carried off or in a pod; drops for one dead, destroyed, missing or on another map
+            ("unspawned", r =>
+            {
+                {
+                    bool miss = r.Next(5) == 0, dead = r.Next(4) == 0, gone = r.Next(6) == 0, spawned = r.Next(2) == 0, same = r.Next(3) != 0;
+                    bool want = miss || dead || gone || (spawned && !same);
+                    Check(RM_GraffitiKernel.GrudgePainterGone(miss, dead, gone, spawned, same) == want, $"lead: painter missing {miss} dead {dead} destroyed {gone} spawned {spawned} same map {same}");
+                }
+            }),
+            // C1, bar 10 (reads at play zoom): on a mark 1.25 wide or less the signature is at most 0.4 of the mark (the review: "nearly as big as
+            // the mark"), and stays legible (0.3 cell, our own floor); wider marks keep the 0.2.2 signature; never larger on a narrower mark
+            ("C1", r =>
+            {
+                {
+                    float w = (float)(r.NextDouble() * 4 + 0.5);
+                    float s = RM_GraffitiKernel.SignatureWidth(w);
+                    if (w <= 1.25f) Check(s <= 0.4f * w + 1e-4f && s >= Math.Min(0.3f, 0.4f * w) - 1e-4f, $"C1: signature {s:0.00} on a {w:0.00}-wide mark");
+                    else Check(Math.Abs(s - Math.Min(w * 0.64f, 0.85f)) < 1e-4f, $"C1: signature on a wide mark changed: {s}");
+                    float w2 = w + (float)r.NextDouble();
+                    Check(RM_GraffitiKernel.SignatureWidth(w2) >= s - 1e-4f, $"C1: signature shrank on the wider mark {w2}");
+                }
+            }),
+            // C5: a wall rebuilt in place keeps its marks; a wall gone for good, or not rebuilt in the grace, takes them
+            ("C5", r =>
+            {
+                {
+                    int t = r.Next(0, 3 * RM_GraffitiKernel.RebuildGraceTicks);
+                    bool wall = r.Next(3) == 0, rebuild = r.Next(2) == 0;
+                    int fate = RM_GraffitiKernel.HeldMarkFate(wall, rebuild, t);
+                    int want = t > RM_GraffitiKernel.RebuildGraceTicks ? RM_GraffitiKernel.HoldLost : wall ? RM_GraffitiKernel.HoldRestore : rebuild ? RM_GraffitiKernel.HoldKeep : RM_GraffitiKernel.HoldLost;
+                    Check(fate == want, $"C5: wall {wall} rebuild {rebuild} held {t}: fate {fate}, wants {want}");
+                }
+            }),
+        };
+
+        private static List<string> V023(int n, int seed)
+        {
+            var fails = new List<string>();
+            foreach (var it in V023Items)
+            {
+                var f = Loop("v023 " + it.id, Math.Max(n / V023Items.Length, 1), seed, r => { Steps++; it.one(r); });
+                Console.WriteLine($"  v023 {it.id}: {Math.Max(n / V023Items.Length, 1)} cases, {(f.Count == 0 ? "GREEN" : "RED")}");
+                fails.AddRange(f);
+            }
+            // C4: the two raider switches say different things: only the lure switch says "lure"
+            if (RM_GraffitiKernel.BreachSwitchLabel.ToLowerInvariant().Contains("lure")) fails.Add($"C4: the breach switch '{RM_GraffitiKernel.BreachSwitchLabel}' says lure beside '{RM_GraffitiKernel.LureSwitchLabel}'");
+            // C3: with a lure among the marks, the letter must not leave "cross out" as the whole cure
+            string withLure = RM_GraffitiKernel.PressureAdvice(true), without = RM_GraffitiKernel.PressureAdvice(false);
+            if (!withLure.Contains("lure") || !withLure.Contains("crossing it out won't")) fails.Add("C3: pressure advice with a lure standing says cross out lifts the threat, no word on the lure: " + withLure);
+            if (without.Contains("lure")) fails.Add("C3: advice speaks of a lure where there is none");
+            if (!NamesCure(without)) fails.Add("C3: the push is lifted by scrub or cross-out; the advice lost it");
+            Console.WriteLine($"  v023 worst: checked {ArrivalFacts.Length} arrival workers per case");
+            return fails;
+        }
+
+        // ════════════════════════ v024: the review of 0.2.3 (F1-F7, F9, F10). Built with GRAFFITI_RED_023 the kernel decides as 0.2.3 did,
+        // and each item reads RED; without it, GREEN. Worst values are printed per item. ════════════════════════
+        private static double v024Worst;
+        private static string v024WorstWhat = "-";
+        private static void V024Worst(double v, string what) { if (v > v024Worst) { v024Worst = v; v024WorstWhat = what; } }
+
+        private static readonly (string id, Action<Random> one)[] V024Items =
+        {
+            // F1, bar 7 (a forced lure goes up): among the raider's nearby wall cells, if any fits the lure (room >= its narrowest fit, 1.5 x
+            // MinFit 0.8 = 1.2; WallRoom gives 1, 2 on a side face, 3, 5, 7) with no lure within reach, a cell is found, and every cell offered fits.
+            ("F1", r =>
+            {
+                int n = r.Next(1, 30);
+                float need = 1.5f * 0.8f;
+                float[] roomsOf = { 1f, 1f, 2f, 3f, 5f, 7f };
+                var rooms = new List<float>(); var marked = new List<bool>(); var near = new List<bool>();
+                for (int i = 0; i < n; i++) { rooms.Add(roomsOf[r.Next(roomsOf.Length)]); marked.Add(r.Next(3) == 0); near.Add(r.Next(5) == 0); }
+                if (r.Next(2) == 0) { rooms[0] = 1f; }                  // the finder's first cell a wall's end: the 0.2.3 loss
+                var pool = RM_GraffitiKernel.LureCells(rooms, marked, near, need);
+                bool any = false, anyBare = false;
+                for (int i = 0; i < n; i++) if (rooms[i] >= need && !near[i]) { any = true; if (!marked[i]) anyBare = true; }
+                Check(pool.Count > 0 == any, $"F1: {n} wall cells, one fits {any}, offered {pool.Count}: the owed lure dropped");
+                foreach (int i in pool)
+                {
+                    Check(rooms[i] >= need && !near[i], $"F1: offered a cell of room {rooms[i]} (needs {need}) or by a lure ({near[i]})");
+                    if (anyBare) Check(!marked[i], "F1: a marked cell offered while a bare one fits");
+                }
+                V024Worst(0, "F1");
+            }),
+            // F2, bar 7 and owner 2026-11-07 ("Crossing out a lure shouldn't stop it"): the player's cross-out order on a mark crosses it out,
+            // and the crossed-out lure still draws.
+            ("F2", r =>
+            {
+                bool cross = r.Next(2) == 0, there = r.Next(2) == 0;
+                bool acts = RM_GraffitiKernel.CrossOutOrderActs(cross, there);
+                Check(acts == (cross && there), $"F2: cross-out order {cross} on a mark {there}: crosses it out {acts}");
+                if (acts) Check(RM_GraffitiKernel.LureDraws(true, true, true, true), "F2: a crossed-out lure stopped drawing");
+            }),
+            // F3, the tooltip's word "weather like plain paint" from the switch going off: a luminous mark of any age, looked at while on any
+            // number of times, then off: its wear d days after is d/life (to float error), never its whole age.
+            ("F3", r =>
+            {
+                float life = 2f + (float)r.NextDouble() * 60f;
+                float age = (float)r.NextDouble() * life * 12f;          // up to twelve plain lives old when the switch goes off
+                int looksOn = r.Next(0, 6);
+                float wear = -1f; bool reckoned = false; float t = 0f;
+                for (int i = 0; i < looksOn; i++)
+                {
+                    float step = age * (float)r.NextDouble() / Math.Max(looksOn, 1);
+                    t += step;
+                    wear = RM_GraffitiKernel.WearNow(true, true, wear, reckoned, t, reckoned ? step : 0f, life);
+                    reckoned = true;
+                }
+                // off: a look at the moment, then d days on
+                float lag = (float)r.NextDouble() * 0.2f * life;          // the first look after off comes up to a fifth of a life late
+                float atOff = age;
+                wear = RM_GraffitiKernel.WearNow(true, true, wear, reckoned, atOff, reckoned ? atOff - t : 0f, life);     // the last look while on
+                reckoned = true;
+                wear = RM_GraffitiKernel.WearNow(false, true, wear, reckoned, atOff + lag, lag, life);
+                double err = Math.Abs(wear - lag / life);
+                V024Worst(err, $"F3 life {life:F1} age {age:F1}");
+                Check(err < 1e-4, $"F3: a luminous mark {age:F1} days old (life {life:F1}) worn {wear:F3} a {lag:F1}-day look after the switch went off; wants {lag / life:F3}");
+                // a plain mark is untouched: first look, its whole age
+                float plain = RM_GraffitiKernel.WearNow(false, false, -1f, false, age, 0f, life);
+                Check(Math.Abs(plain - age / life) < 1e-4, $"F3: a plain mark's first wear {plain} is not its age {age / life}");
+                // a 0.2.3 save's luminous mark (never reckoned) found with the switch already off starts at 0, not its age
+                float saved = RM_GraffitiKernel.WearNow(false, true, -1f, false, age, 0f, life);
+                Check(saved == 0f, $"F3: a luminous mark from a 0.2.3 save, switch off, starts worn {saved}");
+            }),
+            // F4: a luminous order with the switch off is not worked; any other order is.
+            ("F4", r =>
+            {
+                bool on = r.Next(2) == 0, lum = r.Next(2) == 0;
+                bool worked = RM_GraffitiKernel.LuminousOrderWorked(on, lum);
+                Check(worked == (on || !lum), $"F4: switch on {on}, luminous order {lum}: worked {worked}");
+            }),
+            // F5: nobody paints the player's mark about themselves; anyone else may.
+            ("F5", r =>
+            {
+                bool self = r.Next(2) == 0;
+                Check(RM_GraffitiKernel.GiverOffersAbout(self) == !self, $"F5: painter is the subject {self}: offered {RM_GraffitiKernel.GiverOffersAbout(self)}");
+            }),
+            // F6 (raid_mark_troubles) and F7: no grudge walks out to a hostile painter; against one it scrubs their standing mark; a lure is
+            // never scrubbed on a grudge; a friendly painter's grudge is as before.
+            ("F6", r =>
+            {
+                var a = (RM_Answer)r.Next(5); bool hostile = r.Next(2) == 0, standing = r.Next(2) == 0, kept = standing && r.Next(2) == 0;
+                RM_Answer got = RM_GraffitiKernel.GrudgeAnswer(a, hostile, standing, kept);
+                if (hostile) Check(got != RM_Answer.Confront, $"F6: {a} against a hostile painter stays a confrontation");
+                if (hostile && a == RM_Answer.Confront) Check(standing ? got != RM_Answer.None : got == RM_Answer.None, $"F6: confront of a hostile, mark standing {standing}: {got}");
+                if (kept) Check(got != RM_Answer.Scrub, $"F7: a grudge scrubs a lure ({a} -> {got})");
+                if (!hostile && !kept) Check(got == a, $"F6: a grudge against a friend changed {a} -> {got}");
+            }),
+            // F7: a lure (lures on) is kept from every clean but the player's own order, whatever the own/devotional switch; lures off, or not
+            // a lure, the 0.2.3 protection stands.
+            ("F7", r =>
+            {
+                bool[] f = new bool[9];
+                for (int i = 0; i < 9; i++) f[i] = r.Next(2) == 0;
+                f[2] = f[3] = f[2] || r.Next(3) > 0;                     // mostly real marks with an extension
+                bool prot = RM_GraffitiKernel.ProtectsFromAutoClean(f[0], f[1], f[2], f[3], f[4], f[5], f[6], f[7], f[8]);
+                bool old = RM_GraffitiKernel.ProtectsFromAutoClean(f[0], f[1], f[2], f[3], f[4], f[5], f[6]);
+                bool lure = f[2] && f[3] && f[7] && f[8];
+                Check(prot == (lure ? !f[0] : old), $"F7: ProtectsFromAutoClean({string.Join(",", f)}) = {prot}");
+                if (f[0]) Check(!prot, "F7: the player's forced clean was blocked");
+                Check(RM_GraffitiKernel.LureKept(false, true, true) && !RM_GraffitiKernel.LureKept(true, true, true) && !RM_GraffitiKernel.LureKept(false, false, true),
+                    "F7: a lure is kept from the rounds and a fit, not from the player's order, and not with lures off");
+            }),
+            // F9, bar 9: only a signature tag is in the painter's fixed hand; a mockery, tribute, memorial or cross-out (Tag form, unpigmented)
+            // is chosen as any mark is. With PickFree, a wall of k such marks by one painter shows min(k, looks) different pictures.
+            ("F9", r =>
+            {
+                bool tagForm = r.Next(2) == 0, pig = r.Next(2) == 0;
+                bool signed = RM_GraffitiKernel.HandSigned(tagForm, pig);
+                Check(signed == (tagForm && pig), $"F9: form Tag {tagForm}, pigmented {pig}: in the fixed hand {signed}");
+                int looks = r.Next(2, 5), k = r.Next(2, 9), id = r.Next(1, 100000);
+                var used = new HashSet<int>();
+                for (int i = 0; i < k; i++)
+                    used.Add(RM_GraffitiKernel.HandSigned(true, false) ? RM_GraffitiKernel.HandChoice(id, looks, 1) : RM_GraffitiKernel.PickFree(looks, used, (float)r.NextDouble()));
+                Check(used.Count == Math.Min(k, looks), $"F9: {k} mockeries by one painter show {used.Count} of {looks} pictures");
+            }),
+            // F10: the letter names a lure only while lures are on.
+            ("F10", r =>
+            {
+                bool on = r.Next(2) == 0, any = r.Next(2) == 0;
+                string s = RM_GraffitiKernel.PressureAdviceFor(on, any);
+                Check(s.Contains("lure") == (on && any), $"F10: lures on {on}, a lure standing {any}: advice '{s}'");
+                Check(NamesCure(s), "F10: the advice lost its cure");
+            }),
+        };
+
+        private static List<string> V024(int n, int seed)
+        {
+            var fails = new List<string>();
+            v024Worst = 0; v024WorstWhat = "-";
+            foreach (var it in V024Items)
+            {
+                int each = Math.Max(n / V024Items.Length, 1);
+                var f = Loop("v024 " + it.id, each, seed, r => { Steps++; it.one(r); });
+                Console.WriteLine($"  v024 {it.id}: {each} cases, {(f.Count == 0 ? "GREEN" : "RED " + f.Count)}");
+                fails.AddRange(f);
+            }
+            Console.WriteLine($"  v024 worst F3 wear error {v024Worst:E2} (limit 1e-4) at {v024WorstWhat}");
+            return fails;
+        }
+
+        // ════════════════════════ v030: the blood lure (the owner's lure design 2026-12-18 and its addendum: mild words, no numbers) ════════════════════════
+        private static bool HasDigit(string s) { foreach (char c in s) if (char.IsDigit(c)) return true; return false; }
+        private static float RndF(Random r, float lo, float hi) { return lo + (float)r.NextDouble() * (hi - lo); }
+
+        private static readonly (string id, Action<Random> one)[] V030Items =
+        {
+            // B1 the blood weathers: stays in 0..1, never grows, rain on an open wall eats it faster, a roof keeps rain off, nine dry days take it all.
+            ("B1", r =>
+            {
+                float b = RndF(r, -0.2f, 1.2f), d = r.Next(8) == 0 ? float.NaN : RndF(r, -1f, 12f), rain = RndF(r, 0f, 1.5f);
+                bool harsh = r.Next(2) == 0, roofed = r.Next(3) == 0;
+                float m = RM_GraffitiKernel.LureRainMult(rain, harsh, roofed);
+                Check(m >= 1f && m <= 6f, $"B1: rain mult {m} out of 1..6");
+                if (roofed) Check(m == 1f, "B1: rain reached a roofed lure");
+                if (!roofed && rain > 0f) Check(m > 1f, "B1: rain on an open wall did nothing");
+                if (!roofed && rain > 0f && harsh) Check(m > RM_GraffitiKernel.LureRainMult(rain, false, false), "B1: harsh rain no harsher");
+                float after = RM_GraffitiKernel.LureBloodAfter(b, d, m);
+                float clamped = b < 0f ? 0f : (b > 1f ? 1f : b);
+                Check(after >= 0f && after <= 1f && !float.IsNaN(after), $"B1: blood {b} after {d} days at x{m} = {after}");
+                Check(after <= clamped + 1e-6f, $"B1: blood grew {clamped} -> {after}");
+                if (d > 0f && clamped > 0f) Check(RM_GraffitiKernel.LureBloodAfter(b, d, m * 2f) <= after + 1e-6f, "B1: faster rate left more blood");
+                if (clamped > 0f && d > 0f && !roofed && rain > 0.05f && RM_GraffitiKernel.LureBloodAfter(b, d, 1f) > 0f)
+                    Check(after < RM_GraffitiKernel.LureBloodAfter(b, d, 1f), "B1: rain left as much as dry");
+                Check(RM_GraffitiKernel.LureBloodAfter(1f, RM_GraffitiKernel.LureBloodDays, 1f) == 0f, "B1: a lifetime of dry days left blood");
+                Check(Math.Abs(RM_GraffitiKernel.LureBloodAfter(1f, 1f, 1f) - (1f - 1f / RM_GraffitiKernel.LureBloodDays)) < 1e-5f, "B1: one dry day is not one lifetime share");
+                // gathered hour by hour equals all at once (the Weather pass looks every hour)
+                float stepB = clamped, total = 0f; int hours = r.Next(1, 200);
+                for (int i = 0; i < hours; i++) { stepB = RM_GraffitiKernel.LureBloodAfter(stepB, 1f / 24f, m); total += 1f / 24f; }
+                Check(Math.Abs(stepB - RM_GraffitiKernel.LureBloodAfter(clamped, total, m)) < 1e-4f, $"B1: hourly {stepB} vs at once {RM_GraffitiKernel.LureBloodAfter(clamped, total, m)}");
+            }),
+            // B2 the words: a look for every blood, graded by blood (fresher never reads more faded), rain only turns "fading" into "fading
+            // rapidly", and no player-facing word carries a number.
+            ("B2", r =>
+            {
+                float b = r.Next(10) == 0 ? float.NaN : RndF(r, -0.1f, 1.1f), b2 = RndF(r, -0.1f, 1.1f);
+                bool wet = r.Next(2) == 0;
+                int look = RM_GraffitiKernel.LureLook(b, wet);
+                Check(look >= 0 && look < RM_GraffitiKernel.LureLookWords.Length, $"B2: look {look} for blood {b}");
+                int dry = RM_GraffitiKernel.LureLook(b, false);
+                Check(dry != 3, "B2: 'fading rapidly' without rain");
+                if (wet && dry != look) Check(look == 3 && (dry == 1 || dry == 2), $"B2: rain changed look {dry} to {look}");
+                if (!float.IsNaN(b))
+                {
+                    int dry2 = RM_GraffitiKernel.LureLook(b2, false);
+                    int rank(int l) { return l == 3 ? 2 : l; }
+                    if (b2 > b) Check(rank(dry2) <= rank(dry), $"B2: blood {b2} reads more faded ({dry2}) than {b} ({dry})");
+                    if (b >= 0.75f) Check(look == 0, "B2: fresh blood not 'fresh and dark'");
+                    if (b < 0.2f) Check(look == 4, "B2: faint blood not 'barely visible'");
+                }
+                foreach (string w in RM_GraffitiKernel.LureLookWords) Check(!HasDigit(w), "B2: a number in '" + w + "'");
+                string claim = RM_GraffitiKernel.LureClaimWords(b);
+                Check(!HasDigit(claim) && !claim.Contains("%") && !claim.Contains("day"), "B2: a number or countdown in '" + claim + "'");
+            }),
+            // B3 the cleaner: a psychopath or bloodlust hand takes nothing; a kind or squeamish hand never takes less than a plain one; barely
+            // visible blood spares the plain hand and eases the heavy one.
+            ("B3", r =>
+            {
+                bool unmoved = r.Next(2) == 0, sensitive = r.Next(2) == 0;
+                float b = RndF(r, 0f, 1f);
+                int st = RM_GraffitiKernel.ScrubTraumaStage(unmoved, sensitive, b);
+                Check(st >= -1 && st <= 1, $"B3: stage {st}");
+                if (unmoved) Check(st == -1, "B3: an unmoved hand was hurt");
+                if (!unmoved) Check(RM_GraffitiKernel.ScrubTraumaStage(false, true, b) >= RM_GraffitiKernel.ScrubTraumaStage(false, false, b), "B3: the kind hand took less than the plain one");
+                if (!unmoved && b >= 0.2f) Check(st == (sensitive ? 1 : 0), $"B3: visible blood, sensitive {sensitive}: stage {st}");
+                if (!unmoved && b < 0.2f) Check(st == (sensitive ? 0 : -1), $"B3: faint blood, sensitive {sensitive}: stage {st}");
+            }),
+            // B4 the pull: none with lures off, threats off or no blood; it grows with the blood and stays modest; the lure's own call waits
+            // its gap.
+            ("B4", r =>
+            {
+                bool on = r.Next(4) != 0, big = r.Next(4) != 0;
+                float b = RndF(r, -0.2f, 1.2f), b2 = RndF(r, -0.2f, 1.2f);
+                float day = RM_GraffitiKernel.LureRaidChancePerDay(on, big, b), pick = RM_GraffitiKernel.LureBandPickChance(on, b);
+                Check(day >= 0f && day <= RM_GraffitiKernel.LureRaidChanceMax + 1e-6f && pick >= 0f && pick <= 0.6f + 1e-6f, $"B4: day {day}, pick {pick}");
+                if (!on || b <= 0f) Check(day == 0f && pick == 0f, "B4: a pull with lures off or no blood");
+                if (!big) Check(day == 0f, "B4: a call with big threats off");
+                if (b2 > b) Check(RM_GraffitiKernel.LureRaidChancePerDay(on, big, b2) >= day && RM_GraffitiKernel.LureBandPickChance(on, b2) >= pick, "B4: more blood pulled less");
+                float since = RndF(r, -1f, 10f);
+                Check(RM_GraffitiKernel.LureRaidMayCome(since) == (since >= RM_GraffitiKernel.LureRaidGapDays), $"B4: gap {since}");
+            }),
+            // B5 paint over: a grudge only by a colonist's brush, over a hostile band's lure, lures on, and on about half the rolls.
+            ("B5", r =>
+            {
+                bool on = r.Next(2) == 0, col = r.Next(2) == 0, hostile = r.Next(2) == 0; float roll = (float)r.NextDouble();
+                bool g = RM_GraffitiKernel.LurePaintOverGrudge(on, col, hostile, roll);
+                Check(g == (on && col && hostile && roll < RM_GraffitiKernel.LurePaintOverGrudgeChance), $"B5: grudge {g}");
+                Check(RM_GraffitiKernel.LurePaintOverGoodwill < 0, "B5: the grudge costs nothing");
+                float pts = r.Next(6) == 0 ? float.NaN : RndF(r, -100f, 5000f); bool act = r.Next(2) == 0;
+                float got = RM_GraffitiKernel.LureGrudgePoints(pts, on, act);
+                if (on && act && pts > 0f) Check(Math.Abs(got - pts * RM_GraffitiKernel.LureGrudgeFactor) < 1e-2f && got > pts, $"B5: grudge raid {pts} -> {got}");
+                else Check(got.Equals(pts), $"B5: no grudge, yet {pts} -> {got}");
+            }),
+        };
+
+        // B6, the trade-off in sum: a fresh lure left alone in dry weather brings its band back of its own accord about once in two or three
+        // lures over its life (expected 0.2..0.9), and in steady rain less often; never more than LureBloodDays / gap + 1 times.
+        private static List<string> V030Sum(int n, int seed)
+        {
+            var fails = new List<string>();
+            foreach (float rain in new[] { 0f, 1f })
+            {
+                var r = new Random(seed); double calls = 0; int most = 0;
+                for (int k = 0; k < n; k++)
+                {
+                    float b = 1f; float since = 0f; int c = 0;
+                    for (int day = 1; day <= 30 && b > 0f; day++)
+                    {
+                        b = RM_GraffitiKernel.LureBloodAfter(b, 1f, RM_GraffitiKernel.LureRainMult(rain, false, false));
+                        since += 1f;
+                        if (b <= 0f) break;
+                        if (RM_GraffitiKernel.LureRaidMayCome(since) && r.NextDouble() < RM_GraffitiKernel.LureRaidChancePerDay(true, true, b)) { c++; since = 0f; }
+                    }
+                    calls += c; if (c > most) most = c;
+                }
+                double mean = calls / n;
+                Console.WriteLine($"  v030 B6 rain {rain}: {mean:F3} calls per lure on average, at most {most}");
+                Cases += n;
+                if (rain == 0f && (mean < 0.2 || mean > 0.9)) fails.Add($"B6: dry lure brings {mean:F3} calls on average (want 0.2..0.9)");
+                if (rain == 1f && mean > 0.2) fails.Add($"B6: a rained-on lure still brings {mean:F3}");
+                if (most > (int)(RM_GraffitiKernel.LureBloodDays / RM_GraffitiKernel.LureRaidGapDays) + 1) fails.Add($"B6: {most} calls from one lure");
+            }
+            return fails;
+        }
+
+        private static List<string> V030(int n, int seed)
+        {
+            var fails = new List<string>();
+            foreach (var it in V030Items)
+            {
+                int each = Math.Max(n / V030Items.Length, 1);
+                var f = Loop("v030 " + it.id, each, seed, r => { Steps++; it.one(r); });
+                Console.WriteLine($"  v030 {it.id}: {each} cases, {(f.Count == 0 ? "GREEN" : "RED " + f.Count)}");
+                fails.AddRange(f);
+            }
+            fails.AddRange(V030Sum(Math.Max(n / 4, 1), seed));
+            return fails;
+        }
+
+        // ════════════════════════ v031: what a review of 0.3.0 found (R1-R5) ════════════════════════
+        private static readonly (string id, Action<Random> one)[] V031Items =
+        {
+            // C1 (R2) the picture agrees with the words: fresh is step 0, "barely visible" is step 3 or 4, fresher never draws more faded,
+            // and the ink thins with the step but never vanishes while it stands.
+            ("C1", r =>
+            {
+                float b = r.Next(10) == 0 ? float.NaN : RndF(r, -0.2f, 1.2f), b2 = RndF(r, -0.2f, 1.2f);
+                int st = RM_GraffitiKernel.LureStep(b), look = RM_GraffitiKernel.LureLook(b, false);
+                Check(st >= 0 && st <= 4, $"C1: step {st}");
+                Check((look == 0) == (st == 0), $"C1: blood {b} reads look {look} but draws step {st}");
+                Check((look == 4) == (st >= 3), $"C1: blood {b} reads look {look} but draws step {st}");
+                if (!float.IsNaN(b) && b2 > b) Check(RM_GraffitiKernel.LureStep(b2) <= st, $"C1: fresher blood {b2} drawn more faded than {b}");
+                for (int k = 0; k < 4; k++) Check(RM_GraffitiKernel.LureAlpha(k + 1) < RM_GraffitiKernel.LureAlpha(k), $"C1: alpha does not thin at step {k + 1}");
+                float a = RM_GraffitiKernel.LureAlpha(st);
+                Check(a >= 0.15f && a <= 1f, $"C1: alpha {a}");
+                Check(RM_GraffitiKernel.LureAlpha(4) <= 0.2f, "C1: 'barely visible' still drawn solid");
+            }),
+            // C2 (R1) the ink is blood: red over green and blue at every step, darker as it dries, no step drawn as paint white.
+            ("C2", r =>
+            {
+                int st = r.Next(-1, 6);
+                RM_Rgb c = RM_GraffitiKernel.LureInk(st);
+                Check(c.r > c.g + 0.2f && c.r > c.b + 0.2f, $"C2: ink {c.r},{c.g},{c.b} at {st} is not red");
+                Check(c.r <= 1f && c.g >= 0f && c.b >= 0f, "C2: ink out of range");
+                if (st > 0 && st <= 4) Check(RM_GraffitiKernel.LureInk(st).r < RM_GraffitiKernel.LureInk(st - 1).r, "C2: dried blood no darker");
+            }),
+            // C3 (R3) the raid pressure fades with the blood: a paint mark presses in full, a lure by its blood; the factor stays between 1
+            // and the full push, grows with strength, and is the old factor at full strength.
+            ("C3", r =>
+            {
+                bool shown = r.Next(2) == 0, on = r.Next(5) != 0;
+                float b = r.Next(10) == 0 ? float.NaN : RndF(r, -1.2f, 1.2f), push = r.Next(10) == 0 ? float.NaN : RndF(r, -2f, 5f);
+                float w = RM_GraffitiKernel.MarkPressureWeight(shown, b);
+                Check(w >= 0f && w <= 1f && !float.IsNaN(w), $"C3: weight {w}");
+                if (!shown) Check(w == 1f, "C3: a paint mark pressed less than in full");
+                if (shown && b >= 0f && b <= 1f) Check(w == b, $"C3: lure at blood {b} weighs {w}");
+                float s1 = RndF(r, -0.5f, 1.5f), s2 = RndF(r, -0.5f, 1.5f);
+                float f1 = RM_GraffitiKernel.PressureFactorAt(on, s1, push), f2 = RM_GraffitiKernel.PressureFactorAt(on, s2, push);
+                float full = RM_GraffitiKernel.PressureFactor(on, 1, push);
+                Check(f1 >= 1f && f1 <= full + 1e-5f && !float.IsNaN(f1), $"C3: factor {f1} outside 1..{full}");
+                if (s2 > s1) Check(f2 >= f1 - 1e-6f, "C3: more blood pressed less");
+                Check(Math.Abs(RM_GraffitiKernel.PressureFactorAt(on, 1f, push) - full) < 1e-6f, "C3: full strength is not the old factor");
+                Check(RM_GraffitiKernel.PressureFactorAt(on, 0f, push) == 1f, "C3: no blood still pressed");
+                if (on && full > 1f && s1 > 0.01f && s1 < 0.99f) Check(f1 > 1f && f1 < full, $"C3: blood {s1} did not press in part ({f1})");
+            }),
+            // C4 (R4) the pressure words: no number, no countdown, no advice that a lure can be crossed out, no second notice beside a lure's letter.
+            ("C4", r =>
+            {
+                bool one = r.Next(2) == 0, sooner = r.Next(2) == 0, lure = r.Next(2) == 0;
+                string t = RM_GraffitiKernel.PressureLetterText("Band of the Ash", one, sooner, lure);
+                Check(!HasDigit(t) && !t.Contains("times") && !t.Contains("%") && !t.Contains(" days"), "C4: a number in '" + t + "'");
+                if (lure) Check(!t.Contains("every one of their marks"), "C4: tells the player to cross out a lure");
+                bool on = r.Next(2) == 0, lately = r.Next(2) == 0, all = r.Next(2) == 0;
+                bool due = RM_GraffitiKernel.PressureNoticeDue(on, lately, all);
+                if (on && (lately || all)) Check(!due, "C4: a pressure notice beside the lure letter");
+                if (!on || (!lately && !all)) Check(due, "C4: a plain mark's pressure went unannounced");
+                Check(RM_GraffitiKernel.PressureStands(false, r.Next(2) == 0), "C4: a standing mark not standing");
+                Check(RM_GraffitiKernel.PressureStands(true, true) && !RM_GraffitiKernel.PressureStands(true, false), "C4: cross-out rule");
+            }),
+        };
+
+        private static List<string> V031(int n, int seed)
+        {
+            var fails = new List<string>();
+            foreach (var it in V031Items)
+            {
+                int each = Math.Max(n / V031Items.Length, 1);
+                var f = Loop("v031 " + it.id, each, seed, r => { Steps++; it.one(r); });
+                Console.WriteLine($"  v031 {it.id}: {each} cases, {(f.Count == 0 ? "GREEN" : "RED " + f.Count)}");
+                fails.AddRange(f);
+            }
+            return fails;
+        }
+
+        // ════════════════════════ v032: what a review of 0.3.1 found (N1-N4, the letter) ════════════════════════
+        private static readonly (string id, Action<Random> one)[] V032Items =
+        {
+            // D1 (N3) the draw fades with the blood: a fresh lure always draws, no blood never, the chance never rises as blood goes,
+            // and the old gates (switch, wall, band) still hold; a crossed-out lure draws as before.
+            ("D1", r =>
+            {
+                bool on = r.Next(5) != 0, wall = r.Next(5) != 0, cross = r.Next(2) == 0, same = r.Next(5) != 0;
+                float b = r.Next(10) == 0 ? float.NaN : RndF(r, -0.3f, 1.3f), b2 = RndF(r, 0f, 1.2f), roll = (float)r.NextDouble();
+                float c = RM_GraffitiKernel.LureDrawChance(on, b);
+                Check(c >= 0f && c <= 1f && !float.IsNaN(c), $"D1: chance {c}");
+                if (!on) Check(c == 0f, "D1: lures off still draw");
+                if (on && b >= 1f) Check(c == 1f, "D1: fresh blood did not always draw");
+                if (on && b >= 0f && b <= 1f) Check(c == b, $"D1: blood {b} draws at {c}");
+                if (float.IsNaN(b) || b == 0f) Check(c == 0f, "D1: no blood still drew");
+                if (on && !float.IsNaN(b) && b >= 0f && b2 > b) Check(RM_GraffitiKernel.LureDrawChance(true, b2) >= c, "D1: fresher blood drew less");
+                bool d = RM_GraffitiKernel.LureDrawsNow(on, wall, cross, same, b, roll);
+                if (d) Check(on && wall && same, "D1: drew past a gate");
+                if (on && wall && same && roll < c) Check(d, "D1: a lure whose roll came in did not draw");
+                if (on && wall && same && !(roll < c)) Check(!d, "D1: a lure drew past its roll");
+                if (on && wall && same && b >= 1f) Check(RM_GraffitiKernel.LureDrawsNow(true, true, true, true, b, roll), "D1: a crossed-out fresh lure stopped drawing");
+                Check(!RM_GraffitiKernel.LureDrawsNow(true, true, cross, true, 0.03f, 0.5f), "D1: a ghost of blood drew on an even roll");
+            }),
+            // D2 (N1) no "Took our wall back" for a blood lure; still for a plain enemy mark; the warning agrees with the scrub cost
+            // (when a plain hand would be spared, it does not say "whoever"), with no number.
+            ("D2", r =>
+            {
+                bool enemy = r.Next(2) == 0, lure = r.Next(2) == 0;
+                bool rec = RM_GraffitiKernel.ReclaimedFor(enemy, lure);
+                Check(rec == (enemy && !lure), $"D2: reclaimed {rec} for enemy {enemy} lure {lure}");
+                float b = r.Next(10) == 0 ? float.NaN : RndF(r, -0.2f, 1.2f);
+                string w = RM_GraffitiKernel.LureScrubWarning(b);
+                Check(!HasDigit(w), "D2: a number in '" + w + "'");
+                bool plainSpared = RM_GraffitiKernel.ScrubTraumaStage(false, false, b) < 0;
+                Check(plainSpared == !w.StartsWith("Whoever"), $"D2: blood {b}: plain spared {plainSpared} but warning '{w}'");
+                Check(RM_GraffitiKernel.ScrubTraumaStage(false, true, b) >= 0, "D2: the softer-hearted spared");
+            }),
+            // D3 (N2) a blood lure is never beautiful, is ugliest fresh, and its drawn step is all that sets it (no craft roll).
+            ("D3", r =>
+            {
+                float b = r.Next(10) == 0 ? float.NaN : RndF(r, -0.2f, 1.2f), b2 = RndF(r, -0.2f, 1.2f);
+                int st = RM_GraffitiKernel.LureStep(b);
+                float v = RM_GraffitiKernel.LureBeauty(st);
+                Check(v < 0f, $"D3: a lure at step {st} has beauty {v}");
+                Check(v >= RM_GraffitiKernel.CraftBeauty(RM_GraffitiKernel.Awful), $"D3: beauty {v} below awful");
+                if (!float.IsNaN(b) && b2 > b) Check(RM_GraffitiKernel.LureBeauty(RM_GraffitiKernel.LureStep(b2)) <= v, "D3: fresher blood less ugly");
+                Check(RM_GraffitiKernel.LureBeauty(0) == RM_GraffitiKernel.CraftBeauty(RM_GraffitiKernel.Awful), "D3: fresh blood not awful");
+                Check(RM_GraffitiKernel.LureBeauty(r.Next(-3, 9)) < 0f, "D3: an out-of-range step was beautiful");
+            }),
+            // D4 (observation) whose blood: nobody of ours fell, nobody can say; else a name, never a number, never "nobody can say".
+            ("D4", r =>
+            {
+                string[] pool = { "Missy", "Diver", "Ole", "Camel", "Kuthu Jr" };
+                int n = r.Next(0, 5);
+                var fallen = new List<string>();
+                for (int i = 0; i < n; i++) fallen.Add(pool[(i + r.Next(5)) % 5]);
+                string t = RM_GraffitiKernel.LureWhoseBlood(n == 0 && r.Next(2) == 0 ? null : fallen);
+                Check(!HasDigit(t), "D4: a number in '" + t + "'");
+                if (n == 0) Check(t.Contains("nobody can say"), "D4: no fallen but a name");
+                if (n > 0 && t.Contains("nobody can say")) Check(false, "D4: a colonist fell but nobody can say");
+                if (n > 0 && !t.Contains("nobody")) Check(t.Contains(fallen[0] + "'s"), "D4: the fallen not named: " + t);
+                bool ours = r.Next(2) == 0, hum = r.Next(2) == 0; int age = r.Next(-100, 200000);
+                bool band = r.Next(2) == 0;
+                bool f = RM_GraffitiKernel.FallenToThisRaid(ours, hum, age, band);
+                Check(f == (ours && hum && band && age >= 0 && age <= RM_GraffitiKernel.LureFallenTicks), "D4: fallen rule");
+            }),
+        };
+
+        // ════════════════════════ v033: what a review of 0.3.2 found (F1-F4) ════════════════════════
+        private static readonly (string id, Action<Random> one)[] V033Items =
+        {
+            // E1 (F2) one roll per raid: a band is drawn exactly when the roll comes in under its strongest lure's chance, to that lure
+            // (the newer on a tie); more faint lures never raise the pull above the freshest; one lure is the 0.3.2 rule.
+            ("E1", r =>
+            {
+                bool on = r.Next(6) != 0;
+                int n = r.Next(0, 7);
+                var bl = new List<float>(); var el = new List<bool>();
+                for (int i = 0; i < n; i++) { bl.Add(r.Next(12) == 0 ? float.NaN : (r.Next(4) == 0 ? (float)Math.Round(RndF(r, 0f, 1f), 1) : RndF(r, -0.2f, 1.2f))); el.Add(r.Next(5) != 0); }
+                float roll = (float)r.NextDouble();
+                int k = RM_GraffitiKernel.LureBandPick(on, el, bl, roll);
+                float best = 0f;
+                for (int i = 0; i < n; i++) if (el[i]) best = Math.Max(best, RM_GraffitiKernel.LureDrawChance(true, bl[i]));
+                if (!on) Check(k == -1, "E1: lures off but drawn");
+                if (on) Check((k >= 0) == (roll < best), $"E1: drawn {k >= 0} with roll {roll} and strongest {best}");
+                if (k >= 0)
+                {
+                    Check(el[k], "E1: an ineligible lure drew");
+                    Check(RM_GraffitiKernel.LureDrawChance(true, bl[k]) == best, "E1: not the strongest lure drew");
+                    for (int i = k + 1; i < n; i++) if (el[i]) Check(RM_GraffitiKernel.LureDrawChance(true, bl[i]) < best, "E1: a tie went to the older lure");
+                }
+                if (on && n > 0 && el[0])
+                {
+                    bool single = RM_GraffitiKernel.LureBandPick(true, new[] { true }, new[] { bl[0] }, roll) == 0;
+                    Check(single == RM_GraffitiKernel.LureDrawsNow(true, true, false, true, bl[0], roll), "E1: one lure differs from the 0.3.2 rule");
+                }
+                // a wall of four faint lures pulls no harder than one: over rolls, the drawn share is the faint chance
+                float faint = RndF(r, 0.05f, 0.6f);
+                int hits = 0;
+                for (int t = 0; t < 400; t++) if (RM_GraffitiKernel.LureBandPick(true, null, new[] { faint, faint, faint, faint }, t / 400f) >= 0) hits++;
+                Check(Math.Abs(hits / 400f - faint) <= 0.01f, $"E1: four lures at {faint} drew {hits} of 400");
+            }),
+            // E2 (F1) no craft thought for a blood lure while lures are on; the 0.1.0 rule otherwise. Its beauty word is blood's, never kind.
+            ("E2", r =>
+            {
+                bool c = r.Next(2) == 0, own = r.Next(2) == 0, def = r.Next(2) == 0, lure = r.Next(2) == 0;
+                Check(RM_GraffitiKernel.CraftThoughtFor(c, own, def, lure) == (c && !own && !def && !lure), "E2: craft thought rule");
+                Check(!RM_GraffitiKernel.CraftThoughtFor(c, own, def, true), "E2: a blood lure judged as paint");
+                float b = RM_GraffitiKernel.LureBeauty(r.Next(-2, 8));
+                string w = RM_GraffitiKernel.LureBeautyWord(b);
+                Check(w.Contains("blood") && !HasDigit(w), "E2: lure beauty word '" + w + "'");
+                foreach (string kind in new[] { "meant", "craft", "decent", "fine", "masterpiece", "paint" }) Check(!w.Contains(kind), "E2: kind word in '" + w + "'");
+            }),
+            // E3 (F3) with lures off a lure is labelled a raiders' mark, never a lure or blood; on, or not a lure, the def's label stands.
+            ("E3", r =>
+            {
+                bool on = r.Next(2) == 0, isLure = r.Next(2) == 0;
+                string d = isLure ? "raiders' blood lure" : "tag " + r.Next(100);
+                string l = RM_GraffitiKernel.LureLabel(on, isLure, d);
+                if (isLure && !on) Check(l == RM_GraffitiKernel.RaidersMarkLabel && !l.Contains("lure") && !l.Contains("blood"), "E3: off still a lure: " + l);
+                else Check(l == d, "E3: label changed: " + l);
+            }),
+        };
+
+        // ════════════════════════ v034: what a review of 0.3.3 found (N1-N4) ════════════════════════
+        private static int Count(string s, string w) { int n = 0, i = 0; while ((i = s.IndexOf(w, i, StringComparison.OrdinalIgnoreCase)) >= 0) { n++; i += w.Length; } return n; }
+        private static readonly string[] V034Words = { "Ale", "Sam O'Neil", "Colcamgo", "", "Lesod", "Raiders' blood lure", "raiders' mark", "Tag.", "x..", "blood" };
+        private static readonly (string id, Action<Random> one)[] V034Items =
+        {
+            // G1 (N1) "as they left" only when the band truly leaves; a kidnap/steal turn says it smeared the mark, no more.
+            ("G1", r =>
+            {
+                string a = V034Words[r.Next(V034Words.Length)], b = V034Words[r.Next(V034Words.Length)];
+                bool leaving = r.Next(2) == 0;
+                string o = RM_GraffitiKernel.LureLetterOpening(a, b, leaving);
+                Check(o.StartsWith(a + " of " + b + " smeared a mark on the colony's wall in blood"), "G1: opening '" + o + "'");
+                Check(o.EndsWith("as they left.") == leaving, "G1: left said " + !leaving + ": '" + o + "'");
+                if (!leaving) Check(!o.Substring(a.Length + b.Length).Contains("left") && o.EndsWith("in blood."), "G1: kidnap turn '" + o + "'");
+            }),
+            // G2 (N2) a lure's story head says blood once when its label says it; ", in blood" only for a label without the word.
+            ("G2", r =>
+            {
+                string label = r.Next(3) == 0 ? V034Words[r.Next(V034Words.Length)] : "Raiders' blood lure";
+                string look = RM_GraffitiKernel.LureLookWords[r.Next(RM_GraffitiKernel.LureLookWords.Length)];
+                string h = RM_GraffitiKernel.LureStoryHead(label, look);
+                Check(h.StartsWith(label) && h.EndsWith(look), "G2: head '" + h + "'");
+                int want = Math.Max(Count(label, "blood"), 1) + Count(look, "blood");
+                Check(Count(h, "blood") == want, "G2: blood " + Count(h, "blood") + " times in '" + h + "'");
+                Check(!h.Contains(",,") && !h.Contains(", ,"), "G2: doubled comma '" + h + "'");
+                // 0.3.6: a verb-phrase look never follows a bare comma, and the letter's sentence never says "is seems"
+                bool verb = RM_GraffitiKernel.LureLookIsVerb(look);
+                Check(verb == look.StartsWith("seems"), "G2: verb look '" + look + "'");
+                Check(!h.Contains(", seems") && (!verb || h.Contains(" that " + look)), "G2: verb phrase with no subject '" + h + "'");
+                string sen = RM_GraffitiKernel.LureBloodSentence(look);
+                Check(sen.StartsWith("The blood ") && sen.EndsWith(look + ".") && !sen.Contains("is seems") && sen.Contains(" is ") != verb, "G2: sentence '" + sen + "'");
+            }),
+            // G3 (N3) the wall pane joins a story and its beauty with one full stop, whatever the story ends in.
+            ("G3", r =>
+            {
+                string story = V034Words[r.Next(V034Words.Length)] + new string('.', r.Next(0, 4)) + (r.Next(4) == 0 ? " " : "");
+                string bp = "Beauty " + r.Next(-10, 15) + ": a word";
+                string l = RM_GraffitiKernel.WallPaneLine(story, bp);
+                Check(!l.Contains("..") && !l.Contains(". ."), "G3: '" + l + "'");
+                Check(l.EndsWith(". " + bp), "G3: beauty not joined '" + l + "'");
+                Check(l.StartsWith(story.TrimEnd().TrimEnd('.')), "G3: story lost '" + l + "'");
+            }),
+            // G4 (N4) a hurt names a band only if it came within the window before the death; never after it.
+            ("G4", r =>
+            {
+                int death = r.Next(0, 10000000), hurt = death - r.Next(-200000, 400000);
+                bool c = RM_GraffitiKernel.HurtCountsForDeath(hurt, death);
+                Check(c == (death - hurt >= 0 && death - hurt <= RM_GraffitiKernel.LureHurtWindowTicks), "G4: window " + (death - hurt));
+                Check(RM_GraffitiKernel.HurtCountsForDeath(death, death), "G4: a killing blow not counted");
+                Check(!RM_GraffitiKernel.HurtCountsForDeath(death - 7 * 60000, death), "G4: a week-old wound counted");
+            }),
+        };
+
+        // ════════════════════════ v035: the owner's fix pass on review 034 (F1, F2, questions 7 and 8) ════════════════════════
+        private static readonly (string id, Action<Random> one)[] V035Items =
+        {
+            // H1 (F1) a cross-out order strikes a mark its drawing lies on, a lure before any other, then the nearest, then the widest.
+            ("H1", r =>
+            {
+                int n = r.Next(0, 5);
+                var off = new List<int>(); var w = new List<float>(); var lure = new List<bool>();
+                for (int i = 0; i < n; i++) { off.Add(r.Next(0, 4)); w.Add(0.5f + (float)r.NextDouble() * 3f); lure.Add(r.Next(3) == 0); }
+                int k = RM_GraffitiKernel.CrossOutStrikes(off, w, lure);
+                Check((k < 0) == (n == 0), "H1: struck " + k + " of " + n);
+                if (k < 0) return;
+                for (int i = 0; i < n; i++)
+                {
+                    if (lure[i] && !lure[k]) Check(false, "H1: a lure passed over for a plain mark");
+                    if (lure[i] == lure[k] && off[i] < off[k]) Check(false, "H1: a nearer mark passed over");
+                    if (lure[i] == lure[k] && off[i] == off[k] && w[i] > w[k]) Check(false, "H1: a wider mark at the same distance passed over");
+                }
+            }),
+            // H2 (F2) an owed lure stays owed while the band is on the map, has no lure here, lures are on and the time is not up.
+            ("H2", r =>
+            {
+                bool on = r.Next(4) > 0, onMap = r.Next(4) > 0; int t = r.Next(-100, 2 * RM_GraffitiKernel.LureOwedTicks); int st = r.Next(0, 3) == 0 ? 1 : 0;
+                bool o = RM_GraffitiKernel.LureStillOwed(on, onMap, t, st);
+                Check(o == (on && onMap && t >= 0 && t <= RM_GraffitiKernel.LureOwedTicks && st == 0), "H2: owed " + o + " on=" + on + " map=" + onMap + " t=" + t + " st=" + st);
+                Check(RM_GraffitiKernel.LureOwedTicks >= 2500 * 4, "H2: an owed lure gives up before a band can walk out");
+            }),
+            // H3 (question 7) a called raid makes for its lure whenever the lure stands and the call is fresh; a raid fired a day after the call counts.
+            ("H3", r =>
+            {
+                bool on = r.Next(4) > 0, stands = r.Next(4) > 0, same = r.Next(4) > 0; int t = r.Next(-100, 4 * 60000);
+                bool m = RM_GraffitiKernel.CalledRaidMakesForLure(on, stands, same, t);
+                Check(m == (on && stands && same && t >= 0 && t <= RM_GraffitiKernel.LureCallWindowTicks), "H3: " + m + " t=" + t);
+                Check(RM_GraffitiKernel.CalledRaidMakesForLure(true, true, true, 2 * 60000), "H3: a raid the queue fired late (a day plus its retry day) went elsewhere");
+            }),
+            // H4 (question 8) the ceiling sits 15 under the level before the insult; the charge and the ceiling sting by 15 together.
+            ("H4", r =>
+            {
+                int before = r.Next(-60, 101), charge = r.Next(0, RM_GraffitiKernel.MemoryColdDrop + 1), now = Math.Min(100, before - charge + r.Next(-10, 30));
+                int max = RM_GraffitiKernel.MemoryMaxGoodwill(RM_GraffitiKernel.MemoryCeilingFrom(before, now), RM_GraffitiKernel.MemoryColdDrop);
+                Check(max == Math.Max(Math.Max(before, now) - RM_GraffitiKernel.MemoryColdDrop, -70), "H4: ceiling " + max + " from before " + before + " now " + now);     // 0.3.9 (Q1): a base that rose carries the ceiling up
+                int shownAfterCharge = Math.Min(before - charge, max);
+                Check(before - shownAfterCharge <= RM_GraffitiKernel.MemoryColdDrop || before - RM_GraffitiKernel.MemoryColdDrop < -70, "H4: total sting " + (before - shownAfterCharge));
+                Check(RM_GraffitiKernel.MemoryCeilingFrom(RM_GraffitiKernel.NoLevelKept, now) == now, "H4: an old memory has no level");
+            }),
+        };
+
+        // ════════════════════════ v036: the fix round before the walk (order with no wall, gravship marks, lure words) ════════════════════════
+        private static readonly (string id, Action<Random> one)[] V036Items =
+        {
+            // K1 an order with no front face in view is withdrawn, unless its wall is being rebuilt; an order on a face is never withdrawn.
+            ("K1", r =>
+            {
+                bool face = r.Next(2) == 0, rebuild = r.Next(2) == 0;
+                bool w = RM_GraffitiKernel.WithdrawOrderNoFace(face, rebuild);
+                Check(!(face && w), "K1: an order on a face in view withdrawn");
+                Check(!(rebuild && w), "K1: an order withdrawn while its wall is rebuilt");
+                Check(face || rebuild || w, "K1: an order facing nothing kept");
+            }),
+            // K2 a ship's mark flies only with its own floor on the ship; landed and turned by q quarter turns it stays only on a front in view.
+            ("K2", r =>
+            {
+                bool wallOn = r.Next(2) == 0, cellOn = r.Next(2) == 0;
+                Check(RM_GraffitiKernel.MarkFliesWithShip(wallOn, cellOn) == (wallOn && cellOn), "K2: flies " + wallOn + "/" + cellOn);
+                bool[] w = { r.Next(2) == 0, r.Next(2) == 0, r.Next(2) == 0, r.Next(2) == 0 };     // walls north, east, south, west of the mark's cell
+                int q = r.Next(4);
+                bool[] t = new bool[4];
+                for (int i = 0; i < 4; i++) t[(i + q) % 4] = w[i];                                 // a clockwise quarter turn carries north to east
+                bool run = r.Next(5) > 0;
+                bool stays = RM_GraffitiKernel.LandedMarkStays(t[0], t[1], t[2], t[3], run);
+                Check(stays == (t[0] && run), "K2: turned " + q + ", north wall " + t[0] + ", run " + run + ": stays " + stays);
+                if (w[0] && !w[1] && !w[2] && !w[3] && q != 0) Check(!stays, "K2: a mark on a wall turned out of view kept (turn " + q + ")");
+                if (w[0] && q == 0 && run) Check(stays, "K2: a mark lost on a landing that did not turn");
+            }),
+            // K3 the lure's words: every look makes a sentence for the letter and a phrase for the line; no verb phrase after a bare comma.
+            ("K3", r =>
+            {
+                string look = RM_GraffitiKernel.LureLookWords[r.Next(RM_GraffitiKernel.LureLookWords.Length)];
+                string head = RM_GraffitiKernel.LureStoryHead("Raiders' blood lure", look) + ", by Trado";
+                string sen = RM_GraffitiKernel.LureBloodSentence(look);
+                Check(!head.Contains(", seems") && !sen.Contains("is seems") && !HasDigit(head) && !HasDigit(sen), "K3: '" + head + "' / '" + sen + "'");
+                Check(head.Contains(look) && sen.Contains(look), "K3: the owner's words dropped from '" + head + "'");
+            }),
+        };
+
+        private static List<string> V036(int n, int seed)
+        {
+            var fails = new List<string>();
+            foreach (var it in V036Items)
+            {
+                int each = Math.Max(n / V036Items.Length, 1);
+                var f = Loop("v036 " + it.id, each, seed, r => { Steps++; it.one(r); });
+                Console.WriteLine($"  v036 {it.id}: {each} cases, {(f.Count == 0 ? "GREEN" : "RED " + f.Count)}");
+                fails.AddRange(f);
+            }
+            return fails;
+        }
+
+        // ════════════════════════ v037: review 036 (the insult's sting eases in view, the claim message, withdrawal words) ════════════════════════
+        private static readonly (string id, Action<Random> one)[] V037Items =
+        {
+            // R1 (bar 6): from the read to three days after the insult goes, the goodwill the player sees drops by the cold drop and comes all the way back.
+            ("R1", r =>
+            {
+                int D = RM_GraffitiKernel.MemoryColdDrop, ease = RM_GraffitiKernel.MemoryEaseDays * 60000;
+                int before = r.Next(-60, 101), delta = -r.Next(1, 16);
+                Check(RM_GraffitiKernel.ReadChargeOf(true, delta) == 0, "R1: a remembered insult charged the base " + delta);
+                Check(RM_GraffitiKernel.ReadChargeOf(false, delta) == delta, "R1: with no memory the read charges once");
+                int gain = r.Next(1, 20);
+                Check(RM_GraffitiKernel.ReadChargeOf(r.Next(2) == 0, gain) == gain, "R1: a shared sign still gains");
+                int baseNow = before + RM_GraffitiKernel.ReadChargeOf(true, delta);
+                Func<int, int> shown = gone => Math.Min(baseNow, RM_GraffitiKernel.MemoryMaxGoodwill(RM_GraffitiKernel.MemoryCeilingFrom(before, baseNow),
+                    RM_GraffitiKernel.MemoryDropNow(true, true, gone, ease)));
+                int standing = shown(-1);
+                Check(standing == Math.Max(before - D, Math.Min(before, -70)), "R1: standing " + standing + " from " + before);
+                int last = standing;
+                for (int t = 0; t <= ease; t += r.Next(1, 9000))
+                {
+                    int s = shown(t);
+                    Check(s >= last, "R1: the easing went down, " + last + " -> " + s + " at " + t);
+                    last = s;
+                }
+                Check(shown(ease) == before, "R1: after the easing goodwill reads " + shown(ease) + ", before the insult " + before);
+                if (before - D > -70) Check(shown(ease / 2) > standing && shown(ease / 2) < before, "R1: half way the number has not moved: " + shown(ease / 2));
+                // a memory made by 0.3.5/0.3.6: the base charge given back once, never past the level before, never more than the drop
+                int lost = r.Next(-10, 40);
+                int back = RM_GraffitiKernel.OldMemoryRefund(before, before - lost);
+                Check(back == Math.Max(0, Math.Min(D, lost)), "R1: refund " + back + " for a base that lost " + lost);
+                Check(RM_GraffitiKernel.OldMemoryRefund(RM_GraffitiKernel.NoLevelKept, r.Next(-100, 101)) == 0, "R1: no level kept, nothing to give back");
+            }),
+            // R2: "their claim is gone" only when no other lure of the band stands; never a number in lure text.
+            ("R2", r =>
+            {
+                int others = r.Next(0, 6); string band = r.Next(5) == 0 ? null : "Band" + r.Next(100, 999) + "x";
+                string t = RM_GraffitiKernel.BloodGoneText(band, others);
+                Check(t.Contains("claim on this place is gone") == (others == 0), "R2: " + others + " others: " + t);
+                Check(others == 0 || t.Contains("still stand"), "R2: other marks not named: " + t);
+                Check(t.StartsWith("The blood " + (band ?? "the raiders") + " left on our wall has weathered away."), "R2: head: " + t);
+                string rest = band == null ? t : t.Replace(band, "");
+                Check(!rest.Any(char.IsDigit), "R2: a number in lure text: " + t);
+            }),
+            // R3, R4: one message for a sweep, in the words of why each order went.
+            ("R34", r =>
+            {
+                int gone = r.Next(0, 12), stub = r.Next(0, 12);
+                string t = RM_GraffitiKernel.WithdrawnOrdersText(gone, stub);
+                if (gone + stub == 0) { Check(t == null, "R3: a message for nothing withdrawn"); return; }
+                Check(t != null && t.Contains("withdrawn"), "R3: " + t);
+                Check(gone + stub == 1 || t.Contains((gone + stub).ToString()), "R3: the count is missing: " + t);
+                Check(gone + stub != 1 || !t.Any(char.IsDigit), "R3: one order needs no count: " + t);
+                if (gone == 0) Check(!t.Contains("gone") && t.Contains("Too little wall"), "R4: a standing wall called gone: " + t);
+                if (stub == 0) Check(t.Contains("gone") && !t.Contains("Too little") && !t.Contains("too short"), "R4: " + t);
+                if (gone > 0 && stub > 0) Check(t.Contains("gone") && t.Contains("too short"), "R4: mixed: " + t);
+                Check(RM_GraffitiKernel.WithdrawnOrdersText(-r.Next(1, 5), 0) == null, "R3: negative counts");
+            }),
+        };
+
+        // ════════════════════════ v038: review 037 (what an insult really holds, the switch off mid-memory, cross-out order words) ════════════════════════
+        private static readonly (string id, Action<Random> one)[] V038Items =
+        {
+            // N1: the letter and the trace say what the ceiling really holds; never a number the Factions tab does not show.
+            ("N1", r =>
+            {
+                int D = RM_GraffitiKernel.MemoryColdDrop;
+                int before = r.Next(-100, 101);
+                int shown = Math.Min(before, RM_GraffitiKernel.MemoryMaxGoodwill(RM_GraffitiKernel.MemoryCeilingFrom(before, before), D));
+                int held = RM_GraffitiKernel.MemoryHeldNow(before, before, D);
+                Check(held == before - shown, "N1: held " + held + " but the tab shows " + before + " -> " + shown);
+                Check(held >= 0 && held <= D, "N1: held out of range " + held);
+                Check((held == D) == (before >= -70 + D), "N1: full hold at " + before + "? " + held);
+                Check((held == 0) == (before <= -70), "N1: nothing held at " + before + "? " + held);
+                Check(shown > -75 || shown == before, "N1: the insult alone would turn them hostile: " + before + " -> " + shown);
+                string f = "Fac" + r.Next(100, 999) + "x";
+                string t = RM_GraffitiKernel.MemoryLetterText(f, held);
+                string rest = t.Replace(f, "");
+                var nums = System.Text.RegularExpressions.Regex.Matches(rest, @"\d+").Cast<System.Text.RegularExpressions.Match>().Select(m => int.Parse(m.Value)).ToList();
+                if (held > 0) Check(nums.Count == 2 && nums[0] == held && nums[1] == RM_GraffitiKernel.MemoryEaseDays && t.Contains("held " + held + " lower"), "N1: letter numbers for held " + held + ": " + t);
+                else Check(nums.Count == 1 && nums[0] == RM_GraffitiKernel.MemoryEaseDays && t.Contains("takes nothing off their goodwill") && !t.Contains("lower"), "N1: letter for nothing held: " + t);
+                Check((held > 0 && held < D) == t.Contains("never turns a faction hostile"), "N1: the partial hold's reason: " + t);
+                Check(t.Contains("Factions tab"), "N1: " + t);
+                string e = RM_GraffitiKernel.MemoryEaseText(f, held);
+                Check(e.Contains("come back") == (held > 0) && e.StartsWith("The insult to " + f + " is off our walls."), "N1: ease text for held " + held + ": " + e);
+                Check(RM_GraffitiKernel.MemoryHeldNow(before, before, 0) == 0, "N1: no drop, something held");
+                // easing: what is held never grows after the insult goes
+                int ease = RM_GraffitiKernel.MemoryEaseDays * 60000, last = held;
+                for (int g = 0; g <= ease; g += r.Next(1, 20000))
+                {
+                    int h = RM_GraffitiKernel.MemoryHeldNow(before, before, RM_GraffitiKernel.MemoryDropNow(true, true, g, ease));
+                    Check(h <= last, "N1: held grew while easing " + last + " -> " + h);
+                    last = h;
+                }
+            }),
+            // N5: switched off mid-memory: what was held is charged once (never more than the drop, never a second charge, never to hostility);
+            // an old record is neither refunded nor charged again.
+            ("N5", r =>
+            {
+                int D = RM_GraffitiKernel.MemoryColdDrop;
+                int before = r.Next(-100, 101), rose = r.Next(3) == 0 ? r.Next(0, 40) : 0;
+                int baseNow = Math.Min(100, before + rose);
+                bool stands = r.Next(4) != 0, fresh = r.Next(4) != 0;
+                int held = RM_GraffitiKernel.MemoryHeldNow(before, baseNow, D);
+                int shownOn = Math.Min(baseNow, RM_GraffitiKernel.MemoryMaxGoodwill(RM_GraffitiKernel.MemoryCeilingFrom(before, baseNow), D));
+                int c = RM_GraffitiKernel.MemoryOffCharge(fresh, stands, held);
+                Check(c >= 0 && c <= D, "N5: charge " + c);
+                if (!fresh || !stands) Check(c == 0, "N5: charged " + c + " (fresh " + fresh + ", stands " + stands + ")");
+                else Check(c == Math.Min(held, D), "N5: charge " + c + " for held " + held);
+                if (fresh && stands) Check(baseNow - c == shownOn,     // 0.3.9 (Q1): also when the base rose meanwhile
+                     "N5: the number moved at the switch: shown " + shownOn + ", base after " + (baseNow - c));
+                Check(baseNow - c >= shownOn, "N5: the switch made the number worse than it was shown: " + shownOn + " -> " + (baseNow - c));
+                Check(!RM_GraffitiKernel.OldRefundDue(false, r.Next(2) == 0), "N5: a refund with the switch off");
+                Check(RM_GraffitiKernel.OldRefundDue(true, false) && !RM_GraffitiKernel.OldRefundDue(true, true), "N5: refund due only for an old record, on");
+                Check(RM_GraffitiKernel.MemoryOver(false, stands ? -1 : r.Next(0, 1000), 180000), "N5: off, the record goes");
+                if (c > 0) { string t = RM_GraffitiKernel.MemoryOffText("Band", c); Check(t.Contains(" " + c + " goodwill") && t.Contains("once"), "N5: " + t); }
+            }),
+            // N3, N4, lead 6: the words for a finished cross-out order.
+            ("N34", r =>
+            {
+                int apart = r.Next(0, 5); float w = new[] { 1f, 2f, 3f }[r.Next(3)];
+                bool beside = RM_GraffitiKernel.CrossOutWentBeside(apart, w);
+                Check(beside == (apart > w / 2f), "N4: apart " + apart + " width " + w);
+                Check(!RM_GraffitiKernel.CrossOutWentBeside(0, w), "N4: on its own cell called beside");
+                Check(!RM_GraffitiKernel.CrossOutWentBeside(1, 3f) && RM_GraffitiKernel.CrossOutWentBeside(1, 1f) && RM_GraffitiKernel.CrossOutWentBeside(2, 3f), "N4: the reviewer's case");
+                bool already = r.Next(3) == 0, lure = r.Next(3) == 0;
+                string t = RM_GraffitiKernel.CrossOutOrderText("Narda", already, beside, lure);
+                if (already) Check(t != null && t.Contains("already crossed out") && t.Contains("dropped") && !t.Contains("beside"), "N3: " + t);
+                else if (!beside) Check(t == null, "N4: a message for a mark under the order: " + t);
+                else Check(t != null && t.Contains("beside the order") && (lure == t.Contains("still draws")) && t.StartsWith("Narda crossed out"), "N4/L6: " + t);
+            }),
+            // own: the lure's edge cell is the nearest that can reach the colony, however long the cut-off stretch before it.
+            ("EDGE", r =>
+            {
+                int n = r.Next(1, 400);
+                var d = new List<long>(); var t = new List<int>(); var g = new List<int>(); var ok = new List<bool>();
+                int groupSize = r.Next(1, 14), blockedTo = r.Next(0, n + 1);
+                bool honest = r.Next(4) != 0;       // groups that say the truth for all their cells, as regions do
+                for (int i = 0; i < n; i++)
+                {
+                    d.Add(r.Next(0, 5) == 0 && i > 0 ? d[i - 1] : (i == 0 ? r.Next(0, 9) : d[i - 1] + r.Next(1, 9)));
+                    t.Add(r.Next(0, 1000000));
+                    g.Add(r.Next(20) == 0 ? -1 : i / groupSize);
+                }
+                // the cells nearer than blockedTo cannot reach; with honest groups a whole group shares its answer
+                for (int i = 0; i < n; i++) ok.Add(honest ? (i / groupSize) * groupSize >= blockedTo : i >= blockedTo);
+                int asks = 0;
+                int got = RM_GraffitiKernel.NearestReachable(d, t, g, i => { asks++; return ok[i]; }, RM_GraffitiKernel.LureEdgeAsks);
+                int want = -1;
+                for (int i = 0; i < n; i++) if (ok[i] && (want < 0 || d[i] < d[want] || (d[i] == d[want] && t[i] < t[want]))) want = i;
+                Check(asks <= RM_GraffitiKernel.LureEdgeAsks, "EDGE: asked " + asks);
+                if (got >= 0) Check(ok[got], "EDGE: an unreachable cell chosen");
+                if (honest && g.TrueForAll(x => x >= 0) && groupSize >= 4)
+                    Check(got >= 0 == (want >= 0) && (got < 0 || (d[got] == d[want] && t[got] == t[want])), "EDGE: got " + got + " want " + want + " of " + n + " blocked " + blockedTo + " group " + groupSize);
+                if (blockedTo == 0) Check(got == want && asks == 1, "EDGE: open map, " + asks + " asks, got " + got + " want " + want);
+                Check(RM_GraffitiKernel.NearestReachable(new List<long>(), new List<int>(), new List<int>(), i => true, 5) == -1, "EDGE: empty");
+            }),
+        };
+
+        // ════════════════════════ v039: review 038 (goodwill gained under a remembered insult shows; the cross-out picks the uncrossed mark) ════════════════════════
+        private static readonly (string id, Action<Random> one)[] V039Items =
+        {
+            // Q1: whatever the base did since the read, what the tab shows is the base less what is held, what is held is never more than
+            // the drop, and ending the memory by the switch never moves the number.
+            ("Q1", r =>
+            {
+                int D = RM_GraffitiKernel.MemoryColdDrop;
+                int before = r.Next(-100, 101), moved = r.Next(3) == 0 ? 0 : r.Next(-40, 61);
+                int baseNow = Math.Max(-100, Math.Min(100, before + moved));
+                Func<int, int> shownAt = b => Math.Min(b, RM_GraffitiKernel.MemoryMaxGoodwill(RM_GraffitiKernel.MemoryCeilingFrom(before, b), D));
+                int shown = shownAt(baseNow), held = RM_GraffitiKernel.MemoryHeldNow(before, baseNow, D);
+                Check(held == baseNow - shown, "Q1: held " + held + ", but base " + baseNow + " shows " + shown);
+                Check(held >= 0 && held <= D, "Q1: held " + held + " (before " + before + ", base " + baseNow + ")");
+                if (baseNow >= before && baseNow - D >= -70) Check(shown == baseNow - D, "Q1: a gain hidden: before " + before + ", base " + baseNow + ", shown " + shown);
+                if (baseNow <= before) Check(shown == Math.Min(baseNow, before <= -70 ? before : Math.Max(before - D, -70)), "Q1 (question 8): a base that fell is held twice: before " + before + ", base " + baseNow + ", shown " + shown);
+                Check(shown > -75 || shown == baseNow, "Q1: the insult alone turns them hostile: base " + baseNow + " shown " + shown);
+                if (baseNow < 100) Check(shownAt(baseNow + 1) >= shown, "Q1: more goodwill shows less at base " + baseNow);
+                int c = RM_GraffitiKernel.MemoryOffCharge(true, true, held);
+                Check(baseNow - c == shown, "Q1: the number jumps at the switch: shown " + shown + ", after " + (baseNow - c));
+                Check(RM_GraffitiKernel.MemoryCeilingFrom(RM_GraffitiKernel.NoLevelKept, baseNow) == baseNow, "Q1: an old memory has no level");
+                // the easing, with the base where it is: never down, all the way back
+                int ease = RM_GraffitiKernel.MemoryEaseDays * 60000, last = shown;
+                for (int g = 0; g <= ease; g += r.Next(1, 20000))
+                {
+                    int sh = Math.Min(baseNow, RM_GraffitiKernel.MemoryMaxGoodwill(RM_GraffitiKernel.MemoryCeilingFrom(before, baseNow), RM_GraffitiKernel.MemoryDropNow(true, true, g, ease)));
+                    Check(sh >= last && sh <= baseNow, "Q1: easing " + last + " -> " + sh);
+                    last = sh;
+                }
+            }),
+            // L3: a cross-out order strikes an uncrossed mark if one lies under it; among those, the old order (lure, nearest, widest).
+            ("L3", r =>
+            {
+                int n = r.Next(0, 6);
+                var off = new List<int>(); var w = new List<float>(); var lu = new List<bool>(); var cr = new List<bool>();
+                for (int i = 0; i < n; i++) { off.Add(r.Next(0, 4)); w.Add(new[] { 1f, 2f, 3f }[r.Next(3)]); lu.Add(r.Next(3) == 0); cr.Add(r.Next(2) == 0); }
+                int k = RM_GraffitiKernel.CrossOutStrikes(off, w, lu, cr);
+                Check((k < 0) == (n == 0), "L3: " + k + " of " + n);
+                if (n == 0) return;
+                bool anyOpen = cr.Contains(false);
+                Check(!anyOpen || !cr[k], "L3: a crossed-out mark struck while an uncrossed one lies under the order");
+                var idx = Enumerable.Range(0, n).Where(i => cr[i] == cr[k]).ToList();
+                int k2 = RM_GraffitiKernel.CrossOutStrikes(idx.Select(i => off[i]).ToList(), idx.Select(i => w[i]).ToList(), idx.Select(i => lu[i]).ToList());
+                Check(idx[k2] == k, "L3: among equals the old pick changed: " + k + " vs " + idx[k2]);
+                Check(RM_GraffitiKernel.CrossOutStrikes(off, w, lu, null) == RM_GraffitiKernel.CrossOutStrikes(off, w, lu), "L3: no crossed list");
+                // the reviewer's case: a crossed-out lure (always first before) and a fresh tag
+                Check(RM_GraffitiKernel.CrossOutStrikes(new[] { 1, 0 }, new[] { 3f, 1f }, new[] { true, false }, new[] { true, false }) == 1, "L3: the crossed lure wins over the fresh tag");
+                Check(RM_GraffitiKernel.CrossOutStrikes(new[] { 1, 0 }, new[] { 3f, 1f }, new[] { true, false }, new[] { false, false }) == 0, "L3: a fresh lure no longer first");
+            }),
+        };
+
+        private static List<string> V039(int n, int seed)
+        {
+            var fails = new List<string>();
+            foreach (var it in V039Items)
+            {
+                int each = Math.Max(n / V039Items.Length, 1);
+                var f = Loop("v039 " + it.id, each, seed, r => { Steps++; it.one(r); });
+                Console.WriteLine($"  v039 {it.id}: {each} cases, {(f.Count == 0 ? "GREEN" : "RED " + f.Count)}");
+                fails.AddRange(f);
+            }
+            return fails;
+        }
+
+        private static List<string> V038(int n, int seed)
+        {
+            var fails = new List<string>();
+            foreach (var it in V038Items)
+            {
+                int each = Math.Max(n / V038Items.Length, 1);
+                var f = Loop("v038 " + it.id, each, seed, r => { Steps++; it.one(r); });
+                Console.WriteLine($"  v038 {it.id}: {each} cases, {(f.Count == 0 ? "GREEN" : "RED " + f.Count)}");
+                fails.AddRange(f);
+            }
+            return fails;
+        }
+
+        private static List<string> V037(int n, int seed)
+        {
+            var fails = new List<string>();
+            foreach (var it in V037Items)
+            {
+                int each = Math.Max(n / V037Items.Length, 1);
+                var f = Loop("v037 " + it.id, each, seed, r => { Steps++; it.one(r); });
+                Console.WriteLine($"  v037 {it.id}: {each} cases, {(f.Count == 0 ? "GREEN" : "RED " + f.Count)}");
+                fails.AddRange(f);
+            }
+            return fails;
+        }
+
+        private static List<string> V035(int n, int seed)
+        {
+            var fails = new List<string>();
+            foreach (var it in V035Items)
+            {
+                int each = Math.Max(n / V035Items.Length, 1);
+                var f = Loop("v035 " + it.id, each, seed, r => { Steps++; it.one(r); });
+                Console.WriteLine($"  v035 {it.id}: {each} cases, {(f.Count == 0 ? "GREEN" : "RED " + f.Count)}");
+                fails.AddRange(f);
+            }
+            return fails;
+        }
+
+        private static List<string> V034(int n, int seed)
+        {
+            var fails = new List<string>();
+            foreach (var it in V034Items)
+            {
+                int each = Math.Max(n / V034Items.Length, 1);
+                var f = Loop("v034 " + it.id, each, seed, r => { Steps++; it.one(r); });
+                Console.WriteLine($"  v034 {it.id}: {each} cases, {(f.Count == 0 ? "GREEN" : "RED " + f.Count)}");
+                fails.AddRange(f);
+            }
+            return fails;
+        }
+
+        private static List<string> V033(int n, int seed)
+        {
+            var fails = new List<string>();
+            foreach (var it in V033Items)
+            {
+                int each = Math.Max(n / V033Items.Length, 1);
+                var f = Loop("v033 " + it.id, each, seed, r => { Steps++; it.one(r); });
+                Console.WriteLine($"  v033 {it.id}: {each} cases, {(f.Count == 0 ? "GREEN" : "RED " + f.Count)}");
+                fails.AddRange(f);
+            }
+            return fails;
+        }
+
+        private static List<string> V032(int n, int seed)
+        {
+            var fails = new List<string>();
+            foreach (var it in V032Items)
+            {
+                int each = Math.Max(n / V032Items.Length, 1);
+                var f = Loop("v032 " + it.id, each, seed, r => { Steps++; it.one(r); });
+                Console.WriteLine($"  v032 {it.id}: {each} cases, {(f.Count == 0 ? "GREEN" : "RED " + f.Count)}");
+                fails.AddRange(f);
+            }
+            return fails;
+        }
+
         public static bool Run(double scale, int? oneSeed, string only)
         {
             var sw = Stopwatch.StartNew();
@@ -802,6 +2145,20 @@ namespace RimMandrake.Graffiti.SelfTest
                 ("pressure", () => Pressure(N(4000), S(1))),
                 ("kernel6", () => KernelSix(N(2000), S(1))),
                 ("sting", () => Sting(N(20000), S(1))),
+                ("v020", () => V020(N(20000), S(1))),
+                ("dream", () => Dream(N(20000), S(1))),
+                ("v023", () => V023(N(20000), S(1))),
+                ("v024", () => V024(N(20000), S(1))),
+                ("v030", () => V030(N(20000), S(1))),
+                ("v031", () => V031(N(20000), S(1))),
+                ("v032", () => V032(N(20000), S(1))),
+                ("v033", () => V033(N(6000), S(1))),
+                ("v034", () => V034(N(8000), S(1))),
+                ("v035", () => V035(N(8000), S(1))),
+                ("v036", () => V036(N(6000), S(1))),
+                ("v037", () => V037(N(6000), S(1))),
+                ("v038", () => V038(N(6000), S(1))),
+                ("v039", () => V039(N(6000), S(1))),
             };
             foreach (var f in fam)
             {

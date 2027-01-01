@@ -10,7 +10,9 @@ DEFAULTS = {"paintingEnabled": True, "paintIntervalTicks": 250, "viewerReactionE
             # the social layer and its messages (RM_GraffitiMod.cs): off unseen, a scene of viewers and answers reads nothing
             "socialEnabled": True, "socialMessagesEnabled": True,
             # raider pressure (RaiderPressure.cs): on, mode 0 = larger, push = RM_GraffitiKernel.PushDefault
-            "raiderPressureEnabled": True, "raiderPressureMode": 0, "raiderPressurePush": 1.5}
+            "raiderPressureEnabled": True, "raiderPressureMode": 0, "raiderPressurePush": 1.5,
+            # 0.3.x: factions remember insults, blood lures, luminous marks, a second look per mark
+            "factionMemoryEnabled": True, "raiderLuresEnabled": True, "luminousEnabled": True, "secondLooksEnabled": True}
 SITE = (60, 60, 80, 80)     # carved at the map centre by the suite; checked for filth here
 
 

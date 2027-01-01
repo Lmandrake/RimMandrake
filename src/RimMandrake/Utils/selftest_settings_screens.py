@@ -100,6 +100,7 @@ MODS = {
         "Painting": "Now",
         "Viewer reactions": "Now",
         "Raiders": "Now",
+        "Factions, pigment and variety": "Now",   # insult memory (settled as the window closes), the luminous order, second looks
         "Cleaning": "Now",
     }, ()),
     "LeaningScrub": ("RM_LeaningScrubMod.cs", "RM_LeaningScrub.csproj", {

@@ -6,7 +6,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_Mockery</defName>
     <label>mockery</label>
-    <description>A cruel picture of somebody, painted for everyone to read. Whoever it's about will find it.</description>
+    <description>A cruel picture of one person: their own head, painted onto the body of a blotchy beast, up where everybody walks past. The one it mocks will read it. Most are humiliated for days and turn hard against the painter, though a kind soul laughs it off. Their friends take it badly. Those who already dislike them enjoy it. Rain will not wash it off. Scrubbing it away eases the hurt and earns the cleaner real gratitude, but anyone who hates the one it mocks will refuse the job.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Mockery</texPath>
@@ -36,7 +36,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_Tribute</defName>
     <label>tribute</label>
-    <description>Somebody's face in a ring of careful paint, put there by someone who thinks the world of them.</description>
+    <description>Someone's face, painted with care under a sprayed gold crown, by someone who thinks the world of them. The one it honours is glad of it for days, and warms to the painter. Someone who wanted that care for themself is jealous, and anyone who cannot stand the one it honours thinks less of the painter. It makes a room a little prettier. Rain will not wash it off, and cleaners leave it alone unless someone orders it scrubbed.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Tribute</texPath>
@@ -45,7 +45,7 @@
     </graphicData>
     <statBases>
       <Beauty>2</Beauty>
-      <Cleanliness>-2</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <filth>
       <rainWashes>false</rainWashes>
@@ -67,7 +67,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_Memorial</defName>
     <label>memorial</label>
-    <description>The face of someone who died, painted by someone who misses them.</description>
+    <description>The face of someone who died, framed by candles, flowers or wings, painted by someone who misses them. Painting it eases the painter's grief, and the grief passes sooner. Others who loved the dead stop there a while, and it helps them too. It makes a room a little prettier. The cleaning rounds leave it alone, but like any paint it fades in time, sooner under open sky.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Memorial</texPath>
@@ -76,7 +76,7 @@
     </graphicData>
     <statBases>
       <Beauty>1</Beauty>
-      <Cleanliness>-2</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <filth>
       <rainWashes>false</rainWashes>
@@ -98,7 +98,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_FactionInsult</defName>
     <label>faction insult</label>
-    <description>A faction's emblem, defaced. Their people will take it the way it's meant, and it will cost you with them. Order one against a name.</description>
+    <description>A faction's emblem, crossed out in red paint and left to drip. You order it painted, and you name the faction it is against. When that faction's people visit and read it, they take it badly. Their goodwill drops and stays low for as long as the mark stands. Every other faction reads it and shrugs. Scrub it off or cross it out, and over a few days they come round again. A kind colonist will not paint one. Most of the rest of the crew enjoy it.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_FactionInsult</texPath>

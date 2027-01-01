@@ -98,6 +98,7 @@ namespace RimMandrake.Graffiti
             foreach (Filth_Mark m in comp.marks)
             {
                 if (!m.Spawned || !pawn.Map.areaManager.Home[m.Position]) continue;
+                if (RM_GraffitiKernel.LureKept(false, RM_GraffitiSettings.raiderLuresEnabled, RaiderLure.IsLure(m))) continue;     // 0.2.4 (F7): a fit leaves a lure
                 float d = (m.Position - pawn.Position).LengthHorizontalSquared;
                 if (d >= bestDist) continue;
                 if (!pawn.CanReserveAndReach(m.Position, PathEndMode.OnCell, Danger.Some)) continue;

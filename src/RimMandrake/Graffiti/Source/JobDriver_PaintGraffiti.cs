@@ -39,14 +39,26 @@ namespace RimMandrake.Graffiti
             Scribe_Values.Look(ref paintTotal, "rmPaintTotal");
             Scribe_Values.Look(ref paintLeft, "rmPaintLeft");
             Scribe_Values.Look(ref marksThisSitting, "rmMarksThisSitting");
-            Scribe_References.Look(ref subject, "rmPaintSubject");
+            Scribe_References.Look(ref subject, "rmPaintSubject", saveDestroyedThings: true);     // fix pass A-F13: a memorial's subject is dead
             Scribe_References.Look(ref targetFaction, "rmPaintTargetFaction");
             Scribe_Values.Look(ref markFit, "rmPaintFit", 1f);
         }
 
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
-            return pawn.Reserve(job.GetTarget(MarkCellInd), job, errorOnFailed: errorOnFailed);
+            if (!pawn.Reserve(job.GetTarget(MarkCellInd), job, errorOnFailed: errorOnFailed)) return false;
+            Thing pigment = Pigment;
+            return pigment == null || pawn.Reserve(pigment, job, 10, RM_GraffitiKernel.LuminousPigmentPerMark, null, errorOnFailed);
+        }
+
+        /// <summary>Run 2, a luminous order: the pigment the painter fetches before walking to the wall (target B; a pawn there is a reply's).</summary>
+        private Thing Pigment
+        {
+            get
+            {
+                Thing t = job.GetTarget(TargetIndex.B).Thing;
+                return t != null && !(t is Pawn) && Luminous.IsPigment(t) ? t : null;
+            }
         }
 
         /// <summary>Someone this job answers, painting back at them (JobGiver_AnswerMark): a single mark, not a sitting.</summary>
@@ -79,6 +91,16 @@ namespace RimMandrake.Graffiti
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOnDespawnedOrNull(MarkCellInd);
+            // 0.2.4 (live A-F20b): painting switched off ends the job in every toil, the walk and the pigment fetch too, not only at the brush.
+#if !GRAFFITI_RED_023
+            this.FailOn(() => !RM_GraffitiSettings.paintingEnabled);
+#endif
+
+            if (Pigment != null)
+            {
+                yield return Toils_Goto.GotoThing(TargetIndex.B, PathEndMode.ClosestTouch).FailOnDespawnedNullOrForbidden(TargetIndex.B);
+                yield return Toils_Haul.StartCarryThing(TargetIndex.B);
+            }
 
             Toil walk = Toils_Goto.GotoCell(MarkCellInd, PathEndMode.OnCell);
             yield return walk;
@@ -108,7 +130,11 @@ namespace RimMandrake.Graffiti
             {
                 IntVec3 cell = job.GetTarget(MarkCellInd).Cell;
                 FaceWall(cell);
-                JoyUtility.JoyTickCheckEnd(pawn, delta, JoyTickFullJoyAction.None);
+                // Fix pass A-F15: only a pawn with a recreation need paints for joy; the game ends the job at once for one without (a slave,
+                // a child), which made every spree job of theirs end at its first paint tick.
+                if (pawn.needs?.joy != null) JoyUtility.JoyTickCheckEnd(pawn, delta, JoyTickFullJoyAction.None);
+                // Fix pass A-F20: switching painting off stops the brush in hand too.
+                if (!RM_GraffitiSettings.paintingEnabled && pawn.CurJob == job) { EndJobWith(JobCondition.InterruptForced); return; }
                 if (pawn.CurJob != job)
                 {
                     return;
@@ -140,11 +166,7 @@ namespace RimMandrake.Graffiti
             {
                 int side = Filth_Mark.ReadWallSide(cell, Map);
                 GraffitiSocial.Trace(pawn.LabelShort + " found no wall to paint at " + cell + (side == RM_GraffitiKernel.NoWall ? "" : " (side " + side + ", no face in view)"));
-                if (Designated(cell))
-                {
-                    Map.designationManager.TryRemoveDesignation(cell, RMGraffitiDefOf.RM_PaintGraffitiHere);
-                    MapComponent_GraffitiOrders.For(Map)?.Clear(cell);
-                }
+                if (Designated(cell)) MapComponent_GraffitiOrders.For(Map)?.WithdrawIfFaceless(cell);     // 0.3.6: with a message
                 return null;
             }
             float room = GraffitiJobUtility.WallRoom(cell, Map);
@@ -178,7 +200,8 @@ namespace RimMandrake.Graffiti
                 }
                 // Owner's pick, 2026-11-07: measure a mark's real width before painting, so nobody erases a neighbour by accident. A spree
                 // has no such manners: going over is what it's for.
-                if (!pawn.InMentalState) room = System.Math.Min(room, GraffitiJobUtility.BareRoom(cell, Map));
+                // 0.2.2 (review C-F1): nor over the room a paint order still waiting beside it will need.
+                if (!pawn.InMentalState) room = GraffitiJobUtility.CalmRoom(cell, Map, room);
                 // Something said about someone goes where it can be read: never turned along an edge-on wall's top, where a head is a blot.
                 ThingDef said = GraffitiJobUtility.OnFace(cell, Map) ? GraffitiSocial.SocialMark(pawn, pawn.InMentalState, room, out subject) : null;
                 if (said != null) return said;
@@ -198,13 +221,71 @@ namespace RimMandrake.Graffiti
                     return null;
                 }
                 subject = orders.SubjectAt(cell);
+                if (!RM_GraffitiKernel.GiverOffersAbout(subject == pawn))     // 0.2.4 (F5), as the work giver
+                {
+                    subject = null;
+                    return null;
+                }
                 targetFaction = orders.FactionAt(cell);
                 markFit = GraffitiPool.FitFor(ordered, room + 0.3f);
                 return ordered;
             }
+            // 0.2.0, "Any mark": the painter's pick is measured against what stands beside it and against the orders still waiting beside
+            // it, so two "Any mark" orders side by side give two marks (before, a two- or three-cell pick went over its neighbour's
+            // order, and that neighbour then went over it). On the very cell of an old mark the order still goes over that one mark.
+            // 0.2.3 (F1): over the old mark on its own cell, never wider than the room beside it; with a wide neighbour over its cell, no room
+            float bare = RM_GraffitiKernel.AnyOrderRoom(GraffitiJobUtility.BareRoom(cell, Map), GraffitiJobUtility.BareRoom(cell, Map, skipOwn: true),
+                GraffitiJobUtility.WidthOfOwnMark(cell, Map));
+            room = System.Math.Min(room, System.Math.Min(bare, GraffitiJobUtility.OrderRoom(cell, Map)));
             ThingDef chosen = GraffitiPool.PickForDesignator(pawn, room, cell);
-            markFit = chosen != null ? GraffitiPool.FitFor(chosen, room + 0.3f) : 1f;
+            markFit = chosen != null ? GraffitiPool.FitFor(chosen, room) : 1f;
+            if (chosen == null && RM_GraffitiKernel.SpendOrderWithoutMark(namedOrder: false))
+            {
+                // Review C-F1 (0.2.2): a mark painted since beside this order (an idle tag, a neighbour's order) has left it no room. Kept, the
+                // work giver offered it again at once and this job ended at once, ten jobs a tick and a flooded log; the order is spent and the
+                // player told, who can scrub the neighbour and order again.
+                GraffitiSocial.Trace(pawn.LabelShort + " found no room for any mark at the order @" + cell + " (room " + room.ToString("0.0") + "): order withdrawn");
+                Map.designationManager.TryRemoveDesignation(cell, RMGraffitiDefOf.RM_PaintGraffitiHere);
+                orders?.Clear(cell);
+                GraffitiSocial.Tell("No room left for a mark at a paint order: the marks beside it fill the wall there. The order was withdrawn.",
+                    new LookTargets(cell, Map), MessageTypeDefOf.NeutralEvent, historical: false);
+            }
             return chosen;
+        }
+
+        /// <summary>The mark a cross-out order on this floor cell strikes, or null: the widest painted from this cell onto its wall; else
+        /// (0.3.5, review 034 F1) the nearest whose drawing the cross-out would lie on (a lure is drawn three cells wide, and an order beside
+        /// its centre painted over it and ended the claim). A cross-out order never goes over a mark: it strikes it.</summary>
+        private Filth_Mark MarkOnOwnFace(IntVec3 cell) { return MarkStruckFrom(cell, Map); }
+
+        /// <summary>0.3.8 (N3): the same answer for the designator, before any job: the mark a cross-out order on this cell would strike.</summary>
+        internal static Filth_Mark MarkStruckFrom(IntVec3 cell, Map Map)
+        {
+            int side = Filth_Mark.ReadWallSide(cell, Map);
+            if (side == RM_GraffitiKernel.NoWall) return null;
+            Filth_Mark best = null;
+            foreach (Thing t in cell.GetThingList(Map))
+            {
+                if (t is Filth_Mark m && m.Spawned && m.wallSide == side && (best == null || m.Width > best.Width)) best = m;
+            }
+            // 0.3.7 (code lead 3): the mark on the order's own cell is one candidate among those the cross-out lies on, so a lure whose
+            // drawing covers this cell is struck before a small tag that happens to sit on it (lure, then nearest, then widest)
+            var under = Filth_Mark.MarksOverlapping(cell + new Rot4(side).FacingCell, side, GraffitiPool.WidthOf(RMGraffitiDefOf.RM_Graffiti_CrossOut) / 2f, Map, null);
+            under.RemoveAll(m => !m.Spawned);
+            if (best != null && !under.Contains(best)) under.Add(best);
+            var offsets = new List<int>(under.Count);
+            var widths = new List<float>(under.Count);
+            var lures = new List<bool>(under.Count);
+            var crossed = new List<bool>(under.Count);     // 0.3.9 (lead 3): an uncrossed mark under the order is struck before a crossed one
+            foreach (Filth_Mark m in under)
+            {
+                offsets.Add(System.Math.Abs(m.Position.x - cell.x) + System.Math.Abs(m.Position.z - cell.z));
+                widths.Add(m.Width);
+                lures.Add(RaiderLure.IsLure(m));
+                crossed.Add(m.defaced);
+            }
+            int k = RM_GraffitiKernel.CrossOutStrikes(offsets, widths, lures, crossed);
+            return k >= 0 && under[k].Spawned ? under[k] : null;
         }
 
         private void FinishMark(IntVec3 cell, Toil walk)
@@ -224,7 +305,50 @@ namespace RimMandrake.Graffiti
                 && GraffitiPool.WidthOf(markDef) * markFit > GraffitiJobUtility.BareRoom(cell, Map, spare, spare2) + 0.01f;
             job.SetTarget(TargetIndex.C, LocalTargetInfo.Invalid);
             if (crowded) GraffitiSocial.Trace(pawn.LabelShort + " left " + markDef.defName + "@" + cell + " unfinished: fresh paint beside it");
-            Filth_Mark made = crowded ? null : Filth_Mark.MakeMark(cell, Map, markDef, pawn, subject, targetFaction, ordered: designated, reply: ReplyTo != null, fit: markFit);
+            // Run 2: a luminous order is painted luminous or not at all (the order waits for pigment and a trained hand).
+            bool luminousOrder = designated && WorkGiver_PaintGraffitiDesignated.LuminousOrder(pawn, cell);
+            if (designated && !RM_GraffitiKernel.LuminousOrderWorked(RM_GraffitiSettings.luminousEnabled, MapComponent_GraffitiOrders.For(Map)?.LuminousAt(cell) == true))
+            {
+                EndJobWith(JobCondition.Incompletable);     // 0.2.4 (F4): switched off while the brush was up; the order waits
+                return;
+            }
+            if (luminousOrder && !RM_GraffitiKernel.LuminousAllowed(RM_GraffitiSettings.luminousEnabled, pawn.Faction == Faction.OfPlayer, Luminous.ArtisticOf(pawn), Luminous.Carried(pawn)))
+            {
+                GraffitiSocial.Trace(pawn.LabelShort + " has no luminous pigment in hand for the order @" + cell);
+                EndJobWith(JobCondition.Incompletable);
+                return;
+            }
+            // 0.2.4 (F2): the player's "crossed-out tag" order on a mark crosses that mark out, as a grudge's brush would: it stays, defaced,
+            // and a lure under it keeps drawing (owner 2026-11-07: "Crossing out a lure shouldn't stop it"). Before, a new mark went over it.
+            Filth_Mark struck = designated ? MarkOnOwnFace(cell) : null;
+            if (RM_GraffitiKernel.CrossOutOrderActs(designated && MapComponent_GraffitiOrders.For(Map)?.OrderAt(cell) == RMGraffitiDefOf.RM_Graffiti_CrossOut, struck != null))
+            {
+                // 0.3.8 (review 037 N3, N4, lead 6): an order on a mark crossed out since is dropped in words, not silently; "beside" is said
+                // only when the order's cell lies outside the struck mark's span; a lure struck from beside is named too.
+                bool already = struck.defaced;
+                int apart = System.Math.Abs(struck.Position.x - cell.x) + System.Math.Abs(struck.Position.z - cell.z);
+                string told = RM_GraffitiKernel.CrossOutOrderText(pawn.LabelShort, already, RM_GraffitiKernel.CrossOutWentBeside(apart, struck.Width), RaiderLure.IsLure(struck));
+                if (!already)
+                {
+                    struck.CrossOut(pawn);
+                    GraffitiSocial.Notify_Answered(struck, pawn, crossedOut: true, chore: true);
+                    GraffitiSocial.Notify_MockeryGone(struck);
+                    GraffitiSocial.Trace(pawn.LabelShort + " crossed out " + struck.def.defName.Replace("RM_Graffiti_", "") + "@" + struck.Position + " on orders (order @" + cell + ")");
+                }
+                else GraffitiSocial.Trace(pawn.LabelShort + " found " + struck.def.defName.Replace("RM_Graffiti_", "") + "@" + struck.Position + " already crossed out: cross-out order @" + cell + " dropped");
+                if (told != null) GraffitiSocial.Tell(told, GraffitiSocial.WallTargetOf(struck), MessageTypeDefOf.NeutralEvent, historical: false);
+                markFit = 1f;
+                markDef = null;
+                subject = null;
+                targetFaction = null;
+                paintLeft = paintTotal = 0;
+                Map.designationManager.TryRemoveDesignation(cell, RMGraffitiDefOf.RM_PaintGraffitiHere);
+                MapComponent_GraffitiOrders.For(Map)?.Clear(cell);
+                EndJobWith(JobCondition.Succeeded);
+                return;
+            }
+            Filth_Mark made = crowded ? null : Filth_Mark.MakeMark(cell, Map, markDef, pawn, subject, targetFaction, ordered: designated, reply: ReplyTo != null, fit: markFit, luminous: luminousOrder);
+            if (made != null && luminousOrder) Luminous.Spend(pawn);
             markFit = 1f;
             markDef = null;
             subject = null;

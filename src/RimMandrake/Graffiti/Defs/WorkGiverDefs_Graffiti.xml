@@ -12,6 +12,9 @@
     <verb>paint graffiti at</verb>
     <gerund>painting graffiti at</gerund>
     <priorityInType>50</priorityInType>
+    <!-- Fix pass A-F2: JobGiver_Work asks a giver for cells only when scanCells is true; without it an order was taken only by right-click. -->
+    <scanCells>true</scanCells>
+    <scanThings>false</scanThings>
     <requiredCapacities>
       <li>Manipulation</li>
     </requiredCapacities>

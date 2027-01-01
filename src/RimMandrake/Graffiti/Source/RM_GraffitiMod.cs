@@ -52,6 +52,11 @@ namespace RimMandrake.Graffiti
         public static bool raiderPressureEnabled = true;
         public static int raiderPressureMode = 0;                                   // 0 larger, 1 sooner (RM_PressureMode)
         public static float raiderPressurePush = RM_GraffitiKernel.PushDefault;
+        // The dream (run 2): each new thing has its own switch, and off is 0.1.0's behaviour.
+        public static bool factionMemoryEnabled = true;
+        public static bool raiderLuresEnabled = true;
+        public static bool luminousEnabled = true;
+        public static bool secondLooksEnabled = true;
 
         public override void ExposeData()
         {
@@ -67,6 +72,20 @@ namespace RimMandrake.Graffiti
             Scribe_Values.Look(ref raiderPressureEnabled, "raiderPressureEnabled", true);
             Scribe_Values.Look(ref raiderPressureMode, "raiderPressureMode", 0);
             Scribe_Values.Look(ref raiderPressurePush, "raiderPressurePush", RM_GraffitiKernel.PushDefault);
+            Scribe_Values.Look(ref factionMemoryEnabled, "factionMemoryEnabled", true);
+            Scribe_Values.Look(ref raiderLuresEnabled, "raiderLuresEnabled", true);
+            Scribe_Values.Look(ref luminousEnabled, "luminousEnabled", true);
+            Scribe_Values.Look(ref secondLooksEnabled, "secondLooksEnabled", true);
+            Sanitize();
+        }
+
+        /// <summary>0.2.0: a hand-edited config can hold anything ("NaN" parses as a float). Every number is brought back into its
+        /// slider's range on load and before each save, so no raid's size or timing is ever computed from a bad one.</summary>
+        public static void Sanitize()
+        {
+            raiderPressurePush = RM_GraffitiKernel.SanePush(raiderPressurePush);
+            paintIntervalTicks = RM_GraffitiKernel.SanePaintInterval(paintIntervalTicks);
+            if (raiderPressureMode != 0 && raiderPressureMode != 1) raiderPressureMode = 0;
         }
 
         public void DoWindowContents(Rect inRect)
@@ -100,24 +119,21 @@ namespace RimMandrake.Graffiti
                 list.CheckboxLabeled("Say so when it happens", ref socialMessagesEnabled,
                     "Lines over a pawn's head when they read a mark, and a message when something starts between people. The thoughts and social log still happen with this off.");
                 list.CheckboxLabeled("Feelings while near a mark", ref viewerReactionEnabled,
-                    "While a pawn stands near certain marks they feel it: a tag a hostile faction left behind unsettles colonists, and the "
-                  + "RimUtinni: Sacred Marks mod adds its own sacred-mark thoughts to the same switch. Off: none of those. This doesn't touch "
-                  + "what marks mean between people, which is the first switch in this section.");
+                    "While a pawn stands near certain marks they feel it: a hostile faction's mark unsettles colonists, another ideoligion's sign bothers colonists of a different creed, and the RimUtinni: Sacred Marks mod adds its own sacred-mark thoughts to the same switch. Off: none of those. This doesn't touch what marks mean between people, which is the first switch in this section.");
                 list.GapLine();
             }
 
-            if (Group(list, "Raiders", RimMandrake.Shared.SettingScope.Now, new[] { "breachBiasEnabled", "raidExitTaggingEnabled", "raiderPressureEnabled", "raiderPressureMode", "raiderPressurePush" }))
+            if (Group(list, "Raiders", RimMandrake.Shared.SettingScope.Now, new[] { "breachBiasEnabled", "raidExitTaggingEnabled", "raiderLuresEnabled", "raiderPressureEnabled", "raiderPressureMode", "raiderPressurePush" }))
             {
-                list.CheckboxLabeled("Raiders lured to taunt marks", ref breachBiasEnabled,
-                    "A \"Come And Take It\"-style taunt mark biases raiders to breach toward it. "
-                  + "Off: raiders pick a breach target the ordinary (nearest) way.");
+                list.CheckboxLabeled(RM_GraffitiKernel.BreachSwitchLabel, ref breachBiasEnabled,
+                    "A warning glyph (or another mod's taunt mark) draws breaching raiders toward the wall it stands on. Off: breaching raids ignore taunt marks and pick a target the ordinary nearest way, unless drawn by their own blood lure.");
                 list.CheckboxLabeled("Raiders tag on their way out", ref raidExitTaggingEnabled,
                     "A departing hostile pawn leaves its own gang's mark on a nearby wall. "
                   + "Off: raiders leave no marks when they exit the map.");
+                list.CheckboxLabeled("Raiders leave blood lures", ref raiderLuresEnabled,
+                    "A leaving raid may smear a blood lure on an outer wall. While the blood lasts (it weathers over days, faster in rain), that faction is likelier to return and its raids are drawn toward that wall, with breaching raids breaking in there; the pull fades as the blood fades. Cleaners leave a blood lure alone: ordering it scrubbed troubles the cleaner (kind, nervous and wimpish pawns most), painting over it avoids that but may earn a grudge from the band, and crossing it out fools nobody. Needs \"Raiders tag on their way out\" and \"Graffiti painting\" on too. Off: no new lures, and any lure already on a wall acts as a plain raider mark that draws nobody.");
                 list.CheckboxLabeled("Raider marks bring them back", ref raiderPressureEnabled,
-                    "While a hostile faction's mark stands on your walls (in the Home area, not crossed out), that faction comes back "
-                  + "harder: a letter names it and points at its marks. Scrub or cross out its last mark, or let it weather away, and "
-                  + "the threat lifts. Off: every faction raids exactly as it would without this mod.");
+                    "While a hostile faction's mark stands on your walls in the Home area, that faction comes back harder (or sooner, with the switch below): a letter names it and points at its marks. Scrub or cross out its painted marks, or let them weather away, and the threat lifts; a blood lure still counts even if crossed out, so it must be scrubbed, painted over, or left to weather away. Off: standing marks no longer add raid points or force a sooner return raid (taunt marks and blood lures still follow their own switches).");
                 bool sooner = raiderPressureMode == 1;
                 list.CheckboxLabeled("Sooner instead of larger", ref sooner,
                     "Off (shipped): a marked faction's raids come with more raid points. On: their raids are their usual size, but they "
@@ -131,12 +147,27 @@ namespace RimMandrake.Graffiti
                 list.GapLine();
             }
 
+            if (Group(list, "Factions, pigment and variety", RimMandrake.Shared.SettingScope.Now, new[] { "factionMemoryEnabled", "luminousEnabled", "secondLooksEnabled" }))
+            {
+                list.CheckboxLabeled("Factions remember insults", ref factionMemoryEnabled,
+                    "Once a faction's visitors have read an insult to them on your walls, the faction remembers it: while it stands, their goodwill "
+                  + "is held " + RM_GraffitiKernel.MemoryColdDrop + " lower (the Factions tab says why; less for a faction already near hostility: an insult alone never turns one hostile). "
+                  + "Goodwill they gain meanwhile still shows, held the same amount lower. "
+                  + "Scrub it, cross it out or let it weather away, and it comes back over "
+                  + RM_GraffitiKernel.MemoryEaseDays + " days. Off: a visit costs goodwill once and nothing is remembered; a remembered insult still on your walls when you switch this off costs what it was holding, once.");
+                list.CheckboxLabeled("Luminous marks", ref luminousEnabled,
+                    "The \"Paint luminous graffiti\" order: a colonist with Artistic " + RM_GraffitiKernel.LuminousMinArtistic + " or more fetches "
+                  + RM_GraffitiKernel.LuminousPigmentPerMark + " luminous pigment and paints a mark that glows and shimmers, is much more beautiful, and never weathers. "
+                  + "Off: the order is gone (orders already given wait, unpainted, until it is on again), and luminous marks already on the walls look and count as plain paint and weather like plain paint from then on.");
+                list.CheckboxLabeled("A second look for single-picture marks", ref secondLooksEnabled,
+                    "Marks that otherwise have one drawing (the creed glyphs, the crown, gear, fist and fight-night stencils, and the ideoligion sigils) get a second look, so a wall of them isn't a row of copies. Off: those marks show only their first look.");
+                list.GapLine();
+            }
+
             if (Group(list, "Cleaning", RimMandrake.Shared.SettingScope.Now, new[] { "autoCleanProtectionEnabled" }))
             {
                 list.CheckboxLabeled("Protect own/devotional marks from auto-clean", ref autoCleanProtectionEnabled,
-                    "Your own faction's marks and Devotional marks are skipped by the ambient "
-                  + "home-area clean scan. Off: every mark is fair game for ordinary cleaning. "
-                  + "A player's explicit right-click \"Clean now\" always still works either way.");
+                    "Cleaning rounds and Clean Room skip your colony's own marks, devotional marks, and tributes. Off: ordinary cleaning takes them too, though cleaners still leave raiders' blood lures alone while \"Raiders leave blood lures\" is on. The \"Scrub graffiti\" order and right-click cleaning still work either way, except that a colonist who hates a mockery's subject still refuses to clean it.");
                 list.GapLine();
             }
 
@@ -220,6 +251,19 @@ namespace RimMandrake.Graffiti
         public override void DoSettingsWindowContents(Rect inRect)
         {
             settings.DoWindowContents(inRect);
+        }
+
+        /// <summary>The looks switches change what is already drawn: every map's marks are reprinted when the window closes.</summary>
+        public override void WriteSettings()
+        {
+            base.WriteSettings();
+            RM_GraffitiSettings.Sanitize();
+            if (Current.ProgramState != ProgramState.Playing) return;
+            RM_GraffitiDream.RedrawAllMarks();
+            // 0.3.9 (code lead 4 of review 038): "Factions remember insults" switched off is settled here, not up to 250 ticks later (or
+            // never while paused): until then the Factions tab showed the unheld base, then dropped back by the charge
+            GameComponent_GraffitiMemory.Get?.Refresh();
+            Find.GoodwillSituationManager?.RecalculateAll(canSendHostilityChangedLetter: false);
         }
     }
 }

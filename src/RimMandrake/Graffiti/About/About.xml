@@ -3,15 +3,26 @@
   <name>RimMandrake: Graffiti Framework</name>
   <author>Mandrake</author>
   <packageId>mandrake.rm.graffiti</packageId>
+  <modVersion>0.3.10</modVersion>
   <supportedVersions>
     <li>1.6</li>
     <li>1.7</li>
   </supportedVersions>
   <description>Your colony gets written on. Bored colonists tag the walls, broken ones go on painting sprees, raiders leave their crew's mark on the way out, and your artists put up whole wall pieces.
 
-Tags, throw-ups, stencils, wheat-paste posters, scrawls, tallies and big multi-colour pieces, all in invented lettering from no real alphabet, painted on the walls themselves, up the face and over the top. Sigils come from your world: a sigil in your ideoligion's own icon and colour, and a glyph for every meme, each only painted by people who hold it.
+Tags, throw-ups, stencils, wheat-paste posters, scrawls, tallies and big multi-colour pieces, all in invented lettering from no real alphabet, painted on the walls themselves, up the face and over the top. Sigils come from your world: a sigil in your ideoligion's own icon and colour, and a glyph for every meme, each only painted by people who hold it. The painter's skill shows. A clumsy mark is ugly and grates on everyone who passes it. A skilled artist's mark is real art, and it lifts the room and the people in it.
 
-Marks matter between people. They carry who made them and who they're about. A colonist with a grudge paints the person they hate with horns on, and everyone reads it: the subject is humiliated, friends turn on the painter, enemies grin, the rest think a little less of whoever's up there. Someone in love paints a tribute. Someone grieving paints a memorial. Then they answer: scrub it, cross it out, paint back, or walk up to the painter and have it out. A raid's tag left standing wears on the whole colony until someone takes the wall back. Paint a faction's emblem defaced and their visitors will read it. Click a wall to see what's painted on it, who by, and how it landed; every pawn's reasons are in their mood and social tabs.
+Marks matter between people. They carry who made them and who they're about. A colonist with a grudge paints the person they hate with horns on, and everyone reads it: the subject is humiliated, friends turn on the painter, enemies grin, the rest think a little less of whoever's up there. Someone in love paints a tribute. Someone grieving paints a memorial. Then they answer: scrub it, cross it out, paint back, or walk up to the painter and have it out. A psychopath doesn't care, and a nervous soul feels it more. Click a wall to see what's painted on it, who by, and how it landed. Every pawn's reasons are in their mood and social tabs.
+
+Raiders leave threats behind. A raid's tag left standing wears on the whole colony, and while it stands that faction comes back harder, or sooner if you choose so in the settings. A letter names the faction and points at its marks. Scrub them, cross them out or let them weather, and the threat lifts.
+
+A leaving raid may also smear a blood lure on an outer wall. While the blood can be seen, that band is likelier to come back, and its next raid makes for that wall. A breaching raid breaks in there. Your cleaners leave a lure alone. Whoever you order to scrub it is troubled by it: the kind, the nervous and wimps most, a psychopath not at all. Painting your own mark over it ends it with no one scrubbing blood, though the band may take that as an insult. Crossing it out fools nobody. The blood weathers over days, faster in rain, and its pull fades with it. Your colonists see it as a smear of blood, and the wall's line says how it looks: fresh and dark at first, then a lure that seems to be fading, and after rain one that seems to be fading rapidly.
+
+Warning glyphs draw breaching raiders to the wall they stand on, so paint them where a breach would do the least harm.
+
+Factions remember insults. Once a faction's visitors have read an insult to them on your walls, that faction's goodwill is held 15 lower for as long as it stands, and the Factions tab says why. Remove it and the goodwill comes back over three days. An insult alone never turns a faction hostile. Paint a faction's emblem defaced and their visitors will read it.
+
+Luminous marks: with the "Paint luminous graffiti" order, a colonist with Artistic 6 or more paints with 3 luminous paint. You mix the paint from chemfuel, or use deepfire from Luminous Pigment. The mark glows at night, shimmers, is far more beautiful and never weathers. Every single-picture mark has a second look, so a wall of one kind is not a wall of copies. Each of these has its own switch in Mod Settings.
 
 Own-faction and devotional marks are left alone by the cleaners; order one scrubbed and it goes. Paint a mark yourself with the "Paint graffiti here" order in the Orders tab, including one about a name.
 

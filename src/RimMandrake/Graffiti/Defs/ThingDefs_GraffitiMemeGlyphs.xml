@@ -47,7 +47,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_Cannibal</defName>
     <label>cannibal glyph</label>
-    <description>A gnawed bone in a ring of toothmarks, wet from the brush - a mark for those who feed on their own kind.</description>
+    <description>A bone caught in a ring of bared teeth, daubed in red. Only a painter whose faith holds with eating people makes it. Those who share that faith are lifted by it, and those of another faith are offended. Visitors who read one the colony painted think a little less of the colony. Cannibal raiders leave it behind them too. While a raider's stands on the colony's ground and nobody has crossed it out, that gang's next raid comes bigger or sooner.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_Cannibal</texPath>
@@ -60,6 +60,7 @@
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Taunt</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -76,7 +77,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_MaleSupremacy</defName>
     <label>male supremacy glyph</label>
-    <description>A great horned head over a row of bowed little figures, daubed in rust.</description>
+    <description>A great horned head looms over a row of small kneeling figures, daubed in rust red. Only a painter whose faith holds that men should rule makes it, and the colony can order one. Those who share that faith are lifted by it. Those of another faith are offended, and a hot-headed one may cross it out. Visitors of the same faith think better of the colony for it. Nobody cleans it off on their own rounds: it comes off only when someone is told to clean it.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_MaleSupremacy</texPath>
@@ -85,10 +86,11 @@
     </graphicData>
     <statBases>
       <Beauty>-4</Beauty>
-      <Cleanliness>-3</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Devotional</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -104,7 +106,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_FemaleSupremacy</defName>
     <label>female supremacy glyph</label>
-    <description>A crowned woman's head over a row of bowed little figures, sprayed tall.</description>
+    <description>A crowned woman's face sprayed tall in purple, over a row of little figures kneeling in black. It is the holy sign of a faith that sets women above men. Only a believer paints it, and a believer can be ordered to. Believers who pass it are lifted by it. Colonists of any other creed are offended, and a hot-headed one may cross it out. The cleaning rounds leave it alone, and only a scrub order takes it down. It is a quick sign and never fine art: a steady hand makes it plain, and a clumsy one makes it an eyesore.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_FemaleSupremacy</texPath>
@@ -113,10 +115,11 @@
     </graphicData>
     <statBases>
       <Beauty>-4</Beauty>
-      <Cleanliness>-3</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Devotional</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -132,7 +135,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_Nudism</defName>
     <label>nudism glyph</label>
-    <description>A naked running figure in four strokes of charcoal, arms flung wide.</description>
+    <description>A naked figure in a few fat strokes of paint, running with its arms flung wide. Those whose faith calls clothing a cage paint it, half as a joke and half as a boast, and a believer can be ordered to. The cleaners count it as mess and scrub it off, unless one of the colony painted it. Colonists of another creed grumble when they pass it.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_Nudism</texPath>
@@ -145,6 +148,7 @@
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Jest</category>
         <pigmented>true</pigmented>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
@@ -161,7 +165,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Anomaly">
     <defName>RM_Graffiti_Glyph_Inhuman</defName>
     <label>void glyph</label>
-    <description>A head that is only a jagged burst with too many eyes.</description>
+    <description>A spiky purple burst with eyes all over it and no face in the middle. Raiders who worship the void leave it on the colony's walls as they pull out of an attack. Colonists who pass it are reminded that the enemy has been inside and knows the way, and it sours them. It is foul and counts as filth, so the cleaners scrub it off in time. Until they do, or someone crosses it out, that gang's next raid comes bigger or sooner.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_Inhuman</texPath>
@@ -174,6 +178,7 @@
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Taunt</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -190,7 +195,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_PainIsVirtue</defName>
     <label>thorn crown glyph</label>
-    <description>A wreath of thorns dragged in one go, a blot of red falling from it.</description>
+    <description>A crown of thorns slashed in red in one stroke, with a fat drop running off it. It is the holy sign of a faith that holds pain to be a virtue, and a believer can be ordered to paint it on a wall. The cleaning rounds pass it by, and it stays until someone is ordered to scrub it. Colonists of another creed are glad to be out of its sight.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_PainIsVirtue</texPath>
@@ -199,10 +204,11 @@
     </graphicData>
     <statBases>
       <Beauty>-3</Beauty>
-      <Cleanliness>-2</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Devotional</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -222,7 +228,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_Loyalist</defName>
     <label>banner glyph</label>
-    <description>A blunt three-spiked banner on a pole, hung and dripping.</description>
+    <description>A banner on a pole with three points hanging from its edge, painted so wet that it runs. It is the holy sign of a faith of loyalty to its rulers, and a believer can be ordered to paint it. Each one goes up in a colour that stands apart from the marks beside it. Believers who pass it are lifted by it. Colonists of another creed would rather not have to look at it, and a hot-headed one may cross it out. The cleaning rounds leave it alone, and only a scrub order takes it down.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_Loyalist</texPath>
@@ -231,10 +237,11 @@
     </graphicData>
     <statBases>
       <Beauty>-2</Beauty>
-      <Cleanliness>-2</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Devotional</category>
         <pigmented>true</pigmented>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
@@ -255,7 +262,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_Guilty</defName>
     <label>chain link glyph</label>
-    <description>A head bowed to the ground in charcoal, lines of weeping dragged away from it.</description>
+    <description>A figure on hands and knees with its face pressed to the ground, long tears running away from it. It is the holy sign of a faith that teaches that people are born guilty and must atone, and a believer can be ordered to paint it. The cleaning rounds leave it alone, and only a scrub order takes it down. Colonists of another creed find it hard to walk past.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_Guilty</texPath>
@@ -264,10 +271,11 @@
     </graphicData>
     <statBases>
       <Beauty>-2</Beauty>
-      <Cleanliness>-2</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Devotional</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -290,7 +298,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_Raider</defName>
     <label>raider glyph</label>
-    <description>A boot stamped on a heap, smeared by the heel.</description>
+    <description>A big red boot stamping down on a black heap, smeared where the heel came down. Raiders whose faith is plunder leave it on the walls as they pull back from an attack. It tells the camp that they were here and know the way in, and it sours every colonist who passes it. It is ugly and counts as filth, so the cleaners scrub it off in time. Until they do, or someone crosses it out, that gang's next raid comes bigger or sooner.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_Raider</texPath>
@@ -303,6 +311,7 @@
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Taunt</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -319,7 +328,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_Blindsight</defName>
     <label>blindsight glyph</label>
-    <description>An eye gouged out with two heavy strokes.</description>
+    <description>A dark eye painted on the wall, then struck out with a heavy pale X that still runs. It is the holy sign of a faith that holds that the blind see truer, and a believer can be ordered to paint it. Those of the faith are cheered to pass it, and think better of whoever painted it. Colonists of another creed would rather not have to look at it and think less of the painter, and a hot-headed one may cross it out. The cleaning rounds leave it alone, so it lasts until it weathers away, until a scrub order comes, or until an offended colonist takes it down.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_Blindsight</texPath>
@@ -328,10 +337,11 @@
     </graphicData>
     <statBases>
       <Beauty>-3</Beauty>
-      <Cleanliness>-2</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Devotional</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -348,7 +358,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_Darkness</defName>
     <label>darkness glyph</label>
-    <description>A wiped black blot with a pale ragged ring left around it.</description>
+    <description>A black blot wiped onto the wall, with a ragged pale ring left around it like the last of the daylight. It is the holy sign of a faith that loves the dark, and a believer can be ordered to paint it. Those of the faith are cheered to pass it, and think better of whoever painted it. Colonists of another creed keep their eyes off it and think less of the painter, and a hot-headed one may cross it out. The cleaning rounds leave it alone, and only a scrub order takes it down.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_Darkness</texPath>
@@ -357,10 +367,11 @@
     </graphicData>
     <statBases>
       <Beauty>-3</Beauty>
-      <Cleanliness>-2</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Devotional</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -377,7 +388,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_Tunneler</defName>
     <label>tunneler glyph</label>
-    <description>A black hole rammed into a mound, pick marks fanning out.</description>
+    <description>A black hole rammed into an orange mound, with pick strokes flying out from it. It is the holy sign of a faith that belongs underground and digs its home out of the rock, and a believer can be ordered to paint it. Those of the faith are cheered to pass it, and think better of whoever painted it. Colonists of another creed would rather not have to look at it and think less of the painter, and a hot-headed one may cross it out. The cleaning rounds leave it alone, and only a scrub order takes it down.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_Tunneler</texPath>
@@ -386,10 +397,11 @@
     </graphicData>
     <statBases>
       <Beauty>-2</Beauty>
-      <Cleanliness>-2</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Devotional</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -406,7 +418,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_Rancher</defName>
     <label>rancher glyph</label>
-    <description>The wide horns and long face of a muskox, daubed fast.</description>
+    <description>The wide horns and long face of a muskox, daubed fast in orange and black. Herders whose faith is the keeping of animals paint it as their sign, and a believer can be ordered to. Those of the faith are cheered to pass it, and think better of whoever painted it. Colonists of another creed would rather not see it and think less of the painter, and a hot-headed one may cross it out. It is a herder's mark and not a holy one, so the cleaners count it as mess and scrub it, unless one of the colony painted it.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_Rancher</texPath>
@@ -419,6 +431,7 @@
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Code</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -434,7 +447,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_AnimalPersonhood</defName>
     <label>animal personhood glyph</label>
-    <description>A wolf's head in five thick strokes, with a person's eye.</description>
+    <description>A wolf's head in thick blue strokes, looking out of the wall with a person's eye picked out in gold. It is the holy sign of a faith that counts animals as people, and a believer can be ordered to paint it. Those of the faith are cheered to pass it, and think better of whoever painted it. Colonists of another creed would rather not have to look at it and think less of the painter, and a hot-headed one may cross it out. The cleaning rounds leave it alone, and only a scrub order takes it down.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_AnimalPersonhood</texPath>
@@ -443,10 +456,11 @@
     </graphicData>
     <statBases>
       <Beauty>-2</Beauty>
-      <Cleanliness>-2</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Devotional</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -463,7 +477,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_NaturePrimacy</defName>
     <label>nature primacy glyph</label>
-    <description>A twisted knot of roots clawing downward.</description>
+    <description>A twisted knot of brown roots clawing down the wall, as if to pull it back into the earth. It is the holy sign of a faith that sets nature above every made thing, and a believer can be ordered to paint it. Those of the faith are cheered to pass it, and think better of whoever painted it. Colonists of another creed would rather not have to look at it and think less of the painter, and a hot-headed one may cross it out. The cleaning rounds leave it alone, and only a scrub order takes it down.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_NaturePrimacy</texPath>
@@ -472,10 +486,11 @@
     </graphicData>
     <statBases>
       <Beauty>-2</Beauty>
-      <Cleanliness>-2</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Devotional</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -492,7 +507,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_TreeConnection</defName>
     <label>tree connection glyph</label>
-    <description>A gnarled trunk dragged with a filthy rag, branches like arms.</description>
+    <description>A gnarled blue tree dragged onto the wall with a rag, its branches flung out like arms. It is the holy sign of a faith bound to its sacred trees, and a believer can be ordered to paint it. Those of the faith are cheered to pass it, and think better of whoever painted it. Colonists of another creed would rather not have to look at it and think less of the painter, and a hot-headed one may cross it out. The cleaning rounds leave it alone, and only a scrub order takes it down.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_TreeConnection</texPath>
@@ -501,10 +516,11 @@
     </graphicData>
     <statBases>
       <Beauty>-2</Beauty>
-      <Cleanliness>-2</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Devotional</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -521,7 +537,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_HumanPrimacy</defName>
     <label>human primacy glyph</label>
-    <description>A big human handprint, pressed and dragged down the wall.</description>
+    <description>A big human handprint, pressed flat and dragged down the wall so that the fingers run. It is the sign of a creed that holds people above every other kind of being, and only those of that creed paint it. It cheers them to see it. Anyone of another creed scowls past it and thinks less of the painter. Raiders of that creed leave it on their way out, to show they know the way in, and it unsettles everyone who has to walk by. While a raider's stands on the colony's ground and nobody has crossed it out, that gang's next raid comes bigger or sooner. It is ugly, and it dirties the room. Scrub it off.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_HumanPrimacy</texPath>
@@ -534,6 +550,7 @@
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Taunt</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -550,7 +567,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_Supremacist</defName>
     <label>supremacist glyph</label>
-    <description>A sword thrust down into a heap of little heads.</description>
+    <description>A black sword driven down into a heap of little red heads, with blood running off the crossguard. It is the sign of a creed that holds its own people above all others, and it is meant to frighten. Those of the creed take heart from it. Those of other creeds take against whoever painted it. Raiders of that creed leave it behind on their way out, to show they know the way in, and nobody likes passing it after. While a raider's stands on the colony's ground and nobody has crossed it out, that gang's next raid comes bigger or sooner. It is very ugly, and the cleaners take a raider's one off on their rounds.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_Supremacist</texPath>
@@ -563,6 +580,7 @@
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Taunt</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -582,7 +600,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_Collectivist</defName>
     <label>collectivist glyph</label>
-    <description>A mob of thumbprint heads pressed so close they make one blot.</description>
+    <description>A crowd of ochre thumbprint heads, pressed so close together that they make one blot. It is the sign of a creed that puts the group before any one person, and a colonist of the creed can be told to paint one. Its own people like to see it on the wall. Those of another creed would rather not, and think less of whoever painted it. Raiders of that creed sometimes leave it behind on their way out, and that unsettles the household. While a raider's stands on the colony's ground and nobody has crossed it out, that gang's next raid comes bigger or sooner. The cleaners scrub it off, unless one of the colony painted it.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_Collectivist</texPath>
@@ -595,6 +613,7 @@
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Code</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -615,7 +634,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_Individualist</defName>
     <label>individualist glyph</label>
-    <description>One big open eye, alone, a line slashed under it.</description>
+    <description>One big blue eye, open and alone, with a line slashed under it. It is the sign of a creed that holds that every person answers to themself, and a colonist of the creed can be told to paint one. Those of the creed grin when they see it. Those of another creed find it smug, and think less of the painter. Raiders of that creed sometimes leave it on their way out, and that unsettles the household. While a raider's stands on the colony's ground and nobody has crossed it out, that gang's next raid comes bigger or sooner. The cleaners scrub it off, unless one of the colony painted it.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_Individualist</texPath>
@@ -628,6 +647,7 @@
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Jest</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -645,7 +665,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_Proselytizer</defName>
     <label>proselytizer glyph</label>
-    <description>A screaming mouth with three lines of shout flying out of it.</description>
+    <description>A screaming orange mouth, with three black lines of shout flying out of it. It is the sign of a creed that wants everyone to hear its word, and a colonist of the creed can be told to paint one. Those of the creed are glad to see it, and think better of whoever painted it. Those of another creed find it loud, and think less of the painter. It barely spoils a room, and the cleaners scrub it off unless one of the colony painted it.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_Proselytizer</texPath>
@@ -658,6 +678,7 @@
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Jest</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -673,7 +694,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_Transhumanist</defName>
     <label>transhumanist glyph</label>
-    <description>Half a head, half a machine, hard-edged on one side and loose on the other.</description>
+    <description>A head split down the middle: one half is hard-edged machine around a round lens, and the other half is a loose, living face in blue. It is the sign of a creed that wants the body bettered with parts. Those of the creed are lifted by it. Those of another creed would rather not look, and think less of the painter. It counts as devotion, not dirt, so cleaners leave it alone unless someone orders it scrubbed. A colonist of the creed can be told to paint one.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_Transhumanist</texPath>
@@ -682,10 +703,11 @@
     </graphicData>
     <statBases>
       <Beauty>-2</Beauty>
-      <Cleanliness>-2</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Devotional</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -702,7 +724,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_FleshPurity</defName>
     <label>flesh purity glyph</label>
-    <description>A heart wrapped in a wet scrawl.</description>
+    <description>A blood-red heart wrapped in a wet, looping scrawl, dripping at every edge. It is the sign of a creed that holds the body sacred and keeps machine parts out of it. Its own people take comfort in it. Those of another creed find it grim, and think less of the painter. Raiders of that creed leave it on their way out, to show they know the way in, and it unsettles everyone who passes. While a raider's stands on the colony's ground and nobody has crossed it out, that gang's next raid comes bigger or sooner. It is ugly, and it dirties the room. Scrub it off or cross it out.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_FleshPurity</texPath>
@@ -715,6 +737,7 @@
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Taunt</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -731,7 +754,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Ideology">
     <defName>RM_Graffiti_Glyph_HighLife</defName>
     <label>high life glyph</label>
-    <description>One long curl of smoke rising into a blot.</description>
+    <description>A grinning purple face with spiralling eyes, puffing a long curl of smoke out of the side of its mouth. It is the sign of a creed that holds that getting high is holy. Those of the creed grin back at it. Those of another creed find it a bad joke, and think less of the painter. It barely spoils a room. A colonist of the creed can be told to paint one.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_HighLife</texPath>
@@ -744,6 +767,7 @@
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Jest</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -759,7 +783,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Biotech">
     <defName>RM_Graffiti_Glyph_Bloodfeeding</defName>
     <label>bloodfeeding glyph</label>
-    <description>Two long fangs and a wiped smear of red.</description>
+    <description>Two long fangs, smeared on in red with a sweep of the hand and left to drip. It is the sign of a creed that drinks blood, and it means just that. Those of the creed take heart from it. Everyone else shudders past it and thinks less of the painter. Raiders of that creed leave it on their way out, to show they know the way in, and nobody likes passing it after. While a raider's stands on the colony's ground and nobody has crossed it out, that gang's next raid comes bigger or sooner. It is very ugly. Scrub it off or cross it out soon.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_Bloodfeeding</texPath>
@@ -772,6 +796,7 @@
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Taunt</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -788,7 +813,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Anomaly">
     <defName>RM_Graffiti_Glyph_Ritualist</defName>
     <label>ritualist glyph</label>
-    <description>Thumbed squat figures dancing around a blot of fire.</description>
+    <description>Squat figures, thumbed on in black and orange, dancing around a blaze of fire. It is the sign of a creed that keeps its rites and holds them dear. Those of the creed are lifted by it. Those of another creed would rather not look, and think less of the painter. It counts as devotion, not dirt, so cleaners leave it alone unless someone orders it scrubbed. A colonist of the creed can be told to paint one.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_Ritualist</texPath>
@@ -797,10 +822,11 @@
     </graphicData>
     <statBases>
       <Beauty>-3</Beauty>
-      <Cleanliness>-2</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Devotional</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>
@@ -822,7 +848,7 @@
   <ThingDef ParentName="RM_BaseGraffiti" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RM_Graffiti_Glyph_Shipborn</defName>
     <label>shipborn glyph</label>
-    <description>A blunt ship rising over the curve of a world.</description>
+    <description>A blunt blue ship climbing over the curve of a world, with a pale star trailing behind it. It is the sign of a creed that holds its true home is a ship among the stars. Those of the creed are cheered by it. Those of another creed shrug it off with a frown, and think less of the painter. It barely spoils a room. A colonist of the creed can be told to paint one.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Glyph_Shipborn</texPath>
@@ -835,6 +861,7 @@
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Jest</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Glyph</form>

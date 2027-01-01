@@ -134,7 +134,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_TallyMarks</defName>
     <label>tally marks</label>
-    <description>A patient tally in charcoal, a day at a time, groups of four struck through by a fifth.</description>
+    <description>A tally on the wall: four strokes with a fifth struck through them, then four more, and the count goes on. Somebody here is keeping track of days and wants everyone to see the number. It is painted in whatever colour was to hand. As marks go it is a small eyesore, and the room hardly notices it.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_TallyMarks</texPath>
@@ -159,7 +159,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_WarningGlyph</defName>
     <label>warning glyph</label>
-    <description>A settler's warning daubed on the wall for whoever reads it next.</description>
+    <description>A red eye with a slash across it, daubed big on the wall and left to drip. Settlers paint it to say the ground is watched and strangers should keep out. Raiders who break through walls read it as a dare: a breaching raid makes for the wall that carries it and breaks in there. Paint one where a breach would do the least harm, and scrub one off a wall you need whole.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_WarningGlyph</texPath>
@@ -243,7 +243,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_Paste_Gig</defName>
     <label>fight-night stencil</label>
-    <description>Two heads sprayed big through hacked card side by side, a screaming one and a snarling beast, a jagged sunburst misted behind them. Whatever fight it calls for, it is not for you.</description>
+    <description>Two heads sprayed big through cut card, side by side: a man screaming and a wolf snarling back, with a red sunburst misted behind them. It is a poster for a fight night, with no date and no place on it, put up as a joke, and the joke lands: most who pass it grin. A psychopath does not, and neither does anyone who hates the painter. The colony can order one painted. It is a little ugly, and the paint goes on thin, so the weather takes it in half the time of a sprayed mark.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Paste_Gig</texPath>
@@ -256,6 +256,7 @@
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Jest</category>
         <form>Paste</form>
         <poolWeight>1.5</poolWeight>
@@ -280,7 +281,7 @@
     </graphicData>
     <statBases>
       <Beauty>2</Beauty>
-      <Cleanliness>-1</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
@@ -356,7 +357,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_Tag_C</defName>
     <label>tag</label>
-    <description>A one-colour signature, sprayed fast: a crew's claim on a wall, low commitment and quick to leave.</description>
+    <description>A painter's own name, sprayed fast in one colour. Every painter has a tag and writes it the same way each time, so a wall shows whose hand is whose. A colonist who hates the writer may cross it out, or go and have words with them. Raiders sign their way out with tags too. While a raider's tag stands on the colony's ground and nobody has crossed it out, that gang's next raid comes bigger or sooner, and the crew who pass it feel watched. Cross it out or scrub it to end that.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Tag_C</texPath>
@@ -382,7 +383,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_ThrowUp_A</defName>
     <label>throw-up</label>
-    <description>Two-colour bubble letterforms, bigger and faster to read than a tag - the next rung up the ladder.</description>
+    <description>Fat bubble letters in two colours, filled fast and outlined in the second. It is a tag made big enough to read from across the yard, and only a painter with Artistic 3 or better throws one up. It is a boast, and visitors take it as one: a faction that reads one painted by the colony thinks a little less of it. Raiders throw them up on the way out as well. While a raider's stands on the colony's ground and nobody has crossed it out, that gang's next raid comes bigger or sooner.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_ThrowUp_A</texPath>
@@ -411,7 +412,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_ThrowUp_B</defName>
     <label>throw-up</label>
-    <description>Two-colour bubble letterforms, bigger and faster to read than a tag - the next rung up the ladder.</description>
+    <description>Fat bubble letters in two colours, filled fast and outlined in the second. It is a tag made big enough to read from across the yard, and only a painter with Artistic 3 or better throws one up. It is a boast, and visitors take it as one: a faction that reads one painted by the colony thinks a little less of it. Raiders throw them up on the way out as well. While a raider's stands on the colony's ground and nobody has crossed it out, that gang's next raid comes bigger or sooner.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_ThrowUp_B</texPath>
@@ -437,7 +438,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_CrossOut</defName>
     <label>crossed-out tag</label>
-    <description>An X slashed through a rival's mark, and a fresh tag laid right over it - the going-over that says whose wall this is now.</description>
+    <description>A rival's tag with a big X slashed through it in another colour. It is the plainest insult a wall can carry, and the colony can order one painted. Visitors who read one that the colony's people painted think a little less of the colony. Raiders leave these on their way out too. While one of theirs stands on the colony's ground, that gang's next raid comes bigger or sooner, until it is scrubbed away or crossed out in turn.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_CrossOut</texPath>
@@ -476,7 +477,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_Stencil_Crown</defName>
     <label>crossed-out crown stencil</label>
-    <description>A crude crown sprayed through hacked card, a slash of paint knocked through it. An insult to anyone with a title.</description>
+    <description>A crown sprayed through a cut card, with a red slash knocked across it. It mocks the Empire, and only a painter whose people are hostile to the Empire will make it. Visitors who read one that the colony painted think a little less of the colony. Raiders leave it behind them too. While a raider's stands on the colony's ground and nobody has crossed it out, that gang's next raid comes bigger or sooner. Stencilled paint goes on thick and outlasts a sprayed tag.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Stencil_Crown</texPath>
@@ -492,6 +493,7 @@
     </filth>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Taunt</category>
         <form>Stencil</form>
         <poolWeight>1</poolWeight>
@@ -506,7 +508,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_Stencil_Gear</defName>
     <label>broken gear stencil</label>
-    <description>A blunt cog sprayed through hacked card, a work gang's emblem.</description>
+    <description>A cog sprayed through a cut card, broken by a slash across its middle: a work gang's emblem, in whatever colour the painter carries. The colony can order one painted. Visitors who read one the colony painted think a little less of it. Raiders leave it behind too. While a raider's stands on the colony's ground and nobody has crossed it out, that gang's next raid comes bigger or sooner. Stencilled paint goes on thick and outlasts a sprayed tag.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Stencil_Gear</texPath>
@@ -522,6 +524,7 @@
     </filth>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Taunt</category>
         <pigmented>true</pigmented>
         <form>Stencil</form>
@@ -536,7 +539,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_Stencil_Fist</defName>
     <label>fist stencil</label>
-    <description>A brawler's knuckles sprayed through hacked card. No target named.</description>
+    <description>A raised fist sprayed through a cut card, in whatever colour the painter carries. It names nobody and threatens nobody, and most who pass it grin. Only a psychopath, or someone who hates the painter, gets nothing from it. The colony can order one painted, and stencilled paint goes on thick and outlasts a sprayed tag.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Stencil_Fist</texPath>
@@ -552,6 +555,7 @@
     </filth>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Jest</category>
         <pigmented>true</pigmented>
         <form>Stencil</form>
@@ -564,7 +568,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_Paste_Flyer</defName>
     <label>stencil portrait</label>
-    <description>A howling head or a many-eyed beast sprayed big through hacked card over a mist of colour, the bare wall showing through it. Sprayed thin, it won't last the season.</description>
+    <description>A howling head or a many-eyed beast, sprayed big through a cut card over a mist of colour, with the bare wall showing through. It is a joke, and most who pass it grin, unless they hate the painter. The colony can order one. The paint goes on thin, so it weathers in half the time of a sprayed mark: about a week and a half under open sky, twice that under a roof. In luminous paint it stays.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Paste_Flyer</texPath>
@@ -575,9 +579,7 @@
       <Beauty>-3</Beauty>
       <Cleanliness>-2</Cleanliness>
     </statBases>
-    <filth>
-      <disappearsInDays>6~10</disappearsInDays>
-    </filth>
+    <!-- Fix pass A-F22: no game timer (disappearsInDays): the mod's weathering ages a paste-up (half a painted mark's life) and keeps a luminous one. -->
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
         <category>Jest</category>
@@ -591,7 +593,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_Paste_Wanted</defName>
     <label>wanted stencil</label>
-    <description>A face sprayed big through hacked card, masked or crossed out - a threat left where the target will find it. Sprayed thin, the weather takes it within days.</description>
+    <description>A face sprayed big through a cut card, masked or crossed out, with paint running down from it. Raiders leave it on their way out as a threat. While one stands on the colony's ground and nobody has crossed it out, that gang's next raid comes bigger or sooner, and the crew who pass it are uneasy. Crossing it out, scrubbing it or the weather ends that. The paint goes on thin, so the weather takes it in half the time of a sprayed mark.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_Paste_Wanted</texPath>
@@ -602,9 +604,7 @@
       <Beauty>-5</Beauty>
       <Cleanliness>-2</Cleanliness>
     </statBases>
-    <filth>
-      <disappearsInDays>6~10</disappearsInDays>
-    </filth>
+    <!-- Fix pass A-F22: no game timer (disappearsInDays): the mod's weathering ages a paste-up (half a painted mark's life) and keeps a luminous one. -->
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
         <category>Taunt</category>
@@ -628,7 +628,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_IdeoSigil</defName>
     <label>ideoligion sigil</label>
-    <description>The maker's own ideoligion's sign, sprayed in whatever can they carry, under a saint's halo flicked on fast in chalk.</description>
+    <description>The painter's own faith's symbol, sprayed in whatever can the painter has on hand, under a quick chalk-white halo. Only a painter who holds a faith can make it. Those who share the faith are lifted by it. Those of another faith are offended, and a hot-headed one may cross it out. Visitors of the same faith think better of the colony when the colony painted it. Raiders spray it too, on their way out of an attack. The cleaning rounds pass it by, whoever painted it. It lasts until it weathers away, until someone is told to scrub it, or until a colonist takes it down on their own. While a raider's sigil stands on the colony's ground and nobody has crossed it out, that gang's next raid comes bigger or sooner.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_SigilFrame_Halo</texPath>
@@ -637,13 +637,14 @@
     </graphicData>
     <statBases>
       <Beauty>-2</Beauty>
-      <Cleanliness>-2</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <filth>
       <rainWashes>false</rainWashes>
     </filth>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Devotional</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Sigil</form>
@@ -663,7 +664,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_IdeoSigil_StencilBox</defName>
     <label>ideoligion sigil, stencil run</label>
-    <description>The maker's own ideoligion's sign in its own colour, sprayed through the same card three times along the wall, each copy thinner as the can ran low.</description>
+    <description>The painter's own faith's symbol in the faith's own colour, sprayed through the same card three times along the wall, each copy thinner as the can ran low. Only a painter who holds a faith can make it. Those who share the faith are lifted by it. Those of another faith are offended, and a hot-headed one may cross it out. Visitors of the same faith think better of the colony when the colony painted it. Raiders spray it too, on their way out of an attack. The cleaning rounds pass it by, whoever painted it. It lasts until it weathers away, until someone is told to scrub it, or until a colonist takes it down on their own. While a raider's run stands on the colony's ground and nobody has crossed it out, that gang's next raid comes bigger or sooner.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_SigilFrame_StencilBox</texPath>
@@ -672,13 +673,14 @@
     </graphicData>
     <statBases>
       <Beauty>-2</Beauty>
-      <Cleanliness>-2</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <filth>
       <rainWashes>false</rainWashes>
     </filth>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Devotional</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Sigil</form>
@@ -696,7 +698,7 @@
   <ThingDef ParentName="RM_BaseGraffiti">
     <defName>RM_Graffiti_IdeoSigil_DripFrame</defName>
     <label>ideoligion sigil, drip swipe</label>
-    <description>The maker's own ideoligion's sign in its own colour, sprayed onto a fat running swipe of the maker's own paint.</description>
+    <description>The painter's own faith's symbol in the faith's own colour, sprayed onto a fat swipe of the painter's own paint that has run down the wall in drips. Only a painter who holds a faith can make it. Those who share the faith are lifted by it. Those of another faith are offended, and a hot-headed one may cross it out. Visitors of the same faith think better of the colony when the colony painted it. Raiders spray it too, on their way out of an attack. Nobody cleans one off on their own rounds, whoever painted it: it comes off only when someone is told to clean it. So a raider's swipe stays where it was sprayed, and while it stands on the colony's ground and nobody has crossed it out, that gang's next raid comes bigger or sooner.</description>
     <graphicData>
       <graphicClass>Graphic_Random</graphicClass>
       <texPath>Things/Filth/Art/RM_Graffiti_SigilFrame_DripFrame</texPath>
@@ -705,13 +707,14 @@
     </graphicData>
     <statBases>
       <Beauty>-2</Beauty>
-      <Cleanliness>-2</Cleanliness>
+      <Cleanliness>0</Cleanliness><!-- fix pass A-F27: art and devotion are not dirt -->
     </statBases>
     <filth>
       <rainWashes>false</rainWashes>
     </filth>
     <modExtensions>
       <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <secondLooksFrom>1</secondLooksFrom>
         <category>Devotional</category>
         <onViewOtherIdeo>RM_Graffiti_NearForeignSign</onViewOtherIdeo>
         <form>Sigil</form>

@@ -18,6 +18,13 @@ namespace RimMandrake.Graffiti
         /// <summary>Test probe only, never a setting: true skips the allowed-area read (sc_fight_giver's control).</summary>
         internal static bool ProbeSkipAreaRead;
 
+        /// <summary>Can this painter be confronted now (RM_GraffitiKernel.ConfrontCanStart)?</summary>
+        internal static bool PainterCanAnswer(Pawn painter)
+        {
+            // 0.2.3: a painter carried off or in a pod (unspawned) keeps the grudge (GrudgePainterGone) but can't be had out with till back
+            return painter != null && painter.Spawned && RM_GraffitiKernel.ConfrontCanStart(painter.Downed, painter.InMentalState, painter.Drafted, !painter.Awake());
+        }
+
         protected override Job TryGiveJob(Pawn pawn)
         {
             if (!RM_GraffitiSettings.socialEnabled || pawn.Map == null || pawn.Downed || pawn.Drafted) return null;
@@ -41,12 +48,22 @@ namespace RimMandrake.Graffiti
                 case RM_Answer.Scrub:
                 case RM_Answer.Deface:
                     if (grudge.mark != null && grudge.mark.Spawned && pawn.CanReserveAndReach(grudge.mark.Position, PathEndMode.OnCell, Danger.Some)
-                        && !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Cleaning))
+                        && RM_GraffitiKernel.GrudgeCleanAllowed(pawn.WorkTypeIsDisabled(WorkTypeDefOf.Cleaning), pawn.workSettings != null && pawn.workSettings.EverWork,
+                            pawn.workSettings != null && pawn.workSettings.EverWork && pawn.workSettings.WorkIsActive(WorkTypeDefOf.Cleaning)))
                     {
                         job = JobMaker.MakeJob(grudge.answer == RM_Answer.Scrub ? RMGraffitiDefOf.RM_ScrubMark : RMGraffitiDefOf.RM_DefaceMark, grudge.mark, grudge.mark.Position);
                     }
                     break;
                 case RM_Answer.Reply:
+                {
+                    // P2-2: a reply in paint is a mockery of the painter and keeps the mockery cooldown; inside it, cross their mark out or let it go
+                    int reply = RM_GraffitiKernel.ReplyNow(GameComponent_Graffiti.Get?.MockeryDue(pawn, grudge.against) != false,
+                        grudge.mark != null && grudge.mark.Spawned && !grudge.mark.defaced && pawn.CanReserveAndReach(grudge.mark.Position, PathEndMode.OnCell, Danger.Some),
+                        RM_GraffitiKernel.GrudgeCleanAllowed(pawn.WorkTypeIsDisabled(WorkTypeDefOf.Cleaning), pawn.workSettings != null && pawn.workSettings.EverWork,
+                            pawn.workSettings != null && pawn.workSettings.EverWork && pawn.workSettings.WorkIsActive(WorkTypeDefOf.Cleaning)));
+                    if (reply == RM_GraffitiKernel.ReplyDeface) { job = JobMaker.MakeJob(RMGraffitiDefOf.RM_DefaceMark, grudge.mark, grudge.mark.Position); break; }
+                    if (reply == RM_GraffitiKernel.ReplySettle) { comp.Answered(pawn, null, grudge.against); return null; }
+                }
                     if (GraffitiSocial.CanReplyInPaint(pawn)
                         && GraffitiJobUtility.TryFindReplyCell(pawn, at != null && at.Spawned ? at.Position : pawn.Position, out IntVec3 cell, grudge.against))
                     {
@@ -55,6 +72,19 @@ namespace RimMandrake.Graffiti
                     }
                     break;
                 case RM_Answer.Confront:
+                    // 0.2.4 (F6): a painter who has turned hostile since (or a grudge from an older save) is not walked out to
+                    if (grudge.against.HostileTo(pawn))
+                    {
+                        comp.Answered(pawn, null, grudge.against);
+                        return null;
+                    }
+                    // 0.2.0: a painter who is drafted, downed, in a mental state or asleep can't be had out with. No job is started to
+                    // fail at once (JobDriver_ConfrontPainter's FailOn); the grudge stays open and comes when the painter is free.
+                    if (!PainterCanAnswer(grudge.against))
+                    {
+                        GraffitiSocial.Trace(pawn.LabelShort + "'s confrontation waits: " + grudge.against.LabelShort + " can't answer now");
+                        break;
+                    }
                     if (pawn.CanReach(grudge.against, PathEndMode.Touch, Danger.Some))
                     {
                         job = JobMaker.MakeJob(RMGraffitiDefOf.RM_ConfrontPainter, grudge.against, at);
@@ -131,6 +161,7 @@ namespace RimMandrake.Graffiti
             bool ordered = mark.Map?.designationManager.DesignationOn(mark, RMGraffitiDefOf.RM_ScrubGraffiti) != null;
             if (ordered) MapComponent_GraffitiSocial.For(mark.Map)?.HoldScrubbed(mark);
             GraffitiSocial.Notify_Answered(mark, pawn, crossedOut: false, fit: fit != null, chore: ordered && fit == null);
+            RaiderLure.Scrubbed(mark, pawn);     // 0.3.0: the blood costs whoever scrubbed it
             mark.Destroy();
             fit?.Notify_Scrubbed();
         }
@@ -175,9 +206,10 @@ namespace RimMandrake.Graffiti
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
+            RM_GraffitiV020Proof.ConfrontStarts++;
             this.FailOnDespawnedOrNull(TargetIndex.A);
             // A painter under the player's orders is not to be had out with: the grudge stays open for later (owner: a blocked answer stays open).
-            this.FailOn(() => Painter.Downed || Painter.InMentalState || Painter.Drafted);
+            this.FailOn(() => !JobGiver_AnswerMark.PainterCanAnswer(Painter));
             this.FailOn(() => !Painter.Position.InAllowedArea(pawn));
             yield return Toils_Interpersonal.GotoInteractablePosition(TargetIndex.A);
             yield return Toils_Interpersonal.WaitToBeAbleToInteract(pawn);

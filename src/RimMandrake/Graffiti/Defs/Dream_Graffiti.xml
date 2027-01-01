@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Run 2 (HanSolo), the dream: raider lures, luminous paint, faction memory. -->
+
+  <!-- The raiders' lure. Never rolled from a pool (poolWeight 0) and never ordered: RaidExitTagger paints it when a raid leaves
+       (RM_GraffitiKernel.LeavesLure), and RaiderLure draws that faction's next raid to its wall. A hostile mark like any other
+       exit tag: it troubles colonists who see it and ordinary cleaning takes it down. -->
+  <ThingDef ParentName="RM_BaseGraffiti">
+    <defName>RM_Graffiti_RaiderLure</defName>
+    <label>raiders' blood lure</label>
+    <description>A claim smeared by raiders on their way out, in blood: this wall, next time. While the blood can be seen, that band is more likely to come back, and it makes for this wall. Blood weathers over days, faster in rain. Your cleaners leave it alone: whoever is ordered to scrub it off will be troubled by it (the kind, the nervous and wimps most). Painting your own mark over it ends it with no one scrubbing blood, though the band may take that as an insult. Crossing it out fools nobody. With raider lures off it is a plain raider mark.</description>
+    <graphicData>
+      <graphicClass>Graphic_Random</graphicClass>
+      <texPath>Things/Filth/Art/RM_Graffiti_RaiderLure</texPath>
+      <drawSize>(1.5, 1)</drawSize>
+      <shaderType>Mote</shaderType>
+    </graphicData>
+    <statBases>
+      <Beauty>-8</Beauty>
+      <Cleanliness>-3</Cleanliness>
+    </statBases>
+    <modExtensions>
+      <li Class="RimMandrake.Graffiti.ModExtension_Graffiti">
+        <category>Taunt</category>
+        <form>Stencil</form>
+        <poolWeight>0</poolWeight>
+        <raiderLure>true</raiderLure>
+        <onViewHostileMaker>RM_Graffiti_ViewedHostileMark</onViewHostileMaker>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- Plain luminous paint, for a game without the Luminous Pigment mod (whose deepfire counts as pigment too when it is there). -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>RM_Graffiti_LuminousPaint</defName>
+    <label>luminous paint</label>
+    <description>A jar of paint that holds light and gives it back in the dark. A trained hand can paint a wall mark with it that glows, shimmers and never weathers (the "Paint luminous graffiti" order).</description>
+    <possessionCount>3</possessionCount>
+    <graphicData>
+      <texPath>Things/Item/Resource/Neutroamine</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(120, 255, 210)</color>
+      <drawSize>0.90</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>9</MarketValue>
+      <Mass>0.05</Mass>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>RM_Graffiti_MixLuminousPaint</defName>
+    <label>mix luminous paint</label>
+    <description>Mix chemfuel down into a paint that holds light. Enough for two luminous wall marks.</description>
+    <jobString>Mixing luminous paint.</jobString>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Brewing</soundWorking>
+    <workAmount>900</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </filter>
+        <count>12</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Chemfuel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <RM_Graffiti_LuminousPaint>6</RM_Graffiti_LuminousPaint>
+    </products>
+    <recipeUsers>
+      <li>CraftingSpot</li>
+      <li>DrugLab</li>
+      <li>TableSculpting</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <!-- A faction that has read an insult to it on the colony's walls: its goodwill is held under a ceiling while the insult stands
+       (GoodwillSituationWorker_RememberedInsult). The Factions tab lists this label among the reasons. -->
+  <GoodwillSituationDef>
+    <defName>RM_Graffiti_RememberedInsult</defName>
+    <label>remembers the insult on your walls</label>
+    <workerClass>RimMandrake.Graffiti.GoodwillSituationWorker_RememberedInsult</workerClass>
+  </GoodwillSituationDef>
+
+</Defs>

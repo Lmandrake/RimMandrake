@@ -260,7 +260,7 @@
     <stages>
       <li>
         <label>wall tribute to {0}</label>
-        <description>All that care on the wall, and it's for {0}.</description>
+        <description>My partner put all that care into a tribute on the wall, and it's for {0}. Never painted me.</description>
         <baseMoodEffect>-4</baseMoodEffect>
       </li>
     </stages>
@@ -513,7 +513,7 @@
     <stages>
       <li>
         <label>{0} painted over my work</label>
-        <description>{0} painted straight over what I made. It took me hours.</description>
+        <description>{0} painted straight over what I made on the wall, like it was nothing.</description>
         <baseMoodEffect>-4</baseMoodEffect>
       </li>
     </stages>
@@ -769,6 +769,29 @@
         <label>painted a memorial to {0}</label>
         <description>I painted {0} on the wall. It hurts less, now that there's somewhere to look.</description>
         <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- 0.3.0: scrubbing a raiders' blood lure off the wall (RaiderLure.Scrubbed). Stage 0 a plain hand, stage 1 a kind, wimpish or nervous one
+       (RM_GraffitiKernel.ScrubTraumaStage); a psychopath or a bloodlust hand takes nothing. -->
+  <ThoughtDef>
+    <defName>RM_Graffiti_ScrubbedBlood</defName>
+    <nullifyingTraits><li>Psychopath</li><li>Bloodlust</li></nullifyingTraits>
+    <nullifyingHediffs><li MayRequire="Ludeon.RimWorld.Anomaly">Inhumanized</li></nullifyingHediffs>
+    <durationDays>4</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>scrubbed blood off the wall</label>
+        <description>The raiders wrote their claim on our wall in blood. Somebody's blood. I scrubbed it off, and I keep thinking about whose it was.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+      <li>
+        <label>scrubbed raiders' blood mark off the wall</label>
+        <description>I scrubbed the raiders' mark off our wall. It was written in somebody's blood, and I could not stop thinking whose. My hands still smell of it.</description>
+        <baseMoodEffect>-9</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>

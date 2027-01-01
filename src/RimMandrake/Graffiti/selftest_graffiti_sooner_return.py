@@ -24,7 +24,7 @@ using System.Collections.Generic;
 using System.Linq;
 using RimMandrake.Graffiti;
 
-class Faction { public string Name = "A"; }
+class Faction { public string Name = "A"; public bool defeated; }
 class Map { public bool IsPlayerHome = true; }
 class Filth_Mark { public Map Map; }
 class RM_PressureEntry
@@ -125,6 +125,13 @@ class Program
                 Find.TickManager.TicksGame = due; p.Refresh();
                 Check(p.entries.Count == 0 && p.returnsFired == 0, "cancelled claim returned");
             }
+        });
+        Case("defeated_faction_claim_ends_with_no_return", () => {
+            var p = Claim(0); p.Mode = RM_PressureMode.Sooner; p.Refresh();
+            int due = p.entries[0].returnTick;
+            p.entries[0].faction.defeated = true;
+            Find.TickManager.TicksGame = due; p.Refresh(); p.Refresh();
+            Check(p.entries.Count == 0 && p.returnsFired == 0, "a defeated faction kept its claim or came back");
         });
         Environment.ExitCode = failures == 0 ? 0 : 1;
     }

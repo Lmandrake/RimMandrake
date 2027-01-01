@@ -34,7 +34,9 @@ namespace RimMandrake.Graffiti
         {
             return toil is LordToil_ExitMap || toil is LordToil_ExitMapAndDefendSelf || toil is LordToil_ExitMapAndEscortCarriers
                 || toil is LordToil_ExitMapRandom || toil is LordToil_ExitMapNear || toil is LordToil_ExitMapTraderFighting
-                || toil is LordToil_PanicFlee;
+                || toil is LordToil_PanicFlee
+                // Fix pass A-F18: a raid that ends by carrying someone off or stealing (LordToil_KidnapCover, LordToil_StealCover) leaves too.
+                || toil is LordToil_DoOpportunisticTaskOrCover;
         }
 
         public static void Prefix(Lord __instance, out bool __state)
@@ -59,6 +61,12 @@ namespace RimMandrake.Graffiti
                 return;
             }
             // a copy: a tag never changes the lord's pawns, but MakeMark's going-over destroys things and this must not care
+            // Run 2: one of them may leave a lure for the next raid (RM_GraffitiKernel.LeavesLure): the first who finds a wall for it.
+            bool lureOwed = RM_GraffitiKernel.LeavesLure(RM_GraffitiSettings.paintingEnabled, RM_GraffitiSettings.raidExitTaggingEnabled,
+                RM_GraffitiSettings.raiderLuresEnabled, true, RaiderLure.Standing(__instance.Map, faction).Count,
+                RaiderLure.ProbeForce > 0 ? 0f : (RaiderLure.ProbeForce < 0 ? 1f : Rand.Value));
+            // 0.3.4 (N1): a band turning to kidnap or steal is still fighting: its letter does not say it left
+            bool leaving = !(newLordToil is LordToil_DoOpportunisticTaskOrCover);
             foreach (Pawn pawn in __instance.ownedPawns.ToArray())
             {
                 if (pawn == null || !pawn.Spawned || pawn.Map != __instance.Map || pawn.Downed || pawn.Dead
@@ -66,8 +74,16 @@ namespace RimMandrake.Graffiti
                 {
                     continue;
                 }
+                if (lureOwed && RaiderLure.TryPaint(pawn, leaving))
+                {
+                    lureOwed = false;
+                    continue;
+                }
                 TryTagNear(pawn);
             }
+            // 0.3.5 (review 034 F2): nobody stood within reach of a wall at the turn (a kidnap turn happens wherever the victims fell): the
+            // lure stays owed, and the first of the band to pass by a colony wall on the way out sprays it (RaiderLure.TickOwed).
+            if (lureOwed) RaiderLure.Owe(__instance);
         }
 
         private static void TryTagNear(Pawn pawn)
@@ -77,6 +93,10 @@ namespace RimMandrake.Graffiti
             if (!GraffitiJobUtility.TryFindWallMarkCellNear(pawn.Position, map, out cell))
             {
                 return;
+            }
+            if (RaiderLure.LureNear(cell, map))
+            {
+                return;     // run 2: nobody on the way out tags over a lure
             }
             float room = GraffitiJobUtility.WallRoom(cell, map);
             ThingDef markDef = GraffitiPool.PickForRaidExit(pawn, room, cell);

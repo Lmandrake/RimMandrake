@@ -17,9 +17,13 @@ namespace RimMandrake.Graffiti
 
         public static void Prefix(Building __instance)
         {
-            if (__instance.Spawned && GraffitiJobUtility.IsPaintableWall(__instance.def))
+            // Fix pass A-F23: smoothing replaces the rock with its smoothed form; the wall never stops standing, so its paint stays.
+            if (__instance.Spawned && !MarkKeepPatches.smoothing && GraffitiJobUtility.IsPaintableWall(__instance.def))
             {
-                Filth_Mark.Notify_WallGone(__instance.Position, __instance.Map);
+                // 0.3.6 (review A, code lead): a gravship lifting off despawns its walls. Paint on a ship wall, standing on the ship's own
+                // floor, flies with it (Filth_Mark.PostSwapMap looks at its wall again on landing); paint on the hull's outer face stands
+                // on ground left behind and goes with its wall, as before.
+                Filth_Mark.Notify_WallGone(__instance.Position, __instance.Map, RimWorld.GravshipUtility.generatingGravship);
             }
         }
     }

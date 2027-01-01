@@ -49,6 +49,13 @@ namespace RimMandrake.Graffiti
         public bool designatorEligible;
         public bool raidExitEligible;
 
+        /// <summary>Run 2, second looks: how many of this def's pictures 0.1.0 shipped (the first ones by file name). Pictures past that are
+        /// second looks and are not shown with that switch off. 0: all are originals.</summary>
+        public int secondLooksFrom;
+
+        /// <summary>Run 2: a raider's lure. Never rolled from a pool; painted by RaidExitTagger, read by RaiderLure.</summary>
+        public bool raiderLure;
+
         // Tier C (design §3.2): a meme-affinity glyph, offered only to an
         // ideo holding at least one of these memes. Null/empty = not
         // meme-gated (every punk mark and every tier-A/B sigil). MemeDef is
@@ -186,6 +193,9 @@ namespace RimMandrake.Graffiti
     {
         static ModExtension_Graffiti_Validator()
         {
+            int markDefs = 0;
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading) if (d.GetModExtension<ModExtension_Graffiti>() != null) markDefs++;
+            Log.Message("[Graffiti] " + typeof(ModExtension_Graffiti).Assembly.GetName().Version.ToString(3) + " loaded, " + markDefs + " mark defs");
             foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
             {
                 ModExtension_Graffiti ext = def.GetModExtension<ModExtension_Graffiti>();
