@@ -45,7 +45,8 @@ LISTED_FROM = 25      # a subject with this many texts begins with the list of t
 PACIFIC = ZoneInfo("America/Los_Angeles")
 # a text that a program wrote into his window: these heads are never typed by him
 NOT_HIS = re.compile(r"\s*(?:<(?:cross-session-message|command-|local-command|task-notification|system-reminder|bash-)|"
-                     r"\[Request interrupted|\[RimFlow|\[Reminder this Conductor window set|\[Conductor's own timed check)")
+                     r"\[Request interrupted|\[RimFlow|\[Reminder this Conductor window set|\[Conductor's own timed check|"
+                     r"[^:\n]{0,80}\bConductor\b[^:\n]{0,40}\(not the user\):)")
 _BOILER = re.compile(r"\s*\[owner-asked\]\s*|\s*\(Hard to read\?[^)]*\)")
 
 

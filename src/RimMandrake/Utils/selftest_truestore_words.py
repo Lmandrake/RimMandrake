@@ -180,6 +180,12 @@ def t_the_program_never_places_by_itself():
     chk("perhaps: jawa_clan" in out and TW.placed(root) == [] and not os.path.isdir(os.path.join(root, TW.FOLDER)),
         "a subject is offered as perhaps, and nothing is written")
     chk("eeee" not in out, "a message that a program wrote into his window is not his")
+    root2, store2 = tree(said("S20261227T090100Z-ffff", "Scheduled check by this Conductor window (not the user): do the Jawa tours move?")
+                         + said("S20261227T090200Z-abab", "Self check-in of the Conductor (not the user): read the forecast.")
+                         + said("S20261227T090300Z-cdcd", "The Hutt (not the user of the ship) pays the Jawa in salt."))
+    out2 = run(root2, store2, "owed")[1]
+    chk("ffff" not in out2 and "abab" not in out2, "a check that the Conductor window set for itself is not his")
+    chk("cdcd" in out2, "a sentence of his with a bracket in it stays his")
     TW.daily(root, NOW, store, opener=lambda *a: "")
     chk(TW.placed(root) == [], "the daily check places nothing")
     chk(run(root, store, "place", OLD, "--subject", "jawa", "--about", "x")[0] == 2 and TW.placed(root) == [], "a subject that is none is refused")
