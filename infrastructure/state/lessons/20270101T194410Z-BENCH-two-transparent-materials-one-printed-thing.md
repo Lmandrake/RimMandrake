@@ -1,0 +1,1 @@
+Two transparent materials of one printed thing with the same renderQueue have no fixed draw order: the engine chooses per material, so one insult of Graffiti showed the emblem over the X and the next one under it. Give each layer its own queue (RM_GraffitiKernel.HeadUnder), and read it with jawa/cell_draw_census on the WALL cell. An offline render cannot show this fault.

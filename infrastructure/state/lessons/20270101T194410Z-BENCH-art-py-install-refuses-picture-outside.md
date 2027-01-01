@@ -1,0 +1,1 @@
+art.py install refuses a picture outside the clone: copy it to Transient/ in the clone first. When it refuses an 'owner-KEPT' picture, read the keep event: a keep with per_ruling alone, written by 'art install', is a run's mistake, and art.py correct-keep <sha> releases it; a keep with his words or his card stays his.
