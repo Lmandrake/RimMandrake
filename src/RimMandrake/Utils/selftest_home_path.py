@@ -8,6 +8,7 @@ import json
 import os
 import re
 import select
+import signal
 import socket
 import subprocess
 import sys
@@ -149,20 +150,41 @@ def t_a_killed_ssh_leaves_no_process():
     check(p.wait(SLOW_S * 2) == 1 and gone(MARK.read_text().split()[0]), "a-killed-ssh-leaves-no-process",
           "an ssh that was killed while the ways raced leaves none")
     quits = WORKS.split("while True:")[0] + "os.write(1, c.recv(99))\ntime.sleep(0.3)\n"
+    reaper = (
+        "import ctypes, os, subprocess, sys\n"
+        "assert ctypes.CDLL(None).prctl(36, 1, 0, 0, 0) == 0\n"
+        "child = subprocess.Popen(sys.argv[1:])\n"
+        "os.close(1)\n"
+        "while True:\n"
+        "    try:\n"
+        "        os.waitpid(-1, 0)\n"
+        "    except ChildProcessError:\n"
+        "        break\n"
+    )
     ours, theirs = socket.socketpair()
-    p = subprocess.Popen([sys.executable, "-c", DRIVER % (str(HERE), fake_exe(quits)), str(DEAD_PORT)], stdout=theirs)
+    p = subprocess.Popen(
+        [sys.executable, "-c", reaper, sys.executable, "-c", DRIVER % (str(HERE), fake_exe(quits)), str(DEAD_PORT)],
+        stdout=theirs)
     theirs.close()
+    ours.settimeout(SLOW_S * 2)
     _, fds, _, _ = socket.recv_fds(ours, 1, 1)
-    p.wait()
+    ours.close()
     with socket.socket(fileno=fds[0]) as s:
         s.settimeout(SLOW_S)
         s.recv(99)
         check(s.recv(99) == b"", "a-killed-ssh-leaves-no-process", "the far end closes: ssh reads the end, the watcher holds nothing open")
+        try:
+            watcher_gone = p.wait(timeout=SLOW_S) == 0
+        except subprocess.TimeoutExpired:
+            p.kill()
+            p.wait(timeout=SLOW_S)
+            watcher_gone = False
+        check(watcher_gone, "a-killed-ssh-leaves-no-process", "the watcher ends itself when the Windows process ends")
 
 
 def t_a_lost_start_is_tried_again():
     lost_once = "if len(open(%r).read().split()) == 1:\n    time.sleep(600)\n" % str(MARK)
-    got, rc, _, _ = dial(fake_exe(lost_once + WORKS), DEAD_PORT)
+    got, rc, _, _ = dial(fake_exe(lost_once + WORKS), RELAY_PORT)
     pids = MARK.read_text().split()
     check(got == b"SSH-2.0-HOME\r\n" and rc == 0 and len(pids) == 2 and gone(pids[0]), "a-lost-start-is-tried-again", repr((got, rc, pids)))
 
@@ -205,6 +227,30 @@ def t_neither_way_says_so():
         p.stdout.readline()
         check(H.ssh_limit(p.pid) == want, "neither-way-says-so", "%s -> %s s" % (args, H.ssh_limit(p.pid)))
         p.communicate()
+    caller = "import subprocess, sys\nsys.exit(subprocess.run(sys.argv[3:], timeout=%d).returncode)\n" % (SLOW_S * 2)
+    ours, theirs = socket.socketpair()
+    t = time.monotonic()
+    p = subprocess.Popen(
+        [sys.executable, "-c", caller, "-o", "ConnectTimeout=2",
+         sys.executable, "-c", DRIVER % (str(HERE), fake_exe(SILENT)), str(DEAD_PORT)],
+        stdout=theirs, stderr=subprocess.PIPE, text=True, start_new_session=True)
+    theirs.close()
+    try:
+        _, err = p.communicate(timeout=SLOW_S)
+        rc, took = p.returncode, time.monotonic() - t
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL)
+        for pid in (MARK.read_text().split() if MARK.exists() else ()):
+            try:
+                os.kill(int(pid), signal.SIGKILL)
+            except OSError:
+                pass
+        _, err = p.communicate(timeout=SLOW_S)
+        rc, took = None, time.monotonic() - t
+    ours.close()
+    pids = MARK.read_text().split() if MARK.exists() else []
+    check(rc == 1 and took < SLOW_S and machine_route._UNREACHABLE_RX.search(err) and pids and all(map(gone, pids)),
+          "neither-way-says-so", "ConnectTimeout=2 ended in %.1f s (rc=%s, pids=%s)" % (took, rc, pids))
 
 
 OLD = "# his note\nHost far-linux\n    HostName 127.0.0.1\n    User someone\n\nHost other\n    User else\n"
