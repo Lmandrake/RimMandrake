@@ -54,6 +54,10 @@ RED = [
     ("hansolo-full-clone", "git clone -q --reference ~/hansolo git@github.com:Lmandrake/HanSolo.git HanSolo_digest"),
     ("hansolo-full-clone", "cd /x && git clone ~/hansolo mine 2>&1 | tail -3"),
     ("hansolo-full-clone", "git -C /x clone -b main https://github.com/Lmandrake/HanSolo mine"),
+    # 2026-12-31: a 54 GB checkout passed as --no-checkout, filled by a later checkout of the same command
+    ("hansolo-full-clone", "S=/x/h; git clone -q --shared --no-checkout ~/hansolo $S; cd $S; git fetch -q origin main; "
+                           "git checkout -q -B main origin/main -- 2>&1 | tail -2"),
+    ("hansolo-full-clone", "git clone -n ~/hansolo mine && git -C mine switch main"),
     ("find-disk-root", "find / -name TerrainGrid.cs -not -path '/proc/*' 2>/dev/null"),
     ("find-disk-root", "cd /x && timeout 600 find / -type f \\( -name A.cs -o -name B.cs \\) -not -path '/proc/*'"),
     ("find-disk-root", "find -L // -type d -path '*Data/Core/Defs' | head -3"),
@@ -133,6 +137,9 @@ GREEN = [
     "export WSLENV=A; WSLENV=$WSLENV:B A=1 B=2 python.exe cli.py",
     "git clone --sparse --reference ~/hansolo git@github.com:Lmandrake/HanSolo.git mine",
     "git clone --no-checkout ~/hansolo mine",
+    "git clone --no-checkout ~/hansolo mine && git -C mine sparse-checkout set harness && git -C mine checkout main",
+    "git clone --no-checkout ~/hansolo mine && git -C mine checkout origin/main -- harness",
+    "git clone --no-checkout ~/hansolo mine; git -C ~/rm/bench checkout main",
     "git clone --reference ~/hansolo git@github.com:Lmandrake/Other.git mine",
     "git -C ~/hansolo log --oneline | grep clone",
     "echo 'git clone git@github.com:Lmandrake/HanSolo.git x'",

@@ -16,6 +16,7 @@ Refuses (exit 2, reason on stderr):
   hansolo-full-clone
                   `git clone` of the HanSolo repo with a full checkout. It tracks 10.6 GB under runs/, so each clone is
                   about 11 GB on the root disk (seven clones on 2026-12-22 took root free under its alarm line).
+                  A --no-checkout clone filled later in the same command counts: 54 GB on 2026-12-31.
   pool-hand-clone `git clone` whose new folder is a direct child of a clone pool root (~/rm/runs/clones). Only
                   scratch_clone.py may make one: a hand clone skips the pool's cap, so on 2026-12-24 four HanSolo clones
                   held four of the 16 places, three launches were refused and the pool read 17.
@@ -103,6 +104,7 @@ DRIVE_ROOT = re.compile(r"/+mnt(/+([a-z]|[^/]*[*?\[{][^/]*))?/*")
 HOME = re.compile(r"/+home/*|(?:~|\$HOME|\$\{HOME\}|/+home/+[^/]+)/*")
 SUBSTITUTION = re.compile(r"\$\(([^()]*)\)|`([^`]*)`")
 NO_FULL_CHECKOUT = {"--sparse", "--no-checkout", "-n", "--bare", "--mirror"}
+FILLS_TREE = {"checkout", "switch", "reset", "pull", "merge"}
 
 
 def _crossing(value, inherited):
@@ -212,13 +214,25 @@ def segments(command):
 
 
 def hansolo_full_clone(command):
+    """True when the command leaves a HanSolo clone with a full checkout: a plain clone, or a --no-checkout clone that a
+    later checkout of the same command fills before any sparse-checkout (54 GB on the root disk on 2026-12-31)."""
+    target, unfilled = None, False
     for words in segments(command):
-        _at, rest = git_words(words)
-        if rest[:1] != ["clone"] or NO_FULL_CHECKOUT & set(rest):
-            continue
-        source = clone_plain(rest[1:])[:1]
-        if source and re.search(r"(?i)(^|[/:])hansolo(\.git)?/?$", source[0]):
-            return True
+        at, rest = git_words(words)
+        if rest[:1] == ["clone"]:
+            plain = clone_plain(rest[1:])
+            if not plain or not re.search(r"(?i)(^|[/:])hansolo(\.git)?/?$", plain[0]):
+                continue
+            if not NO_FULL_CHECKOUT & set(rest):
+                return True
+            if {"--no-checkout", "-n"} & set(rest) and "--sparse" not in rest:
+                target, unfilled = (plain[1] if plain[1:] else None), True
+        elif unfilled and rest and (at is None or target is None or at == target):
+            if rest[0] == "sparse-checkout":
+                unfilled = False
+            elif rest[0] in FILLS_TREE and not ("--" in rest and clone_plain(rest[rest.index("--") + 1:])):
+                if rest[0] != "reset" or "--hard" in rest:
+                    return True
     return False
 
 

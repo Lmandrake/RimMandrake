@@ -103,6 +103,21 @@ pt = OW.root_growth(TMP / "fast_fall", time.time(), RULES)[HOT]["x"]
 check("the full cause names the open deleted file", "big.bin" in pt["cause"], pt["cause"])
 check("the writers ride on the reading", pt["writers"][0]["pid"] == 4242, pt)
 
+# The fall holds a tick before it alarms (2026-12-31): the clone that took 54 GB was in the capture of the tick before,
+# and the alarm named a smaller writer of the ringing tick. Every capture of the fall window names its writers.
+first, ring = row(58.0, age_min=12), row(33.1)
+clone = {**WRITER, "pid": 5555, "unit": "clone.scope", "gb": 57.25}
+later = {**WRITER, "pid": 6666, "unit": "bystander.scope", "gb": 15.96}
+before = {**WRITER, "pid": 7777, "unit": "old.scope", "gb": 99.0}
+d = plant("held_fall", [row(0.0, age_min=50), first, ring], capture(ring, writers=[later]))
+(d / "growth_captures.jsonl").write_text("".join(json.dumps(x) + "\n" for x in (
+    capture(row(40.0, age_min=50), writers=[before]), capture(first, writers=[clone, later | {"gb": 1.0}]),
+    capture(ring, writers=[later]))) + '{"ts": "torn')
+pt = OW.root_growth(d, time.time(), RULES)[HOT]["x"]
+got = [(w["pid"], w["gb"]) for w in pt["writers"]]
+check("the writers of the whole fall window are named, biggest first, once each", got == [(5555, 57.25), (6666, 15.96)], got)
+check("the title's first writer is the one that filled the disk", pt["cause"].startswith("pid 5555 "), pt["cause"][:200])
+
 # A fast fall whose capture is from another tick (or absent) still alarms, and says the writer is unnamed.
 old = row(40.0, age_min=40)
 k, al = cli_pass(plant("stale_capture", [f], capture(old)))

@@ -1479,10 +1479,34 @@ def grower_line(w):
                                             w.get("cwd"))
 
 
+def window_writers(sd, cap, t, window_s, chunk=1 << 20):
+    """The writers of every capture in the fall's window, each pid once at its most, biggest first. The alarm rings a
+    tick after the fall (it must hold), so the ringing tick's capture alone can name a bystander."""
+    caps = [cap]
+    try:
+        with open(sd / "growth_captures.jsonl", "rb") as f:
+            f.seek(max(0, f.seek(0, 2) - chunk))
+            for line in f.read().split(b"\n"):
+                try:
+                    c = json.loads(line)
+                    at = epoch(c.get("ts"))
+                except (ValueError, AttributeError):
+                    continue            # the cut first line of the tail, or a torn last one
+                if at is not None and t - window_s - 60 <= at <= t + 1:
+                    caps.append(c)
+    except OSError:
+        pass                            # the ringing tick's capture still names its writers
+    most = {}
+    for w in (w for c in caps for w in c.get("writers") or [] if isinstance(w, dict) and is_num(w.get("gb"))):
+        if w["gb"] > most.get(w.get("pid"), {}).get("gb", -1):
+            most[w.get("pid")] = w
+    return sorted(most.values(), key=lambda w: -w["gb"])
+
+
 def root_growth(sd, now, rules):
     """disk.root_fall_gb (GROWER_ALARM_WIRE_NOBODY_READS_IT): how far the root fell in disk_grower's window, from the
     newest row of growth.jsonl, which rm-scratch-pressure writes every 10 min. Distressed, the cause names the writers
-    disk_grower caught in growth_capture.json at that same tick, so the grower is named while it still exists (the
+    disk_grower caught in the captures of the fall's window (growth_capture.json must be of that same tick), so the grower is named while it still exists (the
     2026-10-31 and 11-04 falls went unnamed; alarms.log held the only GROWER line and nothing reads it). A row that is
     missing, torn, stale or dated ahead reads UNMEASURED and counts in disk.root_fall_blind. Read only; freshness is
     the row's own stamp."""
@@ -1521,7 +1545,7 @@ def root_growth(sd, now, rules):
     if state in ALARMED:
         cap = read_json(sd / "growth_capture.json")
         if isinstance(cap, dict) and cap.get("ts") == r.get("ts"):
-            writers = [w for w in cap.get("writers") or [] if isinstance(w, dict)][:3]
+            writers = window_writers(sd, cap, r["t"], (win if is_num(win) else 30) * 60)[:3]
             named = "; ".join(grower_line(w) for w in writers) or "no readable writer this tick (%s blind)" % cap.get("blind")
             gone = [f for f in cap.get("open_big") or [] if isinstance(f, dict) and f.get("deleted")][:1]
             named += "".join("; open deleted %s %s GB" % (f.get("path"), f.get("alloc_gb")) for f in gone)
