@@ -20,6 +20,9 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
 BENCH = os.path.join(HERE, "Source", "Bench")
 FAILS = []
+# an English word or label drawn straight from the code (a translation key before .Translate is not one)
+LOOSE = r'(?:Words|Widgets\.Label|ButtonText|Key)\([^;\n]*?"([A-Z][a-z]+(?: [^"]*)?)"(?!\.Translate)'
+BENCH_NAMES = r'"(?:Table\w+|ElectricStove|FueledStove|FabricationBench|DrugLab|RSW_\w+|ButcherSpot\w*|ElectricSmelter|HandTailoringBench|ElectricTailoringBench|FueledSmithy|ElectricSmithy|CraftingSpot|BiofuelRefinery|Brewery)"|ThingDefOf\.\w*(?:Table|Bench|Stove)\w*'
 
 BEHAVIOR_CSPROJ = """<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
@@ -349,6 +352,17 @@ def rules():
     return True
 
 
+def prove_patterns():
+    """The two source checks see a planted fault, and pass what the code may hold."""
+    for line in ('Widgets.ButtonText(r, "Suspend")', 'Widgets.Label(r, "Add Bill")', 'BenchLook.Words(r, "Add a bill", c)'):
+        check("an English word in the code is seen: " + line, re.findall(LOOSE, line))
+    for line in ('Widgets.Label(r, "Suspend".Translate())', 'BenchLook.Key(r, "RUT_Bench_Add".Translate(), "signDown")'):
+        check("a translation key is no English word: " + line, not re.findall(LOOSE, line))
+    for name in ("HandTailoringBench", "ElectricTailoringBench", "FueledSmithy", "ElectricSmithy", "CraftingSpot", "BiofuelRefinery", "Brewery"):
+        check("a bench known by its name is seen: " + name, re.findall(BENCH_NAMES, 'def.defName == "%s"' % name))
+    check("a word of ours is no bench name", not re.findall(BENCH_NAMES, '"RUT_Bench_Add".Translate()'))
+
+
 def prove_ui_scale():
     """prove_bench_window.surgery and settings scale get_ui_layout coords by Prefs.UIScale."""
     spec = importlib.util.spec_from_file_location("prove_bench_window", os.path.join(HERE, "prove_bench_window.py"))
@@ -413,7 +427,7 @@ def main():
     check("it has words", len(used) > 20, len(used))
     check("each word is in the language file", not used - keys, sorted(used - keys))
     check("no word of the language file is without use", not {k for k in keys if k.startswith("RUT_Bench_")} - used, sorted({k for k in keys if k.startswith("RUT_Bench_")} - used))
-    loose = re.findall(r'(?:Words|Widgets\.Label|ButtonText|Key)\([^;\n]*?"([A-Z][a-z]+ [a-z][^"]*)"', every)
+    loose = re.findall(LOOSE, every)
     check("no English sentence stands in the code", not loose, loose[:5])
 
     home = ET.parse(os.path.join(HERE, "Textures", "Skin", "skin.xml")).getroot()
@@ -431,8 +445,9 @@ def main():
     check("the switch is a plain check box", re.search(r"CheckboxLabeled\([^;]*ref benchWindow", mod))
     check("the validation switches it", '"benchWindow"' in open(os.path.join(HERE, "validation.py"), encoding="utf-8").read())
 
-    names = re.findall(r'"(?:Table\w+|ElectricStove|FueledStove|FabricationBench|DrugLab|RSW_\w+|ButcherSpot\w*|ElectricSmelter)"|ThingDefOf\.\w*(?:Table|Bench|Stove)\w*', every)
+    names = re.findall(BENCH_NAMES, every)
     check("no bench is known by its name", files and not names, names)
+    prove_patterns()
     prove_ui_scale()
     ran = rules()
     print("%d promise(s) broken" % len(FAILS) if FAILS else "the bench window keeps its promises that need no game")
