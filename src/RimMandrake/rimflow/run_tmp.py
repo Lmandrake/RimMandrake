@@ -6,15 +6,17 @@ assurance problem; cleanup must be a deterministic program that runs whether or 
 tmpfs) filled with about 15 GB of agents' mutation scratch and the nightly selftests went red with ENOSPC.
 
     prepare(name)   make <root>/<name> (0700) and return it; the launcher passes env(dir) to the run
-    env(dir)        {TMPDIR, TMP, TEMP} -> dir
+    env(dir)        {TMPDIR, TMP, TEMP, RM_RUN_TMP} -> dir; claude_bounded.sh keeps a TMPDIR that RM_RUN_TMP names
     drop(name)      delete <root>/<name> now if its run is over (an end path calls it; refused while live)
     sweep()         delete every dir under <root> whose run is over (the hourly scratch_reap run): the guarantee
                     behind every end path, a killed engine and a restart included; with a deadline, start no
                     further removals once it passes
 
-<root> is ~/.seat-tmp/runs (env RM_RUN_TMP_ROOT): the ext4 disk, not the /tmp tmpfs, and inside scratch_reap's roots, so
-anything kept here is still judged by the reaper. <name> is the run's systemd unit (rm-detached-bench-<item>-<n>), or
-pid-<pid>-<starttime>-<label> for a plain child process (pid_name()).
+<root> is $RM_RUN_TMP_ROOT, else $SEAT_TMP_ROOT/runs (a machine's fast temp disk: Guardian), else ~/.seat-tmp/runs: ext4,
+not the /tmp tmpfs, and inside scratch_reap's roots, so anything kept here is still judged by the reaper. <name> is the
+run's systemd unit (rm-detached-bench-<item>-<n>), or pid-<pid>-<starttime>-<label> for a plain child process
+(pid_name()). A name over SHORT characters gets the dir r-<hash>, with the name in its .unit file: a unit name made a
+TMPDIR of 102 characters, and a unix socket path takes 107.
 
 A run is LIVE, and its dir stays, when any of these holds (any doubt is live):
   * the dir was made or touched within GRACE_S (a launch between prepare() and the unit appearing);
@@ -34,6 +36,7 @@ A tool that ignores TMPDIR and writes literal /tmp paths is not this module's: s
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import shutil
@@ -48,20 +51,42 @@ NAME = re.compile(r"^[A-Za-z0-9@._-]{1,200}$")
 PIN = re.compile(r"^\.reaping-(\d+)-(.+)$")
 PID_NAME = re.compile(r"^pid-(\d+)-(\d+)-")
 VARS = (b"TMPDIR=", b"TMP=", b"TEMP=")
+SHORT = 28          # a run name longer than this gets a short dir (AF_UNIX: TMPDIR plus a socket name under 107 bytes)
+UNIT_FILE = ".unit"
 
 
 def root() -> str:
-    return os.environ.get("RM_RUN_TMP_ROOT") or os.path.expanduser("~/.seat-tmp/runs")
+    given = os.environ.get("RM_RUN_TMP_ROOT")
+    if given:
+        return given
+    return os.path.join(os.environ.get("SEAT_TMP_ROOT") or os.path.expanduser("~/.seat-tmp"), "runs")
+
+
+def dir_name(name: str) -> str:
+    return name if len(name) <= SHORT else "r-" + hashlib.sha1(name.encode("utf-8")).hexdigest()[:12]
 
 
 def path(name: str) -> str:
     if not NAME.match(name) or name.startswith("."):
         raise ValueError("run tmp name %r: want [A-Za-z0-9@._-], not leading dot" % name)
-    return os.path.join(root(), name)
+    return os.path.join(root(), dir_name(name))
+
+
+def owner(rt: str, n: str) -> str | None:
+    """The run that dir `n` belongs to. None: a short dir whose .unit file is lost or does not match, so nobody can say
+    whether its run is over (it is kept; the reaper's idle backstop ages it)."""
+    if not re.fullmatch(r"r-[0-9a-f]{12}", n):
+        return n
+    try:
+        with open(os.path.join(rt, n, UNIT_FILE), encoding="utf-8") as f:
+            name = f.read().strip()
+    except (OSError, UnicodeError):
+        return None
+    return name if NAME.match(name) and dir_name(name) == n else None
 
 
 def env(d: str) -> dict:
-    return {"TMPDIR": d, "TMP": d, "TEMP": d}
+    return {"TMPDIR": d, "TMP": d, "TEMP": d, "RM_RUN_TMP": d}
 
 
 def prepare(name: str, runner=subprocess.run) -> str:
@@ -75,6 +100,9 @@ def prepare(name: str, runner=subprocess.run) -> str:
         if os.path.lexists(d):
             raise FileExistsError(17, "run tmp dir still in use (a live run of this name?)", d)
     os.mkdir(d, 0o700)
+    if os.path.basename(d) != name:
+        with open(os.path.join(d, UNIT_FILE), "w", encoding="utf-8") as f:
+            f.write(name + "\n")
     return d
 
 
@@ -269,7 +297,8 @@ def sweep(only: list[str] | None = None, now: float | None = None, runner=subpro
         out["errors"].append("%s: %s" % (rt, e.strerror))
         return out
     if only is not None:
-        names = [n for n in names if n in set(only) or (PIN.match(n) and PIN.match(n)[2] in set(only))]
+        wanted = {dir_name(o) for o in only}
+        names = [n for n in names if n in wanted or (PIN.match(n) and PIN.match(n)[2] in wanted)]
     pins = [n for n in names if PIN.match(n)]
     names = [n for n in names if not n.startswith(".")]
     used, blind = users(rt)
@@ -277,7 +306,8 @@ def sweep(only: list[str] | None = None, now: float | None = None, runner=subpro
         out["blind"] = len(blind)
         out["errors"].append("cannot read %d process(es) of ours, every run dir kept: %s" % (len(blind), "; ".join(blind[:3])))
         return out
-    states = unit_states(names, runner)
+    owners = {n: owner(rt, n) for n in names}
+    states = unit_states([o for o in owners.values() if o is not None], runner)
     for n in pins:                                  # a removal a crash interrupted: judged dead before its rename
         pid, orig = int(PIN.match(n)[1]), PIN.match(n)[2]
         # a child that survived the crash names the ORIGINAL dir in its TMPDIR: either name in use keeps the pin
@@ -297,12 +327,13 @@ def sweep(only: list[str] | None = None, now: float | None = None, runner=subpro
         if _young(d, now):
             out["young"] += 1
             continue
-        m = PID_NAME.match(n)
+        o = owners[n]
+        m = PID_NAME.match(o) if o is not None else None
         if m:
             owner_done = mine and int(m[1]) == os.getpid()      # the owner itself ending: its own pid no longer holds it
             run_live = not owner_done and start_time(int(m[1])) == m[2]
         else:
-            run_live = states.get(n, "unknown") in ACTIVE | {"unknown"}
+            run_live = o is None or states.get(o, "unknown") in ACTIVE | {"unknown"}
         if n in used or run_live:
             out["live"] += 1
             continue
@@ -333,7 +364,7 @@ def drop(name: str | None, runner=subprocess.run, mine: bool = False) -> dict | 
     mine=True: the calling process owns a pid-name dir and is done with it (its children still hold it via users())."""
     if not name or not NAME.match(name):
         return None
-    if not os.path.lexists(os.path.join(root(), name)):
+    if not os.path.lexists(os.path.join(root(), dir_name(name))):
         return None
     return sweep(only=[name], now=time.time() + GRACE_S, runner=runner, mine=mine)
 

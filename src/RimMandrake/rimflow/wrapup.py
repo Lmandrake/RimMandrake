@@ -30,7 +30,7 @@ WHAT IT CENSUSES (one row each; act = cleaned | filed | carried | covered | ok |
             it: the supervisor shares the seat key, so a seat match alone blames the window for the robot's work.
             A filed claim stops standing while another live window works in a seat clone that the session ran in (a
             seat restart's next window carries the seat's claims: claim_carried_by_seat).
-  tmp       (unit) the run's own TMPDIR: covered by run_tmp.sweep (each Relentless tick); a unit is still stopping when
+  tmp       (unit) the run's own TMPDIR: covered by run_tmp.sweep (the hourly scratch_reap); a unit is still stopping when
             ExecStopPost runs, so run_tmp refuses to drop it here.
 
 FILED means: written to <dir>/open/<key>.json. ops_watch's `wrapup` family re-measures every open row (standing() below)

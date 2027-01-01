@@ -7,6 +7,7 @@ as work, a crash's .reaping pin goes, a pid-name dir stays while its pid lives a
 the owner's own dir.
 """
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -196,6 +197,81 @@ def main():
         old(os.path.join(rt, bare))
         out = run_tmp.sweep(now=LATER(), runner=runner)
         ok(bare in os.listdir(rt) and bare in out["work"], "a dead dir holding a bare repo stays as work")
+        # RIMMANDRAKE_GUARDIAN_S_SCRATCH_REAPER_RUNS_FOR_HOURS_FIND: claude_bounded.sh wrote the seat TMPDIR over the
+        # run's own, so no run's temp folders were ever removed with the run (6,439 under ~/.seat-tmp/BENCH on Guardian).
+        long = "rm-detached-bench-rimmandrake-guardian-s-scratch-reaper-ru-1798775652"
+        ld = run_tmp.prepare(long)
+        ok(len(os.path.basename(ld)) <= run_tmp.SHORT and ld == run_tmp.path(long),
+           "a long unit name gets a short dir: AF_UNIX takes 107 bytes of TMPDIR plus socket (%s)" % os.path.basename(ld))
+        ok(run_tmp.env(ld).get("RM_RUN_TMP") == ld, "env() marks the run's own TMPDIR for claude_bounded.sh")
+        old(ld)
+        run_tmp.sweep(now=LATER(), runner=fake_systemctl({long + ".service": "active"}))
+        ok(os.path.isdir(ld), "a short dir is held while the unit of its FULL name is active")
+        run_tmp.sweep(now=LATER(), runner=fake_systemctl({}))
+        ok(not os.path.exists(ld), "and removed once that unit is over")
+        ld = run_tmp.prepare(long)
+        run_tmp.drop(long, runner=fake_systemctl({}))
+        ok(not os.path.exists(ld), "drop(unit) finds the short dir by the unit name")
+        ld = run_tmp.prepare(long)
+        os.unlink(os.path.join(ld, run_tmp.UNIT_FILE))
+        old(ld)
+        run_tmp.sweep(now=LATER(), runner=fake_systemctl({}))
+        ok(os.path.isdir(ld), "a short dir that lost its unit file is kept: nobody can say its run is over")
+
+        keep = {k: os.environ.pop(k, None) for k in ("RM_RUN_TMP_ROOT", "SEAT_TMP_ROOT")}
+        try:
+            ok(run_tmp.root() == os.path.expanduser("~/.seat-tmp/runs"), "the run root defaults to ~/.seat-tmp/runs")
+            os.environ["SEAT_TMP_ROOT"] = "/fast/seat-tmp"
+            ok(run_tmp.root() == "/fast/seat-tmp/runs", "a machine's SEAT_TMP_ROOT (its fast disk) holds the run dirs too")
+        finally:
+            os.environ.pop("SEAT_TMP_ROOT", None)
+            os.environ.update({k: v for k, v in keep.items() if v is not None})
+
+        # claude_bounded.sh, with claude and systemd stubbed, on a copy that has none of its helpers beside it
+        box = os.path.join(base, "box")
+        os.makedirs(os.path.join(box, "bin"))
+        script = os.path.join(box, "claude_bounded.sh")
+        shutil.copy(os.path.join(HERE, "..", "Utils", "claude_bounded.sh"), script)
+        for nm, body in (("claude", 'echo "TMPDIR=$TMPDIR"; echo "CC=$CLAUDE_CODE_TMPDIR"'),
+                         ("systemctl", "exit 0"),
+                         ("systemd-run", 'while [ $# -gt 0 ] && [ "$1" != -- ]; do shift; done; shift; [ "$1" = true ] && exit 0; exec "$@"')):
+            with open(os.path.join(box, "bin", nm), "w") as f:
+                f.write("#!/bin/bash\n%s\n" % body)
+            os.chmod(os.path.join(box, "bin", nm), 0o755)
+        seat_root = os.path.join(box, "seat-tmp")
+        runtmp = os.path.join(box, "runs", "r-abc")
+        os.makedirs(runtmp)
+
+        def launch(extra):
+            env = {"PATH": os.path.join(box, "bin") + os.pathsep + os.environ["PATH"], "HOME": box, "AGENT_SEAT": "T",
+                   "SEAT_TMP_ROOT": seat_root, "CLAUDE_CODE_TOOL_MEMORY_LIMIT": "none"}
+            env.update(extra)
+            r = subprocess.run(["bash", script, "-p", "x", "--effort", "low"], env=env, capture_output=True, text=True,
+                               timeout=120)
+            return dict(ln.split("=", 1) for ln in r.stdout.splitlines() if "=" in ln), r.stderr
+
+        seat = os.path.join(seat_root, "T")
+        got, err = launch(run_tmp.env(runtmp))
+        ok(got.get("TMPDIR") == runtmp, "claude_bounded keeps the run's own TMPDIR (%s; %s)" % (got.get("TMPDIR"), err[-200:]))
+        ok(got.get("CC") == seat, "Claude's own files (task output) stay in the seat's folder (%s)" % got.get("CC"))
+        got, err = launch({"TMPDIR": "/somewhere/else"})
+        ok(got.get("TMPDIR") == seat, "with no run TMPDIR the seat's folder is used, as before (%s)" % got.get("TMPDIR"))
+        got, err = launch({"TMPDIR": "/somewhere/else", "RM_RUN_TMP": runtmp})
+        ok(got.get("TMPDIR") == seat, "a stale RM_RUN_TMP that is not the TMPDIR is not taken (%s)" % got.get("TMPDIR"))
+
+        # A lock kept under TMPDIR stops being one lock once each run has a TMPDIR of its own.
+        utils = os.path.join(HERE, "..", "Utils")
+        code = ("import sys; sys.path[:0] = [%r, %r]; import ledger_publish, mod_owner_hold; "
+                "print(ledger_publish.repo_lock_path()); print(mod_owner_hold.lock_path('/x/hold.json'))" % (utils, HERE))
+        seen = []
+        for t in ("one", "two"):
+            os.makedirs(os.path.join(base, t))
+            r = subprocess.run([sys.executable, "-c", code], env=dict(os.environ, TMPDIR=os.path.join(base, t)),
+                               capture_output=True, text=True, timeout=120)
+            seen.append(r.stdout.split() or [r.stderr[-300:]])
+        ok(len(seen[0]) == 2 and seen[0] == seen[1] and not seen[0][0].startswith(base),
+           "the clone lock and the hold-file lock are the same file whatever a run's TMPDIR is (%s)" % seen)
+
         a, b = os.path.join(base, "ra"), os.path.join(base, "rb")
         open(a, "w").write("pin")
         open(b, "w").write("new")

@@ -89,6 +89,7 @@ from __future__ import annotations
 
 import argparse
 import bisect
+import concurrent.futures as futures
 import contextlib
 import datetime as dt
 import errno
@@ -1355,6 +1356,33 @@ _BORROWS_PRUNE_HOME = frozenset({
 })
 _BORROWS_PRUNE_GIT_SUB = frozenset({"logs", "refs", "hooks", "rr-cache"})
 _HEX_CHARS = frozenset("0123456789abcdef")
+# Directory reads the borrower walk keeps in flight. One at a time it was 3,366 s of a 3,381 s run on Guardian's hard disk
+# (34 s of processor); 16 readers there read a tree 5 times as fast, 21 against 108 ms a directory (2026-12-31).
+WALK_THREADS = 16
+
+
+def _read_dir(d: str, tracked: bool) -> tuple:
+    """One directory of the borrower walk, read on a worker thread -> (its lstat when tracked, the entries), each an
+    OSError instead when it could not be read."""
+    dst = None
+    if tracked:
+        try:
+            dst = os.lstat(d)
+        except OSError as e:
+            dst = e
+    try:
+        with os.scandir(d) as it:
+            return dst, list(it)
+    except OSError as e:
+        return dst, e
+
+
+def _warm_stat(entry) -> None:
+    """DirEntry keeps its stat: read it on a worker thread, so the walk does not wait for each one in turn."""
+    try:
+        entry.stat(follow_symlinks=False)
+    except OSError:
+        pass
 
 
 class Borrows:
@@ -1364,7 +1392,8 @@ class Borrows:
     @staticmethod
     def _walk(tops: list[str]) -> tuple[int, bytes, list[str]]:
         """Fast os.scandir borrower walk: skips git working trees without .gitmodules, git internal subdirs,
-        tool caches under HOME, and unchanged >24h empty .seat-tmp/<SEAT>/<entry> subtrees."""
+        tool caches under HOME, and unchanged >24h empty .seat-tmp/<SEAT>/<entry> subtrees. WALK_THREADS directories are
+        read at once; what is found in one does not depend on the order they are read in."""
         with child_time("find"):
             if progress_guard.run is not _ORIG_PROGRESS_RUN:
                 p = progress_guard.run(["find", *tops, "(", "-path", "*.git/objects/[0-9a-f][0-9a-f]", "-o", "-path", "*.git/objects/pack",
@@ -1386,25 +1415,31 @@ class Borrows:
             tmp_trackers: list[tuple[str, os.stat_result, list]] = []
             for t in tops:
                 stack.append((t, None))
-            while stack:
-                d, trk = stack.pop()
+
+            def listings():
+                pending: dict = {}
+                while stack or pending:
+                    while stack and len(pending) < WALK_THREADS * 2:
+                        d, trk = stack.pop()
+                        pending[pool.submit(_read_dir, d, trk is not None and len(trk) == 2)] = (d, trk)
+                    ready, _ = futures.wait(pending, return_when=futures.FIRST_COMPLETED)
+                    for f in ready:
+                        d, trk = pending.pop(f)
+                        yield (d, trk, *f.result())
+
+            pool = futures.ThreadPoolExecutor(WALK_THREADS)
+            for d, trk, dst, entries in listings():
                 if trk is not None and len(trk) == 2:
-                    try:
-                        dst = os.lstat(d)
-                        ts = max(touched(dst))
-                        if ts > trk[1]:
-                            trk[1] = ts
-                    except OSError:
+                    if isinstance(dst, OSError):
                         trk[0] = True
-                try:
-                    with os.scandir(d) as it:
-                        entries = list(it)
-                except FileNotFoundError:
+                    else:
+                        trk[1] = max(trk[1], *touched(dst))
+                if isinstance(entries, FileNotFoundError):
                     continue
-                except OSError as e:
+                if isinstance(entries, OSError):
                     if trk is not None:
                         trk[0] = True
-                    errs.append(f"find: '{d}': {e.strerror}")
+                    errs.append(f"find: '{d}': {entries.strerror}")
                     continue
                 has_git_dir = False
                 has_gitmodules = False
@@ -1438,6 +1473,8 @@ class Borrows:
                 is_tmp_dir = tr_str is not None and d == tr_str
                 is_git = base_d == ".git" or base_d.endswith(".git")
                 is_objs = base_d == "objects"
+                if trk is None and (is_seat_dir or is_tmp_dir):
+                    list(pool.map(_warm_stat, entries))
                 for e in entries:
                     try:
                         if not e.is_dir(follow_symlinks=False):
@@ -1482,6 +1519,7 @@ class Borrows:
                                 stack.append((e.path, sub_trk))
                                 continue
                     stack.append((e.path, trk))
+            pool.shutdown()
             for sp, st, sub_trk in trackers:
                 if not sub_trk[0]:
                     _record_seat_tmp_empty(sp, st, os.path.isfile(os.path.join(sp, mark_name)))
@@ -4133,8 +4171,22 @@ def _tmp_flush(ctx: Ctx, pinned: list, out: dict, done: list):
     pinned.clear()
 
 
+def run_root_is_ours() -> bool:
+    """The per-run TMPDIR root (run_tmp.root) is this run's to sweep: a run with no roots of its own, a named run root, or
+    a run root inside this run's roots. Guardian names its roots, and its dead runs' dirs were never swept (936 stood
+    there on 2026-12-31)."""
+    if os.environ.get("SCRATCH_REAP_ROOTS") is None or os.environ.get("RM_RUN_TMP_ROOT"):
+        return True
+    here = str(Path(__file__).resolve().parents[1] / "rimflow")
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import run_tmp
+    rt = Path(os.path.realpath(run_tmp.root()))
+    return any(Path(os.path.realpath(r)) in rt.parents for r in roots())
+
+
 def sweep_run_tmp(deadline: float = 0) -> dict:
-    """The per-run TMPDIR root's backstop (rimflow/run_tmp.py): hourly, as well as every Relentless tick."""
+    """Remove the TMPDIRs of runs that are over (rimflow/run_tmp.py): this hourly run is what removes them."""
     try:
         here = str(Path(__file__).resolve().parents[1] / "rimflow")
         if here not in sys.path:
@@ -4626,11 +4678,10 @@ def run(a, sd: Path) -> int:
         seat_tmp["failed"] += o["failed"]
         tmp_rows += r
     lap("seat_tmp")
-    # the real run-dir root only on a real run (a test that sets its roots names RM_RUN_TMP_ROOT to get one)
+    # the real run-dir root only when it is this run's (run_root_is_ours)
     deadline = start + a.max_seconds if a.max_seconds else 0
     runs_tmp = {}
-    if a.apply and (not deadline or time.time() < deadline) and (
-            os.environ.get("SCRATCH_REAP_ROOTS") is None or os.environ.get("RM_RUN_TMP_ROOT")):
+    if a.apply and (not deadline or time.time() < deadline) and run_root_is_ours():
         runs_tmp = sweep_run_tmp(deadline)
     lap("run_tmp")
     if tmp_rows or tmp["errors"] or seat_tmp["errors"]:

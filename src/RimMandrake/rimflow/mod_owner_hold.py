@@ -154,15 +154,21 @@ def load(path=None):
     return out
 
 
-def _rewrite(p, change):
-    """Read, change and write the hold file as one step: under an exclusive lock, validated by load() first, written to
-    a temp file and moved over it, so a crash or a second writer never leaves a half or stale list. The lock lives in
-    the temp dir (keyed by the file's real path), not beside the file: a lock file in the tree would dirty every clone."""
-    import fcntl
+def lock_path(p):
+    """The lock of the hold file at `p`: in /tmp, not in TMPDIR (each run has a TMPDIR of its own, and a lock there would
+    hold nobody else out), and not beside the file (a lock file in the tree would dirty every clone)."""
     import hashlib
     import tempfile
-    lock = os.path.join(tempfile.gettempdir(), "mod_owner_hold.%s.lock"
-                        % hashlib.sha1(os.path.realpath(p).encode()).hexdigest()[:16])
+    return os.path.join("/tmp" if os.path.isdir("/tmp") else tempfile.gettempdir(),
+                        "mod_owner_hold.%s.lock" % hashlib.sha1(os.path.realpath(p).encode()).hexdigest()[:16])
+
+
+def _rewrite(p, change):
+    """Read, change and write the hold file as one step: under an exclusive lock (lock_path), validated by load() first,
+    written to a temp file and moved over it, so a crash or a second writer never leaves a half or stale list."""
+    import fcntl
+    import tempfile
+    lock = lock_path(p)
     with open(lock, "a") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
         load(p)

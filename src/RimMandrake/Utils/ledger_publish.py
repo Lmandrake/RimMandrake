@@ -51,7 +51,8 @@ _HELD = []      # non-empty while this process holds the clone lock
 
 
 def repo_lock_path():
-    return os.path.join(tempfile.gettempdir(), "testq-repo-%s.lock" % hashlib.sha1(
+    # /tmp, not TMPDIR: each run has a TMPDIR of its own, and a lock there would hold no other caller out
+    return os.path.join("/tmp" if os.path.isdir("/tmp") else tempfile.gettempdir(), "testq-repo-%s.lock" % hashlib.sha1(
         os.path.realpath(REPO).encode("utf-8")).hexdigest()[:12])
 
 

@@ -59,7 +59,9 @@
 #    printed success. So this script pre-creates the cgroup with memory.swap.max=0
 #    (Claude reuses an existing dir). Proof it engaged: `tool cgroup: <dir> limit=`
 #    in `claude --debug-file`, or `cat <scope>/claude-code-bash/memory.max`.
-# 2. Seat temp on ext4. TMPDIR and CLAUDE_CODE_TMPDIR = ~/.seat-tmp/<SEAT> (0700).
+# 2. Seat temp on ext4. TMPDIR and CLAUDE_CODE_TMPDIR = ~/.seat-tmp/<SEAT> (0700). A run whose launcher gave it a
+#    TMPDIR of its own (run_tmp.env: RM_RUN_TMP names it) keeps that TMPDIR, so its temp folders go when the run ends;
+#    only Claude's own files (CLAUDE_CODE_TMPDIR) stay in the seat's folder.
 #    /tmp is tmpfs: its pages are charged to the seat as shmem and outlive the
 #    writer, which is how six seats died between 10-01 and 10-08. ext4 page cache is
 #    reclaimable. Loose entries are aged out after 72 h by scratch_reap.py's seat
@@ -221,7 +223,10 @@ systemctl --user is-enabled -q systemd-tmpfiles-clean.timer 2>/dev/null ||
 SEAT_TMP="$SEAT_TMP_ROOT/$SEAT"
 if mkdir -p -m 0700 "$SEAT_TMP_ROOT" "$SEAT_TMP" && chmod 0700 "$SEAT_TMP_ROOT" "$SEAT_TMP" &&
    exec 9<"$SEAT_TMP" && flock -s -n 9; then
-  export TMPDIR="$SEAT_TMP" CLAUDE_CODE_TMPDIR="$SEAT_TMP"
+  export CLAUDE_CODE_TMPDIR="$SEAT_TMP"
+  if ! { [ -n "${RM_RUN_TMP:-}" ] && [ "${TMPDIR:-}" = "$RM_RUN_TMP" ] && [ -d "$RM_RUN_TMP" ]; }; then
+    export TMPDIR="$SEAT_TMP"
+  fi
 else
   red "!!! claude_bounded: cannot prepare $SEAT_TMP — this seat's temp stays on tmpfs (/tmp)."
 fi
