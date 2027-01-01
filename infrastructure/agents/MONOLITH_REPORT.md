@@ -896,3 +896,10 @@ Still not known: whether any fault shows in a game (none was played); whether ea
 
 ## JOB 9: the rules of mass stand, Dec 31 2026, 6:33 PM PST
 The plan of the masses stands: HanSolo concepts/GimmeAHand/MASSES.md at b10276571e. Start part B of job 9.
+
+## MASS_AND_STRENGTH: first graph page, 2026-12-31 8:18 PM PST
+- The page: HanSolo `concepts/WholeGame/mass_and_strength/look.html` at `494a23236` (7 pictures: real animals with the laws through them; real mass against game body size; our creatures, carry today and after; body size against mass, drawn area and lift; what each beast pulls on a wagon, as granite wall sections and dead muffalos; mass against cells for every built thing; the twenty things farthest off their recipe).
+- Part A: the law is `LAW_SPEC.md` (five strengths, each a law in mass times a build factor; 14 build classes). `tables/creature_strength.csv` has 1,118 creatures and 9 peoples and droids, selftest 9/9 [measured]. Under the law a muffalo packs 216 kg where the game gives 84 today, and pulls about 2,100 kg on a wagon. A horse pulls 4 granite wall sections on a wagon, a dog half of one, and a bantha 13 [law, proposal].
+- Finding [measured]: canon masses disagree with job 7's sizes by more than 2x for the varactyl (1,150 kg canon against 18,870 kg at body size 6.8), the rancor (1,650 against 12,960) and the kaadu (35 against 202). The body size decides; these need a mend of job 7's kind.
+- Part B (the Conductor's line of 6:33 PM): `partB/tables/all_masses.csv` gives the mass today and after, and the rule used, for all 16,197 ThingDefs. MASSES.md's 36 examples reproduce [measured]. 545 built things are off their recipe by over 2x; 202 of them name no rule that fixes them and are listed for the designer.
+- Next: part B's effects on play, and its rules-and-exceptions data file on branch `mass-and-strength`. Then a fresh Opus attacks the result.
