@@ -21,7 +21,7 @@
 ## How the game would draw the layout
 
 - `BiomesShell` already lays flat pictures on the globe from a sheet of 4 by 4 (`RM_WorldLooks.BuildForms`). The structures use the same way: one flat picture for each structure, about 700 for the 236 tiles of the present planet, built once for each redraw of the globe.
-- The tile's deal comes from `RM_CityWorld.Dealt` (world seed and tile number). The planet of Dec 31 2026 carries no dealt mutators until a map is made, so the globe must ask the deal and must not read the mutators.
+- The tile's deal comes from `RM_CityWorld.Dealt` (world seed and tile number). The planet of Dec 31 2026 carries no dealt mutators until a map is made, so the globe must ask the deal and must not read the mutators. On Dec 31 2026 `RM_CityWorld` is only in the HanSolo run folder `~/hansolo/runs/RustCathedral-20261222T175928Z` (mod version 0.3.6) and not on main, so that mod lands first.
 - Picture memory `[calculated from the sizes of the present files]`: two sheets of 2048 in DXT5 with mips 10.7 MB, the hub at 1024 1.3 MB. `City.dds` and `CityMount.dds` (8.0 MB) go. The net is about 4 MB more.
 - Without the Rust Cathedral mod: the biome `RM_RustCathedral` is in that mod, so the planet has no such tile and nothing is drawn. `BiomesShell` must reach the deal by name, so that `BiomesShell` loads without the mod.
 
