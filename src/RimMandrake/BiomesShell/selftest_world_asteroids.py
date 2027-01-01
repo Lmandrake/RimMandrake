@@ -475,6 +475,8 @@ def main():
     bake_python = next((p for p in PYTHONS if os.path.exists(p) and subprocess.run([p, "-c", "import numpy, scipy, PIL"], capture_output=True).returncode == 0), None)
     if not bake_python:
         print("UNMEASURED t_octahedral_seams: no Python with numpy, scipy and Pillow")
+    elif not all(os.path.exists(x) for x in (os.path.join(SHEETS, "Shape.png"), os.path.join(PART, "Tools", "asteroid_stone", "stone.png"))):
+        print("UNMEASURED t_octahedral_seams: this clone holds no picture sheets")
     else:
         bad += [("t_octahedral_seams", w) for w in t_octahedral_seams(bake_python)]
     of_light = (t_lit_side_to_the_sun, t_dark_side_is_dark, t_shadow_of_the_planet, t_behind_the_planet_is_hidden, t_no_outline, t_solid_at_night, t_no_two_alike, t_stands_over_the_land)

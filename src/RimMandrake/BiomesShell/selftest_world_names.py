@@ -456,6 +456,21 @@ def t_each_name_lies_on_its_land(f):
     return bad[:5]
 
 
+def t_no_name_lies_on_the_great_mount(f):
+    """No line of a name crosses the tiles under the pale mount of the city: letters cannot be read on it."""
+    geom = f["planet"][0]
+    mount = B.mount_tiles(B.Land(f["dump"]))
+    bad = [] if 1216 in mount else ["the mount is not found at tile 1216, where the game draws it on this planet"]
+    for n in names_of(f["names"]):
+        for (a, b) in zip(n["line"], n["line"][1:]):
+            for k in range(21):
+                x, y, z = unit([p + (q - p) * k / 20.0 for p, q in zip(a, b)])
+                if nearest(geom, (-z, y, x)) in mount:
+                    bad.append("%s runs over the great mount" % n["text"])
+                    break
+    return bad
+
+
 _grid = {}
 
 
@@ -812,7 +827,7 @@ def main():
     where = tempfile.mkdtemp(prefix="worldnames_", dir=scratch)
     bad = []
     on_kernel = (t_bow_runs_through_its_places, t_tops_to_the_north, t_laid_as_the_page_says, t_gone_from_orbit, t_small_names_wait, t_fades_at_the_edge_and_on_marks, t_steps_beside_a_sign)
-    on_files = (t_the_names_are_the_plan, t_each_name_lies_on_its_land, t_letters_fit_their_land, t_every_letter_is_on_the_sheet, t_stamp_gives_each_tile_its_name,
+    on_files = (t_the_names_are_the_plan, t_each_name_lies_on_its_land, t_no_name_lies_on_the_great_mount, t_letters_fit_their_land, t_every_letter_is_on_the_sheet, t_stamp_gives_each_tile_its_name,
                 t_the_game_asks_the_rules, t_the_cost_is_that_of_a_laying_frame, t_switch_and_size_in_mod_settings, t_wired_and_shipped)
     planted = 0
     try:
@@ -888,6 +903,7 @@ def file_mutants(f):
         (t_the_names_are_the_plan, "names", names.replace('text="Redcap"', 'text="Lantern Deeps"')),
         (t_each_name_lies_on_its_land, "names", swapped),
         (t_each_name_lies_on_its_land, "names", names.replace('text="The Chill" kind="sea" tier="2" height="%s" ink="light"' % chill["height"], 'text="The Chill" kind="sea" tier="2" height="%s" ink="dark"' % chill["height"])),
+        (t_no_name_lies_on_the_great_mount, "names", re.sub(r'(text="Rust Cathedral".*?line=")[^"]+', r"\g<1>-0.130462,0.147283,-0.980453 -0.0,0.14948,-0.988765 0.130455,0.149813,-0.98007", names)),     # its line until 2026-12-31
         (t_letters_fit_their_land, "names", names.replace('height="%s"' % a["height"], 'height="9.5"', 1)),
         (t_letters_fit_their_land, "names", names.replace('text="Twilight Sea"', 'text="Twi Sea"')),
         (t_every_letter_is_on_the_sheet, "letters", f["letters"].replace('<l c="U+0054" w=', '<l c="U+00DE" w=')),

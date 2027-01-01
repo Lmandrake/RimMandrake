@@ -8,6 +8,7 @@ The files stand under `src/RimMandrake/BiomesShell/Textures/World/Looks/<Look>/`
 | `Ground/RM_Rockland.dds` | The fallback for a biome with no texture of its own, tinted to the colour of the biome |
 | `Hills.dds`, `Mountains.dds` | 2048 px, seamless, light from the LEFT edge of the picture. Alpha is a height share: 0 = valley floor, 255 = crest. Draw the texture where `tile share x (1 + 0.75 x 2 x (alpha - 0.5))` passes a soft step, so that a range ends in ragged spurs |
 | `Landforms/RM_Landforms_A.dds` to `_E.dds` | 2048 px, 4 x 4 cells of 512 px, real alpha. `landform_sheets.json` names the cells of each landmark; a landmark with several cells takes one by its tile number |
+| `Orbit/City.dds`, `Orbit/CityMount.dds` | The plan of the Rust Cathedral from orbit, and its great mount with real alpha (below) |
 | `Chart/Paper.dds` | The paper grain of the explorer's chart |
 
 - The composer ships these files to `WorldLooks/<Look>/` of the mod, outside `Textures/`, so that the game loads only the chosen look (`boundary.md`).
@@ -49,3 +50,12 @@ One look, from nothing, with `PYTHONPATH` on `method/` and the work folder as th
 - The foot ends in rock spurs on a round line, and the ground comes in between them. A foot that ended level read as pasted on (a judge that did not know
   the picture, 2026-12-30).
 - The colours are its own: neither the ground nor its biome recolours it.
+
+## The city of rust (`Orbit/City.dds`, `Orbit/CityMount.dds`, 2026-12-31)
+
+- Two pictures of 2048 pixels, 2.8 MB (BC1) and 5.6 MB (BC3). The drawings stand in `assets/city/`. `method/city.py` holds their words and all steps after them: the lighter and
+  flatter tones of the plan, the cut of the mount, its long shadow to the right, and the DDS.
+- The plan of the user's favourite design is the source: a wheel, a ring of black sealed halls, an eight-sided stepped mount of pale gold with a dark opening.
+- The first drawing of the mount carried knobs, studs and stairs and looked like a temple of Earth; the words of `mount` therefore forbid each of them.
+- A judge that had not made it called the first version a sticker: hard streets cut off against clean sand, no shadow under the mount. So the shader lets the plan
+  sink into the land at its border, blows dust of the land over it, and the mount throws a long shadow.

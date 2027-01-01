@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The sign of the player's own clan: the front of a sandcrawler with its ramp down. Every player faction of the game carried the icon of an Earth house
+     (World/WorldObjects/Expanding/Town) or village, and the world map laid it on the seal of the clan's settlement. Each of them writes factionIconPath on its
+     own def (read in Core, Odyssey and Anomaly, 2026-12-31), so Replace matches. Page: design/specs/2026-12-30-world-map-settlements/boundary.md. -->
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/FactionDef[isPlayer="true"]/factionIconPath</xpath>
+    <value><factionIconPath>World/JawaFactions/UtinniClan</factionIconPath></value>
+  </Operation>
+</Patch>

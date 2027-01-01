@@ -145,7 +145,7 @@ def t_every_number_is_there(f):
         for (part, key), kind in sorted(want.items()):
             node = look.find(part)
             if node is None:
-                if part in ("paper", "dust", "summit"):
+                if part in ("paper", "dust", "summit", "city"):
                     continue
                 bad.append("%s has no <%s>" % (look.get("key"), part))
             elif node.get(key) is None and not (key in ("lines", "glint") and node.get(key + "Strength") is None):
@@ -173,7 +173,7 @@ def t_every_number_is_there(f):
                 bad.append("%s: <water def=%r> has no colour" % (look.get("key"), water.get("def")))
         for e in look.iter():
             for k, v in e.attrib.items():
-                if (k in ("colour", "tint", "rock", "bank", "near", "deep", "surf", "beach", "lines", "glint", "trough", "swell", "foam", "steam", "steamShade") or (e.tag == "boil" and k == "water")) and not (e.tag == "sea" and k == "swell") and not (e.tag == "landforms" and k == "tint") and not re.fullmatch(r"\d{1,3}(,\d{1,3}){2}", v):
+                if (k in ("colour", "tint", "rock", "bank", "near", "deep", "surf", "beach", "lines", "glint", "trough", "swell", "foam", "steam", "steamShade", "dust") or (e.tag == "boil" and k == "water")) and not (e.tag == "sea" and k == "swell") and not (e.tag == "landforms" and k == "tint") and not re.fullmatch(r"\d{1,3}(,\d{1,3}){2}", v):
                     bad.append("%s: <%s %s=%r> is no colour" % (look.get("key"), e.tag, k, v))
     return bad
 
@@ -276,6 +276,78 @@ def t_the_mountain_keeps_its_size(f):
     if re.search(r"summitMesh|SummitGrowth|SummitPrefix|SummitPlaces", outside):
         bad.append("the mesh of the mountain is changed after it is built")
     return bad
+
+
+def t_the_city_is_a_wheel_from_orbit(f):
+    """From orbit the shipped look draws the plan of the one city over the land of its biome, with the mount in the middle; near by the streets show and the mount stays."""
+    bad, cs = [], bare(f[LOOKS])
+    default = re.search(r'const string DefaultMapLook = "(\w+)";', f[MOD])
+    look = [k for k in looks(f) if default and k.get("key") == default.group(1)]
+    c = look[0].find("city") if look else None
+    if c is None:
+        return ["the shipped look has no <city>"]
+    if c.get("biome") not in {b.get("def") for b in look[0].findall("biome")}:
+        bad.append("the city lies on %s, which is no biome of the look" % c.get("biome"))
+    for name in ("City", "CityMount"):
+        if "%s/%s.dds" % (look[0].get("key"), name) not in tracked_pictures():
+            bad.append("the shipped look has no picture %s.dds" % name)
+    gone, whole = float(c.get("nearGone")), float(c.get("farWhole"))
+    # a picture 1840 pixels high sees 20 degrees from 100 above the ground less the radius: tile widths in one pixel
+    seen = lambda height, high=1840: 2 * math.tan(math.radians(10)) * (height - 100) / high / 2.59
+    if not (seen(160) < gone < whole < seen(480)):
+        bad.append("the plan is not whole on the whole globe (%.4f), or it hides the streets near by (%.4f)" % (seen(480), seen(160)))
+    if not (2 < float(c.get("mount")) < float(c.get("size")) / 2):
+        bad.append("the mount is not a part of the middle of the plan")
+    body = cs.split("static string BuildCity(")[-1].split("\n        }\n")[0]
+    if "= BuildCity(g, look, tris, mine) + BuildForms(" not in cs:
+        bad.append("the city is not drawn, or not before the landforms that keep off its mount")
+    forms = cs.split("static string BuildForms(")[-1].split("\n        }\n")[0]
+    if "if (form.land && (g.at[t] - (Vector3)mountAt).sqrMagnitude < mountAt.w * mountAt.w) continue;" not in forms or "mountAt = Vector4.zero;" not in body or "(0.25f * wide + 0.5f) * g.tile)" not in body:
+        bad.append("a crater or a dune of the land is drawn over the mount")
+    if "RM_WheelHub.Find(g.near, city, out int[] depth)" not in body or "g.Frame(g.at[hub]" not in body:
+        bad.append("the wheel does not turn round the hub of the city")
+    if "if (a + b + c <= 0f) continue;" not in body or "depth[o] > 0" not in body:
+        bad.append("the plan is drawn outside the land of the city")
+    if re.search(r"altitude|WorldCamera", body):
+        bad.append("the camera decides the size of the city")
+    q = {k: int(v) for k, v in re.findall(r"public static int (\w+Queue) = (\d+)", cs)}
+    if not q.get("groundQueue", 9999) < q.get("cityQueue", 0) < q.get("formQueue", 0):
+        bad.append("the city does not lie between the ground and the landforms")
+    frag = bare(f.get("RM_WorldLookCity.frag.glsl", ""))
+    if "* smoothstep(uMaterial._Far.y, uMaterial._Far.z, px)" not in frag.split("float m =")[0]:
+        bad.append("the plan does not fade near by")
+    if not re.search(r"a = max\(a, m \* smoothstep\([0-9., ]+vPlace\.z\)\) \* vPlace\.w;", frag):
+        bad.append("the mount fades with the plan")
+    return bad
+
+
+HUB = r"""using System; using System.IO; using System.Linq; using RimMandrake.Biomes;
+class P { static void Main() {
+    foreach (string planet in File.ReadAllText("planets.txt").Split(new[] { "\n\n" }, StringSplitOptions.RemoveEmptyEntries)) {
+        string[] l = planet.Split('\n');
+        var city = l[0].Select(c => c == '1').ToArray();
+        var near = l.Skip(1).Take(city.Length).Select(s => s.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToArray()).ToArray();
+        int hub = RM_WheelHub.Find(near, city, out int[] depth);
+        Console.Write(hub + ":" + string.Join("", depth) + " ");
+    }
+} }"""
+
+
+def t_the_wheel_turns_round_its_hub(f):
+    """The hub is the deepest tile of the largest patch, the lowest number of equals, and -1 with no city."""
+    def strip(city, links=()):
+        n = len(city)
+        near = [{k for k in (i - 1, i + 1) if 0 <= k < n} for i in range(n)]
+        for a, b in links:
+            near[a].add(b), near[b].add(a)
+        return city + "\n" + "\n".join(" ".join(map(str, sorted(s))) for s in near)
+    planets = (("0111110011100", "3:0123210000000"), ("0110011110", "6:0000012210"), ("00000", "-1:00000"), ("111", "0:000"))
+    text = "\n\n".join(strip(p) for p, _ in planets)
+    said = run_pure(f, HUB, "world_map_hub_", extra={"planets.txt": text})
+    if said is None:
+        return []
+    want = [w for _, w in planets]
+    return [] if said.split() == want else ["the hubs of four strips of tiles are %s, not %s" % (said.split(), want)]
 
 
 def ground_pictures():
@@ -797,7 +869,7 @@ class P {
         foreach (var l in t.looks) {
             if (t.Find(l.key) != l) throw new Exception("Find failed for " + l.key);
             foreach (var n in needs) {
-                if (!l.Has(n.part)) { if (n.part == "paper" || n.part == "dust" || n.part == "summit") continue; throw new Exception(l.key + " missing " + n.part); }
+                if (!l.Has(n.part)) { if (n.part == "paper" || n.part == "dust" || n.part == "summit" || n.part == "city") continue; throw new Exception(l.key + " missing " + n.part); }
                 var node = l[n.part];
                 if (n.kind == "Num") CheckNum(node.Num(n.key), l.key + "/" + n.part + "/" + n.key);
                 else if (n.kind == "Triple") {
@@ -997,6 +1069,19 @@ MUTANTS = (  # (the check that must go red, file, old, new)
     (t_one_mountain_stands_over_all, LOOKS, " + BuildSummits(g, look, mine);", ";"),
     (t_one_mountain_stands_over_all, LOOKS, "summitQueue = 3543", "summitQueue = 3530"),
     (t_one_mountain_stands_over_all, LOOKS, "SummitCells = 8", "SummitCells = 2"),
+    (t_the_city_is_a_wheel_from_orbit, "looks", re.compile(r" *<city [^/]*/>\n"), ""),
+    (t_the_city_is_a_wheel_from_orbit, "looks", 'farWhole="0.0145"', 'farWhole="0.05"'),
+    (t_the_city_is_a_wheel_from_orbit, "looks", 'nearGone="0.0075"', 'nearGone="0.001"'),
+    (t_the_city_is_a_wheel_from_orbit, LOOKS, "BuildCity(g, look, tris, mine) + ", ""),
+    (t_the_city_is_a_wheel_from_orbit, LOOKS, "if (a + b + c <= 0f) continue;", ""),
+    (t_the_city_is_a_wheel_from_orbit, LOOKS, "if (form.land && (g.at[t]", "if (false && (g.at[t]"),
+    (t_the_city_is_a_wheel_from_orbit, LOOKS, "cityQueue = 3511", "cityQueue = 3507"),
+    (t_the_city_is_a_wheel_from_orbit, "RM_WorldLookCity.frag.glsl", "* smoothstep(uMaterial._Far.y, uMaterial._Far.z, px)", ""),
+    (t_the_city_is_a_wheel_from_orbit, "RM_WorldLookCity.frag.glsl", "a = max(a, m * smoothstep(0.35, 0.6, vPlace.z)) * vPlace.w;", "a = a * vPlace.w;"),
+    (t_every_number_is_there, "looks", ' farWhole="', ' farHalf="'),
+    (t_every_shader_gets_its_numbers, LOOKS, 'm.SetTexture("_Mount", mount.tex);', ""),
+    (t_the_wheel_turns_round_its_hub, TABLE, "if (row.Count > most)", "if (row.Count > 0)"),
+    (t_the_wheel_turns_round_its_hub, TABLE, "depth[t] == depth[hub] && t < hub", "depth[t] == depth[hub]"),
     (t_the_mountain_keeps_its_size, "looks", 'size="4.4" atX', 'size="9" atX'),
     (t_the_mountain_keeps_its_size, "looks", 'gain="1"/>', 'gain="1" growMost="3.5"/>'),
     (t_the_mountain_keeps_its_size, LOOKS, 'size = f.Num("size") * g.tile, strength', 'size = f.Num("size") * g.tile * Find.WorldCameraDriver.altitude / 300f, strength'),
@@ -1209,7 +1294,7 @@ def t_live_proof_exits_unmeasured():
 def main():
     f = load()
     checks = (t_one_choice_of_five, t_a_look_is_data, t_every_number_is_there, t_table_reads_the_shipped_files, t_every_shader_gets_its_numbers, t_every_ground_has_a_colour,
-              t_the_colours_follow_the_game, t_only_the_chosen_look_is_loaded, t_a_held_look_stays_held, t_landforms_are_the_sheets, t_no_flat_icon_on_a_look, t_no_icon_under_a_form, t_a_form_takes_the_colour_of_its_land, t_one_mountain_stands_over_all, t_the_mountain_keeps_its_size, t_coastal_landform_tangent_frame, t_pictures_stand_upright, t_no_look_no_hole)
+              t_the_colours_follow_the_game, t_only_the_chosen_look_is_loaded, t_a_held_look_stays_held, t_landforms_are_the_sheets, t_no_flat_icon_on_a_look, t_no_icon_under_a_form, t_a_form_takes_the_colour_of_its_land, t_one_mountain_stands_over_all, t_the_mountain_keeps_its_size, t_the_city_is_a_wheel_from_orbit, t_the_wheel_turns_round_its_hub, t_coastal_landform_tangent_frame, t_pictures_stand_upright, t_no_look_no_hole)
     bad = ([(c.__name__, w) for c in checks for w in c(f)]
            + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
            + [("t_weave_is_seen", w) for w in t_weave_is_seen()]

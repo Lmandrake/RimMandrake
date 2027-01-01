@@ -566,6 +566,47 @@ def t_bench_usage(f):
     return ["the bench offers %s and refuses it" % o for o in sorted(set(re.findall(r"--[\w-]+", usage)) - takes)]
 
 
+def signs_apart(one, other):
+    """How unlike two masks are, 0 to 1: one less the share of both that lies in both, each cut to its own sign and brought to one size."""
+    import numpy as np
+    from PIL import Image
+
+    def fit(m):
+        y, x = np.where(m)
+        return np.asarray(Image.fromarray((m[y.min():y.max() + 1, x.min():x.max() + 1] * 255).astype("uint8")).resize((64, 64), Image.BOX)) > 127
+    a, b = fit(one), fit(other)
+    return 1 - float((a & b).sum()) / float((a | b).sum())
+
+
+def t_one_people_one_sign(swap=None, patch=None):
+    """The five peoples whose seal was painted again show the same sign in the hologram and as the icon of the faction, and no other people's; and the
+    player's own clan has its own sign, not the house of the game."""
+    import ast
+    import numpy as np
+    from PIL import Image
+    mod = os.path.join(ROOT, "src", "RimUtinni", "UtinniPatches")
+    tree = ast.parse(read(os.path.join(mod, "bake_settlement_art.py")))
+    value = {n.targets[0].id: n.value for n in tree.body if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name)}
+    icons = {k.arg: k.value.value for k in value["ICONS"].keywords}
+    five = [k.arg for k in value["FROM_SEAL"].keywords if k.arg in icons]
+    world = os.path.join(mod, "Textures", "World")
+    if not os.path.exists(os.path.join(world, "JawaFactions")):
+        return ["UNMEASURED: no picture on disk (a slim clone: scratch_clone.py shape . --media src/RimUtinni/UtinniPatches/Textures/World)"]
+    sign = {k: np.asarray(Image.open(os.path.join(world, "RUT_Settlements", "Signs", k + ".png")).convert("RGBA"))[..., 3] > 60 for k in five}
+    bad = []
+    patch = read(os.path.join(mod, "Patches", "UtinniClanIcon.xml")) if patch is None else patch
+    if '/Defs/FactionDef[isPlayer="true"]/factionIconPath</xpath>' not in patch or "<factionIconPath>World/JawaFactions/UtinniClan</factionIconPath>" not in patch or not os.path.exists(
+            os.path.join(world, "JawaFactions", "UtinniClan.png")):
+        bad.append("the settlement of the player's clan has no sign of its own: the game shows a house of Earth")
+    for k in five:
+        a = np.asarray(Image.open(os.path.join(world, "JawaFactions", icons[(swap or {}).get(k, k)] + ".png")).convert("RGBA")).astype(int)
+        icon = (a[..., :3].mean(-1) > 50) & (a[..., 3] > 60)
+        far = {o: signs_apart(icon, sign[o]) for o in five}
+        if min(far, key=far.get) != k or far[k] > 0.25:
+            bad.append("the icon %s is not the sign of the seal of %s (%.2f unlike): run bake_settlement_art.py" % (icons[k], k, far[k]))
+    return bad
+
+
 def t_dll_built_from_source():
     rows_ = [l.split() for l in read(DLL + ".srchash").splitlines() if l.strip()]
     with open(DLL, "rb") as fh:
@@ -716,6 +757,15 @@ def main():
               t_the_hide_button_places_again, t_live_zoom_row, t_bench_usage)
     k = run(f, dotnet, where)
     bad = [(c.__name__, w) for c in on_kernel for w in c(k)] + [(c.__name__, w) for c in checks for w in c(f)] + [("t_dll_built_from_source", w) for w in t_dll_built_from_source()]
+    signs = t_one_people_one_sign()
+    if signs and signs[0].startswith("UNMEASURED"):
+        print("t_one_people_one_sign: " + signs[0])
+    else:
+        bad += [("t_one_people_one_sign", w) for w in signs]
+        if not signs and not t_one_people_one_sign(patch=""):
+            bad.append(("mutants", "t_one_people_one_sign stays green with no sign for the player's clan"))
+        if not signs and not t_one_people_one_sign({"Junkers": "Empire"}):
+            bad.append(("mutants", "t_one_people_one_sign stays green with the icon of another people"))
     if not bad:
         for check, name, old, new in KERNEL_MUTANTS:
             if old not in f[name]:

@@ -4,6 +4,8 @@ Page: design/specs/2026-12-30-world-map-settlements/boundary.md. Needs numpy, cv
 
   in   design/specs/2026-12-30-world-map-settlements/assets/{towns,ground,seals}/<People>.webp and the faction icons of this mod
   out  Textures/World/RUT_Settlements/{Towns,Ground,Seals,Lamps,Signs}/<People>.png of this mod
+       Textures/World/JawaFactions/<Faction>.png for the five peoples of FROM_SEAL: one people has one sign on its seal, in its hologram and in the lists of the game;
+       and UtinniClan.png, the sign of the player's own clan
        src/RimMandrake/TerminalBiomes/Textures/World/RM_Settlements/Blank.png (the seal of a faction with no picture)
 
 Lamps: red = the windows, green = their glow on the ground, blue = where the sun sparks on a roof.
@@ -20,10 +22,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 IN = os.path.join(ROOT, "design/specs/2026-12-30-world-map-settlements/assets")
 OUT = os.path.join(HERE, "Textures/World/RUT_Settlements")
+ICON_DIR = os.path.join(HERE, "Textures/World/JawaFactions")
 BLANK = os.path.join(ROOT, "src/RimMandrake/TerminalBiomes/Textures/World/RM_Settlements/Blank.png")
 ICONS = dict(Hutts="HuttCartel", Junkers="Junkers", Tusken="DeepDesertTribes", Moot="JawaTradeMoot", Empire="GalacticEmpire", Hive="GeonosianHive",
              Homestead="HomesteadLeague", Blackstar="BlackstarCompany", Wildsteam="WildsteamClan", Deepwater="DeepwaterCompact",
              Helix="AscendantHelix", FreeDroids="FreeDroidEnclaves")
+# the five peoples whose sign was painted again on 2026-12-31, for the old one showed a thing from Earth (method/seals_again.py): the seal is the drawing, and the
+# hologram and the icon of the faction come from it. The light where the metal of the sign begins and where it is whole; how much of its red over blue, and of its colour, counts as light
+# (the shaded side of the metal is as dark as the enamel, and not of its colour)
+FROM_SEAL = dict(Deepwater=(.30, .40, 1.0, 0), Wildsteam=(.36, .46, 0, 0), Junkers=(.24, .34, .5, 0), Hive=(.30, .42, 0, 0), Helix=(.10, .22, 0, -1.0), Clan=(.28, .40, .4, 0))
+REACH = .432                                                                   # how far from the middle of the seal a sign reaches
 WINDOWS = dict(Hutts=70, Junkers=26, Tusken=5, Moot=95, Empire=60, Hive=24, Homestead=40, Blackstar=14, Wildsteam=45, Deepwater=45, Helix=30, FreeDroids=16)
 FIRES, GREEN = ("Hive", "Junkers", "Moot", "Tusken", "Wildsteam"), ("Deepwater", "FreeDroids")      # where the light of a town comes from: warm paint, or cold glass
 N = 512
@@ -105,22 +113,39 @@ def lamps(k, town):
     return o, lee
 
 
+def emblem(k, n):
+    """The sign of a seal alone, n x n: (its cover, its light), both 0 to 1. The enamel under it is darker than its metal, and the rim is no part of it."""
+    lo, hi, warm, plain = FROM_SEAL[k]
+    a = read(f"{IN}/seals/{k}.webp", 512)
+    y, x = (np.mgrid[0:512, 0:512].astype(np.float32) + .5) / 512 - .5
+    l = blur(lum(a), 1.3)
+    c = blur(a[..., :3], 1.6)
+    m = smooth(l + warm * (c[..., 0] - c[..., 2]) + plain * (c.max(-1) - c.min(-1)), lo, hi) * (1 - smooth(np.hypot(x, y), REACH - .012, REACH))
+    _, part, stat, _ = cv2.connectedComponentsWithStats((m > .4).astype(np.uint8))
+    m = m * (stat[part, cv2.CC_STAT_AREA] > 260) * (part > 0)                  # scratches and dust on the enamel are no part of the sign
+    whole = cv2.morphologyEx((m > .4).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    m, l = m[36:476, 36:476], np.where(whole > 0, blur(l, 2), 0)[36:476, 36:476]
+    return cv2.resize(m, (n, n), interpolation=cv2.INTER_AREA), np.clip(cv2.resize(l, (n, n), interpolation=cv2.INTER_AREA), 0, 1)
+
+
+def icon(k):
+    """The icon of the faction from its seal, as the other icons are: greys on 128 x 128, with a black line round them. The game multiplies it with the colour of the faction."""
+    m, l = (cv2.copyMakeBorder(q, 9, 9, 9, 9, cv2.BORDER_CONSTANT) for q in emblem(k, 110))
+    hi = np.quantile(l[m > .8], .90)
+    v = np.clip(.42 + .58 * smooth(l, .45 * hi, .92 * hi), 0, 1) * smooth(m, .25, .75)
+    line = cv2.dilate(smooth(m, .3, .6), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))
+    return np.dstack([v, v, v, np.clip(blur(line, .7), 0, 1)])
+
+
 def sign(k):
     n = 256
-    if k == "Junkers":                                                         # the skull of its icon is too small to read: the sign of its seal
-        a = read(f"{IN}/seals/{k}.webp", n)
-        y, x = (np.mgrid[0:n, 0:n].astype(np.float32) + .5) / n - .5
-        r = np.hypot(x, y)
-        l = blur(lum(a), .8)
-        m = smooth(l + .6 * (a[..., 0] - a[..., 2]), .30, .52) * (1 - smooth(r, .395, .405))
-        q = m[int(n * .10):int(n * .90), int(n * .10):int(n * .90)]
-        _, part, stat, _ = cv2.connectedComponentsWithStats((q > .3).astype(np.uint8))
-        q = q * (stat[part, cv2.CC_STAT_AREA] > n * n * .004)                   # flecks of rust round the skull are no part of the sign
-        m = cv2.resize(q.astype(np.float32), (n, n), interpolation=cv2.INTER_CUBIC)
+    if k in FROM_SEAL:
+        m, l = emblem(k, n)
+        m = m * (.45 + .55 * smooth(l, .5 * np.quantile(l[m > .8], .8), np.quantile(l[m > .8], .8)))
     else:
-        a = np.asarray(Image.open(f"{HERE}/Textures/World/JawaFactions/{ICONS[k]}.png").convert("RGBA").resize((512, 512), Image.LANCZOS), np.float32)
+        a = np.asarray(Image.open(f"{ICON_DIR}/{ICONS[k]}.png").convert("RGBA").resize((512, 512), Image.LANCZOS), np.float32)
         l = blur(a[..., :3].mean(-1) * a[..., 3] / 255, 2)
-        dim, lo, hi = (.42, 90, 230) if k in ("FreeDroids", "Homestead", "Wildsteam", "Moot", "Tusken") else (.16, 120, 230)
+        dim, lo, hi = (.42, 90, 230) if k in ("FreeDroids", "Homestead", "Moot", "Tusken") else (.16, 120, 230)
         m = cv2.resize(np.clip((l - 50) / 50, 0, 1) * (dim + (1 - dim) * np.clip((l - lo) / (hi - lo), 0, 1)), (n, n), interpolation=cv2.INTER_AREA)
     return np.dstack([np.ones((n, n, 3), np.float32), np.clip(m, 0, 1)])
 
@@ -155,7 +180,10 @@ def main():
         write(f"{OUT}/Seals/{k}.png", read(f"{IN}/seals/{k}.webp", 256))
         write(f"{OUT}/Lamps/{k}.png", l)
         write(f"{OUT}/Signs/{k}.png", sign(k))
+        if k in FROM_SEAL:
+            write(f"{ICON_DIR}/{ICONS[k]}.png", icon(k))
         print(k, "chimneys", " ".join("(%.2f, %.2f)" % tuple(p) for p in lee[::max(1, len(lee) // 4)][:4]))
+    write(f"{ICON_DIR}/UtinniClan.png", icon("Clan"))                         # the player's own clan: its settlement has no town of ours, so the game lays this icon on the blank seal
     write(BLANK, blank())
 
 

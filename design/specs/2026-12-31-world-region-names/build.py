@@ -507,13 +507,26 @@ def marked_tiles(p, folder):
     return out
 
 
+def mount_tiles(land):
+    """The tiles under the great mount of the city that covers a land (<city> of looks.xml): the mount is pale, and no name can be read on it. The hub is found
+    as the game finds it (RM_WheelHub): the deepest tile of the largest patch, the lowest number of equals."""
+    import xml.etree.ElementTree as ET
+    out = set()
+    for biome in {c.get("biome") for c in ET.parse(os.path.join(os.path.dirname(os.path.dirname(LETTERS)), "WorldLooks", "looks.xml")).getroot().iter("city")}:
+        tiles = {t for t in land.ids if land.p.tiles[t].biome == biome}
+        if tiles:
+            depth = depth_of(land, parts_of(land, tiles)[0])
+            out |= land.rings(min(depth, key=lambda t: (-depth[t], t)), 2)
+    return out
+
+
 def build(planet_folder, out, p=None):
     import planet as P
     p = p or P.read_dump(planet_folder)
     land = Land(p)
     rows = read_rows(os.path.join(HERE, "regions.csv"))
     region = assign(land, rows)
-    avoid = marked_tiles(p, os.path.join(os.path.dirname(HERE), "2026-12-30-marks-and-landforms"))
+    avoid = marked_tiles(p, os.path.join(os.path.dirname(HERE), "2026-12-30-marks-and-landforms")) | mount_tiles(land)
     labels = labels_of(land, rows, region, avoid)
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "region_tiles.csv"), "w", encoding="utf-8", newline="") as fh:

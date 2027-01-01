@@ -38,7 +38,7 @@ The picture was 2914 x 1980 points. The camera has a field of view of 20 degrees
 - On the dark side, light the windows. From the whole globe, lay a glow in the colour of the town's windows behind its seal, or the seal is lost.
 - From the whole globe, let one seal stand for its neighbours of the same people, and keep each seal on its true place and wholly on the planet. (The mockup pushed the seals apart. In the game they crowded round the planet, and the user found it strange.)
 - The living effects of the world map already lay lights round each settlement (`src/RimMandrake/BiomesShell/Source/RM_WorldEffects.cs`, shape `Towns`). The lights of a new town must replace that ring or join it, or the town is lit twice.
-- The Junkers' hologram uses the present faction icon, and its small skull is hard to read. The sign on the Junkers' seal is bigger. Use the sign of the seal.
+- The Junkers' hologram uses the present faction icon, and its small skull is hard to read. The sign on the Junkers' seal is bigger. Use the sign of the seal. (Since 2026-12-31 the signs of five peoples are new, and their faction icons come from the seals: `method/seals_again.py`.)
 
 ## The pictures
 

@@ -111,6 +111,47 @@ namespace RimMandrake.Biomes
         }
     }
 
+    /// <summary>The hub of a city that covers many tiles: in its largest patch of touching tiles, the tile that lies deepest inside, counted from the edge of the
+    /// patch; of equals the lowest number. The map of the Rust Cathedral itself finds its hub by the same rule (RM_CityWorld.FindHub), so the wheel that is
+    /// painted on the planet turns round the tile on which the great mount stands. PURE.</summary>
+    public static class RM_WheelHub
+    {
+        /// <summary>depth: 0 outside the largest patch, 1 at its edge, more inside. Gives back the hub, or -1 when no tile is of the city.</summary>
+        public static int Find(int[][] near, bool[] city, out int[] depth)
+        {
+            int n = city.Length, best = 0, most = 0, patches = 0, hub = -1;
+            var patch = new int[n];
+            var row = new List<int>();
+            depth = new int[n];
+            for (int t = 0; t < n; t++)
+            {
+                if (!city[t] || patch[t] != 0) continue;
+                patches++;
+                row.Clear(); row.Add(t); patch[t] = patches;
+                for (int q = 0; q < row.Count; q++)
+                    foreach (int o in near[row[q]]) if (city[o] && patch[o] == 0) { patch[o] = patches; row.Add(o); }
+                if (row.Count > most) { most = row.Count; best = patches; }
+            }
+            if (best == 0) return -1;
+            row.Clear();
+            for (int t = 0; t < n; t++)
+            {
+                if (patch[t] != best) continue;
+                if (hub < 0) hub = t;                // a planet that is all city has no edge
+                bool edge = false;
+                foreach (int o in near[t]) edge |= patch[o] != best;
+                if (edge) { depth[t] = 1; row.Add(t); }
+            }
+            for (int q = 0; q < row.Count; q++)
+            {
+                int t = row[q];
+                if (depth[t] > depth[hub] || depth[t] == depth[hub] && t < hub) hub = t;
+                foreach (int o in near[t]) if (patch[o] == best && depth[o] == 0) { depth[o] = depth[t] + 1; row.Add(o); }
+            }
+            return hub;
+        }
+    }
+
     /// <summary>What the drawing must know of a picture before it can recolour it: its mean colour, how far its light varies, and the mean
     /// light of each cell of a sheet. Read from the small copies inside a .dds file (BC1 or BC3, rows from the bottom up). PURE.</summary>
     public static class RM_DdsStats

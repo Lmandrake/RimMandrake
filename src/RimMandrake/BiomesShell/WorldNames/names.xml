@@ -10,7 +10,7 @@
   <name text="Grey Sea" kind="sea" tier="1" height="2.0" ink="dark" room="3.0 5.5" line="0.979878,0.101914,-0.171619 0.988835,0.149012,-0.0 0.966283,0.19213,0.171417"/>
   <name text="The Chill" kind="sea" tier="2" height="0.9" ink="light" room="2.0 2.5" line="0.052806,-5e-06,0.998605 -0.013622,-0.0,0.999907 -0.07999,-1.6e-05,0.996796"/>
   <name text="Cloudthief" kind="summit" tier="3" height="0.364" ink="light" room="1.0 0.5" line="-0.062039,-0.326196,-0.943264 -0.051615,-0.359806,-0.931598 -0.041114,-0.39292,-0.918653"/>
-  <name text="Rust Cathedral" kind="land" tier="2" height="0.9" ink="light" room="4.0 2.0" line="-0.130462,0.147283,-0.980453 -0.0,0.14948,-0.988765 0.130455,0.149813,-0.98007"/>
+  <name text="Rust Cathedral" kind="land" tier="2" height="0.9" ink="light" room="3.5 4.5" line="0.032255,0.022345,-0.99923 0.162363,0.022276,-0.98648 0.289694,0.021066,-0.956887"/>
   <name text="The Scorch" kind="land" tier="2" height="0.711" ink="light" room="1.0 0.0" line="0.156768,0.345383,-0.925275 0.220765,0.30821,-0.925348 0.283722,0.269642,-0.920215"/>
   <name text="The Forge" kind="range" tier="3" height="0.712" ink="light" room="0.5 1.0" line="-0.526823,-0.318546,-0.788027 -0.464804,-0.275253,-0.841542 -0.398762,-0.229647,-0.887835"/>
   <name text="Cratercrown" kind="range" tier="2" height="0.882" ink="light" room="1.0 2.5" line="-0.742022,-0.308798,-0.595018 -0.667433,-0.311985,-0.676164 -0.584363,-0.313091,-0.748661"/>

@@ -114,6 +114,8 @@ Trembling, Darkreach, The Marches and Lampless. The Lantern Deeps is a biome und
 - **each-name-lies-on-its-land.** The middle of each name stands on a tile that carries the name, and its ends on such a tile or on one
   beside it. A name over ground that `ground.csv` reads darker than 0.46 takes light ink and one over brighter ground dark ink; a name with
   no reading takes its ink by its kind and its place. Fewer than 40 readings is a fault. Test: `t_each_name_lies_on_its_land`.
+- **no-name-lies-on-the-great-mount.** No line of a name crosses the two rings of tiles round the hub of a city of `looks.xml` (`mount_tiles`): the mount is
+  pale gold, and letters cannot be read on it. Test: `t_no_name_lies_on_the_great_mount`.
 - **letters-fit-their-land.** A capital is no taller than its tier allows (2.0, 1.4 and 0.8 tile widths), and a name at its own height has room
   for its letters on its line. The gaps of a sea's name at its own height do not pass a quarter of a letter height, those of every other name one letter height. Test: `t_letters_fit_their_land`.
 - **every-letter-is-on-the-sheet.** Each letter of each name has a whole picture on the sheet in the face of its kind, and the sheet is a
