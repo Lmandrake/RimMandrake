@@ -15,8 +15,12 @@ no companion source changes no hash. Four answers, each by name:
 (NOT A LIVE GAME: no install of that game here, or a test ledger with no RM_COMPANION_DLL_<LETTER>; nothing to guard.)
 
     companion_guard.py status [--json] [--no-fetch]   one line for each game of game_names.GAMES; the other machine's over ssh
+    companion_guard.py install GAME [--why W]         put the current companion into GAME of this machine when it is old, from
+                                                      an export of origin/main; GAME stands still, nothing is launched
     companion_guard.py facts --json                   this machine's games, raw (what `status` runs over ssh)
 
+install exit: 0 GAME holds the current companion (already, or now), 75 GAME is up (nothing written), 1 the build or the
+deploy failed, 2 could not look. Inside a claim it deploys under that claim (build.py); it takes none.
 status exit: 0 every game CURRENT, 1 any OLD or NONE, 2 otherwise any UNREAD.
 Tests: selftest_companion_guard.py.
 """
@@ -179,6 +183,86 @@ def claim_refusal(letter):
     return code, "%s: %s. %s, or pass --despite-old-companion \"<why>\"" % (word, v["line"], repair(letter))
 
 
+# --- the repair of one game -------------------------------------------------------------------------------------------
+# What the builder reads at one commit: its projects and props, the helpers of Utils and rimflow, the canonical save list,
+# and the committed DLLs it compiles against where no game has that mod (build.py _REFERENCE_DIRS; Guardian).
+EXPORT = ("src/Directory.Build.props", "src/Directory.Build.targets", "src/RimMandrake/bridgetools",
+          "src/RimMandrake/Utils", "src/RimMandrake/rimflow", "src/RimMandrake/Oracle/Assemblies",
+          "src/RimMandrake/RimDefDump/1.6/Assemblies",
+          "infrastructure/state/CANONICAL_SAVE.md")
+BUILD_S = 1800      # a build and deploy took 17 s (2026-12-31); danger: a hung compiler keeps him from his walk for ever
+
+
+def _up(letter):
+    import game_instance
+    return game_instance.running(letter)
+
+
+def _export(repo, commit, into):
+    """The builder's files of `commit`, in `into` -> None, or the cause."""
+    rc, have = _git(repo, "ls-tree", "--name-only", commit, "--", *EXPORT)
+    if rc != 0 or not have:
+        return "git ls-tree %s: exit %s %s" % (commit[:10], rc, have[-200:])  # cut-ok: one terminal line
+    tar = os.path.join(into, "export.tar")
+    rc, out = _git(repo, "archive", "--format=tar", "-o", tar, commit, "--", *have.split("\n"))
+    if rc != 0:
+        return "git archive %s: exit %s %s" % (commit[:10], rc, out[-200:])  # cut-ok: one terminal line
+    import tarfile
+    with tarfile.open(tar) as t:
+        t.extractall(into, filter="data")
+    os.remove(tar)
+    return None
+
+
+def install(game, why=None, out=print):
+    """Put the current companion into `game` of this machine when it holds another -> the exit code (module text)."""
+    import shutil
+    import tempfile
+    letter, name, repo = game_names.letter(game), game_names.show(game), _repo()
+    cause = fetch_origin(repo)
+    if cause:
+        out("NOTE: judged on this clone's own origin/main; %s" % cause)
+    v = judge(facts(letter), repo=repo, fetch=False)
+    if v["state"] == CURRENT:
+        out(v["line"])
+        return 0
+    if v["state"] == NOT_LIVE or not v.get("want"):
+        out(v["line"])
+        return 2
+    try:
+        up = _up(letter)
+    except Exception as e:  # noqa: BLE001  an unreadable process list is never "down"
+        out("%s: COULD NOT LOOK whether it is up (%s: %s); nothing written" % (name, type(e).__name__, e))
+        return 2
+    if up:
+        out("%s. %s is up, so nothing was written: stop it, then run this again" % (v["line"], name))
+        return 75
+    import scratch_clone
+    root = str(scratch_clone.scratch_root())
+    os.makedirs(root, exist_ok=True)
+    tmp = tempfile.mkdtemp(prefix="companion-", dir=root)
+    try:
+        cause = _export(repo, v["ref_commit"], tmp)
+        if cause:
+            out("%s: NOT INSTALLED: %s" % (name, cause))
+            return 2
+        cmd = [sys.executable, os.path.join(tmp, "src", "RimMandrake", "bridgetools", "build.py"), "--gm", "--apply",
+               "--instance", name] + (["--despite-hold", why] if why else [])
+        try:
+            p = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, errors="replace", timeout=BUILD_S)
+            rc, told = p.returncode, (p.stdout + p.stderr).strip()
+        except (OSError, subprocess.SubprocessError) as e:
+            rc, told = -1, "%s: %s" % (type(e).__name__, e)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    now = judge(facts(letter), repo=repo, fetch=False)
+    if rc == 0 and now["state"] == CURRENT:
+        out("%s: INSTALLED. %s" % (name, now["line"]))
+        return 0
+    out("%s: NOT INSTALLED (build.py exit %s). %s\n%s" % (name, rc, now["line"], told[-1500:]))  # cut-ok: the builder's last lines
+    return 1
+
+
 # --- the read of every game -------------------------------------------------------------------------------------------
 def local_facts():
     here = game_names.machine()
@@ -245,7 +329,12 @@ def main(argv=None):
     s.add_argument("--no-fetch", action="store_true", help="judge on this clone's origin/main as it is")
     f = sub.add_parser("facts", help="this machine's games, raw")
     f.add_argument("--json", action="store_true")
+    i = sub.add_parser("install", help="put the current companion into one game of this machine that stands still")
+    i.add_argument("game")
+    i.add_argument("--why", help="why a `pipe off game:<g>` hold does not stop this (build.py --despite-hold)")
     a = ap.parse_args(argv)
+    if a.cmd == "install":
+        return install(a.game, a.why)
     if a.cmd == "facts":
         rows = local_facts()
         print(json.dumps({"machine": game_names.machine(), "games": rows}) if a.json else

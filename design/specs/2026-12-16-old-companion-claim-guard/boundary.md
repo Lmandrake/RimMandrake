@@ -1,4 +1,4 @@
-# BOUNDARY: a game with an old JawaBench companion refuses a claim, Design Version 0.1.0
+# BOUNDARY: a game with an old JawaBench companion refuses a claim, Design Version 0.2.0
 
 Line: `RIMMANDRAKE_REFUSE_GAME_CLAIM_ON_OLD_BRIDGE_COMPANION`, written 2026-12-16.
 
@@ -45,6 +45,7 @@ sources it compiled (`companion_identity.py`, `JawaBenchSrcHash`). So the guard 
     python3 src/RimMandrake/rimflow/game_lock.py claim --any | wait ... [--despite-old-companion "<why>"]
     scene.py's open (scene_world.lock_take)
     python3 src/RimMandrake/rimflow/companion_guard.py status [--json] [--no-fetch]     the read command
+    python3 src/RimMandrake/rimflow/companion_guard.py install <Game> [--why W]          the repair of one game of this machine
     python3 src/RimMandrake/rimflow/companion_guard.py facts --json                     this machine's games, raw
 
 A new take of a game that is not CURRENT is refused: exit 4 (`EX_OLD`) for OLD and NONE, exit 2 for UNREAD (could not
@@ -60,6 +61,14 @@ game holds, the answer, and the repair for each game that is not CURRENT. It fet
 `--no-fetch`) and reads the other machine's games over ssh through that machine's own `companion_guard.py facts`
 (`game_wait._far_cmd`: `~/rm/runner` on SteveDesktop, `~/rm/bench` on Archmagi); this machine judges every game against
 its own current source. Exit 0 every game CURRENT, 1 any game OLD or NONE, 2 otherwise any game UNREAD.
+
+`install` (0.2.0, 2026-12-31) is the repair as one step, for the program that starts the user's walk: each game runs its
+own copy, and his walk map shows the next-station posts only with the current one. It fetches `origin main`, judges the
+game, and when the game is not CURRENT and stands still it exports the builder's files of that commit to a temporary
+folder on the work disk, runs that `build.py --gm --apply --instance <Game>`, judges again and removes the folder. Exit 0
+CURRENT (already or now), 75 the game is up (nothing written), 1 the build or deploy failed (its last lines are
+printed), 2 could not look. It starts and stops no game and takes no claim: inside a claim `build.py` knows the
+caller's own take, an OWNER take included.
 
 ## ACCEPTS (the only inputs this is built for)
 
@@ -99,6 +108,10 @@ its own current source. Exit 0 every game CURRENT, 1 any game OLD or NONE, 2 oth
 - **a-take-already-held-is-not-checked.** A re-entrant claim of a held game passes, whatever its companion.
 - **wait-ends-at-once-when-every-wanted-game-is-old.**
 - **scene-open-refuses-old-companion.** scene.py's `_lock` turns exit 4 into `OLD_COMPANION` with the line as repair.
+- **install-puts-the-current-companion-into-an-old-game.** From an export, never the clone; the export is gone after.
+- **install-on-a-current-game-builds-nothing.** Also while that game is up.
+- **install-leaves-a-running-game-alone.**
+- **an-install-whose-build-fails-says-so-and-cleans-up.**
 - **status-prints-one-line-for-each-game.** The other machine's games come through ssh; a far machine that
   does not answer reads UNREAD by name, never CURRENT.
 - **the-far-command-sources-steve-env-on-stevedesktop-only.** Measured 2026-12-16: with SteveDesktop's environment file

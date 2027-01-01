@@ -528,10 +528,11 @@ def bridge_holder():
         q = game_lock.query(GAME, pipe=False)
         if q["code"] == game_lock.EX_FREE:
             return None
-        if q["code"] == game_lock.EX_HELD and (q.get("mine") or game_lock.mine(GAME)[0] == game_lock.EX_FREE):
-            return None
         if q["code"] == game_lock.EX_BLIND:
             return "UNMEASURED: " + q["line"]
+        # our own take, an OWNER take too: the set-up of his walk holds the game as OWNER when it installs the companion
+        if q.get("mine") or game_lock.mine(GAME)[0] == game_lock.EX_FREE:
+            return None
         return q.get("seat") or q["line"]
     except Exception as e:
         return "UNMEASURED: %s: %s" % (type(e).__name__, e)

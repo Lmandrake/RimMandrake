@@ -230,6 +230,14 @@ def own_take_is_no_hold(B):
         got.append(real.bridge_holder())
         os.environ.pop("RM_HOST_GUARD_GEN")
         got.append(real.bridge_holder())
+        # his walk's set-up holds the game as OWNER and puts the current companion in (companion_guard.py install)
+        GL.release("a", force="the walk's take is next", path=path)
+        r = GL.claim("a", "his walk", seat="OWNER", identity=dict(DL.my_identity(), pid=sleeper.pid,
+                                                                     start=DL._proc_start(sleeper.pid)), path=path)
+        os.environ["RM_HOST_GUARD_GEN"] = str(r.get("generation"))
+        got.append(real.bridge_holder())
+        os.environ.pop("RM_HOST_GUARD_GEN")
+        got.append(real.bridge_holder())
     finally:
         sleeper.kill()
         sleeper.wait()
@@ -238,8 +246,9 @@ def own_take_is_no_hold(B):
                 os.environ.pop(k, None)
             else:
                 os.environ[k] = v
-    check(r.get("ok") and got == [None, "BENCH"], "own_take_is_no_hold",
-          "under the exported take / without it read %s, want [None, 'BENCH'] (%s)" % (got, r.get("line")))
+    check(r.get("ok") and got == [None, "BENCH", None, "OWNER"], "own_take_is_no_hold",
+          "a BENCH take then an OWNER take, each under the exported take / without it, read %s, want [None, 'BENCH', "
+          "None, 'OWNER'] (%s)" % (got, r.get("line")))
 
 
 def gm_tools_by_default(B):

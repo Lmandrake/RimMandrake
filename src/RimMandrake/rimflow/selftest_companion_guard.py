@@ -319,8 +319,74 @@ def t_a_clone_behind_origin_fetches_once_on_unknown_build_commit():
     kill(s)
 
 
+BUILD_STUB = '''import os, sys
+sys.path.insert(0, os.environ["TEST_BT"])
+import companion_identity as CI
+open(os.environ["TEST_LOG"], "a").write(" ".join(sys.argv[1:]) + "|" + os.path.abspath(__file__) + "\\n")
+if os.environ.get("TEST_BUILD_FAILS"):
+    sys.exit("BUILD FAILED: planted")
+CI.write_fixture(os.environ["RM_COMPANION_DLL_B"], os.environ["TEST_WANT"])
+'''
+
+
+def install_world(b_hash, fails=False, up=False):
+    """companion_guard.install(ArchSmall) in this process: a throwaway origin whose build.py is a stub that writes the
+    stamp it was told -> (code, its lines, the stub's calls, the DLL, the scratch folder)."""
+    from unittest import mock
+    G = guard()
+    repo = Repo()
+    repo.commit({"src/RimMandrake/bridgetools/build.py": BUILD_STUB}, "the stub builder")
+    d = os.path.join(TMP, "install%d" % (len(os.listdir(TMP)) + 1))
+    dll, log, scratch = os.path.join(d, "dll", CI.DLL_NAME), os.path.join(d, "log"), os.path.join(d, "scratch")
+    os.makedirs(scratch)
+    plant(dll, b_hash)
+    env = {"RM_COMPANION_REPO": repo.d, "RM_COMPANION_DLL_B": dll, "TEST_BT": BT, "TEST_LOG": log,
+           "TEST_WANT": repo.at("HEAD"), "RM_SCRATCH_ROOT": scratch, "TEST_BUILD_FAILS": "1" if fails else ""}
+    if b_hash == "want":
+        plant(dll, repo.at("HEAD"))
+    said = []
+    with mock.patch.dict(os.environ, env), mock.patch.object(G, "_up", lambda letter: up):
+        rc = G.install("ArchSmall", why="a test", out=said.append)
+        state = G.judge(G.facts("b"), fetch=False)["state"]
+    calls = open(log).read().splitlines() if os.path.exists(log) else []
+    return rc, "\n".join(said), calls, state, scratch, repo
+
+
+def t_install_puts_the_current_companion_into_an_old_game():
+    rc, said, calls, state, scratch, repo = install_world(OLD_HASH)
+    check(rc == 0 and state == "CURRENT", "install on an old game exits 0 and the game reads CURRENT", (rc, state, said))
+    check(len(calls) == 1 and "--apply" in calls[0] and "--instance ArchSmall" in calls[0], "build.py deploys to that game", calls)
+    check(bool(calls) and not calls[0].split("|")[1].startswith(repo.d), "it builds from an export, never in the clone", calls)
+    check(os.listdir(scratch) == [], "the export is gone afterwards", os.listdir(scratch))
+    import build            # on Guardian no game has Oracle or RimDefDump: an export without their DLLs did not compile
+    need = ["src/RimMandrake/" + folder for _e, _p, folder, dll in build._REFERENCE_DIRS if dll]
+    check(len(need) > 1 and set(need) <= set(guard().EXPORT), "the export has every committed DLL that the builder refers to", need)
+
+
+def t_install_on_a_current_game_builds_nothing():
+    rc, said, calls, state, _s, _r = install_world("want", up=True)
+    check(rc == 0 and calls == [] and "CURRENT" in said, "install on a current game builds nothing, also while it is up", (rc, said, calls))
+
+
+def t_install_leaves_a_running_game_alone():
+    rc, said, calls, state, _s, _r = install_world(OLD_HASH, up=True)
+    check(rc == 75 and calls == [] and state == "OLD" and "is up" in said,
+          "install on an old game that is up exits 75, says so and builds nothing", (rc, said, calls, state))
+
+
+def t_an_install_whose_build_fails_says_so_and_cleans_up():
+    rc, said, calls, state, scratch, _r = install_world(OLD_HASH, fails=True)
+    check(rc == 1 and "BUILD FAILED: planted" in said and state == "OLD", "a failed build exits 1 with the builder's own line",
+          (rc, said, state))
+    check(os.listdir(scratch) == [], "the export of a failed build is gone too", os.listdir(scratch))
+
+
 def main():
-    for t in (t_a_claim_of_a_game_with_an_old_companion_is_refused_with_its_repair,
+    for t in (t_install_puts_the_current_companion_into_an_old_game,
+              t_install_on_a_current_game_builds_nothing,
+              t_install_leaves_a_running_game_alone,
+              t_an_install_whose_build_fails_says_so_and_cleans_up,
+              t_a_claim_of_a_game_with_an_old_companion_is_refused_with_its_repair,
               t_a_claim_of_a_game_with_the_current_companion_is_taken,
               t_a_commit_that_changes_no_companion_source_keeps_a_game_current,
               t_a_clean_build_of_a_later_commit_reads_current,
