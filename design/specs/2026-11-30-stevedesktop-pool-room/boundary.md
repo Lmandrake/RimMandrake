@@ -33,9 +33,12 @@ promise on that file breaks as soon as the disk cannot hold the target number of
 - **the-room-is-read-on-the-pools-disk.** Free space is read on the disk that holds the pool's folder. A check tree
   still owed on another disk takes none of it.
 - **a-new-clone-counts-at-a-slim-clones-size.** Each new clone is counted at the smallest slim clone's size, the
-  largest clone and each owed check tree are taken off the margin, and a lock is not a clone. ROOM writes the ok reading;
+  reserve for one full clone and each owed check tree are taken off the margin, and a lock is not a clone. ROOM writes the ok reading;
   SHORT and a disk under the floor write none. The owed check trees are the `RM_TREECHECK_SLOTS` slot trees (2 when
   unset) less those already there; the test pins that setting, so the machine's own (1 on SteveDesktop) never decides it.
+- **a-pool-of-slim-clones-reserves-for-a-full-one.** The margin loses the largest clone or a kept check tree, whichever is larger:
+  any run may take a full clone, and each later admission then subtracts it. Measured 2027-01-01 on Guardian: ROOM for 12 runs by
+  a 2.7 GB clone at 10:20 AM, one full clone of 8.9 GB, and a refused launch at 10:42 AM under a reading that was still ROOM.
 - **a-full-clone-never-sizes-a-new-clone.** A full clone never sizes a new clone, a full clone that kept the slim
   pattern file after `git sparse-checkout disable` included: a helper that takes a parked full warm spare makes it slim
   (`detached_helper.take_clone`). With no slim clone, the store's slim checkout sizes a new clone. Measured 2026-11-30 on

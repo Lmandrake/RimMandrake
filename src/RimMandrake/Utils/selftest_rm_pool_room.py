@@ -294,6 +294,24 @@ def t_a_full_clone_never_sizes_a_new_clone():
           "only a full clone in the pool: a new clone counted at the store's slim checkout, ROOM (%s)" % rec.get("why"))
 
 
+def t_a_pool_of_slim_clones_reserves_for_a_full_one():
+    """Guardian 2027-01-01: at 10:20 AM the reading said ROOM for 12 runs, by the largest of five slim clones (2.7 GB). Then one run
+    took a full clone (8.9 GB), which pool_admit subtracts at each admission, and at 10:42 a launch was refused with the last reading
+    still ROOM. A full clone is as large as a kept check tree."""
+    base = S["base"]
+    for n in ("c0.det", "c2.det"):          # the 10 MB slim clone stays
+        os.rename(os.path.join(base, "clones", n), os.path.join(base, "away-" + n))
+    try:
+        now = shutil.disk_usage(base).free / 1e9
+        rc, rec, okf = run(base, round(now - 0.13, 4), slots=1)
+        # 130 MB over the floor: less a full clone (the 30 MB kept tree) 100 MB is about 10 slim clones, less a slim one about 12
+        check(rec.get("largest_clone_gb", 1) < 0.02 and abs(rec.get("full_clone_gb", 0) - 0.03) < 0.005 and 9 <= rec.get("more_clones", 0) <= 11,
+              "a pool of slim clones: the room that one full clone takes is reserved (%s)" % rec.get("why"))
+    finally:
+        for n in ("c0.det", "c2.det"):
+            os.rename(os.path.join(base, "away-" + n), os.path.join(base, "clones", n))
+
+
 def t_an_empty_pool_counts_by_the_stores_slim_checkout():
     """An empty pool: the store's slim checkout sizes a new clone."""
     base, shm, home_cache, free = S["base"], S["shm"], S["home_cache"], S["free"]
@@ -306,7 +324,7 @@ def t_an_empty_pool_counts_by_the_stores_slim_checkout():
           % rec.get("why"))
     new = (-(-12 * 10**6 // 4096) + 2) * 4096 / 1e9     # the slim checkout: code.txt and 2 folders, a 4 KiB block each
     free = shutil.disk_usage(base).free / 1e9
-    rc, rec, okf = run(base, round(free - 0.03 - 9.5 * new, 4))
+    rc, rec, okf = run(base, round(free - 0.03 - 0.03 - 9.5 * new, 4))      # an owed tree, and a full clone's reserve
     # pool_admit subtracts the largest clone from each admission: an empty pool admits its first clone at margin >= 0,
     # then each next one only while margin - its predecessors >= that one, so margin / new of 9.5 admits 9, not 10
     check(rec.get("more_clones") == 9 and rec.get("verdict") == "SHORT",
@@ -433,7 +451,7 @@ def main():
     try:
         for t in (t_the_media_a_slim_clone_leaves_out_are_scratch_clones, setup_pool, t_the_floor_is_the_pools_floor,
                   t_the_room_is_read_on_the_pools_disk, t_the_room_is_read_where_the_machine_puts_run_clones,
-                  t_a_new_clone_counts_at_a_slim_clones_size,
+                  t_a_new_clone_counts_at_a_slim_clones_size, t_a_pool_of_slim_clones_reserves_for_a_full_one,
                   t_only_configured_slot_trees_count_toward_the_reserve, t_admission_uses_unrounded_free_space,
                   t_kept_root_defaults_to_the_disks_treecheck_kept, t_service_reads_with_the_runner_environment_and_script,
                   t_a_full_clone_never_sizes_a_new_clone, t_an_empty_pool_counts_by_the_stores_slim_checkout,

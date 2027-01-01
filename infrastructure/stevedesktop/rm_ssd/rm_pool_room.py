@@ -9,8 +9,9 @@ scratch_clone.pool_floor_bytes reads it), the size of every pool clone and of th
 (publish.py kept_root). A kept check tree still owed takes room only when the kept trees' folder is on the pool's disk. The pool admits a new clone while
 free - largest clone - floor >= 0 (scratch_clone.pool_admit), and each one it admits takes a new clone's size, so the
 disk still holds
-    more = floor(margin / new) + 1   (0 when margin < 0),   margin = free - floor - largest - owed
-more clones (an empty pool: max(1, floor(margin / new)), as its first clone becomes the largest). `new` is the smallest slim clone in the pool (a helper's clone is slim: detached_helper.clone_full), else
+    more = floor(margin / new) + 1   (0 when margin < 0),   margin = free - floor - full - owed
+more clones (an empty pool: max(1, floor(margin / new)), as its first clone becomes the largest). `full` is the
+largest clone, or a kept check tree when that is larger: any run may ask for a full clone, and it is then the largest. `new` is the smallest slim clone in the pool (a helper's clone is slim: detached_helper.clone_full), else
 the slim checkout of the store's HEAD, counted from `git ls-tree` (each file and folder rounded up to a 4 KiB block;
 1.479 GB where a real slim clone's tree read 1.469 GB by du, 2026-11-26). The pool's other clones never size a new one:
 a parked warm spare is full, and a helper that takes it makes it slim (detached_helper.take_clone). `owed` is the machine's kept check trees not made yet (KEPT_TREES of them, each the size of the largest
@@ -210,7 +211,11 @@ def measure():
     owed = owed_n * tree
     rec.update(largest_clone_gb=round(largest / GB, 2), new_clone_gb=round(new / GB, 2),
                kept_trees_owed_gb=round(owed / GB, 2))
-    margin = free - floor_bytes - largest - owed
+    # one run that asks for a full clone (as large as a kept check tree) becomes the largest, which each admission subtracts:
+    # on 2027-01-01 that took the reading from 12 runs to a refused launch in 22 minutes
+    full = max(largest, *kept.values()) if kept and same_disk(KEPT, CLONES) else largest
+    rec["full_clone_gb"] = round(full / GB, 2)
+    margin = free - floor_bytes - full - owed
     if margin < 0:
         more = 0
     elif new <= 0:
@@ -226,10 +231,10 @@ def measure():
     rec["runs_it_holds"] = len(names) + more
     ok = rec["runs_it_holds"] >= TARGET_RUNS
     rec["verdict"] = "ROOM" if ok else "SHORT"
-    rec["why"] = ("%d clones now + %d more = %d runs %s %d: %.1f GB free, floor %.1f GB, largest clone %.2f GB, a new "
-                  "clone %.2f GB (from %s), machine check trees still owed %.1f GB"
+    rec["why"] = ("%d clones now + %d more = %d runs %s %d: %.1f GB free, floor %.1f GB, largest clone %.2f GB (%.2f "
+                  "reserved for a full one), a new clone %.2f GB (from %s), machine check trees still owed %.1f GB"
                   % (len(names), more, rec["runs_it_holds"], ">=" if ok else "<", TARGET_RUNS, rec["free_gb"],
-                     rec["floor_gb"], largest / GB, new / GB, rec["new_clone_from"], owed / GB))
+                     rec["floor_gb"], largest / GB, full / GB, new / GB, rec["new_clone_from"], owed / GB))
     return rec
 
 

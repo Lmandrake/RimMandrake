@@ -544,8 +544,12 @@ RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds 
   `~/.local/state/rm-ssd/pool_room.json` (ROOM, SHORT or COULD_NOT_LOOK: free space, floor, each clone's size, how many
   more clones the pool admits) every run, and `pool_room_ok.json` only on ROOM: 10 runs fit. It sizes a new clone by
   the smallest slim clone there, else by a slim checkout of `store.git`'s HEAD; a parked full warm spare never sizes it.
+  It keeps back the room of one full clone: the largest clone there or a kept check tree, whichever is larger.
   It reads the pool where the machine puts its run clones (`work_disk`: `~/rmbig/runs/clones`) and the kept check trees
   where `RM_TREECHECK_KEPT_ROOT` puts them (`~/rmbig/treecheck-kept`), on that disk's room. After a change to the unit file, rerun `rm_ssd/install.sh`.
+- **Closed HanSolo reviews:** each start of a HanSolo run takes their captures, builds and films off the disk
+  (`~/hansolo/harness/work_dir.py sweep --apply`, which calls `harness/over_runs.py`). To see what would go now, leave
+  `--apply` out. `over_runs.py restore RUN` brings a review's frozen build back from git.
 - **Scratch expiry:** `rm-scratch-reap.timer` runs hourly with up to five minutes of jitter. The WSL bootstrap
   installs it from the runner checkout. To reinstall with the user manager running, use
   `python3 ~/rm/runner/src/RimMandrake/Utils/ops_clocks.py install rm-scratch-reap --apply --enable`.
