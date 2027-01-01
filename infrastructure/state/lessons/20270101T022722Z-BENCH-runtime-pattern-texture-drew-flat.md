@@ -1,0 +1,3 @@
+A pattern texture made at run time (Texture2D with mip levels, SetPixels32, Apply(true, true)) on a ShaderDatabase.MetaOverlay material with map-cell uv showed in the game as one flat tone at every zoom; the cause is not known. GravshipLanding draws the red bars as geometry (AreaRects.Bars) with BaseContent.WhiteTex instead, and a self-test checks the bars without a game. Look at a pattern in a real picture before you call it a pattern: the code and the mock-up both said it was there.
+item: RIMMANDRAKE_THE_UTINNI_CRUSH_LANDS_ON_NEARLY_EVERY_MAP_AND
+home: skills/rimworld-modding/references/project-engine-facts.md
