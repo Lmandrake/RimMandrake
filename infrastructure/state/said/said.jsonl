@@ -3786,3 +3786,4 @@
 {"at": "2027-01-01T06:25:31Z", "by": "BENCH", "eid": "S20270101T060944Z-1990-b-5f9c11", "ev": "bind", "key": "S20270101T060944Z-1990", "to": ["item:RIMMANDRAKE_FIX_BEAST_SIZE_MASS_AND_SPEED_AS_THE_FIRST_SET"]}
 {"at": "2027-01-01T07:41:26Z", "eid": "S20270101T074126Z-4f2d", "ev": "said", "host": "Archmagi", "key": "S20270101T074126Z-4f2d", "session": "972001aa-4ed8-45b9-9efc-91e19ee5af4d", "source": "typed", "words": "13 squares.  And I take your other recommendations on sizes."}
 {"at": "2027-01-01T07:41:45Z", "eid": "S20270101T074145Z-cfe4", "ev": "said", "host": "Archmagi", "key": "S20270101T074145Z-cfe4", "session": "972001aa-4ed8-45b9-9efc-91e19ee5af4d", "source": "typed", "words": "Just make the size adjustments directly and push."}
+{"at": "2027-01-01T07:45:05Z", "by": "BENCH", "eid": "S20270101T074126Z-4f2d-a", "ev": "answered", "key": "S20270101T074126Z-4f2d", "why": ""}
