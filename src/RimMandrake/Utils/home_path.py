@@ -36,19 +36,22 @@ PEERS = {"archmagi": "stevedesktop-wsl", "stevedesktop": "archmagi-wsl"}     # t
 # greet wins, so nothing is refused. The second try: under load WSL now and then loses the start of a Windows program for 10 s
 # ("UtilAcceptVsock accept4 failed 110": 21 of 46 starts in one minute on Guardian, 2026-12-31, and none of 480 two minutes later).
 # budget: danger=a silent home way holds back each connection; longest=0.95 s to the greeting of the last of 30 at once
-# budget: (2026-12-31); ends no work
+# budget: (2026-12-31); ends no work: the relay starts beside it
 AGAIN_S, HEAD_START_S = 0.7, 1.5
 # The caller's -o ConnectTimeout is used when it gave one: ssh does not apply it to a ProxyUseFdpass helper.
-# budget: danger=neither way answers and the ssh hangs for ever; evidence=ssh's own TCP connect gives up after about 130 s, as before
-LIMIT_S = 130
+# budget: danger=neither way answers and the ssh hangs for ever; evidence=ssh's own TCP connect gives up after about 130 s;
+# budget: longest=13.3s (the slowest greeting seen, by the home way, 2026-12-31)
+LIMIT_S = 180
 READY_UNIT = "rm-ssh-ready.service"     # infrastructure/stevedesktop/ssh_ready/
-# budget: danger=each ssh is slow and nobody is told; evidence=the order on the item: red after more than an hour; ends no work
+# budget: danger=each ssh is slow and nobody is told; evidence=the order on the item: red after more than an hour;
+# budget: ends no work: one ticket is filed and ssh goes on
 RELAY_MAX_S = 3600
 BEGIN = "# BEGIN rm-home-path (RimMandrake src/RimMandrake/Utils/home_path.py install; remove: home_path.py remove)"
 END = "# END rm-home-path"
 SAID = re.compile(r"^rm-home-path: \S+ by (home direct|home relayed|home unread|home|relay) copy=(\w+)", re.M)
-# budget: danger=a hung check holds the whole deadman pass; evidence=two connections, one inside the other, of LIMIT_S each
-CHECK_S = 300
+# budget: danger=a hung check holds the whole deadman pass; evidence=two connections, one inside the other, of LIMIT_S each;
+# budget: longest=22s (the install's trial on a cold way, 2026-12-31)
+CHECK_S = 400
 
 
 # ------------------------------------------------------------------------------------------------ the ProxyCommand
@@ -187,8 +190,8 @@ def race(host, port, limit, ways):
 def windows_relays(host):
     """True when this machine's Windows itself reaches HOST by the relay; False when directly. Raises on no reading."""
     for _ in range(3):       # WSL can lose the start of a Windows program (AGAIN_S)
-        r = subprocess.run([TAILSCALE_EXE, "status", "--json"], capture_output=True, text=True, cwd="/",
-                           timeout=30)     # danger: a hung Windows process holds the check; longest measured 0.2 s
+        # budget: danger=a hung Windows process holds the check; longest=0.2 s (2026-12-31; a lost start ends itself in 10 s)
+        r = subprocess.run([TAILSCALE_EXE, "status", "--json"], capture_output=True, text=True, cwd="/", timeout=30)
         if r.stdout.strip():
             break
     for p in (json.loads(r.stdout).get("Peer") or {}).values():
