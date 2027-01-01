@@ -34,6 +34,55 @@ static int Main(){
  Eq("expire empty is false", RM_SilenceReasons.Expire(r,999), false);
  Console.WriteLine(bad==0?"ALL OK":"FAILED "+bad); return bad; } }
 '''
+# The REAL RM_MapComponent_SilenceCue.cs, saved and loaded against a Scribe that behaves like the game's: a value is read in
+# the LoadingVars pass only, and a local of ExposeData does not live on to PostLoadInit.
+CUE_STUBS = r'''using System; using System.Collections.Generic;
+namespace Verse {
+ public enum LoadSaveMode { Inactive, Saving, LoadingVars, ResolvingCrossRefs, PostLoadInit }
+ public enum LookMode { Value }
+ public static class Scribe { public static LoadSaveMode mode; public static Dictionary<string,object> file=new Dictionary<string,object>(); }
+ public static class Scribe_Values { public static void Look<T>(ref T v, string k, T d=default(T)) {
+   if(Scribe.mode==LoadSaveMode.Saving) Scribe.file[k]=v; else if(Scribe.mode==LoadSaveMode.LoadingVars) v=Scribe.file.ContainsKey(k)?(T)Scribe.file[k]:d; } }
+ public static class Scribe_Collections { public static void Look<T>(ref List<T> v, string k, LookMode m) {
+   if(Scribe.mode==LoadSaveMode.Saving) Scribe.file[k]=v==null?null:new List<T>(v); else if(Scribe.mode==LoadSaveMode.LoadingVars) v=Scribe.file.ContainsKey(k)&&Scribe.file[k]!=null?new List<T>((List<T>)Scribe.file[k]):null; } }
+ public class Map { public BiomeDef Biome; public MapPawns mapPawns; }
+ public class BiomeDef { public List<SoundDef> soundsAmbient; }
+ public class MapPawns { public List<Pawn> AllPawnsSpawned=new List<Pawn>(), FreeColonistsSpawned=new List<Pawn>(); }
+ public class Def { public T GetModExtension<T>() where T:class { return null; } }
+ public class Job { public object def; }
+ public class Pawn { public Def def; public Job CurJob; public IntVec3 Position; }
+ public struct IntVec3 { public static IntVec3 operator-(IntVec3 a, IntVec3 b){return a;} public int LengthHorizontalSquared{get{return 0;}} }
+ public class MapComponent { public Map map; public MapComponent(Map m){map=m;} public virtual void MapComponentTick(){} public virtual void ExposeData(){} }
+ public class SoundDef {}
+ public static class Find { public static TickManager TickManager=new TickManager(); public static Map CurrentMap; public static SoundRoot SoundRoot=new SoundRoot(); }
+ public class TickManager { public int TicksGame; }
+ public class SoundRoot { public Verse.Sound.SustainerManager sustainerManager=new Verse.Sound.SustainerManager(); }
+ public static class Ext { public static bool NullOrEmpty<T>(this List<T> l){return l==null||l.Count==0;} public static string Translate(this string s){return s;} }
+ public static class Messages { public static void Message(string s, object t, bool historical){} }
+}
+namespace Verse.Sound { public class SustainerManager { public List<Sustainer> AllSustainers=new List<Sustainer>(); }
+ public class SoundInfo { public bool IsOnCamera; } public class Sustainer { public SoundInfo info; public Verse.SoundDef def; public bool Ended; public void End(){} } }
+namespace RimWorld { public static class JobDefOf { public static object PredatorHunt=new object(); } public static class MessageTypeDefOf { public static object ThreatBig; }
+ public static class AmbientSoundManager { public static void Notify_SwitchedMap(){} } }
+namespace RimMandrake.CreatureBehaviors { public class RM_SilenceAuraExtension { public float triggerRadius; public int hushDurationTicks; }
+ public static class RM_CreatureBehaviorsSettings { public static bool silenceCueEnabled=true; } }
+'''
+CUE_PROG = r'''using System; using System.Collections.Generic; using Verse; using RimMandrake.CreatureBehaviors;
+class P { static int bad; static void Ok(string n, bool ok){ if(!ok)bad++; Console.WriteLine((ok?"ok   ":"FAIL ")+n);}
+ static RM_MapComponent_SilenceCue Load(){ var c=new RM_MapComponent_SilenceCue(new Map());
+  foreach(var m in new[]{LoadSaveMode.LoadingVars,LoadSaveMode.ResolvingCrossRefs,LoadSaveMode.PostLoadInit}){Scribe.mode=m;c.ExposeData();} Scribe.mode=LoadSaveMode.Inactive; return c; }
+ static void Save(RM_MapComponent_SilenceCue c){ Scribe.file.Clear(); Scribe.mode=LoadSaveMode.Saving; c.ExposeData(); Scribe.mode=LoadSaveMode.Inactive; }
+ static int Main(){
+  var a=new RM_MapComponent_SilenceCue(new Map()); a.AddReason(RM_MapComponent_SilenceCue.ReasonExternal, 5000); a.AddReason("sentinel", RM_SilenceReasons.Indefinite);
+  Save(a); var b=Load();
+  Ok("a timed reason is still held after a save and load", b.IsHushed);
+  b.RemoveReason(RM_MapComponent_SilenceCue.ReasonExternal);
+  Ok("only the timed reason was saved", !b.IsHushed);
+  Scribe.file.Clear(); Scribe.file["hushed"]=true; Scribe.file["hushEndTick"]=900; var old=Load();
+  Ok("a save from before the reason set stays hushed", old.IsHushed);
+  Save(new RM_MapComponent_SilenceCue(new Map())); Ok("a quiet save loads as not hushed", !Load().IsHushed);
+  Console.WriteLine(bad==0?"ALL OK":"FAILED "+bad); return bad; } }
+'''
 CSPROJ = '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>'
 
 
@@ -43,6 +92,18 @@ def run(kernel_text):
     open(os.path.join(STAGE, "P.cs"), "w", encoding="utf-8").write(PROG)
     open(os.path.join(STAGE, "T.csproj"), "w", encoding="utf-8").write(CSPROJ)
     r = run_interop_captured([DOTNET, "run"], cwd=STAGE, capture_output=True, text=True, timeout=300)
+    return r.returncode, r.stdout + r.stderr
+
+
+def run_cue():
+    stage = STAGE + "_cue"
+    os.makedirs(stage, exist_ok=True)
+    for name in ("RM_SilenceReasons.cs", "RM_MapComponent_SilenceCue.cs"):
+        shutil.copy(os.path.join(CB, name), os.path.join(stage, name))
+    open(os.path.join(stage, "Stubs.cs"), "w", encoding="utf-8").write(CUE_STUBS)
+    open(os.path.join(stage, "P.cs"), "w", encoding="utf-8").write(CUE_PROG)
+    open(os.path.join(stage, "T.csproj"), "w", encoding="utf-8").write(CSPROJ)
+    r = run_interop_captured([DOTNET, "run"], cwd=stage, capture_output=True, text=True, timeout=300)
     return r.returncode, r.stdout + r.stderr
 
 
@@ -62,6 +123,10 @@ def main():
     hit = rc != 0 and "FAIL" in out
     print(("ok   " if hit else "FAIL ") + "planted defect (Remove restores while another reason is held) is caught")
     bad += not hit
+    rc, out = run_cue()
+    ok = rc == 0 and "ALL OK" in out
+    print(("ok   " if ok else "FAIL ") + "real SilenceCue: the hush survives a save and load" + ("" if ok else " | " + out[-600:]))
+    bad += not ok
     fw = open(FW, encoding="utf-8").read()
     cue = open(os.path.join(CB, "RM_MapComponent_SilenceCue.cs"), encoding="utf-8").read()
     checks = [
@@ -73,7 +138,7 @@ def main():
     for label, good in checks:
         print(("ok   " if good else "FAIL ") + label)
         bad += not good
-    print(f"silence reasons selftest: {6 - bad}/6 ok")
+    print(f"silence reasons selftest: {7 - bad}/7 ok")
     return 1 if bad else 0
 
 

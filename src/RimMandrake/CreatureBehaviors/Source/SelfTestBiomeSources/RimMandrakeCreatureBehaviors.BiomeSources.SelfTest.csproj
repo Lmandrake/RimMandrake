@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Offline test of RM_MapComponent_BiomeSound.cs, the PRODUCTION file, against the game types of Stubs.cs: who may call, and
+    from which cell a voice of the ground or an unseen voice comes.
+    Run: python3 src/RimMandrake/CreatureBehaviors/selftest_biome_sound.py
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>RimMandrakeCreatureBehaviors.BiomeSources.SelfTest</AssemblyName>
+    <RootNamespace>RimMandrake.CreatureBehaviors.BiomeSourcesSelfTest</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Sound\RM_MapComponent_BiomeSound.cs" />
+    <Compile Include="..\Sound\RM_BiomeSoundExtension.cs" />
+    <Compile Include="..\Sound\RM_VoiceExtension.cs" />
+    <Compile Include="..\Sound\RM_BiomeSoundKernel.cs" />
+    <Compile Include="Stubs.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+
+</Project>

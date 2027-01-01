@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Offline test of RM_CompTentacleLimb.cs, the PRODUCTION file, against the game types of Stubs.cs: which way of leaving
+    is heard as the limb going back under the pool.
+    Run: python3 src/RimMandrake/FeverWood/selftest_limb_sound.py
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>RimMandrakeFeverWood.LimbSound.SelfTest</AssemblyName>
+    <RootNamespace>RimMandrake.FeverWood.LimbSoundSelfTest</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\RM_CompTentacleLimb.cs" />
+    <Compile Include="..\RM_CompProperties_TentacleLimb.cs" />
+    <Compile Include="..\RM_TentacleRole.cs" />
+    <Compile Include="..\Kernel\RM_PoolKernel.cs" />
+    <Compile Include="Stubs.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+
+</Project>

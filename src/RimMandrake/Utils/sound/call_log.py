@@ -53,9 +53,10 @@ def said(x):
 
 
 def acoustics(biome_def):
-    a = next(e for e in ET.parse(biome_def).getroot().iter("acoustics"))
+    # what the def leaves out is what RM_BiomeAcoustics has in the game; the whole element may be left out
+    a = next(ET.parse(biome_def).getroot().iter("acoustics"), ET.Element("acoustics"))
     get = lambda name, default: float(a.findtext(name) or default)
-    return {"echoSeconds": get("echoSeconds", 0.3), "echoDecay": get("echoDecay", 0.4), "ringSeconds": get("ringSeconds", 2), "ringBright": get("ringBright", 0.5)}
+    return {"echoSeconds": get("echoSeconds", 0.3), "echoDecay": get("echoDecay", 0.4), "ringSeconds": get("ringSeconds", 2.5), "ringBright": get("ringBright", 0.4)}
 
 
 def loop_defs(folders):

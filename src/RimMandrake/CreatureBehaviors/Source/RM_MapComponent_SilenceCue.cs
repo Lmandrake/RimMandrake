@@ -214,7 +214,8 @@ namespace RimMandrake.CreatureBehaviors
 			}
 			Scribe_Collections.Look(ref keys, "reasonKeys", LookMode.Value);
 			Scribe_Collections.Look(ref ends, "reasonEnds", LookMode.Value);
-			if (Scribe.mode == LoadSaveMode.PostLoadInit)
+			// In the loading pass itself: keys and ends are locals, and are null again in any later pass.
+			if (Scribe.mode == LoadSaveMode.LoadingVars)
 			{
 				reasons.Clear();
 				if (keys != null && ends != null)

@@ -191,7 +191,10 @@ namespace RimMandrake.CreatureBehaviors
             }
         }
 
-        private static bool MayCall(Pawn p) => p != null && p.Spawned && !p.Dead && !p.Downed && p.Awake() && !p.IsPsychologicallyInvisible() && !p.Position.Fogged(p.Map);
+        private static bool MayCall(Pawn p) => p != null && p.Spawned && !p.Dead && !p.Downed && p.Awake() && (!p.IsPsychologicallyInvisible() || CallsFromUnderSand(p)) && !p.Position.Fogged(p.Map);
+
+        // Going under the sand makes a swimmer invisible; a voice that carries from there is not silenced by that.
+        private static bool CallsFromUnderSand(Pawn p) => RM_VoiceExtension.Of(p.def).fromUnderSand && p.TryGetComp<RM_CompSandSwim>()?.Submerged == true;
 
         private Pawn ChooseCaller(Kind k, Pawn not)
         {
@@ -397,6 +400,8 @@ namespace RimMandrake.CreatureBehaviors
                     g.wait -= dt * g.nearness / Mathf.Max(0.5f, g.voice.meanSeconds);
                     if (g.wait > 0f) continue;
                     g.wait = 0.4f + 1.2f * (float)random.NextDouble();
+                    // heard everywhere: it has no ground of its own that a look at the ground could have found
+                    if (g.voice.Everywhere && !SomewhereNear(g.voice.reach, out g.cell)) continue;
                     SoundInfo at = SoundInfo.InMap(new TargetInfo(g.cell, map));
                     at.volumeFactor = g.voice.volume * (g.voice.wind ? RM_CreatureBehaviorsSettings.biomeWindVolume : RM_CreatureBehaviorsSettings.biomeLiquidsVolume);
                     Start(g.voice.sound, at, 1f, g.voice.wind ? "wind" : "liquid", map.terrainGrid.TerrainAt(g.cell).defName, out _);
@@ -417,6 +422,20 @@ namespace RimMandrake.CreatureBehaviors
         {
             if (g.loop != null && !g.loop.Ended) g.loop.End();
             g.loop = null;
+        }
+
+        private bool SomewhereNear(float reach, out IntVec3 cell)
+        {
+            IntVec3 c = Find.CameraDriver.MapPosition;
+            for (int i = 0; i < 12; i++)
+            {
+                double a = random.NextDouble() * Math.PI * 2;
+                float d = reach * (float)random.NextDouble();
+                cell = c + new IntVec3((int)(Math.Cos(a) * d), 0, (int)(Math.Sin(a) * d));
+                if (cell.InBounds(map)) return true;
+            }
+            cell = IntVec3.Invalid;
+            return false;
         }
 
         // ---- the unseen ----
@@ -447,7 +466,7 @@ namespace RimMandrake.CreatureBehaviors
                 double a = random.NextDouble() * Math.PI * 2;
                 float d = Mathf.Lerp(outside.min, outside.max, (float)random.NextDouble());
                 cell = r.CenterCell + new IntVec3((int)(Math.Cos(a) * (d + r.Width * 0.5f)), 0, (int)(Math.Sin(a) * (d + r.Height * 0.5f)));
-                if (cell.InBounds(map)) return true;
+                if (cell.InBounds(map) && !r.Contains(cell)) return true;      // zoomed out, that far can still be in the picture
             }
             cell = IntVec3.Invalid;
             return false;

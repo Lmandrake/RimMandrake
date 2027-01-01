@@ -3,7 +3,8 @@
 
     python3 src/RimMandrake/CreatureBehaviors/selftest_biome_sound.py
 
-Two halves. The rule: Source/Sound/RM_BiomeSoundKernel.cs is compiled whole and run with no game (Source/SelfTestBiomeSound).
+Three parts. The rule: Source/Sound/RM_BiomeSoundKernel.cs is compiled whole and run with no game (Source/SelfTestBiomeSound). The sources:
+RM_MapComponent_BiomeSound.cs is compiled whole against stand-ins of the game's types (Source/SelfTestBiomeSources).
 The data: each BiomeDef that carries RM_BiomeSoundExtension names sounds that exist, and has no wind loop of the base game
 left beside its own. What needs a map is proven live: prove_biome_sound_live.py. Exit 0 all pass; 1 a fault; 2 no dotnet here. Page: design/specs/2026-12-31-sources-and-acoustics/boundary.md.
 """
@@ -22,6 +23,8 @@ SRC = os.path.dirname(os.path.dirname(HERE))
 NAME = "RimMandrakeCreatureBehaviors.BiomeSound.SelfTest"
 PROJECT = os.path.join(HERE, "Source", "SelfTestBiomeSound")
 KERNEL = os.path.join(HERE, "Source", "Sound", "RM_BiomeSoundKernel.cs")
+SOURCES_NAME = "RimMandrakeCreatureBehaviors.BiomeSources.SelfTest"
+SOURCES = os.path.join(HERE, "Source", "SelfTestBiomeSources")
 EXT = "RimMandrake.CreatureBehaviors.RM_BiomeSoundExtension"
 VOICE = "RimMandrake.CreatureBehaviors.RM_VoiceExtension"
 SOUND_TAGS = ("sound", "call", "alarm", "answer")
@@ -94,42 +97,69 @@ class NoDotnet(Exception):
     pass
 
 
-@lru_cache(maxsize=1)
-def rule():
-    """{case of the rule: passed}, from one build and one run of the kernel"""
+def compiled(project, name, sources, what):
+    """{case: passed}, from one build and one run of Source/<project> over these production files of Source/Sound"""
     dotnet = shutil.which("dotnet") or os.path.expanduser("~/.dotnet/dotnet")
     if not os.path.isfile(dotnet):
-        raise NoDotnet("no dotnet on this machine, so the rule itself was not run")
-    if not os.path.isfile(KERNEL):
-        raise AssertionError("%s does not exist" % KERNEL)
+        raise NoDotnet("no dotnet on this machine, so %s was not run" % what)
+    for path in sources:
+        if not os.path.isfile(path):
+            raise AssertionError("%s does not exist" % path)
     # WSL has no ICU package, and its runtime can be newer than the net8.0 of the project
     env = dict(os.environ, DOTNET_SYSTEM_GLOBALIZATION_INVARIANT="1", DOTNET_ROLL_FORWARD="Major")
     with tempfile.TemporaryDirectory() as tmp:
-        work = os.path.join(tmp, "SelfTestBiomeSound")
-        shutil.copytree(PROJECT, work, ignore=shutil.ignore_patterns("bin", "obj"))
+        work = os.path.join(tmp, os.path.basename(project))
+        shutil.copytree(project, work, ignore=shutil.ignore_patterns("bin", "obj"))
         os.mkdir(os.path.join(tmp, "Sound"))
-        shutil.copy(KERNEL, os.path.join(tmp, "Sound"))
+        for path in sources:
+            shutil.copy(path, os.path.join(tmp, "Sound"))
         out = os.path.join(tmp, "out")
-        b = subprocess.run([dotnet, "build", os.path.join(work, NAME + ".csproj"), "-o", out, "--nologo", "-v", "quiet",
+        b = subprocess.run([dotnet, "build", os.path.join(work, name + ".csproj"), "-o", out, "--nologo", "-v", "quiet",
                             "-nodeReuse:false", "--disable-build-servers"], capture_output=True, text=True, env=env)
         if b.returncode:
-            raise AssertionError("the rule does not compile\n" + b.stdout + b.stderr)
-        r = subprocess.run([dotnet, os.path.join(out, NAME + ".dll")], capture_output=True, text=True, env=env)
+            raise AssertionError("%s does not compile\n" % what + b.stdout + b.stderr)
+        r = subprocess.run([dotnet, os.path.join(out, name + ".dll")], capture_output=True, text=True, env=env)
         said = {}
         for line in r.stdout.splitlines():
             if line.startswith(("PASS ", "FAIL ")):
                 said[line[5:].split(": ")[0]] = line.startswith("PASS")
-        assert r.returncode in (0, 1) and said, "the rule did not run: " + r.stdout + r.stderr
+        assert r.returncode in (0, 1) and said, "%s did not run: " % what + r.stdout + r.stderr
         return said
 
 
-def holds(*begin):
+@lru_cache(maxsize=1)
+def rule():
+    """{case of the rule: passed}, of the kernel"""
+    return compiled(PROJECT, NAME, [KERNEL], "the rule")
+
+
+@lru_cache(maxsize=1)
+def sources():
+    """{case of the sources: passed}, of the map component"""
+    files = [os.path.join(os.path.dirname(KERNEL), f) for f in
+             ("RM_MapComponent_BiomeSound.cs", "RM_BiomeSoundExtension.cs", "RM_VoiceExtension.cs", "RM_BiomeSoundKernel.cs")]
+    return compiled(SOURCES, SOURCES_NAME, files, "the map component")
+
+
+def holds(*begin, of=rule):
     """each case of the rule whose name begins so has passed, and there is one for each beginning"""
-    said = rule()
+    said = of()
     for b in begin:
         hit = {n: ok for n, ok in said.items() if n.startswith(b)}
         assert hit, "the rule has no case `%s`" % b
         assert all(hit.values()), "FAILED: " + "; ".join(n for n, ok in hit.items() if not ok)
+
+
+def t_a_swimmer_that_calls_under_the_sand_is_heard_there():
+    holds("a beast that calls from under the sand", "any other beast under the sand", "a beast on top of the sand", of=sources)
+
+
+def t_a_ground_voice_has_a_place_near_the_camera():
+    holds("a ground voice that is heard everywhere", of=sources)
+
+
+def t_an_unseen_voice_is_never_in_the_picture():
+    holds("an unseen voice comes from outside", of=sources)
 
 
 def t_near_is_plain():
@@ -165,7 +195,9 @@ def t_every_case_of_the_rule_passes():
 def main():
     bad = blind = 0
     for test in (t_the_data_of_a_biome_is_whole, t_near_is_plain, t_far_takes_the_form_of_the_biome, t_a_beast_calls_in_its_hours,
-                 t_the_near_ones_call_more, t_a_crowd_is_bearable, t_liquid_follows_nearness, t_every_case_of_the_rule_passes):
+                 t_the_near_ones_call_more, t_a_crowd_is_bearable, t_liquid_follows_nearness, t_every_case_of_the_rule_passes,
+                 t_a_swimmer_that_calls_under_the_sand_is_heard_there, t_a_ground_voice_has_a_place_near_the_camera,
+                 t_an_unseen_voice_is_never_in_the_picture):
         try:
             test()
             print("PASS " + test.__name__)

@@ -31,16 +31,33 @@ def params_of(signature):
     return b[i]
 
 
-def full_name(row):
-    return "%s.%s" % (row.TypeNamespace, row.TypeName)
+def full_name(row, outer_of):
+    """Namespace.Name; a nested type by the chain of the types around it, Namespace.Outer/Inner."""
+    outer = outer_of(row)
+    if outer is None:
+        return "%s.%s" % (row.TypeNamespace, row.TypeName)
+    return "%s/%s" % (full_name(outer, outer_of), row.TypeName)
+
+
+def ref_outer(row):
+    """The type around a referenced type (its scope is then a type too); None for a type that is not nested."""
+    scope = getattr(getattr(row, "ResolutionScope", None), "row", None)
+    return scope if hasattr(scope, "TypeName") else None
 
 
 def engine_members(path):
-    """({type: {(name, parameters)}}, {type: its base type}) of the engine; nested types by their bare name."""
+    """({type: {(name, parameters)}}, {type: its base type}) of the engine; nested types as full_name gives them."""
     import dnfile
-    members, bases = {}, {}
-    for t in dnfile.dnPE(path).net.mdtables.TypeDef.rows:
-        name = full_name(t)
+    tables = dnfile.dnPE(path).net.mdtables
+    types, members, bases = tables.TypeDef.rows, {}, {}
+    nested = {id(types[r.NestedClass.row_index - 1]): types[r.EnclosingClass.row_index - 1]
+              for r in (tables.NestedClass.rows if tables.NestedClass else [])}
+
+    def outer_of(row):
+        return nested.get(id(row)) or ref_outer(row)
+
+    for t in types:
+        name = full_name(t, outer_of)
         have = members.setdefault(name, set())
         for m in t.MethodList or []:
             have.add((str(m.row.Name), params_of(m.row.Signature.value)))
@@ -48,7 +65,7 @@ def engine_members(path):
             have.add((str(f.row.Name), None))
         base = t.Extends.row if t.Extends else None
         if base is not None and hasattr(base, "TypeName"):
-            bases[name] = full_name(base)
+            bases[name] = full_name(base, outer_of)
     return members, bases
 
 
@@ -58,12 +75,15 @@ def missing(dll, members, bases):
     tables, out = dnfile.dnPE(dll).net.mdtables, set()
     for r in (tables.MemberRef.rows if tables.MemberRef else []):
         owner = r.Class.row if r.Class else None
-        if owner is None or not str(getattr(owner, "TypeNamespace", "")).startswith("UnityEngine"):
+        outermost = owner
+        while ref_outer(outermost) is not None:      # a nested type has no namespace and no assembly of its own
+            outermost = ref_outer(outermost)
+        if outermost is None or not str(getattr(outermost, "TypeNamespace", "")).startswith("UnityEngine"):
             continue
-        scope = getattr(owner.ResolutionScope, "row", None)
+        scope = getattr(outermost.ResolutionScope, "row", None)
         if not str(getattr(scope, "Name", "")).startswith("Unity"):
             continue
-        name, want = full_name(owner), (str(r.Name), params_of(r.Signature.value))
+        name, want = full_name(owner, ref_outer), (str(r.Name), params_of(r.Signature.value))
         at, found = name, False
         while at in members and not found:
             found = want in members[at]

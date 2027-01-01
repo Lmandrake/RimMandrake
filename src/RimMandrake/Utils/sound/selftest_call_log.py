@@ -4,6 +4,7 @@ back as it is, so no game and no Windows is needed."""
 import contextlib
 import io
 import json
+import re
 import sys
 import tempfile
 import wave
@@ -104,6 +105,18 @@ def t_a_moving_loop_sounds_only_while_it_moves(tmp):
     assert level(out, 0, 0.69) == 0 and level(out, 1.2, 3) > 0.05 and level(out, 3.6, 6) == 0 and len(said) == 1
     twice = call_log.moving(track + [dict(x, t=x["t"] + 4) for x in track], 0, 10)
     assert len(twice) == 2, sorted(twice)
+
+
+def t_a_biome_that_writes_less_has_the_acoustics_of_the_game(tmp):
+    """what a BiomeDef leaves out is what RM_BiomeAcoustics has in the game"""
+    code = (HERE.parents[1] / "CreatureBehaviors/Source/Sound/RM_BiomeSoundExtension.cs").read_text(encoding="utf-8")
+    game = {n: float(re.search(r"\b%s = ([0-9.]+)f" % n, code).group(1)) for n in ("echoSeconds", "echoDecay", "ringSeconds", "ringBright")}
+    f = tmp / "b.xml"
+    for inside in ("", "<modExtensions><li><acoustics><farDistance>50</farDistance></acoustics></li></modExtensions>"):
+        f.write_text("<Defs><BiomeDef><defName>B</defName>%s</BiomeDef></Defs>" % inside)
+        assert call_log.acoustics(f) == game, (call_log.acoustics(f), game)
+    f.write_text("<Defs><BiomeDef><acoustics><ringSeconds>4</ringSeconds></acoustics></BiomeDef></Defs>")
+    assert call_log.acoustics(f) == dict(game, ringSeconds=4.0)
 
 
 def t_the_fullest_stretch(tmp):

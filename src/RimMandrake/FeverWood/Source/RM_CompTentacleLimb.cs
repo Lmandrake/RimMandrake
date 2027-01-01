@@ -37,6 +37,7 @@ namespace RimMandrake.FeverWood
         private int ticksUntilAction; // shared role timer: lash strikes, snare grips, porter deposit
         private bool porterDeposited;
         private bool sentinelRegistered;
+        private bool severed; // transient: set in the same call that destroys the limb
         private int spawnTick = -1; // DESIGN_PASS FV-1: the linger clock starts when the limb rises
 
         public RM_CompProperties_TentacleLimb Props => (RM_CompProperties_TentacleLimb)props;
@@ -97,7 +98,7 @@ namespace RimMandrake.FeverWood
                 sentinelRegistered = false;
             }
             // every way that a limb goes back under is heard; one that is cut through falls on the bank instead
-            if (mode == DestroyMode.Vanish && Current.ProgramState == ProgramState.Playing && Find.CurrentMap == map)
+            if (!severed && mode == DestroyMode.Vanish && Current.ProgramState == ProgramState.Playing && Find.CurrentMap == map)
             {
                 DefDatabase<SoundDef>.GetNamedSilentFail("RM_FeverWood_PoolUnder")?.PlayOneShot(new TargetInfo(parent.Position, map));
             }
@@ -339,6 +340,7 @@ namespace RimMandrake.FeverWood
 
             if (!parent.Destroyed)
             {
+                severed = true;
                 parent.Destroy(DestroyMode.Vanish);
             }
         }
