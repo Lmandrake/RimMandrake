@@ -20,14 +20,15 @@ namespace RimMandrake.Utinni.Antiquities
 
         public static AntiquitySitesDef Current => DefDatabase<AntiquitySitesDef>.GetNamed("RUT_AntiquitySites");
 
-        public SupplyRules Rules()
+        /// <param name="add">False: the place keeps what its own maker laid, and gets nothing more.</param>
+        public SupplyRules Rules(bool add = true)
         {
             return new SupplyRules
             {
                 world = AntiquitiesSettings.worldPieces,
-                ruinMin = ruinPieces.min, ruinMax = ruinPieces.max,
-                vaultMin = vaultPieces.min, vaultMax = vaultPieces.max,
-                vaultsInWorld = vaultsInWorld, tradeMax = tradePiecesMax,
+                ruinMin = add ? ruinPieces.min : 0, ruinMax = add ? ruinPieces.max : 0,
+                vaultMin = add ? vaultPieces.min : 0, vaultMax = add ? vaultPieces.max : 0,
+                vaultsInWorld = AntiquitiesSettings.vaultsHoldPieces ? vaultsInWorld : 0, tradeMax = tradePiecesMax,
             };
         }
 

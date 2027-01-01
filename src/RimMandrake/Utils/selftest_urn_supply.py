@@ -103,9 +103,21 @@ def worlds(supply, n=200):
     return bad
 
 
+def traders(supply):
+    """A trader may hold a piece until the clan has bought `tradePiecesMax`, and never when only the unopened vaults' share is left."""
+    world, vaults, least, most = int(supply.rules.split()[1]), int(supply.rules.split()[6]), int(supply.rules.split()[4]), int(supply.rules.split()[7])
+    got = supply.play(["world 1", "trader"] + ["came 1", "trader"] * most)[0::2]
+    bad = [] if got == [1] * most + [0] else ["a trader's answers after 0 to %d bought pieces are %r" % (most, got)]
+    free = world - vaults * least
+    got = supply.play(["world 1"] + ["came 0"] * (free - 1) + ["trader", "came 0", "trader"])
+    if (got[free - 1], got[-1]) != (1, 0):
+        bad.append("with one free piece a trader answers %d, and with none %d" % (got[free - 1], got[-1]))
+    return bad
+
+
 def main():
     supply = Supply()
-    bad = worlds(supply)
+    bad = worlds(supply) + traders(supply)
     sys.path.insert(0, os.path.join(MOD, "tools"))
     import urn_pace
     bad += urn_pace.check(supply)

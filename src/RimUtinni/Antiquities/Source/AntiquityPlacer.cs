@@ -31,17 +31,25 @@ namespace RimMandrake.Utinni.Antiquities
             List<CompAntiquity> uncounted = Pieces(map).Where(c => !c.counted && !c.fromTrade).ToList();
             SiteKind kind = def.Read(map, out List<List<IntVec3>> rooms);
             bool on = kind == SiteKind.Vault ? AntiquitiesSettings.vaultsHoldPieces : AntiquitiesSettings.ruinsHoldPieces;
-            if (kind == SiteKind.None || !on)
+            string key = KeyOf(map, kind);
+            bool first = !supply.Knows(key);
+            // off means that the game adds none to a new place; a place that the crew knows keeps what they left there
+            bool add = on || !first;
+            if (kind == SiteKind.None || (!add && uncounted.Count == 0))
             {
                 foreach (CompAntiquity c in uncounted) { c.counted = true; supply.Came(false); }
                 return;
             }
-            string key = KeyOf(map, kind);
-            bool first = !supply.Knows(key);
+            if (!first)
+            {
+                // the place's own maker lays its pieces again on each new map, and the clan has had them
+                foreach (CompAntiquity c in uncounted) c.parent.Destroy();
+                uncounted.Clear();
+            }
             int lying = first ? uncounted.Count : Pieces(map).Count(c => !c.catalogued);
             foreach (CompAntiquity c in uncounted) c.counted = true;
             int seed = Gen.HashCombineInt(Find.World.info.Seed, map.Tile.tileId);
-            int lay = supply.Arrive(def.Rules(), key, kind, lying, () => Rand.ValueSeeded(Gen.HashCombineInt(seed, 0x0A10)));
+            int lay = supply.Arrive(def.Rules(add), key, kind, lying, () => Rand.ValueSeeded(Gen.HashCombineInt(seed, 0x0A10)));
             string[] before = first ? null : ledger.scenes.TryGetValue(key, out string s) ? s.Split(';') : new[] { "0" };
             int want = first ? lay : int.Parse(before[0]);
             // The game makes the same map of a tile each time, so the same seed builds the same shelves and graves on each visit.
@@ -51,7 +59,7 @@ namespace RimMandrake.Utinni.Antiquities
                 var scene = new Scene(map, rooms);
                 int laid = 0;
                 while (laid < want && scene.Lay(def.RandomPiece(kind))) laid++;
-                scene.Shards(def);
+                if (add) scene.Shards(def);
                 if (first)
                 {
                     supply.NotLaid(kind, lay - laid);
