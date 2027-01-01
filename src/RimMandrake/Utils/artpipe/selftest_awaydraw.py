@@ -374,6 +374,29 @@ def t_the_index_keeps_no_row_of_a_deleted_session():
         eq(ids(q.away_home), (both, both), "also when a unit names the sign-in folder as the index")
 
 
+def t_the_index_gives_the_room_of_old_rows_back_to_the_disk():
+    # Codex's index is auto_vacuum=incremental and nothing runs the vacuum: 4.0 GB on Guardian held 3.9 GB of free pages (2027-01-01).
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        index, home = root / "sqlite", root / "home"
+        index.mkdir()
+        home.mkdir()
+        f = index / "thread_history_1.sqlite"
+        with contextlib.closing(sqlite3.connect(f, isolation_level=None)) as db:     # stays open: a drawing holds the index
+            db.execute("pragma auto_vacuum=incremental")
+            db.execute("pragma journal_mode=wal")
+            db.execute("create table thread_items (thread_id text, words blob)")
+            for _ in range(64):
+                db.execute("insert into thread_items values ('no-codex-id', zeroblob(262144))")
+            db.execute("delete from thread_items")                                   # free pages that an earlier prune left
+            db.execute("pragma wal_checkpoint(truncate)")
+            full = f.stat().st_size
+            awaydraw.prune_index(index, time.time() - awaydraw.KEEP_S, home)
+            db.execute("pragma wal_checkpoint(passive)")
+            eq((db.execute("pragma freelist_count").fetchone()[0], f.stat().st_size < full // 10), (0, True),
+               "free pages and a smaller file (%d -> %d bytes)" % (full, f.stat().st_size))
+
+
 def t_the_unit_draws_on_the_work_disk_and_comes_back():
     unit = (HERE.parent / "systemd/stevedesktop/rm-art-away.service").read_text()
     for want in ("Restart=always", "WantedBy=default.target", "KillMode=mixed", "--work-dir /home/mandrake/rmbig/",
@@ -447,7 +470,8 @@ def main() -> int:
              t_a_dropped_drawing_goes_back_to_pending, t_a_lost_caller_ends_its_drawing,
              t_a_machine_that_does_not_answer_holds_nothing, t_a_picture_drawn_away_arrives_like_one_drawn_here,
              t_a_slow_machine_away_does_not_slow_this_one, t_a_stop_finishes_the_running_drawing, t_no_signin_offers_nothing, t_old_codex_files_do_not_fill_the_work_disk,
-             t_the_index_keeps_no_row_of_a_deleted_session, t_the_thread_index_is_there_before_a_drawing, t_the_unit_draws_on_the_work_disk_and_comes_back]
+             t_the_index_keeps_no_row_of_a_deleted_session,
+             t_the_index_gives_the_room_of_old_rows_back_to_the_disk, t_the_thread_index_is_there_before_a_drawing, t_the_unit_draws_on_the_work_disk_and_comes_back]
     tests = [t for t in tests if not sys.argv[1:] or t.__name__ in sys.argv[1:]]
 
     def one(t):

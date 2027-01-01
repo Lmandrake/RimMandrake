@@ -36,6 +36,7 @@ import image_skills  # noqa: E402
 PORT = 47631
 MAX_OFFER = 32          # the daemon's thread pool has room for this many; the service refuses to offer more
 KEEP_S = 6 * 3600        # danger: 250 pictures an hour of 1.5 MB fill the fast disk, where every test of Guardian runs, in 5 days
+VACUUM_PAGES = 10000     # 40 MB of 4 KB pages in one write, so that a drawing waits for no long one
 READY_S = 60            # danger: a hung ssh stops the daemon's claims, which wait on this answer; a measured one takes 0.3 s
 ALIVE = ("-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=8")
 
@@ -155,6 +156,15 @@ def prune(folder: Path, older_than: float) -> None:
                     os.rmdir(at)
 
 
+def give_back(db: sqlite3.Connection) -> None:
+    """Return the free pages of an incremental-vacuum index to the disk; Codex never does. Danger: 3.9 GB of the 4.0 GB of
+    Guardian's thread history were free pages (2027-01-01), on the disk where every test runs. A few pages in each write."""
+    if db.execute("pragma auto_vacuum").fetchone()[0] != 2:
+        return
+    for _ in range(0, db.execute("pragma freelist_count").fetchone()[0], VACUUM_PAGES):
+        db.executescript("pragma incremental_vacuum(%d);" % VACUUM_PAGES)
+
+
 def prune_index(folder: Path, older_than: float, home: Path) -> int:
     """Delete the rows of the sessions begun before `older_than` from the thread index in `folder`, one session at a time, so
     that a drawing waits for no long write. Their files are gone (`prune`). `home` is the sign-in folder: its index is the
@@ -174,6 +184,7 @@ def prune_index(folder: Path, older_than: float, home: Path) -> int:
                 for (i,) in db.execute('select distinct %s from "%s" where %s < ? and %s glob ?' % (col, t, col, col),
                                        (ms[:8] + "-" + ms[8:], "????????-????-7*")).fetchall():
                     gone += db.execute('delete from "%s" where %s = ?' % (t, col), (i,)).rowcount
+            give_back(db)
     return gone
 
 
