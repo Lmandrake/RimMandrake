@@ -1,0 +1,1 @@
+DebugSettings.fastEcology makes each game tick count 2000, so a live proof that turns it on (as a harmless test setting, or for plants) jumps the clock by days and every timed thing ends at once: pick unlimitedPower as the setting to turn in a test.

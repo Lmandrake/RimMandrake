@@ -1,0 +1,1 @@
+The five RealLock tests of HanSolo's harness/selftest_walk.py are red on Guardian on an unchanged harness too, because they claim ArchSmall, which is a game of Archmagi: run them on Archmagi, or compare with the base before you blame your change.
