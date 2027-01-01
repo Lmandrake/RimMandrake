@@ -5,7 +5,9 @@ Design Version 0.1.0.
 Code: `src/RimMandrake/Utils/painted_planet.py` (builds the mod from main, puts it into a game and a list), `src/RimMandrake/Utils/short_hash.py`
 (the numbers of a save back to names), `src/RimMandrake/PaintedPlanet/Source/PaintedPlanet.cs` (puts the planet into a debug game),
 `src/RimMandrake/PaintedPlanet/Source/PlanetFile.cs` (reads the planet), `src/RimMandrake/PaintedPlanet/prove_painted_planet_live.py` (the live proof).
-The step in HanSolo: `harness/painted_planet.sh`, called by `harness/huge_things.sh` at each deploy of each run, and by the start of a walk.
+The step in HanSolo: `harness/painted_planet.sh`. `harness/huge_things.sh` calls it for a run of a biome, the run's own `tools/deploy.sh` calls it for the
+other runs (a review is copied from its builder run, with that line), and the start of a walk calls it. A walk save made on a random planet by a run that
+has neither line is refused by `harness/walk.py signs`.
 Selftest: `python3 src/RimMandrake/Utils/selftest_painted_planet.py`; in HanSolo `python3 harness/selftest_painted_planet.py`.
 Live proof: `python3 src/RimMandrake/PaintedPlanet/prove_painted_planet_live.py` (it needs a game that the caller holds, in a debug colony made with the mod).
 
