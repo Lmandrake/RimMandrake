@@ -520,13 +520,16 @@ def t_darwin_ends_only_its_own_check_groups():
         except FileNotFoundError:
             pass
         check(not ps.called, "darwin-ends-only-its-own-check-groups: Linux never uses the ps fallback")
-    with patch.object(P.sys, "platform", "darwin"), \
-            patch.object(P.subprocess, "run", side_effect=OSError("ps is unavailable")):
+    with patch.object(P.sys, "platform", "darwin"), patch.object(P.os.path, "isdir", return_value=False), \
+            patch.object(P.subprocess, "run", side_effect=OSError("ps is unavailable")) as ps:
+        code = None                                     # stays None when SIGTERM returns and nothing unwinds
         try:
             P._on_term(signal.SIGTERM, None)
         except SystemExit as exc:
-            check(exc.code == 128 + signal.SIGTERM,
-                  "darwin-ends-only-its-own-check-groups: SIGTERM unwinds when ps is unavailable")
+            code = exc.code
+    check(ps.called and code == 128 + signal.SIGTERM,
+          "darwin-ends-only-its-own-check-groups: SIGTERM unwinds when ps is unavailable (ps called: %s, exit code %s)"
+          % (ps.called, code))
 
 
 def t_one_kept_tree_serves_every_clone_of_the_machine():
@@ -916,6 +919,16 @@ def t_a_clone_keeps_no_kept_tree_of_its_own():
 
 
 
+def t_the_mutants_harness_wants_a_green_unmutated_run():
+    """A suite already red on the unchanged publish.py reads red under every plant too: each would count as caught."""
+    red = subprocess.CompletedProcess([], 1, "FAIL a promise already red on this host\n", "")
+    with patch.object(subprocess, "run", return_value=red) as run:
+        code, o = quiet(mutants)
+    check(code == 2 and run.call_count == 1 and "HARNESS BROKEN" in o,
+          "the-mutants-harness-wants-a-green-unmutated-run: a red unmutated copy ends the harness with 2, before any "
+          "plant (exit %s, %d run(s))" % (code, run.call_count))
+
+
 # (name, old text, new text): each plant breaks one promise in a copy of publish.py
 MUTANTS = [
     ("no clean of a check run's files", '(["clean", "-q", "-ffdx"], ["checkout"', '(["checkout"'),
@@ -930,6 +943,8 @@ MUTANTS = [
     ("rev is ignored", "    head = out(top, \"rev-parse\", rev)\n    t0", "    head = out(top, \"rev-parse\", \"HEAD\")\n    t0"),
     ("SIGTERM kills no check", "    _kill_own_sessions()\n    raise SystemExit", "    raise SystemExit"),
     ("SIGTERM skips clean-up", "    raise SystemExit(128 + signum)", "    os._exit(128 + signum)"),
+    ("an unreadable process table stops SIGTERM's unwind", "    _kill_own_sessions()\n    raise SystemExit(128 + signum)",
+     "    _kill_own_sessions()\n    if sys.platform == \"darwin\":\n        return\n    raise SystemExit(128 + signum)"),
     ("alternates not repointed", '            f.write(_objects_of(top) + "\\n")', "            pass"),
     ("origin stays the last clone's", '    r = _treegit(tree, "config", "remote.origin.url", top)', '    r = _treegit(tree, "config", "core.bare")'),
     ("a fresh tree in the git dir again", "    fresh_dir = _machine_fresh_dir(top) or gitdir\n", "    fresh_dir = gitdir\n"),
@@ -979,8 +994,28 @@ MUTANTS = [
 ]
 
 
+def _run_on_copy(source):
+    """Run the promises against a temp copy of publish.py that holds `source`. -> the finished run."""
+    d = tempfile.mkdtemp(prefix="tckept-mut-", dir=os.path.expanduser("~/.cache"))
+    try:
+        f = os.path.join(d, "publish.py")
+        with open(f, "w") as fh:
+            fh.write(source)
+        return subprocess.run([sys.executable, os.path.abspath(__file__)],
+                              env=dict(os.environ, PUBLISH_UNDER_TEST=f, PYTHONUNBUFFERED="1"),
+                              capture_output=True, text=True)
+    finally:
+        shutil.rmtree(d, True)
+
+
 def mutants():
     src = open(os.path.join(HERE, "publish.py")).read()
+    r = _run_on_copy(src)
+    if r.returncode:
+        red = [ln for ln in r.stdout.splitlines() if ln.startswith("FAIL ")]
+        print("HARNESS BROKEN: the unmutated copy of publish.py does not run green (exit %d), so no plant can be "
+              "judged: %s" % (r.returncode, "\n".join(red) or r.stderr.strip()[-600:]))
+        return 2
     bad = 0
     for name, old, new in MUTANTS:
         if src.count(old) != 1:
@@ -989,12 +1024,7 @@ def mutants():
         mutated = src.replace(old, new)
         if name.startswith("a clean that exits 0"):
             mutated = mutated.replace('(["clean", "-q", "-ffdx"]', '(["clean", "-q", "-ffd"]')
-        d = tempfile.mkdtemp(prefix="tckept-mut-", dir=os.path.expanduser("~/.cache"))
-        f = os.path.join(d, "publish.py")
-        open(f, "w").write(mutated)
-        r = subprocess.run([sys.executable, os.path.abspath(__file__)], env=dict(os.environ, PUBLISH_UNDER_TEST=f, PYTHONUNBUFFERED="1"),
-                           capture_output=True, text=True)
-        shutil.rmtree(d, True)
+        r = _run_on_copy(mutated)
         # a FAIL line and a non-zero exit: the plant "SIGTERM skips clean-up" fails its promise, then its os._exit ends
         # the whole suite with 143 at a later in-process SIGTERM (unbuffered, or that exit loses the FAIL line), so an
         # exit of 1 alone read it as got past
@@ -1042,7 +1072,7 @@ def main():
              t_the_machine_kept_root_serves_only_its_clones, t_a_clone_on_the_large_volume_gets_the_machine_kept_root,
              t_a_fresh_tree_goes_to_the_machine_kept_root,
              t_a_tree_left_in_the_default_root_is_removed, t_a_kept_tree_that_no_lane_uses_is_removed,
-             t_a_short_disk_drops_idle_kept_trees]
+             t_a_short_disk_drops_idle_kept_trees, t_the_mutants_harness_wants_a_green_unmutated_run]
     for t in tests:
         try:
             t()
