@@ -19,7 +19,10 @@ A biome is data only: one `RM_BiomeSoundExtension` on its BiomeDef, and where a 
 | `RM_SoundFilterAcoustics.cs` | the acoustics: one `SoundFilter` that the game itself sets up on every sound that it plays from a place on the map |
 | `RM_MapComponent_BiomeSound.cs` | the sources: which beast calls when, the loops of wind and liquid, the unseen voices |
 | `RM_BiomeSoundPatches.cs` | three small patches: the base game's idle calls and wind loops give way on a biome that has data; a biome with still air has no wind |
-| `RM_BiomeSoundLog.cs` | the log of what was played, from whom, and in which form. Off in play |
+| `RM_BiomeSoundLog.cs` | the log of what was played, from whom, and in which form. Off in play. Lines: `call`, `answer`, `alarm`, `unseen`, `liquid`, `carried` (a sound that a mechanic plays), `loop` (the loudness of a wind), `moving` (a loop with a place), `heard` (what the engine gave out), `stopped` (the caller is gone), `hush`, `hush-over` |
+| `Utils/sound/voices.py`, `voices.json` beside this page | where each clip is cut from, who owns it, and its loudness; it cuts the clips and puts them through the door of `./sound`. `voices.py owners` prints the table of owners |
+| `prove_biome_sound_live.py` (CreatureBehaviors) | the live proof of this page in a running game, and the call log for a recording (`--ear`) |
+| `Utils/sound/call_log.py` | a recording for the ear from the calls that a live game made, through the game's own engine; the logs of the two recordings of 2026-12-31 lie in `live/` beside this page |
 
 ## ACCEPTS
 
@@ -46,6 +49,9 @@ A biome is data only: one `RM_BiomeSoundExtension` on its BiomeDef, and where a 
   living thing is heard. Wind and liquids go on.
 - **a-crowd-is-bearable.** No more calls in a minute than the biome's own number (`callsPerMinute`); a kind of many
   animals calls only a little more than a kind of few. An alarm is heard also when the number is reached.
+- **a-herd-is-heard-when-it-comes.** The wait for the next call of a kind is a part of its mean time, so it shortens as beasts come.
+- **a-swimmer-is-heard-in-travel.** A beast under the sand rumbles while it moves and for 2 seconds after, and not while it lies still.
+- **a-beast-warns-of-the-hush.** A kind with `criesBeforeHush` gives its alarm at the moment when the map falls silent (the ollareth).
 - **speed-does-not-change-the-pace.** Calls are paced in the time of the listener, not in ticks, so speed 3 is no din.
 - **costs-little.** The work is in the frame, not in the tick, on the map in view only, and it looks at the animals and at the
   ground a few times a second.
@@ -69,3 +75,25 @@ A biome is data only: one `RM_BiomeSoundExtension` on its BiomeDef, and where a 
   is not needed.
 - The engine cuts the ring dead when the clip ends. So for a far sound the filter plays a copy of the clip with silence after it.
 - The base game never lets an animal call outside the picture (`Pawn_CallTracker.TryDoCall`). So the pace of calls is ours.
+- Each clip stays one file for near and far, so a new recording by the user is one file.
+- The Unity types that the game loads (`UnityStubs.dll`) have fewer members than the Unity files that we compile against. A call of a missing
+  one fails only in play, in every sound of the map. `winbuild.py` refuses such a DLL (`lint_engine_members.py`).
+- What the engine gives out for a voice can be read after its filters and before its loss by distance. So the live proof measures the filters
+  there, and the loss by distance follows from the engine's own rule (`near` / distance), which `call_log.py` holds.
+
+## What the live games showed (2026-12-31, headless, the small list of each biome, map 250 x 250)
+
+| promise | Fever Wood | Stillsand |
+|---|---|---|
+| calls come from living animals on the map | all | all |
+| calls off screen take the far form | all | all |
+| calls a minute | 3.6 to 6.8, by 12 to 17 beasts | 1.0 to 1.7, by 6 beasts |
+| one clip near, and 66 cells off screen (filters only; the distance comes on top) | -27.7 dB, 4166 Hz; -45.4 dB, 1818 Hz | -27.0 dB, 3991 Hz; -44.6 dB, 1848 Hz |
+| 60 beasts more | 18 calls a minute, 2 voices at once | 13 calls a minute, 3 voices at once |
+| cost in each frame, as played and with 60 beasts more | 0.016 ms, 0.007 ms | 0.012 ms, 0.020 ms |
+| wind | speed 0, no loop | speed 0.06: loudness 0.00; speed 3.81: open 1.00, sand 0.81; cloth 0.22 among 51 walls, 0 on bare sand |
+| liquid | no pool 0; over a pool 0.54; 30 cells beside it 0.17 | no liquid |
+| a caller that is killed | its voice stops | its voice stops |
+| the silence of the sentinel | one scream, then 0 calls in 40 s and no bed; both come back | no sentinel |
+
+The rows are printed by `prove_biome_sound_live.py --biome <RM_Biome> --out <folder>`; a later run may read other numbers on another map.

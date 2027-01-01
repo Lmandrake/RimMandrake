@@ -17,7 +17,6 @@
   "why": "a stand-in cut by voices.py, until the user records or picks another"
  },
  "mod": "src/RimMandrake/FeverWood",
- "noise": "water",
  "params": {},
  "ref": "",
  "schema": 1,

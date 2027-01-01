@@ -846,7 +846,6 @@
    "kind": "loop",
    "desc": "Far below on the wet floor: a few frogs and insects, very quiet. The bed of the Fever Wood.",
    "score": "the wet floor far below, a few frogs",
-   "noise": "water",
    "cuts": [
     {
      "source": "frogs",

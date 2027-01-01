@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/sound/selftest_sound_voices.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/Utils/sound/voices.py",
+    "design/specs/2026-12-31-sources-and-acoustics/voices.json"
+  ]
+}

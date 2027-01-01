@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-31-sources-and-acoustics/boundary.md",
+  "tests": "src/RimMandrake/CreatureBehaviors/selftest_biome_sound.py"
+}

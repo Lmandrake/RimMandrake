@@ -1,6 +1,6 @@
 # The way forward for sound, after the trial of December 31, 2026
 
-Design Version 0.3.0 of "sound without review". Written on 2026-12-31 by the direct line
+Design Version 0.4.0 of "sound without review". Written on 2026-12-31 by the direct line
 `RIMMANDRAKE_BIOME_SOUND_AS_A_SCORE_AND_A_RULE_AND`; on the same day a fresh judge
 (`RIMMANDRAKE_SOUND_PAGE_A_FRESH_JUDGE_HEARS_THE_TWO_BIOME`) made both scores again and wrote §The first proof, §What makes
 a collage and §What is weak. This page follows `ADVICE.md` and replaces its pick where the two differ.
@@ -207,15 +207,67 @@ squirrel 4. Each of them brings the hiss of its own recording, which switches on
 - **The animals are Earth animals.** They are stand-ins until his voice.
 - **Not everything is what it seems.** The ticks are an axe on kindling, the drum is a far thud, the soorrak is an elk, and
   the rumble and the splashes come from the sounds of a game in his archive. No licence of the archive was checked.
-- **The performance is not the game.** A program placed the sounds. No mod plays a score yet.
+- **The performance is not the game.** A program placed the sounds of a score. What the game itself does stands in the next section.
 - **The door misses a noisy cry**, as said above, and reads breath as noise in 17 real creature voices that mods play.
+
+## The sources of the two biomes, and who owns each sound
+
+The user's design of 2026-12-31, 3:10 PM: "separate source from acoustics. Let the sources speak for themselves, let the acoustics modify
+those sources appropriately." So no mod plays a score. The mods `FeverWood` and `Stillsand` play sources: an animal calls from its own place, the
+wind sounds by the real wind of the map, a pool sounds when the camera is near. The acoustics of the biome change each of them by distance.
+Page: `design/specs/2026-12-31-sources-and-acoustics/boundary.md`.
+
+In the Stillsand score, the soorrak, the duumma and the drazzik had sounds, and so had a great swimmer. All four exist in the mod: the swimmer is the
+muurrok, and every beast that swims under the sand has the rumble. Only two sounds have no visible owner, and they stay "unseen".
+Each clip is a stand-in until the user records his own; `./sound` replaces one voice in one act.
+
+| sound | owner | in the score that he liked | the stand-in is cut from |
+|---|---|---|---|
+| `RM_Brathek_Call` | brathek (roster) | no | yell-YELLChopKindling20160913T0011 |
+| `RM_Chellow_Angry` | chellow (roster) | no | animals, bird, water3 |
+| `RM_Chellow_Call` | chellow (roster) | fluting bird, a falling double call; a short call far off | animals, bird, water4, animals, bird, water |
+| `RM_Drommath_Call` | drommath (roster) | no | animal, bullfrog |
+| `RM_FeverWood_PoolStir` | the black pools (liquid) | the black pool: a small sound in the silence | waterplop1 |
+| `RM_FeverWood_PoolUnder` | the sekkulaath: a limb of it goes back under | the black pool: something large goes under | waterplop1 |
+| `RM_Grolth_Call` | grolth (roster) | no | animals, monster, pudding3, animals, monster, jelly2 |
+| `RM_Kasselith_Call` | kasselith (roster) | no | animals, monster, chittering beast3 |
+| `RM_Murrelith_Angry` | murrelith (roster) | no | animal, owl, shrill hooting |
+| `RM_Murrelith_Call` | murrelith (roster) | fluting bird, the answer | animals, bird, water5, animal, owl, shrill hooting, animals, bird, water2 |
+| `RM_Ollareth_Scream` | ollareth (roster) | the alarm: one scream from the crown | yell-ElkBugle2 |
+| `RM_Skellick_Angry` | skellick (roster) | no | animals, crow |
+| `RM_Skellick_Call` | skellick (roster) | no | animals, crow |
+| `RM_Thornbug_Call` | thornbug (roster) | no | animal, cricket, single |
+| `RM_FeverWood_CrownHum` | unseen: frogs and insects of the wet floor, far below | the wet floor far below, a few frogs | wild night - swamp insects & pig frogs |
+| `RM_Aurrok_Call` | aurrok (roster) | no | yell-YELLMM8K2005914Bison |
+| `RM_Drazzik_Angry` | drazzik (roster) | no | animals, monster, huge reptile6, animals, monster, bear12 |
+| `RM_DrumLureBeat` | drazzik (roster) | drazzik, a drum under the sand: two beats and a rest | boom (distant thud) |
+| `RM_DrumMaskBeat` | duumma (roster) | duumma, ticking like an empty husk | yell-YELLChopKindling20160913T0011 |
+| `RM_Gaanok_Call` | gaanok (roster) | no | animal, owl, hooting |
+| `RM_Muurrok_Call` | muurrok, the great swimmer | no | animal, monster, growl |
+| `RM_Oommok_Call` | oommok (roster, stands on few maps) | no | yell-YELLMM8K2005918Bison |
+| `RM_Qorrax_Angry` | qorrax (roster) | no | animals, monster, huge reptile6, animals, monster, huge reptile3 |
+| `RM_Qorrax_Call` | qorrax (roster) | no | yell-YELLChopKindling20160913T0011 |
+| `RM_SandSwimBreach` | each sand swimmer when it breaks the sand | the sand pours off its back | pebblefall_1, pebblefall_2 |
+| `RM_SandSwimRumble` | each sand swimmer (vekka, qorrax, muurrok, drazzik) while it cruises | a swimmer comes under the sand; the swimmer passes | PreEarthquake |
+| `RM_Soorrak_Angry` | soorrak (roster) | no | yell-ElkBugle2 |
+| `RM_Soorrak_Call` | soorrak (roster) | soorrak, one far cry from high rock | yell-ElkBugle2 |
+| `RM_Stillsand_Wind_Cloth` | the wind where a settlement stands | no | animal, bird, flapping |
+| `RM_Stillsand_Wind_Open` | the wind over open sand | wind over open dunes; the two gusts | yell-YELLCabinSoundsWind20160912T032 |
+| `RM_Stillsand_Wind_Rock` | the wind where bare rock stands | the wind moans in far rock | wind, gentle, deep |
+| `RM_Stillsand_Wind_Sand` | the wind where sand lies loose | no | wind, sandy |
+| `RM_Vaalok_Call` | vaalok (pack animal) | no | yell-YELLMM8K2005918Bison |
+| `RM_Vekka_Angry` | vekka (roster) | no | animal, wildcat, snarling, animals, monster, bear20 |
+| `RM_Vekka_Call` | vekka (roster) | no | animal, wildcat, snarling, animal, tiger, angry |
+| `RM_Stillsand_SandFall` | unseen: sand running off a crest in the wind | sand running off a dune crest; sand falls back into the wake | pebblefall_2, pebblefall_1 |
+
+The table is printed by `src/RimMandrake/Utils/sound/voices.py owners design/specs/2026-12-31-sources-and-acoustics/voices.json`.
 
 ## What comes next
 
-1. The user hears the page and answers better, same or worse for each biome.
-2. If a score is better: one run reads the 1.7 code for ambient sound and animal calls, then builds the score of that
-   biome into its mod, with the single sounds as SoundDefs through `./sound`.
+1. The user hears `http://localhost:8867/`: the score that he liked beside what the game plays, for both biomes.
+2. Then he listens in the game: how soft a far call may be beside music and other sounds, and whether the far form is haunting.
 3. The voices of the gods and the ship are made again without the noise layer, a few at a time, and each passes the door.
-4. The animals wait for his recordings.
-5. The 38 clips of `noise_census_2026-12-31.md` wait for his ear: a short page of the 3 ship backgrounds and the 10
+4. The animals wait for his recordings (the voice booth).
+5. The next biome needs data only: its `RM_BiomeSoundExtension`, its `voices.json` and its clips.
+6. The 38 clips of `noise_census_2026-12-31.md` wait for his ear: a short page of the 3 ship backgrounds and the 10
    engines would settle the kinds that he named.

@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/Utils/sound/selftest_call_log.py",
+  "seconds": 20,
+  "inputs": [
+    "src/RimMandrake/Utils/sound/call_log.py"
+  ]
+}

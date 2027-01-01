@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_lint_engine_members.py",
+  "seconds": 20,
+  "inputs": [
+    "src/RimMandrake/Utils/lint_engine_members.py"
+  ],
+  "_why": "a DLL that calls an engine member the game lacks fails in play only"
+}

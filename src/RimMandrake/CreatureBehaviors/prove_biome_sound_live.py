@@ -154,7 +154,7 @@ def for_the_ear(g, biome, place, mid, out):
         g.listen(32, keep=kept)
         g.do("jawa/build_batch", ops="%s:%d,%d" % (place["limb"], mid + 14, mid - 15), faction="none")
         g.listen(16, keep=kept)
-        g.do("jawa/destroy_batch", rects="%d,%d,7,7" % (mid + 11, mid - 18), categories="Building")
+        limb_goes(g, mid + 11, mid - 18)
         g.listen(40, keep=kept)
     else:
         for kind, n in place["cast"]:
@@ -284,6 +284,12 @@ def no_limbs(g, place):
         g.do("jawa/destroy_batch", rects="%d,%d" % (t["x"], t["z"]), categories="Building")
 
 
+def limb_goes(g, x, z):
+    """while the game runs, as in play: a sound that starts in a pause starts mute"""
+    g.speed("Normal")
+    g.do("jawa/destroy_batch", rects="%d,%d,7,7" % (x, z), categories="Building")
+
+
 def hush(g, row, place, mid):
     """the sentinel rises: the bed and the calls stop, after the cry of the beast that warns; it goes: they come back"""
     g.look(mid, mid)
@@ -303,11 +309,12 @@ def hush(g, row, place, mid):
     row("the-sentinel-silences", "hushed %s; cry before it: %s; calls in the 40 s after: %d; loops of the bed: %s" % (
         s["hushed"], [x["who"].split("#")[0] for x in cry], len(quiet), beds), s["hushed"] and not quiet and str(beds) == "0")
     row("a-beast-warns-of-it", "%d %s on the map; cry: %s" % (len(crier), place["sentinel"], [x["def"] for x in cry]), None if not crier else any(x["who"].startswith(place["sentinel"]) for x in cry))
-    g.do("jawa/destroy_batch", rects="%d,%d,7,7" % (mid + 9, mid + 9), categories="Building")
+    limb_goes(g, mid + 9, mid + 9)
     gone = g.listen(45, until=lambda o: any(x["kind"] == "call" for x in o))
-    row("the-sound-comes-back", "hushed %s; the limb goes under with a sound: %s; calls again: %s; loops of the bed: %s" % (
-        g.state()["hushed"], any("PoolUnder" in x.get("def", "") for x in gone), any(x["kind"] == "call" for x in gone), g.ask("RM_BiomeSoundLog", "Beds")),
-        not g.state()["hushed"] and any(x["kind"] == "call" for x in gone) and str(g.ask("RM_BiomeSoundLog", "Beds")) != "0")
+    under = max([x["volume"] for x in gone if "PoolUnder" in x.get("def", "") and "volume" in x] or [0])
+    row("the-sound-comes-back", "hushed %s; the limb goes under with a sound of loudness %.2f; calls again: %s; loops of the bed: %s" % (
+        g.state()["hushed"], under, any(x["kind"] == "call" for x in gone), g.ask("RM_BiomeSoundLog", "Beds")),
+        under > 0.1 and not g.state()["hushed"] and any(x["kind"] == "call" for x in gone) and str(g.ask("RM_BiomeSoundLog", "Beds")) != "0")
 
 
 def switches_and_crowd(g, row, place, mid):
