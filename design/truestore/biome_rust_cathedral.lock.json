@@ -1324,6 +1324,17 @@
    }
   },
   {
+   "statement": "Archon allows the Rust Cathedral to get rusty on purpose: \"It's a disguise and preservation of his resources\" (2026-12-31). [SAID:3758]",
+   "sources": {
+    "SAID:3758": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2027-01-01T04:13:53Z\", \"eid\": \"S20270101T041353Z-b205\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20270101T041353Z-b205\", \"session\": \"83675d60-78c8-428f-ac68-f3d00b19083d\", \"source\": \"typed\", \"words\": \"Yup. That's why archon is allowing the rust cathedral to get rusty. It's a disguise and preservation of his resources.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, living orichalc (\"live-pattern metal\" in the source) from under the plate, beside steel by the hold-full and ancient orichalc scrap (\"dead smartsteel\"). [VISIT:33]",
    "sources": {
     "VISIT:33": {
