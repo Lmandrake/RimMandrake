@@ -1,0 +1,1 @@
+A flat cartoon with black contour strokes that Codex redraws as a painting is laid on the old canvas without the colour-tone step: the tone step pulls the old flat colours (black lines, a red mouth) into the new picture and stains it. Measure: the Night Horror Bulwark, 2027-01-01.

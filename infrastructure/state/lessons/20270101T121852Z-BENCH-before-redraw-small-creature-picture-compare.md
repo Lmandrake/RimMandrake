@@ -1,0 +1,1 @@
+Before a redraw of a small creature picture, compare old file width and height: a non-square file (Bulwark, 512 x 401) is stretched to the square draw size by the game, so a square redraw must be re-seated on the old ground ROW as a share of the height, not on the old pixel row, or the animal floats (here 2 squares).

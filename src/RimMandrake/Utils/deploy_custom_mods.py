@@ -433,6 +433,11 @@ HOLD_FILE = os.path.join(SRC_ROOT, "DEPLOY_HOLD.txt")
 # folder with no repo source and not on this list never loads, so the def guard
 # leaves it out of scope. Missing file -> nothing is left out.
 FULL_LIST = os.path.join(ROOT, "infrastructure", "state", "modlists", "ModsConfig.FULL.LATEST.xml")
+# The painted planet (painted_planet.py builds it straight into a game): its Defs/ are stand-ins for the biomes, landmarks
+# and factions of our other mods. It loads before them, so the real def wins. Its repo folder holds no Defs, so the
+# guard read all of them as stale copies, refused each deploy of Baroque Biomes to a game that holds it, and named a
+# --prune that would have emptied it (Steve1, 2027-01-01: 148 false blocks).
+STAND_INS = frozenset({"mandrake.rm.paintedplanet"})
 
 
 def pretty(path, start=None):
@@ -1236,7 +1241,7 @@ def _def_guard(args, targets, holds, mods_dir):
     post, pre, repo, game_stats = {}, {}, {}, {}
     known = (set(mod_dirs()) - inside) | {m["target"] for m in lists}
     full = (active_ids(FULL_LIST) or None) if os.path.isfile(FULL_LIST) else None
-    dead = []
+    dead, stand_ins = [], []
     with listed_folder(mods_dir) as (_, entries):
         # package_id checks whether a symlink points to a mod, including links to directories.
         other_dirs = sorted(e.name for e in entries
@@ -1244,7 +1249,9 @@ def _def_guard(args, targets, holds, mods_dir):
     for n in other_dirs:
         p = os.path.join(mods_dir, n)
         pid = (package_id(p) or "").lower()
-        if pid.startswith("mandrake."):
+        if pid in STAND_INS:
+            stand_ins.append(n)
+        elif pid.startswith("mandrake."):
             if full is not None and n not in known and pid not in full:
                 dead.append(n)              # orphan, never loads: out of scope
                 continue
@@ -1281,6 +1288,8 @@ def _def_guard(args, targets, holds, mods_dir):
     if dead:
         print("  (out of scope: %d orphan game folder(s) with no repo source, not on the "
               "owner's full list -- never load: %s)" % (len(dead), ", ".join(dead)))
+    if stand_ins:
+        print("  (not judged: the stand-in defs of %s, built by painted_planet.py; they load before the real ones)" % ", ".join(stand_ins))
     for m in block:
         print("  ! %s" % m)
     if old:

@@ -233,6 +233,11 @@ def main():
         D.FULL_LIST = os.path.join(tmp, "FULL.xml")         # ModGone not on the full list
         rc_y2, out_y2 = run(["--mod", "ModY"])
         rc_w, _ = run(["--mod", "ModNew", "--with", "ModOld"])
+        # the painted planet: a program builds its stand-in defs into the game, and its repo folder holds none
+        write(os.path.join(tmp, "repo", TIER, "PaintedPlanet", "About", "About.xml"), about("mandrake.rm.paintedplanet"))
+        write(os.path.join(game, "PaintedPlanet", "About", "About.xml"), about("mandrake.rm.paintedplanet"))
+        write(os.path.join(game, "PaintedPlanet", "Defs", "PaintedPlanet.xml"), defs(thing("RM_Scrub")))
+        rc_pp, out_pp = run(["--mod", "ModNew"])
 
         fix = "--mod ModNew --mod ModOld --apply"
         cases = [
@@ -273,6 +278,8 @@ def main():
              rc_both == 0 and both_done),
             ("after: guard clean for the moved mods", "! " not in out_after.split("def guard")[1]
              .split("\n\n")[0] if "def guard" in out_after else False),
+            ("the painted planet's stand-in defs block no deploy of the mod that owns the def, and no line prunes them",
+             "RM_Scrub" not in out_pp and "BLOCKING" not in out_pp and "stand-in defs of PaintedPlanet" in out_pp),
             ("--with without --compose is an argparse error", str(rc_w).startswith("exit")),
         ] + same_mod_cases(tmp) + dangling_alias_cases(tmp) + game_version_cases() + prune_depth_cases(tmp)
         bad = 0
