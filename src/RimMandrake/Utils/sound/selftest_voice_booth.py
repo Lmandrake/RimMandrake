@@ -4,6 +4,7 @@
 The page tests run in headless Chromium with the sound muted and a made-up microphone. Nobody is recorded, no sound leaves the machine.
 Runs itself again in the environment of the booth (booth.py env), which holds scipy and parselmouth.
 """
+import ast
 import json
 import os
 import subprocess
@@ -574,7 +575,8 @@ def t_three_or_four_changes():
 
 def t_every_animal_is_there():
     run("Animals.test_every_animal_that_needs_a_voice_is_there", "Animals.test_a_new_animal_without_a_kind_is_named",
-        "Animals.test_a_sharer_whose_partner_left_the_page_is_named")
+        "Animals.test_a_sharer_whose_partner_left_the_page_is_named",
+        "Animals.test_an_animal_with_a_stand_in_still_needs_a_voice")
 
 
 def t_order():
@@ -630,9 +632,23 @@ def t_true_microphone():
     run("Page.test_the_input_that_records_the_loudspeakers_is_not_taken")
 
 
+def every_test_is_wired():
+    """Every test_* method of every TestCase here is named in a t_* runner that main() runs."""
+    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"), __file__)
+    defined = {f"{n.name}.{m.name}" for n in tree.body if isinstance(n, ast.ClassDef)
+               for m in n.body if isinstance(m, ast.FunctionDef) and m.name.startswith("test_")}
+    funcs = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
+    called = {x.id for x in ast.walk(funcs["main"]) if isinstance(x, ast.Name) and x.id in funcs}
+    wired = {a.value for fn in called for c in ast.walk(funcs[fn])
+             if isinstance(c, ast.Call) and isinstance(c.func, ast.Name) and c.func.id == "run"
+             for a in c.args if isinstance(a, ast.Constant) and isinstance(a.value, str)}
+    assert defined <= wired, f"test(s) never run by main(): {sorted(defined - wired)}"
+
+
 def main():
     red = 0
-    for t in (t_changes_are_clean,
+    for t in (every_test_is_wired,
+              t_changes_are_clean,
               t_room_is_taken_out,
               t_even_loudness,
               t_bigger_animal_deeper_voice,
