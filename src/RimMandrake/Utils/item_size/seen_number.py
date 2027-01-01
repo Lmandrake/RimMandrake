@@ -19,7 +19,7 @@ from PIL import Image
 FOOT = 1.15 / 1.75 * 0.3048   # one foot in squares: a person is drawn 1.15 squares tall for 1.75 m
 PPC = 38                      # pixels a square: 1840 lines of his window / (2 x 24, the camera size of a new map)
 SEEN = 40.0                   # the seen number at which the judges found 9 of 10
-FLOOR = 1.5                   # feet: the smallest size at which the judges found 9 of 10 boring items (knife, pistol, hammer)
+FLOOR = 1.0                   # feet: the owner's pick of Jan 1 2027; the judges found 63% of the boring items (knife, pistol, hammer) there, 96% at 1.5
 STEP = 0.02                   # feet
 # mean colour of each ground in the game by day (the empty scenes of shoot.py), and what shade and night leave of it
 GROUNDS = {"rough stone": (72.6, 65.7, 67.0), "flagstone": (56.2, 50.8, 51.6), "sand": (123.8, 106.3, 82.7), "dark soil": (66.9, 52.7, 40.8), "tiled floor": (86.2, 86.2, 86.2)}

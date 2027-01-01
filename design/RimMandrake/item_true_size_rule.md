@@ -20,7 +20,7 @@ His second answer on that card: one gun has one size in everybody's hands.
 6. A creature or an item that is meant to be tiny keeps its true size. It is named in the list of exemptions. No program guesses it.
 7. A gun has one size, on the ground and in every hand.
 
-**The proposed floor is 1.5 feet, which is 0.30 of a square.** It is the smallest perceptual unit for a boring item. His guess was 1 foot; at 1 foot the judges found 63% of the boring items. Mandrake has not yet said his own number: he reads it from his page (§What is not settled). His number replaces 1.5 in one place: `FLOOR` in `src/RimMandrake/Utils/item_size/seen_number.py`.
+**The floor is 1 foot, which is 0.20 of a square.** Mandrake set it on Jan 1 2027: "Go with 1 foot for dull items please." At 1 foot the judges found 63% of the boring items, and 96% at 1.5 feet; he chose the truer size. The number stands in one place: `FLOOR` in `src/RimMandrake/Utils/item_size/seen_number.py`.
 
 ## The program
 
@@ -39,8 +39,8 @@ What it says for the test items, in feet:
 
 | item | true 0.5 | true 0.75 | true 1 |
 |---|---|---|---|
-| knife, pistol | 1.5 (the floor) | 1.5 (the floor) | 1.5 (the floor) |
-| hammer | 1.48 | 1.47 | 1.48 |
+| knife, pistol | 1.0 (the floor) | 1.0 (the floor) | 1.0 |
+| hammer | 1.0 (the floor) | 1.0 (the floor) | 1.0 |
 | small box | 0.78 | 0.77 | 1.0 |
 | grub | 0.70; 0.5 when it is named as tiny on purpose | 0.75 | 1.0 |
 | meal tray | 0.60 | 0.75 | 1.0 |
@@ -101,7 +101,7 @@ Found, of 15 shown, for each item at the near view (the first read):
 
 ## How the census feeds the rule
 
-The census gives the true length and the picture of each item; the program gives the drawn size. A run over its 2703 rows with the floor at 1.5 feet:
+The census gives the true length and the picture of each item; the program gives the drawn size. A run over its 2703 rows, made with the floor at 1.5 feet before he set 1 foot (at 1 foot fewer items are enlarged, and by less; not counted again):
 
 | | base game | ours |
 |---|---|---|
@@ -118,7 +118,6 @@ The census page names the home of the change (one pass at game start that sets t
 
 ## What is not settled
 
-- His own floor. His page: `D:\ClaudeWork\rimmandrake\art\smallest-seen-size-2027-01-01\how_small_can_an_item_be.html`.
 - The far view. There the boring items reach 9 of 10 only at 3 feet. The floor is set for the near view, so a player who zooms out loses small dull things.
 - A screen of 1080 lines in the far view: even 3 feet gives 77%.
 - One glowing item was tested, and one tiny creature, as an item that does not move. A thing that moves is probably easier to see.

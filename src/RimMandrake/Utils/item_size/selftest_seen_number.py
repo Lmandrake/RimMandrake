@@ -50,7 +50,7 @@ def t_nothing_at_or_over_the_floor_changes():
 
 def t_no_size_falls_under_the_true_one_or_is_raised_over_the_floor():
     for pic in (KNIFE, PLATE, BOOK, LAMP):
-        for true in (.1, .3, .5, .8, 1.2, 1.49):
+        for true in [N.FLOOR * part for part in (.1, .3, .5, .8, .99)]:
             assert true <= N.feet_to_draw(pic, true)[0] <= N.FLOOR, (true, N.feet_to_draw(pic, true))
 
 
@@ -87,7 +87,7 @@ def t_clear_room_round_the_picture_changes_nothing():
 
 def t_a_picture_with_nothing_in_it_is_said():
     try:
-        N.feet_to_draw(Image.new("RGBA", (50, 50), (0, 0, 0, 0)), 1.0)
+        N.feet_to_draw(Image.new("RGBA", (50, 50), (0, 0, 0, 0)), N.FLOOR / 2)
     except ValueError as e:
         assert "nothing visible" in str(e)
     else:
