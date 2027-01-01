@@ -57,7 +57,8 @@ namespace RimMandrake.TrueWeight.SelfTest
             string mod = a[0];
             var rules = (RM_MassRules)Read(XDocument.Load(Path.Combine(mod, "Defs", "RM_MassRules.xml")).Root.Elements().First().Element("rules"), typeof(RM_MassRules));
             var law = (RM_StrengthLaw)Read(XDocument.Load(Path.Combine(mod, "Defs", "RM_StrengthLaw.xml")).Root.Elements().First().Element("law"), typeof(RM_StrengthLaw));
-            Masses(mod, rules); Strength(mod, rules, law); Wagons(law); Room();
+            void Part(string name, Action run) { int f = faults, c = cases; run(); Console.WriteLine("PART " + name + " " + (faults == f ? "PASS" : "FAIL") + " " + (cases - c - faults + f) + " of " + (cases - c)); }
+            Part("masses", () => Masses(mod, rules)); Part("strength", () => Strength(mod, rules, law)); Part("wagons", () => Wagons(law)); Part("room", Room);
             Console.WriteLine((faults == 0 ? "PASS " : "FAIL ") + (cases - faults) + " of " + cases + " checks");
             return faults == 0 ? 0 : 1;
         }
@@ -88,6 +89,10 @@ namespace RimMandrake.TrueWeight.SelfTest
             }
             Check("the table has built things", seen > 600, seen.ToString());
             Console.WriteLine("masses: " + t.Count + " things read, " + seen + " built, " + oneUnit + " one unit off by the two counts");
+            foreach (string v in new[] { "RM_Barrel_FreshWater", "RM_Barrel_Tar", "RM_Bucket_SaltWater", "RM_Bottle_FreshWater", "RM_BarrelEmpty" }) k.AddGood(new RM_Good { name = v, mass = 8 });
+            Near("a full barrel weighs its 208 litres", k.UnitMass("RM_Barrel_FreshWater"), 211); Near("whatever is in it", k.UnitMass("RM_Barrel_Tar"), 211);
+            Near("a full bucket", k.UnitMass("RM_Bucket_SaltWater"), 15.8); Near("a full bottle", k.UnitMass("RM_Bottle_FreshWater"), 1.65); Near("an empty barrel keeps its own mass", k.UnitMass("RM_BarrelEmpty"), 8);
+            k.AddGood(new RM_Good { name = "Jade", mass = 0.5f, cats = new List<string> { "Stony" } }); Near("jade is a gem where the game files it with the stones", k.UnitMass("Jade"), 0.5);
             // the page's own examples, and a wall of each stuff
             RM_ThingIn wall = In(t.First(x => x["defName"] == "Wall")), bed = In(t.First(x => x["defName"] == "Bed")), turret = In(t.First(x => x["defName"] == "Turret_MiniTurret"));
             Near("wall of wood", k.BuiltMass(wall, "WoodLog"), 80); Near("wall of steel", k.BuiltMass(wall, "Steel"), 100); Near("wall of granite", k.BuiltMass(wall, "BlocksGranite"), 500);
@@ -117,17 +122,25 @@ namespace RimMandrake.TrueWeight.SelfTest
             var own = new Dictionary<string, float>();
             foreach (XElement g in XDocument.Load(Path.Combine(mod, "Defs", "RM_CreatureBodies.xml")).Root.Elements().First().Element("groups").Elements("li"))
                 if (g.Element("pack") != null) foreach (XElement c in g.Element("creatures").Elements()) own[c.Value] = F(g.Element("pack").Value);
-            int n = 0;
+            var kinds = new Dictionary<string, (string kind, float density)>();
+            foreach (XElement g in XDocument.Load(Path.Combine(mod, "Defs", "RM_CreatureBodies.xml")).Root.Elements().First().Element("groups").Elements("li"))
+                foreach (XElement c in g.Element("creatures").Elements()) kinds[c.Value] = (g.Element("kind").Value, F(g.Element("density").Value));
+            int n = 0, bodies = 0;
             foreach (var r in Table(Path.Combine(mod, "tests", "strength.tsv")))
             {
                 RM_Build b = law.builds.FirstOrDefault(x => x.name == r["build"]);
                 Check("build " + r["build"], b != null); if (b == null) continue;
                 float m = F(r["mass"]); n++;
+                if (r["bodyMass"] != "" && kinds.TryGetValue(r["defName"], out var body))
+                {
+                    bodies++; float s = F(r["bodySize"]);
+                    Near("body of " + r["defName"], RM_StrengthKernel.BodyMass(rules, body.kind, body.density, s), F(r["bodyMass"]), 0.01, 0.01);
+                }
                 Near("pull " + r["defName"], RM_StrengthKernel.PullDay(law, b, m), F(r["pullDay"]), 0.011, 0.001);
                 float pack = r["build"] == "people" ? law.peoplePackPerSize * F(r["size"]) : RM_StrengthKernel.PackDay(law, b, m, r["packAnimal"] == "1", own.TryGetValue(r["defName"], out float o) ? o : -1f);
                 Near("pack " + r["defName"], pack, F(r["packDay"]), 0.011, 0.001);
             }
-            Check("the strength table was read", n > 1000, n.ToString());
+            Check("the strength table was read", n > 1000, n.ToString()); Check("bodies were weighed", bodies > 500, bodies.ToString());
             Console.WriteLine("strength: " + n + " creatures");
         }
 

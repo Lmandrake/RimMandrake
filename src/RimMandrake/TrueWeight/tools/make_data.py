@@ -45,6 +45,16 @@ def class_pack(build, m, pack_animal):
     return max(b, 0.5) if pack_animal else b
 
 
+VESSELS = """    </exceptions>
+      <!-- A full vessel of FlowWorks holds 1.5, 15 or 208 litres at a kilogram each, and the empty vessel (0.15, 0.8, 3 kg). -->
+      <vessels>
+        <li><prefix>RM_Bottle_</prefix><massKg>1.65</massKg></li>
+        <li><prefix>RM_Bucket_</prefix><massKg>15.8</massKg></li>
+        <li><prefix>RM_Barrel_</prefix><massKg>211</massKg></li>
+      </vessels>
+"""
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--hansolo", required=True); a.add_argument("--comps", required=True)
@@ -64,23 +74,25 @@ def main():
     def keep(m):
         return m.group(0) if float(re.search(r"<mendedMassKg>([^<]*)<", m.group(0)).group(1)) < plain[re.search(r"<defName>([^<]*)<", m.group(0)).group(1)] else ""
     body = re.sub(r"\s*<li>\s*<defName>[^<]*</defName>\s*<kind>mend</kind>.*?</li>", keep, body, flags=re.S)
+    body = body.replace("    </exceptions>\n", VESSELS, 1)
+    body = body.replace("    <gemCategory>", "    <gems><li>Jade</li></gems>  <!-- a gem also where no mod of gems is loaded: the base game files it with the stones -->\n    <gemCategory>", 1)
     n_ex = len(ET.fromstring(body)[0].find("rules/exceptions"))
     open(os.path.join(MOD, "Defs", "RM_MassRules.xml"), "w", encoding="utf-8").write(body)
 
     # ---- the creatures
     base = {r["defName"]: r for r in strength if not r["xenotype"] and r["cls"] != "special"}
     made = {r["defName"]: r for r in beasts}
-    groups = collections.defaultdict(list)
+    groups, body_mass = collections.defaultdict(list), {}
     for n in sorted(set(base) | set(made)):
         s, b = base.get(n), made.get(n)
         build = s["build"] if s else {"winged": "flyer", "long_thin": "serpent"}.get(b["build"], "pads")
         cls = s["cls"] if s else b["cls"]
-        if build in ("people", "vehicle") or cls == "vehicle":
+        if build == "vehicle" or cls in ("humanlike", "xenotype", "vehicle"):
             continue                                     # a person is known by its intelligence; a vehicle has its own strength
         mat = b["material"] if b else "flesh"
         flies = b["flies"] == "yes" if b else build == "flyer"       # a hen is built as a bird and weighs as one that walks
         droid = cls in ("droid", "mech")
-        density = 1.0 if droid else DENSITY[mat] * (0.5 if flies else 1.0)
+        density = 1.0 if droid else DENSITY[mat] * (0.5 if flies and mat == "flesh" else 1.0)
         kind = ("droid" if droid else "floater" if (mat == "hollow" or build == "floater") else "flier" if flies else "sea creature" if build == "swimmer" else "terrestrial")
         pack = ""
         if s and float(s["M_after"]) > 0:
@@ -88,6 +100,8 @@ def main():
             if abs(own - want) > 0.01 * max(want, 0.05):
                 pack = "%.3g" % own
         groups[(kind, "%.3g" % density, build, pack)].append(n)
+        if not droid and b:
+            body_mass[n] = (b["size_after"], b["mass_after"])
     out = ['<?xml version="1.0" encoding="utf-8"?>',
            "<!-- What a creature is, in two words: its kind (droid, terrestrial, flier, sea creature, floater) and its build. With its size these give its mass, its pack and its pull.",
            "     density: the mass of its body against flesh of the same size (gas 0.1, a body that flies 0.5, stone 2.5). pack: only where the strength table has its own number.",
@@ -121,10 +135,10 @@ def main():
                                r["costStuff"], r["stuff"], r["weapon"], r["apparel"], r["is_stuff"], r["natural_rock"], r["mineable"], w["mass_after"], w["rule"], w["kind"], w["stuff_used"]]) + "\n")
             n += 1
     with open(os.path.join(MOD, "tests", "strength.tsv"), "w", encoding="utf-8") as f:
-        f.write("defName\tbuild\tmass\tpackAnimal\tsize\tpackDay\tpullDay\n")
+        f.write("defName\tbuild\tmass\tpackAnimal\tsize\tpackDay\tpullDay\tbodySize\tbodyMass\n")     # bodyMass: what the game must say, by the kind of the body (beasts.csv)
         for r in strength:
             if r["cls"] not in ("vehicle", "special"):
-                f.write("\t".join([r["defName"] + ("/" + r["xenotype"] if r["xenotype"] else ""), r["build"], r["M_after"], r["packAnimal"], r["body_size_after"], r["pack_day"], r["pull_day"]]) + "\n")
+                f.write("\t".join([r["defName"] + ("/" + r["xenotype"] if r["xenotype"] else ""), r["build"], r["M_after"], r["packAnimal"], r["body_size_after"], r["pack_day"], r["pull_day"], *(body_mass.get(r["defName"]) or ((r["body_size_after"], r["M_after"]) if r["cls"] in ("droid", "mech") and not r["xenotype"] else ("", "")))]) + "\n")
     print("rules: %d exceptions; creatures: %d in %d groups, %d with their own pack; test things %d" %
           (n_ex, sum(map(len, groups.values())), len(groups), sum(len(v) for k, v in groups.items() if k[3]), n))
 

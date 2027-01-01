@@ -1,0 +1,40 @@
+[
+ {
+  "id": "RM_WagonLarge",
+  "rimflow_item_id": "RIMMANDRAKE_BUILD_REAL_PULL_BIG_WAGONS_SHUTTLE_HOLDS_AND_THE",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "east",
+   "south",
+   "north"
+  ],
+  "target_def": "RM_WagonLarge",
+  "target_texpath": "Things/Building/RM_WagonLarge",
+  "install_to": "src/RimMandrake/TrueWeight/Textures/Things/Building/RM_WagonLarge_{facing}.png",
+  "biome_neutral": true,
+  "prompt": "RimWorld game building sprite: a big empty wooden freight wagon of a desert caravan, standing unhitched with no animal and no person. A long high-sided box of weathered planks bound with dull steel straps, four heavy spoked wooden wheels with worn steel tyres, the rear pair larger than the front pair, one long draught pole at the front lying low. The box is open at the top and empty, so the plank floor can be seen. The wagon is twice as long as it is wide. Seen from above at a slight tilt in the game's usual three-quarter view, the whole wagon inside the picture with a small margin, no ground, no shadow on the ground, no background scenery. East view: the wagon lies along the width of the picture with its pole to the right. South view: its length runs up and down the picture with the pole at the bottom. North view: its length runs up and down with the pole at the top.",
+  "style_notes": "realistic painted illustration, grounded and believable, matte surfaces, sun-bleached grey-brown wood, dull scuffed steel, dust in the joints; readable at small size; no canvas roof, no cloth cover, no cargo, no lettering",
+  "drawsize": 4.6,
+  "priority": 20
+ },
+ {
+  "id": "RM_WagonLight",
+  "rimflow_item_id": "RIMMANDRAKE_BUILD_REAL_PULL_BIG_WAGONS_SHUTTLE_HOLDS_AND_THE",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "east",
+   "south",
+   "north"
+  ],
+  "target_def": "RM_WagonLight",
+  "target_texpath": "Things/Building/RM_WagonLight",
+  "install_to": "src/RimMandrake/TrueWeight/Textures/Things/Building/RM_WagonLight_{facing}.png",
+  "biome_neutral": true,
+  "prompt": "RimWorld game building sprite: a small light wooden wagon of a desert caravan, standing unhitched with no animal and no person. A shallow open box with low slatted sides of weathered planks, four thin spoked wooden wheels of one size, two slim draught shafts at the front lying low. The box is empty, so the plank floor can be seen. The wagon is one and a half times as long as it is wide and looks clearly lighter and lower than a freight wagon. Seen from above at a slight tilt in the game's usual three-quarter view, the whole wagon inside the picture with a small margin, no ground, no shadow on the ground, no background scenery. East view: the wagon lies along the width of the picture with its pole to the right. South view: its length runs up and down the picture with the pole at the bottom. North view: its length runs up and down with the pole at the top.",
+  "style_notes": "realistic painted illustration, grounded and believable, matte surfaces, sun-bleached grey-brown wood, a few dull steel fittings, rope lashings at the corners; readable at small size; no canvas roof, no cloth cover, no cargo, no lettering",
+  "drawsize": 3.4,
+  "priority": 20
+ }
+]

@@ -9,6 +9,8 @@ namespace RimMandrake.TrueWeight
 {
     public class RM_StuffOrder { public string stuffCategory, good; }
     public class RM_CategoryName { public string nameHolds, category; }
+    /// <summary>A full vessel of FlowWorks, by the start of its name: the empty vessel and its litres, a kilogram each.</summary>
+    public class RM_Vessel { public string prefix; public float massKg; }
     public class RM_MassException { public string defName, kind, value, reason; public float mendedMassKg; }
 
     /// <summary>The fields of Defs/RM_MassRules.xml. A field with no reader here says nothing to the game and stands for the page.</summary>
@@ -17,7 +19,7 @@ namespace RimMandrake.TrueWeight
         public float timesTen, litreKg;
         public List<string> heavyCategories = new List<string>();
         public string heavyByNamePrefix;
-        public List<string> keepUnits = new List<string>();
+        public List<string> keepUnits = new List<string>(), gems = new List<string>();
         public string gildedStuffWeighsAs;
         public List<RM_StuffOrder> defaultStuffOrder = new List<RM_StuffOrder>();
         public int wallUnitsPerCell, coverUnitsPerCell, stoneMultiplier, furnitureDivisor;
@@ -39,6 +41,7 @@ namespace RimMandrake.TrueWeight
         public List<RM_CategoryName> categoryMap = new List<RM_CategoryName>();
         public string gemCategory, nameHeavyRegex, nameHeavyNotRegex;
         public List<RM_MassException> exceptions = new List<RM_MassException>();
+        public List<RM_Vessel> vessels = new List<RM_Vessel>();
     }
 
     public class RM_Good
@@ -89,7 +92,7 @@ namespace RimMandrake.TrueWeight
 
         public void AddGood(RM_Good g)
         {
-            bool plain = g.cats.Count == 0, gem = g.cats.Contains(R.gemCategory);
+            bool plain = g.cats.Count == 0, gem = g.cats.Contains(R.gemCategory) || R.gems.Contains(g.name);
             foreach (string c in g.cats.ToArray())
                 foreach (RM_CategoryName m in R.categoryMap) if (c.Contains(m.nameHolds) && !g.cats.Contains(m.category)) g.cats.Add(m.category);
             g.heavy = !keep.Contains(g.name) && !gem
@@ -103,6 +106,7 @@ namespace RimMandrake.TrueWeight
         {
             if (good == "Chemfuel") return R.litreKg;
             if (!goods.TryGetValue(good, out RM_Good g)) return 1f;
+            foreach (RM_Vessel v in R.vessels) if (good.StartsWith(v.prefix, StringComparison.Ordinal)) return v.massKg;
             return g.heavy ? g.mass * R.timesTen : g.mass;
         }
 

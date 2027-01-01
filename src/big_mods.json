@@ -187,7 +187,8 @@
         {"folder": "RimMandrake/Oracle", "name": "Oracle"},
         {"folder": "RimMandrake/LoreStages", "name": "Lore Stages"},
         {"folder": "RimMandrake/MandrakePatches", "name": "The general fixes"},
-        {"folder": "RimMandrake/SouthDrawsFront", "name": "The draw-order rule"}
+        {"folder": "RimMandrake/SouthDrawsFront", "name": "The draw-order rule"},
+        {"folder": "RimMandrake/TrueWeight", "name": "True Weight"}
       ]
     },
     "star_wars_technology": {

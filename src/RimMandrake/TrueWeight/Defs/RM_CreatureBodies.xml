@@ -11,7 +11,7 @@
         <creatures><li>Drone_Hunter</li><li>Drone_Sentry</li><li>Drone_Wasp</li><li>GR_ArchotechCentipede</li><li>GR_Mechabear</li><li>GR_Mechacat</li><li>GR_Mechachicken</li><li>GR_Mechahorse</li><li>GR_Mechalope</li><li>GR_Mechamime</li><li>GR_Mechamuffalo</li><li>GR_Mecharat</li><li>GR_Mechaspider</li><li>GR_Mechathrumbo</li><li>GR_Mechaturtle</li><li>GR_Mechawolf</li><li>Mech_Agrihand</li><li>Mech_Apocriton</li><li>Mech_CentipedeBlaster</li><li>Mech_CentipedeBurner</li><li>Mech_CentipedeGunner</li><li>Mech_Centurion</li><li>Mech_Cleansweeper</li><li>Mech_Constructoid</li><li>Mech_Cyclops</li><li>Mech_Diabolus</li><li>Mech_Fabricor</li><li>Mech_Lancer</li><li>Mech_Legionary</li><li>Mech_Lifter</li><li>Mech_Militor</li><li>Mech_Paramedic</li><li>Mech_Pikeman</li><li>Mech_Scorcher</li><li>Mech_Scyther</li><li>Mech_Termite</li><li>Mech_Tesseron</li><li>Mech_Tunneler</li><li>Mech_WarUrchin</li><li>Mech_Warqueen</li><li>RM_AncientServitor</li><li>RM_Borehulk</li><li>RM_CathedralRoach</li><li>RM_HullBolt</li><li>RM_LivingBolt</li><li>RSW_DW_Race_JDSCIS_AQ_Battle_Droid</li><li>RSW_DW_Race_JDSCIS_B1_Battle_Droid</li><li>RSW_DW_Race_JDSCIS_B1_Commander_Droid</li><li>RSW_DW_Race_JDSCIS_B1_Security_Droid</li><li>RSW_DW_Race_JDSCIS_B2_HA_Super_Battle_Droid</li><li>RSW_DW_Race_JDSCIS_B2_Super_Battle_Droid</li><li>RSW_DW_Race_JDSCIS_BX_Commando_Droid</li><li>RSW_DW_Race_JDSCIS_DSD1_Dwarf_Spider_Droid</li><li>RSW_DW_Race_JDSCIS_Demolition_Droid</li><li>RSW_DW_Race_JDSCIS_Droideka_Droid</li><li>RSW_DW_Race_JDSCIS_Droideka_Sharpshooter_Droid</li><li>RSW_DW_Race_JDSCIS_IG-100_MagnaGuards</li><li>RSW_DW_Race_JDSCIS_LR-57_Combat_Droid</li><li>RSW_DW_Race_JDSCIS_Pistoeka_Sotage_Droid</li><li>RSW_DW_Race_JDSCIS_ST_Super_Tactical_Droid</li><li>RSW_DW_Race_JDSCIS_T1_Tactical_Droid</li><li>RSW_DW_Race_OuterRim_AstromechDroid</li><li>RSW_DW_Race_OuterRim_BattleDroid</li><li>RSW_DW_Race_OuterRim_BattleDroidAdvanced</li><li>RSW_DW_Race_OuterRim_CommandoDroid</li><li>RSW_DW_Race_OuterRim_DUMDroid</li><li>RSW_DW_Race_OuterRim_DestroyerDroid</li><li>RSW_DW_Race_OuterRim_FX7Droid</li><li>RSW_DW_Race_OuterRim_GNKDroid</li><li>RSW_DW_Race_OuterRim_HKDroid</li><li>RSW_DW_Race_OuterRim_ImperialLaborDroid</li><li>RSW_DW_Race_OuterRim_KXSecurityDroid</li><li>RSW_DW_Race_OuterRim_MSEDroid</li><li>RSW_DW_Race_OuterRim_MagnaGuardDroid</li><li>RSW_DW_Race_OuterRim_MuckrakerDroid</li><li>RSW_DW_Race_OuterRim_ProtocolDroid</li><li>RSW_DW_Race_OuterRim_SalvageAssistDroid</li><li>RSW_DW_Race_OuterRim_SuperBattleDroid</li><li>RSW_DW_Race_OuterRim_SuperTacticalDroid</li><li>RSW_DW_Race_OuterRim_TacticalDroid</li><li>RSW_DW_Race_Primitive_G2Unit</li><li>RSW_DW_Race_Primitive_Junker</li><li>RSW_DW_Race_guy762_DroidRace_3Cseries</li><li>RSW_DW_Race_guy762_DroidRace_ADMkI</li><li>RSW_DW_Race_guy762_DroidRace_ADMkIV</li><li>RSW_DW_Race_guy762_DroidRace_ADMkIV_sith</li><li>RSW_DW_Race_guy762_DroidRace_ADMkI_sf</li><li>RSW_DW_Race_guy762_DroidRace_DevAD</li><li>RSW_DW_Race_guy762_DroidRace_DevWD</li><li>RSW_DW_Race_guy762_DroidRace_GE3LD</li><li>RSW_DW_Race_guy762_DroidRace_GE3PD</li><li>RSW_DW_Race_guy762_DroidRace_GOTO</li><li>RSW_DW_Race_guy762_DroidRace_HK50series</li><li>RSW_DW_Race_guy762_DroidRace_HK51series</li><li>RSW_DW_Race_guy762_DroidRace_HKseries</li><li>RSW_DW_Race_guy762_DroidRace_ITseries</li><li>RSW_DW_Race_guy762_DroidRace_KM1HMD</li><li>RSW_DW_Race_guy762_DroidRace_KM1MD</li><li>RSW_DW_Race_guy762_DroidRace_KX12APD</li><li>RSW_DW_Race_guy762_DroidRace_KX12UPD</li><li>RSW_DW_Race_guy762_DroidRace_MPDMkI</li><li>RSW_DW_Race_guy762_DroidRace_R8009UD</li><li>RSW_DW_Race_guy762_DroidRace_SentWD</li><li>RSW_DW_Race_guy762_DroidRace_T3series</li><li>VFEP_Mech_Spidermine</li><li>VFEP_Mech_Wardrone</li><li>VGE_Astronaut</li><li>VGE_Astropede</li><li>VGE_Hunter</li></creatures>
       </li>
       <li>
-        <kind>flier</kind><density>0.05</density><build>insect and crab</build>
+        <kind>flier</kind><density>0.1</density><build>insect and crab</build>
         <creatures><li>RM_FeverSwarm</li></creatures>
       </li>
       <li>
@@ -35,20 +35,12 @@
         <creatures><li>RSW_Porg</li><li>RSW_Whisperbird</li></creatures>
       </li>
       <li>
-        <kind>floater</kind><density>0.05</density><build>floater</build>
-        <creatures><li>RSW_Beldon</li></creatures>
-      </li>
-      <li>
-        <kind>floater</kind><density>0.05</density><build>flyer</build>
-        <creatures><li>RM_Blisterfloat</li><li>RM_Dwommo</li><li>RM_Suush</li><li>RUT_EmperorVulture</li></creatures>
-      </li>
-      <li>
-        <kind>floater</kind><density>0.05</density><build>serpent</build>
-        <creatures><li>RSW_Sacapillar</li></creatures>
-      </li>
-      <li>
         <kind>floater</kind><density>0.1</density><build>floater</build>
-        <creatures><li>RM_InfectedAerofleet</li></creatures>
+        <creatures><li>RM_InfectedAerofleet</li><li>RSW_Beldon</li></creatures>
+      </li>
+      <li>
+        <kind>floater</kind><density>0.1</density><build>flyer</build>
+        <creatures><li>RM_Blisterfloat</li><li>RM_Dwommo</li><li>RM_Suush</li><li>RUT_EmperorVulture</li></creatures>
       </li>
       <li>
         <kind>floater</kind><density>0.1</density><build>insect and crab</build>
@@ -60,7 +52,7 @@
       </li>
       <li>
         <kind>floater</kind><density>0.1</density><build>serpent</build>
-        <creatures><li>RM_Bladderboil</li><li>RM_Corrik</li></creatures>
+        <creatures><li>RM_Bladderboil</li><li>RM_Corrik</li><li>RSW_Sacapillar</li></creatures>
       </li>
       <li>
         <kind>floater</kind><density>0.1</density><build>swimmer</build>
@@ -145,6 +137,14 @@
       <li>
         <kind>terrestrial</kind><density>1</density><build>paws</build>
         <creatures><li>BogHound</li><li>Fingerspike</li><li>Fox_Arctic</li><li>Fox_Fennec</li><li>Fox_Red</li><li>GR_Bearwolf</li><li>GR_Beaverwolf</li><li>GR_Boomwolf</li><li>GR_Catwolf</li><li>GR_Chickenwolf</li><li>GR_Dogman</li><li>GR_EldritchWolf</li><li>GR_Manwolf</li><li>GR_Muffalowolf</li><li>GR_ParagonWolf</li><li>GR_Thrumwolf</li><li>GR_Wolfalope</li><li>GR_Wolfbear</li><li>GR_Wolfbeaver</li><li>GR_Wolfcat</li><li>GR_Wolfchicken</li><li>GR_Wolffalo</li><li>GR_Wolfhorse</li><li>GR_Wolfscarab</li><li>GR_Wolfsnake</li><li>Husky</li><li>IronScruff_Flatworm</li><li>LabradorRetriever</li><li>PrairieDog</li><li>RM_Drokattak</li><li>RM_Gorrud</li><li>RM_Liliana</li><li>RM_Shivven</li><li>RM_Sloshbelly</li><li>RM_Ssurr</li><li>RM_ThrummelBroodmother</li><li>RM_Ysvaltha</li><li>RSW_Akk</li><li>RSW_Anooba</li><li>RSW_Boarwolf</li><li>RSW_CorellianHound</li><li>RSW_FrogDog</li><li>RSW_LothWolf</li><li>RSW_Tukata</li><li>RSW_Vornskyr</li><li>Warg</li><li>Wolf_Arctic</li><li>Wolf_Great</li><li>Wolf_Timber</li><li>YorkshireTerrier</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>1</density><build>people</build><pack>2.01</pack>
+        <creatures><li>Revenant</li></creatures>
+      </li>
+      <li>
+        <kind>terrestrial</kind><density>1</density><build>people</build><pack>3.14</pack>
+        <creatures><li>Sightstealer</li></creatures>
       </li>
       <li>
         <kind>terrestrial</kind><density>1</density><build>serpent</build>

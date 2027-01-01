@@ -44,7 +44,7 @@ namespace RimMandrake.TrueWeight
                 inputs[d] = new RM_ThingIn
                 {
                     name = d.defName, kind = kind, thingClass = d.thingClass?.Name ?? "", cellsX = d.size.x, cellsZ = d.size.z, fill = d.fillPercent, impassable = d.passability == Traversability.Impassable,
-                    comps = d.comps?.Select(c => c.compClass?.FullName ?? "").ToList() ?? new List<string>(), rockInPlace = d.building != null && (d.building.isNaturalRock || d.building.mineableThing != null),
+                    comps = d.comps?.Select(c => c.compClass?.FullName ?? "").ToList() ?? new List<string>(), rockInPlace = d.building != null && (d.building.isNaturalRock || d.mineable),
                     massToday = Now(d), massAuthored = d.statBases != null && d.statBases.StatListContains(StatDefOf.Mass) ? Now(d) : 0f, costStuff = d.costStuffCount,
                     stuffCats = d.stuffCategories?.Select(c => c.defName).ToList() ?? new List<string>(), costList = Pairs(d.costList)
                 };

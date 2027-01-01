@@ -1,0 +1,8 @@
+{
+  "mod": "TrueWeight",
+  "tier": "mods__mandrake_rm_trueweight__mandrake_rm_flowworks__ray1203_simplecamerasetting__void_charactereditor",
+  "why": "True Weight needs Harmony only. Flow Works is on the list for its full bottles, buckets and barrels, whose masses True Weight writes.",
+  "also": {
+    "mandrake.rm.flowworks": "RM_MassRules.xml names its vessels by the start of their defNames; without them that rule meets nothing."
+  }
+}

@@ -1,0 +1,27 @@
+# True Weight: the one decider of masses, pull, wagons and shuttle holds
+
+Code: `src/RimMandrake/TrueWeight/Source/RM_TrueWeightMod.cs`, `src/RimMandrake/TrueWeight/Source/RM_Masses.cs`, `src/RimMandrake/TrueWeight/Source/RM_Bodies.cs`, `src/RimMandrake/TrueWeight/Source/RM_Wagons.cs`, `src/RimMandrake/TrueWeight/Source/RM_Crafts.cs`, `src/RimMandrake/TrueWeight/Source/RM_Defs.cs`, `src/RimMandrake/TrueWeight/Source/RM_WeightProof.cs`, `src/RimMandrake/TrueWeight/Source/Kernel/RM_MassKernel.cs`, `src/RimMandrake/TrueWeight/Source/Kernel/RM_StrengthKernel.cs`, `src/RimMandrake/TrueWeight/Source/Kernel/RM_RoomKernel.cs`, `src/RimMandrake/TrueWeight/tools/make_data.py`, `src/RimMandrake/TrueWeight/live_trueweight.py`.
+Tests: `src/RimMandrake/TrueWeight/selftest_trueweight.py` (offline, the kernel), `src/RimMandrake/TrueWeight/live_trueweight.py` (a running game, every promise again and the sections below).
+
+What it is: one mod that reads every def once at the start, and writes what things weigh, what beasts carry and pull, what a caravan with wagons can move, and what a shuttle holds. No other mod of ours writes a mass. Gimme A Hand reads the mass from here and owns what a person lifts by hand. The laws come from HanSolo `concepts/WholeGame/mass_and_strength/`; the picks made while building are in its `BUILD_STATE.md`.
+
+## PROMISES
+
+- **a-thing-weighs-what-went-into-it.** A good weighs its real kilograms, a built thing weighs its recipe, a full bottle, bucket or barrel weighs its litres, and the 117 machines whose recipe is far too heavy weigh their mended figure. The game's number equals the table of HanSolo within 1 %, or within one unit of the stuff.
+- **a-beast-is-as-strong-as-its-body.** A creature's mass is 60 kg x its kind's density x the cube of its body size; its pack and its pull follow from that mass and its build.
+- **the-team-sets-what-a-wagon-moves.** The caravan window's number is what the hitched beasts move on a road, never more than the wagons hold, plus the packs of the beasts that are free. Each beast does one thing.
+- **an-orbital-hold-counts-places.** A shuttle of the air is limited by weight, an orbital one by weight and by places: a full stack is one place.
+
+## LIFE CYCLES
+
+- The start of the game: read the defs, write the numbers. Each change in the settings screen puts every def back first, and then writes again; off and on again leaves the same numbers.
+- A reward or raid loot that the game picks under a limit of mass counts with the base game's masses, so it never comes out empty.
+
+## DOES NOT SURVIVE
+
+- A mod that changes a def's mass while the game runs: the next change in the settings writes our number over it.
+
+## ACCEPTS
+
+- Soft ground makes a full wagon slow and never stops it. The window shows the road's number.
+- The price of a thing whose recipe changed stays as it was.
