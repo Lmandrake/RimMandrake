@@ -404,13 +404,37 @@ def is_slim(dest) -> bool:
     return got[:len(SLIM_PATTERNS)] == list(SLIM_PATTERNS) and git("config", "--bool", "core.sparseCheckout", cwd=dest, check=False) == "true"
 
 
+def mend_cut_media(dest) -> None:
+    """Repair what a killed `git sparse-checkout` leaves (a deploy under `timeout 60`, 2027-01-01): media on disk that the
+    index has no stat for, which git then never takes away again (6 GB stayed, exit 0), and a half-written file, which a
+    deploy would copy into the game. Only a media file that is a shorter start of its own index blob is written again:
+    any other changed file is somebody's edit."""
+    git("update-index", "-q", "--refresh", cwd=dest, check=False)   # exit 1 only says that some file is changed
+    for p in git("diff-files", "--name-only", "-z", "--diff-filter=M", cwd=dest).split("\0"):
+        f = Path(dest) / p
+        if not p.lower().endswith(tuple("." + e for e in SLIM_MEDIA)) or f.is_symlink() or not f.is_file():
+            continue
+        blob = subprocess.run(["git", "cat-file", "blob", ":" + p], cwd=dest, capture_output=True, check=True).stdout
+        have = f.read_bytes()
+        if len(have) < len(blob) and blob.startswith(have):
+            git("--literal-pathspecs", "checkout-index", "-f", "-u", "--", p, cwd=dest)
+
+
 def shape(dest, slim: bool) -> str:
     """Make the clone `dest` slim (no media files) or full (every file). git leaves out or brings back only what
-    differs. -> one line that says what it is now. Raises on a git failure."""
+    differs. -> one line that says what it is now, with the count of the changed media that stay in a slim clone.
+    Raises on a git failure."""
     if slim:
+        mend_cut_media(dest)
         git("sparse-checkout", "set", "--no-cone", *SLIM_PATTERNS, cwd=dest)
-        return "slim (no %s)" % ", ".join(SLIM_MEDIA[:4] + ("...",))
+        ends = tuple("." + e for e in SLIM_MEDIA)
+        stay = [r[2:] for r in git("ls-files", "-v", "-z", cwd=dest).split("\0")
+                if r[:1] != "S" and r.lower().endswith(ends)]
+        return "slim (no %s)%s" % (", ".join(SLIM_MEDIA[:4] + ("...",)),
+                                   "; %d media file(s) stay, changed here: %s" % (len(stay), ", ".join(stay[:3]))
+                                   if stay else "")
     git("sparse-checkout", "disable", cwd=dest)
+    mend_cut_media(dest)
     return "full"
 
 

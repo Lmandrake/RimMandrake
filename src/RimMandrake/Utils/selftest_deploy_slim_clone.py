@@ -351,8 +351,44 @@ def t_a_deploy_command_returns_its_clone_slim():
         check("exception preserves untracked media", Path(clone, "Mod/Textures/new.png").read_text() == "new media")
 
 
+def t_a_cut_widen_is_repaired():
+    """`timeout 60 deploy_custom_mods.py` was killed while git wrote the media (2027-01-01, Guardian): the files were on
+    disk, the index still said `skip`, and each later "restored to slim" left 6 GB there. One picture was cut to 0 bytes."""
+    with tempfile.TemporaryDirectory() as tmp:
+        origin, clone = os.path.join(tmp, "origin"), os.path.join(tmp, "clone")
+        make_repo(origin)
+        tex = Path(origin, "Mod/Textures")
+        for name in ("cut", "empty", "edited", "longer"):
+            (tex / (name + ".png")).write_text("PICTURE " + name)
+        git(origin, "add", "Mod")
+        git(origin, "commit", "-qm", "more", "Mod")
+        subprocess.run(["git", "clone", "-q", "--no-checkout", origin, clone], check=True, capture_output=True)
+        S.shape(clone, slim=True)
+        git(clone, "checkout", "-q")
+        tex = Path(clone, "Mod/Textures")
+
+        def cut():
+            """What the kill leaves: media on disk that the index does not know, one of them half-written."""
+            tex.mkdir(exist_ok=True)
+            for name, text in (("a", "PNG"), ("cut", "PICT"), ("empty", ""), ("edited", "MINE"),
+                               ("longer", "PICTURE longer and mine")):
+                (tex / (name + ".png")).write_text(text)
+                os.utime(tex / (name + ".png"), (1e9, 1e9))
+        check("planted: the slim clone holds no media", not tex.exists())
+        cut()
+        S.shape(clone, slim=False)
+        check("a half-written picture is whole again after the widen", (tex / "cut.png").read_text() == "PICTURE cut"
+              and (tex / "empty.png").read_text() == "PICTURE empty", (tex / "cut.png").read_text())
+        check("an edited picture is not touched", (tex / "edited.png").read_text() == "MINE"
+              and (tex / "longer.png").read_text() == "PICTURE longer and mine")
+        said = S.shape(clone, slim=True)
+        left = sorted(x.name for x in tex.iterdir())
+        check("the restore takes every unedited picture away", left == ["edited.png", "longer.png"], str(left))
+        check("the restore says what it left", "2 media file(s) stay" in said, said)
+
+
 def main():
-    for t in (t_a_slim_clone_is_made_full_before_the_plan, t_a_run_that_stops_before_the_plan_never_widens,
+    for t in (t_a_cut_widen_is_repaired, t_a_slim_clone_is_made_full_before_the_plan, t_a_run_that_stops_before_the_plan_never_widens,
               t_a_gate_plan_never_widens, t_composed_gate_skips_media, t_a_source_outside_the_clone_never_widens_it,
               t_a_deploy_command_returns_its_clone_slim, t_a_compose_run_widens_for_media_and_restores_slim):
         try:

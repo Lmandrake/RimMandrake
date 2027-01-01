@@ -45,4 +45,11 @@ Archmagi).
 
 - **a-deploy-command-returns-its-clone-slim.** A plan, apply, pull, refused target or exception restores a clone that started slim after all media reads end. A clone that started full stays full. Modified and untracked media survive restoration, including media imported by `--pull`. The December 10 quiet-map Codex job stayed about 5.8 GB after an Ignition plan; full media are needed during deployment, not throughout the remaining job.
 
+- **a-cut-widen-is-repaired.** A command that is killed while git writes the media (`timeout 60 deploy_custom_mods.py`)
+  leaves files that the index has no stat for, and a half-written one. The next `scratch_clone.shape` on that clone,
+  full or slim, writes each half-written media file again (`mend_cut_media`: a shorter start of its own blob), and a
+  restore to slim takes every unchanged media file away. An edited media file is not touched, and the line of the
+  restore counts the media that stay. Measured 2027-01-01 on Guardian: 28,153 pictures (6 GB) stayed through two
+  deploys that said "restored to slim", and one texture was 0 bytes.
+
 Offline simulation: yes. Small Git repositories with real sparse checkouts and throwaway game folders decide media visibility, copying, preservation and restoration; no game or provider is needed.
