@@ -28,6 +28,7 @@ namespace RimMandrake.SouthDrawsFront
             public float floor;         // the lowest height of vanilla's that goes into the row: under it lies the ground
             public int x, depth;
             public bool over;           // in the second band (OverPlaces)
+            public bool wide;           // a beast of more than K.WideBeast cells
         }
 
         private enum Whose { Nobody, InBand, KeepsHeight }
@@ -101,6 +102,8 @@ namespace RimMandrake.SouthDrawsFront
             return Flat(b.def, r) ? r.maxZ : r.minZ;
         }
 
+        private static bool Wide(Pawn p) => p != null && !p.RaceProps.Humanlike && PawnPictures.Cells(p) > K.WideBeast;
+
         private static bool Flat(ThingDef def, CellRect r) => r.Height > 1 && def.passability == Traversability.Standable;
 
         /// <summary>The foot of what lies or stands on this cell: a table, a bed or a shelf lifts it to its own row.</summary>
@@ -145,6 +148,7 @@ namespace RimMandrake.SouthDrawsFront
                 r.foot = p.pather != null && p.pather.MovingNow ? K.WalkingFoot(p.Drawer.tweener.TweenedPos.z - 0.5f) : c.z;
                 r.foot = OnTop(map, c.x, c.z, r.foot);
                 r.over = OverPlaces.Pawns(map, c);
+                r.wide = Wide(p);
             }
             else if (t is Building)
             {
@@ -175,6 +179,7 @@ namespace RimMandrake.SouthDrawsFront
                     if (r.owner == K.Owner.Item || r.owner == K.Owner.Pawn)
                         r.over = t is Corpse ? OverPlaces.Corpses(map, c) : OverPlaces.Items(map, c);
                 }
+                r.wide = t is Corpse dead && Wide(dead.InnerPawn);
                 if (t is Corpse corpse)
                     // Corpse.DynamicDrawPhaseAt adds a random number to the height; it lies as a sleeper does.
                     r.shift = K.LayerAltitude(K.LyingLayer - layer) - (corpse.InnerPawn?.Drawer.SeededYOffset ?? 0f);
@@ -203,7 +208,7 @@ namespace RimMandrake.SouthDrawsFront
                 to = r.baseY + r.step * (K.PlantsTo + 0.0007f * Mathf.Clamp01((y - r.floor) / 4f));
                 return true;
             }
-            if (!K.Place(r.owner, y + r.shift, r.x, r.depth, r.over, out float place, out slope))
+            if (!K.Place(r.owner, y + r.shift, r.x, r.depth, r.over, out float place, out slope, r.wide))
                 return false;
             to = r.baseY + r.step * place;
             slope *= r.step;

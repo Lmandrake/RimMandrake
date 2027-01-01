@@ -100,11 +100,16 @@ namespace RimMandrake.SouthDrawsFront
             return 1f - (t < 0f ? 0f : t > 1f ? 1f : t);
         }
 
-        /// <summary>A flying pawn's offset from the Pawn layer: southern ones in front, and higher the higher it flies.</summary>
-        public static float FlightOffset(float z, int mapSizeZ, float flightFactor)
+        // Fliers of one row lie apart by their own number, in the lower part of the row's height.
+        public const int FlightSlots = 24;
+        public const float FlightSlot = 4f * DepthStep;
+
+        /// <summary>A flying pawn's offset from the Pawn layer: southern ones in front, and higher the higher it flies. id: the
+        /// pawn's own number, so two in one row never share a height (they showed stripes of each other).</summary>
+        public static float FlightOffset(float z, int mapSizeZ, float flightFactor, int id)
         {
             float f = flightFactor < 0f ? 0f : flightFactor > 1f ? 1f : flightFactor;
-            return FlightFloor + FlightBand * (Southness(z, mapSizeZ) + f);
+            return FlightFloor + FlightBand * (Southness(z, mapSizeZ) + f) + Column(id, FlightSlots) * FlightSlot;
         }
 
         /// <summary>Does the rule order this building, and does another mod's picture on it move with it? (Gimme Some Slack asks
@@ -194,8 +199,22 @@ namespace RimMandrake.SouthDrawsFront
         }
 
         // One pawn's own pictures, from its base: u in node layers. Its numbered nodes lie at -6..34, a weapon at -10 or 90.
+        // The start of each pawn's place is kept for wide beasts (WidePlace).
         private static readonly float[] NodeAt = { -100f, -6f, 34f, 105f, 2700f };
-        private static readonly float[] NodeTo = { 0f, 0.003f, 0.067f, 0.076f, 0.0795f };
+        private static readonly float[] NodeTo = { 0.0125f, 0.0128f, 0.0728f, 0.077f, 0.0795f };
+
+        // A beast wider than this reaches over the next one that has its column: three standing columns, two lying, were made for
+        // people. Such beasts share the start of their column's place, four of them, each a body and what lies on it. So they lie
+        // behind a smaller one of their column, and only two that stand 12 cells apart (lying: 8) have one height.
+        public const float WideBeast = 2f;       // cells
+        public const float WideSlot = 0.003f;    // of the row
+        private const int WideSlots = 4;
+
+        private static float WidePlace(float u, int x, int columns, out float slope)
+        {
+            slope = u <= 0f || u >= 1f ? 0f : WideSlot / 2f;
+            return Column(x, columns * WideSlots) / columns * WideSlot + (u <= 0f ? 0f : u >= 1f ? WideSlot / 2f : u * WideSlot / 2f);
+        }
 
         /// <summary>The order between columns that stand side by side in one row: neighbours never share a place.</summary>
         public static int Column(int x, int columns)
@@ -206,8 +225,9 @@ namespace RimMandrake.SouthDrawsFront
 
         /// <summary>Where a picture at vanilla's height y lies inside its row, 0..1; false when it keeps its height (under the
         /// band, or over people on purpose). slope: how much of a height difference is kept, as part of a row per cell of y.
-        /// x: the thing's column. depth: how many rows its cell lies north of its foot (an item on a deep table).</summary>
-        public static bool Place(Owner owner, float y, int x, int depth, bool over, out float place, out float slope)
+        /// x: the thing's column. depth: how many rows its cell lies north of its foot (an item on a deep table).
+        /// wide: a beast of more than WideBeast cells.</summary>
+        public static bool Place(Owner owner, float y, int x, int depth, bool over, out float place, out float slope, bool wide = false)
         {
             float v = y / LayerSpacing;
             place = slope = 0f;
@@ -225,7 +245,8 @@ namespace RimMandrake.SouthDrawsFront
             {
                 if (v >= PawnLayer + 1f) return false;
                 bool stands = v >= OverheadLayer;
-                float at = Along(NodeAt, NodeTo, (y - LayerAltitude(stands ? PawnLayer : LyingLayer)) / NodeUnit, out slope);
+                float u = (y - LayerAltitude(stands ? PawnLayer : LyingLayer)) / NodeUnit;
+                float at = wide ? WidePlace(u, x, stands ? StandingColumns : LyingColumns, out slope) : Along(NodeAt, NodeTo, u, out slope);
                 slope /= NodeUnit;
                 place = at + (stands
                     ? (over ? OverStandingFrom : StandingFrom) + Column(x, StandingColumns) * PawnSlot

@@ -13,7 +13,7 @@ namespace RimMandrake.SouthDrawsFront
                 return tracker.SeededYOffset;   // off, carried, in a container or a caravan: vanilla
             // On the ground: the Pawn layer itself. Its row is found when it is drawn (Band.cs).
             return pawn.flight != null && pawn.flight.Flying
-                ? SouthDrawsFrontKernel.FlightOffset(tracker.tweener.TweenedPos.z, map.Size.z, pawn.flight.PositionOffsetFactor) : 0f;
+                ? SouthDrawsFrontKernel.FlightOffset(tracker.tweener.TweenedPos.z, map.Size.z, pawn.flight.PositionOffsetFactor, pawn.thingIDNumber) : 0f;
         }
     }
 }

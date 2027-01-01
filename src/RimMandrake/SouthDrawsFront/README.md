@@ -86,4 +86,6 @@ place). `CrownsOverFog.LightAt` gives the light as it is and as it is corrected,
 Two things of one kind in one row have no "south". Each one gets a fixed place from its column, so the order stays the same after a
 reload and across the borders of map sections. The columns of large plants repeat after 24 cells, and after 12 on a map of 1000
 cells. There, two plants wider than 12 cells in one row can still show stripes. The columns of pawns repeat after 3 cells, of pawns
-that lie after 2, of buildings after 4. All pictures of a pawn lie flat, because two tilted pictures of different sizes cross.
+that lie after 2, of buildings after 4. Animals wider than 2 cells have four times as many columns (12 standing, 8 lying), each with
+room for the body and what lies on it; they draw behind a smaller pawn of their column. Two of them 12 cells apart can still show
+stripes where they overlap (only beasts wider than 12 cells do). Fliers of one row have 24 places by their own number. All pictures of a pawn lie flat, because two tilted pictures of different sizes cross.

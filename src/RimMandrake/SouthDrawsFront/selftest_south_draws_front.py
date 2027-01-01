@@ -202,7 +202,7 @@ def main():
     for map_z in (200, 250, 325):
         gap = row_step(map_z, c) * min(b[1] - a[2] for a, b in zip(rows, rows[1:]))
         check("row, map %d: two columns of pawns lie more than MinGap apart" % map_z,
-              row_step(map_z, c) * (c["PawnSlot"] - 0.076) > c["MinGap"] and gap >= 0, row_step(map_z, c) * (c["PawnSlot"] - 0.076) / DEPTH_STEP)
+              row_step(map_z, c) * (c["PawnSlot"] - 0.077) > c["MinGap"] and gap >= 0, row_step(map_z, c) * (c["PawnSlot"] - 0.077) / DEPTH_STEP)
     rng = random.Random(60)
     north_wins = sum(rng.uniform(-1, 1) > rng.uniform(-1, 1) for _ in range(1000))
     check(f"pawns: vanilla SeededYOffset puts the northern pawn in front in {north_wins}/1000 id pairs", 300 < north_wins < 700)

@@ -305,6 +305,7 @@ namespace Verse
     public class Thing
     {
         public IntVec3 Position;
+        public int thingIDNumber;
         public ThingDef def = new ThingDef();
         public Vector3 DrawPos;
         public Map Map;

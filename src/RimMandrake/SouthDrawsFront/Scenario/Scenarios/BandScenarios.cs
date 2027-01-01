@@ -207,11 +207,66 @@ public static partial class Scenarios
         Check("the lintel of a door and the cable of a bridge stay over people", Kept(Block("bridge", 120, 60, 1, 1, Traversability.Standable), 23 * Layer + 0.35f), "");
         Check("the band leaves BuildingOnTop + 0.30 to the Item layer free for other mods", K.BandTop <= 17 * Layer + 0.3001f && K.BandBottom > 13 * Layer, K.BandTop.ToString());
 
+        WideBeastsSideBySide(m);
         DrawnInRealTime(m, burrow, stem);
         LowLayersInRealTime();
         OnePawnsPictures();
         MapLayers();
         TheProbe();
+    }
+
+    // Beasts wider than the columns that a row tells apart (3 standing, 2 lying, none in the air): a herd of banthas and two beldons
+    // in one row showed stripes of each other (seen in the game, 2027-01-01).
+    static void WideBeastsSideBySide(Map m)
+    {
+        float closest = 9f, over = 9f, upright = 9f;
+        string where = "";
+        foreach (bool lies in new[] { false, true })
+            foreach (float cells in new[] { lies ? 2.5f : 3.2f, 4.2f, 10.9f })
+            {
+                float v = (lies ? 20 : 23) * Layer;
+                for (int x = 100; x < 104; x++)
+                    for (int dx = 1; dx < 12 && dx < cells; dx++)
+                    {
+                        Pawn a = Beast("a", m, x + 0.5f, 60.5f, 0f, cells), b = Beast("b", m, x + dx + 0.5f, 60.5f, 0f, cells);
+                        foreach (float na in new[] { 0f, Node })   // the body, and what lies on it
+                            foreach (float nb in new[] { 0f, Node })
+                            {
+                                if (lies && dx >= 8) continue;
+                                float gap = Math.Abs(Y(a, v + na) - Y(b, v + nb));
+                                if (gap < closest) { closest = gap; where = (lies ? "lying " : "standing ") + cells + " cells, " + dx + " apart"; }
+                            }
+                        // Somebody small in the same row stands before the beast with every picture, whatever their columns.
+                        if (dx % (lies ? 2 : 3) == 0)
+                        {
+                            Pawn small = Beast("small", m, x + dx + 0.5f, 60.5f, 0f, 1.5f);
+                            over = Math.Min(over, Y(small, v - 10 * Node) - Y(a, v + 3 * Node));
+                        }
+                    }
+                Pawn one = Beast("one", m, 100.5f, 60.5f, 0f, cells);
+                upright = Math.Min(upright, Y(one, v + Node) - Y(one, v));
+            }
+        Check("two beasts of one row, as wide as they are, never share a height", closest > 0.9f * K.MinGap, where + ": " + closest / K.DepthStep + " depth steps");
+        Check("... a small one in the same place of the row is in front of it with every picture", over > K.MinGap, (over / K.DepthStep).ToString());
+        Check("... and what lies on a beast stays over its body", upright > 0.9f * K.MinGap, (upright / K.DepthStep).ToString());
+        Pawn bigNorth = Beast("north", m, 103.5f, 61.5f, 0f, 10f), tiny = Beast("south", m, 100.5f, 60.5f, 0f, 1f);
+        Check("... and the southern row stays in front", Y(tiny, 23 * Layer - 10 * Node) > Y(bigNorth, 23 * Layer + 5 * Node), "");
+
+        closest = 9f;
+        var air = new List<Pawn>();
+        for (int i = 0; i < 24; i++)
+        {
+            Pawn p = Beast("flier " + i, m, 100.5f + i, 60.5f, 0f, 16f);
+            p.thingIDNumber = 5000 + i;
+            p.flight = new Pawn_FlightTracker { Flying = true, PositionOffsetFactor = 1f };
+            foreach (Pawn q in air) closest = Math.Min(closest, Math.Abs(q.Drawer.DrawPosY - p.Drawer.DrawPosY));
+            air.Add(p);
+        }
+        Check("24 fliers in one row: none shares a height with another", closest > K.MinGap * 0.9f, (closest / K.DepthStep).ToString());
+        Pawn south = Beast("southern flier", m, 100.5f, 59.5f, 0f, 16f);
+        south.thingIDNumber = 24;   // the lowest place of its row
+        south.flight = new Pawn_FlightTracker { Flying = true, PositionOffsetFactor = 1f };
+        Check("... and a flier one row south is in front of them all", air.TrueForAll(p => p.Drawer.DrawPosY < south.Drawer.DrawPosY), "");
     }
 
     static readonly Mesh Plane = new Mesh { bounds = new Bounds { extents = new Vector3(0.5f, 0f, 0.5f) } };
