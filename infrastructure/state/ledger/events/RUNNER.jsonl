@@ -18852,3 +18852,5 @@
 {"seat":"RUNNER","event":"raise","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","reason":"alarm: first in the BENCH queue","ts":"2027-01-01T11:07:52Z","tsn":1798801672108805648}
 {"seat":"RUNNER","event":"live","id":"OPS_DISK_DRAIN_XPPR_XYMP","result":"broken","detail":"Ops alarm DISK_LOW: disk.root_free_gb = 209.6 GB free on / (MEASURED), line < 210","ts":"2027-01-01T11:31:24Z","tsn":1798803084373101524}
 {"seat":"RUNNER","event":"raise","id":"OPS_DISK_DRAIN_XPPR_XYMP","reason":"alarm: first in the BENCH queue","ts":"2027-01-01T11:31:35Z","tsn":1798803095657705750}
+{"seat":"RUNNER","event":"note","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","text":"ops_watch: cleared at 2027-01-01T12:05:01Z (disk.pool_breach now 0)","ts":"2027-01-01T12:05:19Z","tsn":1798805119361861655}
+{"seat":"RUNNER","event":"note","id":"OPS_DISK_DRAIN_XPPR_XYMP","text":"ops_watch: cleared at 2027-01-01T12:05:01Z (disk.root_free_gb now 253.6)","ts":"2027-01-01T12:05:34Z","tsn":1798805134963537753}
