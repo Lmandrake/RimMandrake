@@ -64,7 +64,7 @@ screen is good for a machine's own screen (a droid that is not built yet, a scan
   picker, a profiler window, a cinematic.
 - `Widgets.DrawWindowBackground` is also called from about 30 other places that are not windows: gizmos with a readout
   (the slider gizmo, the mech power cell, psychic entropy), alerts, the long-event box, the main menu's boxes, the mods
-  page. They take the colours, and they must not take a thick frame: they are small.
+  page. These small readouts take the colours, and they must not take a thick frame: each one is small.
 - A sunk pane is `Widgets.DrawMenuSection`: a flat colour and a one-pixel box again (`MenuSectionBGFillColor`,
   `MenuSectionBGBorderColor`), called from about 40 places (tabs, listings, the thing filter, the health card, research,
   quests).
@@ -79,7 +79,7 @@ screen is good for a machine's own screen (a droid that is not built yet, a scan
 
 ## The one home
 
-`src/RimUtinni/MenuShell/Textures/Skin/skin.xml` is the one home. It sits under `Textures/` because each deploy tool of ours carries that folder (the HanSolo `deploy.sh` copies only the game's own folder names), and the game's texture loader reads only picture files there. It names each colour once (`face`, `plate`, `plateChosen`,
+`src/RimUtinni/MenuShell/Textures/Skin/skin.xml` is the one home. The home sits under `Textures/` because each deploy tool of ours carries that folder (the script `~/hansolo/harness/run_tools/deploy.sh` copies only the game's own folder names), and the game's texture loader reads only picture files there. The home names each colour once (`face`, `plate`, `plateChosen`,
 `line`, `ink`, `quiet`, `accent`, `bad`, `good`, `hover`, ...) and each texture once (`button`, `command`,
 `windowFrame`, `windowFace`, ...), and it lists the game's static fields with the named colour or texture that goes into
 each. Three readers take from it, and nothing else holds a colour of the interface:
@@ -163,17 +163,19 @@ from the home.
 
 ## Measured in a running game
 
-Measured on Dec 31 2026 between 3:50 PM and 4:27 PM PST on the game Steve2 of Guardian, RimWorld 1.7, on a small list: Harmony, Core, the five expansions, the bridge, advanced zoom, Character Editor,
-South Draws Front and the Menu Shell. The proof is `src/RimUtinni/MenuShell/prove_skin_live.py` (run it under the hold of
-one game); it reads `SkinReach.Proof`, opens windows and takes pictures.
+Measured on Dec 31 2026 between 3:50 PM and 6:08 PM PST on the game Steve2 of Guardian, with RimWorld 1.7.
+The mod list was small: Harmony, Core, the five expansions, the bridge, advanced zoom, Character Editor, South Draws
+Front and the Menu Shell. The proof is `src/RimUtinni/MenuShell/prove_skin_live.py`. Run the proof while the run holds
+the lock of one game (`python3 src/RimMandrake/rimflow/game_lock.py wait --any --for "<purpose>"`). The proof reads
+`SkinReach.Proof`, opens windows and takes pictures.
 
 | question | reading |
 |---|---|
-| does the Menu Shell load clean | yes: 0 error lines in `Player.log` on each of four loads; `Harmony: patched 1, missing 0`; `skin 'Helm of the Utinni' on: 15 game fields set, window frame drawn.` |
+| does the Menu Shell load clean | yes: 0 error lines in `Player.log` on each of five loads; `Harmony: patched 1, missing 0`; `skin 'Helm of the Utinni' on: 15 game fields set, window frame drawn.` |
 | does the reach set each field, and does the switch give them back | yes: 15 of 15 hold the skin; off, 15 of 15 hold the game's own value; on again, 15 of 15 |
-| does each window draw the frame and the face | yes, on the options window, the mods page, our settings window, Character Editor's settings window, RimThemes' own windows, the research, assign, work and history tabs and the inspect pane (the reach drew 404 and 665 window grounds in two runs of the proof) |
+| does each window draw the frame and the face | yes, on the options window, the mods page, our settings window, Character Editor's settings window, RimThemes' own windows, the research, assign, work and history tabs and the inspect pane (the reach drew 404, 665 and 1,050 window grounds in three runs of the proof) |
 | do the windows of another mod take the skin | yes: Character Editor's settings window has the frame, the face and the plate buttons with no line of code for it |
-| what does the load cost | not separable from the machine's load: the bridge answered after 118 s, 42 s, 45 s and 48 s on four loads of nearly the same list (the 42 s load had RimThemes as well). The Menu Shell's own start is two log lines inside one second. |
+| what does the load cost | not separable from the machine's load: the bridge answered after 118 s, 42 s, 45 s and 48 s on four loads of nearly the same list (the 42 s load had RimThemes as well), and a fifth start took 104 s in all. The Menu Shell's own start is two log lines inside one second. |
 | RimThemes 1.7 beside the Menu Shell | it loads with 0 error lines. It opens its news window at the start and replaces the main menu background. Its theme in use was its own "Vanilla" (`curTheme` = "-1§Vanilla"): it does not turn our "Utinni Shell" theme on by itself. Our frame and face draw on its windows too. |
 | RimThemes with our theme chosen | UNMEASURED. Cause: the theme is chosen in RimThemes' own list by hand or by a call that this run did not find in the time given; not a fault of the theme. |
 
@@ -183,11 +185,13 @@ Three faults that only the running game showed, each repaired in this line and p
 |---|---|---|
 | a window let the scene behind it show through | the face colour of the home had alpha 235 of 255 | the home's `face` is opaque (255) |
 | long streaks and one mottled square on each large window | one draw of the face with picture coordinates over 1 does not repeat the picture, though the picture was set to repeat (read live: `wrapMode` = Repeat) | the reach draws the face tile by tile with coordinates inside 0 to 1; row `the_face_is_drawn_as_tiles_inside_the_picture` |
-| the frame's band under the content of tight windows (inspect pane, work and assign tabs, architect tab) | those windows have a margin of 0 px or 6 px, under the 13 px that the band and its inner line take | the reach reads the window's margin; a tight window gets the face and a thin line; row `windows_with_room_get_the_frame_and_tight_windows_get_the_line` (NOT SEEN LIVE YET: each game with a picture was held by another run from 4:33 PM PST, and this run stood in the queue; the pictures of the inspect pane and of the work, assign and architect tabs in the folder below show the state before this repair) |
+| the frame's band under the content of tight windows (inspect pane, work and assign tabs, architect tab) | those windows have a margin of 0 px or 6 px, under the 13 px that the band and its inner line take | the reach reads the window's margin; a tight window gets the face and a thin line; row `windows_with_room_get_the_frame_and_tight_windows_get_the_line` (read live at 6:07 PM PST: the options window drew 585 frames and 0 lines; the inspect pane, the architect, work and assign tabs drew 0 frames and 148, 222, 139 and 159 lines) |
 
 The pictures are in `D:\ClaudeWork\rimmandrake\art\jawa-interface-2026-12-31\live\` on Guardian and on Archmagi, with
-the reading of a judge that did not make them (`judge_live.md`). The judge's open points are in the list "What the skin
-cannot reach" above: the quiet button, the close X, the developer windows, and dim grey text of the game itself.
+the readings of judges that did not make them (`judge_live.md` on the pictures before the tight-window repair,
+`judge_live_tight_windows.md` on the four tight windows after it: no fault of the skin). The judges' open points are in
+the list "What the skin cannot reach" above: the quiet button, the close X, the developer windows, and dim grey text
+of the game itself (a category that the game greys out, such as "Ship").
 
 Not measured: a fractional interface scale (a seam between face tiles is possible there); the bills window and the
 trade window; a game with the full mod list.
@@ -198,14 +202,14 @@ Built (the part that all three looks share): the home, its C# reader and its Pyt
 game fields, the window frame prefix with the tight-window rule, one Mod Setting), a first frame and face in the helm
 material, the live proof with pictures, the deletion of RustChrome.
 
-Waits for his pick: the final frame, face, plate and lamp pictures; the pictures for the quiet button, tabs, check
-boxes, radio buttons, tooltips and sliders; a thin frame for tight windows; a brighter close X; the values of the home; the MenuCraft kit parts that draw the look's own shapes; the main menu
+Waits for his pick: the final frame, face, plate and lamp pictures; the pictures for the quiet button (`Widgets.ButtonSubtleAtlas`), tabs, check
+boxes, radio buttons, tooltips and sliders; a thin frame for tight windows; a brighter close X; the values of the home; the parts of the MenuCraft kit (our design `~/hansolo/concepts/MenuCraft/DESIGN.md`) that draw the look's own shapes; the main menu
 title; whether a font is worth a Unity build.
 
 ## The deleted RustChrome
 
 He ordered the deletion on Sep 5 2026 (his card answer "Delete it (Recommended)", after "Rusty buttons are out"). No
-other mod loaded it: no `About.xml`, project file, load folder or def under `src/` named it. It was a part of the big
-mod Graffiti and Looks, which is not joined yet. Taken from it: the method (keep the game's own value of a static
+other mod loaded it: no `About.xml`, project file, load folder or def under `src/` named it. The mod RustChrome was a part of the big
+mod Graffiti and Looks, whose parts are not merged into one mod yet. Taken from it: the method (keep the game's own value of a static
 field, set ours, give the game's value back when the switch goes off; keep one one-colour texture for the life of the
-game), and the table of the game's 14 interface texture paths with their sizes, which is in the facts above.
+game), and the names of the game's interface textures, which are in the section "How the game draws its interface".
