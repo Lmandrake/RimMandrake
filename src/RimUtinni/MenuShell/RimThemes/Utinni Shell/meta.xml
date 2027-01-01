@@ -15,7 +15,7 @@
   <windowsShadow>false</windowsShadow>
 
   <!-- grounds -->
-  <Widgets.WindowBGFillColor>(18,21,26,235)</Widgets.WindowBGFillColor>
+  <Widgets.WindowBGFillColor>(18,21,26,255)</Widgets.WindowBGFillColor>
   <Widgets.WindowBGBorderColor>(150,160,175)</Widgets.WindowBGBorderColor>
 
   <!-- menu section panels -->

@@ -125,7 +125,7 @@ def main():
                  os.path.join(d, ORBIT)),
              ["PASS", "FAIL", "PASS"]),
             ("a colour out of range reddens the theme component",
-             sub("RimThemes/Utinni Shell/meta.xml", "(18,21,26,235)", "(18,21,26,999)"), ["PASS", "PASS", "FAIL"]),
+             sub("RimThemes/Utinni Shell/meta.xml", "(18,21,26,255)", "(18,21,26,999)"), ["PASS", "PASS", "FAIL"]),
             ("a RimThemes colour that differs from the home reddens the theme component",
              sub("RimThemes/Utinni Shell/meta.xml", "<Widgets.WindowBGBorderColor>(150,160,175)", "<Widgets.WindowBGBorderColor>(151,160,175)"),
              ["PASS", "PASS", "FAIL"]),

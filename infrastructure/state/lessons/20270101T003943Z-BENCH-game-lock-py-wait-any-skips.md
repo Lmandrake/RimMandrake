@@ -1,0 +1,1 @@
+game_lock.py wait --any skips every game whose companion build is older than the clone, without an error: a run waited 65 minutes on 2026-12-31 while three such games came free. Read the first lines of the wait's output; when the work uses only tools that the older companion has, pass --despite-old-companion "<why>".

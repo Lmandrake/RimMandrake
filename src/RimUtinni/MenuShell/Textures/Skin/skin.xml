@@ -15,7 +15,7 @@
 
   <colours>
     <!-- grounds -->
-    <face>18,21,26,235</face>            <!-- the ground of a window -->
+    <face>18,21,26,255</face>            <!-- the ground of a window -->
     <plate>30,35,33,235</plate>          <!-- a sunk pane inside a window; an unchosen row -->
     <plateChosen>64,71,68,235</plateChosen>  <!-- a chosen row -->
     <line>150,160,175</line>             <!-- the thin line around a window and a pane -->
@@ -43,6 +43,7 @@
   <numbers>
     <windowFaceInset>8</windowFaceInset>   <!-- the face starts this far inside the window's edge, under the frame's band -->
     <windowFrameMinSide>96</windowFrameMinSide> <!-- a window with a shorter side keeps the plain ground and line -->
+    <windowFrameMinMargin>18</windowFrameMinMargin> <!-- a window whose own margin is under this lays content to its edge: it gets the face and a thin line, not the frame -->
   </numbers>
 
   <!-- The game's own static fields. The reach sets each one at start and puts the game's own value back when the

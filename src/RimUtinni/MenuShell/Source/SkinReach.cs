@@ -9,6 +9,8 @@
 //   2. One Harmony prefix on DefaultWindowDrawing.DoWindowBackground, the one call through which every Window of
 //      the game and of every mod draws its ground (Verse/Window.cs: windowDrawing.DoWindowBackground). It draws
 //      the skin's tiled face and its 9-slice frame in place of the game's flat colour and one-pixel box.
+//      A window whose own margin is under the frame's band (the inspect pane, the architect tab, a pawn table)
+//      lays its content out to its edge, so it gets the face and a thin line, never the frame over its content.
 // What this cannot reach is stated on the page: a window that draws its own pictures or its own colours.
 using System;
 using System.Collections.Generic;
@@ -40,14 +42,26 @@ namespace RimUtinni.MenuShell
 		private static Texture2D frame;
 		private static Texture2D face;
 		private static Color faceTint = Color.white;
+		private static Color lineTint = Color.white;
 		private static float faceInset;
 		private static float frameMinSide;
+		private static float frameMinMargin;
+		private static Func<Window, float> marginOf;  // Window.Margin is protected; null when the game renamed it
 
 		/// <summary>True while the skin is on the game's fields and the window prefix draws.</summary>
 		public static bool Active { get; private set; }
 
 		/// <summary>Windows whose ground the reach drew since the game started (repaint events).</summary>
 		public static long WindowsDrawn { get; private set; }
+
+		/// <summary>Of those, the windows that got the frame, and the windows with a tight margin that got the thin line.</summary>
+		public static long WindowsFramed { get; private set; }
+		public static long WindowsLined { get; private set; }
+
+		/// <summary>Tiles of the face in the window drawn last, and the largest picture coordinate any tile asked for.
+		/// A coordinate over 1 draws the edge pixels of the picture as streaks (see DrawFace).</summary>
+		public static int FaceTilesLastWindow { get; private set; }
+		public static float FaceCoordMax { get; private set; }
 
 		static SkinReach()
 		{
@@ -111,17 +125,24 @@ namespace RimUtinni.MenuShell
 			}
 			frame = SkinHome.Texture("windowFrame");
 			face = SkinHome.Texture("windowFace");
-			if (face != null)
-			{
-				face.wrapMode = TextureWrapMode.Repeat;
-			}
 			Color ground;
 			if (SkinHome.TryColour("face", out ground))
 			{
 				faceTint = face != null ? new Color(1f, 1f, 1f, ground.a) : ground;
 			}
+			lineTint = SkinHome.Colour("line", Color.grey);
 			faceInset = SkinHome.Number("windowFaceInset", 0f);
 			frameMinSide = SkinHome.Number("windowFrameMinSide", 96f);
+			frameMinMargin = SkinHome.Number("windowFrameMinMargin", 18f);
+			MethodInfo margin = AccessTools.PropertyGetter(typeof(Window), "Margin");
+			if (margin == null)
+			{
+				skipped.Add("Verse.Window.Margin (the game has no such property: every window gets the frame)");
+			}
+			else
+			{
+				marginOf = AccessTools.MethodDelegate<Func<Window, float>>(margin);
+			}
 		}
 
 		/// <summary>Puts the skin on the game's fields (true) or the game's own values back (false). Safe to call again,
@@ -164,20 +185,57 @@ namespace RimUtinni.MenuShell
 			{
 				return true;
 			}
-			Rect inner = rect.ContractedBy(faceInset);
+			// The window that is drawn now (Window.InnerWindowOnGUI sets it before this call). No window: a caller of
+			// another mod; it gets the frame, as a window with the game's usual margin does.
+			Window window = Find.WindowStack == null ? null : Find.WindowStack.currentlyDrawnWindow;
+			bool framed = window == null || marginOf == null || marginOf(window) >= frameMinMargin;
+			Rect inner = framed ? rect.ContractedBy(faceInset) : rect;
 			GUI.color = faceTint;
 			if (face != null)
 			{
-				GUI.DrawTextureWithTexCoords(inner, face, new Rect(0f, 0f, inner.width / face.width, inner.height / face.height));
+				DrawFace(inner);
 			}
 			else
 			{
 				GUI.DrawTexture(inner, BaseContent.WhiteTex);
 			}
-			GUI.color = Color.white;
-			Widgets.DrawAtlas(rect, frame);
+			if (framed)
+			{
+				GUI.color = Color.white;
+				Widgets.DrawAtlas(rect, frame);
+				WindowsFramed++;
+			}
+			else
+			{
+				GUI.color = lineTint;
+				Widgets.DrawBox(rect);
+				GUI.color = Color.white;
+				WindowsLined++;
+			}
 			WindowsDrawn++;
 			return true;
+		}
+
+		/// <summary>Draws the face as whole tiles, each with picture coordinates inside 0..1. One draw of the whole
+		/// window with coordinates over 1 does not repeat the picture here, though the picture is set to repeat: it
+		/// drew the edge pixels as streaks over the window (measured live, 2026-12-31, wrapMode read Repeat).</summary>
+		private static void DrawFace(Rect inner)
+		{
+			int tiles = 0;
+			float tw = face.width, th = face.height;
+			for (float y = inner.y; y < inner.yMax; y += th)
+			{
+				float h = Mathf.Min(th, inner.yMax - y);
+				for (float x = inner.x; x < inner.xMax; x += tw)
+				{
+					float w = Mathf.Min(tw, inner.xMax - x);
+					Rect part = new Rect(0f, 1f - h / th, w / tw, h / th);
+					GUI.DrawTextureWithTexCoords(new Rect(x, y, w, h), face, part);
+					FaceCoordMax = Mathf.Max(FaceCoordMax, Mathf.Max(part.xMax, part.yMax));
+					tiles++;
+				}
+			}
+			FaceTilesLastWindow = tiles;
 		}
 
 		/// <summary>Live proof (jawa/static_call): what the home gave, what each game field holds now, and whether the
@@ -193,7 +251,8 @@ namespace RimUtinni.MenuShell
 					+ " frame=" + (frame == null ? "-" : frame.width + "x" + frame.height)
 					+ " face=" + (face == null ? "-" : face.width + "x" + face.height)
 					+ " patched=" + PatchApplier.Patched + " patch_failures=" + PatchApplier.Failures.Count
-					+ " windows_drawn=" + WindowsDrawn + " now_skin=" + CountHolding(true) + " now_own=" + CountHolding(false);
+					+ " windows_drawn=" + WindowsDrawn + " framed=" + WindowsFramed + " lined=" + WindowsLined + " now_skin=" + CountHolding(true) + " now_own=" + CountHolding(false)
+					+ " face_tiles=" + FaceTilesLastWindow + " face_coord_max=" + FaceCoordMax.ToString("0.###");
 				if (args != null && args.Contains("toggle"))
 				{
 					Apply(false);
