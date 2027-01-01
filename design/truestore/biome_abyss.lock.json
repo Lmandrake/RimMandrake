@@ -117,14 +117,12 @@
    }
   },
   {
-   "statement": "A wrecked ship lies here. A crew cannot have two ships, but it can strip that one to improve its own, a rich haul; and then it learns that its ship wants only certain parts. \"It likes what it is and doesn't want deep redesign. Just repair.\" [WORDS:20-22]",
+   "statement": "A crashed ship lies in the Abyss. A crew cannot have two ships, but it can strip that one to improve its own, \"A rich haul\"; and then it learns that its ship wants only certain parts: \"It likes what it is and doesn’t want deep redesign. Just repair. This is a chance to restore much of its glory. While the sleeping dragons threaten to pummel you.\" (2026-10-01) [HISWORDS:1683]",
    "sources": {
-    "WORDS:20-22": {
-     "file": "/home/mandrake/hansolo/concepts/Abyss/WORDS.md",
+    "HISWORDS:1683": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "- undated there, on the wreck (`design.md`): \"You can't have two ships but you can cannibalize that one to",
-      "  improve yours. A rich haul. But only then do they discover that their ship only wants certain parts. It likes",
-      "  what it is and doesn't want deep redesign. Just repair.\""
+      "{\"id\": \"ledger:OWNER:2026-10-01T14:55:06Z@140:ownerSaid\", \"at\": \"2026-10-01T14:55:06Z\", \"kind\": \"ledger\", \"words\": \"Improve the crashed ship. You can’t have two ships but you can cannibalize that one to improve yours. A rich haul. But only then do they discover that their ship only wants certain parts. It likes what it is and doesn’t want deep redesign. Just repair. This is a chance to restore much of its glory. While the sleeping dragons threaten to pummel you.\", \"subjects\": [\"biome_abyss\", \"the_ship\"], \"about\": \"the crashed ship below repairs yours while dragons sleep\", \"context\": \"Said of the bottom of Lightfall in the Abyss.\", \"ticket\": \"ABYSS_LIGHTFALL_BROOD_WRECK_1\"}"
      ]
     }
    }

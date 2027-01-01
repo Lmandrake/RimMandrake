@@ -36,6 +36,10 @@ One line of this list has its answer since: the camp of the Helix on the Forge h
 - The Helix carry a living sample out their own way. `the_road_to_the_war_lab.md`
 - A memory of the ship is never false, only broken. `the_urns_and_the_ships_memory.md`
 
+**This one has its answer since his words of 2026-12-31:**
+
+- The mind prison is the Mind Pillar, which moves a mind into another body, in an old prison of the Rakata. The machine that feeds on life is the Reaping Tanks, which do the work of Power Cubes, and the LifeTithe, which heals. `technology_and_arms.md`
+
 | page | the question |
 |---|---|
 | `biome_auroral_umbra.md` | Which giant creature, if any, lives on the Auroral Umbra? |
@@ -61,7 +65,6 @@ One line of this list has its answer since: the camp of the Helix on the Forge h
 | `the_ship.md` | Which further great parts are there, beyond those that he has kept? |
 | `the_ship.md` | How many cells does one emitter fill, what does it look like, how far does its field reach at each step, and how many Power Cubes does it need? (Answered in part on 2026-12-29: "let's start with around 8" emitters for the whole ship.) |
 | `the_story.md` | What makes the war mind believe the crew? Asked on 2026-12-29, he wrote that he does not yet understand how a player lives through the climb. |
-| `technology_and_arms.md` | What are the mind prison and the machine that feeds on life for? He asked for options first (2026-12-29). |
 | `the_urns_and_the_ships_memory.md` | Which stage of reading, or which urn, wakes which of the ship's eight works? |
 | `the_urns_and_the_ships_memory.md` | Where in the world does each piece of the urns' record lie, one by one? |
 | `the_urns_and_the_ships_memory.md` | How often does a read piece also give a lesson for a part of the ship? |

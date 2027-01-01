@@ -955,7 +955,7 @@
    }
   },
   {
-   "statement": "The Rakatan wreck lies in one place of this sea only, unknown until the first visit, and then it is a named landmark. It holds a great turret that can be fitted to the ship, batteries, a weakened shield emitter and a sealed archive. [DIVE:396-399] [DIVE:419-421]",
+   "statement": "The Rakatan wreck lies in one place of the Scald only, unknown until the first visit, and then it is a named landmark. It holds a great turret that can be fitted to the ship, batteries, a weakened shield emitter and a sealed archive. [DIVE:396-399] [DIVE:419-421]",
    "sources": {
     "DIVE:396-399": {
      "file": "old-designs:design/RimMandrake/sea_dive_maps_spec.md",

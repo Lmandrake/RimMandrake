@@ -5,14 +5,14 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## The place
 
 - The user's line for it: "A cathedral of mushrooms in the dark, generous and hungry. The Rot shares everything, including you." [DESIGN:45]
-- No rivers run here and no rain feeds the fungus. It gathers its water from the moist air that drifts over the terminator (2026-08-22). [HISWORDS:397]
-- The Rot grew out of the ancient weapon. The player may infer it from clues and is never told (2026-12-01). [HISWORDS:3095]
-- Runaway slaves of the Hutts live here: "a very minor force not even a faction. Just settlers on maps. Not even a settlement hold." He loves the image of building with bodies (2026-12-24). [HISWORDS:3772]
+- No rivers run here and no rain feeds the fungus. It gathers its water from the moist air that drifts over the terminator (2026-08-22). [HISWORDS:436]
+- The Rot grew out of the ancient weapon. The player may infer it from clues and is never told (2026-12-01). [HISWORDS:3448]
+- Runaway slaves of the Hutts live here: "a very minor force not even a faction. Just settlers on maps. Not even a settlement hold." He loves the image of building with bodies (2026-12-24). [HISWORDS:4128]
 - Its giant is like a huge, slow maggot covered in small wriggling tentacles and eye spots. An old ship pings from inside it, and begs the player to find a way to kill it. [WORDS:9-11]
-- The thing inside the giant was part of the drive system of an older ship. Taken out, it is a significant upgrade to the range of the Utinni (2026-10-02). [HISWORDS:1436]
+- The thing inside the giant of the Rot, the hwelgrue, was part of the drive system of an older ship. Taken out, it is "a significant upgrade to your ship" and gives the Utinni more range. "But you can't use ship weapons on the giant without harming it, making the fight much harder." (2026-10-02) [HISWORDS:1737]
 - The warm floor helps a lot. [WORDS:12]
-- The living mat works anywhere, but outside the Rot it must be fed and tended. In the Rot it needs no feeding. It must die in direct sun, which explains why the Rot has not spread over the whole surface (2026-10-22 and 2026-11-21). [HISWORDS:2820]
-- Food left in the open rots fast everywhere in the Rot, and living mat grows below meat that is left on the ground. On living mat the fast rot works in other biomes too (2026-12-01). [HISWORDS:3087]
+- The living mat works anywhere, but outside the Rot it must be fed and tended. In the Rot it needs no feeding. It must die in direct sun, which explains why the Rot has not spread over the whole surface (2026-10-22 and 2026-11-21). [HISWORDS:3171]
+- Food left in the open rots fast everywhere in the Rot, and living mat grows below meat that is left on the ground. On living mat the fast rot works in other biomes too (2026-12-01). [HISWORDS:3440]
 - A crew that understands the Rot and lays out its base well earns peaceful ordinary days and dependable comfort. The hunger of the place gathers in exceptional events. [WORDS:15-17]
 - When a person is swallowed, a prompt and committed response can still save them. Delay makes it worse. [WORDS:13-14]
 - Spores are not magic. They are particulates, and the ship's light screen handles them. [WORDS:22]
@@ -47,8 +47,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - Off since 2026-12-22: the Unjoining rite with its purging draught, and the Wildsteam sacred groves; the dead crew's navigator log and its salvage sites; the lone great mushroom on a far tile. [OFF:46]
 - Stays: guilt for selling the Rot's treasures; the three symbionts; study of the gut-mother and the implant vat; the ageless cup; the regenerant cup with its grove and alarm; the pekk false fruit; the pale tree; the chittik's implanting bite; thrumbungus; Rot genes; the fungus growing basin; spore allergy; the spore cloud in other places. [OFF:47-48]
-- The ageless cup, called ageless brew in the game, takes five years off a person the first time and works only once a year. It is "darned hard to obtain even with pilgrimage" (2026-09-17). [HISWORDS:997] [RMROTSPOR:57-89]
-- The pale tree gives no Force ability in the first version (2026-12-01). [HISWORDS:3092]
+- The ageless cup, called ageless brew in the game, takes five years off a person the first time and works only once a year. It is "darned hard to obtain even with pilgrimage" (2026-09-17). [HISWORDS:1263] [RMROTSPOR:57-89]
+- The pale tree gives no Force ability in the first version (2026-12-01). [HISWORDS:3445]
 - The plants that were purged on 2026-09-20 get no new versions. [WORDS:21]
 - Refused, and not to come back: a landed ship that slowly takes the Sheen, and warm mat that grows over the landing struts and holds the ship down (2026-10-02 and 2026-11-19). [DESIGN:285-292]
 - Cut from the animals of the Rot: six cavern animals (2026-09-20), all flying bats (2026-09-10) and the bovine beetle (2026-10-08). [RCHOICE:64-65]
@@ -63,9 +63,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
 - The durrok is fungal and belongs to the Rot. The mullgoth is not fungal and belongs to the Leaning Scrub. [CARDA:3-8]
-- The shambles belong in the Rot, not in the Contagion (2026-10-05). [HISWORDS:1516]
+- The shambles belong in the Rot, not in the Contagion (2026-10-05). [HISWORDS:1826]
 - A desperate, thirsty colonist can drink the milk, and pays for it with sickness or a slow change. [CARDA:10]
-- The liquid of the Rot is white slime, called the shine. To drink white slime "infects you with the Rot spores" (2026-09-24 and 2026-10-17). [HISWORDS:1869]
+- The liquid of the Rot is white slime, called the shine. To drink white slime "infects you with the Rot spores" (2026-09-24 and 2026-10-17). [HISWORDS:2208]
 - Small arms do almost nothing to the slow giant: its hide is nearly impervious. "A mega giant should take ship level guns to kill." [CARDB:3-4]
 - People never blunder into the cloud of an armed mushroom by themselves. [CARDB:7]
 - The Rot covers a crew from orbit in three steps: canopy, fog and dark. [OWNER:9472]

@@ -492,7 +492,7 @@
    }
   },
   {
-   "statement": "A relic of the ancients that is built into the ship moves the ship's \"literall 'mood' (vector among the gods)\". (2026-09-15) [HISWORDS:1188]",
+   "statement": "A relic of the ancients that is built into the ship raises the ship's mood: \"The ship has its literall 'mood' (vector among the gods) increased when ancient relic artifacts are installed on the ship\". (2026-09-15) [HISWORDS:1188]",
    "sources": {
     "HISWORDS:1188": {
      "file": "design/truestore/his_words/words.jsonl",
@@ -1562,9 +1562,9 @@
    }
   },
   {
-   "statement": "So a Council has two forms. Until the Shrine is highly built, the Narrator tells the whole argument and what each god said, in reported speech: \"Ta'Baa calls this place a grave.\" At a highly built Shrine a god may speak for himself, from the ship's speakers, with the Narrator between the voices. Outside a rite no god speaks. (The voice page that he approved on 2026-12-24, 10:27 PM PST.) [VGODS:24-25] [SWORDS:92-93]",
+   "statement": "So a Council has two forms. Until the Shrine is highly built, the Narrator tells the whole argument and what each god said, in reported speech: \"Ta'Baa calls this place a grave.\" At a highly built Shrine a god may speak for himself, from the ship's speakers, with the Narrator between the voices. Outside a rite no god speaks. (The voice page that he approved on 2026-12-24, 10:27 PM PST.) [VGODS:28-29] [SWORDS:92-93]",
    "sources": {
-    "VGODS:24-25": {
+    "VGODS:28-29": {
      "file": "/home/mandrake/hansolo/concepts/GameText/voices/gods.md",
      "text": [
       "high end of that ladder. Below it, the Narrator reports what a god said, even in a Council: \"Ta'Baa calls this",
@@ -1581,9 +1581,9 @@
    }
   },
   {
-   "statement": "PROPOSED: the Shrine is highly built when the last of its five rites, The Gods Speak Back, is open. His words name no rung. Asked again on 2026-12-26 he kept it open: \"We will negotiate this with you later. There is much design work left on the shrine and gods.\" [VGODS:22-24] [SHRINE:22] [SHIPSTORYANSWERS:56]",
+   "statement": "PROPOSED: the Shrine is highly built when the last of its five rites, The Gods Speak Back, is open. His words name no rung. Asked again on 2026-12-26 he kept it open: \"We will negotiate this with you later. There is much design work left on the shrine and gods.\" [VGODS:26-28] [SHRINE:22] [SHIPSTORYANSWERS:56]",
    "sources": {
-    "VGODS:22-24": {
+    "VGODS:26-28": {
      "file": "/home/mandrake/hansolo/concepts/GameText/voices/gods.md",
      "text": [
       "The Shrine has five rites: the Scrap Shrine, the Conduit Choir, the God-Speaker Array, the Liturgy of the Hull,",

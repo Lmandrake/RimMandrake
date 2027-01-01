@@ -63,7 +63,7 @@ What is true now, on 2026-12-28. The mark after a line is its source, `KEY:line`
 - Ore lies on the floor as nodules that a crew simply gathers: gold, silver, uranium, and chimney iron, which smelts to steel and to nothing else (2026-09-25). [DIVE:390-394] [DIVE:414]
 - Mother-of-Scaldpearl grows along the chimneys and is worth a great deal, for sale, beauty and jewellery. Crystals of magnetite and uraninite and seep salt lie there too. [DIVE:391-394] [DIVE:423]
 - The thurlsponge yields real steel (his card of 2026-09-26). It grows thick on wrecks, so a thick coat shows a crew where metal lies. [FLORA:348-349] [FLORA:122-136]
-- The Rakatan wreck lies in one place of this sea only, unknown until the first visit, and then it is a named landmark. It holds a great turret that can be fitted to the ship, batteries, a weakened shield emitter and a sealed archive. [DIVE:396-399] [DIVE:419-421]
+- The Rakatan wreck lies in one place of the Scald only, unknown until the first visit, and then it is a named landmark. It holds a great turret that can be fitted to the ship, batteries, a weakened shield emitter and a sealed archive. [DIVE:396-399] [DIVE:419-421]
 - Other wreckage lies scattered on every Scald floor, and nameless ancient machines lie there and never wake as enemies. Machines with the Rakata's mark lie only near the wreck. [DIVE:399-402] [DIVE:415-418]
 - The Return Gallery is a ruin on the floor: old capped pipe ends of the Rust Cathedral's cooling. One of the five that still run "still pulls warm water home". [DESIGN:276-278] [AGENDA:214]
 - A scald wrap, the hooded cloak against the steam, is stiffened with walker plate. OPEN: how a crew comes by the plate, now that nobody hunts the walkers by diving. [DESIGN:347-348]

@@ -13,7 +13,7 @@ What is true of this place. The mark after a line is its source, `KEY:line`; the
 - Wonder draws the crew out: beauty offers something worth the approach, and then leaves them exposed when the darkness returns. Shelter stays worth choosing. [DESIGN:79-80]
 - The longer a crew stays, the more often danger comes: close threats and frightening reversals leave fewer peaceful stretches, which is the practical reason to leave. [WORDS:17-18]
 - Its pools hold fish: weird creatures. [WORDS:19]
-- A wrecked ship lies here. A crew cannot have two ships, but it can strip that one to improve its own, a rich haul; and then it learns that its ship wants only certain parts. "It likes what it is and doesn't want deep redesign. Just repair." [WORDS:20-22]
+- A crashed ship lies in the Abyss. A crew cannot have two ships, but it can strip that one to improve its own, "A rich haul"; and then it learns that its ship wants only certain parts: "It likes what it is and doesn’t want deep redesign. Just repair. This is a chance to restore much of its glory. While the sleeping dragons threaten to pummel you." (2026-10-01) [HISWORDS:1683]
 - The taozin, "a huge, deadly predator" at least ten times as tall as a man, lives here. Its grub, as large as an arm, is a food, is found only in taozin nests, and can be found here as treasure. [HISWORDS:2238]
 - Dragons are the risk of that wreck: "get too greedy to steal from the crashed ship, and you wake an essentially unkillable thing". They must not turn into fantasy dragons: "They must remain starwars-esque beasts from an alien world" (his words of 2026-10-01). [HISWORDS:1685]
 - The Dark is ash of the aurora, made over the Auroral Umbra and blown toward the terminator. [UMBRA:93-95]
