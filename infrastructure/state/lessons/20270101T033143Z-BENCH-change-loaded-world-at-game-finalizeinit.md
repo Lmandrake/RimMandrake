@@ -1,0 +1,2 @@
+To change a loaded RimWorld world from a mod, do it in a prefix of Game.FinalizeInit, not at World.FinalizeInit: at World.FinalizeInit of a load the references (a settlement's faction, a tile's feature) are not joined yet, so the old lands stayed beside the new ones (104 in place of 52) and each old town tile looked occupied. After the change, recalculate the path costs, the reachability and the draw layers.
+home: skills/rimworld-modding

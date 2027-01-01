@@ -66,6 +66,18 @@ We need to skip all this "preparing a walk for you" waiting. I notice Asteroids:
 - No other game changes. A world that this mod did not make has no mark, and nothing is written into it. Walk saves from before stay as they are.
 - It never ships: `src/big_mods.json`, `never_shipped`.
 
+## What it costs (measured 2026-12-31)
+
+| what | with the planet | without |
+|---|---|---|
+| start to the new game, NomadH1, four pairs | mean 31.4 s (28.7 to 37.0) | mean 30.5 s (28.5 to 31.7) |
+| start to the bridge, Steve2, with pictures | 73 s, 48 s | 69 s |
+| colony map, Steve2, median of 235 frames, four places for each start | 16.7 to 20.3 ms | 17.0 to 21.1 ms |
+| world map, Steve2, median of 235 frames | 16.7 to 24.7 ms | not measured |
+
+- The frame is capped at 60 a second (16.7 ms), and other games ran on the machine. So a cost below some milliseconds cannot be seen in these readings.
+- The planet is put in within 35 to 151 ms. A deploy with nothing new on main takes 2 to 5 s. The first deploy of a game copies about 177 MB once.
+
 ## The switch
 
 `RM_PAINTED_PLANET=0` in the environment of a deploy leaves the list as it was: a run whose test needs a random planet sets it.
