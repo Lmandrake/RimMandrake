@@ -3922,3 +3922,4 @@
 {"at": "2027-01-01T19:11:19Z", "by": "BENCH", "eid": "S20270101T191024Z-8cc6-n", "ev": "noted", "key": "S20270101T191024Z-8cc6", "why": "picture, words and cause are in the fill worker's folder (HIS_WORDS_LATER.md)"}
 {"at": "2027-01-01T19:11:28Z", "by": "BENCH", "eid": "S20270101T191046Z-62a1-n", "ev": "noted", "key": "S20270101T191046Z-62a1", "why": "picture, words and cause are in the fill worker's folder (HIS_WORDS_LATER.md)"}
 {"at": "2027-01-01T19:14:02Z", "by": "BENCH", "eid": "S20270101T190859Z-32cd-b-ea282f", "ev": "bind", "key": "S20270101T190859Z-32cd", "to": ["unit:rm-detached-bench-rimmandrake-water-that-fills-and-spreads-1798830688"]}
+{"at": "2027-01-01T19:17:39Z", "by": "detached_helper launch --said", "eid": "S20270101T190859Z-32cd-b-a282cc", "ev": "bind", "key": "S20270101T190859Z-32cd", "to": ["unit:rm-detached-bench-rimmandrake-water-that-fills-and-spreads-1798830688", "item:RIMMANDRAKE_WATER_THAT_FILLS_AND_SPREADS_LOOKS_LIKE_WATER"]}
