@@ -265,7 +265,7 @@ def _run_window_prefix(open_ok=True, draws=True):
                 return {"success": True}
             if tool == "jawa/static_call":
                 self.drawn += 1        # a small window of another kind is drawn with the thin line all the time
-                return {"result": "source=MenuShell problem=none fields=15 skipped=0 now_skin=15 patched=27 patch_failures=0 "
+                return {"result": "source=MenuShell problem=none fields=15 skipped=0 now_skin=15 patched=31 patch_failures=0 "
                                   "frame=128x128 mixed=28 unmixed=0 off_own=15 off_active=False on_skin=15 on_active=True "
                                   "windows_drawn=%d framed=%d" % (self.drawn, self.framed)}
             return super().handle(tool, params)
@@ -387,7 +387,7 @@ def _run_prove_skin_live(**faults):
     def proof_text(toggle=False):
         s = (
             "source=MenuShell problem=none name=The_old_scope active=True fields=15 skipped=0 "
-            "frame=128x128 face=256x256 patched=27 patch_failures=0 "
+            "frame=128x128 face=256x256 patched=31 patch_failures=0 "
             "windows_drawn=%d framed=%d lined=%d now_skin=15 now_own=0 face_coord_max=1 engine=waylith bars=4 text_fields=2 housings=9 layered=True cleared=3 glow=0.60 mixed=28 unmixed=0"
             % (state["drawn"], state["framed"], state["lined"])
         )

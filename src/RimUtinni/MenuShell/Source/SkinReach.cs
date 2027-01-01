@@ -56,7 +56,7 @@ namespace RimUtinni.MenuShell
 
 		private static Texture2D corners, edgeH, edgeV, thin, face, shade, ruler;
 		private static Color faceTint = Color.white;
-		private static float corner, depth, faceInset, frameMinSide, frameMinMargin, rulerMinSide;
+		private static float corner, depth, faceInset, frameMinSide, frameMinMargin, rulerMinSide, rulerDown, wideSide;
 		private static AccessTools.FieldRef<Window, IWindowDrawing> drawingOf;  // the developer's windows draw their own ground
 		private static Func<Window, float> marginOf;  // Window.Margin is protected; null when the game renamed it
 
@@ -124,6 +124,8 @@ namespace RimUtinni.MenuShell
 			faceInset = SkinHome.Number("windowFaceInset", 0f);
 			frameMinSide = SkinHome.Number("windowFrameMinSide", 96f);
 			frameMinMargin = SkinHome.Number("windowFrameMinMargin", 18f);
+			rulerDown = SkinHome.Number("rulerDown", 3f);
+			wideSide = SkinHome.Number("wideSide", 800f);
 			rulerMinSide = SkinHome.Number("rulerMinSide", 420f);
 			if (AccessTools.Field(typeof(Window), "windowDrawing") != null)
 			{
@@ -329,7 +331,24 @@ namespace RimUtinni.MenuShell
 			if (ruler != null && r.width >= rulerMinSide)
 			{
 				float w = ruler.width / 2f;
-				GUI.DrawTexture(new Rect(r.xMax - w - 46f, r.y, w, ruler.height / 2f), ruler);
+				float left = r.xMax - w - 46f, high = ruler.height / 2f;
+				GUI.DrawTexture(new Rect(left, r.y + rulerDown, w, high), ruler);
+				if (r.width >= wideSide)
+				{
+					Ticks(left - 250f, left, r.y + rulerDown, high);
+					Ticks(r.x + 46f, r.xMax - 46f, r.yMax - 9f - rulerDown, high);
+				}
+			}
+		}
+
+		/// <summary>The ticks alone, 200 pixels to a piece, laid from the right so that they join the ruler.</summary>
+		private static void Ticks(float from, float to, float y, float high)
+		{
+			const float piece = 200f;
+			for (float x = to; x > from + 0.5f; x -= piece)
+			{
+				float w = Mathf.Min(piece, x - from);
+				Widgets.DrawTexturePart(new Rect(x - w, y, w, high), new Rect((piece - w) * 2f / ruler.width, 0f, w * 2f / ruler.width, 1f), ruler);
 			}
 		}
 

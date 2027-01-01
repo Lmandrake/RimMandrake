@@ -22,7 +22,7 @@ import time
 sys.path.insert(0, os.path.join("..", "..", "RimMandrake", "Utils"))
 
 ROWS = []
-PATCHES = 27       # the patch classes of Source/SkinPatches.cs and Source/SkinOnWaylith.cs
+PATCHES = 31       # the patch classes of Source/Skin*.cs (27) and Source/Bench/BenchHost.cs (4)
 
 
 def row(row_name, result, **ev):

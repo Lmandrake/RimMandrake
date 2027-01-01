@@ -49,7 +49,7 @@ Still not proven / out of this validator's floor:
 from modcheck import Suite, ExpectationFailed
 
 suite = Suite("MenuShell")
-suite.toggles = ["skinEnabled"]
+suite.toggles = ["skinEnabled", "benchWindow"]
 
 EXPECTED_TIP_COUNT = 30   # grep -c '<li>' Defs/TipSetDefs.xml, 2026-09-17 --
                           # the walk doc's own "29" is stale, see docstring

@@ -38,6 +38,7 @@
     <litBottom>255,157,20</litBottom>        <!-- a lit key, its lower edge -->
     <bad>255,143,122</bad>
     <good>200,236,140</good>
+    <alarm>255,70,46</alarm>                 <!-- a red lamp, the line of a key that removes: light, never words -->
     <hover>255,200,110</hover>               <!-- the tint on a picture button under the mouse -->
     <highlight>255,171,43,34</highlight>     <!-- the wash over a row under the mouse -->
     <highlightChosen>255,183,66,62</highlightChosen>
@@ -99,10 +100,16 @@
     <housingCorners>UI/RUT_Skin/HousingCorners</housingCorners>                                <!-- the housing outside a window: four corners with screws -->
     <housingEdgeH>UI/RUT_Skin/HousingEdgeH</housingEdgeH>                                      <!-- its upper edge above its lower edge; repeats sideways -->
     <housingEdgeV>UI/RUT_Skin/HousingEdgeV</housingEdgeV>                                      <!-- its left edge beside its right edge; repeats downwards -->
+    <lamp glow="UI/RUT_Skin/Glow/LampPale">UI/RUT_Skin/LampPale</lamp>                         <!-- the state light of a bill: well -->
+    <lampLit glow="UI/RUT_Skin/Glow/LampLit">UI/RUT_Skin/LampLit</lampLit>                     <!-- under work now -->
+    <lampBad glow="UI/RUT_Skin/Glow/LampBad">UI/RUT_Skin/LampBad</lampBad>                     <!-- stopped -->
+    <lampOff>UI/RUT_Skin/LampOff</lampOff>                                                     <!-- done -->
+    <buttonBad glow="UI/RUT_Skin/Glow/ButtonBad">UI/RUT_Skin/ButtonBad</buttonBad>             <!-- a key that removes -->
     <ruler glow="UI/RUT_Skin/Glow/Ruler">UI/RUT_Skin/Ruler</ruler>                             <!-- ticks and dashes on the upper line of a wide window -->
     <barLip>UI/RUT_Skin/BarLip</barLip>                                                        <!-- the metal above the keys of the bottom bar -->
     <signUp glow="UI/RUT_Skin/Glow/SignUp">UI/RUT_Skin/SignUp</signUp>
     <signDown glow="UI/RUT_Skin/Glow/SignDown">UI/RUT_Skin/SignDown</signDown>
+    <signCross glow="UI/RUT_Skin/Glow/SignCross">UI/RUT_Skin/SignCross</signCross>
     <signPlus glow="UI/RUT_Skin/Glow/SignPlus">UI/RUT_Skin/SignPlus</signPlus>
     <signMinus glow="UI/RUT_Skin/Glow/SignMinus">UI/RUT_Skin/SignMinus</signMinus>
     <signPause glow="UI/RUT_Skin/Glow/SignPause">UI/RUT_Skin/SignPause</signPause>
@@ -125,6 +132,10 @@
     <windowFace>UI/RUT_Skin/WindowFace</windowFace>                                            <!-- the dark glass -->
     <windowShade>UI/RUT_Skin/WindowShade</windowShade>                                         <!-- darker rims, stretched over the glass -->
     <wires>UI/RUT_Skin/Wires</wires>                                                           <!-- loose wires that lie on the housing and hang over its upper right corner -->
+    <wiresWide>UI/RUT_Skin/WiresWide</wiresWide>                                               <!-- the same, larger, for a wide window with room around it -->
+    <rowChosen>UI/RUT_Skin/RowChosen</rowChosen>                                               <!-- the chosen row of a long list: lit at its left end -->
+    <scan>UI/RUT_Skin/Scan</scan>                                                              <!-- the lines of the scope over the glass -->
+    <fade>UI/RUT_Skin/Fade</fade>                                                              <!-- over the last lines of a list that goes on below -->
     <speedPause glow="UI/RUT_Skin/Glow/SpeedPause">UI/RUT_Skin/SpeedPause</speedPause>
     <speedNormal glow="UI/RUT_Skin/Glow/SpeedNormal">UI/RUT_Skin/SpeedNormal</speedNormal>
     <speedFast glow="UI/RUT_Skin/Glow/SpeedFast">UI/RUT_Skin/SpeedFast</speedFast>
@@ -145,6 +156,9 @@
     <wiresMinSide>380</wiresMinSide>            <!-- a narrower window hangs no wires -->
     <wiresRight>11</wiresRight>                 <!-- the wires lie on the upper edge of the housing and hang down over its right side: this far past it to the right -->
     <wiresUp>22</wiresUp>                       <!-- and their picture starts this far above the window's own edge -->
+    <rulerDown>3</rulerDown>                    <!-- the ticks lie this much deeper than the upper edge of a window: on the line -->
+    <wideSide>800</wideSide>                    <!-- from this width on a window has ticks along both lines and the larger wires -->
+    <wiresWideBy>1.69</wiresWideBy>             <!-- how much larger those wires are -->
     <ordersRight>10</ordersRight>               <!-- the orders beside the inspect pane start this much further right, clear of the housing -->
     <clockPlateWidth>158</clockPlateWidth>
   </numbers>

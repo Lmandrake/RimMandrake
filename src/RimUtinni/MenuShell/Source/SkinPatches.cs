@@ -221,6 +221,9 @@ namespace RimUtinni.MenuShell
 		private static readonly HashSet<string> main = new HashSet<string>();
 		private static LoadedLanguage mainOf;
 
+		/// <summary>The bench window draws the words of its keys itself and says which key is the bright one.</summary>
+		internal static bool Lit;
+
 		internal struct Kept
 		{
 			public bool set;
@@ -254,7 +257,7 @@ namespace RimUtinni.MenuShell
 			}
 			__state.set = true;
 			__state.ink = GUI.contentColor;
-			Texture2D lit = active && GUI.color == Color.white && IsMain(label) && !Mouse.IsOver(rect) ? SkinLight.Texture("buttonLit") : null;
+			Texture2D lit = active && GUI.color == Color.white && (Lit || IsMain(label)) && !Mouse.IsOver(rect) ? SkinLight.Texture("buttonLit") : null;
 			if (lit != null)
 			{
 				__state.atlas = Atlas();

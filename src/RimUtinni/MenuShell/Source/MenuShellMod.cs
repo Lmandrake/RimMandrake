@@ -6,17 +6,19 @@ using Verse;
 
 namespace RimUtinni.MenuShell
 {
-	// The Menu Shell has one mechanic with a switch: the interface skin. Off gives the game's own colours, buttons and
-	// window grounds back at once; nothing is saved into a savegame. A slider sets how strong its light is.
+	// The Menu Shell has two mechanics, each with a plain switch: the interface skin and the window of a work bench. Off gives the
+	// game's own look, or its own bill window, back at once; nothing is saved into a savegame. A slider sets how strong the light is.
 	public class MenuShellSettings : ModSettings
 	{
 		public bool skinEnabled = true;
+		public bool benchWindow = true;
 		public float glow = -1f;  // 0 to 1; under 0: the strength that the home ships
 
 		public override void ExposeData()
 		{
 			base.ExposeData();
 			Scribe_Values.Look(ref skinEnabled, "skinEnabled", true);
+			Scribe_Values.Look(ref benchWindow, "benchWindow", true);
 			Scribe_Values.Look(ref glow, "glow", -1f);
 		}
 
@@ -37,7 +39,8 @@ namespace RimUtinni.MenuShell
 					glow = asked;
 				}
 			}
-			SettingsKitDrawer.ResetButton(list, () => { skinEnabled = true; glow = -1f; });  // the lines below apply the shipped values
+			list.CheckboxLabeled("RUT_Bench_Switch".Translate(), ref benchWindow, "RUT_Bench_SwitchTip".Translate());
+			SettingsKitDrawer.ResetButton(list, () => { skinEnabled = true; benchWindow = true; glow = -1f; });  // the lines below apply the shipped values
 			if (skinEnabled != before)
 			{
 				SkinReach.Apply(skinEnabled);

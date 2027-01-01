@@ -104,7 +104,7 @@ class Pic:
 
 
 # --------------------------------------------------------------------------------------------- keys, tabs, lamps
-def key(g, line, wash, glow_a, lit=False, r=7, edge=True):
+def key(g, line, wash, glow_a, lit=False, r=7, edge=True, w=1.5):
     """A 64 px 9-slice key: black glass with a line of light, or a key lit from inside."""
     p = Pic(64, 64, g)
     body = p.box(0, 0, 64, 64, r + 1)
@@ -118,14 +118,17 @@ def key(g, line, wash, glow_a, lit=False, r=7, edge=True):
     p.put(inner, col("face"))
     p.put(inner, p.texture(material("key.png"), 64), .12)
     p.put(inner, col("accent"), wash)
-    ring = p.ring(1.25, 1.25, 62.75, 62.75, r, 1.5)
-    p.light(ring, col("accent"), 3.2, glow_a, inner)
+    ring = p.ring(1.25, 1.25, 62.75, 62.75, r, w)
+    p.light(ring, col("accent") if w > 1.2 or line != BAD_LINE else col("alarm"), 3.2, glow_a, inner)
     p.put(ring, line)
     return p.done()
 
 
+BAD_LINE = mix(col("alarm"), col("bad"), .6)
+
+
 def button(g):
-    return key(g, mix(col("line"), col("accent"), .6), .045, 1.5)
+    return key(g, mix(col("line"), col("accent"), .85), .02, 1.9, w=1.1)
 
 
 def button_over(g):
@@ -158,8 +161,8 @@ def tab(g, lit=None):
         p.put(inner, p.grade(col("litTop"), col("litBottom")))
         return p.done()
     p.put(inner, col("face"))
-    p.put(inner, col("accent"), .30 if lit == "over" else .05)
-    ring = ImageChops.subtract(tall(1.25, 8), tall(2.75, 6.5))
+    p.put(inner, col("accent"), .30 if lit == "over" else .02)
+    ring = ImageChops.subtract(tall(1.25, 8), tall(2.5, 6.75))
     line = col("accent") if lit else col("line")
     p.light(ring, col("accent"), 3, 1.8 if lit else .7, inner)
     p.put(ring, line)
@@ -196,6 +199,24 @@ def radio(g, on):
     if on:
         p.put(disc(9), p.grade(col("litTop"), col("litBottom")))
     return p.done()
+
+
+def lamp(g, kind):
+    """A state light of a bill, 48 px for 24: pale is well, amber is under work, red is stopped, dark is done."""
+    p = Pic(48, 48, g)
+    disc = lambda r: p.mask(lambda d: d.ellipse(((24 - r) * S, (24 - r) * S, (24 + r) * S, (24 + r) * S), fill=255))   # noqa: E731
+    top, bottom = {"pale": (col("ink"), mix(col("ink"), col("heading"), .55)), "lit": (col("litTop"), col("litBottom")),
+                   "bad": (mix(col("alarm"), col("bad"), .5), col("alarm")), "off": (col("lineDim"), col("barBack"))}[kind]
+    if kind != "off":
+        p.light(disc(15), {"pale": col("heading"), "lit": col("accent"), "bad": col("alarm")}[kind], 3.4, .9)
+    p.put(disc(17.5), (0, 0, 0, 255), .85)
+    p.put(disc(15.5), mix(bottom, (0, 0, 0), .25) if kind != "off" else col("line"))
+    p.put(disc(13.5), p.grade(top, bottom))
+    return p.done()
+
+
+def button_bad(g):
+    return key(g, BAD_LINE, .0, 1.1, w=1.1)
 
 
 def slider_rail(g):
@@ -336,6 +357,7 @@ def sign(g, kind):
         "down": lambda d: d.polygon([(8 * S, 18 * S), (32 * S, 46 * S), (56 * S, 18 * S)], fill=255),
         "minus": lambda d: d.rounded_rectangle((8 * S, 27 * S, 56 * S, 37 * S), 3 * S, fill=255),
         "plus": lambda d: [d.rounded_rectangle((8 * S, 27 * S, 56 * S, 37 * S), 3 * S, fill=255), d.rounded_rectangle((27 * S, 8 * S, 37 * S, 56 * S), 3 * S, fill=255)],
+        "cross": lambda d: [d.line([(a * S, 16 * S), (b * S, 48 * S)], fill=255, width=int(5.5 * S)) for a, b in ((16, 48), (48, 16))],
         "copy": lambda d: [d.rounded_rectangle((20 * S, 6 * S, 54 * S, 44 * S), 5 * S, outline=255, width=5 * S),
                            d.rounded_rectangle((9 * S, 19 * S, 43 * S, 58 * S), 5 * S, fill=255)],
         "paste": lambda d: [d.rounded_rectangle((10 * S, 11 * S, 54 * S, 58 * S), 6 * S, outline=255, width=5 * S),
@@ -399,7 +421,7 @@ def passion(count):
 # Lengths in pixels of the interface (two picture pixels each). The housing stands OUTER outside the window's edge; the
 # groove, the line and its light lie inside it, and never deeper than Window.Margin (18).
 OUTER, CORNER, EDGE, DEPTH = 20, 32, 512, 18
-GROOVE, LINE_AT, LINE_W = 2, 4, 1.25
+GROOVE, LINE_AT, LINE_W = 2, 7, 1.0
 R_OUT, R_HOLE, R_LINE = 14, 11, 8.5
 FADE = 12   # the corner's metal fades over this length into the metal of the edge below it, so no joint shows
 
@@ -415,7 +437,7 @@ def whole_frame(g):
     for y in range(-CORNER * k, n, t):
         for x in range(-CORNER * k, n, t):
             im.paste(tile, (x, y))
-    im = im.convert("RGBA")
+    im = Image.fromarray((np.asarray(im, dtype=np.float32) * (.90, .85, .77)).clip(0, 255).astype(np.uint8)).convert("RGBA")   # old and brown, so that it steps back
 
     def box(i, r):
         m = Image.new("L", (n, n), 0)
@@ -433,16 +455,16 @@ def whole_frame(g):
 
     ring = lambda i, r, w: ImageChops.subtract(box(i, r), box(i + w, max(0, r - w)))   # noqa: E731
     whole, hole = box(0, R_OUT), box(OUTER - 1, R_HOLE + 1)
-    lay(side_of(box(1, R_OUT - 1), 2), (255, 255, 255), .30)        # a cast rim: light above, shade below
+    lay(side_of(box(1, R_OUT - 1), 2), (255, 255, 255), .13)        # a cast rim: light above, shade below
     lay(side_of(box(1, R_OUT - 1), -3), (0, 0, 0), .55)
     grain = np.asarray(im.convert("L"), dtype=np.float32)           # blows along both rims: bare metal where the metal stands high
     rims = ImageChops.add(ring(1, R_OUT - 1, 4), ring(OUTER - 5, R_HOLE + 5, 3)).filter(ImageFilter.GaussianBlur(.8 * k))
     chips = Image.fromarray(((grain - np.asarray(im.convert("L").filter(ImageFilter.GaussianBlur(6 * k)), dtype=np.float32) - 9) * 14).clip(0, 255).astype(np.uint8))
-    lay(ImageChops.multiply(rims, chips), (214, 205, 190), .6)
+    lay(ImageChops.multiply(rims, chips), (196, 180, 158), .3)
     lay(ring(0, R_OUT, 1), (0, 0, 0), .85)
     dip = ImageChops.subtract(box(OUTER - 4, R_HOLE + 4), hole).filter(ImageFilter.GaussianBlur(1.2 * k))
     lay(dip, (0, 0, 0), .6)                                         # the metal falls away towards the glass
-    lay(side_of(box(OUTER - 2, R_HOLE + 2), -1), (255, 255, 255), .16)
+    lay(side_of(box(OUTER - 2, R_HOLE + 2), -1), (255, 255, 255), .08)
     lay(hole, (0, 0, 0))                                            # the groove between metal and glass
     clear = box(OUTER + GROOVE, R_HOLE - 1)
     line = ring(OUTER + LINE_AT, R_LINE, LINE_W)
@@ -452,13 +474,13 @@ def whole_frame(g):
             halo = line.filter(ImageFilter.GaussianBlur(radius * k)).point(lambda v, a=a: min(255, int(v * a)))
             lay(ImageChops.multiply(halo, clear), col("accent"))
     lay(line, mix(col("line"), col("accent"), .75))
-    screw = ImageEnhance.Brightness(material("screw.png", "RGBA")).enhance(1.9).resize((9 * k,) * 2, Image.LANCZOS)
+    screw = ImageEnhance.Brightness(material("screw.png", "RGBA")).enhance(1.25).resize((8 * k,) * 2, Image.LANCZOS)
     for x in (10.5, side - 10.5):
         for y in (10.5, side - 10.5):
             hollow = Image.new("L", (n, n), 0)
-            ImageDraw.Draw(hollow).ellipse([(v + e) * k for e in (-6, 6) for v in (x, y)], fill=255)
+            ImageDraw.Draw(hollow).ellipse([(v + e) * k for e in (-5.3, 5.3) for v in (x, y)], fill=255)
             lay(hollow.filter(ImageFilter.GaussianBlur(.5 * k)), (0, 0, 0), .75)
-            im.alpha_composite(screw, (int((x - 4.5) * k), int((y - 4.5) * k)))
+            im.alpha_composite(screw, (int((x - 4) * k), int((y - 4) * k)))
     return im.resize((side * 2, side * 2), Image.BOX)
 
 
@@ -517,9 +539,32 @@ def ruler(g):
     dashes = p.mask(lambda d: [d.rounded_rectangle((x * S, 5 * S, (x + 18) * S, 12 * S), 2.5 * S, fill=255) for x in (436, 464, 492)])
     p.put(p.box(426, 0, 520, 18, 2), col("face"))
     p.light(dashes, col("accent"), 3, 1.0)
-    p.put(ticks, mix(col("line"), col("accent"), .2), .85)
+    p.put(ticks, mix(col("line"), col("accent"), .45), .95)
     p.put(dashes, col("accent"))
     return p.done()
+
+
+def row_chosen(g):
+    """The chosen row of a long list: lit at its left end, calm at its right end."""
+    a = np.linspace(0, 1, 256)[None, :, None]
+    left, right = (np.array(c[:3], dtype=np.float32) for c in (mix(col("plateChosen"), col("accent"), .11), mix(col("plateChosen"), col("face"), .5)))
+    return Image.fromarray(np.repeat(left + (right - left) * a, 8, axis=0).clip(0, 255).astype(np.uint8), "RGB")
+
+
+def scan(g):
+    """The lines of the scope: one pale row in three, a picture pixel for each pixel of the interface."""
+    a = np.zeros((768, 16, 4), dtype=np.uint8)
+    a[..., :3] = col("accent")[:3]
+    a[2::3, :, 3] = 11
+    return Image.fromarray(a, "RGBA")
+
+
+def fade(g):
+    """A list that goes on below its lower edge: clear above, glass below."""
+    a = np.zeros((32, 8, 4), dtype=np.uint8)
+    a[..., :3] = col("plate")[:3]
+    a[..., 3] = (np.linspace(0, 1, 32)[:, None] ** 1.3 * 255).astype(np.uint8)
+    return Image.fromarray(a, "RGBA")
 
 
 def bar_lip(g):
@@ -561,11 +606,11 @@ def window_shade(g):
     return Image.fromarray(out, "RGBA")
 
 
-def wires(g):
+def wires(g, wide=140):
     """In the interface at one picture pixel each, with the shadow that the wires throw on what lies behind: the engine thins a
     picture that it draws at half its size, and a thin wire then loses its colour."""
     im = material("wires.png", "RGBA")
-    im = im.resize((280, 2 * round(140 * im.height / im.width)), Image.LANCZOS)
+    im = im.resize((wide * 2, 2 * round(wide * im.height / im.width)), Image.LANCZOS)
     shade = Image.new("RGBA", im.size, (0, 0, 0, 0))
     shade.putalpha(im.getchannel("A").transform(im.size, Image.AFFINE, (1, 0, -2, 0, 1, -6)).filter(ImageFilter.GaussianBlur(3)).point(lambda v: int(v * .6)))
     return Image.alpha_composite(shade, im).reduce(2)
@@ -636,15 +681,16 @@ PICTURES = {
     "Portrait": lambda g: housed(g, 96, 6, 12, 2, 1.5), "Pane": pane, "CloseX": close_x,
     "WindowCorners": window_corners, "WindowEdgeH": lambda g: window_edge(g, True), "WindowEdgeV": lambda g: window_edge(g, False),
     "HousingCorners": housing_corners, "HousingEdgeH": lambda g: housing_edge(g, True), "HousingEdgeV": lambda g: housing_edge(g, False),
-    "Ruler": ruler, "BarLip": bar_lip, "WindowThin": window_thin,
+    "LampPale": lambda g: lamp(g, "pale"), "LampLit": lambda g: lamp(g, "lit"), "LampBad": lambda g: lamp(g, "bad"), "LampOff": lambda g: lamp(g, "off"),
+    "ButtonBad": button_bad, "Ruler": ruler, "BarLip": bar_lip, "WindowThin": window_thin,
     "SignUp": lambda g: sign(g, "up"), "SignDown": lambda g: sign(g, "down"), "SignPlus": lambda g: sign(g, "plus"),
-    "SignMinus": lambda g: sign(g, "minus"), "SignPause": lambda g: sign(g, "pause"),
+    "SignMinus": lambda g: sign(g, "minus"), "SignCross": lambda g: sign(g, "cross"), "SignPause": lambda g: sign(g, "pause"),
     "SignCopy": lambda g: sign(g, "copy"), "SignPaste": lambda g: sign(g, "paste"), "SignBin": lambda g: sign(g, "bin"),
     "SignInfo": lambda g: sign(g, "info"), "SignSearch": lambda g: sign(g, "search"), "SignRename": lambda g: sign(g, "rename"), "SignDrop": lambda g: sign(g, "drop"),
     "WorkAwful": lambda g: work_box(col("lineDim"), 3, .05), "WorkBad": lambda g: work_box(mix(col("lineDim"), col("line"), .6), 3, .07),
     "WorkMid": lambda g: work_box(mix(col("line"), col("accent"), .4), 3, .1), "WorkExcellent": lambda g: work_box(col("litTop"), 5, .2),
     "WorkCheck": work_check, "BarFill": bar_fill, "PassionMinor": lambda g: passion(1), "PassionMajor": lambda g: passion(2),
-    "WindowFace": window_face, "WindowShade": window_shade, "Wires": wires,
+    "WindowFace": window_face, "WindowShade": window_shade, "Wires": wires, "WiresWide": lambda g: wires(g, 236), "RowChosen": row_chosen, "Scan": scan, "Fade": fade,
     "SpeedPause": lambda g: speed(g, 0), "SpeedNormal": lambda g: speed(g, 1), "SpeedFast": lambda g: speed(g, 2),
     "SpeedSuperfast": lambda g: speed(g, 3), "Title": title,
 }

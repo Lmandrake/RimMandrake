@@ -160,7 +160,7 @@ What the skin cannot reach, and what to do about each:
   today (see RimThemes below).
 - The pictures on orders and the signs of xenotypes, ideoligions and medicine are content of the game with a meaning in their
   colours. They keep their colours.
-- The layout of a window. A skin changes the surface. The trade window and the bills window keep the game's layout.
+- The layout of a window. A skin changes the surface. The trade window keeps the game's layout. The window of a work bench has a layout of its own: `bench_window.md`.
 
 ## RimWorld 1.7 does not run on Unity: what its interface ignores
 

@@ -24,7 +24,7 @@ namespace RimUtinni.MenuShell
 		private sealed class Layer
 		{
 			public Rect layer, window;
-			public bool wires;
+			public Texture2D wires;
 			public GUI.WindowFunction draw;
 		}
 
@@ -39,8 +39,8 @@ namespace RimUtinni.MenuShell
 		/// <summary>The engine draws windows in their order and can take a layer back; else the housings lie behind all windows.</summary>
 		public static bool Layered => SkinOnWaylith.Here && idOf != null;
 
-		private static Texture2D corners, edgeH, edgeV, wiresTex;
-		private static float outer, corner, fade, wiresMinSide, wiresRight, wiresUp;
+		private static Texture2D corners, edgeH, edgeV, wiresTex, wiresWide;
+		private static float outer, corner, fade, wiresMinSide, wiresRight, wiresUp, wideSide, wideBy;
 
 		internal static void Build()
 		{
@@ -48,6 +48,9 @@ namespace RimUtinni.MenuShell
 			edgeH = SkinLight.Texture("housingEdgeH");
 			edgeV = SkinLight.Texture("housingEdgeV");
 			wiresTex = SkinLight.Texture("wires");
+			wiresWide = SkinLight.Texture("wiresWide");
+			wideSide = SkinHome.Number("wideSide", 800f);
+			wideBy = SkinHome.Number("wiresWideBy", 1.69f);
 			outer = SkinHome.Number("housingDepth", 20f);
 			corner = SkinHome.Number("windowFrameCorner", 32f);
 			fade = SkinHome.Number("housingFade", 12f);
@@ -85,7 +88,7 @@ namespace RimUtinni.MenuShell
 			{
 				if ((!Layered || LiesUnderTabs(windows[i])) && Wants(windows[i]))
 				{
-					Draw(windows[i].windowRect, false);
+					Draw(windows[i].windowRect, null);
 				}
 			}
 			if (barBelow)
@@ -110,12 +113,20 @@ namespace RimUtinni.MenuShell
 			Layer l = layers[used];
 			Rect r = w.windowRect.Rounded();
 			Rect layer = r.ExpandedBy(outer);
-			l.wires = wiresTex != null && r.width >= wiresMinSide && r.height >= wiresMinSide / 2f && r.xMax + outer < UI.screenWidth
-				&& r.y >= wiresUp;  // a window as tall as the screen would show loose ends with no beginning
-			if (l.wires)
+			l.wires = null;  // a window as tall as the screen would show loose ends with no beginning
+			if (r.width >= wideSide && r.xMax + outer + wiresRight * wideBy <= UI.screenWidth && r.y >= wiresUp * wideBy)
 			{
-				layer.yMin = Mathf.Min(layer.yMin, r.y - wiresUp);
-				layer.xMax = Mathf.Max(layer.xMax, r.xMax + outer + wiresRight);
+				l.wires = wiresWide;
+			}
+			if (l.wires == null && r.width >= wiresMinSide && r.height >= wiresMinSide / 2f && r.xMax + outer < UI.screenWidth && r.y >= wiresUp)
+			{
+				l.wires = wiresTex;
+			}
+			if (l.wires != null)
+			{
+				float by = l.wires == wiresWide ? wideBy : 1f;
+				layer.yMin = Mathf.Min(layer.yMin, r.y - wiresUp * by);
+				layer.xMax = Mathf.Max(layer.xMax, r.xMax + outer + wiresRight * by);
 			}
 			// a window that stands on the bottom bar: its housing ends where the bar begins
 			float bar = UI.screenHeight - BarHeight;
@@ -137,7 +148,7 @@ namespace RimUtinni.MenuShell
 			}
 		}
 
-		private static void Draw(Rect r, bool wires)
+		private static void Draw(Rect r, Texture2D wires)
 		{
 			GUI.color = Color.white;
 			float c = SkinReach.WholePixels(outer + corner), run = edgeH.width / 2f, whole = edgeH.height / 4f, d = SkinReach.WholePixels(whole);
@@ -162,10 +173,10 @@ namespace RimUtinni.MenuShell
 			Widgets.DrawTexturePart(new Rect(h.xMax - c, h.y, c, c), new Rect(1f - part, 0f, part, part), corners);
 			Widgets.DrawTexturePart(new Rect(h.x, h.yMax - c, c, c), new Rect(0f, 1f - part, part, part), corners);
 			Widgets.DrawTexturePart(new Rect(h.xMax - c, h.yMax - c, c, c), new Rect(1f - part, 1f - part, part, part), corners);
-			if (wires)
+			if (wires != null)
 			{
-				float w = wiresTex.width, t = wiresTex.height;
-				GUI.DrawTexture(new Rect(h.xMax - w + wiresRight, r.y - wiresUp, w, t), wiresTex);
+				float w = wires.width, t = wires.height, by = wires == wiresWide ? wideBy : 1f;
+				GUI.DrawTexture(new Rect(h.xMax - w + wiresRight * by, r.y - wiresUp * by, w, t), wires);
 			}
 			Drawn++;
 		}

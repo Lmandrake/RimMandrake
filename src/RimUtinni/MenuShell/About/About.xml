@@ -39,6 +39,8 @@ loading picture and the moving menu background.
 
 Not built here: the temple-ship hero render (a commissioned piece) and the desert-vista second image.
 
+The window of a work bench: one large window with a row for each bill, the settings of the chosen bill beside it, and tabs for storage, power and the bench itself. A switch in Mod Settings gives the game's own small tab back.
+
 Absorbed RimUtinni: Shell (mandrake.rut.menushell).</description>
   <modDependencies>
     <li>

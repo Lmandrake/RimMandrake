@@ -8,4 +8,110 @@
   <RUT_MenuShell_SkinScope>{0} The change shows at once, in every open window.</RUT_MenuShell_SkinScope>
   <RUT_MenuShell_NoHome>The file Textures/Skin/skin.xml is missing from this mod, so the game keeps its own look.</RUT_MenuShell_NoHome>
   <RUT_MenuShell_BrokenHome>The file Textures/Skin/skin.xml cannot be read, so the game keeps its own look: {0}</RUT_MenuShell_BrokenHome>
+  <RUT_Bench_Switch>Jawa window for work benches</RUT_Bench_Switch>
+  <RUT_Bench_SwitchTip>On: a work bench opens one large window with a row for each bill, its settings beside it, and tabs for storage, power and the bench itself. Off: the game's own small bills tab comes back at once. Your bills stay as they are.</RUT_Bench_SwitchTip>
+  <RUT_Bench_WorksHere>{0} works here now</RUT_Bench_WorksHere>
+  <RUT_Bench_OnTheWay>{0} is on the way here</RUT_Bench_OnTheWay>
+  <RUT_Bench_Nobody>no one works here now</RUT_Bench_Nobody>
+  <RUT_Bench_Broken>broken: it must be repaired</RUT_Bench_Broken>
+  <RUT_Bench_SwitchedOff>switched off</RUT_Bench_SwitchedOff>
+  <RUT_Bench_NoFuel>no fuel</RUT_Bench_NoFuel>
+  <RUT_Bench_NoPower>no power</RUT_Bench_NoPower>
+  <RUT_Bench_TabPower>Power</RUT_Bench_TabPower>
+  <RUT_Bench_TabFuel>Fuel</RUT_Bench_TabFuel>
+  <RUT_Bench_TabInfo>Info</RUT_Bench_TabInfo>
+  <RUT_Bench_DoUntil>Do until you have {0}</RUT_Bench_DoUntil>
+  <RUT_Bench_DoForever>Do forever</RUT_Bench_DoForever>
+  <RUT_Bench_DoOnce>Do once</RUT_Bench_DoOnce>
+  <RUT_Bench_DoTimes>Do {0} times</RUT_Bench_DoTimes>
+  <RUT_Bench_Paused>Paused</RUT_Bench_Paused>
+  <RUT_Bench_Enough>Enough</RUT_Bench_Enough>
+  <RUT_Bench_Have>{0} of {1}</RUT_Bench_Have>
+  <RUT_Bench_Left>{0} left</RUT_Bench_Left>
+  <RUT_Bench_Done>Done</RUT_Bench_Done>
+  <RUT_Bench_Now>In work</RUT_Bench_Now>
+  <RUT_Bench_Waiting>Waiting</RUT_Bench_Waiting>
+  <RUT_Bench_Running>Running</RUT_Bench_Running>
+  <RUT_Bench_LampTipStop>Press to pause this bill.</RUT_Bench_LampTipStop>
+  <RUT_Bench_LampTipGo>Press to let this bill go on.</RUT_Bench_LampTipGo>
+  <RUT_Bench_MinusTip>One fewer. With Shift or Ctrl: more at once.</RUT_Bench_MinusTip>
+  <RUT_Bench_PlusTip>One more. With Shift or Ctrl: more at once.</RUT_Bench_PlusTip>
+  <RUT_Bench_RuleTip>Press to choose how often: a number, until you have enough, or forever.</RUT_Bench_RuleTip>
+  <RUT_Bench_NoBills>No bills yet</RUT_Bench_NoBills>
+  <RUT_Bench_NoBillsMore>Press the bright button below and choose what to make here.</RUT_Bench_NoBillsMore>
+  <RUT_Bench_PanelEmpty>The settings of a bill stand here.</RUT_Bench_PanelEmpty>
+  <RUT_Bench_Paste>Paste</RUT_Bench_Paste>
+  <RUT_Bench_NothingCopied>Nothing is copied. Press the copy sign of a bill first.</RUT_Bench_NothingCopied>
+  <RUT_Bench_Full>A bench takes {0} bills. Remove one first.</RUT_Bench_Full>
+  <RUT_Bench_CountNone>no bills</RUT_Bench_CountNone>
+  <RUT_Bench_CountOne>1 bill</RUT_Bench_CountOne>
+  <RUT_Bench_Count>{0} bills</RUT_Bench_Count>
+  <RUT_Bench_CountPaused>, {0} paused</RUT_Bench_CountPaused>
+  <RUT_Bench_CountFull>, no room for more</RUT_Bench_CountFull>
+  <RUT_Bench_ItTakes>It takes</RUT_Bench_ItTakes>
+  <RUT_Bench_TakeFrom>Take parts from</RUT_Bench_TakeFrom>
+  <RUT_Bench_FilterMore>All limits...</RUT_Bench_FilterMore>
+  <RUT_Bench_FilterLess>Short list</RUT_Bench_FilterLess>
+  <RUT_Bench_FilterTip>The whole filter of the game: condition, quality and kinds.</RUT_Bench_FilterTip>
+  <RUT_Bench_MakeFrom>Make it from</RUT_Bench_MakeFrom>
+  <RUT_Bench_LookWithinAny>Look for it within</RUT_Bench_LookWithinAny>
+  <RUT_Bench_LookWithin>Look for parts within</RUT_Bench_LookWithin>
+  <RUT_Bench_Everywhere>everywhere</RUT_Bench_Everywhere>
+  <RUT_Bench_Cells>{0} cells</RUT_Bench_Cells>
+  <RUT_Bench_Who>Who makes it</RUT_Bench_Who>
+  <RUT_Bench_Only>{0} only</RUT_Bench_Only>
+  <RUT_Bench_ChooseWho>Choose who...</RUT_Bench_ChooseWho>
+  <RUT_Bench_ChooseWhoTip>Press to choose one worker.</RUT_Bench_ChooseWhoTip>
+  <RUT_Bench_Name>Its name on the list</RUT_Bench_Name>
+  <RUT_Bench_HowOften>How often</RUT_Bench_HowOften>
+  <RUT_Bench_Where>When it is made</RUT_Bench_Where>
+  <RUT_Bench_Style>Its style</RUT_Bench_Style>
+  <RUT_Bench_Others>From other mods</RUT_Bench_Others>
+  <RUT_Bench_OthersDialog>The game's own window...</RUT_Bench_OthersDialog>
+  <RUT_Bench_OthersTip>These mods add something to the game's own window of a bill: {0}. It opens here.</RUT_Bench_OthersTip>
+  <RUT_Bench_About>About it</RUT_Bench_About>
+  <RUT_Bench_Add>Add a bill</RUT_Bench_Add>
+  <RUT_Bench_AddTitle>Add a bill: {0}</RUT_Bench_AddTitle>
+  <RUT_Bench_Search>search</RUT_Bench_Search>
+  <RUT_Bench_Later>Not yet</RUT_Bench_Later>
+  <RUT_Bench_MakesNothing>Nothing can be made here.</RUT_Bench_MakesNothing>
+  <RUT_Bench_NothingFound>Nothing here has such a name.</RUT_Bench_NothingFound>
+  <RUT_Bench_NotHere>Not possible here now</RUT_Bench_NotHere>
+  <RUT_Bench_NeedsResearch>First study: {0}</RUT_Bench_NeedsResearch>
+  <RUT_Bench_NeedsBelief>Only for believers in: {0}</RUT_Bench_NeedsBelief>
+  <RUT_Bench_NeedsFaith>Your beliefs do not ask for it</RUT_Bench_NeedsFaith>
+  <RUT_Bench_NotYourPeople>Your people do not know it</RUT_Bench_NotYourPeople>
+  <RUT_Bench_NobodyCan>No one is good enough: it asks for {0}</RUT_Bench_NobodyCan>
+  <RUT_Bench_Missing>Missing: {0}</RUT_Bench_Missing>
+  <RUT_Bench_Takes>Takes {0}</RUT_Bench_Takes>
+  <RUT_Bench_TakesNothing>nothing</RUT_Bench_TakesNothing>
+  <RUT_Bench_PowerOn>Running</RUT_Bench_PowerOn>
+  <RUT_Bench_PowerOff>Off</RUT_Bench_PowerOff>
+  <RUT_Bench_PowerNeeds>It needs</RUT_Bench_PowerNeeds>
+  <RUT_Bench_Watts>{0} W</RUT_Bench_Watts>
+  <RUT_Bench_Grid>The grid</RUT_Bench_Grid>
+  <RUT_Bench_GridNone>not connected</RUT_Bench_GridNone>
+  <RUT_Bench_GridSpare>{0} W to spare</RUT_Bench_GridSpare>
+  <RUT_Bench_GridShort>{0} W short</RUT_Bench_GridShort>
+  <RUT_Bench_Stored>In the batteries</RUT_Bench_Stored>
+  <RUT_Bench_WattDays>{0} Wd</RUT_Bench_WattDays>
+  <RUT_Bench_TurnOff>Switch it off</RUT_Bench_TurnOff>
+  <RUT_Bench_TurnOn>Switch it on</RUT_Bench_TurnOn>
+  <RUT_Bench_FlickWaits>Someone must come and turn the switch.</RUT_Bench_FlickWaits>
+  <RUT_Bench_FuelIn>In it now</RUT_Bench_FuelIn>
+  <RUT_Bench_FuelOf>{0} of {1}</RUT_Bench_FuelOf>
+  <RUT_Bench_Burns>It burns</RUT_Bench_Burns>
+  <RUT_Bench_FuelTarget>Fill it up to</RUT_Bench_FuelTarget>
+  <RUT_Bench_FuelAuto>Refuel it without being asked</RUT_Bench_FuelAuto>
+  <RUT_Bench_Room>It stands in</RUT_Bench_Room>
+  <RUT_Bench_Outside>the open</RUT_Bench_Outside>
+  <RUT_Bench_AnyRoom>a room</RUT_Bench_AnyRoom>
+  <RUT_Bench_Light>Light</RUT_Bench_Light>
+  <RUT_Bench_Near>Tools beside it</RUT_Bench_Near>
+  <RUT_Bench_NearNone>none</RUT_Bench_NearNone>
+  <RUT_Bench_Wear>Condition</RUT_Bench_Wear>
+  <RUT_Bench_WhoCan>Who can work here</RUT_Bench_WhoCan>
+  <RUT_Bench_WhoCanNone>No one in the clan can do this work.</RUT_Bench_WhoCanNone>
+  <RUT_Bench_NotSet>not set to this work ({0})</RUT_Bench_NotSet>
+  <RUT_Bench_Card>Everything about it</RUT_Bench_Card>
 </LanguageData>

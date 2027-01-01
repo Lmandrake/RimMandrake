@@ -10,3 +10,6 @@ __pycache__/
 !planetary_beauty_shots_2026-09-09/
 !planetary_beauty_shots_2026-09-09/**
 !planetary_beauty_loadscreens_contact_sheet_2026-09-09.png
+
+# The materials of the old scope: gen_skin.py cannot run without them.
+!old_scope/*.png
