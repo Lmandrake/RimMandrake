@@ -3947,3 +3947,4 @@
 {"at": "2027-01-01T19:48:55Z", "by": "BENCH", "eid": "S20270101T194831Z-5dd0-n", "ev": "noted", "key": "S20270101T194831Z-5dd0", "why": "S22 in the GimmeAHand inbox; walk ended with tour.py end"}
 {"at": "2027-01-01T23:53:50Z", "eid": "S20270101T235350Z-1493", "ev": "said", "host": "Archmagi", "key": "S20270101T235350Z-1493", "session": "cde41ea9-e885-4353-aab1-eeb43498cdac", "source": "typed", "words": "I cannot walk right now, walks are released"}
 {"at": "2027-01-01T23:53:53Z", "eid": "S20270101T235353Z-691b", "ev": "said", "host": "Archmagi", "key": "S20270101T235353Z-691b", "session": "cde41ea9-e885-4353-aab1-eeb43498cdac", "source": "typed", "words": "I am afk"}
+{"at": "2027-01-01T23:54:26Z", "by": "BENCH", "eid": "S20270101T235350Z-1493-n", "ev": "noted", "key": "S20270101T235350Z-1493", "why": "both walks released at once; the tours stay built and on Ops for his next sitting"}
