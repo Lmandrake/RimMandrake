@@ -1,0 +1,1 @@
+RimWorld: a peaceful Settlement map turns into a DestroyedSettlement within moments of the clan's arrival, because SettlementDefeatUtility.CheckDefeated counts only active threats. So 'map.Parent is Settlement' is false for a town at peace, and Inhabited towns (WorldObject_InhabitedSettlement) are no Settlement either: ask for the map parent's faction and its relation instead.
