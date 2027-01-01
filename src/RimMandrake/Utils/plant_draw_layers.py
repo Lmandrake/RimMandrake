@@ -279,6 +279,38 @@ def build_doc(mods, active):
     return root, nfiles
 
 
+# ── xpath: anchor each branch of a union at the document ────────────────────────
+
+def _unquoted(xp):
+    """(index, character, bracket depth after it) of each character of xp outside a quoted string."""
+    depth, quote = 0, ""
+    for i, c in enumerate(xp):
+        if quote:
+            quote = "" if c == quote else quote
+            continue
+        if c in "\"'":
+            quote = c
+        depth += 1 if c in "([" else -1 if c in ")]" else 0
+        yield i, c, depth
+
+
+def _anchored(xp):
+    """"Defs/X" -> "/Defs/X" for each branch. Only a '|' outside every bracket and quote parts two branches; a branch
+    that opens with a parenthesised union has the branches inside it anchored."""
+    cuts = [-1] + [i for i, c, depth in _unquoted(xp) if c == "|" and depth == 0] + [len(xp)]
+    out = []
+    for a, b in zip(cuts, cuts[1:]):
+        p = xp[a + 1:b].strip()
+        if p.startswith("("):
+            end = next((i for i, c, depth in _unquoted(p) if c == ")" and depth == 0), None)
+            if end is not None:
+                p = "(" + _anchored(p[1:end]) + ")" + p[end + 1:]
+        elif not p.startswith("/"):
+            p = "/" + p
+        out.append(p)
+    return "|".join(out)
+
+
 # ── a PatchOperation runner on lxml ─────────────────────────────────────────────────────
 
 class Patcher:
@@ -296,7 +328,7 @@ class Patcher:
     def _sel(self, xp):
         # The game selects from the document, so "Defs/X" and "/Defs/X" are one path to it. lxml takes a relative path
         # from the root element, where "Defs/X" finds nothing and the patch would be passed over without a word.
-        xp = "|".join(p if p.startswith(("/", "(")) else "/" + p for p in (q.strip() for q in (xp or "").split("|")))
+        xp = _anchored(xp or "")
         try:
             r = self.tree.xpath(xp)
         except (LX.XPathError, LX.XPathEvalError, TypeError):

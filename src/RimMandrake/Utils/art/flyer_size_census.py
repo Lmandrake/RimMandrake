@@ -13,6 +13,8 @@ size", as the game's own birds use it (Duck 1.7, Vulture 1.5), and the soorrak w
 x 1.6 = 7.2. Found on 2027-01-01, by RIMMANDRAKE_BEASTS_THAT_GREW_GET_SHARPER_PICTURES_LARGER: our defs took the plain number
 for squares and the flag for a plain factor, so an adult tibidee of 11 squares flew at 93.
 
+Each def is judged merged with its parents (ParentName), as the engine reads it.
+
 Judged for each life stage and each sex: squares in the air / squares on the ground, which must lie in LOW..HIGH (open
 wings may reach further than the standing body; the game's own birds lie between 1.25 and 2.1).
 
@@ -31,21 +33,33 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
 import selftest_skinflap_flutter as T  # noqa: E402
+from def_inventory import resolve_inherit  # noqa: E402
 
 LOW, HIGH = 0.75, 2.2
 
 
-def kinds(repo: Path = REPO) -> list[tuple[str, Path, ET.Element]]:
-    out = []
-    for f in sorted((repo / "src").rglob("Defs/**/*.xml")):
+def kinds(repo: Path | None = None, unread: list | None = None) -> list[tuple[str, Path, ET.Element]]:
+    """(defName, def file, def merged with its parents) of each flyer. A def file that cannot be read goes on `unread`."""
+    named, own, cache = {}, [], {}
+    for f in sorted(((repo or REPO) / "src").rglob("Defs/**/*.xml")):
         try:
             root = ET.parse(f).getroot()
-        except ET.ParseError:
+        except (ET.ParseError, OSError) as e:
+            if unread is not None:
+                unread.append((f, f"{type(e).__name__}: {e}"))
             continue
         for pk in root.iter("PawnKindDef"):
-            if (pk.findtext("flyingAnimationFramePathPrefix") or "").strip():
-                out.append((pk.findtext("defName"), f, pk))
+            if pk.get("Name"):
+                named[pk.get("Name")] = pk
+            if (pk.get("Abstract") or "").lower() != "true":
+                own.append((f, pk))
+    out = []
+    for f, pk in own:       # a parent may be read after its child, so merge when every file is in
+        pk = resolve_inherit(pk, named, cache)[0]
+        if (pk.findtext("flyingAnimationFramePathPrefix") or "").strip():
+            out.append((pk.findtext("defName"), f, pk))
     return out
 
 
@@ -82,7 +96,12 @@ def faults(rows: list[tuple[str, float, float]]) -> list[str]:
 def main(argv: list[str]) -> int:
     held = held_mods() if "--except-held" in argv else {}
     off, blind, n = 0, 0, 0
-    for d, f, pk in kinds():
+    unread: list = []
+    flyers = kinds(unread=unread)
+    for f, why in unread:
+        print(f"UNMEASURED {f.relative_to(REPO)}: {why}")
+        blind += 1
+    for d, f, pk in flyers:
         n += 1
         try:
             rows = sizes(pk)

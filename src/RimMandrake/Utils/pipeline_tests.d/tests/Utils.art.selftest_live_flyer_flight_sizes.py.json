@@ -1,0 +1,5 @@
+{
+  "test": "src/RimMandrake/Utils/art/selftest_live_flyer_flight_sizes.py",
+  "seconds": 2,
+  "_why": "the live flight-size reader had no test"
+}

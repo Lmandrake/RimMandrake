@@ -72,6 +72,23 @@ def main():
           ok and P.Resolver(root).text(P.Resolver(root).by_def["Moss"], "altitudeLayer") == "Filth")
 
     # missing donor is a silent no-op that still reports success through Conditional
+    # a '|' inside a predicate is no branch of the path; a parenthesised union keeps every branch
+    pt = P.Patcher(doc(), set(), set())
+    d = 'Defs/ThingDef[defName="Moss"]'
+
+    def tags(xp):
+        return sorted(n.tag for n in pt._sel(xp))
+
+    check("union inside a predicate stays relative",
+          tags(d + "/plant[sowTags|maxMeshCount]") == ["plant"])
+    check("parenthesised union keeps both branches",
+          len(pt._sel(f'({d}|Defs/ThingDef[defName="Oak"])/label')) == 2)
+    check("union inside parentheses inside parentheses", len(pt._sel(
+        f'(({d} | Defs/ThingDef[defName="Oak"]) | Defs/ThingDef[defName="Cap"])/label')) == 3)
+    check("top-level union of relative paths", tags(d + "/label | Defs/BiomeDef/defName") == ["defName", "label"])
+    check("'|' and ')' inside a quoted string",
+          tags("(Defs/ThingDef[label=\"a)|b\"]|" + d + ")/label") == ["label"])
+
     root = doc()
     pt, ok = run(root, b"""<Operation Class="PatchOperationConditional">
       <xpath>/Defs/ThingDef[defName="Nope"]</xpath>

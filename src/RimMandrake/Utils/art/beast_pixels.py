@@ -12,7 +12,8 @@ gets a new size keeps its old file, so its picture is stretched; this program li
 
 A beast is a PawnKindDef of src/. Its size is read from the defs with the patches of src/ applied and the parents followed
 (every patch of ours is taken as loaded, and a FindMod patch as if its mod is there). It is the size of the largest life stage that
-draws the picture. Flight frames: that stage times flyingAnimationDrawSize (and times the stage once more with the flag on: flyer_size_census.py).
+draws the picture. Flight frames, for each stage and sex: its ground size times the frame size that the engine gives that stage
+(selftest_skinflap_flutter.flight_sizes_by_sex); a female's frames count for the male prefix when no female prefix is set.
 A picture is one texPath; its pixels are the long side of its smallest facing. A clone with no media is no trouble: a file
 that the disk lacks is read from git.
 
@@ -35,9 +36,12 @@ from lxml import etree as LX
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
+sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "artpipe"))
 import common  # noqa: E402
+import selftest_skinflap_flutter as T  # noqa: E402  (the engine's flight frame sizes)
+from def_inventory import resolve_inherit  # noqa: E402
 import plant_draw_layers as PD  # noqa: E402  (its patch runner)
 
 FACING = re.compile(r"_(north|south|east|west)$")
@@ -98,6 +102,11 @@ class Kinds:
     def __init__(self, root):
         self.by_name = {e.get("Name"): e for e in root if e.get("Name")}
         self.kinds = [e for e in root if (e.get("Abstract") or "").lower() != "true" and e.findtext("defName")]
+        self.cache: dict = {}
+
+    def whole(self, e):
+        """The def merged with its parents, as the engine reads it."""
+        return resolve_inherit(e, self.by_name, self.cache)[0]
 
     def chain(self, e):
         seen = set()
@@ -150,13 +159,19 @@ def pictures(k: Kinds, e) -> dict[str, tuple[float, str]]:
             stated = li.findtext("drawSize") or li.findtext("graphicData/drawSize")
             for path in ("texPath", "graphicData/texPath", "swimmingTexPath", "stationaryTexPath"):
                 add(li.findtext(path), cells(stated) if stated else max(male), "alternateGraphics")
-    base = cells(k.text(e, "flyingAnimationDrawSize"))
-    times = k.text(e, "flyingAnimationDrawSizeIsMultiplier").lower() == "true"
-    for tag, sizes in (("flyingAnimationFramePathPrefix", male), ("flyingAnimationFramePathPrefixFemale", female or male)):
-        prefix = k.text(e, tag)
-        if prefix:
-            big = max(sizes or [1.0])      # the engine draws a frame on the stage's own mesh; the flag multiplies once more
-            add(prefix + "*", base * big * (big if times else 1.0), "flight")
+    whole = k.whole(e)
+    prefix, prefix_f = ((whole.findtext(t) or "").strip() for t in
+                        ("flyingAnimationFramePathPrefix", "flyingAnimationFramePathPrefixFemale"))
+    lives = whole.findall("lifeStages/li")
+    if (prefix or prefix_f) and lives:
+        air, air_f = [], []        # squares in the air: the frame is drawn on the stage's own mesh
+        for st, frames in zip(lives, T.flight_sizes_by_sex(whole)):
+            for into, slot, frame in zip((air, air_f), ("bodyGraphicData", "femaleGraphicData"), frames):
+                if st.find(slot) is not None and frame is not None:
+                    into.append(cells(st.findtext(slot + "/drawSize")) * frame)
+        for tex, sizes in ((prefix, air if prefix_f else air + air_f), (prefix_f, air_f or air)):
+            if tex and sizes:
+                add(tex + "*", max(sizes), "flight")
     return out
 
 
