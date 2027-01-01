@@ -60,6 +60,7 @@ These rules apply in every session, whatever the work.
 
 - Run `./lore <question or name>` for any fact of the game's world before you open a design page, and never search git history for lore. Enforced by: `.claude/hooks/block_trap_commands.py` (`history-search`).
 - Write a fact of the world with `./lore fact add|replace|drop`, never on a page of `design/truestore/`: the pages are printed from the records in `design/truestore/facts/`. After a larger edit of a page, run `./lore fact adopt <page.md>`. Enforced by: `src/RimMandrake/Utils/truestore_page.py` and `selftest_lore_facts.py` at `./publish`.
+- Write there only what must stay true of the world: its places, peoples, creatures, powers and story. A number or range that a setting or a balance pass can change, a mass, a count of mods, a map item, and how the engine or a mod does a thing go to the mod's folder. Enforcement: none yet, `lore_facts.py` gets the check when the user has judged the first boiled-down page (`RIMMANDRAKE_DRAFT_OF_ONE_TRUESTORE_PAGE_BOILED_DOWN_TO_WHAT`).
 - Before you write that a thing is OPEN or that nobody has said it, ask `./lore` in three ways (`./lore asked <page>:<line> ...`). Enforced by: `src/RimMandrake/Utils/truestore_page.py` on the Truestore pages.
 
 ### Old work is filtered before any process takes it
