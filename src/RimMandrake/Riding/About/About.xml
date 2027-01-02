@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>RimMandrake Riding</name>
+  <author>RimMandrake</author>
+  <packageId>mandrake.rm.riding</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Trims Giddy-Up 2 - Continued to peaceful travel and convoy riding: no combat, work, or hauling from the saddle; mount only when faster and get down at the end; enforce True Weight strength and animal fitness; and keep rider faces, robes, and hair layered cleanly on wide animals under South Draws Front.</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>MemeGoddess.GiddyUp</packageId>
+      <displayName>Giddy-Up 2 - Continued</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3674332861</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>MemeGoddess.GiddyUp</li>
+    <li>mandrake.rm.trueweight</li>
+    <li>mandrake.rm.southdrawsfront</li>
+    <li>mandrake.rm.faces</li>
+    <li>mandrake.rsw.jawarules</li>
+    <li>mandrake.rm.kept</li>
+  </loadAfter>
+</ModMetaData>
