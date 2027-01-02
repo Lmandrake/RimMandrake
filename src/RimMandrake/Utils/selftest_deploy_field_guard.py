@@ -91,6 +91,9 @@ def t_a_missing_field_is_named(t):
     found, text = quiet(D._field_guard, [("Droidworks", yard)], old)
     yield "the deploy door gets the finding, with file, type and DLL", (
         len(found), all(w in text for w in ("CrackingYard.xml", TYPE, "Inhabited.dll"))), (1, True)
+    found_dll, text_dll = quiet(D._field_guard, [("Inhabited", back)], new)
+    yield "the deploy door gets the finding when the DLL side is deployed, with file, type and DLL", (
+        len(found_dll), all(w in text_dll for w in ("CrackingYard.xml", TYPE, "Inhabited.dll"))), (1, True)
     yield "the command ends with 1", quiet(F.main, [old, "--with", yard])[0], 1
 
 
@@ -100,6 +103,7 @@ def t_a_deploy_is_refused_for_its_own_mods_only(t):
     data = mod(t + "/src", "Other", {"Defs/A.xml": "<Defs/>"})
     code = mod(t + "/src", "Code", {"Assemblies/Code.dll": dll("Thing", "RimMandrake.Code")})
     yield "a deploy of data", fields(old, {"Other": data}, {"Other"}), []
+    yield "a deploy of data at the deploy door", quiet(D._field_guard, [("Other", data)], old)[0], []
     yield "a deploy with a DLL", fields(old, {"Code": code}, {"Code"}), []
 
 
