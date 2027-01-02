@@ -230,9 +230,10 @@ def _ps_str(s):
     return "'" + s.replace("'", "''") + "'"
 
 
-# The head of each PowerShell text: the class, then real pixels before any window is read.
+# The head of each PowerShell text: UTF-8 output, the class, then real pixels before any window is read.
 def _head():
     return ["$ProgressPreference = 'SilentlyContinue'; $ErrorActionPreference = 'Stop'",
+            "[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)",
             "Add-Type -TypeDefinition @'\n%s\n'@" % CS,
             "[RmFront]::Aware()"]
 
@@ -297,11 +298,11 @@ def win_path(p, run=subprocess.run):
     if m:
         return m.group(1).upper() + ":" + (m.group(2) or "/").replace("/", "\\")
     try:
-        r = run(["wslpath", "-w", p], capture_output=True, text=True, timeout=30)
+        r = run(["wslpath", "-w", p], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
     except (OSError, subprocess.SubprocessError):
         return None
     out = (r.stdout or "").strip()
-    return out if r.returncode == 0 and out else None
+    return out if r.returncode == 0 and out and "\ufffd" not in out else None
 
 
 def wsl_path(p):
@@ -504,8 +505,8 @@ def open_planned(p, raise_=True, run=None, wait_s=WAIT_S):
     runner = _runner(run)
 
     def ps(text):
-        return runner(ps_argv(text), capture_output=True, text=True, timeout=wait_s + 60,
-                      cwd="/mnt/c" if os.path.isdir("/mnt/c") else None)
+        return runner(ps_argv(text), capture_output=True, text=True, encoding="utf-8", errors="replace",
+                      timeout=wait_s + 60, cwd="/mnt/c" if os.path.isdir("/mnt/c") else None)
     t0 = time.time()
     r = _show_again(p, runner, ps) if raise_ and p.get("page") else None
     try:

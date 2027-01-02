@@ -172,6 +172,31 @@ def t_open_front_keeps_unparsed_diagnostics():
                                          Fake(answer(rect=WELL), stderr="{a diagnostic, not an answer}\n")))
     check(rc == 0 and "IN FRONT" in line and "moved from" in line,
           "open-front-keeps-unparsed-diagnostics (after the move, an answer comes from stdout)", line)
+    # RIMMANDRAKE_OPEN_FRONT_PY_DECODE_THE_POWERSHELL_OUTPUT_WITH: a real subprocess emitting non-UTF-8 byte 0xfa
+    # on stdout (e.g. a CP1252/OEM window title) or stderr must decode with replacement instead of raising UnicodeDecodeError.
+    payload = json.dumps(answer("plain")).replace("RM_Oddu.png", "RM_Oddu_X.png").encode("ascii")
+    payload = payload.replace(b"_X.", b"_\xfa.")
+
+    def emit_bytes(out_b, err_b=b"", rc=0):
+        code = ("import sys; sys.stdout.buffer.write(%r); sys.stderr.buffer.write(%r); sys.exit(%d)"
+                % (out_b, err_b, rc))
+        return lambda argv, **kw: subprocess.run([sys.executable, "-c", code], **kw)
+
+    rc, line = O.open_planned(p, run=emit_bytes(payload + b"\n", b"warn \xfa\n"))
+    check(rc == 0 and "IN FRONT" in line and "\ufffd" in line,
+          "open-front-keeps-unparsed-diagnostics (non-UTF-8 byte 0xfa in PowerShell output is replaced, not raised)",
+          (rc, line))
+    rc, line = O.open_planned(p, run=emit_bytes(b"bad stdout \xfa\n", b"bad stderr \xfa\n", rc=1))
+    check(rc == 3 and "COULD NOT LOOK" in line and "bad stdout \ufffd" in line and "bad stderr \ufffd" in line,
+          "open-front-keeps-unparsed-diagnostics (non-UTF-8 bytes in unparsed stdout/stderr survive as replacement chars)",
+          (rc, line))
+    check("[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)" in O.script(p["file"], p["args"], p["hint"], p["procs"]),
+          "open-front-keeps-unparsed-diagnostics (PowerShell sets UTF-8 Console OutputEncoding)")
+    got_wp_ok = O.win_path("/home/mandrake/ok.png", run=emit_bytes(b"\\\\wsl$\\Ubuntu\\home\\ok.png\n", b"warn \xfa\n"))
+    got_wp_bad = O.win_path("/home/mandrake/caf\xe9.png", run=emit_bytes(b"\\\\wsl$\\Ubuntu\\home\\caf\xfa.png\n"))
+    check(got_wp_ok == "\\\\wsl$\\Ubuntu\\home\\ok.png" and got_wp_bad is None,
+          "open-front-keeps-unparsed-diagnostics (wslpath tolerates non-UTF-8 stderr and rejects mangled stdout path)",
+          (got_wp_ok, got_wp_bad))
 
 
 def t_open_front_text_stays_data():
