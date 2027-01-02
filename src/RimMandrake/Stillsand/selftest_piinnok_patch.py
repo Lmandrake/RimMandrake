@@ -46,11 +46,17 @@ def check(mods, names):
     return misses, len(doc.xpath('//BiomeDef[defName="RM_Stillsand"]/wildAnimals/RM_Piinnok'))
 
 
+def sizes():
+    """The operations that give the piinnok a size. Watchers alone decides it: the size of a human eye (the user, 2026-12-31)."""
+    return [x.text.strip() for x in etree.parse(PATCH).getroot().iter("xpath") if "RM_Piinnok" in x.text and "drawSize" in x.text]
+
+
 def main():
     about = etree.parse(os.path.join(WATCHERS, "About", "About.xml")).getroot().findtext("name").strip()
     bad = 0
     for what, got, want in (("without Watchers: no miss, no piinnok", check([HERE], set()), ([], 0)),
-                            ("with Watchers: no miss, the piinnok lives in the Stillsand", check([HERE, WATCHERS], {about}), ([], 1))):
+                            ("with Watchers: no miss, the piinnok lives in the Stillsand", check([HERE, WATCHERS], {about}), ([], 1)),
+                            ("the size of the piinnok is left to Watchers", sizes(), [])):
         print("%s %s%s" % ("ok  " if got == want else "FAIL", what, "" if got == want else ": %r" % (got,)))
         bad += got != want
     return 1 if bad else 0

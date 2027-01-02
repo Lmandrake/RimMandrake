@@ -53,44 +53,8 @@
           <xpath>/Defs/ThingDef[defName="RM_Piinnok"]/statBases/ComfyTemperatureMax</xpath>
           <value><ComfyTemperatureMax>999</ComfyTemperatureMax></value>
         </li>
-        <!-- review_001 ST-11: the piinnok at 0.45 of a cell was a speck; it is drawn a little larger than the biggest nub
-             (1.15) so the one that turns is the one a player notices. Baby / juvenile / adult. -->
-        <li Class="PatchOperationReplace">
-          <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li[1]/bodyGraphicData/drawSize</xpath>
-          <value><drawSize>0.75</drawSize></value>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li[1]/stationaryGraphicData/drawSize</xpath>
-          <value><drawSize>0.75</drawSize></value>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li[1]/dessicatedBodyGraphicData/drawSize</xpath>
-          <value><drawSize>0.75</drawSize></value>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li[2]/bodyGraphicData/drawSize</xpath>
-          <value><drawSize>1.0</drawSize></value>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li[2]/stationaryGraphicData/drawSize</xpath>
-          <value><drawSize>1.0</drawSize></value>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li[2]/dessicatedBodyGraphicData/drawSize</xpath>
-          <value><drawSize>1.0</drawSize></value>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li[3]/bodyGraphicData/drawSize</xpath>
-          <value><drawSize>1.25</drawSize></value>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li[3]/stationaryGraphicData/drawSize</xpath>
-          <value><drawSize>1.25</drawSize></value>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li[3]/dessicatedBodyGraphicData/drawSize</xpath>
-          <value><drawSize>1.25</drawSize></value>
-        </li>
+        <!-- Its size is Watchers' own: "They should be more like the size of a human eye" (the user, 2026-12-31). Until 2027-01-01 nine
+             operations here drew it 0.75 to 1.25 cells wide, over the size that Watchers gives it. -->
         <!-- review_003 SR3-3: the turning could not be seen, and a nub that sank stayed gone for hours: it notices from a little further off, and
              it is back within minutes.
              Owner, walk of 2026-12-24 (S9): the leaning dome "looks more like the ground is rotating", "no sense that they're even eyes", and

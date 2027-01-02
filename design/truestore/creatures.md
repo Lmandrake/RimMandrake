@@ -37,10 +37,11 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 - Watchers are small creatures that sit and watch, poke out, and jerk away and hide when anyone comes near. Every biome has its own. [VWORDS:20] [VWORDS:22]
 - They live in ground and in water, and their little holes are part of how they look. They have the full set of senses. [VWORDS:23-24]
 - A watcher cannot be flushed out. Almost any damage over an area destroys it, and its remains are sad and worth little. [VWORDS:29]
-- They are a charm that also warns: they duck before a gas cloud, a buried hunter or a patrol arrives. In disturbing biomes (perhaps the Rot, the Contagion, Warscar) they unsettle: more rise out of the ground as time passes, all facing the crew, and sometimes all facing something else. In hard country (perhaps the Long Shade, or the caves of the Stillsand) their trust can be earned with food and calm, and then they come closer and bring small gifts. [VWORDS:15-18]
+- They are a charm that also warns: they duck before a gas cloud, a buried hunter or a patrol arrives. In the grim biomes only (perhaps the Rot, the Contagion, Warscar) they unsettle: more rise out of the ground as time passes, all facing the crew, and sometimes all facing something else. No watcher becomes a friend: trust that is earned with food and calm, and its gifts, are dropped (2026-12-31). [HISANSWER:6]
 - They also look at whatever is near: the edge where the next attack will come, a crew member in trouble, something buried. [VWORDS:7]
-- A trusted watcher shows things (follow its eyes) and keeps one person company. When the ship leaves, it may come in a tray of its own ground. One that is left behind is still there if the player keeps the map, and not otherwise; nothing marks it, and no letter speaks of it (2026-12-27). [VWORDS:9-10] [WATCHERSANSWERS:14]
+- A watcher can be taken along: it is dug up into a deep crate of its own ground, no friendship is needed, and it goes down into that ground as it did at home. One that is left behind is still there if the player keeps the map, and not otherwise; nothing marks it, and no letter speaks of it (2026-12-31). [HISANSWER:20]
 - The watcher of the Rust Cathedral is a little stalk that rises like a camera, turns to watch, and pulls away when approached. It alone is called simply a Watcher. [VWORDS:25-26]
+- The Watchers are very small, about the size of a human eye: a player has to zoom in to see them. [SAID:3498]
 
 ## The sarlacc and other great beasts
 
@@ -139,3 +140,5 @@ What is true now, on 2026-12-29. The mark after a line is its source, `KEY:line`
 | BRAINWORM | `old-designs:design/RimStarWars/brain_worm_spec.md` |
 | ANSWERS | `/home/mandrake/hansolo/concepts/Buried/ANSWERS.md` |
 | MONOLITHR | `infrastructure/agents/MONOLITH_REPORT.md` |
+| SAID | `infrastructure/state/said/said.jsonl` |
+| HISANSWER | `/home/mandrake/hansolo/concepts/Watchers/library_brief_2026-12-31/HIS_ANSWERS.md` |

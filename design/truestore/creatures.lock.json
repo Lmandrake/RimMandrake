@@ -376,15 +376,12 @@
    }
   },
   {
-   "statement": "They are a charm that also warns: they duck before a gas cloud, a buried hunter or a patrol arrives. In disturbing biomes (perhaps the Rot, the Contagion, Warscar) they unsettle: more rise out of the ground as time passes, all facing the crew, and sometimes all facing something else. In hard country (perhaps the Long Shade, or the caves of the Stillsand) their trust can be earned with food and calm, and then they come closer and bring small gifts. [VWORDS:15-18]",
+   "statement": "They are a charm that also warns: they duck before a gas cloud, a buried hunter or a patrol arrives. In the grim biomes only (perhaps the Rot, the Contagion, Warscar) they unsettle: more rise out of the ground as time passes, all facing the crew, and sometimes all facing something else. No watcher becomes a friend: trust that is earned with food and calm, and its gifts, are dropped (2026-12-31). [HISANSWER:6]",
    "sources": {
-    "VWORDS:15-18": {
-     "file": "/home/mandrake/hansolo/concepts/Watchers/WORDS.md",
+    "HISANSWER:6": {
+     "file": "/home/mandrake/hansolo/concepts/Watchers/library_brief_2026-12-31/HIS_ANSWERS.md",
      "text": [
-      "- 2026-12-22, 10:18 PM PST (card; `concepts/BIG_BURN_WORDS_2026-12-22.md`), on what they are for: \"(1) plus (3) in some disturbing biomes (maybe Rot, Contagion, Warscar) and (4) in hostile, difficult terrain (maybe shade in Longshadow or caves in Stillsand)\". The option texts he picked:",
-      "  - 1: \"Charm that also warns you: delight first; they duck before a gas cloud, a buried hunter or a patrol arrives.\"",
-      "  - 3: \"Unsettling: more of them appear each day, all facing you, and sometimes all facing something else.\"",
-      "  - 4: \"Trust you can earn: feed them and stay calm, and they stop hiding, come closer and bring small gifts.\""
+      "| Friends (built: the ennuk that you win with food and calm, and that leaves gifts) | **drop** |"
      ]
     }
    }
@@ -401,19 +398,12 @@
    }
   },
   {
-   "statement": "A trusted watcher shows things (follow its eyes) and keeps one person company. When the ship leaves, it may come in a tray of its own ground. One that is left behind is still there if the player keeps the map, and not otherwise; nothing marks it, and no letter speaks of it (2026-12-27). [VWORDS:9-10] [WATCHERSANSWERS:14]",
+   "statement": "A watcher can be taken along: it is dug up into a deep crate of its own ground, no friendship is needed, and it goes down into that ground as it did at home. One that is left behind is still there if the player keeps the map, and not otherwise; nothing marks it, and no letter speaks of it (2026-12-31). [HISANSWER:20]",
    "sources": {
-    "VWORDS:9-10": {
-     "file": "/home/mandrake/hansolo/concepts/Watchers/WORDS.md",
+    "HISANSWER:20": {
+     "file": "/home/mandrake/hansolo/concepts/Watchers/library_brief_2026-12-31/HIS_ANSWERS.md",
      "text": [
-      "- What trust gives at the end: \"1+2\" (1 = it shows you things: follow its eyes; 2 = it keeps one person company)",
-      "- When the ship leaves: \"1+2+4\" (1 = a tray of its own ground carried aboard; 2 = it stays and remembers; 4 = it hides aboard by itself)"
-     ]
-    },
-    "WATCHERSANSWERS:14": {
-     "file": "/home/mandrake/hansolo/concepts/Watchers/ANSWERS.md",
-     "text": [
-      "\"You're making too big a deal of this. If the player keeps the map it is still there. If they don't it isn't. That's it.\""
+      "- The ground tray, 9:46 AM PST, his words: \"Yup, it's for taking one with you. Keep it. (tray)\" It is a deep crate of ground; no friendship is needed to take a watcher along."
      ]
     }
    }
@@ -426,6 +416,17 @@
      "text": [
       "- 2026-10-08, the Rust Cathedral (Item): \"Making a watcher here that looked like a little stalk that rose up like a camera and just watched and rotated to watch, then always pulled away when approached would be hilarious and very Star Wars.\"",
       "- 2026-10-08, the same (Item): \"Eight span is good. But call it literally a 'Watcher.' Only for this biome. And it should be very shy when approached.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Watchers are very small, about the size of a human eye: a player has to zoom in to see them. [SAID:3498]",
+   "sources": {
+    "SAID:3498": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-31T17:09:37Z\", \"eid\": \"S20261231T170937Z-6422\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261231T170937Z-6422\", \"session\": \"ceb912e4-7db4-4302-bac7-61784aab1519\", \"source\": \"typed\", \"words\": \"I think all of these watchers are too big. They were meant to be VERY small, so that you really had to zoom in. As drawn they are as large as a human head. They should be more like the size of a human eye.\"}"
      ]
     }
    }
