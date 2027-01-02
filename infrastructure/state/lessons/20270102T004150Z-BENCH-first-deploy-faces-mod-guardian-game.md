@@ -1,0 +1,1 @@
+The first deploy of the Faces mod to a Guardian game that never had it copies 46,800 small files to the disk D: and took 55 minutes on Steve4, 2027-01-01; on Steve2, where the files were already there, the same deploy took under a minute. For a short sitting with living faces, wait for a game that has Faces already.

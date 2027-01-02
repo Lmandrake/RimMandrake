@@ -1,0 +1,1 @@
+A test map under jawa/calm_profile or the Faces rig's Noon holds every need full, so a pawn that is ordered to LayDown gets up at once (a human too, seen 2027-01-01): to picture a sleeper, advance 8 ticks at a time until the pawn stands in the bed's square, advance 12 more, then add the hediff Anesthetic with severity 1.
