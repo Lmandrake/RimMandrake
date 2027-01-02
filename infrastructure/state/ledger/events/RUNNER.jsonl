@@ -18890,3 +18890,4 @@
 {"seat":"RUNNER","event":"note","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_91DE5070","text":"ops_watch: cleared at 2027-01-01T21:14:25+00:00: src/RimMandrake/Utils/selftest_settings_screens.py read green on the tip check at origin/main 58efb5ad594b","ts":"2027-01-01T21:14:30Z","tsn":1798838070824931022}
 {"seat":"RUNNER","event":"live","id":"OPS_WRAPUP_DRAIN_DEBRIS_PILES_UP_OCTB","result":"broken","detail":"Ops alarm WRAPUP_DEBRIS: wrapup.debris_standing = 1 filed wrap-up rows still standing (MEASURED), line > 0","ts":"2027-01-02T08:50:39Z","tsn":1798879839240910099}
 {"seat":"RUNNER","event":"raise","id":"OPS_WRAPUP_DRAIN_DEBRIS_PILES_UP_OCTB","reason":"alarm: first in the BENCH queue","ts":"2027-01-02T08:50:48Z","tsn":1798879848772469668}
+{"seat":"RUNNER","event":"note","id":"OPS_WRAPUP_DRAIN_DEBRIS_PILES_UP_OCTB","text":"ops_watch: cleared at 2027-01-02T09:23:44Z (wrapup.debris_standing now 0)","ts":"2027-01-02T09:23:54Z","tsn":1798881834695535747}
