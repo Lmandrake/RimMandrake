@@ -1,0 +1,1 @@
+rimworld/set_hover_target puts the mouse in the middle of a label's rectangle; the price of a trade row is a label widened by 300 px, so the mouse is beside the price and no tooltip shows. That is the tool's aim, not a missing tooltip: hover another mark of the row, or read GetPriceTooltip.

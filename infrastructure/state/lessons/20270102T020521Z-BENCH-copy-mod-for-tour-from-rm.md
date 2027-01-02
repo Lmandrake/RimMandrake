@@ -1,0 +1,1 @@
+Copy a mod for a tour from ~/rm/bench, not from a job's own clone: a scratch clone leaves the pictures out, and the copied mod then draws pink squares for every beast, robe and wagon (one Steve1 build of 30 minutes lost); count the .png files of the copy before the install.

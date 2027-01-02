@@ -1,0 +1,1 @@
+Review map, people of a faction: PawnGenerator gives a pawn the xenotypes of its FACTION, not of its kind, so a 'Weequay trader' came as an Aqualish. Set PawnGenerationRequest.forcedXenotype for each named person, and look at the face before the sign names the people.
