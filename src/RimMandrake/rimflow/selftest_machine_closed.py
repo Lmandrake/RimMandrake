@@ -57,8 +57,31 @@ def _clean():
 def _launch(host=None, here=ARCH, **flags):
     """-> the refusal of one hand launch, asked on the machine `here`."""
     args = SimpleNamespace(host=host, item="RIMMANDRAKE_CLOSED_MACHINE_CASE", model="opus", seat="BENCH", **flags)
+    extra = {"despite_off": flags["despite_off"]} if flags.get("despite_off") else {}
     with patch.dict(os.environ, {"RM_HOST": here}), patch.object(DH, "SWITCH_READER", lambda _spec: None):
-        return DH.switch_refusal(args, {}, {})
+        return DH.switch_refusal(args, {}, extra)
+
+
+def _main_launch(argv, here=ARCH):
+    """Run DH.main(argv) offline from the Conductor window on `here`; -> (rc, out, dispatch, local_launch, opener)."""
+    env = {k: v for k, v in os.environ.items() if k != "RM_ROLE_UNIT"}
+    env["RM_HOST"] = here
+    out = io.StringIO()
+    with patch.dict(os.environ, env, clear=True), redirect_stdout(out), \
+            patch.object(DH, "caller_faults", return_value=(0, "", "", None)), \
+            patch.object(DH, "order_hold", return_value=(None, None)), \
+            patch.object(DH, "hand_park_hold", return_value=(None, {}, {})), \
+            patch.object(DH, "hand_order_pass", return_value=(None, {"launch_order": {"why": "fixture"}})), \
+            patch.object(DH, "brief_off_note", return_value=(None, [])), \
+            patch.object(DH, "hand_game_mods", return_value=(None, {})), \
+            patch.object(DH, "hand_load_hold", return_value=(None, "", {})), \
+            patch.object(DH, "PARK_READER", lambda: {}), \
+            patch.object(DH, "SWITCH_READER", return_value=None), \
+            patch.object(DH, "DIRECT_OPENER", return_value=(0, "direct line RIMMANDRAKE_CLOSED_DIRECT (mine): x")) as opener, \
+            patch.object(DH, "launch_on_host", return_value=0) as dispatch, \
+            patch.object(DH, "launch", return_value=(0, "DETACHED fixture")) as local_launch:
+        rc = DH.main(argv)
+    return rc, out.getvalue(), dispatch, local_launch, opener
 
 
 def t_a_closed_machine_takes_no_new_launch():
@@ -83,21 +106,13 @@ def t_remote_launch_command_refuses_before_dispatch():
     _clean()
     try:
         _close()
-        out = io.StringIO()
-        with patch.dict(os.environ, {"RM_HOST": ARCH}), redirect_stdout(out), \
-                patch.object(DH, "caller_faults", return_value=(0, "", "", None)), \
-                patch.object(DH, "order_hold", return_value=(None, None)), \
-                patch.object(DH, "hand_park_hold", return_value=(None, {}, {})), \
-                patch.object(DH, "hand_off_pass", return_value=(None, {})), \
-                patch.object(DH, "hand_order_pass", return_value=(None, {"launch_order": {"why": "fixture"}})), \
-                patch.object(DH, "brief_off_note", return_value=(None, [])), \
-                patch.object(DH, "hand_game_mods", return_value=(None, {})), \
-                patch.object(DH, "SWITCH_READER", return_value=None), \
-                patch.object(DH, "launch_on_host", return_value=2) as dispatch:
-            rc = DH.main(["launch", "--host", "Guardian", "--seat", "BENCH",
-                          "--item", "RIMMANDRAKE_CLOSED_MACHINE_CASE", "--brief", "fixture", "--budget-usd", "0"])
-        dispatch.assert_not_called()
-        assert rc == 2 and all(word in out.getvalue() for word in ("Guardian", REASON, ENDS)), out.getvalue()
+        base = ["launch", "--host", "Guardian", "--seat", "BENCH", "--brief", "fixture", "--budget-usd", "0"]
+        for extra_argv in (["--item", "RIMMANDRAKE_CLOSED_MACHINE_CASE"], ["--direct", "fix closed host case"]):
+            rc, out, dispatch, local_launch, opener = _main_launch(base + extra_argv, here=ARCH)
+            dispatch.assert_not_called()
+            local_launch.assert_not_called()
+            opener.assert_not_called()
+            assert rc == 2 and all(word in out for word in ("Guardian", REASON, ENDS, MC.CLOSED_MARK)), (extra_argv, rc, out)
     finally:
         _clean()
 
@@ -111,6 +126,16 @@ def t_his_pass_does_not_open_it():
             for host, here in ((STEVE, ARCH), (None, STEVE)):
                 got = _launch(host, here=here, **flags)
                 assert got and MC.CLOSED_MARK in got, (host, here, flags, got)
+        base = ["launch", "--seat", "BENCH", "--item", "RIMMANDRAKE_CLOSED_MACHINE_CASE",
+                "--brief", "fixture", "--budget-usd", "0"]
+        for pass_argv in (["--despite-load", "why"], ["--despite-off", "why"],
+                          ["--despite-load", "why", "--despite-off", "why"]):
+            for host_argv, here in ((["--host", "Guardian"], ARCH), ([], STEVE)):
+                rc, out, dispatch, local_launch, opener = _main_launch(base + host_argv + pass_argv, here=here)
+                dispatch.assert_not_called()
+                local_launch.assert_not_called()
+                opener.assert_not_called()
+                assert rc == 2 and MC.CLOSED_MARK in out, (host_argv, here, pass_argv, rc, out)
     finally:
         _clean()
 
