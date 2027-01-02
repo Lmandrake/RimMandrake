@@ -1,17 +1,6 @@
 {
- "all_switches": [
-  {
-   "act": "ct_001468",
-   "at_pacific": "2026-12-31 09:57:19 AM PST",
-   "date": "2026-12-31",
-   "layer": "control",
-   "said": "PleasE ONLY use Codex for art, ok? It's really low.",
-   "scope": "all",
-   "until": 1799343000.0,
-   "why": "art only again: the one design job of his order of 9:54 AM Dec 31 has started; the week reads 100% since his larger plan"
-  }
- ],
- "last_act_at": 1798870244.6992881,
+ "all_switches": [],
+ "last_act_at": 1798876914.7477636,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -39,10 +28,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1482,
+ "rev": 1483,
  "schema": 1,
- "sent_at": 1798871076.6636355,
- "sent_at_utc": "2027-01-02T06:24:36Z",
+ "sent_at": 1798877381.3431253,
+ "sent_at_utc": "2027-01-02T08:09:41Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -876,17 +865,6 @@
  },
  "source_host": "Archmagi",
  "switches": [
-  {
-   "act": "ct_001468",
-   "at_pacific": "2026-12-31 09:57:19 AM PST",
-   "date": "2026-12-31",
-   "extra": "{\"provider\": \"codex\", \"except_kind\": [\"art\"], \"temporary_stop\": {\"what\": \"new starts on all\", \"why\": \"art only again: the one design job of his order of 9:54 AM Dec 31 has started; the week reads 100% since his larger plan\", \"expected_end\": \"2027-01-07 09:30\", \"expected_end_at\": 1799343000.0, \"ages_out_at\": 1799343000.0, \"started_at\": 1798739839.6789541, \"stated_by\": \"user\", \"owner_words\": \"PleasE ONLY use Codex for art, ok? It's really low.\", \"targets\": [\"all\"], \"missing\": [\"what\"]}}",
-   "layer": "control",
-   "said": "PleasE ONLY use Codex for art, ok? It's really low.",
-   "scope": "all",
-   "until": 1799343000.0,
-   "why": "art only again: the one design job of his order of 9:54 AM Dec 31 has started; the week reads 100% since his larger plan"
-  },
   {
    "act": "ct_001466",
    "at_pacific": "2026-12-31 09:44:41 AM PST",
