@@ -109,7 +109,9 @@ if me == "colima":
         if os.path.exists(os.path.join(box, "stopped" + end_)) and os.path.exists(os.path.join(box, "dead_engine")):
             os.remove(os.path.join(box, "dead_engine"))
     elif a[0] == "ssh":                                          # the machine itself: it works with no room and no docker
-        "TextureCache" in " ".join(a) and os.path.exists(os.path.join(box, "full_disk")) and os.remove(os.path.join(box, "full_disk"))
+        if not os.path.exists(UP): sys.stderr.write("not running\n"); sys.exit(1)
+        if "TextureCache" in " ".join(a) and os.path.exists(os.path.join(box, "full_disk")) and open(os.path.join(box, "full_disk")).read():
+            os.remove(os.path.join(box, "full_disk"))
     elif a[0] == "stop":
         stopping("profile"); end(); os.path.exists(UP) and os.remove(UP); open(os.path.join(box, "stopped" + end_), "w").close()
     sys.exit(0)
@@ -586,7 +588,11 @@ def t_a_start_on_a_full_disk_restarts_the_machine_and_goes_on():
     write(os.path.join(BOX, "full_disk"), "")
     rc, text = GI.launch("NomadH1", wait=True, wait_s=30)
     check(rc == 0 and "disk was full" in text, "the start goes on after a restart of the machine, and says so", (rc, text))
-    check(not os.path.exists(os.path.join(BOX, "full_disk")), "the machine was stopped and started")
+    calls = [json.loads(x) for x in read(os.path.join(BOX, "calls.log")).splitlines()]
+    stop_i = next((i for i, c in enumerate(calls) if c[:2] == ["colima", "stop"]), -1)
+    start_i = next((i for i, c in enumerate(calls) if c[:2] == ["colima", "start"]), -1)
+    check(not os.path.exists(os.path.join(BOX, "full_disk")) and os.path.exists(os.path.join(BOX, "stopped")) and 0 <= stop_i < start_i,
+          "the machine was stopped and started", (stop_i, start_i, calls))
 
 
 def t_a_start_never_fills_the_disk():
@@ -639,7 +645,14 @@ def t_a_start_never_fills_the_disk():
         check(rc == 0 and there == ["newest.rws"], "the oldest saves stay on Archmagi when the disk has no room for all", (text, there))
         check("2 old saves" in text and "touch" in text, "the line says so, and how to send one", text)
         GI.stop(name="j")
-        check(len(os.listdir(os.path.join(J, "Saves"))) >= 3, "no save is deleted on Archmagi", os.listdir(os.path.join(J, "Saves")))
+        check({"oldest.rws", "older.rws", "newest.rws"} <= set(os.listdir(os.path.join(J, "Saves"))),
+              "no save is deleted on Archmagi", os.listdir(os.path.join(J, "Saves")))
+        write(os.path.join(J, "Config/ModsConfig.xml"), LIST, OLD)
+        touched = time.time() + 10
+        os.utime(os.path.join(J, "Saves/oldest.rws"), (touched, touched))
+        rc, text = GI.launch("NomadH1", wait=True, wait_s=30)
+        there = sorted(f for f in os.listdir(os.path.join(rw, "save/Saves")) if f != "made_in_play.rws")
+        check(rc == 0 and there == ["oldest.rws"], "touching an old save sends it on the next start", (text, there))
     finally:
         N.FILES_B = old_room
     check(N.FILES_B + N.CACHE_ROOM_KB * 1024 <= 12e9, "files and the texture cache fit on the disk", N.FILES_B)
@@ -656,6 +669,10 @@ def t_a_full_disk_of_full_size_is_freed_from_outside_docker():
     calls = [json.loads(x) for x in read(os.path.join(BOX, "calls.log")).splitlines()]
     sh = [c for c in calls if c[:2] == ["colima", "ssh"]]
     check(sh and all("TextureCache" in " ".join(c) and "Saves" not in " ".join(c) for c in sh), "only the texture cache goes", sh)
+    ssh_i = next((i for i, c in enumerate(calls) if c[:2] == ["colima", "ssh"]), -1)
+    stop_i = next((i for i, c in enumerate(calls) if c[:2] == ["colima", "stop"]), -1)
+    start_i = next((i for i, c in enumerate(calls) if c[:2] == ["colima", "start"]), -1)
+    check(0 <= ssh_i < stop_i < start_i, "the texture cache is cleared before the machine restarts", (ssh_i, stop_i, start_i))
 
 
 def t_a_start_on_a_machine_with_no_docker_restarts_it_and_goes_on():
