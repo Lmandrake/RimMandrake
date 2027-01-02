@@ -24,6 +24,7 @@
     <description>A tall, rust-orange reptile from Onderon, with long running legs, a swept fan crest and a broad, blade-like tail tip. Dalgos are carnivores, but can be domesticated as mounts and beasts of burden.</description>
     <statBases>
       <MoveSpeed>5.6</MoveSpeed>
+      <CaravanRidingSpeedFactor>1.6</CaravanRidingSpeedFactor>
       <MarketValue>500</MarketValue>
       <ComfyTemperatureMin>-10</ComfyTemperatureMin>
       <ComfyTemperatureMax>60</ComfyTemperatureMax>

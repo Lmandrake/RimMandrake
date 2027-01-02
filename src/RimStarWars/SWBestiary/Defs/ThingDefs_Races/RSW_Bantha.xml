@@ -22,6 +22,7 @@
     <description>A huge, shaggy herd animal with pale spiral horns and a broad, slit-like mouth. Native to Tatooine and bred on many worlds, banthas provide meat, milk and wool. Tusken Raiders keep them as mounts and companions.</description>
     <statBases>
       <MoveSpeed>4.5</MoveSpeed>
+      <CaravanRidingSpeedFactor>1.3</CaravanRidingSpeedFactor>
       <ComfyTemperatureMin>-20</ComfyTemperatureMin>
       <ComfyTemperatureMax>80</ComfyTemperatureMax>
       <MarketValue>650</MarketValue>

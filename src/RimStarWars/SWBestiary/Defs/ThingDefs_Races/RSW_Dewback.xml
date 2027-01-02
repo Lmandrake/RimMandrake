@@ -21,6 +21,7 @@
     <description>A large, cold-blooded omnivore native to Tatooine, commonly domesticated as a mount and pack animal. Its thick hide withstands desert heat and dust. Usually plodding, it can manage a short burst of speed.</description>
     <statBases>
       <MoveSpeed>4.7</MoveSpeed>
+      <CaravanRidingSpeedFactor>1.3</CaravanRidingSpeedFactor>
       <MarketValue>700</MarketValue>
       <ComfyTemperatureMin>-10</ComfyTemperatureMin>
       <ComfyTemperatureMax>80</ComfyTemperatureMax>
