@@ -436,7 +436,7 @@ def t_gemini_jobs_obey_the_account_plan():
                 res4 = gemini.run(str(job))
             assert res4["ok"] and len(seen) == 1, (res4, len(seen))
 
-            # Case 4: claude-* model routes its pool (GL.CLAUDE_POOL), not hardcoded "agy".
+            # Case 4: claude-* model routes its pool (GL.CLAUDE_POOL), not hardcoded "agy", before cloning and before round 2+.
             (job / "model.txt").write_text("claude-opus-5-5-high\n")
             asked_pools = []
 
@@ -448,6 +448,22 @@ def t_gemini_jobs_obey_the_account_plan():
             with patch.object(AP, "meter_answer", side_effect=spy_meter):
                 res5 = gemini.run(str(job))
             assert not res5["ok"] and not seen and asked_pools == [gemini.GL.CLAUDE_POOL], (res5, seen, asked_pools)
+
+            (job / "DONE.md").unlink()
+            asked_pools.clear()
+            seen.clear()
+
+            def spy_meter_round2(pool):
+                asked_pools.append(pool)
+                if len(asked_pools) == 1 or pool != gemini.GL.CLAUDE_POOL:
+                    return AP.OK, f"OK: {pool} open"
+                return AP.NO, f"NO: {pool} held"
+
+            with patch.object(AP, "meter_answer", side_effect=spy_meter_round2):
+                res5b = gemini.run(str(job))
+            assert not res5b["ok"] and len(seen) == 1, (res5b, len(seen))
+            assert asked_pools == [gemini.GL.CLAUDE_POOL, gemini.GL.CLAUDE_POOL], asked_pools
+            assert "refused by account plan" in res5b["state"] and gemini.GL.CLAUDE_POOL in res5b["state"], res5b
 
         # Case 5: test isolation skips live account plan when RM_ACCOUNT_PLAN_DIR is unset; RM_UNDER_SELFTEST=0 does not.
         (job / "model.txt").unlink()
