@@ -19,6 +19,7 @@ one runs. A detached run lives in its own transient systemd unit and survives th
   python3 src/RimMandrake/rimflow/detached_helper.py finish --unit U     (the unit's ExecStopPost; never by hand)
   python3 src/RimMandrake/rimflow/detached_helper.py return --unit U [--no-publish-ledger]   (the unit's last ExecStopPost)
   python3 src/RimMandrake/rimflow/detached_helper.py backfill-cost [--apply]   (dollars of runs finished before cost_usd)
+  python3 src/RimMandrake/rimflow/detached_helper.py ask --item ID --question "<text>" [--seat SEAT]   (Conductor log)
 
 launch: the item must be on the ledger, and FILED ON origin/main: the helper's clone is made from origin/main, so an item whose
 file event sits in an unpublished shard (OWNER.jsonl from --owner-said, say) is one the helper's `rimflow note` refuses for
@@ -204,7 +205,9 @@ Ledger item: {item}. Seat: {seat}. {bound_text}.
   When your run ends, the launcher runs the same check on that file or on your last message. The launcher writes
   the `RESULT FORM:` line of that check on your run record and on the Conductor's line. A RESULT faulty in form
   resumes your session once, for the form only; a second faulty form goes to the Conductor's line, not resumed.
-- Nobody reads your stdout until you end; the note is what the Conductor sees. End with a 5-line summary.
+- To ask the Conductor a question during this run, write to the Conductor log:
+  `python3 src/RimMandrake/rimflow/detached_helper.py ask --item {item} --seat {seat} --question "<question>"`.
+- Nobody reads your stdout until you end; notes and `ask` are what the Conductor sees. End with a 5-line summary.
 """
 # the fixer statement and its test-2 list: one constant (fixer_rule.py), so this copy cannot drift from the others
 import fixer_rule  # noqa: E402
@@ -240,6 +243,8 @@ in your own systemd unit in the clone {clone} (your cwd). Line: {item}. Seat: {s
   When your run ends, the launcher runs the same check on that file or on your last message. The launcher writes
   the `RESULT FORM:` line of that check on your run record and on the Conductor's line. A RESULT faulty in form
   resumes your session once, for the form only; a second faulty form goes to the Conductor's line, not resumed.
+- To ask the Conductor a question during this run, write to the Conductor log:
+  `python3 src/RimMandrake/rimflow/detached_helper.py ask --item {item} --seat {seat} --question "<question>"`.
 - Run helpers and long commands in the foreground: this run ends when your turn ends. End with a 5-line summary.
 """
 DIRECT_FOOTER = DIRECT_FOOTER.replace("{fixer}", fixer_rule.text()) + RULE_HOMES
@@ -2088,6 +2093,7 @@ def launch_argv(rec, msg, claude):
             "--setenv", "CLAUDE_SCOPE_UNIT=" + scope_name(seat, unit)[:-len(".scope")],
             "--setenv", "RM_ROLE_UNIT=" + unit, "--setenv", "RM_DETACHED_UNIT=" + unit,
             "--setenv", "RM_DISPATCHER_STATE=" + rec["state"],
+            *(["--setenv", "RM_CONDUCTOR_LOG=" + os.environ["RM_CONDUCTOR_LOG"]] if os.environ.get("RM_CONDUCTOR_LOG") else []),
             *sum((["--setenv", "%s=%s" % kv] for kv in sorted(genv.items())), []),
             *machine_setenv(skip=genv),
             *(["--setenv", "BASH_MAX_TIMEOUT_MS=%d" % BASH_MAX_MS] if BASH_MAX_MS else []),
@@ -3410,6 +3416,53 @@ def write_end_record(raw, now, result_path=None, result_text=None):
                                                        " (" + "; ".join(notes) + ")" if notes else "")
     except Exception as e:  # noqa: BLE001  the end is still delivered by its old line
         return None, "hand-off record: COULD NOT WRITE (%s: %s); the log line stands" % (type(e).__name__, e)
+
+
+def ask_conductor(item, question, seat=None, now=None, log_path=None, unit=None, from_host=None, runner=None):
+    """RIMMANDRAKE_FROM_THE_FLOWWORKS_RAILING_WORKER_S_END (part 2): write one worker question straight to the
+    Conductor log under head='NEEDS CONDUCTOR' (watched by run_end_wake.CONDUCTOR_LOG_TAGS) through conductor_line /
+    conductor_log_guard. On a remote host (game_names.machine() != 'archmagi') with no explicit --log / RM_CONDUCTOR_LOG,
+    relays via ssh to archmagi-wsl so the question reaches Archmagi's Conductor log. -> log path written."""
+    item_s = " ".join(str(item or "").split())
+    q_s = " ".join(str(question or "").split())
+    if not item_s:
+        raise ValueError("item is required")
+    if not q_s:
+        raise ValueError("question is required")
+    seat_s = " ".join(str(seat or "").split())
+    unit_s = " ".join(str(unit or "").split())
+    host_s = " ".join(str(from_host or "").split())
+    import game_names as GN
+    local_mach = GN.machine()
+    if not log_path and not os.environ.get("RM_CONDUCTOR_LOG") and local_mach != GN.DEFAULT_MACHINE:
+        import conductor_log_guard
+        if runner is None and conductor_log_guard.under_test():
+            raise conductor_log_guard.TestWroteLiveLog(
+                "a test process may not relay a worker question to Archmagi: pass --log <temp path>")
+        import run_host as RH
+        import shlex
+        remote = [
+            "python3", "~/rm/bench/src/RimMandrake/rimflow/detached_helper.py", "ask",
+            "--item", item_s, "--question", q_s,
+            "--from-host", host_s or GN.show_machine(local_mach),
+        ]
+        if seat_s:
+            remote += ["--seat", seat_s]
+        if unit_s:
+            remote += ["--unit", unit_s]
+        argv = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", RH.STOP_HOSTS["archmagi"],
+                " ".join(shlex.quote(x) for x in remote)]
+        r = (runner or subprocess.run)(argv, capture_output=True, text=True, stdin=subprocess.DEVNULL,
+                                       timeout=60)  # budget: class=call
+        if r.returncode != 0:
+            raise OSError("ssh relay to %s failed (exit %d): %s"
+                          % (RH.STOP_HOSTS["archmagi"], r.returncode, ((r.stderr or "") + (r.stdout or "")).strip()))
+        return "%s:%s" % (RH.STOP_HOSTS["archmagi"], REAL_LOG)
+    parts = [p for p in (seat_s and "seat %s" % seat_s, unit_s and "unit %s" % unit_s) if p]
+    who = " (%s)" % ", ".join(parts) if parts else ""
+    tail = " [on %s]" % host_s if host_s else ""
+    body = "WORKER QUESTION on %s%s: %s%s" % (item_s, who, q_s, tail)
+    return conductor_line(body, time.time() if now is None else now, path=log_path, head="NEEDS CONDUCTOR")
 
 
 def conductor_line(text, now, path=None, head="DETACHED RUN ENDED", owed=True, record=None):
@@ -5104,6 +5157,13 @@ def _main(argv=None):
     c = sub.add_parser("backfill-cost", help="finished runs without cost_usd: read the dollars back from what survives "
                                              "of each result file, UNMEASURED where nothing does")
     c.add_argument("--apply", action="store_true")
+    q = sub.add_parser("ask", help="write one worker question straight to the Conductor log so the Conductor sees it")
+    q.add_argument("--item", required=True, help="ledger item id this run works on")
+    q.add_argument("--question", required=True, help="one concise question for the Conductor")
+    q.add_argument("--seat", default=None, help="seat name (defaults to RIMFLOW_SEAT / AGENT_SEAT)")
+    q.add_argument("--unit", default=None, help="detached unit name (defaults to RM_DETACHED_UNIT / RM_ROLE_UNIT)")
+    q.add_argument("--log", default=None, help="Conductor log path override (defaults to conductor_log_path())")
+    q.add_argument("--from-host", default=None, help="originating host name when relayed from a remote worker host")
     args = ap.parse_args(argv)
     if args.cmd == "launch":
         raw_argv = list(sys.argv[1:] if argv is None else argv)    # a launch refused for room is queued as given
@@ -5290,6 +5350,18 @@ def _main(argv=None):
         rc, text = finish(args.unit)
     elif args.cmd == "backfill-cost":
         rc, text = backfill_cost(apply=args.apply)
+    elif args.cmd == "ask":
+        first_nonblank = lambda *vals: next((" ".join(str(v).split()) for v in vals if str(v or "").strip()), None)
+        seat = first_nonblank(args.seat, os.environ.get("RIMFLOW_SEAT"), os.environ.get("AGENT_SEAT"))
+        unit = first_nonblank(args.unit, os.environ.get("RM_DETACHED_UNIT"), os.environ.get("RM_ROLE_UNIT"))
+        try:
+            written = ask_conductor(args.item, args.question, seat=seat, log_path=args.log, unit=unit,
+                                    from_host=args.from_host)
+            rc, text = 0, "ASKED %s: logged to %s" % (" ".join(args.item.split()), written)
+        except ValueError as e:
+            rc, text = 2, "REFUSED: %s" % e
+        except Exception as e:  # noqa: BLE001
+            rc, text = 1, "COULD NOT WRITE: %s: %s" % (type(e).__name__, e)
     elif args.cmd == "return":
         os.chdir("/")           # the unit's working directory is the clone; a process sitting in it would keep it
         if bool(args.unit) == bool(args.all):

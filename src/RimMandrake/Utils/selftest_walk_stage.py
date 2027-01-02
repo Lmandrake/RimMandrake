@@ -916,6 +916,7 @@ def t_despite_hold_stages_under_a_pipe_hold():
                 patch.object(sys, "argv", ["walk_stage.py"] + list(argv)),
                 patch.object(W, "__file__", stub),
                 patch.object(W.Run, "the_list", fake_list),
+                patch.object(W, "clone_behind", return_value=[]),
             ]
             if joint_cfgs is not None:
                 patches.append(patch.object(W, "load_config", side_effect=lambda m, p=None: joint_cfgs[m]))
@@ -1017,7 +1018,8 @@ def t_despite_hold_stages_under_a_pipe_hold():
 
             with patch.object(R, "sh", side_effect=fake_sh), \
                  patch.object(R, "modsconfig", return_value=list(LIST)), \
-                 patch.object(W, "deploy_args", return_value=["--mod", "M"]):
+                 patch.object(W, "deploy_args", return_value=["--mod", "M"]), \
+                 patch.object(W, "clone_behind", return_value=[]):
                 R.deploy()
                 R.game_up()
             applies = [a for s, a in seen if s == "deploy" and "--apply" in a]
@@ -1841,6 +1843,125 @@ def t_a_rebuild_failure_shows_the_refusal_not_telemetry():
               repr(seen))
 
 
+def t_a_stale_clone_refuses_to_deploy():
+    """RIMMANDRAKE_FROM_THE_FLOWWORKS_RAILING_WORKER_S_END (part 1): walk_stage.py must not deploy mods from a clone
+    behind origin/main under src/RimMandrake (ArchBig got an old FlowWorks DLL from a stale bench clone on 2026-12-15).
+    Tests real local bare origin + clone: level and ahead clones deploy; unrelated ledger commits outside
+    src/RimMandrake do not block; commits behind under src/RimMandrake refuse before game_lock.run and before
+    deploy_custom_mods.py (>5 truncated with (+N more)); fetch/rev-list/timeout errors stop EX_BLIND with diagnostics."""
+    def git(cwd, *args):
+        env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t",
+                   GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+        r = subprocess.run(["git", "-C", cwd] + list(args), capture_output=True, text=True, env=env, timeout=30)
+        assert r.returncode == 0, "git %s failed: %s %s" % (args, r.stdout, r.stderr)
+        return r.stdout.strip()
+
+    with tempfile.TemporaryDirectory() as d:
+        bare = os.path.join(d, "origin.git")
+        upstream = os.path.join(d, "upstream")
+        clone = os.path.join(d, "clone")
+        os.makedirs(bare)
+        git(bare, "init", "--bare", "-b", "main")
+        subprocess.run(["git", "clone", bare, upstream], capture_output=True, text=True, check=True, timeout=30)
+        os.makedirs(os.path.join(upstream, "src", "RimMandrake", "FlowWorks"), exist_ok=True)
+        os.makedirs(os.path.join(upstream, "infrastructure", "state", "ledger", "events"), exist_ok=True)
+        with open(os.path.join(upstream, "src", "RimMandrake", "FlowWorks", "a.cs"), "w") as fh:
+            fh.write("v1\n")
+        git(upstream, "add", ".")
+        git(upstream, "commit", "-m", "initial commit")
+        git(upstream, "push", "-u", "origin", "main")
+        subprocess.run(["git", "clone", bare, clone], capture_output=True, text=True, check=True, timeout=30)
+
+        # Level clone -> clone_behind returns [] and R.deploy() actually calls deploy_custom_mods.py.
+        check("level_clone_is_not_behind", W.clone_behind(clone) == [], repr(W.clone_behind(clone)))
+        R_ok = W.Run("FlowWorks", "ArchBig", os.path.join(d, "out_ok"))
+        R_ok.letter, R_ok.want, R_ok.spec = "a", list(LIST), {"tier": "t"}
+        ok_called = []
+        with patch.object(W, "REPO", clone), \
+             patch.object(W, "deploy_args", return_value=["--mod", "FlowWorks"]), \
+             patch.object(R_ok, "sh", side_effect=lambda *a, **k: (ok_called.append(a), (0, "Everything in sync"))[1]):
+            R_ok.deploy()
+        check("level_clone_runs_deploy", len(ok_called) == 1 and "deploy_custom_mods.py" in ok_called[0][1][1],
+              repr(ok_called))
+
+        # Clone ahead of origin/main (local commit) + unrelated ledger commit on origin/main -> still 0 behind!
+        with open(os.path.join(clone, "src", "RimMandrake", "FlowWorks", "local.cs"), "w") as fh:
+            fh.write("local\n")
+        git(clone, "add", ".")
+        git(clone, "commit", "-m", "local unpushed work")
+        with open(os.path.join(upstream, "infrastructure", "state", "ledger", "events", "BENCH.jsonl"), "a") as fh:
+            fh.write('{"event":"note"}\n')
+        git(upstream, "add", ".")
+        git(upstream, "commit", "-m", "ledger note only")
+        git(upstream, "push", "origin", "main")
+        check("ahead_clone_and_ledger_only_upstream_is_not_behind", W.clone_behind(clone) == [],
+              repr(W.clone_behind(clone)))
+
+        # Advance origin/main under src/RimMandrake by 6 commits without syncing clone.
+        for i in range(1, 7):
+            with open(os.path.join(upstream, "src", "RimMandrake", "FlowWorks", "a.cs"), "a") as fh:
+                fh.write("fix %d\n" % i)
+            git(upstream, "add", ".")
+            git(upstream, "commit", "-m", "FlowWorks railing fix %d" % i)
+        git(upstream, "push", "origin", "main")
+
+        behind = W.clone_behind(clone)
+        check("stale_clone_lists_commits_behind",
+              len(behind) == 6 and any("FlowWorks railing fix 6" in x for x in behind)
+              and all("ledger note only" not in x for x in behind), repr(behind))
+
+        # Run.deploy() refuses before invoking deploy_custom_mods.py, naming count, commits, (+1 more) and ./sync.
+        R = W.Run("FlowWorks", "ArchBig", os.path.join(d, "out"))
+        R.letter, R.want, R.spec = "a", list(LIST), {"tier": "t"}
+        called = []
+        with patch.object(W, "REPO", clone), \
+             patch.object(R, "sh", side_effect=lambda *a, **k: (called.append(a), (0, "Everything in sync"))[1]):
+            err = raises_stop(R.deploy)
+        check("stale_clone_refuses_before_deploy",
+              err is not None and err.step == "deploy" and err.code == W.EX_FAULT
+              and "6 commit(s) behind origin/main" in err.why and "(+1 more)" in err.why and "./sync" in err.why
+              and "FlowWorks railing fix 6" in err.why and not called, "err=%r called=%r" % (err, called))
+
+        # stage_main refuses stale clone BEFORE acquiring game_lock.run.
+        cfg_p = os.path.join(d, "walk_stage.json")
+        with open(cfg_p, "w", encoding="utf-8") as fh:
+            json.dump({"save": "WALK", "stations": [{"name": "a", "rect": [1, 1, 1, 1]}]}, fh)
+        env_cli = {k: v for k, v in os.environ.items() if k not in (W.HELD_ENV, W.LIST_ENV)}
+        env_cli.update({"RM_HOST": "archmagi", W.AIMED_ENV: "a"})
+        buf = io.StringIO()
+        with patch.dict(os.environ, env_cli, clear=True), \
+             patch.object(W, "REPO", clone), \
+             patch.object(W.Run, "the_list", lambda self: setattr(self, "want", list(LIST)) or setattr(self, "spec", {"tier": "t"})), \
+             patch("game_lock.run", return_value=W.EX_OK) as lock_mock, \
+             patch.object(W.os, "execve", side_effect=AssertionError("offline test must not re-exec")), \
+             contextlib.redirect_stdout(buf):
+            rc_cli = W.main(["FlowWorks", "--game", "ArchBig", "--config", cfg_p, "--out", os.path.join(d, "cli_out")])
+        check("stale_clone_refuses_before_game_lock",
+              rc_cli == W.EX_FAULT and not lock_mock.called and "6 commit(s) behind origin/main" in buf.getvalue(),
+              "rc=%s lock=%s out=%r" % (rc_cli, lock_mock.call_count, buf.getvalue()))
+
+        # Fetch failure stops EX_BLIND with git stderr diagnostic and deploys nothing.
+        git(clone, "remote", "set-url", "origin", os.path.join(d, "no_such_origin.git"))
+        called2 = []
+        with patch.object(W, "REPO", clone), \
+             patch.object(R, "sh", side_effect=lambda *a, **k: (called2.append(a), (0, "Everything in sync"))[1]):
+            err2 = raises_stop(R.deploy)
+        check("fetch_failure_stops_blind_with_stderr",
+              err2 is not None and err2.step == "deploy" and err2.code == W.EX_BLIND
+              and "no_such_origin.git" in err2.why and not called2,
+              "err=%r called=%r" % (err2, called2))
+
+        # rev-list failure and TimeoutExpired both stop EX_BLIND.
+        with patch.object(W, "_git_run", side_effect=[(0, "", ""), (128, "", "bad revision FETCH_HEAD")]):
+            err3 = raises_stop(W.clone_behind, clone)
+        check("rev_list_failure_stops_blind",
+              err3 is not None and err3.code == W.EX_BLIND and "bad revision FETCH_HEAD" in err3.why, repr(err3))
+        with patch.object(W, "_git_run", side_effect=subprocess.TimeoutExpired("git", 120)):
+            err4 = raises_stop(W.clone_behind, clone)
+        check("fetch_timeout_stops_blind",
+              err4 is not None and err4.code == W.EX_BLIND and "TimeoutExpired" in err4.why, repr(err4))
+
+
 def main():
     for t in (t_a_dated_walk_is_loaded_without_rebuilding, t_a_stored_walk_is_loaded_without_rebuilding,
               t_a_walk_restart_does_not_wait_for_a_graceful_close, t_a_missing_mod_is_named,
@@ -1867,7 +1988,8 @@ def main():
               t_a_rebuild_child_shares_the_bridge_lineage,
               t_a_save_built_before_a_rebuild_script_edit_is_rebuilt,
               t_walk_config_declared_interferers_are_excused,
-              t_a_rebuild_failure_shows_the_refusal_not_telemetry):
+              t_a_rebuild_failure_shows_the_refusal_not_telemetry,
+              t_a_stale_clone_refuses_to_deploy):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a case that raises is a red case, and the others still run

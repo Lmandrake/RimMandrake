@@ -218,5 +218,12 @@ sidecar copying and stage dispatch without a game.
   summarizes its trailing substantive lines (skipping trailing `[scene-telemetry]` and `[bridge split]` footers when
   preceded by output such as `REFUSED: ...`, and falling back to the raw tail when only telemetry lines were printed)
   so the `NOT READY` verdict names the real refusal instead of only bridge telemetry.
+- **a-stale-clone-refuses-to-deploy.** Before taking the game lock (and before running `deploy_custom_mods.py` if
+  `deploy()` is called directly), `walk_stage.py` fetches `origin/main` (`--no-tags`) and checks
+  `HEAD..FETCH_HEAD -- src/RimMandrake` (`clone_behind`). Unrelated ledger publishes outside `src/RimMandrake` do not
+  block staging; a clone behind `origin/main` under `src/RimMandrake` stops at step `deploy` (exit 1), naming the
+  commit count, up to five commits it is behind and `./sync`, and neither holds the game lock nor deploys; a failed
+  fetch or rev-list stops `COULD NOT LOOK` (exit 2) with git's error. Why: on 2026-12-15 `walk_stage.py` deployed from
+  an unsynced bench seat clone and put an old FlowWorks DLL back on ArchBig.
 
 Enforced by: `src/RimMandrake/Utils/selftest_walk_stage.py`.

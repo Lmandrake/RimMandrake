@@ -2929,6 +2929,110 @@ def t_a_return_unit_is_not_ended_by_the_clock_while_it_works():
           "return-unit-bound: control's reap unit takes the same bound")
 
 
+def t_a_worker_question_reaches_the_conductor_log():
+    """RIMMANDRAKE_FROM_THE_FLOWWORKS_RAILING_WORKER_S_END (part 2): workers have one command that puts a question
+    directly in the Conductor log under a watched NEEDS CONDUCTOR tag, both formatted launch briefs carry it,
+    remote hosts relay over ssh to archmagi-wsl, and unit_argv forwards RM_CONDUCTOR_LOG."""
+    import contextlib
+    import io
+    import run_end_wake as REW
+    msg_pipe = DH.brief_message("Do work.", "SOME_ITEM_Q", "BENCH", "/tmp/clone")
+    msg_dir = DH.direct_message("Do work.", "SOME_ITEM_Q", "BENCH", "/tmp/clone")
+    want_cmd = 'detached_helper.py ask --item SOME_ITEM_Q --seat BENCH --question "<question>"'
+    check(want_cmd in msg_pipe, "brief_message formats the worker question command for pipeline runs")
+    check(want_cmd in msg_dir, "direct_message formats the worker question command for direct runs")
+
+    # launch_argv forwards RM_CONDUCTOR_LOG when set.
+    with patch.dict(os.environ, {"RM_CONDUCTOR_LOG": "/tmp/custom_cond.log"}):
+        uargv = DH.launch_argv({"unit": "rm-detached-bench-q-1", "seat": "BENCH", "clone": "/tmp/clone",
+                                "item": "SOME_ITEM_Q", "model": "sonnet", "budget_usd": 0, "state": "/tmp/st",
+                                "brief_file": "/tmp/b.md", "out": "/tmp/o.json", "err": "/tmp/e"},
+                               "hi", "/usr/bin/claude")
+    check("RM_CONDUCTOR_LOG=/tmp/custom_cond.log" in uargv, "launch_argv forwards RM_CONDUCTOR_LOG (%r)" % (uargv,))
+
+    log = os.path.join(TMP, "worker_question_conductor.log")
+    if os.path.exists(log):
+        os.remove(log)
+
+    def run_ask(argv, env_over=None):
+        buf = io.StringIO()
+        with patch.dict(os.environ, env_over or {}, clear=False):
+            try:
+                with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                    rc = DH.main(argv)
+            except SystemExit as e:
+                rc = e.code
+        return rc, buf.getvalue()
+
+    rc, out = run_ask(["ask", "--item", "SOME_ITEM_Q", "--seat", "BENCH",
+                       "--question", "Should north-south bridges\nuse end-on posts?", "--log", log])
+    text = open(log, encoding="utf-8").read() if os.path.exists(log) else ""
+    lines = [ln for ln in text.splitlines() if ln.strip()]
+    check(rc == 0 and "ASKED SOME_ITEM_Q" in out and len(lines) == 1
+          and "NEEDS CONDUCTOR: WORKER QUESTION on SOME_ITEM_Q (seat BENCH): Should north-south bridges use end-on posts?" in lines[0],
+          "ask appends one single-line NEEDS CONDUCTOR WORKER QUESTION line (rc=%r out=%r lines=%r)" % (rc, out, lines))
+    check(REW.parse_conductor_log_line(lines[0]) is not None,
+          "run_end_wake watches and parses the logged worker question line (%r)" % (lines[0],))
+
+    # Env fallbacks (whitespace --seat falls back to RIMFLOW_SEAT / AGENT_SEAT, unit falls back to RM_DETACHED_UNIT).
+    rc_env, _ = run_ask(["ask", "--item", "SOME_ITEM_Q", "--seat", "   ", "--question", "env fallback?", "--log", log],
+                        env_over={"RIMFLOW_SEAT": "FOUNDRY", "RM_DETACHED_UNIT": "rm-detached-foundry-x-1"})
+    last_env = [ln for ln in open(log, encoding="utf-8").read().splitlines() if ln.strip()][-1]
+    check(rc_env == 0 and "(seat FOUNDRY, unit rm-detached-foundry-x-1): env fallback?" in last_env,
+          "whitespace --seat falls back to RIMFLOW_SEAT and picks up RM_DETACHED_UNIT (%r)" % (last_env,))
+
+    # Omitting both seat and unit still works cleanly without empty parens.
+    clean_env = {k: v for k, v in os.environ.items()
+                 if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "RM_DETACHED_UNIT", "RM_ROLE_UNIT")}
+    with patch.dict(os.environ, clean_env, clear=True):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc_min = DH.main(["ask", "--item", "SOME_ITEM_Q", "--question", "plain question", "--log", log])
+    last_min = [ln for ln in open(log, encoding="utf-8").read().splitlines() if ln.strip()][-1]
+    check(rc_min == 0 and "WORKER QUESTION on SOME_ITEM_Q: plain question" in last_min and "()" not in last_min,
+          "ask without seat or unit omits empty parens (%r)" % (last_min,))
+
+    # Blank question and blank item refused without writing; missing parent dir returns COULD NOT WRITE.
+    before = open(log, encoding="utf-8").read()
+    rc_blank, _ = run_ask(["ask", "--item", "SOME_ITEM_Q", "--question", "   ", "--log", log])
+    rc_noitem, _ = run_ask(["ask", "--item", "   ", "--question", "hello", "--log", log])
+    check(rc_blank == 2 and rc_noitem == 2 and open(log, encoding="utf-8").read() == before,
+          "blank question or blank item is refused without writing (rc=%r, %r)" % (rc_blank, rc_noitem))
+    rc_nodir, out_nodir = run_ask(["ask", "--item", "SOME_ITEM_Q", "--question", "hi",
+                                   "--log", os.path.join(TMP, "no_such_dir", "log.md")])
+    check(rc_nodir == 1 and "COULD NOT WRITE:" in out_nodir,
+          "missing log directory exits 1 with COULD NOT WRITE (rc=%r out=%r)" % (rc_nodir, out_nodir))
+
+    # Test guard refuses writing to REAL_LOG specifically via test-process refusal.
+    rc_real, out_real = run_ask(["ask", "--item", "SOME_ITEM_Q", "--seat", "BENCH",
+                                 "--question", "must not reach real log", "--log", DH.REAL_LOG])
+    check(rc_real == 1 and ("TestWroteLiveLog" in out_real or "test process" in out_real),
+          "ask from a test process refuses REAL_LOG via test guard (rc=%r out=%r)" % (rc_real, out_real))
+
+    # Remote host (Guardian / SteveDesktop) relays via ssh to archmagi-wsl with --from-host Guardian.
+    ssh_seen = []
+
+    def fake_ssh(argv, **kw):
+        ssh_seen.append(argv)
+        return types_ns(returncode=0, stdout="ASKED SOME_ITEM_Q\n", stderr="")
+
+    with patch.dict(os.environ, {"RM_HOST": "stevedesktop"}, clear=False):
+        os.environ.pop("RM_CONDUCTOR_LOG", None)
+        res_rem = DH.ask_conductor("SOME_ITEM_Q", "remote question?", seat="BENCH", unit="u1", runner=fake_ssh)
+    check(res_rem.startswith("archmagi-wsl:") and len(ssh_seen) == 1 and "archmagi-wsl" in ssh_seen[0]
+          and "--from-host Guardian" in ssh_seen[0][-1] and "remote question?" in ssh_seen[0][-1],
+          "remote host relays worker question to archmagi-wsl with --from-host Guardian (%r, %r)" % (res_rem, ssh_seen))
+    # And without a fake runner, a test process on a remote host never runs real ssh.
+    with patch.dict(os.environ, {"RM_HOST": "stevedesktop"}, clear=False):
+        os.environ.pop("RM_CONDUCTOR_LOG", None)
+        try:
+            DH.ask_conductor("SOME_ITEM_Q", "blocked under test")
+            blocked = False
+        except OSError as e:
+            blocked = "test process" in str(e)
+    check(blocked, "remote relay under test without fake runner is blocked by TestWroteLiveLog")
+
+
 def main():
     if sys.argv[1:] == ["--cards-only"]:
         return bool(FAILS)
@@ -3014,6 +3118,7 @@ def main():
     t_a_launch_never_holds_an_unlinked_lock_file()
     t_a_return_unit_is_not_ended_by_the_clock_while_it_works()
     t_a_despite_load_launch_notes_the_item_in_the_ledger()
+    t_a_worker_question_reaches_the_conductor_log()
     print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0
 

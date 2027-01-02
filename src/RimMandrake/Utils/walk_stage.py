@@ -18,7 +18,9 @@ The steps, each timed and printed as one `step` line:
             THIS game's install). A needed mod that is not installed stops here, before the game is touched: exit 1,
             and the line names the mod. Every packageId in the spec's `requires` and `also` must be on the list.
   lock      the game's driver lock (game_lock.run): this process holds it, and it frees when this process ends.
-  deploy    deploy_custom_mods.py --mod <Mod> --instance <game>: a plan first; --apply only when the plan differs.
+  deploy    checks this clone is not behind origin/main under src/RimMandrake (before the game lock is taken; refuses
+            naming commits and ./sync), then deploy_custom_mods.py --mod <Mod> --instance <game>: a plan first; --apply
+            only when the plan differs.
   game      start or reuse: a game that is up, runs this list (jawa/running_mods) and ran no older build, is reused;
             else it is stopped by pid, ModsConfig is written (modset_builder --tier T --apply) and it is launched.
   save      walk_stage.json's `save`: loaded when its header's mods are the list (a list that only adds harness mods,
@@ -809,10 +811,36 @@ def label_ops(labels, sx, sz):
     return out
 
 
-def _git(root, *args):
-    r = subprocess.run(["git", "-C", root] + list(args), capture_output=True, text=True,
+def _git_run(root, *args):
+    r = subprocess.run(["git", "-C", root] + list(args), capture_output=True, text=True, stdin=subprocess.DEVNULL,
                        timeout=120)  # budget: danger=a hung git holds the game's lock; evidence=a hung robocopy held a seat 4 h (2026-11-02); longest=3.8s (the longest of 225 git calls, time_budget.py class call, 2026-11-24)
-    return r.returncode, r.stdout
+    return r.returncode, r.stdout, r.stderr
+
+
+def _git(root, *args):
+    rc, out, _ = _git_run(root, *args)
+    return rc, out
+
+
+def clone_behind(root=REPO, paths=("src/RimMandrake",)):
+    """RIMMANDRAKE_FROM_THE_FLOWWORKS_RAILING_WORKER_S_END (part 1): -> list of '<sha> <subject>' commits in
+    HEAD..FETCH_HEAD (scoped to `paths`, default src/RimMandrake so unrelated ledger publishes never block staging)
+    after fetching origin/main. Raises Stop('deploy', ..., EX_BLIND) when git cannot fetch or read."""
+    try:
+        rc, out, err = _git_run(root, "fetch", "--quiet", "--no-tags", "origin", "main")
+        if rc != 0:
+            why = (err or "").strip() or (out or "").strip() or ("exit %d" % rc)
+            raise Stop("deploy", "cannot check whether this clone is level with origin/main: git fetch failed (%s)"
+                       % why, EX_BLIND)
+        rev_args = ["rev-list", "--oneline", "HEAD..FETCH_HEAD"] + (["--"] + list(paths) if paths else [])
+        rc, out, err = _git_run(root, *rev_args)
+        if rc != 0:
+            why = (err or "").strip() or (out or "").strip() or ("exit %d" % rc)
+            raise Stop("deploy", "cannot check commits behind origin/main: git rev-list failed (%s)" % why, EX_BLIND)
+    except (OSError, subprocess.SubprocessError) as e:
+        raise Stop("deploy", "cannot check whether this clone is level with origin/main: %s: %s"
+                   % (type(e).__name__, e), EX_BLIND)
+    return [ln.strip() for ln in out.splitlines() if ln.strip()]
 
 
 def test_now_stale(root, mod, path=None):
@@ -864,6 +892,7 @@ class Run:
         self.mod, self.game, self.out = mod, game, out
         self.spec_path, self.rebuild, self.config_path = spec_path, rebuild, config
         self.despite = despite.strip() if isinstance(despite, str) and despite.strip() else None
+        self._clone_checked = False
         self.rows = []
         self.t = time.time()
 
@@ -912,7 +941,17 @@ class Run:
         self.row("list", "%d mods, tier %s" % (len(want), spec["tier"]))
 
     # deploy -------------------------------------------------------------------------------------------------------
+    def check_clone_fresh(self):
+        behind = clone_behind(REPO)
+        if behind:
+            shown = "; ".join(behind[:5]) + (" (+%d more)" % (len(behind) - 5) if len(behind) > 5 else "")
+            raise Stop("deploy", "this clone is %d commit(s) behind origin/main (run ./sync first): %s"
+                       % (len(behind), shown))
+        self._clone_checked = True
+
     def deploy(self):
+        if not self._clone_checked:
+            self.check_clone_fresh()
         base = [sys.executable, os.path.join(HERE, "deploy_custom_mods.py")] + deploy_args(self.mods or [self.mod])
         base += ["--instance", self.game]
         rc, text = self.sh("deploy", base)
@@ -1160,7 +1199,8 @@ def stage_main(a):
         R.grid = grid_key(cfgs)
         if os.environ.get(HELD_ENV) != "1":
             R.the_list()
-            os.environ[LIST_ENV] = json.dumps({"want": R.want, "spec": R.spec, "rows": R.rows})
+            R.check_clone_fresh()
+            os.environ[LIST_ENV] = json.dumps({"want": R.want, "spec": R.spec, "rows": R.rows, "clone_checked": True})
             os.environ[HELD_ENV] = "1"
             rc = game_lock.run(letter, "walk_stage %s (one-call walk staging)" % a.mod,
                                [sys.executable, os.path.abspath(__file__)] + sys.argv[1:] + ["--out", out],
@@ -1177,6 +1217,7 @@ def stage_main(a):
             return rc
         got = json.loads(os.environ[LIST_ENV])
         R.want, R.spec, R.rows = got["want"], got["spec"], got["rows"]
+        R._clone_checked = bool(got.get("clone_checked"))
         R.row("lock", "held: %s" % game)
         R.labels, R.notes = walk_labels(cfgs, joint=bool(mods))
         R.stale = [test_now_stale(REPO, m, None if mods else a.config) for m, _c in cfgs]
