@@ -219,6 +219,22 @@ def t_a_limit_that_cannot_be_read_is_said_and_the_launch_goes_on():
             W.limit_reader = saved
 
 
+def t_a_store_with_no_row_for_the_limit_is_said():
+    """No reader falls back to a default: a missing row is a limit that cannot be read, said, and the launch goes on."""
+    import control_settings as CS
+
+    def missing(name, *a, **k):
+        raise CS.SettingMissing("no row for " + name)
+    saved = CS.setting, DH.CLAUDE_LIMIT_READER, DH.launch
+    CS.setting, DH.CLAUDE_LIMIT_READER, DH.launch = missing, None, DH.OWN_LAUNCH
+    try:
+        held, note = DH.claude_slots_hold()
+    finally:
+        CS.setting, DH.CLAUDE_LIMIT_READER, DH.launch = saved
+    check(held is None and "COULD NOT LOOK" in (note or "") and "SettingMissing" in (note or ""),
+          "no row: nothing is held and it is said (%r, %r)" % (held, note))
+
+
 def t_the_live_claude_runs_are_counted_from_the_run_records():
     recs = [{"unit": "here", "status": "running"}, {"unit": "there", "status": "launching", "host": "h"},
             {"unit": "gone", "status": "running"}, {"unit": "ended", "status": "finished"}]
@@ -825,6 +841,7 @@ def main():
     _run(t_a_launch_over_the_limit_of_claude_runs_waits_in_the_queue)
     _run(t_under_the_limit_or_past_its_end_a_launch_starts)
     _run(t_a_limit_that_cannot_be_read_is_said_and_the_launch_goes_on)
+    _run(t_a_store_with_no_row_for_the_limit_is_said)
     _run(t_the_live_claude_runs_are_counted_from_the_run_records)
     _run(t_other_refusals_are_not_queued)
     _run(t_a_programs_launch_is_not_queued)

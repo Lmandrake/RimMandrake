@@ -80,7 +80,8 @@ reader and `launch()` stood in, and the real drain with its runner calling that 
   `--host` launch exit 3 and are queued, and the text names the live runs, the setting and its end; the drain starts it
   when a run ends. Danger: OPS DECISION OP-20270101T1505Z, the Claude accounts run out before their first refill.
 - **under-the-limit-or-past-its-end-a-launch-starts.** So it does with no row in the store.
-- **a-limit-that-cannot-be-read-is-said-and-the-launch-goes-on.** A broken reader never holds the work.
+- **a-limit-that-cannot-be-read-is-said-and-the-launch-goes-on.** A broken reader never holds the work, and neither
+  does a store with no row for the setting, which is read as one that cannot be read and never as a silent default.
 - **the-live-claude-runs-are-counted-from-the-run-records.** Runs here and on a host count; an ended or dead one does not.
 - **other-refusals-are-not-queued.** An account line, a pause and a judge that may not reuse a maker's session stay refusals (exit 2), queued nowhere.
 - **a-programs-launch-is-not-queued.** A `--by-program` launch keeps its refusal, except at the limit of Claude runs.

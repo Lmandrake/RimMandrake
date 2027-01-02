@@ -2956,7 +2956,10 @@ def t_a_worker_question_reaches_the_conductor_log():
 
     def run_ask(argv, env_over=None):
         buf = io.StringIO()
-        with patch.dict(os.environ, env_over or {}, clear=False):
+        with patch.dict(os.environ, {}, clear=False):
+            for k in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT"):   # the unit of the run that runs this test is no fixture
+                os.environ.pop(k, None)
+            os.environ.update(env_over or {})
             try:
                 with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
                     rc = DH.main(argv)

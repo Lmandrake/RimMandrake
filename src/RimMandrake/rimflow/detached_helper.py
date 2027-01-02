@@ -4514,8 +4514,9 @@ def live_claude_runs(runner=subprocess.run, now=None, root=None):
 def claude_slots_hold(reader=None):
     """-> (held text or None, note or None). While the store setting detached.claude_at_once ({n, until}) stands, a launch
     that would be one more than n live detached runs waits for a run to end: the hand queue keeps it (capacity_queue),
-    a program's launch too. Past `until`, or with no row, there is no limit. A limit that cannot be read is said and the
-    launch goes on. With no stand-in reader, a test's stand-in launch() reads no live run.
+    a program's launch too. Past `until` there is no limit. A limit that cannot be read, a store with no row for it
+    too (no reader falls back to a default), is said and the launch goes on. With no stand-in reader, a test's stand-in
+    launch() reads no live run.
     Page: design/specs/2026-12-15-hand-launch-queue/boundary.md."""
     import datetime
     reader = reader or CLAUDE_LIMIT_READER
@@ -4525,10 +4526,7 @@ def claude_slots_hold(reader=None):
                 return None, None
             import control_settings as CS
             now = time.time()
-            try:
-                limit = CS.setting("detached.claude_at_once")
-            except CS.SettingMissing:
-                return None, None
+            limit = CS.setting("detached.claude_at_once")
             live = None     # read below, only while the limit stands
         else:
             limit, live, now = reader()
