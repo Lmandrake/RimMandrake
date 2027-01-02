@@ -3281,6 +3281,224 @@ def test_dry_tick_moves_no_role_clone():
           dry["clone_sync"], "a dry tick syncs no role clone and keeps every other observer: %r %r" % (words, moved))
 
 
+def test_ops_decision_wakes_operations_once():
+    """RIMMANDRAKE_WAKE_OPERATIONS_ON_OPS_DECISION_YES_WENT_UNRUN: a planted real-schema OPS DECISION note (key 'id',
+    via model.append) on RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM produces one full Operations run_now ask naming
+    its id (no covers_slot, no fake incident id); a second tick after launch produces none; non-actionable notes wake
+    nothing; same-ID updates wake again; refused/expired/unknown asks retry; partial lines, shard replacement, queue
+    expiry, missing-tsn keying, events.jsonl, unreadable dirs/shards, and RL.unlaunch all hold; live ledger is never
+    read under test; end-to-end through D.decide launches Operations on the same tick even with incident.enabled=False."""
+    now = 1_800_100_000.0
+    ts_now = D.iso(now - 60)
+    ts_old = D.iso(now - 30 * 3600)
+    ts_future = D.iso(now + 600)
+    td = tempfile.mkdtemp(prefix="ops_dec_", dir=TMP)
+    events_dir = os.path.join(td, "events")
+    os.makedirs(events_dir, exist_ok=True)
+    head = os.path.join(td, "events.jsonl")
+    open(head, "w").close()
+    seq = [100]
+
+    def append_note(shard, text, ts, role_unit=None, iid=D.OPS_DECISION_ITEM):
+        seq[0] += 1
+        ev = {"event": "note", "id": iid, "seat": shard, "ts": ts, "tsn": int(now * 1e9) + seq[0], "text": text}
+        if role_unit:
+            ev["role_unit"] = role_unit
+        model.append(ev, path=head)
+
+    def sim_launch(st, at, outcome="launched", unit=None):
+        req = st["roles"]["Operations"].pop("run_now")
+        last = dict(req, outcome=outcome, decided=at)
+        if unit:
+            last["unit"] = unit
+        st["roles"]["Operations"]["run_now_last"] = last
+
+    sch = {
+        "roles": [{"name": "Operations", "enabled": True, "seat": "BENCH", "clone": os.path.join(TMP, "clone"),
+                   "model": "sonnet", "run_max_s": 900, "run_token_cap": 1_000_000, "incident_token_cap": 200_000}],
+    }
+    # Guard: missing/disabled/omitted-enabled/uncapped Operations and live-ledger read under test wake nothing.
+    st_off = {}
+    check(D.ops_decision_pass({"roles": []}, st_off, now, ledger_path=head) is None and not st_off,
+          "ops decision: missing Operations role returns None without mutating state")
+    check(D.ops_decision_pass({"roles": [dict(sch["roles"][0], enabled=False)]}, st_off, now, ledger_path=head) is None,
+          "ops decision: disabled Operations role returns None")
+    no_en = dict(sch["roles"][0])
+    no_en.pop("enabled")
+    check(D.ops_decision_pass({"roles": [no_en]}, st_off, now, ledger_path=head) is None,
+          "ops decision: Operations omitting enabled key defaults disabled and returns None")
+    uncapped = dict(sch["roles"][0])
+    uncapped.pop("run_token_cap")
+    check(D.ops_decision_pass({"roles": [uncapped]}, st_off, now, ledger_path=head) is None,
+          "ops decision: Operations without run_token_cap returns None")
+    with patch.dict(os.environ, {k: v for k, v in os.environ.items() if k != "RIMFLOW_LEDGER"}, clear=True):
+        with patch.object(D, "_read_ops_decisions", side_effect=AssertionError("must not read live ledger")):
+            check(D.ops_decision_pass(sch, st_off, now) is None,
+                  "ops decision: test process with default live ledger never touches disk")
+            check(D.ops_decision_pass(sch, st_off, now, ledger_path=model.DEFAULT_EVENTS) is None,
+                  "ops decision: test process pointing at REAL_LEDGER never touches disk")
+
+    # Non-triggering notes: expired, future (>300s), ops-authored, pure NO, parenthetical NO, status-quo / no-op,
+    # NO mentioning 'yes' mid-sentence, wrong item, mention note, and corrupt JSON / invalid UTF-8 lines.
+    append_note("OWNER", "OPS DECISION OP-20261216T1510Z: YES old expired", ts_old)
+    append_note("OWNER", "OPS DECISION OP-20270101T2300Z: YES far future", ts_future)
+    append_note("BENCH", "OPS DECISION OP-20270101T2100Z: YES Operations saw it", ts_now, role_unit="rm-role-operations-123")
+    append_note("OWNER", "OPS DECISION OP-20270101T2105Z: NO, keep current lines.", ts_now)
+    append_note("OWNER", "OPS DECISION OP-20270101T2105Z (update): NO, still keep lines.", ts_now)
+    append_note("OWNER", "OPS DECISION OP-20270101T2105Z: NO — cannot say yes yet.", ts_now)
+    append_note("OWNER", "OPS DECISION OP-20270101T2106Z: option B, change nothing.", ts_now)
+    append_note("OWNER", "OPS DECISION OP-20270101T2106Z (update): the Conductor pulls no lever today.", ts_now)
+    append_note("OWNER", "OPS DECISION OP-20270101T2107Z: YES on wrong item", ts_now, iid="SOME_OTHER_ITEM")
+    append_note("BENCH", "OPS ALARM: Proposal OP-20270101T2108Z waits for an OPS DECISION", ts_now)
+    owner_shard = os.path.join(events_dir, "OWNER.jsonl")
+    with open(owner_shard, "ab") as fh:
+        fh.write(b'{"event":"note","id":"RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM","text":"OPS DECISION OP-1: YES \xff"}\n')
+        fh.write(b'{not json OPS DECISION RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM\n')
+    st = {}
+    out0 = D.ops_decision_pass(sch, st, now, ledger_path=head)
+    check(out0 is None and not (st.get("roles") or {}).get("Operations", {}).get("run_now"),
+          "ops decision: non-actionable, expired, future, ops-authored, corrupt notes wake nothing (%r)" % (out0,))
+    snap_od = json.dumps(st.get("ops_decisions"), sort_keys=True)
+    with patch("builtins.open", side_effect=AssertionError("steady-state quiet tick must not open unchanged shards")):
+        check(D.ops_decision_pass(sch, st, now + 10, ledger_path=head) is None
+              and json.dumps(st.get("ops_decisions"), sort_keys=True) == snap_od,
+              "ops decision: unchanged shards read zero bytes and do not churn state")
+
+    # Partial unterminated line: cursor holds before the partial line, parses once terminated with \n.
+    part_ev = json.dumps({"event": "note", "id": D.OPS_DECISION_ITEM, "seat": "OWNER", "ts": ts_now,
+                          "text": "OPS DECISION OP-20270101T2200Z -- YES to choice 1, today only."}).encode("utf-8")
+    with open(owner_shard, "ab") as fh:
+        fh.write(part_ev)
+    check(D.ops_decision_pass(sch, st, now, ledger_path=head) is None,
+          "ops decision: partial unterminated JSONL line waits for newline")
+    with open(owner_shard, "ab") as fh:
+        fh.write(b"\n")
+    out1 = D.ops_decision_pass(sch, st, now, ledger_path=head)
+    req1 = ((st.get("roles") or {}).get("Operations") or {}).get("run_now")
+    check(bool(req1) and req1.get("by") == "OPS_DECISION" and not req1.get("covers_slot")
+          and not req1.get("ids") and "OP-20270101T2200Z" in (req1.get("why") or ""),
+          "ops decision: completed line (missing tsn + '-- YES') queues one full Operations run_now (%r, %r)" % (out1, req1))
+    job1 = D.RL.run_now_job(dict(D.RL.ROLE_DEFAULTS, ledger_item="OPS_ITEM", **sch["roles"][0]), req1, now)
+    check(job1["cap"] == 1_000_000 and job1["incident"] is None and "INCIDENT RUN" not in job1["trigger"],
+          "ops decision: run_now_job keeps full cap and normal Operations scope (%r)" % (job1,))
+    # Running unit holds pending (in case launch_back restores run_now); once run finishes, marks seen.
+    sim_launch(st, now + 40, "launched", unit="rm-role-operations-1")
+    st["roles"]["Operations"]["running"] = {"unit": "rm-role-operations-1"}
+    check(D.ops_decision_pass(sch, st, now + 50, ledger_path=head) is None
+          and st["ops_decisions"].get("pending") is not None,
+          "ops decision: pending stays tracked while launched unit is still running")
+    st["roles"]["Operations"].pop("running")
+    out2 = D.ops_decision_pass(sch, st, now + 60, ledger_path=head)
+    check(out2 is None and not st["roles"]["Operations"].get("run_now")
+          and st["ops_decisions"].get("pending") is None,
+          "ops decision: after launched unit finishes, marks seen and produces no duplicate ask (%r)" % (out2,))
+
+    # Shard atomic replacement (new inode): rescans from 0 without re-waking already-seen decision.
+    tmp_rep = owner_shard + ".new"
+    shutil.copyfile(owner_shard, tmp_rep)
+    os.replace(tmp_rep, owner_shard)
+    check(D.ops_decision_pass(sch, st, now + 65, ledger_path=head) is None
+          and not st["roles"]["Operations"].get("run_now"),
+          "ops decision: inode replacement rescans without duplicating already-seen decision")
+
+    # Parsing variants (en-dash, colon, em-dash, newline) + same-ID updates + history head events.jsonl.
+    append_note("OWNER", "OPS DECISION: op-20270101t2200z (update) – choice 1: YES; NO to choice 2.", D.iso(now + 70))
+    with open(head, "ab") as fh:
+        fh.write((json.dumps({"event": "note", "id": D.OPS_DECISION_ITEM, "seat": "OWNER", "ts": D.iso(now + 80),
+                              "tsn": int(now * 1e9) + 999,
+                              "text": "OPS DECISION OP-20270101T2210Z: Option 1: NO\nOption 2: YES"}) + "\n").encode("utf-8"))
+    out3 = D.ops_decision_pass(sch, st, now + 90, ledger_path=head)
+    req3 = st["roles"]["Operations"].get("run_now")
+    check(bool(req3) and "OP-20270101T2200Z" in (req3.get("why") or ""),
+          "ops decision: same-ID update note ('– choice 1: YES') fires first (%r, %r)" % (out3, req3))
+    # Refusal (daily cap) -> waits retry backoff while second decision (from events.jsonl) proceeds.
+    sim_launch(st, now + 100, "refused: daily cap")
+    check(D.ops_decision_pass(sch, st, now + 120, ledger_path=head) is not None
+          and "OP-20270101T2210Z" in (st["roles"]["Operations"]["run_now"]["why"]),
+          "ops decision: while refused first waits backoff, second decision from events.jsonl proceeds")
+    # Expired refusal retries immediately; unknown outcome backs off instead of wedging pending.
+    sim_launch(st, now + 130, "refused: expired")
+    out_exp = D.ops_decision_pass(sch, st, now + 140, ledger_path=head)
+    check(out_exp is not None and "OP-20270101T2210Z" in (st["roles"]["Operations"]["run_now"]["why"]),
+          "ops decision: refused: expired retries immediately (%r)" % (out_exp,))
+    sim_launch(st, now + 145, "weird-unknown-status")
+    check(D.ops_decision_pass(sch, st, now + 150, ledger_path=head) is None
+          and st["ops_decisions"].get("pending") is None,
+          "ops decision: unknown outcome clears pending with backoff rather than wedging")
+    # After retry backoff expires, both retry and drain cleanly.
+    out_ret1 = D.ops_decision_pass(sch, st, now + 120 + D.OPS_DECISION_RETRY_S + 1, ledger_path=head)
+    check(out_ret1 is not None and "OP-20270101T2200Z" in (st["roles"]["Operations"]["run_now"]["why"]),
+          "ops decision: cap-refused decision retries after backoff (%r)" % (out_ret1,))
+    sim_launch(st, now + 120 + D.OPS_DECISION_RETRY_S + 10, "launched")
+    out_ret2 = D.ops_decision_pass(sch, st, now + 150 + D.OPS_DECISION_RETRY_S + 1, ledger_path=head)
+    check(out_ret2 is not None and "OP-20270101T2210Z" in (st["roles"]["Operations"]["run_now"]["why"]),
+          "ops decision: unknown-outcome decision retries after backoff (%r)" % (out_ret2,))
+    sim_launch(st, now + 150 + D.OPS_DECISION_RETRY_S + 10, "launched")
+    check(D.ops_decision_pass(sch, st, now + 150 + D.OPS_DECISION_RETRY_S + 20, ledger_path=head) is None,
+          "ops decision: queue drains cleanly once both launched")
+
+    # Queue expiry: a waiting decision ages out past OPS_DECISION_MAX_AGE_S.
+    t_wait = now + 2000
+    st["roles"]["Operations"]["run_now"] = {"by": "OWNER", "why": "manual"}
+    append_note("OWNER", "OPS DECISION OP-20270101T2220Z: NO to A — YES to B.", D.iso(t_wait - 10))
+    out_w = D.ops_decision_pass(sch, st, t_wait, ledger_path=head)
+    check(out_w is not None and "waits" in out_w, "ops decision: waits when run_now is occupied (%r)" % (out_w,))
+    st["roles"]["Operations"].pop("run_now")
+    check(D.ops_decision_pass(sch, st, t_wait + D.OPS_DECISION_MAX_AGE_S + 10, ledger_path=head) is None
+          and not st["roles"]["Operations"].get("run_now"),
+          "ops decision: queued decision expires cleanly past OPS_DECISION_MAX_AGE_S")
+
+    # Unreadable events/ dir & unreadable shard file surface error through D.decide with conductor_log=True.
+    t_err = t_wait + D.OPS_DECISION_MAX_AGE_S + 100
+    sch_e2e = sched()
+    sch_e2e["incident"] = {"enabled": False}
+    sch_e2e["roles"] = [operations(runs_local=[], economy_pass_local=None, run_token_cap=1_000_000,
+                                   daily_token_cap=5_000_000)]
+    with patch.dict(os.environ, {"RIMFLOW_LEDGER": head}):
+        with patch.object(D.os, "listdir", side_effect=PermissionError("denied")):
+            a_err = D.decide(sch_e2e, {"seats": {}, "wakes": [], "recovers": [], "alarms": {}, "roles": {}},
+                             dict(obs(), roles=robs(ops_status(t_err))), t_err, True)
+            als = [a for a in a_err if a.get("do") == "alarm" and a.get("kind") == "decide:ops_decision"]
+            check(len(als) == 1 and als[0].get("conductor_log") is True and als[0].get("raise_first"),
+                  "ops decision: unreadable events/ emits routed alarm with conductor_log=True (%r)" % (als,))
+        with patch.object(D.os, "stat", side_effect=PermissionError("shard denied")):
+            out_sh = D.ops_decision_pass(sch, {}, t_err, ledger_path=head)
+            check(bool(out_sh) and out_sh.startswith("ops decision ledger unreadable:"),
+                  "ops decision: unreadable shard file surfaces error (%r)" % (out_sh,))
+
+    # End-to-end through D.decide with incident.enabled=False + RL.unlaunch retry + transient read error safety.
+    t_e2e = t_err + 100
+    td2 = tempfile.mkdtemp(prefix="ops_dec_e2e_", dir=TMP)
+    os.makedirs(os.path.join(td2, "events"), exist_ok=True)
+    head2 = os.path.join(td2, "events.jsonl")
+    open(head2, "w").close()
+    model.append({"event": "note", "id": D.OPS_DECISION_ITEM, "seat": "OWNER", "ts": D.iso(t_e2e - 10),
+                  "tsn": int(t_e2e * 1e9), "text": "OPS DECISION OP-20270101T2230Z: YES via decide."}, path=head2)
+    st_e2e = {"seats": {}, "wakes": [], "recovers": [], "alarms": {}, "roles": {}}
+    with patch.dict(os.environ, {"RIMFLOW_LEDGER": head2}):
+        acts1 = D.decide(sch_e2e, st_e2e, dict(obs(), roles=robs(ops_status(t_e2e))), t_e2e, True)
+        launches1 = [a for a in acts1 if a.get("do") == "role_launch" and a.get("role") == "Operations"]
+        check(len(launches1) == 1 and "OP-20270101T2230Z" in (launches1[0].get("why") or ""),
+              "ops decision: D.decide launches Operations on the same tick with incident.enabled=False (%r)" % (acts1,))
+        # Simulate RL.unlaunch (execute failed to start): run_now is restored and pending stays aligned -> retries!
+        check(D.RL.unlaunch(st_e2e["roles"]["Operations"], launches1[0]["unit"]) is True,
+              "ops decision: RL.unlaunch rolls back pending_launch")
+        acts_retry = D.decide(sch_e2e, st_e2e, dict(obs(), roles=robs(ops_status(t_e2e + 30))), t_e2e + 30, True)
+        launches_r = [a for a in acts_retry if a.get("do") == "role_launch" and a.get("role") == "Operations"]
+        check(len(launches_r) == 1 and "OP-20270101T2230Z" in (launches_r[0].get("why") or ""),
+              "ops decision: RL.unlaunch restores run_now and next D.decide retries cleanly (%r)" % (acts_retry,))
+        # Simulate launch succeeded and finished, then next tick hits transient read error: pending still reconciled!
+        st_e2e["roles"]["Operations"].pop("pending_launch", None)
+        with patch.object(D.os, "listdir", side_effect=PermissionError("transient")):
+            D.ops_decision_pass(sch_e2e, st_e2e, t_e2e + 60, ledger_path=head2)
+        check(st_e2e["ops_decisions"].get("pending") is None and st_e2e["ops_decisions"].get("seen"),
+              "ops decision: pending reconciled and marked seen even on transient read error")
+        acts2 = D.decide(sch_e2e, st_e2e, dict(obs(), roles=robs(ops_status(t_e2e + 120))), t_e2e + 120, True)
+        launches2 = [a for a in acts2 if a.get("do") == "role_launch" and a.get("role") == "Operations"]
+        check(not launches2 and not any(a.get("do") == "alarm" for a in acts2),
+              "ops decision: subsequent D.decide tick launches nothing and raises no alarm (%r)" % (acts2,))
+
+
 TESTS = (
     test_dry_tick_moves_no_role_clone,
     test_conductor_log_guard_blocks_real_path, test_parse_peek, test_blind_pause_roles_caps, test_verify_retry, test_same_second_handoff,
@@ -3301,6 +3519,7 @@ TESTS = (
     test_schedule_names_no_retired_seat, test_retired_seat_dead_since_raises_nothing,
     test_review_e_incident_gates_and_torn_denied, test_only_rejects_helper,
     test_planned_fleet_stop_quiets_dead_seat, test_planned_fleet_stop_voids_role_exit_143,
+    test_ops_decision_wakes_operations_once,
 )
 
 

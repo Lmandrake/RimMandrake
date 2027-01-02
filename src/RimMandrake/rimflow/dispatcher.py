@@ -65,12 +65,14 @@ Names no host or account.
 import effort as EF  # the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
 import argparse
 import contextlib
+import datetime
 import fcntl
 import fnmatch
 import glob
 import hashlib
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -911,6 +913,232 @@ def incident_execute(a, sch, st, root, now, do_ring, do_conductor, do_file=None)
     return "; ".join(said) or "stamped"
 
 
+OPS_DECISION_ITEM = "RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM"
+OPS_DECISION_RX = re.compile(
+    r"^\s*OPS\s+DECISION\s*:?\s+(OP-[A-Za-z0-9_-]+)\b(?:\s*\([^)]*\))?\s*(?:[:—–-]+\s*)?(.*)$",
+    re.I | re.S,
+)
+OPS_DECISION_ACT_RX = re.compile(
+    r"(?:^|(?:[.;,:\n—–]|--)\s*(?:and\s+|but\s+)?)(?:YES|ACCEPTED|APPROVED|ADOPTED)\b",
+    re.I,
+)
+# budget: danger=an expired historical OPS DECISION from weeks ago would spuriously wake Operations on cold state;
+# budget: ends no work: decisions older than 24 h are not woken by the watcher
+OPS_DECISION_MAX_AGE_S = 24 * 3600
+# budget: danger=re-queueing a cap-refused OPS DECISION every 60 s tick spams run_now_last without lifting the cap;
+# budget: ends no work: waits 600 s between retries of a non-expired refusal while keeping the decision queued
+OPS_DECISION_RETRY_S = 600
+
+
+def _iso_epoch(ts):
+    try:
+        dt = datetime.datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        return dt.timestamp()
+    except (TypeError, ValueError, OverflowError, OSError):
+        return None
+
+
+def _ops_decision_files(base):
+    """-> ([paths], None) or (None, err). Lists shard_dir directly so EACCES/EIO is surfaced, never swallowed."""
+    import model
+    files = [base] if os.path.exists(base) else []
+    d = model.shard_dir(base)
+    try:
+        names = sorted(n for n in os.listdir(d) if n.endswith(".jsonl"))
+    except FileNotFoundError:
+        names = []
+    except OSError as e:
+        return None, "%s: %s" % (d, e)
+    files.extend(os.path.join(d, n) for n in names)
+    return files, None
+
+
+def _read_ops_decisions(base, now, cursors):
+    """Incremental scan of ledger shards for newly appended actionable OPS DECISION notes on OPS_DECISION_ITEM.
+    Tracks [inode, byte_offset] per existing file so steady-state ticks read zero bytes and deleted shards are pruned.
+    -> ([(ev_t, key, decision_id, text)], new_cursors, None) or (None, None, why) on unreadable dir/file."""
+    files, err = _ops_decision_files(base)
+    if files is None:
+        return None, None, err
+    item_b = OPS_DECISION_ITEM.encode("ascii")
+    old_cursors = cursors or {}
+    new_cursors = {}
+    out = []
+    for path in files:
+        try:
+            st_p = os.stat(path)
+        except FileNotFoundError:
+            continue
+        except OSError as e:
+            return None, None, "%s: %s" % (path, e)
+        prev = old_cursors.get(path)
+        if (isinstance(prev, list) and len(prev) == 2
+                and prev[0] == st_p.st_ino and prev[1] == st_p.st_size):
+            new_cursors[path] = prev
+            continue
+        try:
+            with open(path, "rb") as fh:
+                st_f = os.fstat(fh.fileno())
+                off = prev[1] if (isinstance(prev, list) and len(prev) == 2
+                                  and prev[0] == st_f.st_ino and 0 <= prev[1] <= st_f.st_size) else 0
+                if off < st_f.st_size:
+                    fh.seek(off)
+                    for raw in fh:
+                        if not raw.endswith(b"\n"):
+                            break
+                        off += len(raw)
+                        if item_b not in raw or b"ops" not in raw.lower() or b"decision" not in raw.lower():
+                            continue
+                        try:
+                            ev = json.loads(raw.decode("utf-8"))
+                        except (UnicodeDecodeError, ValueError):
+                            continue
+                        if not isinstance(ev, dict) or ev.get("event") != "note" or ev.get("id") != OPS_DECISION_ITEM:
+                            continue
+                        if str(ev.get("role_unit") or "").startswith("rm-role-operations-"):
+                            continue
+                        text = str(ev.get("text") or "")
+                        m = OPS_DECISION_RX.match(text)
+                        if not m:
+                            continue
+                        did, body = m.group(1).upper(), m.group(2)
+                        if not OPS_DECISION_ACT_RX.search(body):
+                            continue
+                        ev_t = _iso_epoch(ev.get("ts"))
+                        if ev_t is None or now - ev_t < -300 or now - ev_t > OPS_DECISION_MAX_AGE_S:
+                            continue
+                        tsn = ev.get("tsn")
+                        key = (str(tsn) if tsn is not None
+                               else "%s|%s|%s" % (did, ev.get("ts") or "",
+                                                  hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]))
+                        out.append((ev_t, key, did, text))
+                new_cursors[path] = [st_f.st_ino, off]
+        except FileNotFoundError:
+            continue
+        except OSError as e:
+            return None, None, "%s: %s" % (path, e)
+    out.sort(key=lambda x: (x[0], x[1]))
+    return out, new_cursors, None
+
+
+def ops_decision_pass(sch, st, now, ledger_path=None):
+    """Wake one full Operations run_now for each new actionable OPS DECISION note on OPS_DECISION_ITEM
+    (RIMMANDRAKE_WAKE_OPERATIONS_ON_OPS_DECISION_YES_WENT_UNRUN). Runs before decide_roles so Operations launches on
+    the same tick, independent of incident.enabled / told.jsonl; reconciles pending before reading shards, marks seen
+    only after a launched run finishes (or has no running unit), and retries refused/expired asks without dropping."""
+    ops_cfg = next((r for r in (sch or {}).get("roles") or () if isinstance(r, dict) and r.get("name") == "Operations"),
+                   None)
+    if not ops_cfg or not ops_cfg.get("enabled"):
+        return None
+    if RL.run_now_cap(ops_cfg, "run") is None:
+        return None
+    import model
+    import test_process
+    base = ledger_path or model._events_path()
+    real_base = os.path.realpath(base)
+    real_live_dir = os.path.realpath(model.REAL_LEDGER)
+    if ((test_process.under_test() or os.environ.get(test_process.DOOR_MARK))
+            and (real_base == os.path.realpath(model.DEFAULT_EVENTS)
+                 or real_base == real_live_dir
+                 or real_base.startswith(real_live_dir + os.sep))):
+        return None
+
+    prev_od = st.get("ops_decisions") or {}
+    prev_cursors = prev_od.get("cursors") or {}
+    pending = prev_od.get("pending")
+    queue = list(prev_od.get("queue") or [])
+    seen = dict(prev_od.get("seen") or {})
+
+    rs = (st.get("roles") or {}).get("Operations") or {}
+    pending_changed = False
+    if pending:
+        pkey, pat = pending.get("key"), pending.get("at")
+        cur_req = rs.get("run_now") or {}
+        last_req = rs.get("run_now_last") or {}
+        if cur_req.get("ops_decision_key") == pkey and cur_req.get("at") == pat:
+            pass
+        elif last_req.get("ops_decision_key") == pkey and last_req.get("at") == pat:
+            outcome = str(last_req.get("outcome") or "")
+            unit = last_req.get("unit")
+            running_unit = (rs.get("running") or {}).get("unit")
+            if outcome == "launched":
+                if unit and running_unit == unit:
+                    pass  # still running: wait in case launch_back restores run_now
+                else:
+                    seen[pkey] = pending.get("ev_t", now)
+                    queue = [q for q in queue if q.get("key") != pkey]
+                    pending = None
+                    pending_changed = True
+            elif outcome.startswith("refused"):
+                retry_at = now if outcome == "refused: expired" else now + OPS_DECISION_RETRY_S
+                for q in queue:
+                    if q.get("key") == pkey:
+                        q["retry_at"] = retry_at
+                pending = None
+                pending_changed = True
+            else:
+                for q in queue:
+                    if q.get("key") == pkey:
+                        q["retry_at"] = now + OPS_DECISION_RETRY_S
+                pending = None
+                pending_changed = True
+        else:
+            pending = None
+            pending_changed = True
+
+    def persist(cursors_val):
+        od = st.setdefault("ops_decisions", {})
+        od["cursors"] = cursors_val
+        od["queue"] = queue
+        od["seen"] = seen
+        if pending:
+            od["pending"] = pending
+        else:
+            od.pop("pending", None)
+
+    rows, new_cursors, err = _read_ops_decisions(base, now, prev_cursors)
+    if rows is None:
+        if pending_changed:
+            persist(prev_cursors)
+        return "ops decision ledger unreadable: %s" % err
+    if not rows and not pending and not queue and not pending_changed and new_cursors == prev_cursors:
+        return None
+
+    qkeys = {q.get("key") for q in queue}
+    for ev_t, key, did, text in rows:
+        if key not in seen and key not in qkeys:
+            queue.append({"key": key, "did": did, "ev_t": ev_t, "text": text, "retry_at": 0})
+            qkeys.add(key)
+
+    pkey_live = pending.get("key") if pending else None
+    queue = [q for q in queue if q.get("key") == pkey_live or now - q.get("ev_t", 0) <= OPS_DECISION_MAX_AGE_S]
+    seen = {k: t for k, t in seen.items() if now - t <= 2 * OPS_DECISION_MAX_AGE_S}
+    queue.sort(key=lambda q: (q.get("ev_t", 0), q.get("key", "")))
+
+    said, new_req = None, None
+    if not pending and queue:
+        due = next((q for q in queue if q.get("retry_at", 0) <= now), None)
+        if due is not None:
+            if rs.get("run_now"):
+                said = "ops decision %s waits: a run of Operations is already asked for" % due["did"]
+            else:
+                summary = " ".join(due["text"].split())[:240]  # cut-ok: summary in run_now why; full note is on rimflow show
+                why = ("OPS DECISION %s on %s: carry out the Conductor's decision (%s). Read `rimflow show %s` and "
+                       "apply `deciding-and-superseding`." % (due["did"], OPS_DECISION_ITEM, summary, OPS_DECISION_ITEM))
+                new_req = RL.run_now_request(sch, {"role": "Operations", "by": "OPS_DECISION", "why": why, "mode": "run"}, now)
+                new_req["ops_decision_key"] = due["key"]
+                pending = {"key": due["key"], "did": due["did"], "at": now, "ev_t": due["ev_t"]}
+                said = "ops decision %s: Operations run asked for" % due["did"]
+
+    # Persist ops_decisions before publishing run_now so a StepCut cannot leave an untracked run_now.
+    persist(new_cursors)
+    if new_req is not None:
+        st.setdefault("roles", {}).setdefault("Operations", {})["run_now"] = new_req
+    return said
+
+
 def escalation_pass(sch, st, root, now, rows=None):
     """The new rows of escalations.jsonl (ops_escalate.record) since the last pass. -> what happened, or None.
     A row from a Sonnet run that is not a continuation asks ONE Opus run continuing from that run's notes
@@ -1024,6 +1252,15 @@ def decide(sch, st, obs, now, apply, out=None):
         act(do="skip", why="claude agents UNMEASURED (%s): no action on a blind instrument" % agents.get("why"))
         return actions
     if obs.get("roles"):          # role_launch.py: enabled roles with launch keys run on their clock; others alarm
+        try:
+            dec = ops_decision_pass(sch, st, now)
+        except Exception as e:  # noqa: BLE001 - never stops decide_roles
+            dec = "ops decision ledger unreadable: %s: %s" % (type(e).__name__, e)
+        if dec and dec.startswith("ops decision ledger unreadable:"):
+            act(do="alarm", kind="decide:ops_decision", note=True, conductor_log=True,
+                raise_first="The OPS DECISION watcher could not read the ledger.", why=dec)
+        elif dec:
+            act(do="ops_decision", why=dec)
         RL.decide_roles(sch, st, roles_obs_for(obs["roles"], apply), now, act, busy=role_busy, gate=gate)
     else:
         for role in sch.get("roles") or []:
