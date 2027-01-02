@@ -1,0 +1,2 @@
+In RimWorld 1.7 (Waylith) SystemInfo.graphicsDeviceType always reads Vulkan, in a headless game too: it is a constant in UnityStubs.dll. A test for GraphicsDeviceType.Null never holds (RM_SilhouetteMasks.cs still has one; it is harmless there). To ask whether an engine call exists, ask by reflection (typeof(CommandBuffer).GetMethod("Blit", ...) == null); a mod built for 1.6 can call an overload that 1.7 does not have, and Harmony then throws MissingMethodException when it patches that method.
+home: skills/rimworld-modding

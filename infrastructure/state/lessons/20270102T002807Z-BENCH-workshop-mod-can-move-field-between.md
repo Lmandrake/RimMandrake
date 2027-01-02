@@ -1,0 +1,2 @@
+A workshop mod can move a field between its abstract base and each child in an update: Star Wars : The Force - Lightsaber moved its <tools> from Force_LightsaberBase to each sword in its 1.7 files of 2026-12-31, and three of our patch files missed. Aim a patch at the family (take the field off each def with that ParentName under a Conditional, take it off the base under a Conditional, then add one block to the base), not at the one place where the field stood. Test it on both shapes: src/RimStarWars/Armoury/selftest_lightsaber_numbers.py.
+home: skills/rimworld-modding
