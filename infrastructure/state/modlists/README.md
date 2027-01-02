@@ -43,6 +43,12 @@ included) — a count cannot.
 
 ---
 
+## Six outside mods are out of every list, 2027-01-01
+
+User order, 7:06 PM PST Jan 1 2027: *"Please assess if we need with those three mods. If not drop them. Isid. Stairs. Beardadjustment. I can tell you that last one we don't. Stairs is something I'd like you to assess to see if it would help some of our builds or if our custom graphics remove the need."* / *"Use Gemini to assess any of the previously used mods we don't need anymore. Shrink that dependency list!"*
+After a full 242-mod audit and an adversarial second look, six mods leave every kept list (`FULL.LATEST`, `MINIMAL`, the `RULED_2026-10-20` lists, `manifest.FULL.json`, and `modset_builder.py` `heap_full_on_steve`): `kem.beardadjustment`, `kutte.stairs`, `biomesteam.coreframework`, `zal.biomeskit`, `teiwaz.gtgtradercore`, and `rwnodetree.rwplanetatmosphere` (FULL.LATEST: 311 → 305 active mods; 242 → 236 outside mods). `koth.isid` stays for the user's call (`HIS`: Workshop 3551839891 is installed and 1.7-ready under its renamed packageId `Koth.InfestationsSpawnInDarkness`, does not break SandBusters, and non-Core infestations still fire). Installed Workshop folders stay untouched on disk. The launch step (`every_list_mods.py ensure`) strips all six from older/savegame lists.
+Check: `python3 src/RimMandrake/Utils/retired_in_lists.py check`.
+
 ## Yayo's Combat is out of every list, 2026-12-27
 
 User card, about 1:12 AM PST: "It goes, we rebuild its animations". `mlie.yayoscombat3` was in two kept lists: `FULL.LATEST` and

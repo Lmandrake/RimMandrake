@@ -242,6 +242,66 @@
       "outOf": "every list",
       "commit": "RIMMANDRAKE_GENDER_WORKS_LEAVES_THE_GAME_AND_NOTHING_OF_OURS",
       "why": "the user, 2027-01-01 7:09 AM PST: \"Is the gender works mod in the way harming us or useful? Make that call. We can remove it. It was only here if it helps.\" The Conductor's call: remove it. It switches the egg of our own JawaRules off and takes over every pregnancy rule of the game. Intimacy itself (lovelydovey.sex.witheuterpe) stays. A player may still add the mod: JawaRules then keeps its own egg still"
+    },
+    {
+      "packageId": "kem.beardadjustment",
+      "modNames": [
+        "Beard Adjustment"
+      ],
+      "retiredOn": "2027-01-01",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_GEMINI_MOD_LIST_SHRINK_20270101",
+      "why": "the user, 2027-01-01 7:06 PM PST: \"Please assess if we need with those three mods. If not drop them. Isid. Stairs. Beardadjustment. I can tell you that last one we don't.\" Also deleted from Steam Workshop (2880669781, result=9), absent locally and on Guardian, served only retired Facial Animation, 0 code/XML/save references (confirmed by adversarial second look)"
+    },
+    {
+      "packageId": "kutte.stairs",
+      "modNames": [
+        "Simple Visual Stairs"
+      ],
+      "retiredOn": "2027-01-01",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_GEMINI_MOD_LIST_SHRINK_20270101",
+      "why": "the user, 2027-01-01 7:06 PM PST: \"Stairs is something I'd like you to assess to see if it would help some of our builds or if our custom graphics remove the need.\" Deleted from Steam Workshop (3459462328, result=9) and absent locally; only 5 64x64 flat stripe decals (REIK_Stairs_*); every height/step place in our builds (FlowWorks pits/ramps/ladders, RustCathedral stepped tiers, ForsakenVaults VaultStair, StoneBelow ramps, Wildsteam spiral stairs, Warscar towers, SmallThings hatches) uses richer custom art; 0 template/build/save references (confirmed by adversarial second look)"
+    },
+    {
+      "packageId": "biomesteam.coreframework",
+      "modNames": [
+        "Biomes! Framework"
+      ],
+      "retiredOn": "2027-01-01",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_GEMINI_MOD_LIST_SHRINK_20270101",
+      "why": "the user, 2027-01-01 7:06 PM PST: \"Use Gemini to assess any of the previously used mods we don't need anymore. Shrink that dependency list!\" Only served retired Biomes! donor mods (Workshop 3709492514); 0 active outside dependents (Fortifications - Industrial checks retired Biomes! Core), 0 non-comment XML/C# refs in src/, deployed Mods, or HanSolo, and saves carry only empty self-closing BiomesCore components; BiomesCore.dll defaults to vanilla and gates its patches on absent extensions (confirmed by adversarial second look)"
+    },
+    {
+      "packageId": "zal.biomeskit",
+      "modNames": [
+        "BiomesKit (Continued)"
+      ],
+      "retiredOn": "2027-01-01",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_GEMINI_MOD_LIST_SHRINK_20270101",
+      "why": "the user, 2027-01-01 7:06 PM PST: \"Use Gemini to assess any of the previously used mods we don't need anymore. Shrink that dependency list!\" Strictly worldgen code (BiomesKitWorldGenStep/BiomesKitControls, Workshop 3333951497) for retired donor biome mods on a frozen planet with no worldgen; 0 active outside, src/, HanSolo, or save consumers (confirmed by adversarial second look)"
+    },
+    {
+      "packageId": "teiwaz.gtgtradercore",
+      "modNames": [
+        "GTG Trader Core"
+      ],
+      "retiredOn": "2027-01-01",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_GEMINI_MOD_LIST_SHRINK_20270101",
+      "why": "the user, 2027-01-01 7:06 PM PST: \"Use Gemini to assess any of the previously used mods we don't need anymore. Shrink that dependency list!\" Shared core (Workshop 3682209120) for retired Teiwaz trader mods (teiwaz.taajg, teiwaz.tacac absent from FULL.LATEST); decompilation of GTGTC_0_Core.dll and GTGTC_1_HolidayGift.dll proves every standalone system (Holiday Gifts, Comms Console terminal, orbital arrival, warranty, mercenaries) is hard-gated off when no GTG child trader is active; 0 src/ refs and Arms_Floor_Leftovers.xml is FindMod-guarded (confirmed by adversarial second look)"
+    },
+    {
+      "packageId": "rwnodetree.rwplanetatmosphere",
+      "modNames": [
+        "RW - Planet Atmosphere"
+      ],
+      "retiredOn": "2027-01-01",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_GEMINI_MOD_LIST_SHRINK_20270101",
+      "why": "the user, 2027-01-01 7:06 PM PST: \"Use Gemini to assess any of the previously used mods we don't need anymore. Shrink that dependency list!\" Cannot run on RimWorld 1.7 (Waylith): GameVersionDiff and decompilation of Workshop 3272330410 RW_PlanetAtmosphere.dll prove all visual features (atmosphere, clouds, rings, flare) execute inside Update(), which hits 8 broken Unity/Waylith APIs (CommandBuffer.Blit, SetGlobalColor, GetTemporaryRT, SetRenderTarget, Mesh.RecalculateTangents, Camera.get_actualRenderingPath, RenderTargetIdentifier.op_Implicit); only 1.6/Patches/Patches.xml still runs on 1.7, deleting vanilla Sun/Glow/Clouds layers; RM_SunFlareOcclusionPatch.cs already returns cleanly when absent (confirmed by adversarial second look)"
     }
   ]
 }

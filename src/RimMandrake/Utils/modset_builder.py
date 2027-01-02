@@ -1151,7 +1151,7 @@ TIERS["heap_full_on_steve"] = {
               "erdelf.humanoidalienraces", "mehni.pickupandhaul", "vanillaexpanded.vmemese", "neronix17.toolbox",
               "divinederivative.romance", "neronix17.outerrim.core", "frozensnowfox.complexjobs",
               "mandrake.rsw.ionweapons", "mandrake.rut.shipmemory", "mandrake.rm.gimmesomeslack",
-              "mandrake.rm.flowworks", "mandrake.rm.luminouspigment", "mandrake.rsw.droidworks", "kutte.stairs",
+              "mandrake.rm.flowworks", "mandrake.rm.luminouspigment", "mandrake.rsw.droidworks",
               "mandrake.rm.biomes", "mandrake.rsw.cuisine", "mandrake.rsw.armoury", "mandrake.rsw.swbestiary",
               "mandrake.rut.patches", "mandrake.rut.pyrelandsmechanics"
     ],

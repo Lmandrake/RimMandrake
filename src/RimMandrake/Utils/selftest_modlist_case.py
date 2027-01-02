@@ -55,11 +55,11 @@ with tempfile.TemporaryDirectory() as d:
         open(live, "w").write(cfg(MIXED)); S.FULL = src
         closure = MB.package_closure; MB.package_closure = lambda pkgs: (list(pkgs), [])   # not this host's installs
         try:
-            S.enable(["Kutte.Stairs"], True)
+            S.enable(["Jaxe.RimHUD"], True)
         finally:
             MB.package_closure = closure
         got = ids_of(live)
-        check("enable writes lowercase", Z.mixed_case(got) == [] and "kutte.stairs" in got)
+        check("enable writes lowercase", Z.mixed_case(got) == [] and "jaxe.rimhud" in got)
         # door 3: write_config
         MB.CONFIG = live
         MB.write_config(list(MIXED) + ["neronix17.outerrim.core"], src)
@@ -67,9 +67,9 @@ with tempfile.TemporaryDirectory() as d:
         check("write_config writes a repeat once", ids_of(live).count("neronix17.outerrim.core") == 1)
         # door 4: compose_test_list
         open(live, "w").write(cfg(MIXED))
-        R.compose_test_list(["Kutte.Stairs"], config_path=live, zoom_installed=True)
+        R.compose_test_list(["Jaxe.RimHUD"], config_path=live, zoom_installed=True)
         got = ids_of(live)
-        check("compose_test_list writes lowercase", Z.mixed_case(got) == [] and "kutte.stairs" in got)
+        check("compose_test_list writes lowercase", Z.mixed_case(got) == [] and "jaxe.rimhud" in got)
         check("compose_test_list adds no duplicate", len(got) == len({g.lower() for g in got}))
         # check_live: reports, then repairs
         open(live, "w").write(cfg(MIXED))
