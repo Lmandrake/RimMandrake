@@ -220,14 +220,21 @@ A check holds a place inside a budget by its record: real catches per second of 
   An unresolved alarm also keeps the fix-first route after a partial repair promotes the pass and clears `new_reds`;
   an alarm already classified red on main does not promote the pass. On 2026-12-10 a declaration repair promoted the
   live pass while the build-match alarm remained, and the later build-match fixture repair still needed this route.
-  A completed pass that leaves a new red also reads a landed fix before resuming its saved fallback target.
+  A completed pass that leaves a new red also reads a landed fix before resuming its saved fallback target. Before
+  planning or stepping back a fallback, the tip check re-fetches `origin/main` and runs `_read_fix_first` again so a fix
+  that landed during the pass or an earlier fallback target ends the fallback without verifying older commits.
 - **tip_check_ejects_a_break.** Design 0.2.0, part 1 (`design/specs/2026-12-09-pointer-ejects-a-break/design.md`). A
   new red (red on the tip, red again alone, not red on main before, green at the pointer's own commit) has its break
   searched: the first commit of the check's suspects in `pointer..tip` at which the check reads red, its parent green
   (the search of tip_check_moves_the_pointer_to_the_commit_before_a_break). When the check's earlier ejection's revert
   is in the range, the search starts after that revert. The tip check then reverts that one commit on origin/main by
   itself: one revert commit made by plumbing on the tip, with no working tree (a temporary index, `git apply --cached
-  --3way` of the reversed change). Its subject names the reverted commit, the red check and the first line of the red
+  --3way` of the reversed change). When that single-commit revert conflicts only because contiguous follow-up commits
+  from the same publish unit (shared `Made-in-unit`, `Made-in-session`, `Claude-Session`, `Run` trailers or leading item
+  ID within `COLANDED_WINDOW_S`, never matching prose `Run:`, never falling back to item ID when either side carries an
+  explicit unit/session/run trailer, and never crossing an unrelated commit or a tip-check revert) edited the same
+  lines, the tip check reverts the shortest contiguous co-landed prefix that applies cleanly as one commit with the
+  single `Tip-check-ejects: <brk>` trailer and names the co-landed commits in the body. Its subject names the reverted commit, the red check and the first line of the red
   output; its body names the item and the way back; its last line is the trailer `Tip-check-ejects: <sha>`. The
   records under `infrastructure/state/` (the ledger, item prose, queue) are never reverted: a revert leaves them as
   the tip holds them. The revert is tested (tip_check_ejects_only_a_clean_green_revert), then landed by the door's way

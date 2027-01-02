@@ -9,7 +9,7 @@ import tempfile
 MARKER = 'Publish-restores-ejection'
 
 
-def record(P, top, revert, up):
+def _record_and_paths(P, top, revert, up):
     import tip_eject as E
     if not re.fullmatch(r'[0-9a-f]{40}', revert or ''):
         raise P.Refuse('--restore-ejected needs the full official revert SHA')
@@ -22,23 +22,28 @@ def record(P, top, revert, up):
         raise P.Refuse('the recorded ejection is not on origin')
     if not P.is_ancestor(top, original, revert + '^'):
         raise P.Refuse('the recorded original is not before its ejection')
+    if not re.fullmatch(r'[0-9a-f]{40}', row.get('tip') or '') or not P.is_ancestor(top, row['tip'], revert + '^'):
+        raise P.Refuse('the recorded red tip is not before its automatic ejection')
+    if not P.is_ancestor(top, original, row['tip']):
+        raise P.Refuse('the recorded original is not before its red tip')
     trailer = E.TRAILER + ': ' + original
     if P.out(top, 'show', '-s', '--format=%B', revert).splitlines().count(trailer) != 1:
         raise P.Refuse('the ejection trailer does not match its canonical record')
-    expected, why = E.build(top, original, revert + '^', 'verify automatic ejection\n')
+    expected, paths, why = E.verify_ejection(top, original, row['tip'], revert + '^')
     if why or P.out(top, 'rev-parse', expected + '^{tree}') != P.out(top, 'rev-parse', revert + '^{tree}'):
         raise P.Refuse('the recorded revert is not the exact automatic ejection')
-    paths, why = E.revert_paths(top, original)
-    if why or P.out(top, 'log', '--format=%H', revert + '..' + up, '--', *(paths or [])):
+    if P.out(top, 'log', '--format=%H', revert + '..' + up, '--', *(paths or [])):
         raise P.Refuse('origin changed the ejected unit after its automatic ejection; refusing a later human decision')
     checks = row.get('checks') or [row.get('check')]
     if not checks or any(not isinstance(c, str) or not c for c in checks) or row.get('check') not in checks:
         raise P.Refuse('the ejection record has no deciding checks')
-    if not re.fullmatch(r'[0-9a-f]{40}', row.get('tip') or '') or not P.is_ancestor(top, row['tip'], revert + '^'):
-        raise P.Refuse('the recorded red tip is not before its automatic ejection')
     if E.patch_id(top, original) != row.get('patch_id'):
         raise P.Refuse('the ejection patch identity does not match its record')
-    return row
+    return row, paths
+
+
+def record(P, top, revert, up):
+    return _record_and_paths(P, top, revert, up)[0]
 
 
 def markers(P, top, up, head):
@@ -55,7 +60,7 @@ def restore(P, top, up, head, requested, say=print):
     import tip_eject as E
     if not requested or requested in markers(P, top, up, head):
         return up
-    row = record(P, top, requested, up)
+    row, paths = _record_and_paths(P, top, requested, up)
     original = row['commit']
     authored = []
     for line in P.out(top, 'reflog', '--all', '--format=%H%x00%gs').splitlines():
@@ -78,9 +83,6 @@ def restore(P, top, up, head, requested, say=print):
                 break
     if not owned:
         raise P.Refuse('the ejected unit is not retained on this clone: refusing foreign restoration')
-    paths, why = E.revert_paths(top, original)
-    if why:
-        raise P.Refuse(why)
     tip, why = E._apply_onto(top, up, requested, requested + '^', paths,
                             'Restore owned automatic ejection for repair\n\n%s: %s\n' % (MARKER, requested))
     if why:
@@ -107,10 +109,7 @@ def validate(P, top, head, up, requested=None):
     with P.full_head_tree(top, head, what='automatic-ejection repair') as tree:
         final_checks = door_list(P, tree)
         for revert in restores:
-            row = record(P, top, revert, up)
-            paths, why = E.revert_paths(top, row['commit'])
-            if why:
-                raise P.Refuse(why)
+            row, paths = _record_and_paths(P, top, revert, up)
             diff = P.run(top, 'diff', '--quiet', revert + '^', head, '--', *paths, check=False)
             if diff.returncode == 0:
                 raise P.Refuse('restoring the ejected unit requires a real repair to that unit')

@@ -35,6 +35,13 @@ TRAILER = "Tip-check-ejects"     # a revert the tip check made names the commit 
 ONCE_S = 24 * 3600
 KEEP = ("infrastructure/state/",)  # the ledger, item prose and queue: append-only records, never reverted
 SUBJECT_ITEM_RX = re.compile(r"^([A-Z][A-Z0-9]*(?:_[A-Z0-9]+){2,})\b")
+_EXPLICIT_PROVENANCE = ("made-in-unit", "made-in-session", "claude-session", "run")
+_TRAILER_RX = re.compile(r"^(Made-in-unit|Made-in-session|Claude-Session|Run):\s*([A-Za-z0-9._:/-]+)\s*$", re.I)
+_BODY_RUN_UNIT_RX = re.compile(r"\bRun:\s*(rm-[A-Za-z0-9._-]+)")
+# budget: danger=grouping separate publishes from the same long-lived session or role unit would revert a later fix;
+# ends no work: commits outside this committer-timestamp window are not grouped (analysis.md measured 5 s for a
+# multi-commit ./publish replay under push_lock; 30 s leaves 6x margin without crossing separate publishes)
+COLANDED_WINDOW_S = 30
 
 
 def _now():
@@ -189,17 +196,165 @@ def _apply_onto(top, onto, old, new, paths, msg):
             pass
 
 
+def _range_revert_paths(top, old, new, label):
+    """-> (every path changed in `old..new` excluding records under KEEP, None) or (None, why)."""
+    r = P.run(top, "diff-tree", "--no-commit-id", "--name-only", "--no-renames", "-r", "-z", old, new, check=False)
+    if r.returncode:
+        return None, "the paths of %s could not be read: %s" % (label, (r.stderr or "").strip())
+    paths = sorted(p for p in r.stdout.split("\0") if p and not p.startswith(KEEP))
+    if not paths:
+        return None, "%s changes only records under %s, which are never reverted" % (label, ", ".join(KEEP))
+    return paths, None
+
+
 def revert_paths(top, brk):
     """-> (the paths of `brk` that a revert takes back: every path it changed but the records under KEEP, None) or
     (None, why)."""
-    r = P.run(top, "diff-tree", "--no-commit-id", "--name-only", "--no-renames", "-r", "-z", brk + "~1", brk,
-              check=False)
+    return _range_revert_paths(top, brk + "~1", brk, brk[:12])
+
+
+def _provenance(top, sha):
+    """-> ({kind: {value, ...}}, committer_epoch_or_None) from actual git trailers, explicit `Run: rm-<unit>` tags,
+    and any leading item ID in the subject. Never matches prose `Run: python3 ...`. Empty dict when none."""
+    r = P.run(top, "log", "-1", "--format=%ct%x00%s%x00%(trailers:only,unfold)%x00%b", sha, check=False)
     if r.returncode:
-        return None, "the paths of %s could not be read: %s" % (brk[:12], (r.stderr or "").strip())
-    paths = sorted(p for p in r.stdout.split("\0") if p and not p.startswith(KEEP))
-    if not paths:
-        return None, "%s changes only records under %s, which are never reverted" % (brk[:12], ", ".join(KEEP))
-    return paths, None
+        return {}, None
+    parts = (r.stdout or "").split("\0", 3)
+    if len(parts) < 4:
+        return {}, None
+    ct_raw, subj, trailers, body = parts
+    try:
+        ct = int(ct_raw.strip())
+    except ValueError:
+        ct = None
+    out = {}
+    for ln in trailers.splitlines():
+        m = _TRAILER_RX.match(ln.strip())
+        if m:
+            val = m.group(2).rstrip(".,;)")
+            if val and val.lower() not in ("none", "n/a"):
+                out.setdefault(m.group(1).lower(), set()).add(val)
+    for raw in _BODY_RUN_UNIT_RX.findall(body):
+        val = raw.rstrip(".,;)")
+        if val:
+            out.setdefault("run", set()).add(val)
+    m = SUBJECT_ITEM_RX.match(subj.strip())
+    if m:
+        out.setdefault("item", set()).add(m.group(1))
+    return out, ct
+
+
+def _same_publish_unit(a, b):
+    """-> True when two commits share publish-unit provenance. If either commit carries an explicit unit/session/run
+    trailer, both must match on explicit provenance (disagreeing on none) and never fall back to matching item alone."""
+    if not a or not b:
+        return False
+    a_exp = {k: a[k] for k in _EXPLICIT_PROVENANCE if a.get(k)}
+    b_exp = {k: b[k] for k in _EXPLICIT_PROVENANCE if b.get(k)}
+    if a_exp or b_exp:
+        shared = set(a_exp) & set(b_exp)
+        if not shared:
+            return False
+        for kind in shared:
+            if not (a_exp[kind] & b_exp[kind]):
+                return False
+        return True
+    return bool(a.get("item") and b.get("item") and (a["item"] & b["item"]))
+
+
+def colanded_unit(top, brk, onto):
+    """-> contiguous first-parent commits starting at `brk` up to `onto` that co-landed in the same publish unit
+    (same provenance within COLANDED_WINDOW_S of the previous commit's committer time, never crossing an unrelated
+    commit or a tip-check revert)."""
+    unit = [brk]
+    if not onto or brk == onto:
+        return unit
+    brk_prov, prev_ct = _provenance(top, brk)
+    if not brk_prov or prev_ct is None:
+        return unit
+    r = P.run(top, "rev-list", "--first-parent", "--reverse", "%s..%s" % (brk, onto), check=False)
+    if r.returncode:
+        return unit
+    commits = [x for x in (r.stdout or "").split() if x]
+    if not commits:
+        return unit
+    p0 = (P.run(top, "rev-parse", "--verify", commits[0] + "^1", check=False).stdout or "").strip()
+    if p0 != brk:
+        return unit
+    for c in commits:
+        if made_by_tip_check(top, c):
+            break
+        c_prov, c_ct = _provenance(top, c)
+        if c_ct is None or abs(c_ct - prev_ct) > COLANDED_WINDOW_S:
+            break
+        if not _same_publish_unit(brk_prov, c_prov):
+            break
+        unit.append(c)
+        prev_ct = c_ct
+    return unit
+
+
+def _colanded_message(msg, extra):
+    if not extra:
+        return msg
+    note = "This also reverts co-landed commit(s) from the same publish unit: %s." % ", ".join(s[:12] for s in extra)
+    lines = msg.splitlines()
+    for i in range(len(lines) - 1, -1, -1):
+        if lines[i].startswith(TRAILER + ":"):
+            insert = i - 1 if i > 0 and lines[i - 1] == "" else i
+            lines[insert:insert] = [note]
+            return "\n".join(lines) + ("\n" if msg.endswith("\n") else "")
+    sep = "\n" if msg.endswith("\n") else "\n\n"
+    return msg + sep + note + "\n"
+
+
+def _build_plan(top, brk, onto, msg):
+    """-> (revert_sha, paths, extra_commits, why). Reverts `brk` alone first; when that conflicts on `onto` and
+    contiguous co-landed commits from the same publish unit follow `brk`, tries the shortest co-landed prefix that
+    applies cleanly onto `onto`."""
+    paths, why = revert_paths(top, brk)
+    if why:
+        return None, None, [], why
+    sha, why = _apply_onto(top, onto, brk, brk + "~1", paths, msg)
+    if sha or not (why and "does not apply cleanly" in why):
+        return sha, paths, [], why
+    unit = colanded_unit(top, brk, onto)
+    if len(unit) <= 1:
+        return None, None, [], why
+    last_why = why
+    for end in range(1, len(unit)):
+        sub = unit[:end + 1]
+        unit_paths, pwhy = _range_revert_paths(top, brk + "~1", sub[-1], "%s..%s" % (brk[:12], sub[-1][:12]))
+        if pwhy:
+            continue
+        extra = sub[1:]
+        sha2, why2 = _apply_onto(top, onto, sub[-1], brk + "~1", unit_paths, _colanded_message(msg, extra))
+        if sha2:
+            return sha2, unit_paths, extra, None
+        last_why = why2 or last_why
+        if not (why2 and "does not apply cleanly" in why2):
+            break
+    return None, None, [], last_why
+
+
+def verify_ejection(top, brk, tip, onto, msg="verify automatic ejection\n"):
+    """Reconstruct the exact automatic ejection commit built on `tip` and (if `land` replayed it onto a moved
+    `onto`) replayed onto `onto`. -> (expected_sha, paths, None) or (None, None, why)."""
+    base_rev, paths, _extra, why = _build_plan(top, brk, tip, msg)
+    if why:
+        return None, None, why
+    if onto == tip:
+        return base_rev, paths, None
+    replayed, rwhy = _apply_onto(top, onto, tip, base_rev, paths, msg)
+    if rwhy:
+        return None, None, rwhy
+    return replayed, paths, None
+
+
+def ejected_paths(top, brk, onto, tip=None):
+    """-> (the paths reverted by `build(top, brk, tip or onto, ...)`, None) or (None, why)."""
+    expected, paths, why = verify_ejection(top, brk, tip or onto, onto)
+    return (paths, None) if expected else (None, why)
 
 
 def message(top, brk, test, red_line, item):
@@ -214,12 +369,10 @@ def message(top, brk, test, red_line, item):
 
 
 def build(top, brk, onto, msg):
-    """The revert of `brk` as one commit on `onto` (the records under KEEP stay as `onto` holds them).
-    -> (sha, None) or (None, why)."""
-    paths, why = revert_paths(top, brk)
-    if why:
-        return None, why
-    return _apply_onto(top, onto, brk, brk + "~1", paths, msg)
+    """The revert of `brk` (or its contiguous co-landed publish unit when single-commit revert conflicts) as one
+    commit on `onto` (the records under KEEP stay as `onto` holds them). -> (sha, None) or (None, why)."""
+    sha, _paths, _extra, why = _build_plan(top, brk, onto, msg)
+    return sha, why
 
 
 def _origin_is_local(top):

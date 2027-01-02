@@ -508,7 +508,54 @@ def _diff(tree, a, b):
     return None if d.returncode else sorted(x for x in d.stdout.split("\0") if x)
 
 
-def _fallback(top, root, state, reading, deadline, known, say, first_in_run, rec=None):
+def _fix_landed_for_fallback(top, state, reading, held_reds, tip, fetch, say, checked=None):
+    """Re-fetch origin/main and run _read_fix_first before starting or stepping back a fallback.
+    -> (newest, fresh) when every held red in `held_reds` now reads green on a newer origin/main tip,
+    else (None, set()). Tracks `checked` tips so an unchanged newest tip is not re-checked in the same run,
+    and updates `reading` only when the fallback actually ends for that exact newest tip."""
+    if not held_reds or not tip:
+        return None, set()
+    if fetch:
+        r = DRR._fetch(top)
+        if r.returncode:
+            say("tip_check: re-fetch before fallback failed: %s" % (r.stderr or "").strip())
+            return None, set()
+    r = P.run(top, "rev-parse", "--verify", "refs/remotes/%s/%s" % (P.REMOTE, P.BRANCH), check=False)
+    newest = (r.stdout or "").strip()
+    if r.returncode or not newest or newest == tip or (checked is not None and newest in checked):
+        return None, set()
+    if checked is not None:
+        checked.add(newest)
+    try:
+        fresh = _read_fix_first(top, state, tip, newest, say)
+    except (P.Refuse, OSError) as e:
+        say("tip_check: the newest tip could not be read before fallback: %s" % e)
+        return None, set()
+    if not fresh or not (set(held_reds) <= fresh):
+        return None, set()
+    reading["newest"] = newest
+    reading["fix_read_first"] = sorted(fresh)
+    say("tip_check: %s read green on the newest tip %s: ending fallback on %s"
+        % (", ".join(sorted(fresh)), newest[:12], tip[:12]))
+    return newest, fresh
+
+
+def _clear_fixed_reds(top, state, newest, fixed, say):
+    """Clear held reds already proven green on `newest` so a skipped fallback leaves no stale alarm or rescue."""
+    on_main = state.setdefault("reds_on_main", {})
+    for t in sorted(fixed):
+        (state.get("new_reds") or {}).pop(t, None)
+        on_main.pop(t, None)
+        (state.get("ejected") or {}).pop(t, None)
+        if t in state.get("alarmed", {}) and \
+                not clear(top, t, "%s read green on the tip check at origin/main %s" % (t, newest[:12]), say):
+            state["alarmed"].pop(t, None)
+    if not state.get("new_reds"):
+        state["finished"] = True
+
+
+def _fallback(top, root, state, reading, deadline, known, say, first_in_run, rec=None, fetch=False,
+              checked=None, fix_out=None):
     """Verify the target of state['fallback'] (the parent of the earliest break) and move the pointer there when every
     check it owes reads green or red on main. A new red at the target steps the target back to the commit before its
     break. -> True when the pointer moved."""
@@ -583,6 +630,16 @@ def _fallback(top, root, state, reading, deadline, known, say, first_in_run, rec
                 fb["waits"] = True
                 break
         if new_red is not None:
+            fb_tip = fb.get("tip") or state.get("tip")
+            newest, fixed = _fix_landed_for_fallback(top, state, reading, set(fb.get("reds") or ()), fb_tip, fetch, say,
+                                                     checked=checked)
+            if newest:
+                state.pop("fallback", None)
+                if fix_out is not None:
+                    fix_out.update(newest=newest, fixed=set(fixed))
+                out.update(target=None, breaks=fb.get("breaks"), probes=fb.get("probes", 0), moved=False, waits=False,
+                           why="a fix for %s landed on %s" % (", ".join(sorted(fixed)), newest[:12]))
+                return False
             # a check red at the target and green at the pointer: the target steps back to the commit before its break
             with P.full_head_tree(top, rev=target, what="the commit before the break", lands=True,
                                   lane=TIP_LANE) as tree:
@@ -992,9 +1049,11 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
     tip = pinned if (pinned and pinned != newest and not state.get("finished", True) and
                      P.run(top, "merge-base", "--is-ancestor", pinned, newest, check=False).returncode == 0) else newest
     fresh = set()
+    checked_newest = set()
     if pinned and pinned != newest and pointer and (tip != newest or (state.get("fallback") or {}).get("target")) and (
             state.get("new_reds") or state.get("alarmed") or state.get("deadline_cut")):
         # A finished red pass can also leave a fallback target; read its landed fix before that old work too.
+        checked_newest.add(newest)
         try:
             fresh = _read_fix_first(top, state, pinned, newest, say)
         except (P.Refuse, OSError) as e:
@@ -1020,11 +1079,17 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
         state.pop("fallback", None)         # tip_check_discards_a_fallback_without_held_reds
     elif fb and fb.get("target") and pointer != tip:
         # tip_check_moves_the_pointer_to_the_commit_before_a_break: a target that waited runs first
+        fb_fix = {}
         try:
-            if _fallback(top, root, state, reading, deadline, known, say, first_in_run=True, rec=rec):
+            if _fallback(top, root, state, reading, deadline, known, say, first_in_run=True, rec=rec, fetch=fetch,
+                         checked=checked_newest, fix_out=fb_fix):
                 pointer = VP.sha(root)
         except (P.Refuse, OSError) as e:
             reading.setdefault("fallback", {})["why"] = "the target could not be checked out: %s" % e
+        if fb_fix.get("newest"):
+            tip = fb_fix["newest"]
+            reading["tip"] = tip
+            fresh = set(fb_fix["fixed"])
     if pointer == tip:
         state.update(tip=tip, base=tip, finished=True, done=[], green_at=[], deadline_cut=[])
         return
@@ -1241,12 +1306,28 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
     # tip_check_moves_the_pointer_to_the_commit_before_a_break: the search and the target take the tip lane's tree
     # after the pass has given it back
     if new_rows and len(new_rows) == len(held):
-        try:
-            if _plan_fallback(top, root, state, reading, base, tip, new_rows, suspects, say, found=breaks):
-                # _append_record wrote this pass's timings: the fallback needs a fresh observation.
-                _fallback(top, root, state, reading, deadline, known, say, first_in_run=False)
-        except (P.Refuse, OSError) as e:
-            reading.setdefault("fallback", {})["why"] = "the break could not be searched: %s" % e
+        newest, fixed = _fix_landed_for_fallback(top, state, reading, held, tip, fetch, say, checked=checked_newest)
+        if newest:
+            state.pop("fallback", None)
+            _clear_fixed_reds(top, state, newest, fixed, say)
+        else:
+            try:
+                if _plan_fallback(top, root, state, reading, base, tip, new_rows, suspects, say, found=breaks):
+                    if (state.get("fallback") or {}).get("probes", 0) > 0:
+                        newest, fixed = _fix_landed_for_fallback(top, state, reading, held, tip, fetch, say,
+                                                                 checked=checked_newest)
+                        if newest:
+                            state.pop("fallback", None)
+                            _clear_fixed_reds(top, state, newest, fixed, say)
+                            return
+                    # _append_record wrote this pass's timings: the fallback needs a fresh observation.
+                    fb_fix = {}
+                    _fallback(top, root, state, reading, deadline, known, say, first_in_run=False, fetch=fetch,
+                              checked=checked_newest, fix_out=fb_fix)
+                    if fb_fix.get("newest"):
+                        _clear_fixed_reds(top, state, fb_fix["newest"], fb_fix["fixed"], say)
+            except (P.Refuse, OSError) as e:
+                reading.setdefault("fallback", {})["why"] = "the break could not be searched: %s" % e
 
 
 def main(argv=None):

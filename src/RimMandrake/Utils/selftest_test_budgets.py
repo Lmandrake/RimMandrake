@@ -3568,6 +3568,213 @@ def t_tip_check_rescues_a_held_pointer_at_once():
         ok("run_selftests.py --only %s`" % test in TC.rescue_brief(test, "0" * 40, top), "a check with no arguments runs as a selftest")
 
 
+def t_tip_check_refetches_fix_before_fallback():
+    """analysis.md §5 Cause 2: re-fetch origin/main and run _read_fix_first before entering _plan_fallback/_fallback
+    and before stepping _fallback back to an older target, so fixes that landed during the pass or an earlier fallback
+    target end the fallback without wasting minutes verifying dead historical commits."""
+    # Case 1: fix lands on origin/main during the pass (before _plan_fallback / _fallback enters).
+    fresh_root()
+    clone = _checks_fixture(["a", "b"])
+    write(os.path.join(clone, "check_a.py"),
+          "import sys\n" + CHECK_BODY.replace("v == 'bad'", "v.startswith('bad')") + "\n")
+    git(clone, "commit", "-qam", "check_a prefix"), git(clone, "push", "-q", "origin", "main")
+    base = git(clone, "rev-parse", "HEAD")
+    VP.write(base, ROOT)
+    target = land_b(clone, "b2", "green target before the break")
+    land(clone, "bad", "the break of check_a")
+    broken_tip = land(clone, "bad_and_conflict", "unrelated overlapping edit so single-commit eject conflicts")
+    peer = clone + "-peer-fb1"
+    subprocess.run(["git", "clone", "-q", os.path.join(os.path.dirname(clone), "origin.git"), peer], check=True,
+                   capture_output=True)
+    git(peer, "config", "user.email", "p@p"), git(peer, "config", "user.name", "p")
+
+    fix_sha = []
+    checked_targets = []
+    real_run = TC._run
+    real_settle = TC._settle_new_reds
+
+    def run_spy(tree, checks, *args, **kwargs):
+        if git(tree, "rev-parse", "HEAD") == target:
+            checked_targets.append(target)
+        return real_run(tree, checks, *args, **kwargs)
+
+    def settle_then_peer_fixes(*args, **kwargs):
+        res = real_settle(*args, **kwargs)
+        if not fix_sha:
+            fix_sha.append(land_files(peer, {"a.txt": "good"}, "fix lands while pass settles"))
+        return res
+
+    rescues = []
+    with mock.patch.object(TC, "_run", side_effect=run_spy), \
+            mock.patch.object(TC, "_settle_new_reds", side_effect=settle_then_peer_fixes):
+        r1, out1 = run_tip(clone, [], [], eject_hooks=eject_hooks({}),
+                           rescue_fn=lambda *a, **k: rescues.append(a))
+    ok(not checked_targets, "fix landed before fallback: old target %s must not be verified: %s %s"
+       % (target[:12], r1.get("fallback"), out1[-500:]))
+    ok(r1.get("fix_read_first") == ["check_a.py"] and r1.get("newest") == fix_sha[0],
+       "re-fetch + _read_fix_first spotted the landed fix before fallback: %s" % r1)
+    st1 = json.load(open(os.path.join(ROOT, "tip-check", "state.json")))
+    ok("fallback" not in st1 and not st1.get("new_reds") and not st1.get("alarmed") and not rescues,
+       "no dead fallback, stale red, alarm or rescue left when all held reds are fixed: %s %s" % (st1, rescues))
+    r1_next, _ = run_tip(clone, [], [], eject_hooks=eject_hooks({}))
+    ok(r1_next["moved"] and VP.sha(ROOT) == fix_sha[0],
+       "next pass advances pointer straight to landed fix: %s" % r1_next)
+
+    # Case 2: stepping _fallback back after hitting an older red re-fetches and aborts when fix landed meanwhile.
+    fresh_root()
+    clone = _checks_fixture(["a", "b", "c"])
+    write(os.path.join(clone, "check_a.py"),
+          "import sys\n" + CHECK_BODY.replace("v == 'bad'", "v.startswith('bad')") + "\n")
+    git(clone, "commit", "-qam", "check_a prefix"), git(clone, "push", "-q", "origin", "main")
+    base = git(clone, "rev-parse", "HEAD")
+    VP.write(base, ROOT)
+    t_old = land_files(clone, {"c.txt": "c2"}, "earliest green prefix")
+    land_files(clone, {"b.txt": "bad"}, "older break of check_b")
+    t_mid = land_files(clone, {"c.txt": "c3"}, "mid target where check_b is still red")
+    land_files(clone, {"a.txt": "bad", "b.txt": "good"}, "check_b fixed, check_a broken")
+    broken_tip = land_files(clone, {"a.txt": "bad_conflict"}, "overlapping edit on a")
+    peer2 = clone + "-peer-fb2"
+    subprocess.run(["git", "clone", "-q", os.path.join(os.path.dirname(clone), "origin.git"), peer2], check=True,
+                   capture_output=True)
+    git(peer2, "config", "user.email", "p@p"), git(peer2, "config", "user.name", "p")
+
+    state_path = os.path.join(ROOT, "tip-check", "state.json")
+    write(state_path, json.dumps({
+        "base": base, "tip": broken_tip, "finished": True,
+        "new_reds": {"check_a.py": "red"}, "reds_on_main": {},
+        "fallback": {"base": base, "tip": broken_tip, "key": [base, ["check_a.py"]],
+                     "reds": ["check_a.py"], "breaks": {"check_a.py": broken_tip},
+                     "target": t_mid, "done": [], "greens": []}}))
+
+    fix2 = []
+    visited_old = []
+
+    def run_step_spy(tree, checks, *args, **kwargs):
+        rev = git(tree, "rev-parse", "HEAD")
+        if rev == t_old:
+            visited_old.append(rev)
+        res = real_run(tree, checks, *args, **kwargs)
+        if rev == t_mid and not fix2:
+            fix2.append(land_files(peer2, {"a.txt": "good"}, "fix lands while fallback checks t_mid"))
+        return res
+
+    with mock.patch.object(TC, "_run", side_effect=run_step_spy):
+        r2, out2 = run_tip(clone, [])
+    ok(not visited_old, "step-back inside _fallback must re-fetch and not verify %s after fix landed: %s %s"
+       % (t_old[:12], r2.get("fallback"), out2[-500:]))
+    ok(r2.get("fix_read_first") == ["check_a.py"] and r2["moved"] and VP.sha(ROOT) == fix2[0],
+       "step-back spotted landed fix and moved pointer to newest tip in the same run: %s" % r2)
+    st2 = json.load(open(state_path))
+    ok("fallback" not in st2, "obsolete fallback cleared after step-back fix check: %s" % st2.get("fallback"))
+
+    # Case 3: partial fix at newest_1, then newest_2 fixes the second red while regressing the first:
+    # cross-tip fix_read_first must NOT falsely mark the regressed first check green on newest_2, and an
+    # unchanged newest_1 must not re-run _read_fix_first twice in the same run.
+    fresh_root()
+    clone = _checks_fixture(["a", "b", "c"])
+    base = git(clone, "rev-parse", "HEAD")
+    VP.write(base, ROOT)
+    land_files(clone, {"c.txt": "c2"}, "older green prefix")
+    land_files(clone, {"c.txt": "bad"}, "older break of check_c")
+    t_mid3 = land_files(clone, {"c.txt": "bad", "b.txt": "good"}, "mid target where check_c is red")
+    broken3 = land_files(clone, {"a.txt": "bad", "b.txt": "bad", "c.txt": "good"}, "both a and b broken, c fixed")
+    peer3 = clone + "-peer-fb3"
+    subprocess.run(["git", "clone", "-q", os.path.join(os.path.dirname(clone), "origin.git"), peer3], check=True,
+                   capture_output=True)
+    git(peer3, "config", "user.email", "p@p"), git(peer3, "config", "user.name", "p")
+    newest1 = land_files(peer3, {"a.txt": "good"}, "partial fix: fixes a only; b stays bad")
+    state_path = os.path.join(ROOT, "tip-check", "state.json")
+    write(state_path, json.dumps({
+        "base": base, "tip": broken3, "finished": True,
+        "new_reds": {"check_a.py": "red", "check_b.py": "red"}, "reds_on_main": {},
+        "fallback": {"base": base, "tip": broken3, "key": [base, ["check_a.py", "check_b.py"]],
+                     "reds": ["check_b.py"], "breaks": {"check_b.py": broken3},
+                     "target": t_mid3, "done": [], "greens": []}}))
+    newest2 = []
+    read_fix_calls = []
+    real_read_fix = TC._read_fix_first
+
+    def read_fix_spy(top, st, t_old_, t_new_, say):
+        read_fix_calls.append(t_new_)
+        return real_read_fix(top, st, t_old_, t_new_, say)
+
+    def run_partial_spy(tree, checks, *args, **kwargs):
+        rev = git(tree, "rev-parse", "HEAD")
+        res = real_run(tree, checks, *args, **kwargs)
+        if rev == t_mid3 and not newest2:
+            newest2.append(land_files(peer3, {"a.txt": "bad", "b.txt": "good"}, "fixes b while regressing a"))
+        return res
+
+    with mock.patch.object(TC, "_run", side_effect=run_partial_spy), \
+            mock.patch.object(TC, "_read_fix_first", side_effect=read_fix_spy):
+        r3, out3 = run_tip(clone, [])
+    ok(not r3["moved"] and VP.sha(ROOT) != newest2[0] and "check_a.py" in (r3.get("new_reds") or []),
+       "regressed check_a must NOT be carried as green onto newest2: %s %s" % (r3, out3[-500:]))
+    ok(read_fix_calls.count(newest1) == 1,
+       "unchanged newest1 must not be checked twice by _read_fix_first: %s" % read_fix_calls)
+
+    # Case 4: fix lands during _plan_fallback binary search (probes > 0) -> post-plan re-fetch skips _fallback.
+    fresh_root()
+    clone = _checks_fixture(["a", "b"])
+    base = git(clone, "rev-parse", "HEAD")
+    VP.write(base, ROOT)
+    t4 = land_b(clone, "b2", "green commit before break")
+    land(clone, "bad", "break check_a")
+    peer4 = clone + "-peer-fb4"
+    subprocess.run(["git", "clone", "-q", os.path.join(os.path.dirname(clone), "origin.git"), peer4], check=True,
+                   capture_output=True)
+    git(peer4, "config", "user.email", "p@p"), git(peer4, "config", "user.name", "p")
+    fix4 = []
+    visited_t4 = []
+    real_find = TC._find_break
+
+    def find_then_fix(*args, **kwargs):
+        res = real_find(*args, **kwargs)
+        if not fix4:
+            fix4.append(land_files(peer4, {"a.txt": "good"}, "fix lands during _plan_fallback binary search"))
+        return res
+
+    def run_t4_spy(tree, checks, *args, **kwargs):
+        if git(tree, "rev-parse", "HEAD") == t4:
+            visited_t4.append(t4)
+        return real_run(tree, checks, *args, **kwargs)
+
+    with mock.patch.object(TC, "_find_break", side_effect=find_then_fix), \
+            mock.patch.object(TC, "_run", side_effect=run_t4_spy):
+        r4, out4 = run_tip(clone, [])
+    ok(not visited_t4 and r4.get("fix_read_first") == ["check_a.py"] and r4.get("newest") == fix4[0],
+       "post-_plan_fallback re-fetch must skip verifying %s after fix landed: %s %s" % (t4[:12], r4, out4[-500:]))
+
+
+def t_tip_check_ejects_colanded_multi_commit_publish():
+    """analysis.md §5 Cause 1: a breaking commit followed by a co-landed commit from the same multi-commit publish
+    editing the same lines is ejected as one unit on origin/main, keeping later unrelated commits intact."""
+    fresh_root()
+    clone = _checks_fixture(["a", "b"])
+    write(os.path.join(clone, "check_a.py"),
+          "import sys\n" + CHECK_BODY.replace("v == 'bad'", "v.startswith('bad')") + "\n")
+    git(clone, "commit", "-qam", "check_a prefix"), git(clone, "push", "-q", "origin", "main")
+    VP.write(git(clone, "rev-parse", "HEAD"), ROOT)
+    unit = "Made-in-unit: rm-detached-bench-coland-1797039866"
+    c1 = land_files(clone, {"a.txt": "bad_1"}, "RIMMANDRAKE_COLAND_ITEM: part 1\n\n" + unit)
+    c2 = land_files(clone, {"a.txt": "bad_2"}, "RIMMANDRAKE_COLAND_ITEM: part 2\n\n" + unit)
+    land_b(clone, "b2", "unrelated green commit after the multi-commit publish")
+    seen, alarms = {}, []
+    r1, out1 = run_tip(clone, alarms, [], eject_hooks=eject_hooks(seen, item="RIMMANDRAKE_COLAND_ITEM"))
+    up = origin_tip(clone)
+    rec = (r1.get("ejected") or {}).get("check_a.py") or {}
+    ok(rec.get("commit") == c1 and rec.get("revert") == up and not alarms,
+       "co-landed breaking publish ejected as one unit with no alarm: %s %s %s"
+       % (r1.get("not_ejected"), alarms, out1[-600:]))
+    ok(git(clone, "show", "%s:a.txt" % up) == "good" and git(clone, "show", "%s:b.txt" % up) == "b2",
+       "reverted both co-landed commits while keeping unrelated b2")
+    body = git(clone, "log", "-1", "--format=%B", up)
+    ok(c2[:12] in body and body.splitlines().count("%s: %s" % (TE.TRAILER, c1)) == 1,
+       "revert message names co-landed follow-up and keeps single trailer: %s" % body)
+    r2, _ = run_tip(clone, alarms, [], eject_hooks=eject_hooks(seen, item="RIMMANDRAKE_COLAND_ITEM"))
+    ok(r2["moved"] and VP.sha(ROOT) == up, "next pass moves the pointer to the ejected tip")
+
+
 def main():
     tests = [t_door_fits_its_budget, t_door_fits_the_shortest_first, t_door_runs_the_checks_near_the_change_first, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
              t_door_runs_a_class_guard_first, t_door_never_defers_a_cheap_class_guard, t_door_cuts_a_check_at_the_budget, t_door_never_defers_an_edited_check, t_a_red_at_the_door_still_refuses,
@@ -3595,7 +3802,9 @@ def main():
              t_runner_sync_reports_overlay_write_failure, t_record_skips_malformed_tip_line, t_pointer_pull_copies_the_project_pointer,
                  t_one_setting_restores_today,
                  t_record_counts_catches_not_noise,
-                 t_tip_check_rescues_a_held_pointer_at_once]
+                 t_tip_check_rescues_a_held_pointer_at_once,
+                 t_tip_check_refetches_fix_before_fallback,
+                 t_tip_check_ejects_colanded_multi_commit_publish]
     names = set(sys.argv[1:])           # optional: run only the named tests (a mutation pass names one)
     unknown = sorted(names - {t.__name__ for t in tests})
     if unknown:                         # a misspelt or absent case would otherwise run nothing and read OK

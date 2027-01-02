@@ -206,6 +206,97 @@ def cases():
             shutil.rmtree(d)
     from publish_job import _positional_paths
     assert _positional_paths(['--restore-ejected', 'a' * 40, '-m', 'repair', 'owned.py']) == ['owned.py']
+    # Co-landed multi-commit ejection: record verification and restoration include all ejected paths.
+    d, a, b = S.world()
+    try:
+        S.write(a, CHECK, GATE)
+        S.write(a, P.TREE_CHECKS, json.dumps({'checks': [{'test': CHECK, 'args': [3]}]}))
+        S.sh(a, 'add', CHECK, P.TREE_CHECKS)
+        S.sh(a, 'commit', '-qm', 'check')
+        S.sh(a, 'push', '-q', 'origin', 'HEAD:main')
+        unit = 'Made-in-unit: rm-detached-coland-repair-1'
+        S.write(a, 'feature.py', 'broken_v1\n')
+        S.sh(a, 'add', 'feature.py')
+        S.sh(a, 'commit', '-qm', 'part 1\n\n' + unit)
+        c1 = S.sh(a, 'rev-parse', 'HEAD')
+        S.write(a, 'feature.py', 'broken_v2\n')
+        S.write(a, 'helper.py', 'from_c2 = 1\n')
+        S.sh(a, 'add', 'feature.py', 'helper.py')
+        S.sh(a, 'commit', '-qm', 'part 2\n\n' + unit)
+        c2 = S.sh(a, 'rev-parse', 'HEAD')
+        S.sh(a, 'push', '-q', 'origin', 'HEAD:main')
+        S.sh(b, 'fetch', '-q')
+        revert, why = E.build(b, c1, c2, E.message(b, c1, CHECK, 'red', None))
+        assert not why, why
+        S.sh(b, 'push', '-q', 'origin', revert + ':main')
+        E.record(P.RM_ROOT, {'commit': c1, 'revert': revert, 'tip': c2,
+                             'patch_id': E.patch_id(a, c1), 'check': CHECK, 'checks': [CHECK]})
+        S.sh(a, 'fetch', '-q')
+        S.write(a, 'feature.py', 'fixed\n')
+        S.sh(a, 'add', 'feature.py')
+        S.sh(a, 'commit', '-qm', 'repair co-landed feature')
+        with patch.object(P, '_RESTORE_EJECTED', revert, create=True):
+            up = S.sh(a, 'rev-parse', 'origin/main')
+            tip, _ = P.replay(a, up, S.sh(a, 'rev-parse', 'HEAD'), say=lambda _: None)
+            assert S.sh(a, 'show', tip + ':feature.py') == 'fixed'
+            assert S.sh(a, 'show', tip + ':helper.py') == 'from_c2 = 1'
+            P.validate_ejected_repair(a, tip, up)
+        # Post-ejection upstream edit to a c2-only path (helper.py) must be refused by record().
+        S.sh(b, 'reset', '--hard', revert)
+        commit(b, 'helper.py', 'upstream_decision = 2\n')
+        S.sh(b, 'push', '-q', 'origin', 'HEAD:main')
+        S.sh(a, 'fetch', '-q')
+        with patch.object(P, '_RESTORE_EJECTED', revert, create=True):
+            up_changed = S.sh(a, 'rev-parse', 'origin/main')
+            refuse(lambda: P.replay(a, up_changed, S.sh(a, 'rev-parse', 'HEAD'), say=lambda _: None))
+        count += 2
+    finally:
+        shutil.rmtree(d)
+    # Co-landed [c1, c2] revert built at tip=c2, then replayed onto c3 (same unit, unrelated path) during land().
+    d, a, b = S.world()
+    try:
+        S.write(a, CHECK, GATE)
+        S.write(a, P.TREE_CHECKS, json.dumps({'checks': [{'test': CHECK, 'args': [3]}]}))
+        S.sh(a, 'add', CHECK, P.TREE_CHECKS)
+        S.sh(a, 'commit', '-qm', 'check')
+        S.sh(a, 'push', '-q', 'origin', 'HEAD:main')
+        unit = 'Made-in-unit: rm-detached-coland-replay-1'
+        S.write(a, 'feature.py', 'broken_v1\n')
+        S.sh(a, 'add', 'feature.py')
+        S.sh(a, 'commit', '-qm', 'part 1\n\n' + unit)
+        c1 = S.sh(a, 'rev-parse', 'HEAD')
+        S.write(a, 'feature.py', 'broken_v2\n')
+        S.write(a, 'helper.py', 'from_c2 = 1\n')
+        S.sh(a, 'add', 'feature.py', 'helper.py')
+        S.sh(a, 'commit', '-qm', 'part 2\n\n' + unit)
+        c2 = S.sh(a, 'rev-parse', 'HEAD')
+        S.sh(a, 'push', '-q', 'origin', 'HEAD:main')
+        S.sh(b, 'fetch', '-q')
+        base_rev, why = E.build(b, c1, c2, E.message(b, c1, CHECK, 'red', None))
+        assert not why, why
+        # Meanwhile a 3rd commit from the same unit lands on origin/main before TE.land replays base_rev.
+        S.write(a, 'unrelated.py', 'from_c3 = 1\n')
+        S.sh(a, 'add', 'unrelated.py')
+        S.sh(a, 'commit', '-qm', 'part 3\n\n' + unit)
+        S.sh(a, 'push', '-q', 'origin', 'HEAD:main')
+        landed, lwhy = E.land(b, base_rev, c2, say=lambda _: None)
+        assert not lwhy, lwhy
+        E.record(P.RM_ROOT, {'commit': c1, 'revert': landed, 'tip': c2,
+                             'patch_id': E.patch_id(a, c1), 'check': CHECK, 'checks': [CHECK]})
+        S.sh(a, 'fetch', '-q')
+        S.write(a, 'feature.py', 'fixed\n')
+        S.sh(a, 'add', 'feature.py')
+        S.sh(a, 'commit', '-qm', 'repair replayed co-landed ejection')
+        with patch.object(P, '_RESTORE_EJECTED', landed, create=True):
+            up = S.sh(a, 'rev-parse', 'origin/main')
+            tip, _ = P.replay(a, up, S.sh(a, 'rev-parse', 'HEAD'), say=lambda _: None)
+            assert S.sh(a, 'show', tip + ':feature.py') == 'fixed'
+            assert S.sh(a, 'show', tip + ':helper.py') == 'from_c2 = 1'
+            assert S.sh(a, 'show', tip + ':unrelated.py') == 'from_c3 = 1'
+            P.validate_ejected_repair(a, tip, up)
+        count += 1
+    finally:
+        shutil.rmtree(d)
     return count + controls() + 1
 
 
