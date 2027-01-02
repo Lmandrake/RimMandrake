@@ -118,8 +118,9 @@ def twins(folders):
 
     It runs in the system's Python: HanSolo's def readers need lxml, and the Python that rm-idle-play.service runs has none."""
     harness = os.path.join(B.HANSOLO, "harness")
+    # budget: danger=a read hung on a dead mount holds the lane's game for good; longest=0.7 s (84 mods, Archmagi 2027-01-01)
     p = subprocess.run(["/usr/bin/python3", "-c", TWINS, harness, os.path.join(harness, "run_tools")], input=json.dumps(folders),
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, timeout=600)
     if p.returncode:
         raise RuntimeError("def_twins.py could not look: " + p.stderr.strip()[-600:])
     return json.loads(p.stdout.splitlines()[-1])
