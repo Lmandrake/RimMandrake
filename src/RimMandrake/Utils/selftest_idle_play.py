@@ -296,13 +296,16 @@ def t_the_twins_are_found_by_a_python_with_no_lxml(self):
 def t_harmony_overloads_have_separate_owners(self):
     class Bridge:
         def sc(self, *_args):
-            return {"result": "(2 total)"}
+            return {"result": "(3 total)"}
 
         def call(self, *_args, **_kwargs):
             return {"methods": [
                 {"declaringType": "Verse.Pawn", "method": "Foo", "prefixes": [
                     {"patchAssembly": assembly, "patchMethod": assembly + ".Prefix", "priority": 400}]}
-                for assembly in ("AsmA", "AsmB")]}
+                for assembly in ("AsmA", "AsmB")] + [
+                {"declaringType": "Verse.Pawn", "method": "Bar", "prefixes": [
+                    {"patchAssembly": assembly, "patchMethod": assembly + ".BarPrefix", "priority": 400}
+                    for assembly in ("AsmA", "AsmB")]}]}
 
     recorded = F.patches(Bridge(), ["Pawn"])
     with tempfile.TemporaryDirectory() as d:
@@ -311,8 +314,8 @@ def t_harmony_overloads_have_separate_owners(self):
         folders = {n: os.path.join(d, n) for n in "AB"}
         with unittest.mock.patch.object(O, "twins", return_value=[]):
             found, _ = O.look(folders, folders, {"A": "A", "B": "B"}, recorded["methods"])
-    self.assertEqual(recorded["read"], 2)
-    self.assertEqual(found, [])
+    self.assertEqual(recorded["read"], 3)
+    self.assertEqual([(r["what"], sorted(r["by"])) for r in found], [("Pawn.Bar", ["A", "B"])])
 
 
 def t_the_log_file_gives_every_message(self):
