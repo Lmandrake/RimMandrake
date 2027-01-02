@@ -401,6 +401,7 @@
     <description>Strips of nerf meat dried in hot sand. The trail food of half the Outer Rim: light, tough, salty and slow to spoil.</description>
     <graphicData>
       <texPath>Things/Item/Resource/Kibble</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
       <color>(170,120,90)</color>
     </graphicData>
     <statBases>

@@ -1,0 +1,3 @@
+A HanSolo build that stands beside Baroque Biomes (mandrake.rm.biomes) loses, without a line in the log, each part that waits for one biome mod: MayRequire="mandrake.rm.cauldron" is never true there, because the joined mod holds the biome. deploy_custom_mods.py rewrites these guards in the deployed copy of the mods of src, but a HanSolo build is copied as it is. Write MayRequireAnyOf="mandrake.rm.<biome>,mandrake.rm.biomes", and put a name that only a newer biome build has in by a patch that first looks for the def. Measured on Watchers 0.1.13: 29 such guards, five kinds with no ground named, and a kind with no ground named may stand anywhere (tools/grounds_check.py of the run Watchers-20261223T192016Z).
+item: NONE
+home: skills/rimworld-deploy/SKILL.md
