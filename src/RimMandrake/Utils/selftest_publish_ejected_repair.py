@@ -25,9 +25,9 @@ sys.exit(0 if ok else 1)
 '''
 
 
-def fixture(twin=False):
+def fixture(twin=False, check_code=GATE):
     d, a, b = S.world()
-    S.write(a, CHECK, GATE)
+    S.write(a, CHECK, check_code)
     S.write(a, P.TREE_CHECKS, json.dumps({'checks': [{'test': CHECK, 'args': [3]}]}))
     S.sh(a, 'add', CHECK, P.TREE_CHECKS)
     S.sh(a, 'commit', '-qm', 'check')
@@ -68,10 +68,11 @@ def commit(a, path, text):
 
 def controls():
     count = 0
-    for fault in ('no-record', 'human-tree', 'foreign', 'no-repair', 'still-red', 'changed-check',
+    for fault in ('no-record', 'human-tree', 'foreign', 'no-repair', 'unrelated-only-repair', 'still-red', 'changed-check',
                   'unregistered-check', 'changed-check-args', 'overlap', 'unrelated-peer', 'marker-replay', 'land',
                   'prepared-red', 'diff-error', 'human-later-revert', 'foreign-common-base'):
-        d, a, b, original, revert = fixture()
+        check_code = 'import sys; sys.exit(0)\n' if fault in ('no-repair', 'unrelated-only-repair') else GATE
+        d, a, b, original, revert = fixture(check_code=check_code)
         try:
             if fault == 'no-record':
                 with patch.object(P, 'RM_ROOT', d), patch.object(P, '_RESTORE_EJECTED', revert):
@@ -112,7 +113,9 @@ def controls():
                     refuse(lambda: P.replay(a, revert, head, say=lambda _: None))
                 count += 1
                 continue
-            if fault != 'no-repair':
+            if fault == 'unrelated-only-repair':
+                commit(a, 'evidence.txt', 'unrelated only\n')
+            elif fault != 'no-repair':
                 commit(a, 'feature.py', 'wrong\n' if fault == 'still-red' else 'fixed\n')
             if fault == 'changed-check':
                 commit(a, CHECK, 'raise SystemExit(0)\n')
@@ -241,9 +244,12 @@ def cases():
             assert S.sh(a, 'show', tip + ':feature.py') == 'fixed'
             assert S.sh(a, 'show', tip + ':helper.py') == 'from_c2 = 1'
             P.validate_ejected_repair(a, tip, up)
-        # Post-ejection upstream edit to a c2-only path (helper.py) must be refused by record().
+        # Post-ejection upstream edit-and-removal of a c2-only path (helper.py) leaves the same final tree as
+        # revert (no apply conflict), so refusal proves record() checks all co-landed paths.
         S.sh(b, 'reset', '--hard', revert)
         commit(b, 'helper.py', 'upstream_decision = 2\n')
+        S.sh(b, 'rm', '-q', 'helper.py')
+        S.sh(b, 'commit', '-qm', 'human removes helper.py')
         S.sh(b, 'push', '-q', 'origin', 'HEAD:main')
         S.sh(a, 'fetch', '-q')
         with patch.object(P, '_RESTORE_EJECTED', revert, create=True):

@@ -103,13 +103,14 @@ class BuildColandedTest(unittest.TestCase):
             self.assertIn("does not apply cleanly", why or "")
 
     def test_prose_run_python_does_not_group(self):
-        with tempfile.TemporaryDirectory(prefix="tip_eject_proserun_") as d:
-            self._repo(d)
-            c1 = self._commit(d, {"a.txt": "bad_v1\n"}, "first edit\n\nRun: python3 selftest_a.py")
-            c2 = self._commit(d, {"a.txt": "bad_v2\n"}, "second unrelated edit\n\nRun: python3 selftest_b.py")
-            rev, why = TE.build(d, c1, c2, TE.message(d, c1, "check_a.py", "FAIL", None))
-            self.assertIsNone(rev)
-            self.assertIn("does not apply cleanly", why or "")
+        for cmd2 in ("Run: python3 selftest_b.py", "Run: python3 selftest_a.py"):
+            with tempfile.TemporaryDirectory(prefix="tip_eject_proserun_") as d:
+                self._repo(d)
+                c1 = self._commit(d, {"a.txt": "bad_v1\n"}, "first edit\n\nRun: python3 selftest_a.py")
+                c2 = self._commit(d, {"a.txt": "bad_v2\n"}, "second unrelated edit\n\n" + cmd2)
+                rev, why = TE.build(d, c1, c2, TE.message(d, c1, "check_a.py", "FAIL", None))
+                self.assertIsNone(rev)
+                self.assertIn("does not apply cleanly", why or "")
 
     def test_asymmetric_explicit_trailer_does_not_group(self):
         with tempfile.TemporaryDirectory(prefix="tip_eject_asym_") as d:
@@ -121,9 +122,17 @@ class BuildColandedTest(unittest.TestCase):
             self.assertIn("does not apply cleanly", why or "")
 
     def test_separate_publish_outside_time_window_does_not_group(self):
+        sess = "Made-in-session: 11111111-2222-3333-4444-555555555555"
+        with tempfile.TemporaryDirectory(prefix="tip_eject_window_in_") as d:
+            self._repo(d)
+            c1 = self._commit(d, {"a.txt": "bad_v1\n"}, "part 1\n\n" + sess, epoch=1798800000)
+            c2 = self._commit(d, {"a.txt": "bad_v2\n"}, "part 2\n\n" + sess,
+                              epoch=1798800000 + TE.COLANDED_WINDOW_S)
+            rev, why = TE.build(d, c1, c2, TE.message(d, c1, "check_a.py", "FAIL", None))
+            self.assertIsNone(why, why)
+            self.assertEqual(_git(d, "show", f"{rev}:a.txt"), "good")
         with tempfile.TemporaryDirectory(prefix="tip_eject_window_") as d:
             self._repo(d)
-            sess = "Made-in-session: 11111111-2222-3333-4444-555555555555"
             c1 = self._commit(d, {"a.txt": "bad_v1\n"}, "part 1\n\n" + sess, epoch=1798800000)
             c2 = self._commit(d, {"a.txt": "bad_v2\n"}, "later separate publish\n\n" + sess,
                               epoch=1798800000 + TE.COLANDED_WINDOW_S + 60)
