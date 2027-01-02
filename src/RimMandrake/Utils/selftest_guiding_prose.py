@@ -381,6 +381,7 @@ def t_a_publish_with_faults_still_lands():
 def launch_main(brief, rc=0, boom=None, stand_in=False, principal=False, extra=()):
     """principal: the launch comes from the Conductor window (seat BENCH, no RM_ROLE_UNIT). extra: more launch args."""
     import detached_helper as DH
+    DH.CLAUDE_LIMIT_READER = lambda: (None, [], 0.0)     # the live limit of Claude runs is no fixture
     old, oldc, own = DH.launch, G.check_brief, DH.OWN_LAUNCH
     oldreader, oldpark = DH.LOAD_READER, DH.PARK_READER
     oldenv = {k: os.environ.get(k) for k in ("RM_ROLE_UNIT", "AGENT_SEAT", "RIMFLOW_SEAT")}

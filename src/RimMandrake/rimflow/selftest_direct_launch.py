@@ -25,6 +25,7 @@ os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.md")
 sys.path.insert(0, HERE)
 import detached_helper as DH  # noqa: E402
 import model  # noqa: E402
+DH.CLAUDE_LIMIT_READER = lambda: (None, [], 0.0)     # the live limit of Claude runs is no fixture
 
 RESULTS = []
 T0 = 1_800_000_000.0

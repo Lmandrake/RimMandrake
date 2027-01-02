@@ -29,6 +29,7 @@ import control_settings as S  # noqa: E402
 import detached_helper as DH  # noqa: E402
 import host_work_switch as HWS  # noqa: E402
 import machine_closed as MC  # noqa: E402
+DH.CLAUDE_LIMIT_READER = lambda: (None, [], 0.0)     # the live limit of Claude runs is no fixture
 
 C.init(p=DB)
 ARCH, STEVE = "Archmagi", "SteveDesktop"
