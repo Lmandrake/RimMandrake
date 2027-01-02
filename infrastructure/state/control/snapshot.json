@@ -11,7 +11,7 @@
    "why": "art only again: the one design job of his order of 9:54 AM Dec 31 has started; the week reads 100% since his larger plan"
   }
  ],
- "last_act_at": 1798840969.114452,
+ "last_act_at": 1798870244.6992881,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -39,10 +39,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1480,
+ "rev": 1482,
  "schema": 1,
- "sent_at": 1798841461.4831648,
- "sent_at_utc": "2027-01-01T22:11:01Z",
+ "sent_at": 1798871076.6636355,
+ "sent_at_utc": "2027-01-02T06:24:36Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -217,6 +217,10 @@
   "coverage.row_reasks": 2,
   "coverage.runs": 4,
   "coverage.spend_tokens": 2739624,
+  "detached.claude_at_once": {
+   "n": 3,
+   "until": "2027-01-06T12:00:00-08:00"
+  },
   "host_work_switch.switches": [],
   "judge.bar_refusals": 3,
   "judge.dead_forks": 8,
