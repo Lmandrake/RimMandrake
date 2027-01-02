@@ -70,6 +70,18 @@ BODY = "<Defs><%s><defName>A</defName>%s</%s></Defs>"
 def t_a_missing_field_is_named(t):
     old, yard = game(t + "/old"), yard_of(t)
     yield "a new Droidworks beside an old Inhabited", fields(old, {"Droidworks": yard}, {"Droidworks"}), [("Droidworks", "elsewhereAway")]
+    yard_dll = mod(t + "/src_dll", "Droidworks", {
+        "Patches/CrackingYard.xml": YARD,
+        "Assemblies/Droidworks.dll": dll("SettlementManifestDef", "RimMandrake.Inhabited", "elsewhereAway"),
+    })
+    yield "a new Droidworks with a DLL referencing the missing field beside an old Inhabited", fields(
+        old, {"Droidworks": yard_dll}, {"Droidworks"}), [("Droidworks", "elsewhereAway")]
+    ext_patch = ('<Patch><Operation Class="PatchOperationAdd">'
+                 '<xpath>/Defs/ThingDef[defName="A"]/modExtensions/li[@Class="%s"]</xpath>'
+                 '<value><eyeTexPath>x</eyeTexPath></value></Operation></Patch>' % TYPE)
+    ext_mod = mod(t + "/src_ext", "ExtPatch", {"Patches/Ext.xml": ext_patch})
+    yield "a PatchOperationAdd targeting li[@Class=...] with a missing field", fields(
+        old, {"ExtPatch": ext_mod}, {"ExtPatch"}), [("ExtPatch", "eyeTexPath")]
     new = game(t + "/new", NEW)
     mod(new, "Droidworks", {"Patches/CrackingYard.xml": YARD})
     back = mod(t + "/src", "Inhabited", {"Assemblies/Inhabited.dll": OLD})
@@ -102,6 +114,17 @@ def t_what_the_game_accepts_is_clean(t):
                       "Patches/Old.xml": '<Patch><Operation Class="PatchOperationRemove"><xpath>Defs/ThingDef/comps/li[@Class=\'%s\']/crow</xpath>'
                                          '</Operation></Patch>' % TYPE})
     yield "a field that a patch takes off", fields(own), []
+    cross = game(t + "/cross", OLD)
+    mod(cross, "Cleanup", {"Patches/Old.xml": '<Patch><Operation Class="PatchOperationRemove">'
+                                              '<xpath>Defs/ThingDef/comps/li[@Class=\'%s\']/crow</xpath></Operation>'
+                                              '<Operation Class="PatchOperationRemove">'
+                                              '<xpath>Defs/%s[defName="A"]/beak</xpath></Operation></Patch>' % (TYPE, TYPE)})
+    yard_only = mod(t + "/src_only", "YardOnly", {
+        "Defs/Y.xml": '<Defs><ThingDef><comps><li Class="%s"><crow>2</crow></li></comps></ThingDef>'
+                      '<%s><defName>A</defName><beak>1</beak></%s></Defs>' % (TYPE, TYPE, TYPE),
+    })
+    yield "a field taken off by another deployed mod during a data-only deploy", fields(
+        cross, {"YardOnly": yard_only}, {"YardOnly"}), []
 
 
 def t_a_type_that_is_not_deployed_is_not_judged(t):

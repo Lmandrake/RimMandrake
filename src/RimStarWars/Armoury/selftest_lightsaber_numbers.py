@@ -12,6 +12,7 @@ import copy
 import glob
 import os
 import sys
+import tempfile
 
 from lxml import etree as E
 
@@ -32,7 +33,8 @@ def run(op, doc, misses):
     if cls == "PatchOperationSequence":
         return all(run(o, doc, misses) for o in op.findall("operations/li"))
     if cls == "PatchOperationFindMod":
-        branch = op.find("match")
+        hit = MOD in {li.text for li in op.findall("mods/li")}
+        branch = op.find("match" if hit else "nomatch")
         return branch is None or run(branch, doc, misses)
     nodes = doc.getroottree().xpath("/" + op.findtext("xpath").strip().lstrip("/"))
     if cls == "PatchOperationConditional":
@@ -53,11 +55,19 @@ def run(op, doc, misses):
     return bool(nodes)
 
 
+def _touches_doc(op, names):
+    return any(n in (x.text or "") for x in op.iter("xpath") for n in names)
+
+
 def patched(doc, files=None):
     misses = []
+    names = {d.findtext("defName") for d in doc if d.findtext("defName")} | {d.get("Name") for d in doc if d.get("Name")}
     for f in patch_files() if files is None else files:
         for op in E.parse(f).getroot().findall("Operation"):
-            if MOD in [li.text for li in op.findall("mods/li")]:
+            if op.get("Class") == "PatchOperationFindMod":
+                if MOD in {li.text for li in op.findall("mods/li")}:
+                    run(op, doc, misses)
+            elif _touches_doc(op, names):
                 run(op, doc, misses)
     # The hand positions (WHands.ClutterHandsTDef) belong to a mod that these small copies do not hold.
     return [m for m in misses if "WHands." not in m]
@@ -76,8 +86,8 @@ def wrong_numbers(doc):
             continue
         at = lists[0] if lists else None
         base = named["Force_LightsaberBase"].findall("tools")
-        tools = [] if at is not None and at.get("Inherit") == "False" else [li for t in base for li in t]
-        tools += list(at) if at is not None else []
+        tools = [] if at is not None and at.get("Inherit") == "False" else [li for t in base for li in t.findall("li")]
+        tools += at.findall("li") if at is not None else []
         got = [(li.findtext("label"), float(li.findtext("power")), float(li.findtext("armorPenetration") or -1)) for li in tools]
         if sorted(got) != sorted((k,) + v for k, v in WANT.items()):
             out[name] = got
@@ -136,6 +146,35 @@ def main(argv):
     ok = len(wrong_numbers(blind)) == len(SWORDS)
     bad += not ok
     print("%s the check sees the donor's numbers on an unpatched mod" % ("ok  " if ok else "FAIL"))
+    with tempfile.TemporaryDirectory() as td:
+        sub = os.path.join(td, "sub")
+        os.makedirs(sub)
+        rogue = os.path.join(sub, "Rogue.xml")
+        with open(rogue, "w", encoding="utf-8") as fh:
+            fh.write('<Patch><Operation Class="PatchOperationAdd"><xpath>/Defs/ThingDef[defName="Force_Lightsaber_Custom"]</xpath>'
+                     '<value>%s</value></Operation></Patch>' % tools_xml(26, ' Inherit="False"'))
+        nested = os.path.join(sub, "NestedOtherMod.xml")
+        with open(nested, "w", encoding="utf-8") as fh:
+            fh.write('<Patch><Operation Class="PatchOperationFindMod"><mods><li>%s</li></mods>'
+                     '<match Class="PatchOperationFindMod"><mods><li>Some Unloaded Mod</li></mods>'
+                     '<match Class="PatchOperationRemove"><xpath>/Defs/ThingDef[@Name="Force_LightsaberBase"]/tools</xpath></match>'
+                     '</match></Operation></Patch>' % MOD)
+        d_rogue = donor(False, SWORDS)
+        patched(d_rogue, patch_files() + [rogue])
+        ok = "Force_Lightsaber_Custom" in wrong_numbers(d_rogue)
+        bad += not ok
+        print("%s the check catches an unguarded subfolder patch overwriting a sword" % ("ok  " if ok else "FAIL"))
+        d_nested = donor(False, SWORDS)
+        misses_n = patched(d_nested, patch_files() + [nested])
+        ok = not misses_n and not wrong_numbers(d_nested)
+        bad += not ok
+        print("%s a nested FindMod for an unloaded mod does not run" % ("ok  " if ok else "FAIL"))
+    d_comment = donor(True, ())
+    patched(d_comment)
+    d_comment.find('.//ThingDef[@Name="Force_LightsaberBase"]/tools').insert(0, E.Comment("note"))
+    ok = not wrong_numbers(d_comment)
+    bad += not ok
+    print("%s a comment inside <tools> does not break the check" % ("ok  " if ok else "FAIL"))
     return 1 if bad else 0
 
 

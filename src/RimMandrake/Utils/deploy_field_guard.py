@@ -19,16 +19,17 @@ import argparse
 import glob
 import os
 import re
+import struct
 import sys
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 
 TYPE = re.compile(r"^(?:[A-Za-z_]\w*\.)+[A-Za-z_]\w*$")
-TAIL = re.compile(r"((?:[A-Za-z_]\w*\.)+[A-Za-z_]\w*)(?:\[[^\]]*\])?\s*$")
+TAIL = re.compile(r"""(?:((?:[A-Za-z_]\w*\.)+[A-Za-z_]\w*)(?:\[[^\]]*\])?|@Class=["']((?:[A-Za-z_]\w*\.)+[A-Za-z_]\w*)["']\])\s*$""")
 OURS = (b"RimMandrake.", b"RimStarWars.", b"RimUtinni.")
 SKIP_DIRS = {"Source", "Textures", "Sounds", "Languages", "AssetBundles", ".git", "__pycache__", "art_source"}
-# A patch that takes an old field off again: .../li[@Class="Type"]/field
-REMOVED = re.compile(r"""@Class=["']([\w.]+)["']\]/(\w+)\s*$""")
+# A patch that takes an old field off again: .../li[@Class="Type"]/field or .../Type[...]/field
+REMOVED = re.compile(r"""(?:@Class=["']([\w.]+)["']\]|((?:[A-Za-z_]\w*\.)+[A-Za-z_]\w*)(?:\[[^\]]*\])?)/(\w+)\s*$""")
 # Members of every patch operation and the like that the engine reads by itself.
 ENGINE = {"defName", "label", "description"}
 
@@ -41,10 +42,91 @@ def files(root, ext):
                 yield os.path.join(base, n)
 
 
+def patch_files(root):
+    """Patch XML files of one mod: <mod>/Patches and <mod>/<version or Common>/Patches."""
+    roots = [os.path.join(root, "Patches")]
+    for p in glob.glob(os.path.join(glob.escape(root), "*", "Patches")):
+        if os.path.basename(os.path.dirname(p)) not in SKIP_DIRS:
+            roots.append(p)
+    for base in roots:
+        if os.path.isdir(base):
+            yield from files(base, ".xml")
+
+
 def dll_files(root):
     """The DLLs that the game loads: <mod>/Assemblies and <mod>/<version or Common>/Assemblies."""
     for pattern in ("Assemblies/*.dll", "*/Assemblies/*.dll"):
         yield from glob.glob(os.path.join(glob.escape(root), pattern))
+
+
+def pe_typedefs(data):
+    """{(namespace, name)} from a .NET PE DLL's TypeDef table, or None when `data` is not a PE/.NET DLL."""
+    try:
+        if len(data) < 0x40 or data[:2] != b"MZ":
+            return None
+        pe = struct.unpack_from("<I", data, 0x3C)[0]
+        if pe + 24 > len(data) or data[pe:pe + 4] != b"PE\0\0":
+            return None
+        nsec = struct.unpack_from("<H", data, pe + 6)[0]
+        opt_sz = struct.unpack_from("<H", data, pe + 20)[0]
+        opt = pe + 24
+        magic = struct.unpack_from("<H", data, opt)[0]
+        dd_off = opt + (96 if magic == 0x10B else 112 if magic == 0x20B else -1)
+        if dd_off < opt:
+            return None
+        cli_rva, cli_sz = struct.unpack_from("<II", data, dd_off + 14 * 8)
+        if not cli_rva or not cli_sz:
+            return None
+        secs = [struct.unpack_from("<IIII", data, opt + opt_sz + i * 40 + 8) for i in range(nsec)]
+        def rva2off(rva):
+            return next((rptr + (rva - vrva) for vsz, vrva, rsz, rptr in secs if vrva <= rva < vrva + max(vsz, rsz)), None)
+        cli_off = rva2off(cli_rva)
+        if cli_off is None:
+            return None
+        md_off = rva2off(struct.unpack_from("<I", data, cli_off + 8)[0])
+        if md_off is None or data[md_off:md_off + 4] != b"BSJB":
+            return None
+        vlen = struct.unpack_from("<I", data, md_off + 12)[0]
+        pos = (md_off + 16 + vlen + 3) & ~3
+        nstreams = struct.unpack_from("<H", data, pos + 2)[0]
+        pos += 4
+        streams = {}
+        for _ in range(nstreams):
+            soff, ssz = struct.unpack_from("<II", data, pos)
+            end = data.index(b"\0", pos + 8)
+            streams[data[pos + 8:end].decode("ascii", "replace")] = (md_off + soff, ssz)
+            pos = (end + 4) & ~3
+        if "#~" not in streams or "#Strings" not in streams:
+            return None
+        t_off, _ = streams["#~"]
+        s_off, s_sz = streams["#Strings"]
+        heap = data[t_off + 6]
+        str_sz, guid_sz = (4 if heap & 1 else 2), (4 if heap & 2 else 2)
+        valid = struct.unpack_from("<Q", data, t_off + 8)[0]
+        pos, counts = t_off + 24, {}
+        for tid in range(64):
+            if valid & (1 << tid):
+                counts[tid] = struct.unpack_from("<I", data, pos)[0]
+                pos += 4
+        idx_sz = lambda tids, bits: 4 if max((counts.get(t, 0) for t in tids), default=0) >= (1 << (16 - bits)) else 2
+        tbl_sz = lambda tid: 4 if counts.get(tid, 0) >= 65536 else 2
+        pos += counts.get(0, 0) * (2 + str_sz + 3 * guid_sz)
+        pos += counts.get(1, 0) * (idx_sz((0, 0x1A, 0x23, 1), 2) + 2 * str_sz)
+        row = 4 + 2 * str_sz + idx_sz((2, 1, 0x1B), 2) + tbl_sz(4) + tbl_sz(6)
+        str_fmt = "<I" if str_sz == 4 else "<H"
+        out = set()
+        for _ in range(counts.get(2, 0)):
+            n_idx = struct.unpack_from(str_fmt, data, pos + 4)[0]
+            ns_idx = struct.unpack_from(str_fmt, data, pos + 4 + str_sz)[0]
+            pos += row
+            if n_idx < s_sz and ns_idx < s_sz:
+                name = data[s_off + n_idx:data.find(b"\0", s_off + n_idx)].decode("utf-8", "replace")
+                ns = data[s_off + ns_idx:data.find(b"\0", s_off + ns_idx)].decode("utf-8", "replace")
+                if ns and name:
+                    out.add((ns, name))
+        return out
+    except (struct.error, ValueError, IndexError):
+        return None
 
 
 def read(path):
@@ -77,7 +159,7 @@ class Dlls:
                 for p in found:
                     self.paths.setdefault(os.path.basename(p)[:-4], []).append(p)
         self.game = read(assembly) if assembly else b""
-        self.data, self.near, self.homes, self.known = {}, {}, {}, {}
+        self.data, self.defs, self.near, self.homes, self.known = {}, {}, {}, {}, {}
         mine = {p for r in mods.values() if ours(r) for p in dll_files(r)}
         self.mine = [n for n, ps in self.paths.items() if mine.intersection(ps)]
 
@@ -86,13 +168,23 @@ class Dlls:
             self.data[name] = [read(p) for p in self.paths[name]]
         return self.data[name]
 
+    def typedefs(self, name):
+        if name not in self.defs:
+            parsed = [pe_typedefs(d) for d in self.copies(name)]
+            self.defs[name] = set().union(*parsed) if parsed and all(p is not None for p in parsed) else None
+        return self.defs[name]
+
     def home(self, full):
-        """The DLLs in which the type stands: its short name and its namespace are both there."""
+        """The DLLs in which the type is defined (TypeDef table for PE/.NET DLLs; byte-name fallback for stubs)."""
         if full not in self.homes:
             space, name = full.rsplit(".", 1)
             a, b = name.encode() + b"\0", space.encode() + b"\0"
-            found = [n for n in self.mine if any(a in d and b in d for d in self.copies(n))]
-            # A DLL that only uses the type holds its name too; the one named as the namespace is named first in the finding.
+            found = []
+            for n in self.mine:
+                td = self.typedefs(n)
+                if (space, name) in td if td is not None else any(a in d and b in d for d in self.copies(n)):
+                    found.append(n)
+            # For non-PE stubs a DLL that only uses the type holds its name too; the one named as the namespace comes first.
             self.homes[full] = sorted(found, key=lambda n: (n != space, not space.endswith(n), n))
         return self.homes[full]
 
@@ -108,7 +200,7 @@ class Dlls:
         if key not in self.known:
             raw = field.encode()
             end, alias = raw + b"\0", bytes([min(len(raw), 127)]) + raw          # a field, or a [LoadAlias("...")]
-            self.known[key] = any(end in d or alias in d for n in self.home(full) for d in self.around(n)) or end in self.game
+            self.known[key] = any(end in d or alias in d for n in self.home(full)[:1] for d in self.around(n)) or end in self.game
         return self.known[key]
 
 
@@ -137,9 +229,10 @@ def uses(root):
             continue
         m = TAIL.search(xpath.text or "")
         if m:
+            target = m.group(1) or m.group(2)
             for c in value:
-                if isinstance(c.tag, str) and c.tag != "li":
-                    yield m.group(1), c.tag
+                if isinstance(c.tag, str) and c.tag != "li" and c.tag not in ENGINE:
+                    yield target, c.tag
 
 
 def check(mods, assembly=None, only=None):
@@ -147,13 +240,19 @@ def check(mods, assembly=None, only=None):
     dlls = Dlls(mods, assembly)
     mine = {n: r for n, r in mods.items() if ours(r)}
     if only is not None and not any(list(dll_files(mods[n])) for n in only if n in mods):
-        mine = {n: r for n, r in mine.items() if n in only}   # no DLL changes, so the XML of the other mods stands as it stood
+        use_mods = {n: r for n, r in mine.items() if n in only}   # no DLL changes, so other mods' uses stand as they stood
+    else:
+        use_mods = mine
+    other_mods = {n: r for n, r in mine.items() if n not in use_mods}
     with ThreadPoolExecutor(8) as pool:
-        listed = [(n, r, p) for (n, r), ps in zip(mine.items(), pool.map(lambda r: list(files(r, ".xml")), mine.values())) for p in ps]
+        listed = [(n, r, p, True) for (n, r), ps in zip(use_mods.items(), pool.map(lambda r: list(files(r, ".xml")), use_mods.values())) for p in ps]
+        listed += [(n, r, p, False) for (n, r), ps in zip(other_mods.items(), pool.map(lambda r: list(patch_files(r)), other_mods.values())) for p in ps]
         texts = list(pool.map(lambda x: read(x[2]), listed))
     seen, removed = {}, set()
-    for (mod, root, p), raw in zip(listed, texts):
+    for (mod, root, p, collect_uses), raw in zip(listed, texts):
         if not any(o in raw for o in OURS):
+            continue
+        if not collect_uses and b"PatchOperationRemove" not in raw:
             continue
         try:
             doc = ET.fromstring(raw)
@@ -161,10 +260,11 @@ def check(mods, assembly=None, only=None):
             continue                                          # the XML checks of the deploy say so
         for op in doc.iter():
             if op.get("Class") == "PatchOperationRemove":
-                removed.update(REMOVED.findall(op.findtext("xpath") or ""))
-        for use in set(uses(doc)):
-            if use[0].encode().startswith(OURS):
-                seen.setdefault(use, []).append((mod, os.path.relpath(p, root)))
+                removed.update((a or b, f) for a, b, f in REMOVED.findall(op.findtext("xpath") or ""))
+        if collect_uses:
+            for use in set(uses(doc)):
+                if use[0].encode().startswith(OURS):
+                    seen.setdefault(use, []).append((mod, os.path.relpath(p, root)))
     out, judged = [], 0
     for (full, field), places in sorted(seen.items()):
         home = dlls.home(full)
@@ -173,7 +273,7 @@ def check(mods, assembly=None, only=None):
         judged += 1
         if dlls.has(full, field):
             continue
-        holds_dll = {n for n in only or () if n in mods for p in dll_files(mods[n]) if os.path.basename(p)[:-4] in home}
+        holds_dll = {n for n in only or () if n in mods for p in dll_files(mods[n]) if os.path.basename(p)[:-4] in home[:1]}
         out += [(mod, rel, full, field, home) for mod, rel in sorted(places) if only is None or mod in only or holds_dll]
     return out, judged
 
