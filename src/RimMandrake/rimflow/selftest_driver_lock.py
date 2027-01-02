@@ -474,8 +474,10 @@ def darwin_cases():
             # Unreadable sysctl boot_id returns None and does not declare live holder dead.
             D.subprocess.run = fake_ps({101: lstart_a}, boot="")
             with patch.object(D, "_DARWIN_BOOT_ID", None):
+                ua, uwhy = D._alive({"identity": id_a, "heartbeat": D._now()})
                 good.append(case("darwin: unreadable sysctl boot_id returns None without false death",
-                                 D._darwin_boot_id() is None and D.process_alive(id_a) is True))
+                                 D._darwin_boot_id() is None and D.current_boot_id() is None
+                                 and D.process_alive(id_a) is True and ua, (ua, uwhy)))
             # Reboot (different bootsessionuuid) reads dead with reboot message in _alive().
             D.subprocess.run = fake_ps({101: lstart_a}, boot=boot_u2)
             with patch.object(D, "_DARWIN_BOOT_ID", None):
