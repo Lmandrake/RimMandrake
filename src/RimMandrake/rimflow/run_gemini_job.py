@@ -41,7 +41,28 @@ def read(path):
         return f.read()
 
 
-def run(job, *, canary=None):
+def _in_test():
+    val = os.environ.get("RM_UNDER_SELFTEST")
+    if val is not None and val.strip().lower() in ("", "0", "false", "no"):
+        return False
+    import test_process
+    return test_process.under_test()
+
+
+def _plan_answer(pool):
+    """-> (account_plan OK | NO | COULD_NOT_LOOK, one line) for `pool`. Under tests without RM_ACCOUNT_PLAN_DIR,
+    never reads the live machine's account plan."""
+    if _in_test() and not os.environ.get("RM_ACCOUNT_PLAN_DIR"):
+        return None, "test process: the live account plan is not read"
+    import account_plan as AP
+    try:
+        return AP.meter_answer(pool)
+    except Exception as exc:  # noqa: BLE001 - unreadable plan never blocks with a silent crash
+        return AP.COULD_NOT_LOOK, "COULD NOT LOOK: %s: %s" % (type(exc).__name__, exc)
+
+
+def run(job, *, canary=None, can_use=None):
+    import account_plan as AP
     job = os.path.abspath(job)
     iid = read(os.path.join(job, "item.txt")).strip()
     modelf = os.path.join(job, "model.txt")
@@ -51,6 +72,13 @@ def run(job, *, canary=None):
     pool = GL.pool_of(model)
     if not os.path.exists(AGY):
         raise ValueError("run_gemini_job: no agy at %s" % AGY)
+    rc_plan, plan_line = (can_use or _plan_answer)(pool)
+    if rc_plan == AP.NO:
+        state = "refused by account plan: %s" % plan_line
+        result = {"rounds": last_round(job), "state": state, "model": model, "account": pool, "ok": False}
+        Path(job, "done.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        print("ENDED", state, "-")
+        return result
     clonef = os.path.join(job, "clone.txt")
     fixed = working_directory(job)
     clone = fixed or (read(clonef).strip() if os.path.exists(clonef) else "")
@@ -72,7 +100,7 @@ def run(job, *, canary=None):
             result = {"rounds": rnd, "state": state, "model": model, "account": pool,
                       "ok": False, "canary": canary_res}
         else:
-            rnd, state = run_rounds(job, clone, model)
+            rnd, state = run_rounds(job, clone, model, can_use=can_use, checked_first=True)
             result = {"rounds": rnd, "state": state, "model": model, "account": pool, "ok": state.startswith("done")}
     finally:
         try:
@@ -105,13 +133,21 @@ def last_round(job):
     return max(numbers, default=0)
 
 
-def run_rounds(job, clone, model):
+def run_rounds(job, clone, model, *, can_use=None, checked_first=False):
+    import account_plan as AP
     prompt = read(os.path.join(job, "prompt.md")).replace("{clone}", clone).replace("{job}", job)
     progress = os.path.join(job, "progress.md")
     done = os.path.join(job, "DONE.md")
+    pool = GL.pool_of(model)
     rnd, state = last_round(job), "running"
     deadline = time.monotonic() + WHOLE_JOB_HANG_S
+    first = True
     while True:
+        if not (first and checked_first):
+            rc_plan, plan_line = (can_use or _plan_answer)(pool)
+            if rc_plan == AP.NO:
+                return rnd, "refused by account plan: %s" % plan_line
+        first = False
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             return rnd, "timed out: whole-job hang guard"

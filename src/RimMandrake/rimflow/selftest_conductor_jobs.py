@@ -50,7 +50,7 @@ def job_fixture():
         systemctl.chmod(0o755)
         with patch.dict(os.environ, {"RM_SCRATCH_ROOT": str(pool), "RM_RUNS_ROOT": str(base / "runs"),
                                      "PATH": str(bin_dir) + os.pathsep + os.environ["PATH"], "TEST_JOB_UNITS": "", "SCRATCH_REAP_SCAN": str(base),
-                                     "RM_UNDER_SELFTEST": "1"}):
+                                     "RM_UNDER_SELFTEST": "1", "RM_ACCOUNT_PLAN_DIR": ""}):
             yield job, clone, remote
 
 
@@ -379,6 +379,95 @@ def t_gemini_model_txt_admits_listed_claude_and_refuses_unknown():
                 raise AssertionError(f"model.txt admitted {bad!r}")
 
 
+def t_gemini_jobs_obey_the_account_plan():
+    import account_plan as AP
+    plan = AP.first_plan()
+    plan["accounts"]["agy"] = {"kind": "meter"}
+    plan["steps"].append({"name": "agy", "use": "agy", "leave": 90})
+    now = 1_798_348_200.0
+    below = AP.reading({"source": "MEASURED", "week_pct_left": 74.0, "week_resets_at": AP.iso(now + 6 * 86400)}, now)
+    above = AP.reading({"source": "MEASURED", "week_pct_left": 95.0, "week_resets_at": AP.iso(now + 6 * 86400)}, now)
+    dropped = AP.reading({"source": "MEASURED", "week_pct_left": 88.0, "week_resets_at": AP.iso(now + 6 * 86400)}, now)
+    blind = AP.reading(None, now)
+
+    with job_fixture() as (job, clone, _):
+        (job / "DONE.md").unlink()
+        seen = []
+
+        def fake_agy(argv, cwd, **kwargs):
+            seen.append(argv)
+            with (job / "progress.md").open("a", encoding="utf-8") as f:
+                f.write(f"round {len(seen)}\n")
+            if len(seen) >= 2:
+                (job / "DONE.md").write_text("done\n")
+            return SimpleNamespace(returncode=0)
+
+        with tempfile.TemporaryDirectory(prefix="acct-plan-") as pdir, \
+                patch.dict(os.environ, {"RM_ACCOUNT_PLAN_DIR": pdir}), \
+                patch.object(AP, "load_plan", return_value=(plan, "")), \
+                patch.object(AP, "stop_answer", return_value=None), \
+                patch.object(AP, "clock", return_value=now), \
+                patch.object(gemini, "AGY", sys.executable), \
+                patch.object(gemini.subprocess, "run", fake_agy), \
+                contextlib.redirect_stdout(io.StringIO()):
+            # Case 1: below the 90% hold line before round 1 -> refuses before making a clone or launching agy.
+            with patch.object(AP, "agy_reading", return_value=below), \
+                    patch.object(gemini.CL, "make_clone") as make_clone:
+                res = gemini.run(str(job))
+            assert not res["ok"] and res["rounds"] == 0 and not seen and make_clone.call_count == 0, (res, seen, make_clone.call_count)
+            assert "refused by account plan" in res["state"] and "74%" in res["state"] and "90%" in res["state"], res
+            assert json.loads((job / "done.json").read_text())["ok"] is False
+
+            # Case 2: above line on round 1, drops below line before round 2 -> stops after round 1.
+            (job / "cwd.txt").write_text(str(clone))
+            with patch.object(AP, "agy_reading", side_effect=[above, dropped]):
+                res2 = gemini.run(str(job))
+            assert not res2["ok"] and res2["rounds"] == 1 and len(seen) == 1, (res2, len(seen))
+            assert "refused by account plan" in res2["state"] and "88%" in res2["state"], res2
+
+            # Case 3: unreadable reading (COULD_NOT_LOOK) and exceptions in meter_answer do not block.
+            (job / "DONE.md").write_text("done\n")
+            seen.clear()
+            with patch.object(AP, "agy_reading", return_value=blind):
+                res3 = gemini.run(str(job))
+            assert res3["ok"] and len(seen) == 1, (res3, len(seen))
+            seen.clear()
+            with patch.object(AP, "meter_answer", side_effect=RuntimeError("boom")):
+                res4 = gemini.run(str(job))
+            assert res4["ok"] and len(seen) == 1, (res4, len(seen))
+
+            # Case 4: claude-* model routes its pool (GL.CLAUDE_POOL), not hardcoded "agy".
+            (job / "model.txt").write_text("claude-opus-5-5-high\n")
+            asked_pools = []
+
+            def spy_meter(pool):
+                asked_pools.append(pool)
+                return AP.NO, f"NO: {pool} held"
+
+            seen.clear()
+            with patch.object(AP, "meter_answer", side_effect=spy_meter):
+                res5 = gemini.run(str(job))
+            assert not res5["ok"] and not seen and asked_pools == [gemini.GL.CLAUDE_POOL], (res5, seen, asked_pools)
+
+        # Case 5: test isolation skips live account plan when RM_ACCOUNT_PLAN_DIR is unset; RM_UNDER_SELFTEST=0 does not.
+        (job / "model.txt").unlink()
+        (job / "DONE.md").write_text("done\n")
+        seen.clear()
+        with patch.object(AP, "meter_answer") as meter_spy, \
+                patch.object(gemini, "AGY", sys.executable), \
+                patch.object(gemini.subprocess, "run", fake_agy), \
+                contextlib.redirect_stdout(io.StringIO()):
+            res6 = gemini.run(str(job))
+        assert res6["ok"] and meter_spy.call_count == 0, (res6, meter_spy.call_count)
+        with patch.dict(os.environ, {"RM_UNDER_SELFTEST": "0", "RM_ACCOUNT_PLAN_DIR": ""}), \
+                patch.object(AP, "meter_answer", return_value=(AP.NO, "NO: held")) as meter_spy2, \
+                patch.object(gemini, "AGY", sys.executable), \
+                patch.object(gemini.subprocess, "run", fake_agy), \
+                contextlib.redirect_stdout(io.StringIO()):
+            res7 = gemini.run(str(job))
+        assert not res7["ok"] and meter_spy2.call_count == 1, (res7, meter_spy2.call_count)
+
+
 def _ended_git(cwd, *a):
     subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, check=True,
                    capture_output=True, stdin=subprocess.DEVNULL)
@@ -392,7 +481,8 @@ def main():
                  t_whole_job_clones_fetch_current_source, t_codex_entry_point_passes_the_named_sandbox,
                  t_gemini_continues_after_progress, t_a_resumed_gemini_job_preserves_earlier_rounds,
                  t_an_active_job_in_another_root_keeps_its_assigned_clone,
-                 t_gemini_model_txt_admits_listed_claude_and_refuses_unknown):
+                 t_gemini_model_txt_admits_listed_claude_and_refuses_unknown,
+                 t_gemini_jobs_obey_the_account_plan):
         test()
         print("PASS", test.__name__)
 

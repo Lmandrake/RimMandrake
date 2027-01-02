@@ -34,6 +34,9 @@ process, so the runner checks for both before saving and again before removal.
   both routed canary clones missed the published acceptance test because the local mirror was behind.
 - **whole_jobs_get_the_hang_guard.** Both provider calls receive a deadline of at least ten times
   the longest observed whole job. Gemini starts another round only within the same job deadline.
+- **gemini_jobs_obey_the_account_plan.** Before cloning and before every subsequent round, `run_gemini_job.py` asks
+  `account_plan.meter_answer` for the model's pool and stops without cloning or launching `agy` when the plan answers
+  `NO` (at or under its leave line, or stopped). An unreadable plan (`COULD_NOT_LOOK`) does not block the round.
 
 ## LIMITS
 
