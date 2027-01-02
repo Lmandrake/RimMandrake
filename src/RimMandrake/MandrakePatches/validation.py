@@ -7,16 +7,9 @@ for a full wave. `find src/RimMandrake/MandrakePatches -maxdepth 2 -type d`
 shows a real `Source/` with four subfolders (`GravshipAstronautFix/`,
 `PhytokinBarkHeadFix/`, `ResearchKitEastFix/`, `ToolBeltFix/`, each holding one
 offline Python art generator, not a runtime C# comp) plus a `Textures/` tree.
-Since CAI_FOG_SILENCE_FORCED_OFF_BY_US (2026-11-01) this mod also ships ONE
-assembly, `Assemblies/RimMandrakePatches.dll` from `Source/CaiFogOff/`: a Mod
-Settings toggle `caiFogForcedOff` (default on) and a Harmony prefix that keep
-CAI 5000's own fog of war off (owner card 2026-10-20, "Keep CAI, force its fog
-off"). MEASURED from the installed CombatAI.dll (Krkr.rule56, workshop
-3673768803, decompiled 2026-11-01): CAI's fresh-install default is
-`FogOfWar_Enabled = false` (no initializer, Scribe default false, no preset
-assigns it); only its checkbox, or a player's old config, turns it on. The
-`cai_fog_forced_off_static` chain below covers that toggle; every other
-component stays `beyond_toggle=True`.
+Since 2026-11-01 this mod also ships ONE assembly, `Assemblies/RimMandrakePatches.dll`
+(NullThingClassGuard, CutDrugPolicyGuard, LogSpamOff, MetalNonFlammable,
+WasdedPawnDrawPathFix; CAI 5000 fog-off left with `krkr.rule56` on 2027-01-02). Every component below stays `beyond_toggle=True`.
 
 FIVE MORE ABSORBED WALK DOCS, traced this pass (VALIDATION_SCRIPT_BACKFILL_1's
 own worklist derivation): `design/validation_walks/RimMandrake/
@@ -115,7 +108,7 @@ ResearchRetag's "out of this validator's floor" note:
 from modcheck import Suite, ExpectationFailed
 
 suite = Suite("MandrakePatches")
-suite.toggles = ["caiFogForcedOff"]   # Source/CaiFogOff; everything else is beyond_toggle
+suite.toggles = []
 
 
 GUARDS = ("PatchOperationFindMod", "PatchOperationConditional")
@@ -157,29 +150,6 @@ def every_fix_is_guarded_static(t):
         bad = unguarded_ops(pd)
         if bad:
             raise ExpectationFailed("%d unguarded op(s): %s" % (len(bad), bad))
-
-
-
-@suite.chain("cai_fog_forced_off_static")
-def cai_fog_forced_off_static(t):
-    """Static: the CAI fog forcer's source, About entries, DLL stamp and every CAI member it binds by name
-    (selftest_mandrakepatches.cai_fog_problems + the installed CombatAI.dll metadata). Live (needs CAI on the list,
-    not in MINIMAL): CombatAI.Finder.Settings.FogOfWar_Enabled reads False after load with the toggle on."""
-    with t.component("cai_fog_forced_off_by_default", toggle="caiFogForcedOff"):
-        import importlib.util as _ilu
-        import glob as _glob
-        import os as _os
-        here = _os.path.dirname(_os.path.abspath(__file__))
-        spec = _ilu.spec_from_file_location("mp_st", _os.path.join(here, "selftest_mandrakepatches.py"))
-        st = _ilu.module_from_spec(spec)
-        spec.loader.exec_module(st)
-        rd = lambda *q: open(_os.path.join(here, *q), encoding="utf-8").read()
-        cs = {_os.path.relpath(f, _os.path.join(here, "Source")).replace(_os.sep, "/"): open(f, "rb").read()
-              for f in sorted(_glob.glob(_os.path.join(here, "Source", "*", "*.cs")))}
-        bad = st.cai_fog_problems(rd("Source", "CaiFogOff", "CaiFogOff.cs"), rd("Source", "CaiFogOff", "RM_PatchesMod.cs"),
-                                  rd("About", "About.xml"), rd("Assemblies", "RimMandrakePatches.dll.srchash"), cs)
-        if bad:
-            raise ExpectationFailed("; ".join(bad))
 
 # ---- MANDRAKEPATCHES_COVERAGE_GAPS_1 (offline half, round 41) ---------------------------------------------------
 # Every leaf Replace/Add/Remove under Patches/ names a donor def by xpath and a donor mod by FindMod NAME. A patch that
@@ -539,3 +509,35 @@ def sauridfrillfix_texture(t):
         err = _check_png(path, (128, 128))
         if err:
             raise ExpectationFailed(err)
+
+
+@suite.chain("assembly_stamp_static")
+def assembly_stamp_static(t):
+    """Static: RimMandrakePatches.dll is shipped, its .srchash matches Source/**/*.cs
+    (excluding obj/bin), and About.xml declares brrainz.harmony."""
+    with t.component("assembly_stamp_matches_source", beyond_toggle=True):
+        import hashlib as _hashlib
+        import xml.etree.ElementTree as _ET
+        about = _ET.parse(_os.path.join(_MOD_DIR, "About", "About.xml")).getroot()
+        deps = [e.text for e in about.iterfind("modDependencies/li/packageId")]
+        if "brrainz.harmony" not in deps:
+            raise ExpectationFailed("About.xml missing brrainz.harmony modDependency")
+        dll = _os.path.join(_MOD_DIR, "Assemblies", "RimMandrakePatches.dll")
+        if not _os.path.isfile(dll) or _os.path.getsize(dll) == 0:
+            raise ExpectationFailed("Assemblies/RimMandrakePatches.dll missing or empty")
+        srchash = open(dll + ".srchash", encoding="utf-8").read()
+        src_root = _os.path.join(_MOD_DIR, "Source")
+        want = set()
+        for root, dirs, files in _os.walk(src_root):
+            dirs[:] = [d for d in dirs if d not in ("obj", "bin")]
+            for fn in sorted(files):
+                if not fn.endswith(".cs"):
+                    continue
+                full = _os.path.join(root, fn)
+                rel = _os.path.relpath(full, src_root).replace(_os.sep, "/")
+                want.add(_hashlib.sha256(open(full, "rb").read()).hexdigest() + " " + rel)
+        have = {l.strip() for l in srchash.splitlines() if l.strip() and not l.startswith("#")}
+        if want != have:
+            raise ExpectationFailed(
+                "Assemblies/RimMandrakePatches.dll.srchash out of date with Source/**/*.cs: %s"
+                % sorted(want ^ have))

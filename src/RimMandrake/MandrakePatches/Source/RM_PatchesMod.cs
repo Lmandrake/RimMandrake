@@ -3,12 +3,12 @@ using Verse;
 
 namespace RimMandrake.Patches
 {
-    // The first Mod Settings page of RimMandrake Patches (CAI_FOG_SILENCE_FORCED_OFF_BY_US). One toggle; default = shipped
-    // behaviour (CAI 5000's fog forced off, owner card 2026-10-20 "Keep CAI, force its fog off"); off = CAI's own checkbox
-    // decides again (CAI's measured fresh-install default is also off).
+    // Mod Settings page of RimMandrake Patches. Four configurable guards/fixes (null-thingClass repair, cut-drug
+    // policy prune, third-party debug log silence, non-flammable metal/stone/gem stuff) plus the automatic
+    // WasdedPawnDrawPathFix Harmony 3 compatibility shim. (CAI 5000 fog-off was removed when krkr.rule56 left every
+    // mod list on 2027-01-02.)
     public class RM_PatchesSettings : ModSettings
     {
-        public static bool caiFogForcedOff = true;
         // QUICKTEST_POLICY_NRE_FULLLIST_1: repair null-thingClass ThingDefs so a broken def cannot crash every game start.
         public static bool nullThingClassGuard = true;
         // BEER_DIAGNOSE_NON_DRUG_3200_LOG_ERRORS: remove saved drug policy entries for a drug Cherry Picker cut.
@@ -21,7 +21,6 @@ namespace RimMandrake.Patches
         public override void ExposeData()
         {
             base.ExposeData();
-            Scribe_Values.Look(ref caiFogForcedOff, "caiFogForcedOff", true);
             Scribe_Values.Look(ref nullThingClassGuard, "nullThingClassGuard", true);
             Scribe_Values.Look(ref cutDrugPolicyGuard, "cutDrugPolicyGuard", true);
             Scribe_Values.Look(ref quietThirdPartyLogSpam, "quietThirdPartyLogSpam", true);
@@ -34,7 +33,7 @@ namespace RimMandrake.Patches
         public RM_PatchesMod(ModContentPack content) : base(content)
         {
             GetSettings<RM_PatchesSettings>();
-            CaiFogOff.Install();
+            WasdedPawnDrawPathFix.Install();
         }
 
         private static Vector2 scroll;
@@ -44,19 +43,10 @@ namespace RimMandrake.Patches
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
-            // a scroll view: eight sections with their status lines outgrow the window (the light order made it eight)
             Rect view = new Rect(0f, 0f, inRect.width - 16f, Mathf.Max(viewHeight, inRect.height));
             Widgets.BeginScrollView(inRect, ref scroll, view);
             var l = new Listing_Standard { maxOneColumn = true };
             l.Begin(view);
-            bool before = RM_PatchesSettings.caiFogForcedOff;
-            l.CheckboxLabeled("Keep CAI 5000's fog of war off", ref RM_PatchesSettings.caiFogForcedOff,
-                "CAI 5000 (Advanced AI + Fog Of War) ships its own fog layer. While this is on, that fog stays off at every " +
-                "start and whenever CAI's settings are saved; CAI's combat AI is untouched. Turn it off to let CAI's own " +
-                "'fog of war' checkbox decide (CAI's default is off). Only matters if CAI 5000 is installed.");
-            l.Gap();
-            l.Label(CaiFogOff.Status);
-            l.GapLine();
             l.CheckboxLabeled("Repair ThingDefs with no thingClass", ref RM_PatchesSettings.nullThingClassGuard,
                 "A ThingDef with no thingClass (usually another mod's broken inheritance or a stale install) makes vanilla " +
                 "crash every new game, quicktest and save load while building the starting reading policies. While this is " +
@@ -86,8 +76,6 @@ namespace RimMandrake.Patches
             viewHeight = l.CurHeight + 12f;
             l.End();
             Widgets.EndScrollView();
-            if (RM_PatchesSettings.caiFogForcedOff && !before)
-                CaiFogOff.Force("settings toggle");
         }
     }
 }

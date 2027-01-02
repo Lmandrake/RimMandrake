@@ -43,6 +43,18 @@ included) — a count cannot.
 
 ---
 
+## Twenty-two outside mods are out of every list, 2027-01-02
+
+User card answer, Jan 1 2027 ("Which of these may go?", all four groups) plus `koth.isid` (user order, 7:06 PM PST Jan 1 2027: *"Please assess if we need with those three mods. If not drop them."* — Conductor drops it because its `koth.isid` row loads nothing today and Core infestations are banned). Twenty-two outside mods leave every kept list (`FULL.LATEST`, the `RULED_2026-10-20` lists, `manifest.FULL.json`, and `modset_builder.py` `heap_full_on_steve`/`heap_full_on_steve_half`):
+- Older doubles: `unlimitedhugs.allowtool`, `unlimitedhugs.hugslib`, `kathanon.searchablemenus`, `kathanon.floatsubmenu`
+- Smarter raider AI: `krkr.rule56`, `zetrith.prepatcher`
+- Unused editor menus: `lordfelix.rimcontrol`, `bs.xenotypespawncontrol`, `co.uk.epicguru.factionloadout`, `com.makeitso.configurabletechprints`, `mlie.incidentdisabler`, `azravos.factioncustomizer`, `hali.modifylandingtile`, `m00nl1ght.unofficialupdates.preparelanding`, `alleykat.persistentprecepts`, `plusblankplus.scenarioamenderfork`, `funkyshit.mods.worldedit.alpha`, `snobi.mutatorworldicons`, `scorpio.resourcedictionary`
+- Menu themes, backstories: `arandomkiwi.rimthemes`, `vanillaexpanded.vanillabackstoriesexpanded`
+- Dead ID: `koth.isid`
+
+FULL.LATEST: 305 → 283 active mods; 236 → 214 outside mods. Cleaned our side: removed `CaiFogOff` (code, Mod Setting, `Krkr.rule56` `loadAfter`, rebuilt `RimMandrakePatches.dll`), removed `Configurable Techprints` `FindMod` guards and `krkr.rule56` CCTV rows/`forceLoadAfter` from `ResearchRetag`, and verified all 3 founder VBE backstories were already ported into `PawnFlavor` (`Backstories_Founders.xml`). Installed Workshop folders stay untouched on disk. The launch step (`every_list_mods.py ensure`) strips all 22 from older/savegame lists.
+Check: `python3 src/RimMandrake/Utils/retired_in_lists.py check`.
+
 ## Six outside mods are out of every list, 2027-01-01
 
 User order, 7:06 PM PST Jan 1 2027: *"Please assess if we need with those three mods. If not drop them. Isid. Stairs. Beardadjustment. I can tell you that last one we don't. Stairs is something I'd like you to assess to see if it would help some of our builds or if our custom graphics remove the need."* / *"Use Gemini to assess any of the previously used mods we don't need anymore. Shrink that dependency list!"*

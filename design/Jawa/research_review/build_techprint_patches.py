@@ -8,14 +8,10 @@ pair rule are the 1.6 engine's (Verse/ResearchProjectDef.cs: techprintCount int,
 heldByFactionCategoryTags List<string>; ConfigErrors rejects count 0 with tags and count>0
 without), so a 0 row also loses any heldByFactionCategoryTags node it had.
 
-Configurable Techprints (com.makeitso.configurabletechprints) rewrites both fields at
-DefGenerator.GenerateImpliedDefs_PreResolve for every project WITHOUT its
-NativeTechprint_DefModExtension (CanHaveAutoTechprints, ConfigurableTechprintsMod.cs:125),
-handing it every trading faction's tag. Its own marking patch runs at ITS load position,
-before this mod, so it never sees our values. Without the extension the gate is erased at
-startup (live dump 2026-10-11: VFEP_Warcaskets held by 11 tags). So every row here also
-gets that extension, inside a PatchOperationFindMod so nothing references the type when
-the mod is absent. Rows not in the manifest are left to Configurable Techprints.
+Configurable Techprints (com.makeitso.configurabletechprints) was retired on 2027-01-02
+(user card answer, RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE), so the
+PatchOperationFindMod block that used to attach NativeTechprint_DefModExtension is no
+longer emitted.
 
 The Hutt fence is already in the manifest's tags; UtinniPatches' FactionCategoryTags_Compat
 adds HuttCartel only where it is missing, so the two do not double it.
@@ -35,8 +31,6 @@ sys.path.insert(0, HERE)
 from build_retag_patches import MANIFEST, REPO, RETIRED_SOURCE_MODS, def_xpath  # noqa: E402
 
 OUT = os.path.join(REPO, "src/RimUtinni/ResearchRetag/Patches/RUT_TechprintGating.xml")
-CT_MOD_NAME = "Configurable Techprints"
-CT_EXT = "ConfigurableTechprints.DataTypes.NativeTechprint_DefModExtension"
 
 
 def wanted():
@@ -83,16 +77,6 @@ def block(dn, n, tags):
           <xpath>%(b)s/heldByFactionCategoryTags</xpath>
         </match>
       </li>""" % {"b": base})
-    ops.append("""      <li Class="PatchOperationFindMod">
-        <mods><li>%(m)s</li></mods>
-        <match Class="PatchOperationConditional">
-          <xpath>%(b)s[not(modExtensions/li[@Class="%(e)s"])]</xpath>
-          <match Class="PatchOperationAddModExtension">
-            <xpath>%(b)s</xpath>
-            <value><li Class="%(e)s" /></value>
-          </match>
-        </match>
-      </li>""" % {"b": base, "m": CT_MOD_NAME, "e": CT_EXT})
     return """  <Operation Class="PatchOperationConditional">
     <xpath>%s</xpath>
     <match Class="PatchOperationSequence">

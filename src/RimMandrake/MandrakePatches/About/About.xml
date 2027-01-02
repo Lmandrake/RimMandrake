@@ -8,7 +8,7 @@
     <li>1.6</li>
   </supportedVersions>
   <modDependencies>
-    <!-- Source/CaiFogOff (CAI_FOG_SILENCE_FORCED_OFF_BY_US): RimMandrakePatches.dll patches with Harmony. -->
+    <!-- RimMandrakePatches.dll patches with Harmony (NullThingClassGuard, CutDrugPolicyGuard, LogSpamOff, WasdedPawnDrawPathFix). -->
     <li>
       <packageId>brrainz.harmony</packageId>
       <displayName>Harmony</displayName>
@@ -32,7 +32,7 @@
     <li>aw.researchreinvented.retextured</li>               <!-- Source/ResearchKitEastFix textures - fix target's own retexture add-on -->
     <li>vanillaracesexpanded.saurid</li>                    <!-- Source/SauridFrillFix textures - fix target -->
     <li>VanillaExpanded.VAEAccessories</li>                 <!-- Source/ToolBeltFix textures - fix target -->
-    <li>brrainz.harmony</li>                                <!-- Source/CaiFogOff - Harmony patch -->
-    <li>Krkr.rule56</li>                                    <!-- Source/CaiFogOff - CAI 5000: its settings must be read before our Mod constructor forces its fog off -->
+    <li>brrainz.harmony</li>                                <!-- RimMandrakePatches.dll - Harmony patches -->
+    <li>addvans.wasdedpawn</li>                             <!-- Source/WasdedPawnDrawPathFix - Harmony 3 __instance type fix -->
     </loadAfter>
 </ModMetaData>

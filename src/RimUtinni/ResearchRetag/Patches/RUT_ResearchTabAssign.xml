@@ -3425,22 +3425,6 @@
     </match>
   </Operation>
 
-  <!-- IndustrialCCTV -> Powder & Slug (RUT_Tree_PowderAndSlug) -->
-  <Operation Class="PatchOperationConditional">
-    <xpath>Defs/ResearchProjectDef[defName="IndustrialCCTV"]</xpath>
-    <match Class="PatchOperationConditional">
-      <xpath>Defs/ResearchProjectDef[defName="IndustrialCCTV"]/tab</xpath>
-      <match Class="PatchOperationReplace">
-        <xpath>Defs/ResearchProjectDef[defName="IndustrialCCTV"]/tab</xpath>
-        <value><tab>RUT_Tree_PowderAndSlug</tab></value>
-      </match>
-      <nomatch Class="PatchOperationAdd">
-        <xpath>Defs/ResearchProjectDef[defName="IndustrialCCTV"]</xpath>
-        <value><tab>RUT_Tree_PowderAndSlug</tab></value>
-      </nomatch>
-    </match>
-  </Operation>
-
   <!-- KOTOR_Research_AdvMunitions -> Powder & Slug (RUT_Tree_PowderAndSlug) -->
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/ResearchProjectDef[defName="KOTOR_Research_AdvMunitions"]</xpath>
@@ -3612,38 +3596,6 @@
       </match>
       <nomatch Class="PatchOperationAdd">
         <xpath>Defs/ResearchProjectDef[defName="SniperTurret"]</xpath>
-        <value><tab>RUT_Tree_PowderAndSlug</tab></value>
-      </nomatch>
-    </match>
-  </Operation>
-
-  <!-- SpacerCCTV -> Powder & Slug (RUT_Tree_PowderAndSlug) -->
-  <Operation Class="PatchOperationConditional">
-    <xpath>Defs/ResearchProjectDef[defName="SpacerCCTV"]</xpath>
-    <match Class="PatchOperationConditional">
-      <xpath>Defs/ResearchProjectDef[defName="SpacerCCTV"]/tab</xpath>
-      <match Class="PatchOperationReplace">
-        <xpath>Defs/ResearchProjectDef[defName="SpacerCCTV"]/tab</xpath>
-        <value><tab>RUT_Tree_PowderAndSlug</tab></value>
-      </match>
-      <nomatch Class="PatchOperationAdd">
-        <xpath>Defs/ResearchProjectDef[defName="SpacerCCTV"]</xpath>
-        <value><tab>RUT_Tree_PowderAndSlug</tab></value>
-      </nomatch>
-    </match>
-  </Operation>
-
-  <!-- TribalCCTV -> Powder & Slug (RUT_Tree_PowderAndSlug) -->
-  <Operation Class="PatchOperationConditional">
-    <xpath>Defs/ResearchProjectDef[defName="TribalCCTV"]</xpath>
-    <match Class="PatchOperationConditional">
-      <xpath>Defs/ResearchProjectDef[defName="TribalCCTV"]/tab</xpath>
-      <match Class="PatchOperationReplace">
-        <xpath>Defs/ResearchProjectDef[defName="TribalCCTV"]/tab</xpath>
-        <value><tab>RUT_Tree_PowderAndSlug</tab></value>
-      </match>
-      <nomatch Class="PatchOperationAdd">
-        <xpath>Defs/ResearchProjectDef[defName="TribalCCTV"]</xpath>
         <value><tab>RUT_Tree_PowderAndSlug</tab></value>
       </nomatch>
     </match>

@@ -2,7 +2,6 @@
 <ModsConfigData>
   <version>1.6.4871 rev591</version>
   <activeMods>
-    <li>zetrith.prepatcher</li>
     <li>brrainz.harmony</li>
     <li>ludeon.rimworld</li>
     <li>ludeon.rimworld.royalty</li>
@@ -10,14 +9,12 @@
     <li>ludeon.rimworld.biotech</li>
     <li>ludeon.rimworld.anomaly</li>
     <li>ludeon.rimworld.odyssey</li>
-    <li>krkr.rule56</li>
     <li>owlchemist.cherrypicker</li>
     <li>aoba.framework</li>
     <li>adaptive.storage.framework</li>
     <li>redmattis.betterprerequisites</li>
     <li>smashphil.vehicleframework</li>
     <li>imranfish.xmlextensions</li>
-    <li>unlimitedhugs.hugslib</li>
     <li>oskarpotocki.vanillafactionsexpanded.core</li>
     <li>ebsg.framework</li>
     <li>dizzy.candlesandmeditation</li>
@@ -30,7 +27,6 @@
     <li>ali.growodysseyplants</li>
     <li>7f.alienworlds</li>
     <li>andrewraphaellukasik.allowdeadanimals</li>
-    <li>unlimitedhugs.allowtool</li>
     <li>duz.almosttherefork</li>
     <li>sarg.alphamemes</li>
     <li>xmb.ancientminingindustry.mo</li>
@@ -49,7 +45,6 @@
     <li>kearril.choosewheretoland</li>
     <li>kikohi.coloreddeepresources</li>
     <li>petetimessix.compacthediffs</li>
-    <li>com.makeitso.configurabletechprints</li>
     <li>cozyfire.velcroboy333</li>
     <li>greg.customgastypes</li>
     <li>costel.customroomnames</li>
@@ -73,7 +68,6 @@
     <li>mandrake.rm.pyrinth</li>
     <li>kosaro.fahrenheitandcelsius</li>
     <li>realify.firefoam</li>
-    <li>kathanon.floatsubmenu</li>
     <li>temeez.floorlights2</li>
     <li>albion.goexplore</li>
     <li>imagitama.rimworldgravshiprangeonmap</li>
@@ -125,7 +119,6 @@
     <li>mlie.realistichumansounds</li>
     <li>mlie.relevantstatsindescription</li>
     <li>petetimessix.researchreinvented</li>
-    <li>scorpio.resourcedictionary</li>
     <li>alma.tossem</li>
     <li>dubwise.rimefeller</li>
     <li>rimfridge.kv.rw</li>
@@ -153,7 +146,6 @@
     <li>ferny.triumphantresearch</li>
     <li>marvinkosh.ughyougotme</li>
     <li>madarauchiha.undraftaftertucking</li>
-    <li>vanillaexpanded.vanillabackstoriesexpanded</li>
     <li>vanillaexpanded.vbrewe</li>
     <li>vanillaexpanded.vcooke</li>
     <li>oskarpotocki.vfe.tribals</li>
@@ -174,7 +166,6 @@
     <li>bodlosh.weaponstats</li>
     <li>revolus.whatsmissing</li>
     <li>fluffy.worktab</li>
-    <li>bs.xenotypespawncontrol</li>
     <li>mlie.yayoscaravan</li>
     <li>lazyfridaystudio.genesexpandedeyes</li>
     <li>7f.alienworlds.tidallylocked</li>
@@ -190,7 +181,6 @@
     <li>mandrake.rm.planetpresetprime</li>
     <li>memegoddess.replacestuff</li>
     <li>jaxe.rimhud</li>
-    <li>kathanon.searchablemenus</li>
     <li>mlie.showmeyourhands</li>
     <li>vanillaexpanded.vchemfuele</li>
     <li>mrhydralisk.voeadditionaloutposts</li>
@@ -252,7 +242,6 @@
     <li>mandrake.rm.gimmesomeslack</li>
     <li>mandrake.rm.oracle</li>
     <li>mandrake.rm.property</li>
-    <li>arandomkiwi.rimthemes</li>
     <li>mandrake.rut.menushell</li>
     <li>mandrake.rm.gravshiplanding</li>
     <li>mandrake.rm.hugethings</li>

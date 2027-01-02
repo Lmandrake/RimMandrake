@@ -1139,14 +1139,14 @@ TIERS["heap_full_on_steve"] = {
     "why": "HEAP_BISECT_RELOAD_RETAINERS_59_MB_SLOPE: every mod of ModsConfig.FULL.LATEST.xml installed on SteveDesktop, so a slope "
            "measured here is a slope of the owner's list, not of a test mix.",
     "want": [
-              "brrainz.harmony", "adaptive.storage.framework", "unlimitedhugs.hugslib",
-              "oskarpotocki.vanillafactionsexpanded.core", "7f.alienworlds", "unlimitedhugs.allowtool",
+              "brrainz.harmony", "adaptive.storage.framework",
+              "oskarpotocki.vanillafactionsexpanded.core", "7f.alienworlds",
               "falconne.bwm", "brrainz.cameraplus", "void.charactereditor", "mlie.decorativecliffs",
               "merthsoft.designatorshapes", "dubwise.dubsmintmenus", "dubwise.dubsmintminimap",
               "mandrake.rm.injections", "mandrake.rm.graffiti", "mandrake.rm.inhabited", "mandrake.rut.injections",
               "jaxe.bubbles", "m00nl1ght.mappreview", "andromeda.milkyway", "dawnsglow.qualcolor",
               "brrainz.rimbridgeserver", "weilbyte.snapout", "marvinkosh.ughyougotme",
-              "vanillaexpanded.vanillabackstoriesexpanded", "vanillaexpanded.vanillatraitsexpanded",
+              "vanillaexpanded.vanillatraitsexpanded",
               "7f.alienworlds.tidallylocked", "memegoddess.replacestuff", "jaxe.rimhud", "mandrake.rm.weathersuite",
               "erdelf.humanoidalienraces", "mehni.pickupandhaul", "vanillaexpanded.vmemese", "neronix17.toolbox",
               "divinederivative.romance", "neronix17.outerrim.core", "frozensnowfox.complexjobs",
@@ -1162,14 +1162,13 @@ TIERS["heap_full_on_steve_half"] = {
     "why": "HEAP_BISECT_RELOAD_RETAINERS_59_MB_SLOPE: the first half of heap_full_on_steve in the full list's order, the rung that "
            "splits it.",
     "want": [
-              "brrainz.harmony", "adaptive.storage.framework", "unlimitedhugs.hugslib",
-              "oskarpotocki.vanillafactionsexpanded.core", "7f.alienworlds", "unlimitedhugs.allowtool",
+              "brrainz.harmony", "adaptive.storage.framework",
+              "oskarpotocki.vanillafactionsexpanded.core", "7f.alienworlds",
               "falconne.bwm", "brrainz.cameraplus", "void.charactereditor", "mlie.decorativecliffs",
               "merthsoft.designatorshapes", "dubwise.dubsmintmenus", "dubwise.dubsmintminimap",
               "mandrake.rm.injections", "mandrake.rm.graffiti", "mandrake.rm.inhabited", "mandrake.rut.injections",
               "jaxe.bubbles", "m00nl1ght.mappreview", "andromeda.milkyway", "dawnsglow.qualcolor",
-              "brrainz.rimbridgeserver", "weilbyte.snapout", "marvinkosh.ughyougotme",
-              "vanillaexpanded.vanillabackstoriesexpanded"
+              "brrainz.rimbridgeserver", "weilbyte.snapout", "marvinkosh.ughyougotme"
     ],
     "dlc": True,
 }

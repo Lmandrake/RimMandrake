@@ -6,7 +6,7 @@
        (Vanilla Backstories Expanded, VQE The Generator) so the three founder fragments that cite them
        survive those mods being dropped. spawnCategories is a private category no faction uses, so the
        pool never hands them to a random pawn. VQE_PowerArchitect02 also gave one VQE_GenetronComponent
-       as a possession; that item belongs to the donor and is deliberately not carried. Fragments still cite the donor names until re-pointed -->
+       as a possession; that item belongs to the donor and is deliberately not carried. All founder fragments cite these RUT_Jawa_Founder* defs. -->
 
   <!-- donor: VBE_ClonedHeir (Vanilla Backstories Expanded) -->
   <BackstoryDef>

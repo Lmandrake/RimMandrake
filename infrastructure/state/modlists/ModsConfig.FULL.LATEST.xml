@@ -2,7 +2,6 @@
 <ModsConfigData>
   <version>1.6.4871 rev591</version>
   <activeMods>
-    <li>zetrith.prepatcher</li>
     <li>brrainz.harmony</li>
     <li>aleksey.betterstacktraces</li>
     <li>ludeon.rimworld</li>
@@ -12,14 +11,12 @@
     <li>ludeon.rimworld.biotech</li>
     <li>ludeon.rimworld.anomaly</li>
     <li>ludeon.rimworld.odyssey</li>
-    <li>krkr.rule56</li>
     <li>owlchemist.cherrypicker</li>
     <li>aoba.framework</li>
     <li>adaptive.storage.framework</li>
     <li>redmattis.betterprerequisites</li>
     <li>smashphil.vehicleframework</li>
     <li>imranfish.xmlextensions</li>
-    <li>unlimitedhugs.hugslib</li>
     <li>oskarpotocki.vanillafactionsexpanded.core</li>
     <li>ebsg.framework</li>
     <li>dizzy.candlesandmeditation</li>
@@ -33,7 +30,6 @@
     <li>ali.growodysseyplants</li>
     <li>7f.alienworlds</li>
     <li>andrewraphaellukasik.allowdeadanimals</li>
-    <li>unlimitedhugs.allowtool</li>
     <li>duz.almosttherefork</li>
     <li>sarg.alphamemes</li>
     <li>xmb.ancientminingindustry.mo</li>
@@ -55,7 +51,6 @@
     <li>kearril.choosewheretoland</li>
     <li>kikohi.coloreddeepresources</li>
     <li>petetimessix.compacthediffs</li>
-    <li>com.makeitso.configurabletechprints</li>
     <li>cozyfire.velcroboy333</li>
     <li>greg.customgastypes</li>
     <li>costel.customroomnames</li>
@@ -77,10 +72,8 @@
     <li>yourname.effigys.mod</li>
     <li>carnysenpai.enableoversizedweapons</li>
     <li>mandrake.rm.pyrinth</li>
-    <li>azravos.factioncustomizer</li>
     <li>kosaro.fahrenheitandcelsius</li>
     <li>realify.firefoam</li>
-    <li>kathanon.floatsubmenu</li>
     <li>temeez.floorlights2</li>
     <li>albion.goexplore</li>
     <li>arcjc007.gravshipexporter</li>
@@ -90,8 +83,6 @@
     <li>amegakull.scvrole</li>
     <li>llunak.moreprecepts</li>
     <li>agentblac.makepawnsprisoners</li>
-    <li>mlie.incidentdisabler</li>
-    <li>koth.isid</li>
     <li>mandrake.rm.injections</li>
     <li>mandrake.rm.aftermath</li>
     <li>mandrake.rm.visibility</li>
@@ -121,10 +112,8 @@
     <li>andromeda.milkyway</li>
     <li>rabiosus.minesight</li>
     <li>mandrake.rut.scavengerevents</li>
-    <li>hali.modifylandingtile</li>
     <li>deadmano.moodalerts</li>
     <li>acutus.moodchainreaction</li>
-    <li>snobi.mutatorworldicons</li>
     <li>zylle.nightlights</li>
     <li>dingo.noforcedslowdown</li>
     <li>mlie.nomissinggeneicons</li>
@@ -134,24 +123,20 @@
     <li>planetace.nondestructivegravlaunch</li>
     <li>mehni.numbers</li>
     <li>coolzie.oocreboost</li>
-    <li>alleykat.persistentprecepts</li>
     <li>mlie.perspectivebuildings</li>
     <li>mlie.preceptsandmemes</li>
-    <li>m00nl1ght.unofficialupdates.preparelanding</li>
     <li>dawnsglow.qualcolor</li>
     <li>zal.randomgrowthchoices</li>
     <li>wemd.realisticdarknesslight</li>
     <li>mlie.realistichumansounds</li>
     <li>mlie.relevantstatsindescription</li>
     <li>petetimessix.researchreinvented</li>
-    <li>scorpio.resourcedictionary</li>
     <li>alma.tossem</li>
     <li>brrainz.rimbridgeserver</li>
     <li>dubwise.rimefeller</li>
     <li>mlie.rimquest</li>
     <li>depscian.rimtunes</li>
     <li>mandrake.rut.empirepursuit</li>
-    <li>plusblankplus.scenarioamenderfork</li>
     <li>hellrevenger.searchoption</li>
     <li>avilmask.selfdyeing</li>
     <li>sensiblebedownership.1trickpwnyta</li>
@@ -179,7 +164,6 @@
     <li>ferny.triumphantresearch</li>
     <li>marvinkosh.ughyougotme</li>
     <li>madarauchiha.undraftaftertucking</li>
-    <li>vanillaexpanded.vanillabackstoriesexpanded</li>
     <li>vanillaexpanded.vbrewe</li>
     <li>vanillaexpanded.vcooke</li>
     <li>vanillaexpanded.vee</li>
@@ -204,8 +188,6 @@
     <li>co.uk.epicguru.whatsthatmod</li>
     <li>fluffy.worktab</li>
     <li>ferny.worldbuilder</li>
-    <li>funkyshit.mods.worldedit.alpha</li>
-    <li>bs.xenotypespawncontrol</li>
     <li>mlie.yayoscaravan</li>
     <li>mlie.yayosmeteor</li>
     <li>lazyfridaystudio.genesexpandedeyes</li>
@@ -222,8 +204,6 @@
     <li>memegoddess.replacestuff</li>
     <li>jaxe.rimhud</li>
     <li>zal.spaceports</li>
-    <li>co.uk.epicguru.factionloadout</li>
-    <li>kathanon.searchablemenus</li>
     <li>mlie.showmeyourhands</li>
     <li>vanillaexpanded.vchemfuele</li>
     <li>mrhydralisk.voeadditionaloutposts</li>
@@ -259,7 +239,6 @@
     <li>dubwise.dubsbreakmod</li>
     <li>taranchuk.performanceoptimizer</li>
     <li>co.uk.epicguru.meleeanimation</li>
-    <li>lordfelix.rimcontrol</li>
     <li>meathax.showmeyourtools</li>
     <li>lee.theforce.lightsaber</li>
     <li>mandrake.rm.mineshaft</li>
@@ -284,7 +263,6 @@
     <li>mandrake.rm.oracle</li>
     <li>mandrake.rm.rimdefdump</li>
     <li>mandrake.rut.birthhatchdemo</li>
-    <li>arandomkiwi.rimthemes</li>
     <li>mandrake.rut.menushell</li>
     <li>mandrake.rm.gravshiplanding</li>
     <li>mandrake.rm.hugethings</li>

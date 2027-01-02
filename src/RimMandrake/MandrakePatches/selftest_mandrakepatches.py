@@ -83,298 +83,41 @@ def ghost_target_ops(patch_dir):
     return out
 
 
-# CAI_FOG_SILENCE_FORCED_OFF_BY_US: every CAI 5000 member CaiFogOff.cs binds by name (const name -> member string).
-CAI_MEMBERS = {"FinderType": "CombatAI.Finder", "ModType": "CombatAI.CombatAIMod", "FinderSettingsField": "Settings",
-               "FinderModField": "Mod", "FogField": "FogOfWar_Enabled", "SightField": "NewSightSystem_Enabled",
-               "PrevFogField": "prevFogEnabled", "WriteSettingsMethod": "WriteSettings"}
-CAI_DLL = os.path.join(game_paths.WORKSHOP, "3673768803", "1.6", "Assemblies", "CombatAI.dll")
-
-
-# Force()'s if-conditions, in order. Pinned exactly: a flipped guard (e.g. the toggle polarity) keeps every
-# SetValue text in place yet stops the forcing, so text presence alone cannot see it.
-FORCE_IFS = ["!bound",
-             "!RM_PatchesSettings.caiFogForcedOff",
-             "settings == null",
-             "sight != null && sight.FieldType == typeof(bool)",
-             'why != "CAI settings saved" && prevFog != null && prevFog.FieldType == typeof(bool) && Current.Game == null',
-             "mod != null",
-             "was"]
-
-
-def force_flow_problems(src):
-    """[problem] for the body of CaiFogOff.Force: exact guard list, early returns, and the write after the toggle guard."""
-    import re
-    m = re.search(r"public static bool Force\(string why\)\s*\{", src)
-    if not m:
-        return ["no `public static bool Force(string why)`"]
-    depth, i = 1, m.end()
-    while depth and i < len(src):
-        depth += {"{": 1, "}": -1}.get(src[i], 0)
-        i += 1
-    body = src[m.end():i - 1]
-    code = re.sub(r"//[^\n]*", "", body)
-    out = []
-    ifs = [c.strip() for c in re.findall(r"\bif \((.*)\)\s*(?:\{|[A-Za-z_])", code)]
-    if ifs != FORCE_IFS:
-        out.append("Force() if-conditions %r != FORCE_IFS" % ifs)
-    if not re.search(r"if \(!bound\) return false;", code):
-        out.append("Force(): `if (!bound) return false;` changed")
-    g = re.search(r"if \(!RM_PatchesSettings\.caiFogForcedOff\)\s*\{[^{}]*return false;\s*\}", code)
-    if not g:
-        out.append("Force(): the toggle guard is not `if (!RM_PatchesSettings.caiFogForcedOff) { ... return false; }`")
-    w = code.find("fog.SetValue(settings, false);")
-    if w < 0 or (g and w < g.end()):
-        out.append("Force(): fog.SetValue(settings, false) is missing or not after the toggle guard")
-    elif code[:w].rsplit("\n", 1)[-1].strip() or re.search(r"\{[^{}]*$", code[g.end() if g else 0:w]):
-        out.append("Force(): fog.SetValue(settings, false) sits inside a conditional")
-    if not re.search(r"fog\.SetValue\(settings, false\);[\s\S]*return true;\s*$", code):
-        out.append("Force() does not end `return true;` after the write")
-    return out
-
-
-# Install()'s if-conditions, in order. Pinned like FORCE_IFS: a flipped guard or a dropped `bound = true;` disables the
-# forcer while every Patch/SetValue text stays in place.
-INSTALL_IFS = ["installed",
-               "finderT == null",
-               "fog == null || fog.FieldType != typeof(bool) || write == null"]
-
-
-def method_body(src, sig):
-    """Comment-stripped body of the method whose header matches regex `sig` (ending at its `{`), or None."""
-    import re
-    m = re.search(sig, src)
-    if not m:
-        return None
-    depth, i = 1, m.end()
-    while depth and i < len(src):
-        depth += {"{": 1, "}": -1}.get(src[i], 0)
-        i += 1
-    return re.sub(r"//[^\n]*", "", src[m.end():i - 1])
-
-
-def install_flow_problems(src):
-    """[problem] for CaiFogOff.Install: exact guard list, each guard returns, and the tail Patch -> bound -> Force."""
-    import re
-    code = method_body(src, r"public static void Install\(\)\s*\{")
-    if code is None:
-        return ["no `public static void Install()`"]
-    out = []
-    ifs = [c.strip() for c in re.findall(r"\bif \((.*)\)\s*(?:\{|[A-Za-z_])", code)]
-    if ifs != INSTALL_IFS:
-        out.append("Install() if-conditions %r != INSTALL_IFS" % ifs)
-    if not re.match(r"\s*if \(installed\) return;\s*installed = true;", code):
-        out.append("Install(): does not open `if (installed) return; installed = true;`")
-    if not re.search(r"if \(finderT == null\) return;", code):
-        out.append("Install(): `if (finderT == null) return;` changed")
-    g = re.search(r"if \(fog == null \|\| fog\.FieldType != typeof\(bool\) \|\| write == null\)\s*\{[^{}]*return;\s*\}", code)
-    if not g:
-        out.append("Install(): the missing-member guard is not `if (fog == null || ... || write == null) { ... return; }`")
-    tail = re.search(r"\n\s*new Harmony\(\"mandrake\.rm\.patches\.caifogoff\"\)\.Patch\(write,\s*"
-                     r"prefix: new HarmonyMethod\(typeof\(CaiFogOff\), nameof\(Prefix_WriteSettings\)\)\);\s*"
-                     r"bound = true;\s*Force\(\"constructor\"\);\s*$", code)
-    if not tail or (g and tail.start() < g.end()):
-        out.append("Install() does not end, after the guards and outside any block, with Patch(write, prefix) then "
-                   "`bound = true;` then Force(\"constructor\")")
-    elif re.search(r"\{[^{}]*$", code[g.end() if g else 0:tail.start()]):
-        out.append("Install(): the Patch/bound/Force tail sits inside a conditional")
-    if code.count("bound = true;") != 1 or re.search(r"\bbound = false;", code):
-        out.append("Install(): `bound = true;` must be set exactly once and never cleared")
-    return out
-
-
-# Every assignment statement in Install(), in order, whitespace-normalised. Pinned exactly: binding `fog` to SightField,
-# `finderSettings` to FinderModField or `write` to another method keeps every guard and Patch text in place yet stops
-# the fog write landing on CombatAI.Settings.FogOfWar_Enabled (or the save-time prefix hooking WriteSettings).
-INSTALL_BINDS = ["installed = true;",
-                 "Type finderT = AccessTools.TypeByName(FinderType);",
-                 "Type modT = AccessTools.TypeByName(ModType);",
-                 "finderSettings = AccessTools.Field(finderT, FinderSettingsField);",
-                 "finderMod = AccessTools.Field(finderT, FinderModField);",
-                 "Type settingsT = finderSettings?.FieldType;",
-                 "fog = settingsT == null ? null : AccessTools.Field(settingsT, FogField);",
-                 "sight = settingsT == null ? null : AccessTools.Field(settingsT, SightField);",
-                 "prevFog = modT == null ? null : AccessTools.Field(modT, PrevFogField);",
-                 "MethodInfo write = modT == null ? null : AccessTools.Method(modT, WriteSettingsMethod, Type.EmptyTypes);",
-                 'Status = "CAI 5000 is loaded but its fog setting was not found (CAI changed): fog NOT forced off.";',
-                 "bound = true;"]
-# Every reflective GetValue/SetValue statement in Force(), in order: which object each read and write goes through.
-FORCE_REFLECT = ["object settings = finderSettings.GetValue(null);",
-                 "bool was = (bool)fog.GetValue(settings);",
-                 "fog.SetValue(settings, false);",
-                 "if (sight != null && sight.FieldType == typeof(bool)) sight.SetValue(settings, false);",
-                 "object mod = finderMod?.GetValue(null);",
-                 "if (mod != null) prevFog.SetValue(mod, false);"]
-
-
-def binding_problems(src):
-    """[problem] when Install()'s assignments or Force()'s reflective reads/writes differ from the pinned lists."""
-    import re
-    norm = lambda c: [" ".join(l.split()) for l in re.findall(r"[^;{}]*;", c)]
-    out = []
-    code = method_body(src, r"public static void Install\(\)\s*\{")
-    binds = [l for l in norm(code or "") if re.search(r"(?<![=!<>])=(?!=)", l)
-             and not l.startswith(("if ", "Log.")) and "Log.Warning" not in l]
-    if binds != INSTALL_BINDS:
-        out.append("Install() assignments %r != INSTALL_BINDS" % binds)
-    code = method_body(src, r"public static bool Force\(string why\)\s*\{")
-    refl = [l for l in norm(code or "") if re.search(r"\.(?:Get|Set)Value\(", l)]
-    if refl != FORCE_REFLECT:
-        out.append("Force() reflective reads/writes %r != FORCE_REFLECT" % refl)
-    return out
-
-
-# The two places that reach Install(), each body pinned exactly (comment-stripped, whitespace-normalised): an `if (false)`
-# wrapped around a call, or a call moved behind a return, keeps every substring in place yet never installs the forcer.
-CALL_SITES = [("RM_PatchesMod's constructor", r"public class RM_PatchesMod : Mod\s*\{\s*"
-               r"public RM_PatchesMod\(ModContentPack content\) : base\(content\)\s*\{",
-               "GetSettings<RM_PatchesSettings>(); CaiFogOff.Install();"),
-              ("CaiFogOffStartup's static constructor", r"\[StaticConstructorOnStartup\]\s*public static class CaiFogOffStartup"
-               r"\s*\{\s*(?://[^\n]*\s*)*static CaiFogOffStartup\(\)\s*\{",
-               'CaiFogOff.Install(); CaiFogOff.Force("startup");')]
-
-
-def call_site_problems(src, mod_src):
-    """[problem] when the Mod constructor or the startup class body is not exactly the pinned unconditional calls."""
-    out = []
-    for (name, sig, want), text in zip(CALL_SITES, (mod_src, src)):
-        body = method_body(text, sig)
-        if body is None:
-            out.append("%s: header not found (class, attribute or signature changed)" % name)
-        elif " ".join(body.split()) != want:
-            out.append("%s body %r != %r" % (name, " ".join(body.split()), want))
-    for fname, text in (("CaiFogOff.cs", src), ("RM_PatchesMod.cs", mod_src)):
-        if "#if" in text:
-            out.append("%s: a preprocessor conditional could compile the call sites out" % fname)
-    return out
-
-
-def cai_fog_problems(src, mod_src, about, srchash, cs_bytes):
-    """[problem] for the CAI fog forcer: constants, the forcing writes, the default-on setting, About, and the DLL stamp.
-    Pure function of the texts so the break checks can plant each defect."""
+def assembly_stamp_problems(about, srchash, cs_bytes):
+    """[problem] for RimMandrakePatches.dll's About entries and .srchash stamp against Source/**/*.cs."""
     import hashlib
-    import re
     import xml.etree.ElementTree as ET
     out = []
-    consts = dict(re.findall(r'public const string (\w+) = "([^"]*)";', src))
-    if consts != CAI_MEMBERS:
-        out.append("CaiFogOff constants %r != CAI_MEMBERS" % consts)
-    if "fog.SetValue(settings, false);" not in src:
-        out.append("Force() no longer writes FogOfWar_Enabled=false")
-    out += force_flow_problems(src)
-    out += install_flow_problems(src)
-    out += binding_problems(src)
-    out += call_site_problems(src, mod_src)
-    if not re.search(r"Patch\(write,\s*prefix: new HarmonyMethod\(typeof\(CaiFogOff\), nameof\(Prefix_WriteSettings\)\)\)", src):
-        out.append("no Harmony prefix on CombatAIMod.WriteSettings")
-    if "public static void Prefix_WriteSettings() => Force(" not in src:
-        out.append("the WriteSettings prefix does not force")
-    if not re.search(r"\[StaticConstructorOnStartup\]\s*public static class CaiFogOffStartup", src) or 'CaiFogOff.Force("startup")' not in src:
-        out.append("no startup force")
-    if "public static bool caiFogForcedOff = true;" not in mod_src or 'Scribe_Values.Look(ref caiFogForcedOff, "caiFogForcedOff", true);' not in mod_src:
-        out.append("the setting is not default-on in both the field and the Scribe default")
-    if "CaiFogOff.Install();" not in mod_src:
-        out.append("the Mod constructor does not install the forcer")
     root = ET.fromstring(about)
     if "brrainz.harmony" not in [e.text for e in root.iterfind("modDependencies/li/packageId")]:
         out.append("About: no Harmony modDependency")
-    if "Krkr.rule56" not in [(e.text or "").strip() for e in root.iterfind("loadAfter/li")]:
-        out.append("About: no loadAfter Krkr.rule56")
     want = {hashlib.sha256(b).hexdigest() + " " + name for name, b in cs_bytes.items()}
     have = {l.strip() for l in srchash.splitlines() if l.strip() and not l.startswith("#")}
     if want != have:
-        out.append("Assemblies/RimMandrakePatches.dll.srchash does not match Source/*/*.cs (rebuild): %s" % sorted(want ^ have))
+        out.append("Assemblies/RimMandrakePatches.dll.srchash does not match Source/**/*.cs (rebuild): %s" % sorted(want ^ have))
     return out
 
 
-def cai_fog_check():
-    import glob
+def assembly_stamp_check():
     rd = lambda *p: open(os.path.join(HERE, *p), encoding="utf-8").read()
-    src, mod_src, about = rd("Source", "CaiFogOff", "CaiFogOff.cs"), rd("Source", "CaiFogOff", "RM_PatchesMod.cs"), rd("About", "About.xml")
+    about = rd("About", "About.xml")
     srchash = rd("Assemblies", "RimMandrakePatches.dll.srchash")
-    cs = {os.path.relpath(f, os.path.join(HERE, "Source")).replace(os.sep, "/"): open(f, "rb").read()
-          for f in sorted(glob.glob(os.path.join(HERE, "Source", "*", "*.cs")))}
-    check("CAI fog forcer: shipped source, About and DLL stamp", cai_fog_problems(src, mod_src, about, srchash, cs) == [],
-          cai_fog_problems(src, mod_src, about, srchash, cs))
-    check("CAI fog forcer: RimMandrakePatches.dll is shipped", os.path.getsize(os.path.join(HERE, "Assemblies", "RimMandrakePatches.dll")) > 0)
-    breaks = [("a renamed CAI member", src.replace('"FogOfWar_Enabled"', '"FogOfWar_On"'), mod_src, about, srchash),
-              ("Force stops writing false", src.replace("fog.SetValue(settings, false);", "fog.SetValue(settings, was);"), mod_src, about, srchash),
-              ("the WriteSettings prefix is dropped", src.replace("prefix: new HarmonyMethod", "postfix: new HarmonyMethod"), mod_src, about, srchash),
-              ("the setting defaults off", src, mod_src.replace("caiFogForcedOff = true;", "caiFogForcedOff = false;"), about, srchash),
-              ("loadAfter Krkr.rule56 removed", src, mod_src, about.replace("<li>Krkr.rule56</li>", ""), srchash),
-              ("stale DLL stamp", src, mod_src, about, srchash.replace(srchash.splitlines()[-1][:8], "00000000")),
-              ("the toggle guard is inverted", src.replace("if (!RM_PatchesSettings.caiFogForcedOff)",
-                                                           "if (RM_PatchesSettings.caiFogForcedOff)"), mod_src, about, srchash),
-              ("the bound guard is inverted", src.replace("if (!bound) return false;", "if (bound) return false;"),
-               mod_src, about, srchash),
-              ("the write is made conditional on fog already on", src.replace("fog.SetValue(settings, false);",
-                                                                              "if (!was) fog.SetValue(settings, false);"),
-               mod_src, about, srchash),
-              ("the toggle guard stops returning", src.replace(
-                  'its fog is left to CAI\'s own checkbox.";\n                return false;',
-                  'its fog is left to CAI\'s own checkbox.";'), mod_src, about, srchash),
-              ("Install drops `bound = true;`", src.replace("bound = true;", ""), mod_src, about, srchash),
-              ("Install's missing-member guard is inverted", src.replace(
-                  "if (fog == null || fog.FieldType != typeof(bool) || write == null)", "if (fog != null)"),
-               mod_src, about, srchash),
-              ("Install's CAI-absent guard is inverted", src.replace("if (finderT == null) return;",
-                                                                     "if (finderT != null) return;"), mod_src, about, srchash),
-              ("Install's missing-member guard stops returning", src.replace(
-                  "fog of war is NOT being forced off.\");\n                return;", "fog of war is NOT being forced off.\");"),
-               mod_src, about, srchash),
-              ("Install sets bound before patching", src.replace(
-                  "            new Harmony(\"mandrake.rm.patches.caifogoff\")", "            bound = true;\n            new Harmony(\"mandrake.rm.patches.caifogoff\")"
-              ).replace("prefix: new HarmonyMethod(typeof(CaiFogOff), nameof(Prefix_WriteSettings)));\n            bound = true;",
-                        "prefix: new HarmonyMethod(typeof(CaiFogOff), nameof(Prefix_WriteSettings)));"), mod_src, about, srchash),
-              ("the startup class no longer forces", src.replace('CaiFogOff.Force("startup");', ""), mod_src, about, srchash),
-              ("Install binds fog to SightField", src.replace("AccessTools.Field(settingsT, FogField)",
-                                                              "AccessTools.Field(settingsT, SightField)"), mod_src, about, srchash),
-              ("Install binds finderSettings to FinderModField", src.replace(
-                  "AccessTools.Field(finderT, FinderSettingsField)", "AccessTools.Field(finderT, FinderModField)"),
-               mod_src, about, srchash),
-              ("Install hooks the wrong CAI method", src.replace(
-                  "AccessTools.Method(modT, WriteSettingsMethod, Type.EmptyTypes)",
-                  'AccessTools.Method(modT, "DoSettingsWindowContents")'), mod_src, about, srchash),
-              ("Force reads settings through finderMod", src.replace("object settings = finderSettings.GetValue(null);",
-                                                                     "object settings = finderMod.GetValue(null);"),
-               mod_src, about, srchash),
-              ("Force writes fog on a different object", src.replace("fog.SetValue(settings, false);",
-                                                                     "fog.SetValue(null, false);"), mod_src, about, srchash),
-              ("the Mod constructor's Install is behind `if (false)`", src,
-               mod_src.replace("            CaiFogOff.Install();", "            if (false) CaiFogOff.Install();"), about, srchash),
-              ("the startup pair is wrapped in `if (false) { }`", src.replace(
-                  'CaiFogOff.Install();\n            CaiFogOff.Force("startup");',
-                  'if (false) { CaiFogOff.Install();\n            CaiFogOff.Force("startup"); }'), mod_src, about, srchash),
-              ("the startup class loses [StaticConstructorOnStartup]", src.replace(
-                  "[StaticConstructorOnStartup]\n    public static class CaiFogOffStartup", "public static class CaiFogOffStartup"),
-               mod_src, about, srchash),
-              ("the Mod constructor returns before Install", src,
-               mod_src.replace("            CaiFogOff.Install();", "            return;\n            CaiFogOff.Install();"), about, srchash),
-              ("the Mod constructor's Install is compiled out", src,
-               mod_src.replace("            CaiFogOff.Install();", "#if NEVER\n            CaiFogOff.Install();\n#endif"),
-               about, srchash)]
-    for name, a, *_ in breaks[-20:-5]:
-        check("break: planted %s actually changed the source" % name, a != src)
-    for name, a, b, *_ in breaks[-5:]:
-        check("break: planted %s actually changed the source" % name, (a, b) != (src, mod_src))
-    for name, a, b, c, d in breaks:
-        check("break: %s is reported" % name, len(cai_fog_problems(a, b, c, d, cs)) >= 1)
-    if not os.path.exists(CAI_DLL):
-        unread("CAI members vs installed CombatAI.dll: %s not readable" % CAI_DLL)
-        return
-    try:
-        import lint_harmony_targets as lht       # ECMA-335 tables via dnfile, never a string grep
-        index = {"types": lht.index_dll(CAI_DLL)}
-    except ImportError:
-        unread("CAI members vs installed CombatAI.dll: dnfile missing")
-        return
-    m = CAI_MEMBERS
-    want = [(m["FinderType"], "field", m["FinderSettingsField"]), (m["FinderType"], "field", m["FinderModField"]),
-            ("CombatAI.Settings", "field", m["FogField"]), ("CombatAI.Settings", "field", m["SightField"]),
-            (m["ModType"], "field", m["PrevFogField"]), (m["ModType"], "method", m["WriteSettingsMethod"])]
-    bad = [(w, lht.has_member(index, *w)) for w in want if lht.has_member(index, *w)[0] != "OK"]
-    check("CAI members still exist in the installed CombatAI.dll", bad == [], bad)
-    check("sanity: the CombatAI.dll probe can miss a member",
-          lht.has_member(index, "CombatAI.Settings", "field", "FogOfWar_NoSuchName")[0] == "MISSING_MEMBER")
+    src_root = os.path.join(HERE, "Source")
+    cs = {}
+    for root, dirs, files in os.walk(src_root):
+        dirs[:] = [d for d in dirs if d not in ("obj", "bin")]
+        for fn in sorted(files):
+            if fn.endswith(".cs"):
+                full = os.path.join(root, fn)
+                rel = os.path.relpath(full, src_root).replace(os.sep, "/")
+                cs[rel] = open(full, "rb").read()
+    check("assembly stamp: About and DLL srchash match Source/**/*.cs",
+          assembly_stamp_problems(about, srchash, cs) == [],
+          assembly_stamp_problems(about, srchash, cs))
+    check("assembly stamp: RimMandrakePatches.dll is shipped",
+          os.path.getsize(os.path.join(HERE, "Assemblies", "RimMandrakePatches.dll")) > 0)
+    check("break: stale DLL stamp is reported",
+          len(assembly_stamp_problems(about, srchash.replace(srchash.splitlines()[-1][:8], "00000000"), cs)) >= 1)
 
 
 NTC_TARGET = ("RimWorld.ReadingPolicyDatabase", "method", "GenerateStartingPolicies")
@@ -421,7 +164,7 @@ def null_guard_problems(src, mod_src):
 
 def null_guard_check():
     rd = lambda *p: open(os.path.join(HERE, *p), encoding="utf-8").read()
-    src, mod_src = rd("Source", "NullThingClassGuard", "NullThingClassGuard.cs"), rd("Source", "CaiFogOff", "RM_PatchesMod.cs")
+    src, mod_src = rd("Source", "NullThingClassGuard", "NullThingClassGuard.cs"), rd("Source", "RM_PatchesMod.cs")
     got = null_guard_problems(src, mod_src)
     check("null-thingClass guard: shipped source", got == [], got)
     breaks = [("the target renamed", src.replace('"GenerateStartingPolicies"', '"GenerateStartingPolicy"'), mod_src),
@@ -433,7 +176,7 @@ def null_guard_check():
               ("mod not named", src.replace("def.modContentPack?.PackageId", "def.defName"), mod_src),
               ("toggle ignored", src.replace("if (!RM_PatchesSettings.nullThingClassGuard)\n                return;", ""), mod_src),
               ("defaults off", src, mod_src.replace("nullThingClassGuard = true;", "nullThingClassGuard = false;")),
-              ("checkbox removed", src, mod_src.replace("ref RM_PatchesSettings.nullThingClassGuard", "ref RM_PatchesSettings.caiFogForcedOff"))]
+              ("checkbox removed", src, mod_src.replace("ref RM_PatchesSettings.nullThingClassGuard", "ref RM_PatchesSettings.metalStoneNonFlammable"))]
     for name, a, b in breaks:
         check("break: planted '%s' changed the text" % name, (a, b) != (src, mod_src))
         check("break: null guard %s is reported" % name, len(null_guard_problems(a, b)) >= 1)
@@ -495,7 +238,7 @@ def cut_drug_guard_problems(src, mod_src):
 
 def cut_drug_guard_check():
     rd = lambda *p: open(os.path.join(HERE, *p), encoding="utf-8").read()
-    src, mod_src = rd("Source", "CutDrugPolicyGuard", "CutDrugPolicyGuard.cs"), rd("Source", "CaiFogOff", "RM_PatchesMod.cs")
+    src, mod_src = rd("Source", "CutDrugPolicyGuard", "CutDrugPolicyGuard.cs"), rd("Source", "RM_PatchesMod.cs")
     src, mod_src = src.replace("\r\n", "\n"), mod_src.replace("\r\n", "\n")
     got = cut_drug_guard_problems(src, mod_src)
     check("cut-drug repair: shipped source", got == [], got)
@@ -508,7 +251,7 @@ def cut_drug_guard_check():
               ("nothing removed", src.replace("entries.RemoveAt(i);", ""), mod_src),
               ("removal unnamed", src.replace('Log.Message(LogTag + " " + drug.defName', 'Log.Message(LogTag + " "'), mod_src),
               ("defaults off", src, mod_src.replace("cutDrugPolicyGuard = true;", "cutDrugPolicyGuard = false;")),
-              ("checkbox removed", src, mod_src.replace("ref RM_PatchesSettings.cutDrugPolicyGuard", "ref RM_PatchesSettings.caiFogForcedOff"))]
+              ("checkbox removed", src, mod_src.replace("ref RM_PatchesSettings.cutDrugPolicyGuard", "ref RM_PatchesSettings.metalStoneNonFlammable"))]
     for name, a, b in breaks:
         check("break: planted '%s' changed the text" % name, (a, b) != (src, mod_src))
         check("break: cut-drug repair %s is reported" % name, len(cut_drug_guard_problems(a, b)) >= 1)
@@ -563,7 +306,7 @@ def log_spam_problems(src, mod_src):
 
 def log_spam_check():
     rd = lambda *p: open(os.path.join(HERE, *p), encoding="utf-8").read().replace("\r\n", "\n")
-    src, mod_src = rd("Source", "LogSpamOff", "LogSpamOff.cs"), rd("Source", "CaiFogOff", "RM_PatchesMod.cs")
+    src, mod_src = rd("Source", "LogSpamOff", "LogSpamOff.cs"), rd("Source", "RM_PatchesMod.cs")
     got = log_spam_problems(src, mod_src)
     check("log spam off: shipped source", got == [], got)
     breaks = [("Intimacy's method renamed", src.replace('"HandNotesToEuterpe"', '"HandNotes"'), mod_src),
@@ -572,7 +315,7 @@ def log_spam_check():
               ("toggle ignored", src.replace("if (!RM_PatchesSettings.quietThirdPartyLogSpam)\n                return true;", ""), mod_src),
               ("the original still runs", src.replace("return false;\n        }\n    }", "return true;\n        }\n    }"), mod_src),
               ("defaults off", src, mod_src.replace("quietThirdPartyLogSpam = true;", "quietThirdPartyLogSpam = false;")),
-              ("checkbox removed", src, mod_src.replace("ref RM_PatchesSettings.quietThirdPartyLogSpam", "ref RM_PatchesSettings.caiFogForcedOff"))]
+              ("checkbox removed", src, mod_src.replace("ref RM_PatchesSettings.quietThirdPartyLogSpam", "ref RM_PatchesSettings.metalStoneNonFlammable"))]
     for name, a, b in breaks:
         check("break: planted '%s' changed the text" % name, (a, b) != (src, mod_src))
         check("break: log spam off %s is reported" % name, len(log_spam_problems(a, b)) >= 1)
@@ -609,7 +352,7 @@ def metal_nonflammable_problems(src, mod_src):
 
 def metal_nonflammable_check():
     rd = lambda *p: open(os.path.join(HERE, *p), encoding="utf-8").read().replace("\r\n", "\n")
-    src, mod_src = rd("Source", "MetalNonFlammable", "MetalNonFlammable.cs"), rd("Source", "CaiFogOff", "RM_PatchesMod.cs")
+    src, mod_src = rd("Source", "MetalNonFlammable", "MetalNonFlammable.cs"), rd("Source", "RM_PatchesMod.cs")
     got = metal_nonflammable_problems(src, mod_src)
     check("metal non-flammable: shipped source", got == [], got)
     srchash = rd("Assemblies", "RimMandrakePatches.dll.srchash")
@@ -622,7 +365,7 @@ def metal_nonflammable_check():
               ("toggle ignored", src.replace("if (!RM_PatchesSettings.metalStoneNonFlammable)", "if (false)"), mod_src),
               ("a mod def named in Apply", src.replace("public static void Apply()", "public static void Apply()\n{ var x = \"RSW_Durasteel\";"), mod_src),
               ("defaults off", src, mod_src.replace("metalStoneNonFlammable = true;", "metalStoneNonFlammable = false;")),
-              ("checkbox removed", src, mod_src.replace("ref RM_PatchesSettings.metalStoneNonFlammable", "ref RM_PatchesSettings.caiFogForcedOff"))]
+              ("checkbox removed", src, mod_src.replace("ref RM_PatchesSettings.metalStoneNonFlammable", "ref RM_PatchesSettings.nullThingClassGuard"))]
     for name, a, b in breaks:
         check("break: planted '%s' changed the text" % name, (a, b) != (src, mod_src))
         check("break: metal non-flammable %s is reported" % name, len(metal_nonflammable_problems(a, b)) >= 1)
@@ -648,11 +391,11 @@ def metal_nonflammable_check():
 
 
 def unmeasured_paths_check():
-    """Missing external inputs (DLLs, decomp files, dnfile) in cai_fog_check, null_guard_check, and
+    """Missing external inputs (DLLs, decomp files, dnfile) in null_guard_check and
     cut_drug_guard_check must record via unread() so main() exits UE.UNMEASURED_RC rather than 0."""
     import contextlib
     import io
-    global CAI_DLL, RW_DECOMP, CDG_DECOMP, RW_DLL
+    global RW_DECOMP, CDG_DECOMP, RW_DLL
 
     class _BlockLht:
         def find_spec(self, fullname, path, target=None):
@@ -660,16 +403,14 @@ def unmeasured_paths_check():
                 raise ImportError("blocked for test")
             return None
 
-    def probe(fn, *, cai=None, rw_decomp=None, cdg_decomp=None, rw_dll=None, block_lht=False):
-        global CAI_DLL, RW_DECOMP, CDG_DECOMP, RW_DLL
-        saved = (list(FAILS), list(UNREAD), CAI_DLL, RW_DECOMP, CDG_DECOMP, RW_DLL,
+    def probe(fn, *, rw_decomp=None, cdg_decomp=None, rw_dll=None, block_lht=False):
+        global RW_DECOMP, CDG_DECOMP, RW_DLL
+        saved = (list(FAILS), list(UNREAD), RW_DECOMP, CDG_DECOMP, RW_DLL,
                  sys.modules.get("lint_harmony_targets"), list(sys.meta_path))
         blocker = _BlockLht()
         try:
             FAILS[:] = []
             UNREAD[:] = []
-            if cai is not None:
-                CAI_DLL = cai
             if rw_decomp is not None:
                 RW_DECOMP = rw_decomp
             if cdg_decomp is not None:
@@ -685,18 +426,14 @@ def unmeasured_paths_check():
         finally:
             FAILS[:] = saved[0]
             UNREAD[:] = saved[1]
-            CAI_DLL, RW_DECOMP, CDG_DECOMP, RW_DLL = saved[2:6]
-            if saved[6] is not None:
-                sys.modules["lint_harmony_targets"] = saved[6]
+            RW_DECOMP, CDG_DECOMP, RW_DLL = saved[2:5]
+            if saved[5] is not None:
+                sys.modules["lint_harmony_targets"] = saved[5]
             else:
                 sys.modules.pop("lint_harmony_targets", None)
-            sys.meta_path[:] = saved[7]
+            sys.meta_path[:] = saved[6]
 
     missing = os.path.join(HERE, "__nonexistent_resource__")
-    u1 = probe(cai_fog_check, cai=missing)
-    check("unmeasured: cai_fog_check records unread when CAI_DLL is absent", len(u1) == 1, u1)
-    u2 = probe(cai_fog_check, cai=__file__, block_lht=True)
-    check("unmeasured: cai_fog_check records unread when dnfile is missing", len(u2) == 1, u2)
     u3 = probe(null_guard_check, rw_decomp=missing, rw_dll=missing)
     check("unmeasured: null_guard_check records unread when RW_DECOMP and RW_DLL are absent", len(u3) == 2, u3)
     u4 = probe(null_guard_check, rw_decomp=missing, rw_dll=__file__, block_lht=True)
@@ -709,27 +446,61 @@ def unmeasured_paths_check():
           len(u6) == 2 and any("dnfile" in s for s in u6), u6)
 
 
+def wasded_pawn_fix_problems(src, mod_src):
+    """[problem] for WasdedPawnDrawPathFix: installed from RM_PatchesMod's constructor (before CallAll),
+    wrapped in try/catch, gated on addvans.wasdedpawn and on Prefix_DrawPath still having the broken
+    Pawn_PathFollower parameter, intercepts Harmony.Patch only for (PawnPath.DrawPath, WASDHarmonyPatch.Prefix_DrawPath),
+    and substitutes a parameterless wrapper forwarding to Prefix_DrawPath(null)."""
+    import re
+    out = []
+    if 'TargetModId = "addvans.wasdedpawn"' not in src or 'TargetTypeName = "wasdedPawn.WASDHarmonyPatch"' not in src:
+        out.append("missing TargetModId or TargetTypeName constant")
+    if "catch (Exception ex)" not in src:
+        out.append("Install() is not wrapped in try/catch to protect RM_PatchesMod construction")
+    if 'ModLister.GetActiveModWithIdentifier(TargetModId, true) == null' not in src:
+        out.append("not gated on addvans.wasdedpawn being active")
+    if "ps.Length == 1 && ps[0].ParameterType == typeof(Pawn_PathFollower)" not in src:
+        out.append("does not check that Prefix_DrawPath still takes Pawn_PathFollower")
+    if "AccessTools.Method(typeof(PawnPath), nameof(PawnPath.DrawPath))" not in src:
+        out.append("does not resolve PawnPath.DrawPath")
+    if "harmony.CreateProcessor(harmonyPatch)" not in src or "processor.AddPrefix(" not in src:
+        out.append("does not install via CreateProcessor(harmonyPatch).AddPrefix(...) to avoid self-recursion")
+    if "if (redirected || original == null || prefix == null)" not in src or "original != drawPathMethod || prefix.method != badPrefixMethod" not in src:
+        out.append("Harmony.Patch prefix is not short-circuited and restricted to the single (PawnPath.DrawPath, badPrefixMethod) pair")
+    if "private static bool Prefix_DrawPath_Fixed()" not in src or "fn(null)" not in src:
+        out.append("replacement prefix is not a parameterless wrapper forwarding to Prefix_DrawPath(null)")
+    if not re.search(r"public RM_PatchesMod\(ModContentPack content\)\s*:\s*base\(content\)\s*\{[^}]*WasdedPawnDrawPathFix\.Install\(\);", mod_src, re.S):
+        out.append("RM_PatchesMod constructor does not call WasdedPawnDrawPathFix.Install() before CallAll")
+    return out
+
+
+def wasded_pawn_fix_check():
+    rd = lambda *p: open(os.path.join(HERE, *p), encoding="utf-8").read()
+    src = rd("Source", "WasdedPawnDrawPathFix", "WasdedPawnDrawPathFix.cs").replace("\r\n", "\n")
+    mod_src = rd("Source", "RM_PatchesMod.cs").replace("\r\n", "\n")
+    got = wasded_pawn_fix_problems(src, mod_src)
+    check("wasded pawn DrawPath fix: shipped source", got == [], got)
+    breaks = [
+        ("try/catch removed", src.replace("catch (Exception ex)", "catch (InvalidOperationException ex)"), mod_src),
+        ("active-mod gate removed", src.replace("if (ModLister.GetActiveModWithIdentifier(TargetModId, true) == null)\n                    return;", ""), mod_src),
+        ("wrong-param signature guard removed", src.replace("ps.Length == 1 && ps[0].ParameterType == typeof(Pawn_PathFollower)", "true"), mod_src),
+        ("filter widened", src.replace("original != drawPathMethod || prefix.method != badPrefixMethod", "false"), mod_src),
+        ("not installed in Mod ctor", src, mod_src.replace("WasdedPawnDrawPathFix.Install();", "")),
+    ]
+    for name, a, b in breaks:
+        check("break: planted '%s' changed the text" % name, (a, b) != (src, mod_src))
+        check("break: wasded pawn fix %s is reported" % name, len(wasded_pawn_fix_problems(a, b)) >= 1)
+
+
 def main():
     spec = importlib.util.spec_from_file_location("mp_v", os.path.join(HERE, "validation.py"))
     v = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(v)
     shipped = v.unguarded_ops()
     check("shipped Patches/: every top-level op guarded", shipped == [], shipped)
-    # Run the offline cai_fog_forced_off_static chain through modcheck's runner (catches Source/*/*.cs srchash drift in validation.py).
-    from modcheck import runner as _mc_runner
-    from northstar_driver.session import FastSession as _FastSession
-    from northstar_driver.transport import MockGame as _MockGame, MockTransport as _MockTransport
-    _own_cai = v.Suite("MandrakePatches")
-    _own_cai.toggles = []
-    _own_cai.chains = [(n, f) for n, f in v.suite.chains if n == "cai_fog_forced_off_static"]
-    with _FastSession(transport=_MockTransport(_MockGame()), strict=False) as _sess:
-        _res_cai = _mc_runner.run_suite(_own_cai, _sess, anchor=None, mod=None)
-    _cai_verdicts = {c["name"]: (c["verdict"], c.get("detail", ""))
-                     for ch in _res_cai["chains"] for c in ch["components"]}
-    check("validation.py chain cai_fog_forced_off_static PASSes on shipped source",
-          _cai_verdicts == {"cai_fog_forced_off_by_default": ("PASS", "")}, _cai_verdicts)
     anima_check()
-    cai_fog_check()
+    assembly_stamp_check()
+    wasded_pawn_fix_check()
     null_guard_check()
     cut_drug_guard_check()
     log_spam_check()

@@ -152,6 +152,7 @@ RETIRED_SOURCE_MODS = {
     "ReGrowth 2",                     # retired 2026-10-18 (460a7fe81): its patches and rows left the ship
     "Vanilla Factions Expanded - Insectoids 2",   # retired 2026-10-18 (c3e7e84a8)
     "Rim of Madness - Bones Unofficial Fix",      # retired 2026-11-03 (BONES_LEAN_PORT_BUILD_TREELESS_WORLD)
+    "[1.6] CAI 5000 - Advanced AI + Fog Of War (continued)",  # krkr.rule56, retired 2027-01-02 (RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE)
 }
 
 

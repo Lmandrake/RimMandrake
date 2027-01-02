@@ -3826,24 +3826,6 @@
     </match>
   </Operation>
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/ResearchProjectDef[defName="SpacerCCTV"]</xpath>
-    <match Class="PatchOperationSequence">
-      <operations>
-      <li Class="PatchOperationConditional">
-        <xpath>Defs/ResearchProjectDef[defName="SpacerCCTV"]/techLevel</xpath>
-        <match Class="PatchOperationReplace">
-          <xpath>Defs/ResearchProjectDef[defName="SpacerCCTV"]/techLevel</xpath>
-          <value><techLevel>Industrial</techLevel></value>
-        </match>
-        <nomatch Class="PatchOperationAdd">
-          <xpath>Defs/ResearchProjectDef[defName="SpacerCCTV"]</xpath>
-          <value><techLevel>Industrial</techLevel></value>
-        </nomatch>
-      </li>
-      </operations>
-    </match>
-  </Operation>
-  <Operation Class="PatchOperationConditional">
     <xpath>Defs/ResearchProjectDef[defName="SpacerElectronics"]</xpath>
     <match Class="PatchOperationSequence">
       <operations>

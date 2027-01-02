@@ -302,6 +302,237 @@
       "outOf": "every list",
       "commit": "RIMMANDRAKE_GEMINI_MOD_LIST_SHRINK_20270101",
       "why": "the user, 2027-01-01 7:06 PM PST: \"Use Gemini to assess any of the previously used mods we don't need anymore. Shrink that dependency list!\" Cannot run on RimWorld 1.7 (Waylith): GameVersionDiff and decompilation of Workshop 3272330410 RW_PlanetAtmosphere.dll prove all visual features (atmosphere, clouds, rings, flare) execute inside Update(), which hits 8 broken Unity/Waylith APIs (CommandBuffer.Blit, SetGlobalColor, GetTemporaryRT, SetRenderTarget, Mesh.RecalculateTangents, Camera.get_actualRenderingPath, RenderTargetIdentifier.op_Implicit); only 1.6/Patches/Patches.xml still runs on 1.7, deleting vanilla Sun/Glow/Clouds layers; RM_SunFlareOcclusionPatch.cs already returns cleanly when absent (confirmed by adversarial second look)"
+    },
+    {
+      "packageId": "unlimitedhugs.allowtool",
+      "modNames": [
+        "Allow Tool"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Older doubles\". 1.6-only bulk designator suite duplicated by 1.7-native keyz182.keyzallowutilities; required unlimitedhugs.hugslib. 0 remaining mods depend on it (PerformanceOptimizer only gates an optional compat check)."
+    },
+    {
+      "packageId": "unlimitedhugs.hugslib",
+      "modNames": [
+        "HugsLib"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Older doubles\". 1.6-only legacy framework whose sole active consumer was unlimitedhugs.allowtool; About.xml and 562-DLL CLR AssemblyRef scan confirmed 0 remaining active mods require HugsLib on 1.7 (MapPreview only listed it under v1.3, StackableChunks 1.7 and ChangeMapEdge v1.6 carry zero HugsLib refs)."
+    },
+    {
+      "packageId": "kathanon.searchablemenus",
+      "modNames": [
+        "Searchable Menus"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Older doubles\". 1.6-only float-menu search bar duplicated by 1.7-native hellrevenger.searchoption; required kathanon.floatsubmenu."
+    },
+    {
+      "packageId": "kathanon.floatsubmenu",
+      "modNames": [
+        "Float Sub-Menus"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Older doubles\". Library required solely by kathanon.searchablemenus; 0 remaining outside or repo consumers."
+    },
+    {
+      "packageId": "krkr.rule56",
+      "modNames": [
+        "[1.6] CAI 5000 - Advanced AI + Fog Of War (continued)"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Smarter raider AI\". 1.6-only combat AI + fog mod pulling in zetrith.prepatcher; MandrakePatches CaiFogOff (source/setting/loadAfter) and ResearchRetag CCTV rows/forceLoadAfter cleaned alongside. 0 remaining outside hard dependents (MeleeAnimation gates Patch_CAI5000 on IfModActive)."
+    },
+    {
+      "packageId": "zetrith.prepatcher",
+      "modNames": [
+        "Prepatcher"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Smarter raider AI\". 1.6-only Mono pre-patcher required solely by krkr.rule56; bundled stale 0Harmony.dll caused 2 of the 5 baseline red lines on RimWorld 1.7. About.xml and 562-DLL CLR AssemblyRef scan confirmed 0 remaining active mods require it on 1.7 (VEF and Big and Small 1.7 use Waylith built-in RimWorldWaylith.PrepatcherCompat)."
+    },
+    {
+      "packageId": "lordfelix.rimcontrol",
+      "modNames": [
+        "Rim Control"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Unused editor menus\". Unused in-game item/stat editor (4.9s static ctor, empty default config, 0 callers); we author balance directly in src/."
+    },
+    {
+      "packageId": "bs.xenotypespawncontrol",
+      "modNames": [
+        "Xenotype Spawn Control"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Unused editor menus\". Unused 1.6-only xenotype spawn-weight menu (1.0s static ctor, no live config, 0 callers); UtinniPatches owns faction xenotype spawn sets."
+    },
+    {
+      "packageId": "co.uk.epicguru.factionloadout",
+      "modNames": [
+        "Rimsential - Total Control: Continued"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Unused editor menus\". Unused 1.6-only faction loadout editor (5 DLLs, no live config, 0 callers); UtinniPatches/AshkarrInhabited own faction loadouts."
+    },
+    {
+      "packageId": "com.makeitso.configurabletechprints",
+      "modNames": [
+        "Configurable Techprints"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Unused editor menus\". Unused 1.6-only techprint settings menu (no live config); ResearchRetag owns techprint gating directly in RUT_TechprintGating.xml (NativeTechprint_DefModExtension FindMod guards removed from build_techprint_patches.py and regenerated)."
+    },
+    {
+      "packageId": "mlie.incidentdisabler",
+      "modNames": [
+        "Incident Disabler (Continued)"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Unused editor menus\". Unused in-game incident toggle menu (no live config, 0 callers); UtinniPatches bans unwanted incidents in XML."
+    },
+    {
+      "packageId": "azravos.factioncustomizer",
+      "modNames": [
+        "Faction Customizer"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Unused editor menus\". Unused in-game faction editor (empty default config, 0 callers); UtinniPatches authors Ash'karr factions."
+    },
+    {
+      "packageId": "hali.modifylandingtile",
+      "modNames": [
+        "Modify Tiles at Game Start"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Unused editor menus\". Worldgen-only landing-tile dev command (0 callers); Ash'karr is a frozen painted planet."
+    },
+    {
+      "packageId": "m00nl1ght.unofficialupdates.preparelanding",
+      "modNames": [
+        "Prepare Landing (Continued)"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Unused editor menus\". World-map landing tile search filter (0 callers); campaign uses a fixed home tile / frozen world."
+    },
+    {
+      "packageId": "alleykat.persistentprecepts",
+      "modNames": [
+        "Persistent Precepts"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Unused editor menus\". Ideoligion-editor toggle (0 callers); campaign ships pre-authored The Salvation.rid."
+    },
+    {
+      "packageId": "plusblankplus.scenarioamenderfork",
+      "modNames": [
+        "Scenario Amender [1.7]"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Unused editor menus\". Mid-save scenario editor button (0 callers); campaign scenario lives in src/."
+    },
+    {
+      "packageId": "funkyshit.mods.worldedit.alpha",
+      "modNames": [
+        "WorldEdit 2.0"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Unused editor menus\". In-game planet editor (0 callers); Ash'karr is frozen and edited via PaintedPlanet/bridge scripts."
+    },
+    {
+      "packageId": "snobi.mutatorworldicons",
+      "modNames": [
+        "MutatorWorldIcons"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Unused editor menus\". 1.6-only world-map habitat/plant icon overlay (0 callers); redundant with AshkarrLandmarkArt."
+    },
+    {
+      "packageId": "scorpio.resourcedictionary",
+      "modNames": [
+        "Resource Dictionary"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Unused editor menus\". Unused 1.6-only material-merging tool (no live config, 0 callers); Minerals/TrueWeight curate our material roster."
+    },
+    {
+      "packageId": "arandomkiwi.rimthemes",
+      "modNames": [
+        "RimThemes"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Menu themes, backstories\". UI theme manager superseded by MenuShell native old-scope skin (MenuShell has zero hard dep or C# reference to RimThemes; optional RimThemes/Utinni Shell theme folder stays for any player who runs RimThemes)."
+    },
+    {
+      "packageId": "vanillaexpanded.vanillabackstoriesexpanded",
+      "modNames": [
+        "Vanilla Backstories Expanded"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "user card 2027-01-01 (\"Which of these may go?\"): picked \"Menu themes, backstories\". 174 generic RimWorld backstories diluting Ash'karr lore; all 3 founder backstories (VBE_ClonedHeir, VBE_Standardbearer, VBE_GiftedBurnout) were already ported into PawnFlavor/Defs/Founders/Backstories_Founders.xml and all 6 founders + Scenario_Utinni cite 0 VBE defs."
+    },
+    {
+      "packageId": "koth.isid",
+      "modNames": [
+        "Infestations Spawn in Darkness 1.6",
+        "Infestations Spawn in Darkness (Continued)"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "the user, 2027-01-01 7:06 PM PST: \"Please assess if we need with those three mods. If not drop them.\" Conductor call: drop it — its koth.isid row loads nothing today (Workshop 3551839891 renamed packageId to Koth.InfestationsSpawnInDarkness) and Core infestations are banned planet-wide."
+    },
+    {
+      "packageId": "koth.infestationsspawnindarkness",
+      "modNames": [
+        "Infestations Spawn in Darkness"
+      ],
+      "retiredOn": "2027-01-02",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_DROP_THE_21_OUTSIDE_MODS_HE_PICKED_ON_THE",
+      "why": "the user, 2027-01-01 7:06 PM PST: \"Please assess if we need with those three mods. If not drop them.\" Conductor call: drop it — renamed packageId of Workshop 3551839891 (formerly koth.isid); retired alongside koth.isid so neither ID can re-enter a list."
     }
   ]
 }
