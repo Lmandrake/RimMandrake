@@ -453,8 +453,10 @@ def wasded_pawn_fix_problems(src, mod_src):
     and substitutes a parameterless wrapper forwarding to Prefix_DrawPath(null)."""
     import re
     out = []
-    if 'TargetModId = "addvans.wasdedpawn"' not in src or 'TargetTypeName = "wasdedPawn.WASDHarmonyPatch"' not in src:
-        out.append("missing TargetModId or TargetTypeName constant")
+    if ('TargetModId = "addvans.wasdedpawn"' not in src
+            or 'TargetTypeName = "wasdedPawn.WASDHarmonyPatch"' not in src
+            or 'TargetPrefixName = "Prefix_DrawPath"' not in src):
+        out.append("missing TargetModId, TargetTypeName, or TargetPrefixName constant")
     if "catch (Exception ex)" not in src:
         out.append("Install() is not wrapped in try/catch to protect RM_PatchesMod construction")
     if 'ModLister.GetActiveModWithIdentifier(TargetModId, true) == null' not in src:
@@ -463,8 +465,10 @@ def wasded_pawn_fix_problems(src, mod_src):
         out.append("does not check that Prefix_DrawPath still takes Pawn_PathFollower")
     if "AccessTools.Method(typeof(PawnPath), nameof(PawnPath.DrawPath))" not in src:
         out.append("does not resolve PawnPath.DrawPath")
-    if "harmony.CreateProcessor(harmonyPatch)" not in src or "processor.AddPrefix(" not in src:
-        out.append("does not install via CreateProcessor(harmonyPatch).AddPrefix(...) to avoid self-recursion")
+    if "harmony.CreateProcessor(harmonyPatch)" not in src or "processor.AddPrefix(" not in src or "processor.Patch();" not in src:
+        out.append("does not install via CreateProcessor(harmonyPatch).AddPrefix(...).Patch() to avoid self-recursion")
+    if "ref HarmonyMethod prefix" not in src or "prefix = replacement;" not in src:
+        out.append("Prefix_HarmonyPatch does not take ref HarmonyMethod prefix and assign prefix = replacement")
     if "if (redirected || original == null || prefix == null)" not in src or "original != drawPathMethod || prefix.method != badPrefixMethod" not in src:
         out.append("Harmony.Patch prefix is not short-circuited and restricted to the single (PawnPath.DrawPath, badPrefixMethod) pair")
     if "private static bool Prefix_DrawPath_Fixed()" not in src or "fn(null)" not in src:
@@ -484,6 +488,10 @@ def wasded_pawn_fix_check():
         ("try/catch removed", src.replace("catch (Exception ex)", "catch (InvalidOperationException ex)"), mod_src),
         ("active-mod gate removed", src.replace("if (ModLister.GetActiveModWithIdentifier(TargetModId, true) == null)\n                    return;", ""), mod_src),
         ("wrong-param signature guard removed", src.replace("ps.Length == 1 && ps[0].ParameterType == typeof(Pawn_PathFollower)", "true"), mod_src),
+        ("TargetPrefixName misspelled", src.replace('"Prefix_DrawPath"', '"Prefix_DrawPaths"'), mod_src),
+        ("processor.Patch() omitted", src.replace("processor.Patch();", ""), mod_src),
+        ("ref dropped from prefix parameter", src.replace("ref HarmonyMethod prefix", "HarmonyMethod prefix"), mod_src),
+        ("prefix reassignment omitted", src.replace("prefix = replacement;", ""), mod_src),
         ("filter widened", src.replace("original != drawPathMethod || prefix.method != badPrefixMethod", "false"), mod_src),
         ("not installed in Mod ctor", src, mod_src.replace("WasdedPawnDrawPathFix.Install();", "")),
     ]
