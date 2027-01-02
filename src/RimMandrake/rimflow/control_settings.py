@@ -41,6 +41,7 @@ STEPS = {
     "role-caps": 3,
     "account-plan": 3,
     "machine-closed": 2,
+    "detached-claude-limit": 2,
     "seat-window-models": 2,
     "role-models": 2,
     "role-model-fresh-reader-claude": 2,
@@ -499,6 +500,14 @@ DECLARATIONS = registry((
                 "(design/specs/2026-12-12-machine-disk-layout/study.md); before this setting no switch carried it "
                 "(design/specs/2026-12-12-machine-closed/boundary.md).",
                 "machine-closed", _SEED, ("machine_closed.machines",)),
+    Declaration("detached.claude_at_once",
+                ValueType("map", keys=("n", "until"), required=("n", "until"),
+                          fields=(("n", ValueType("int", bounds=(1, 20))), ("until", ValueType("str", bounds=(20, 40))))), 2,
+                "More detached runs at once than the week of the Claude accounts can carry: every account reaches its line "
+                "before the first refill, and all new work then stops.",
+                "Measured 2027-01-01: detached runs were 51% of a day's Claude use, and the forecast was 146 points short of "
+                "Wed Jan 6 (OPS DECISION OP-20270101T1505Z). until: ISO time with its offset; past it there is no limit.",
+                "detached-claude-limit", _SEED, ("detached.claude_at_once",)),
     # How the art daemon draws (design/specs/2026-12-25-art-drawn-together/boundary.md). Read by drawtogether.Way while the
     # daemon runs; no restart.
     Declaration("art.program_finishes", ValueType("bool"), 2,

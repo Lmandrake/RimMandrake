@@ -148,6 +148,85 @@ def t_a_capacity_refused_hand_launch_is_queued():
                   % (q[0]["argv"],))
 
 
+LIMIT = {"n": 3, "until": "2027-01-06T12:00:00-08:00"}
+BEFORE, AFTER = 1799000000.0, 1799300000.0      # Jan 3 and Jan 6 7:33 PM PST 2027
+
+
+def _slots(live, limit=LIMIT, now=BEFORE):
+    """The stood-in limit: the store's value, the live runs and the clock. -> the call that puts the real one back."""
+    saved, DH.CLAUDE_LIMIT_READER = DH.CLAUDE_LIMIT_READER, lambda: (limit, list(live), now)
+
+    def back():
+        DH.CLAUDE_LIMIT_READER = saved
+    return back
+
+
+def t_a_launch_over_the_limit_of_claude_runs_waits_in_the_queue():
+    for name, extra in (("a hand launch", ()), ("a program's launch", ("--by-program", "tip_check")),
+                        ("a launch for a host", ("--host", "stevedesktop"))):
+        reset()
+        back = _slots(["run-a", "run-b", "run-c"])
+        try:
+            rc, out = cli(launch_argv("ITEM_FOUR", extra=extra))
+            check(rc == HQ.QUEUED_RC and not W.starts and [e["item"] for e in HQ.entries()] == ["ITEM_FOUR"],
+                  "3 live of 3: %s waits in the queue and nothing starts (exit %s, %s)" % (name, rc, out[-200:]))
+            check(all(w in out for w in ("run-a", "run-b", "run-c", "detached.claude_at_once", LIMIT["until"])),
+                  "the wait names the live runs, the setting and its end")
+            HQ.drain(runner=runner)
+            check(not W.starts and len(HQ.entries()) == 1, "%s: a drain at the limit keeps the entry" % name)
+        finally:
+            back()
+    reset()
+    back = _slots(["run-a", "run-b", "run-c"])
+    try:
+        cli(launch_argv("ITEM_FOUR", extra=("--by-program", "tip_check")))
+    finally:
+        back()
+    back = _slots(["run-a", "run-b"])
+    try:
+        HQ.drain(runner=runner)
+        check(len(W.starts) == 1 and not HQ.entries(), "a run ends: the drain starts the program's launch that waited")
+    finally:
+        back()
+
+
+def t_under_the_limit_or_past_its_end_a_launch_starts():
+    for name, args in (("2 live of 3", (["a", "b"],)), ("past its end", (["a", "b", "c", "d"], LIMIT, AFTER)),
+                       ("no row in the store", (["a", "b", "c", "d"], None))):
+        reset()
+        back = _slots(*args)
+        try:
+            rc, out = cli(launch_argv("ITEM_GO"))
+            check(rc == 0 and len(W.starts) == 1 and not HQ.entries(), "%s: the launch starts (exit %s)" % (name, rc))
+        finally:
+            back()
+
+
+def t_a_limit_that_cannot_be_read_is_said_and_the_launch_goes_on():
+    def broken():
+        raise OSError("the folder is gone")
+    for name, read in (("the reader fails", broken), ("its end is no time", lambda: ({"n": 3, "until": "soon"}, list("abcd"), BEFORE))):
+        reset()
+        saved, DH.CLAUDE_LIMIT_READER = DH.CLAUDE_LIMIT_READER, read
+        try:
+            rc, out = cli(launch_argv("ITEM_BLIND"))
+            check(rc == 0 and len(W.starts) == 1 and "COULD NOT LOOK" in out, "%s: said, and the launch starts (%s)" % (name, out[-160:]))
+        finally:
+            DH.CLAUDE_LIMIT_READER = saved
+
+
+def t_the_live_claude_runs_are_counted_from_the_run_records():
+    recs = [{"unit": "here", "status": "running"}, {"unit": "there", "status": "launching", "host": "h"},
+            {"unit": "gone", "status": "running"}, {"unit": "ended", "status": "finished"}]
+    saved = DH.all_records, DH.live_status
+    DH.all_records = lambda root=None, **k: iter(recs)
+    DH.live_status = lambda rec, **k: "dead" if rec["unit"] == "gone" else rec["status"]
+    try:
+        check(DH.live_claude_runs() == ["here", "there"], "runs here and on a host count; an ended and a dead one do not")
+    finally:
+        DH.all_records, DH.live_status = saved
+
+
 def t_the_load_hold_is_queued():
     reset()
     W.load = HIGH
@@ -715,6 +794,10 @@ def _run(t):
 def main():
     _run(t_a_capacity_refused_hand_launch_is_queued)
     _run(t_the_load_hold_is_queued)
+    _run(t_a_launch_over_the_limit_of_claude_runs_waits_in_the_queue)
+    _run(t_under_the_limit_or_past_its_end_a_launch_starts)
+    _run(t_a_limit_that_cannot_be_read_is_said_and_the_launch_goes_on)
+    _run(t_the_live_claude_runs_are_counted_from_the_run_records)
     _run(t_other_refusals_are_not_queued)
     _run(t_a_programs_launch_is_not_queued)
     _run(t_no_drainer_no_queue)

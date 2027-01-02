@@ -4446,6 +4446,51 @@ def record_despite_load_note(rec, unit, clone, root, runner):
     return warn
 
 
+CLAUDE_LIMIT_READER = None      # a test's stand-in: () -> (the setting's value or None, the live units, now)
+
+
+def live_claude_runs(runner=subprocess.run, now=None, root=None):
+    """-> the units of the detached runs that are live, here and on the hosts this machine launched on, less the run this
+    launch runs inside. Every detached run is on Claude. Raises OSError when the record folder cannot be listed."""
+    me = parent_of(os.environ)
+    return [r["unit"] for r in all_records(root)
+            if r.get("status") in ("launching", "running") and r.get("unit") != me
+            and live_status(r, runner=runner, now=now, root=root) in ("launching", "running")]
+
+
+def claude_slots_hold(reader=None):
+    """-> (held text or None, note or None). While the store setting detached.claude_at_once ({n, until}) stands, a launch
+    that would be one more than n live detached runs waits for a run to end: the hand queue keeps it (capacity_queue),
+    a program's launch too. Past `until`, or with no row, there is no limit. A limit that cannot be read is said and the
+    launch goes on. With no stand-in reader, a test's stand-in launch() reads no live run.
+    Page: design/specs/2026-12-15-hand-launch-queue/boundary.md."""
+    import datetime
+    reader = reader or CLAUDE_LIMIT_READER
+    try:
+        if reader is None:
+            if launch is not OWN_LAUNCH:
+                return None, None
+            import control_settings as CS
+            now = time.time()
+            try:
+                limit = CS.setting("detached.claude_at_once")
+            except CS.SettingMissing:
+                return None, None
+            live = None     # read below, only while the limit stands
+        else:
+            limit, live, now = reader()
+        if not limit or now >= datetime.datetime.fromisoformat(limit["until"]).timestamp():
+            return None, None
+        live = live_claude_runs() if live is None else live
+    except Exception as e:  # noqa: BLE001 - a limit that cannot be read never holds the work
+        return None, "NOTE: the limit of detached runs on Claude: COULD NOT LOOK (%s: %s); the launch goes on" % (type(e).__name__, e)
+    if len(live) < limit["n"]:
+        return None, None
+    return ("HELD: no free Claude slots: %d detached runs are live (%s), and the limit is %d at once until %s "
+            "(./pipe settings detached.claude_at_once names who set it and why). To pass: wait for one to end, or the "
+            "Conductor changes the limit with ./pipe set" % (len(live), ", ".join(live), limit["n"], limit["until"])), None
+
+
 def hand_load_hold(args, reader=None):
     """-> (held text or None, note or None, extra fields for the run's record). A hand launch (no --by-program) on this
     machine holds while its load is at or over the machine's line (machine_line.hand_hold: ticket_lane.machine_load_per_core
@@ -4873,7 +4918,7 @@ def caller_faults(args, brief, direct, reader, env=None):
     return (5, prose, "", pre) if prose else (0, "", "", pre)
 
 
-def capacity_queue(args, raw_argv, brief, text, env=None, line=None, reader=None):
+def capacity_queue(args, raw_argv, brief, text, env=None, line=None, reader=None, program_too=False):
     """-> (rc, text) for a hand launch refused with `text`. A refusal that room ends (machine load or full slots:
     hand_queue.capacity_wait) of a hand launch (no --by-program) is kept in the hand queue with its brief and flags and
     exits hand_queue.QUEUED_RC; upkeep.py starts it when a host has room, first come first served, so the
@@ -4881,10 +4926,11 @@ def capacity_queue(args, raw_argv, brief, text, env=None, line=None, reader=None
     have to do that"). A launch the drain runs again (hand_queue.ENTRY_ENV) that still waits exits QUEUED_RC and adds no
     entry. On a machine where no drain runs, the refusal stands with the reason. Any other refusal is unchanged (2).
     line: the direct line that this launch opened before its host refused it; the entry keeps it for the next try.
+    program_too: a program's launch is kept too (claude_slots_hold: tip_check asks for its one fix run a single time).
     Page: design/specs/2026-12-15-hand-launch-queue/boundary.md."""
     import hand_queue as HQ
     env = os.environ if env is None else env
-    if getattr(args, "by_program", None) or not HQ.capacity_wait(text):
+    if (getattr(args, "by_program", None) and not program_too) or not HQ.capacity_wait(text):
         return 2, text
     if env.get(HQ.ENTRY_ENV):
         if line:
@@ -5178,6 +5224,13 @@ def _main(argv=None):
             print(mods_held)
             return 2
         park_extra = dict(park_extra, **mods_extra, **off_extra)
+        full, slots_note = claude_slots_hold()
+        if slots_note:
+            print(slots_note)
+        if full:        # before the line opens: a launch that waits writes nothing in the ledger
+            rc, text = capacity_queue(args, raw_argv, brief_given, full, reader=once, program_too=True)
+            print(text)
+            return rc
         if args.host and args.host.strip().lower() not in ("archmagi", "local"):
             rc_o = open_now()
             if rc_o is not None:

@@ -12,5 +12,6 @@
   "ticket_lane.load_lag_s": 300,
   "art.program_finishes": true,
   "art.pictures_per_request": 4,
-  "machine_closed.machines": []
+  "machine_closed.machines": [],
+  "detached.claude_at_once": {"n": 3, "until": "2027-01-01T00:00:00-08:00"}
 }
