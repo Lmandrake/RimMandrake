@@ -77,6 +77,8 @@ WORKSHOP_ROOT = "/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294
 # absorbed output (Absorbed_AdditionalMods/kotorcore/ModularWeapons2/, 9
 # files) was deleted from the repo; leaving the tuple here would silently
 # regenerate it on the next run against the still-live donor mod.
+NOT_ABSORBED = {"Patch_KotORLightsaberBalancing.xml": "the lightsabers have one set of numbers, in Patches/Armoury_Lightsabers.xml"}
+
 PACKS = [
     ("kotorcore", "3254370945", "guy762.MM.KotORCore", [
         ("VEF", "VEF"),
@@ -239,6 +241,9 @@ def process_pack(label, workshop_id, expected_pkg, subfolders):
         for dirpath, _, files in os.walk(src_root):
             for fn in sorted(files):
                 if not fn.lower().endswith(".xml"):
+                    continue
+                if fn in NOT_ABSORBED:
+                    R.note("SKIP %s: %s" % (fn, NOT_ABSORBED[fn]))
                     continue
                 src_path = os.path.join(dirpath, fn)
                 rel_from_sub = os.path.relpath(src_path, src_root)

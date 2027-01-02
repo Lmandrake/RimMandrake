@@ -30,7 +30,7 @@ Measured on the live post-patch dump of this exact 562-mod stack:
 | slugthrower | 10 | **27** (18–36) | 4.0 → **1.5** |
 | blaster | 10 | **25** (24–34) | 4.0 → **1.6** |
 | vibro | 24 | **44** (35–52) | 1.7 → **0.9** |
-| lightsaber | 28 | **35** (see KNOWN DEFECTS #2 correction — "99" below was this pass's original, unshipped number) | 1.4 → **0.5** |
+| lightsaber | 28 | **35** (see KNOWN DEFECTS #2) | 1.4 → **0.5** |
 | turbolaser | 80 | **1400** (800–2000) | 0.5 → 0.03 |
 | ion / stun / EMP / sonic | 8 | **8 — untouched** | — |
 | explosives | — | **untouched** | — |
@@ -79,26 +79,12 @@ projectile-level patch cannot tell them apart.
 Fix: give a handful of iconic heavies their own projectile defs, or accept the
 mod authors' verdict that a heavy repeater is a faster-firing standard bolt.
 
-### 2. All 15 lightsabers are now identical at 99 — STALE, see correction below
+### 2. The lightsabers have one set of numbers, in a file of their own
 
-A direct consequence of patching the declarer. They share one base
-(`Force_LightsaberBase`), so **one node means one value** — the generator
-computed an 80–120 spread and then wrote a single number. Not wrong, but not a
-spread.
-
-Fix: `PatchOperationAdd` a `tools` block per saber, so Anakin's blade can differ
-from a training foil.
-
-**Correction, 2026-09-06 (`ARMOURY_MELEEPOWER_STALE_1`):** the "99" above is
-from this section's original 2026-08-10/11 pass and is not what ships. KotOR
-Weapons injects its own `<tools Inherit="False">` onto 8 of the 15 sabers
-(`LIGHTSABER_MELEE_PATCH_FAIL_1`, 2026-09-01), so only the other 7 are actually
-reachable through `Force_LightsaberBase` — and `gen_armoury_patch.py`'s
-declarer-vs-live-label comparison (`self_supplied_tools_defnames()`,
-`b5da9f9b`) now writes those 7 at **hilt 12→15, point/edge 28→35**, not 99. A
-fresh regen against a near-current (596/598-mod) dump reproduces this section
-of `Armoury_MeleePower.xml` byte-for-byte, so the shipped 15/35/35 is current,
-not stale — only this paragraph's "99" was.
+Hilt 15, point 35, edge 35, armour penetration 0, for every sword of "Star Wars : The Force - Lightsaber". That mod has held the tools on
+`Force_LightsaberBase` and, since December 2026, on each sword. `Patches/Armoury_Lightsabers.xml` (written by hand) takes the tools off each
+sword and writes one set on the base, so it works for both shapes and for swords that the mod adds later. The two generators leave these swords
+alone. Test: `selftest_lightsaber_numbers.py`. The HanSolo mod Arms loads later and writes the numbers of the user's answer of 2026-12-27.
 
 ### 3. Vibro out-damages blasters, 44 vs 25
 
@@ -140,12 +126,9 @@ line, so one heavy rifle dragged the whole family to 66 — and independent rank
 inverted `RSW_Low_Blue_Blaster_Bolt` (11→66) *above* `High_Blue` (25→34). Ranged
 damage is a property of the projectile, so the **projectile** is the unit of work.
 
-**2. Patches hit raw XML, before inheritance.** All 15 lightsabers inherit tools
-from abstract `Force_LightsaberBase` and declare none of their own, so xpaths
-naming a concrete saber matched **zero nodes** and would have thrown a red error
-every launch. The validator caught 33 of these. Aiming at the declaring ancestor
-fixed it and collapsed 15 operations into 1 — which is also *why* every
-lightsaber had identical stats to begin with.
+**2. Patches hit raw XML, before inheritance.** An xpath that names a def matches only what that def itself declares, not what it inherits, and
+throws a red error on every launch when it matches nothing. The validator caught 33 of these. Aim at the declaring ancestor; where another mod
+moves the declaration, aim at neither place (see the lightsabers above).
 
 **3. Explosives are not a damage rung.** A grenade at damage −1 was assigned 24,
 and the missile launcher was *nerfed* 100→72. Projectiles with damage ≤ 0 are

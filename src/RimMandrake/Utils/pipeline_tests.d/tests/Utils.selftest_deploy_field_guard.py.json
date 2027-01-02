@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_deploy_field_guard.py",
+  "seconds": 2
+}

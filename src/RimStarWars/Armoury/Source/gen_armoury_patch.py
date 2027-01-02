@@ -42,7 +42,9 @@ TWO MISTAKES THIS SCRIPT ENCODES, both found by reading its own output:
 2. Patches hit RAW XML, BEFORE inheritance. Aim at whoever DECLARES the node,
    not at the def you mean, or the xpath matches nothing.
 
-   ...but only where the children really inherit. This script used to say "all
+   ...but only where the children really inherit. (The lightsabers below are an old
+   example: their file is now Patches/Armoury_Lightsabers.xml, and this script
+   leaves them alone.) This script used to say "all
    15 lightsabers inherit tools from Force_LightsaberBase", and that was WRONG:
    KotOR Weapons injects <tools Inherit="False"> onto 8 of them at patch time,
    discarding the base's list. Aiming at the base for those 8 applied cleanly,
@@ -932,10 +934,16 @@ if SELF_SUPPLIED_TOOLS:
           "top-level file runs -- skipped): %d defName(s)"
           % len(SELF_SUPPLIED_TOOLS))
 
+# The swords of "Star Wars : The Force - Lightsaber" have one hand-written file, Patches/Armoury_Lightsabers.xml: that mod moves their tools between
+# this abstract and each sword, and an operation generated for one place fails at the other (seen on the whole list, 2027-01-01).
+SABER_BASE = "Force_LightsaberBase"
+
 wmap = {w["defName"]: w for w in sw_weapons}
 melee_by_mod = collections.defaultdict(list)
 seen_decl, mel_missing, injected, self_supplied_skipped = set(), [], [], []
 for dn, (old, new) in sorted(tool_changes.items()):
+    if getattr(ds.get("ThingDef", dn), "parentName", None) == SABER_BASE:
+        continue
     owner, attr, rec = declarer_of(dn, "tools")
     if owner is None:
         mel_missing.append(dn)

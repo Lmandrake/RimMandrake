@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2027-01-01-deploy-field-guard/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_deploy_field_guard.py"
+}

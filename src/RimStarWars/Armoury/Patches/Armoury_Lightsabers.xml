@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every lightsaber of "Star Wars : The Force - Lightsaber" carries the Armoury's numbers: hilt 15, point 35, edge 35, armour penetration 0
+     (at 0 the one armour that is meant to stop the blade, cortosis, still stops it: gen_armour_patch.py, its header).
+     That mod has held the tools on the abstract Force_LightsaberBase, and since its builds of December 2026 on each sword. So this file aims at
+     neither: it takes the tools off every sword of the family and writes one set on the base, which each sword then inherits, a sword that
+     that mod adds later too. One set for all is the user's answer of 2026-12-27 (one blade, many handles and colours).
+     Written by hand; gen_armoury_patch.py and gen_armour_patch.py leave this family alone. Test: selftest_lightsaber_numbers.py. -->
+<Patch>
+
+  <Operation Class="PatchOperationFindMod">
+    <mods><li>Star Wars : The Force - Lightsaber</li></mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThingDef[@ParentName="Force_LightsaberBase"]/tools</xpath>
+          <match Class="PatchOperationRemove">
+            <xpath>/Defs/ThingDef[@ParentName="Force_LightsaberBase"]/tools</xpath>
+          </match>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/ThingDef[@Name="Force_LightsaberBase"]/tools</xpath>
+          <match Class="PatchOperationRemove">
+            <xpath>/Defs/ThingDef[@Name="Force_LightsaberBase"]/tools</xpath>
+          </match>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>/Defs/ThingDef[@Name="Force_LightsaberBase"]</xpath>
+          <value>
+            <tools>
+              <li>
+                <label>hilt</label>
+                <capacities><li>Blunt</li></capacities>
+                <power>15</power>
+                <armorPenetration>0</armorPenetration>
+                <chanceFactor>0.02</chanceFactor>
+                <cooldownTime>2</cooldownTime>
+              </li>
+              <li>
+                <label>point</label>
+                <capacities><li>Force_SaberStab</li></capacities>
+                <power>35</power>
+                <armorPenetration>0</armorPenetration>
+                <cooldownTime>2</cooldownTime>
+              </li>
+              <li>
+                <label>edge</label>
+                <capacities><li>Force_SaberSlash</li></capacities>
+                <power>35</power>
+                <armorPenetration>0</armorPenetration>
+                <cooldownTime>2</cooldownTime>
+              </li>
+            </tools>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+
+</Patch>

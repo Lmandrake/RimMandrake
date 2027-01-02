@@ -363,27 +363,4 @@
     </match>
   </Operation>
 
-  <Operation Class="PatchOperationFindMod">
-    <mods><li>Star Wars : The Force - Lightsaber</li></mods>
-    <match Class="PatchOperationSequence">
-      <operations>
-        <!-- Force_LightsaberBase / hilt : 12 -> 15 -->
-        <li Class="PatchOperationReplace">
-          <xpath>/Defs/ThingDef[@Name="Force_LightsaberBase"]/tools/li[label="hilt"]/power</xpath>
-          <value><power>15</power></value>
-        </li>
-        <!-- Force_LightsaberBase / point : 28 -> 35 -->
-        <li Class="PatchOperationReplace">
-          <xpath>/Defs/ThingDef[@Name="Force_LightsaberBase"]/tools/li[label="point"]/power</xpath>
-          <value><power>35</power></value>
-        </li>
-        <!-- Force_LightsaberBase / edge : 28 -> 35 -->
-        <li Class="PatchOperationReplace">
-          <xpath>/Defs/ThingDef[@Name="Force_LightsaberBase"]/tools/li[label="edge"]/power</xpath>
-          <value><power>35</power></value>
-        </li>
-      </operations>
-    </match>
-  </Operation>
-
 </Patch>

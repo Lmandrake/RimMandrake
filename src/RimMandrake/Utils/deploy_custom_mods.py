@@ -964,9 +964,9 @@ def _run_with(args, targets, holds, mods_dir, active, idx):
 
     # SWB_BIOMES_DEPLOY_GUARD_DUPLICATE_DEFS: judge the RESULTING game-copy mod
     # set before anything is written. --apply refuses; a plan says it would.
-    guard_block = [] if args.gate else _def_guard(args, targets, holds, mods_dir)
+    guard_block = [] if args.gate else _def_guard(args, targets, holds, mods_dir) + _field_guard(targets, mods_dir)
     if guard_block and args.apply:
-        print("REFUSING --apply: the game copy would carry %d def conflict(s) "
+        print("REFUSING --apply: the game copy would carry %d def or field conflict(s) "
               "listed above. NOTHING WAS WRITTEN." % len(guard_block))
         return 1
 
@@ -1301,6 +1301,25 @@ def _def_guard(args, targets, holds, mods_dir):
             print("    . ... %d more" % (len(old) - 20))
     print()
     return block
+
+
+def _field_guard(targets, mods_dir):
+    """XML fields that the deployed DLLs do not have, after this plan (deploy_field_guard.py). Returns the findings that touch a target."""
+    import deploy_field_guard as F
+    with listed_folder(mods_dir) as (_, entries):
+        mods = {e.name: os.path.join(mods_dir, e.name) for e in entries if e.is_dir(follow_symlinks=True)}
+    mods.update(targets)
+    assembly = F.game_assembly(mods_dir)
+    if not assembly:                                     # without the game's own names, a field of a vanilla base class would read as missing
+        print("field guard: COULD NOT LOOK, no Assembly-CSharp.dll beside %s\n" % mods_dir)
+        return []
+    found, judged = F.check(mods, assembly, only={n for n, _ in targets})
+    print("field guard: %d XML fields of our own types judged, %d that the deployed DLL does not have" % (judged, len(found)))
+    lines = [F.line(f) for f in found]
+    for m in lines:
+        print("  ! %s" % m)
+    print()
+    return lines
 
 
 def _is_real_game(mods_dir):

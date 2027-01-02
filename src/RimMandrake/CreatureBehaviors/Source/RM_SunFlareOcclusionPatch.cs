@@ -33,6 +33,8 @@ namespace RimMandrake.CreatureBehaviors
 
         static RM_SunFlareOcclusionPatch()
         {
+            // A game with no picture has no flare, and Planet Atmosphere's Update cannot be patched there (its CommandBuffer.Blit does not exist).
+            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return;
             try
             {
                 Type t = AccessTools.TypeByName("RW_PlanetAtmosphere.PlanetAtmosphereRenderer");

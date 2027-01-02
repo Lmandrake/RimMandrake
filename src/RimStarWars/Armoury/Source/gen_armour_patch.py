@@ -609,6 +609,11 @@ for rec in ds.of_type("ThingDef"):
     if not (is_saber or is_vibro or is_alien):
         continue
 
+    # The lightsaber mod's own swords have one hand-written file for damage and penetration, Patches/Armoury_Lightsabers.xml: that mod
+    # moves their tools between Force_LightsaberBase and each sword, and an operation generated for one place fails at the other.
+    if is_saber and rec.parentName == "Force_LightsaberBase":
+        continue
+
     if is_saber:
         ap = LIGHTSABER_AP
     elif is_alien:

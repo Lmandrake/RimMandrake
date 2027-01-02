@@ -1390,42 +1390,6 @@
     <mods><li>Star Wars : The Force - Lightsaber</li></mods>
     <match Class="PatchOperationSequence">
       <operations>
-        <!-- Force_LightsaberBase / hilt AP -> 0.00 -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[@Name="Force_LightsaberBase"]/tools/li[label="hilt"]/armorPenetration</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[@Name="Force_LightsaberBase"]/tools/li[label="hilt"]/armorPenetration</xpath>
-            <value><armorPenetration>0.00</armorPenetration></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[@Name="Force_LightsaberBase"]/tools/li[label="hilt"]</xpath>
-            <value><armorPenetration>0.00</armorPenetration></value>
-          </nomatch>
-        </li>
-        <!-- Force_LightsaberBase / point AP -> 0.00 -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[@Name="Force_LightsaberBase"]/tools/li[label="point"]/armorPenetration</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[@Name="Force_LightsaberBase"]/tools/li[label="point"]/armorPenetration</xpath>
-            <value><armorPenetration>0.00</armorPenetration></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[@Name="Force_LightsaberBase"]/tools/li[label="point"]</xpath>
-            <value><armorPenetration>0.00</armorPenetration></value>
-          </nomatch>
-        </li>
-        <!-- Force_LightsaberBase / edge AP -> 0.00 -->
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/ThingDef[@Name="Force_LightsaberBase"]/tools/li[label="edge"]/armorPenetration</xpath>
-          <match Class="PatchOperationReplace">
-            <xpath>/Defs/ThingDef[@Name="Force_LightsaberBase"]/tools/li[label="edge"]/armorPenetration</xpath>
-            <value><armorPenetration>0.00</armorPenetration></value>
-          </match>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/ThingDef[@Name="Force_LightsaberBase"]/tools/li[label="edge"]</xpath>
-            <value><armorPenetration>0.00</armorPenetration></value>
-          </nomatch>
-        </li>
         <!-- Force_ImbuedBlade / handle AP -> 0.00 -->
         <li Class="PatchOperationConditional">
           <xpath>/Defs/ThingDef[defName="Force_ImbuedBlade"]/tools/li[label="handle"]/armorPenetration</xpath>
