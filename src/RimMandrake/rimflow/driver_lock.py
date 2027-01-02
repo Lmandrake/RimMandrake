@@ -168,6 +168,8 @@ def _now():
 
 
 def current_boot_id():
+    if sys.platform == "darwin":
+        return _darwin_boot_id()
     try:
         with open("/proc/sys/kernel/random/boot_id") as fh:
             return fh.read().strip()
@@ -185,7 +187,78 @@ def _proc_start(pid):
         return None
 
 
+_DARWIN_STARTS = {}     # macOS pid -> UTC start epoch float, read once per process
+_DARWIN_BOOT_ID = None  # cached kern.bootsessionuuid on macOS
+
+
+def _darwin_boot_id():
+    """-> immutable per-boot UUID from sysctl kern.bootsessionuuid (macOS equivalent of Linux boot_id), or None."""
+    global _DARWIN_BOOT_ID
+    if _DARWIN_BOOT_ID is not None:
+        return _DARWIN_BOOT_ID
+    try:
+        r = subprocess.run(["sysctl", "-n", "kern.bootsessionuuid"], capture_output=True, text=True,
+                           stdin=subprocess.DEVNULL, timeout=15)  # budget: class=call
+    except (OSError, subprocess.SubprocessError):
+        return None
+    val = (r.stdout or "").strip() if r.returncode == 0 else ""
+    if not val or len(val) < 8 or any(c.isspace() for c in val):
+        return None
+    _DARWIN_BOOT_ID = val
+    return _DARWIN_BOOT_ID
+
+
+def _darwin_probe(pid):
+    """-> ('alive', utc_start_epoch) | ('gone', None) | ('unknown', None) on macOS (no /proc).
+    Uses os.kill(pid, 0) for definite ESRCH ('gone') and `ps -o lstart=` in UTC to tell a live process from a
+    reused pid. Any ps timeout/error/unparseable output while the pid exists returns 'unknown' (heartbeat decides)."""
+    if pid <= 0:
+        return "gone", None
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return "gone", None
+    except PermissionError:
+        pass
+    except OSError:
+        return "unknown", None
+    r = None
+    try:
+        r = subprocess.run(["ps", "-o", "lstart=", "-p", str(int(pid))], capture_output=True, text=True,
+                           stdin=subprocess.DEVNULL, env=dict(os.environ, LC_ALL="C", TZ="UTC"),
+                           timeout=15)  # budget: class=call
+    except (OSError, subprocess.SubprocessError):
+        pass
+    if r is not None and r.returncode == 0:
+        out = " ".join((r.stdout or "").split())
+        if out:
+            try:
+                return "alive", float(calendar.timegm(time.strptime(out, "%a %b %d %H:%M:%S %Y")))
+            except ValueError:
+                return "unknown", None
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return "gone", None
+    except OSError:
+        pass
+    return "unknown", None
+
+
+def _darwin_start(pid):
+    if _DARWIN_STARTS.get(pid) is None:
+        _DARWIN_STARTS[pid] = _darwin_probe(pid)[1]
+    return _DARWIN_STARTS[pid]
+
+
 def _comm(pid):
+    if sys.platform == "darwin":
+        try:
+            r = subprocess.run(["ps", "-o", "comm=", "-p", str(int(pid))], capture_output=True, text=True,
+                               stdin=subprocess.DEVNULL, timeout=15)  # budget: class=call
+            return os.path.basename((r.stdout or "").strip()) if r.returncode == 0 else ""
+        except (OSError, subprocess.SubprocessError, ValueError):
+            return ""
     try:
         with open("/proc/%d/comm" % pid) as fh:
             return fh.read().strip()
@@ -194,6 +267,13 @@ def _comm(pid):
 
 
 def _ppid(pid):
+    if sys.platform == "darwin":
+        try:
+            r = subprocess.run(["ps", "-o", "ppid=", "-p", str(int(pid))], capture_output=True, text=True,
+                               stdin=subprocess.DEVNULL, timeout=15)  # budget: class=call
+            return int((r.stdout or "").strip()) if r.returncode == 0 else None
+        except (OSError, subprocess.SubprocessError, ValueError):
+            return None
     try:
         with open("/proc/%d/stat" % pid) as fh:
             return int(fh.read().rsplit(")", 1)[1].split()[1])
@@ -204,7 +284,7 @@ def _ppid(pid):
 # Processes that are ancestors of many unrelated runs and outlive them: a hold recorded on one would read as "this process
 # tree" to every run below it. WSL names its relay "Relay(<pid>)" and its session leader "SessionLeader" (both /init): the
 # Abyss run's orphaned waiter claimed Steve1 under the relay on 2026-12-22, and four other runs were told the game was theirs.
-SESSION_MANAGERS = ("systemd", "init", "SessionLeader", "tmux: server")
+SESSION_MANAGERS = ("systemd", "init", "launchd", "SessionLeader", "tmux", "tmux: server")
 
 
 def is_session_manager(comm):
@@ -247,6 +327,9 @@ def my_identity():
         if _NT_STARTS.get(pid) is None:
             _NT_STARTS[pid] = _win_start(pid)
         return {"pid": pid, "start": _NT_STARTS[pid], "boot_id": None, "platform": "nt", "host": socket.gethostname()}
+    if sys.platform == "darwin":
+        return {"pid": pid, "start": _darwin_start(pid), "boot_id": _darwin_boot_id(), "platform": "darwin",
+                "host": socket.gethostname()}
     me = {"pid": pid, "start": _proc_start(pid), "boot_id": current_boot_id(), "platform": "wsl",
           "host": socket.gethostname()}
     if os.environ.get("WSL_DISTRO_NAME"):   # lets a Windows python.exe find this holder's /proc (_wsl_proc_root)
@@ -357,14 +440,25 @@ def process_alive(ident):
     if host and host != _local_host():
         return None
     plat = ident.get("platform")
-    if plat == "wsl" and os.name != "nt":
+    if plat == "wsl" and os.name != "nt" and sys.platform != "darwin":
         if ident.get("boot_id") and current_boot_id() and ident["boot_id"] != current_boot_id():
             return False
         st = _proc_start(int(ident.get("pid") or 0))
         return st is not None and ident.get("start") is not None and abs(st - ident["start"]) < 0.05
-    if plat == "wsl":                   # seen from Windows python: read the distro's /proc through its share
+    if plat == "wsl" and os.name == "nt":                   # seen from Windows python: read the distro's /proc through its share
         root = _wsl_proc_root(ident)
         return _wsl_alive_from_windows(ident, root) if root else None
+    if plat == "darwin":
+        if sys.platform != "darwin":
+            return None
+        if ident.get("boot_id") and _darwin_boot_id() and ident["boot_id"] != _darwin_boot_id():
+            return False
+        state, st = _darwin_probe(int(ident.get("pid") or 0))
+        if state == "gone":
+            return False
+        if state != "alive" or ident.get("start") is None:
+            return None
+        return abs(st - ident["start"]) < 0.5
     if plat == "nt":
         state, st = _win_probe(int(ident.get("pid") or 0))
         if state == "gone":
@@ -439,8 +533,9 @@ def _alive(cur):
     """Holder liveness: process identity first; heartbeat only when the process cannot be inspected."""
     ident = cur.get("identity") or {}
     foreign = (ident.get("host") or "").lower() not in ("", _local_host())   # another machine's boot_id never matches
-    if not foreign and ident.get("platform") == "wsl" and ident.get("boot_id") and current_boot_id() \
-            and ident["boot_id"] != current_boot_id():
+    local_plat = "nt" if os.name == "nt" else ("darwin" if sys.platform == "darwin" else "wsl")
+    if not foreign and ident.get("platform") == local_plat and local_plat in ("wsl", "darwin") \
+            and ident.get("boot_id") and current_boot_id() and ident["boot_id"] != current_boot_id():
         return False, "holder's machine has rebooted since (boot_id changed)"
     a = process_alive(ident)
     if a is not None:
@@ -473,6 +568,9 @@ def _fence_identity():
     pid = os.getpid()
     if os.name == "nt":
         return {"pid": pid, "start": None, "boot_id": None, "platform": "nt", "host": socket.gethostname()}
+    if sys.platform == "darwin":
+        return {"pid": pid, "start": _darwin_start(pid), "boot_id": _darwin_boot_id(), "platform": "darwin",
+                "host": socket.gethostname()}
     return {"pid": pid, "start": _proc_start(pid), "boot_id": current_boot_id(), "platform": "wsl",
             "host": socket.gethostname()}
 

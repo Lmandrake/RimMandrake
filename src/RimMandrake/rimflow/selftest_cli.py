@@ -49,6 +49,8 @@ TMP_PARENT = os.path.join(REPO, ".rimflow_selftest_cli")
 TMP_ROOT = os.path.join(TMP_PARENT, "run-%d" % os.getpid())
 
 GRANT_FIXTURE = os.path.join(TMP_ROOT, "grant.json")
+CONTROL_DB_DIR = None
+CONTROL_DB_FIXTURE = None
 
 PASS, FAIL = [], []
 _print_lock = threading.Lock()
@@ -121,6 +123,8 @@ def env(seat="BUILD", **over):
     e["RM_HOST"] = "archmagi"       # the default bridge's lock is only used on its own host: pin it, not the machine's
     e["RIMFLOW_BRIDGE_LOCK"] = os.path.join(TMP_ROOT, "bridge.lock")
     e["RM_COMPANION_PROFILE"] = GRANT_FIXTURE
+    if CONTROL_DB_FIXTURE:
+        e["RM_CONTROL_DB"] = CONTROL_DB_FIXTURE
     if seat:
         e["RIMFLOW_SEAT"] = seat
     e.update(over)
@@ -1551,6 +1555,26 @@ def t_the_real_ledger_audit_can_see_a_leak():
     assert len(_audit_real_ledger({f: mark}, [f])) == 1, "the audit did not see a leaked fixture"
 
 
+def t_selftest_env_provides_an_initialized_scratch_control_store():
+    """RIMMANDRAKE_RUN_SELFTEST_CLI_BRIDGE_CASES_GREEN_ON_THE_MAC: env() must point RM_CONTROL_DB at an initialized
+    scratch control store on local temp storage (ext4, never 9p) so bridge cases never depend on an uninitialized
+    default control store (~/.local/state/rimmandrake/control/control.db, absent on macOS)."""
+    e = env("BENCH")
+    db = e.get("RM_CONTROL_DB") or ""
+    assert CONTROL_DB_DIR and db.startswith(CONTROL_DB_DIR + os.sep) and os.path.isfile(db), (
+        "env() lacks initialized scratch RM_CONTROL_DB on local temp storage: %r" % (db,))
+    # Exercise a command that actually reads seeded settings from RM_CONTROL_DB (bridge idle -> owner_interaction).
+    fresh()
+    out = ok("bridge", "idle", "--for", "mac scratch control db", env=e)
+    assert "TAKEABLE" in out, out
+    # Control check: pointing RM_CONTROL_DB at a nonexistent store makes an OWNER hold check fail with Unreadable.
+    ok("bridge", "take", "--seat", "OWNER", "--for", "his game", env=env("OWNER"))
+    rc_bad, o_bad, e_bad = run("bridge", "idle", "--for", "check missing db",
+                               env=env("BENCH", RM_CONTROL_DB=os.path.join(CONTROL_DB_DIR, "no_such.db")))
+    assert rc_bad != 0 or "not initialised" in (o_bad + e_bad) or "Unreadable" in (o_bad + e_bad) or "NOT TAKEABLE" in o_bad, (
+        "missing control DB did not refuse: rc=%s out=%r err=%r" % (rc_bad, o_bad, e_bad))
+
+
 def t_a_take_in_another_clone_refuses_until_forced_or_stale():
     """BRIDGE_LOCK_CROSS_CLONE_RACE_1: two seat clones keep separate ledgers, so a take in one was invisible to the other
     until pushed (2026-10-07: both held it, two loads killed). Game a's driver lock, on the drive both clones share, is
@@ -1613,6 +1637,19 @@ def write_grant_fixture():
         json.dump({"profile": conf["test_profiles"][0], "expiresUtc": exp}, fh)
 
 
+def write_control_db_fixture():
+    """An initialized scratch control store on local temp storage (RIMMANDRAKE_RUN_SELFTEST_CLI_BRIDGE_CASES_GREEN_ON_THE_MAC):
+    on macOS ~/.local/state/rimmandrake/control/control.db is absent, and on WSL TMP_ROOT is on 9p where SQLite WAL
+    is unsafe under concurrent subprocesses."""
+    global CONTROL_DB_DIR, CONTROL_DB_FIXTURE
+    import tempfile
+    sys.path.insert(0, os.path.dirname(HERE))
+    from rimflow import control
+    CONTROL_DB_DIR = tempfile.mkdtemp(prefix="selftest_cli_ctl_")
+    CONTROL_DB_FIXTURE = os.path.join(CONTROL_DB_DIR, "control.db")
+    control.init(CONTROL_DB_FIXTURE, seed_settings=True)
+
+
 CASES = [(k[2:], v) for k, v in sorted(globals().items()) if k.startswith("t_")]
 
 
@@ -1632,6 +1669,7 @@ if __name__ == "__main__":
     os.makedirs(TMP_ROOT, exist_ok=True)
     try:
         write_grant_fixture()
+        write_control_db_fixture()
         sizes = _ledger_sizes()
         prose_before = _real_prose()
         with ThreadPoolExecutor(max_workers=12) as pool:
@@ -1643,6 +1681,8 @@ if __name__ == "__main__":
         case("no_case_wrote_real_prose", lambda: _assert_no_leaks(sorted(_real_prose() - prose_before)))
     finally:
         shutil.rmtree(TMP_ROOT, ignore_errors=True)
+        if CONTROL_DB_DIR:
+            shutil.rmtree(CONTROL_DB_DIR, ignore_errors=True)
         try:
             os.rmdir(TMP_PARENT)
         except OSError:

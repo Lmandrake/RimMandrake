@@ -139,6 +139,7 @@ def main():
     good += reserve_cases()
     good += fence_cases()
     good += win_probe_cases()
+    good += darwin_cases()
     good += cli_cases()
     print("%d/%d" % (sum(good), len(good)))
     return 0 if all(good) else 1
@@ -353,6 +354,190 @@ def win_probe_cases():
     return good
 
 
+def darwin_cases():
+    """RIMMANDRAKE_RUN_SELFTEST_CLI_BRIDGE_CASES_GREEN_ON_THE_MAC: on macOS (sys.platform == 'darwin', no /proc),
+    driver_lock identifies processes via ps -o lstart= / ppid= / comm= and sysctl kern.bootsessionuuid so live holders
+    refuse takes from other clones, reused/dead processes are broken, unreadable ps defers to heartbeat, and foreign
+    platform identities are never falsely declared rebooted."""
+    import subprocess
+    from unittest.mock import patch
+    good = []
+    real_run, real_host, real_pa = D.subprocess.run, D._local_host, D.process_alive
+    D.process_alive = REAL_PROCESS_ALIVE
+    D._local_host = lambda: "macbook"
+    boot_u1 = "11111111-2222-3333-4444-555555555555"
+    boot_u2 = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"
+    lstart_a = "Thu Jan  1 21:30:12 2027\n"
+    lstart_a_plus1 = "Thu Jan  1 21:30:13 2027\n"
+    lstart_b = "Thu Jan  1 21:35:00 2027\n"
+    start_a = float(D.calendar.timegm(time.strptime("Thu Jan 1 21:30:12 2027", "%a %b %d %H:%M:%S %Y")))
+
+    def fake_ps(lstarts, boot=boot_u1, comms=None, ppids=None, boom=None, ps_rc=None):
+        def run(argv, **k):
+            if boom and argv[0] == "ps":
+                raise boom
+            if argv[:2] == ["sysctl", "-n"]:
+                if isinstance(boot, Exception):
+                    raise boot
+                return subprocess.CompletedProcess(argv, 0 if boot is not None else 1,
+                                                   stdout=(boot + "\n") if boot else "", stderr="")
+            if argv[0] == "ps":
+                fmt = argv[argv.index("-o") + 1]
+                pid = int(argv[argv.index("-p") + 1])
+                if fmt == "lstart=":
+                    val = lstarts.get(pid)
+                    rc = ps_rc if ps_rc is not None else (0 if val is not None else 1)
+                    return subprocess.CompletedProcess(argv, rc, stdout=val or "", stderr="")
+                if fmt == "comm=":
+                    val = (comms or {}).get(pid, "")
+                    return subprocess.CompletedProcess(argv, 0 if val else 1, stdout=val + ("\n" if val else ""), stderr="")
+                if fmt == "ppid=":
+                    val = (ppids or {}).get(pid)
+                    return subprocess.CompletedProcess(argv, 0 if val is not None else 1,
+                                                       stdout=("%d\n" % val) if val is not None else "", stderr="")
+            return subprocess.CompletedProcess(argv, 1, stdout="", stderr="unexpected")
+        return run
+
+    dead_pids = {999}
+
+    def fake_kill(p, s):
+        if p in dead_pids:
+            raise ProcessLookupError()
+        if p == 777:
+            raise PermissionError()
+        if p == 888:
+            raise OSError("unexpected")
+        return None
+
+    try:
+        with patch.object(D.sys, "platform", "darwin"), \
+             patch.object(D.os, "name", "posix"), \
+             patch.object(D.socket, "gethostname", return_value="macbook"), \
+             patch.object(D.os, "kill", side_effect=fake_kill), \
+             patch.dict(os.environ, {"RM_DRIVER_PID": "101"}), \
+             patch.object(D, "_DARWIN_STARTS", {}), \
+             patch.object(D, "_DARWIN_BOOT_ID", None):
+            D.subprocess.run = fake_ps({101: lstart_a, 202: lstart_b, 777: lstart_a})
+            id_a = D.my_identity()
+            good.append(case("darwin: my_identity sets platform='darwin', numeric start, and bootsessionuuid",
+                             id_a["platform"] == "darwin" and id_a["pid"] == 101
+                             and id_a["start"] == start_a and id_a["boot_id"] == boot_u1, id_a))
+            with patch.object(D.os, "getpid", return_value=202):
+                f_id = D._fence_identity()
+                # Second call uses _DARWIN_STARTS cache (no second ps spawn).
+                D.subprocess.run = fake_ps({}, boom=AssertionError("_fence_identity should use _DARWIN_STARTS cache"))
+                f_id2 = D._fence_identity()
+            good.append(case("darwin: _fence_identity sets platform='darwin' and caches start",
+                             f_id == f_id2 and f_id["platform"] == "darwin" and f_id["start"] is not None, f_id))
+            D.subprocess.run = fake_ps({101: lstart_a, 202: lstart_b, 777: lstart_a})
+            good.append(case("darwin: live holder with matching lstart reads alive (True)",
+                             D.process_alive(id_a) is True, D.process_alive(id_a)))
+            # EPERM from os.kill proceeds to ps (process alive under another user); other OSError -> None.
+            good.append(case("darwin: EPERM from os.kill proceeds to ps -> True",
+                             D.process_alive(dict(id_a, pid=777)) is True))
+            good.append(case("darwin: unexpected OSError from os.kill -> None",
+                             D.process_alive(dict(id_a, pid=888)) is None))
+            # Reused pid 1 second later reads dead (False) with < 0.5 tolerance.
+            D.subprocess.run = fake_ps({101: lstart_a_plus1})
+            good.append(case("darwin: reused pid 1 s later reads dead (False)",
+                             D.process_alive(id_a) is False, D.process_alive(id_a)))
+            # ProcessLookupError reads dead (False) without spawning ps.
+            id_dead = dict(id_a, pid=999)
+            D.subprocess.run = fake_ps({}, boom=AssertionError("os.kill ESRCH should not spawn ps"))
+            good.append(case("darwin: ESRCH from os.kill reads dead (False) immediately",
+                             D.process_alive(id_dead) is False))
+            # ps failure when process exits mid-probe -> False; while still alive -> None.
+            D.subprocess.run = fake_ps({}, ps_rc=1)
+            good.append(case("darwin: ps non-zero while pid still exists -> None", D.process_alive(id_a) is None))
+            calls = [0]
+
+            def vanish_on_second(p, s):
+                calls[0] += 1
+                if calls[0] >= 2:
+                    raise ProcessLookupError()
+            with patch.object(D.os, "kill", side_effect=vanish_on_second):
+                good.append(case("darwin: ps non-zero + second os.kill ESRCH -> False", D.process_alive(id_a) is False))
+            # Unreadable ps (timeout / missing ps / unparseable) while pid exists reads None (heartbeat decides).
+            for lbl, run_fn in (
+                    ("ps timeout", fake_ps({}, boom=subprocess.TimeoutExpired("ps", 15))),
+                    ("no ps", fake_ps({}, boom=FileNotFoundError("ps"))),
+                    ("unparseable lstart", fake_ps({101: "not-a-date\n"}))):
+                D.subprocess.run = run_fn
+                got = D.process_alive(id_a)
+                good.append(case("darwin: %s -> None (never false dead)" % lbl, got is None, got))
+            # _alive() falls back to fresh vs stale heartbeat when ps is unreadable.
+            D.subprocess.run = fake_ps({}, boom=subprocess.TimeoutExpired("ps", 15))
+            alive_f, why_f = D._alive({"identity": id_a, "heartbeat": D._now()})
+            alive_s, why_s = D._alive({"identity": id_a, "heartbeat": "2020-01-01T00:00:00Z"})
+            good.append(case("darwin: _alive defers to fresh/stale heartbeat on unreadable ps",
+                             alive_f and "not inspectable" in why_f and not alive_s, (alive_f, why_f, alive_s, why_s)))
+            # Unreadable sysctl boot_id returns None and does not declare live holder dead.
+            D.subprocess.run = fake_ps({101: lstart_a}, boot="")
+            with patch.object(D, "_DARWIN_BOOT_ID", None):
+                good.append(case("darwin: unreadable sysctl boot_id returns None without false death",
+                                 D._darwin_boot_id() is None and D.process_alive(id_a) is True))
+            # Reboot (different bootsessionuuid) reads dead with reboot message in _alive().
+            D.subprocess.run = fake_ps({101: lstart_a}, boot=boot_u2)
+            with patch.object(D, "_DARWIN_BOOT_ID", None):
+                ra, rwhy = D._alive({"identity": id_a, "heartbeat": D._now()})
+                good.append(case("darwin: holder from previous boot reads dead with reboot reason",
+                                 not ra and "rebooted" in rwhy, (ra, rwhy)))
+            # Hostless wsl identity inspected on darwin is NOT falsely declared rebooted (defers to heartbeat).
+            D.subprocess.run = fake_ps({101: lstart_a}, boot=boot_u1)
+            wsl_hostless = {"pid": 101, "start": 50.0, "boot_id": "wsl-uuid-1", "platform": "wsl", "host": ""}
+            wa, wwhy = D._alive({"identity": wsl_hostless, "heartbeat": D._now()})
+            good.append(case("darwin: hostless wsl identity defers to heartbeat, never false reboot",
+                             wa and "not inspectable" in wwhy, (wa, wwhy)))
+            # owner_pid walks ps ppid/comm to find claude ancestor, and treats launchd/tmux (pid > 1) as session managers.
+            with patch.dict(os.environ, {}, clear=True), \
+                 patch.object(D.os, "getpid", return_value=300), \
+                 patch.object(D.os, "getppid", return_value=250):
+                D.subprocess.run = fake_ps({}, comms={250: "/bin/zsh", 200: "/usr/local/bin/claude"},
+                                           ppids={300: 250, 250: 200, 200: 1})
+                good.append(case("darwin: owner_pid walks ps ancestors to find claude", D.owner_pid() == 200, D.owner_pid()))
+            for mgr_pid, mgr_path in ((50, "/sbin/launchd"), (51, "/opt/homebrew/bin/tmux")):
+                with patch.dict(os.environ, {}, clear=True), \
+                     patch.object(D.os, "getpid", return_value=301), \
+                     patch.object(D.os, "getppid", return_value=mgr_pid):
+                    D.subprocess.run = fake_ps({}, comms={mgr_pid: mgr_path}, ppids={301: mgr_pid, mgr_pid: 1})
+                    good.append(case("darwin: %s parent (pid %d > 1) does not own orphan take" % (mgr_path, mgr_pid),
+                                     D.owner_pid() == 301, D.owner_pid()))
+            # End-to-end acquire / refuse / release (non-holder + holder) / break dead & reused pid on darwin.
+            D.subprocess.run = fake_ps({101: lstart_a, 202: lstart_b})
+            path = os.path.join(tempfile.mkdtemp(), "DARWIN_LOCK.json")
+            with patch.dict(os.environ, {"RM_DRIVER_PID": "202"}), \
+                 patch.object(D, "_DARWIN_STARTS", {}), \
+                 patch.object(D, "_DARWIN_BOOT_ID", None):
+                id_b = D.my_identity()
+            r1 = D.acquire(path, "BENCH", "clone A", id_a)
+            r2 = D.acquire(path, "FOUNDRY", "clone B", id_b)
+            rel_bad = D.release(path, "FOUNDRY", id_b)
+            good.append(case("darwin: second live clone refused and non-holder release refused",
+                             r1["ok"] and not r2["ok"] and "alive" in r2["why"] and not rel_bad["ok"],
+                             (r1, r2, rel_bad)))
+            # Break when holder pid is reused (different lstart).
+            D.subprocess.run = fake_ps({101: lstart_a_plus1, 202: lstart_b})
+            r3 = D.acquire(path, "FOUNDRY", "after reuse", id_b)
+            good.append(case("darwin: reused-pid holder lock is broken cleanly",
+                             r3["ok"] and r3.get("broke") and r3["generation"] == 2, r3))
+            # Holder release frees lock.
+            rel_ok = D.release(path, "FOUNDRY", id_b)
+            good.append(case("darwin: holder release frees lock", rel_ok["ok"] and not os.path.exists(path), rel_ok))
+            # Break dead holder (ESRCH).
+            D.subprocess.run = fake_ps({202: lstart_b})
+            r4 = D.acquire(path, "BENCH", "dying", id_dead)
+            r5 = D.acquire(path, "FOUNDRY", "after death", id_b)
+            good.append(case("darwin: dead holder lock is broken cleanly",
+                             r4["ok"] and r5["ok"] and r5.get("broke"), (r4, r5)))
+        # Outside darwin, a darwin identity cannot be inspected -> None (never false dead).
+        with patch.object(D.sys, "platform", "linux"):
+            good.append(case("non-darwin host inspecting darwin identity -> None",
+                             D.process_alive(id_a) is None, D.process_alive(id_a)))
+    finally:
+        D.subprocess.run, D._local_host, D.process_alive = real_run, real_host, real_pa
+    return good
+
+
 def cli_cases():
     """rimflow bridge take/release consult the driver lock: two windows of the SAME seat are told apart."""
     import importlib
@@ -366,9 +551,12 @@ def cli_cases():
     a = subprocess.Popen(["sleep", "120"])
     b = subprocess.Popen(["sleep", "120"])
     base = {k: v for k, v in os.environ.items() if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID")}
+    import control
+    ctl_db = os.path.join(tmp, "control.sqlite")
+    control.init(ctl_db, seed_settings=True)
     base.update(RIMFLOW_LEDGER=os.path.join(tmp, "events.jsonl"), RIMFLOW_ITEMS=os.path.join(tmp, "items"),
                 RIMFLOW_PROBE="no-reading", RM_HOST="archmagi",    # the host-less take locks only on Archmagi
-                RIMFLOW_DRIVER_LOCK=os.path.join(tmp, "DRIVER_LOCK.json"))
+                RIMFLOW_DRIVER_LOCK=os.path.join(tmp, "DRIVER_LOCK.json"), RM_CONTROL_DB=ctl_db)
 
     def rf(seat, pid, *args):
         e = dict(base, RIMFLOW_SEAT=seat, RM_DRIVER_PID=str(pid))
