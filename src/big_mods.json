@@ -316,6 +316,7 @@
     {"folder": "RimMandrake/RimDefDump", "name": "Def dump"},
     {"folder": "RimMandrake/PlanetPresetPrime", "name": "Planet Preset Prime"},
     {"folder": "RimMandrake/PaintedPlanet", "name": "Painted Planet"},
+    {"folder": "RimMandrake/Riding", "name": "Riding (GiddyUp trial)", "note": "GiddyUp 2 Continued riding-only trial mod; kept off all mod lists until walked."},
     {"folder": "RimUtinni/BirthHatchDemo", "name": "Birth and hatch demo"}
   ]
 }
