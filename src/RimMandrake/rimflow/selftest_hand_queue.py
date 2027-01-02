@@ -270,7 +270,64 @@ def t_a_programs_launch_is_not_queued():
     reset()
     W.route_why = REAL_WAIT
     rc, text = cli(launch_argv("SOME_ITEM_TO_BUILD", extra=["--by-program", "upkeep"]))
-    check(rc == 2 and not HQ.entries(), "program: a --by-program launch keeps its refusal; its program retries (rc %s)" % rc)
+    check(rc == 2 and not HQ.entries(), "program: a fresh --by-program launch keeps its refusal; its program retries (rc %s)" % rc)
+    for name, extra, host_answers in (
+            ("local wait", ["--by-program", "tip_check"], None),
+            ("host load hold", ["--by-program", "tip_check", "--host", "Guardian"], [(2, HOST_HELD), (0, "")])):
+        reset()
+        back = _slots(["run-a", "run-b", "run-c"])
+        try:
+            rc, _ = cli(launch_argv("PROGRAM_ITEM_QUEUED", extra=extra))
+            check(rc == HQ.QUEUED_RC and len(HQ.entries()) == 1,
+                  "program replay (%s): queued at the Claude run limit (rc %s, %d entries)" % (name, rc, len(HQ.entries())))
+        finally:
+            back()
+        back = _slots(["run-a", "run-b"])
+        undo = _host_world(list(host_answers), []) if host_answers else (lambda: None)
+        try:
+            if not host_answers:
+                W.route_why = REAL_WAIT
+            HQ.drain(runner=runner)
+            check(len(HQ.entries()) == 1 and not W.starts and "DROPPED" not in log_text(),
+                  "program replay (%s): a load or slot wait on replay keeps the entry queued (%d entries, %r)"
+                  % (name, len(HQ.entries()), log_text()[-200:]))
+            W.route_why = None
+            HQ.drain(runner=runner)
+            check(len(W.starts) == 1 and not HQ.entries(),
+                  "program replay (%s): starts once room returns (%d starts, %d entries)" % (name, len(W.starts), len(HQ.entries())))
+        finally:
+            undo()
+            back()
+
+
+def t_a_continuation_is_not_held_at_the_limit_of_claude_runs():
+    """Finish-step continuations (left_open_continue.py) call detached_helper.launch directly and are not held at n live runs."""
+    reset()
+    started = []
+    saved = (DH.CLAUDE_LIMIT_READER, DH.origin_gate, DH.hold_until_returned, DH._launch_locked, DH.clone_lock,
+             DH.drop_clone_lock, DH.clone_dest)
+    DH.CLAUDE_LIMIT_READER = lambda: (LIMIT, ["run-a", "run-b", "run-c"], BEFORE)
+    DH.origin_gate = lambda *a, **k: None
+    DH.hold_until_returned = lambda *a, **k: None
+    DH.clone_lock = lambda dest: contextlib.nullcontext()
+    DH.drop_clone_lock = lambda dest: None
+    DH.clone_dest = lambda name, full: os.path.join(TMP, "clones", name)
+    DH._launch_locked = lambda seat, item, brief, *a, **k: started.append(item) or (
+        0, "DETACHED rm-detached-bench-%s-2 started" % item.lower())
+    try:
+        held, _ = DH.claude_slots_hold()
+        check(bool(held), "continuation sanity: the Claude run limit stands and holds a new launch (%r)" % (held,))
+        rc, out = DH.OWN_LAUNCH(
+            "BENCH", "ITEM_CONT", "carry on", "sonnet", "none", 0.0,
+            runner=lambda *a, **k: type("R", (), {"returncode": 0, "stdout": "", "stderr": ""})(),
+            known={"ITEM_CONT"}, events_dir=TMP,
+            extra={"continued_from": "run-a", "continue_root": "run-a", "continue_n": 1})
+        check(rc == 0 and started == ["ITEM_CONT"] and not HQ.entries(),
+              "continuation: a finish-step continuation starts at n live runs and is not queued (rc %s, %r, %r)"
+              % (rc, started, out[-200:]))
+    finally:
+        (DH.CLAUDE_LIMIT_READER, DH.origin_gate, DH.hold_until_returned, DH._launch_locked, DH.clone_lock,
+         DH.drop_clone_lock, DH.clone_dest) = saved
 
 
 def t_no_drainer_no_queue():
@@ -839,6 +896,7 @@ def main():
     _run(t_a_capacity_refused_hand_launch_is_queued)
     _run(t_the_load_hold_is_queued)
     _run(t_a_launch_over_the_limit_of_claude_runs_waits_in_the_queue)
+    _run(t_a_continuation_is_not_held_at_the_limit_of_claude_runs)
     _run(t_under_the_limit_or_past_its_end_a_launch_starts)
     _run(t_a_limit_that_cannot_be_read_is_said_and_the_launch_goes_on)
     _run(t_a_store_with_no_row_for_the_limit_is_said)

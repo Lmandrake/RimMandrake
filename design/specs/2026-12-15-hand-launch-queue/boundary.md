@@ -14,7 +14,7 @@ had to retry each one by hand. The owner's order is to let the Router/Dispatcher
 
 ## The rule
 
-A hand launch (no `--by-program`) is refused for room when the wait text of `work_router.py` names, for some machine, a full
+A hand launch (no `--by-program`) — and any already-queued launch replayed by the drain — is refused for room when the wait text of `work_router.py` names, for some machine, a full
 Claude slot count or a load line, when this machine's own hand load hold (`machine_line.hand_hold`) holds it, or when
 the launcher of its `--host` machine holds it at that machine's load line (that launcher reads the load itself, after the
 router placed the launch). Such a
@@ -48,7 +48,7 @@ continuation that the finish step starts itself is the same job going on, and is
 limit. Read or change it: `./pipe settings detached.claude_at_once`, `./pipe set`.
 
 A refusal that room does not end (an account at its line, a pause, a judge that may not reuse a maker's session, a hold) is not queued and reads
-as before. A program's launch is queued only at the limit of Claude runs; at any other wait its program retries it. On a machine where the drain's timer is not
+as before. A fresh program's launch is queued only at the limit of Claude runs; at any other wait its program retries it. Once queued, a drain replay of that launch still waits (exit 3) on a load or slot refusal rather than dropping, since its program already exited on exit 3 and will not retry it. On a machine where the drain's timer is not
 active (`systemctl --user is-active rm-metronome.timer`), nothing is queued and the refusal says so.
 
 Offline simulation: yes. The test runs the real `detached_helper.main` with the router, the load reader, the ledger
@@ -79,12 +79,15 @@ reader and `launch()` stood in, and the real drain with its runner calling that 
 - **a-launch-over-the-limit-of-claude-runs-waits-in-the-queue.** At `n` live runs a hand launch, a program's launch and a
   `--host` launch exit 3 and are queued, and the text names the live runs, the setting and its end; the drain starts it
   when a run ends. Danger: OPS DECISION OP-20270101T1505Z, the Claude accounts run out before their first refill.
+- **a-continuation-is-not-held-at-the-limit-of-claude-runs.** A continuation that the finish step starts itself
+  (`left_open_continue.py`, calling `detached_helper.launch`) starts even when `n` live runs stand, never held or
+  queued by `detached.claude_at_once`.
 - **under-the-limit-or-past-its-end-a-launch-starts.** So it does with no row in the store.
 - **a-limit-that-cannot-be-read-is-said-and-the-launch-goes-on.** A broken reader never holds the work, and neither
   does a store with no row for the setting, which is read as one that cannot be read and never as a silent default.
 - **the-live-claude-runs-are-counted-from-the-run-records.** Runs here and on a host count; an ended or dead one does not.
 - **other-refusals-are-not-queued.** An account line, a pause and a judge that may not reuse a maker's session stay refusals (exit 2), queued nowhere.
-- **a-programs-launch-is-not-queued.** A `--by-program` launch keeps its refusal, except at the limit of Claude runs.
+- **a-programs-launch-is-not-queued.** A fresh `--by-program` launch keeps its refusal, except at the limit of Claude runs; once queued, a drain replay that meets a load or slot wait stays queued (exit 3) instead of dropping.
 - **no-drainer-no-queue.** Where no drain runs, the refusal stands and says why.
 - **a-queued-launch-starts-when-the-load-drops.** While the router still waits, a drain leaves the entry and starts
   nothing; once it routes, the drain starts the launch with its queued brief and model, takes the entry out and

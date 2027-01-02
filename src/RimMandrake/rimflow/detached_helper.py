@@ -4974,19 +4974,22 @@ def capacity_queue(args, raw_argv, brief, text, env=None, line=None, reader=None
     hand_queue.capacity_wait) of a hand launch (no --by-program) is kept in the hand queue with its brief and flags and
     exits hand_queue.QUEUED_RC; upkeep.py starts it when a host has room, first come first served, so the
     Conductor never retries it by hand (owner 2026-12-15: "let the Router/Dispatcher handle machine load, you shouldn't
-    have to do that"). A launch the drain runs again (hand_queue.ENTRY_ENV) that still waits exits QUEUED_RC and adds no
-    entry. On a machine where no drain runs, the refusal stands with the reason. Any other refusal is unchanged (2).
+    have to do that"). A launch the drain runs again (hand_queue.ENTRY_ENV) that still waits for room exits QUEUED_RC
+    and adds no entry, even when it carries --by-program (its caller already exited on the initial QUEUED_RC and will
+    not retry it). On a machine where no drain runs, the refusal stands with the reason. Any other refusal is unchanged (2).
     line: the direct line that this launch opened before its host refused it; the entry keeps it for the next try.
-    program_too: a program's launch is kept too (claude_slots_hold: tip_check asks for its one fix run a single time).
+    program_too: a fresh program's launch is kept too (claude_slots_hold: tip_check asks for its one fix run a single time).
     Page: design/specs/2026-12-15-hand-launch-queue/boundary.md."""
     import hand_queue as HQ
     env = os.environ if env is None else env
-    if (getattr(args, "by_program", None) and not program_too) or not HQ.capacity_wait(text):
+    if not HQ.capacity_wait(text):
         return 2, text
     if env.get(HQ.ENTRY_ENV):
         if line:
             HQ.keep_line(env[HQ.ENTRY_ENV], line)
         return HQ.QUEUED_RC, "STILL WAITING (queued launch %s): %s" % (env[HQ.ENTRY_ENV], text)
+    if getattr(args, "by_program", None) and not program_too:
+        return 2, text
     import start_check as SC
     ok, why = HQ.drainer_running()
     if not ok:
