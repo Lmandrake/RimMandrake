@@ -296,7 +296,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### How we debug
 
-- Debug script-first (`design/RimMandrake/debug_process.md`), keep tests in Python while adding generic C# to the bridge when Python cannot reach something, and escalate to a Test Pilot after 3 non-pass runs. Full text: `infrastructure/agents/CHARTER.md` §How we debug and `design/RimMandrake/standing_rulings.md` §What Python cannot reach goes into the bridge's C#; tests stay in Python.
+- Debug script-first (`design/RimMandrake/debug_process.md`), keep tests in Python while adding generic C# to the bridge only after proving `read_paths`, `static_call`, and `act_batch` cannot reach the job, and escalate to a Test Pilot after 3 non-pass runs. Full text: `infrastructure/agents/CHARTER.md` §How we debug and `design/RimMandrake/standing_rulings.md` §What Python cannot reach goes into the bridge's C#; tests stay in Python.
 
 ### Sittings with the user keep the advanced-zoom mod
 

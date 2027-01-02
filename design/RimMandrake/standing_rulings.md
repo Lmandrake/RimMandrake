@@ -680,6 +680,7 @@ Enforced by: `src/RimMandrake/Utils/every_list_mods.py` (each game start) and `s
 ## What Python cannot reach goes into the bridge's C#; tests stay in Python
 
 - **Authorized without asking:** whenever Python driving the game through the bridge hits something out of reach (per-tick capture or action, private/hidden field read, live value write, intra-tick event), add a generic instrument in the bridge's C# test-first without asking the user or Conductor first (file a ticket only with Test-2 evidence per §Touching code has a cost). Check existing bridge tools first (`skills/rimbridge-companion/SKILL.md` §0); never poll from Python around a single-tick wall.
+- **Prove primitives cannot reach first:** before adding any new companion tool, show that `jawa/read_paths`, `jawa/static_call`, `jawa/act_batch`, or a mod hook cannot do the job.
 - **Tests stay in Python:** keep all tests, scene steps, and verdicts in Python. Every C# addition must be a generic instrument callable unchanged by scenes of other mods—never a single-mod test, scene, or check.
 - **Unchanged:** the driver lock, `build.py` gates, and work Python can already reach.
 - Scope: `src/RimMandrake/bridgetools/` and all Python live test harnesses.

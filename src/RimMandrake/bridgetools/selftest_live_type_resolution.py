@@ -12,7 +12,7 @@ the tool took the first FullName match there.
 Checks, on the companion source:
   1. ResolveLiveType exists and asks GenTypes.GetTypeInAnyAssembly (the def loader's resolver, which walks
      LoadedModManager.RunningMods) BEFORE any AppDomain scan, and its fallback skips ReflectionOnly assemblies.
-  2. mod_settings_field, static_call, and the shadegrid / cathedral / lore-stage lookups go through it.
+  2. mod_settings_field, static_call, and the shadegrid / cathedral lookups go through it.
   3. No file in the companion still resolves a type with the old "first FullName match in the AppDomain" shape.
   4. Every mod_settings_field reply (list / get / set) carries typeIdentity, so a run can see which copy it wrote.
 Proven able to fail: each check is run against a mutated copy of the source that must make it go red.
@@ -36,7 +36,6 @@ USERS = {
     "JawaBenchCompanionProbeTools.cs": "ResolveLiveType(type,",
     "JawaBenchShadeGridTools.cs": "ResolveLiveType(fullName",
     "JawaBenchCathedralAttitudeTools.cs": "ResolveLiveType(\"RimMandrake.RustCathedral",
-    "JawaBenchLoreStageTools.cs": "ResolveLiveType(\"RimMandrake.LoreStages",
 }
 
 

@@ -623,40 +623,5 @@ namespace JawaBench.BridgeTools
             }, cancellationToken);
         }
 
-        [Tool(
-            "jawa/pawn_dirty_situational",
-            Description =
-                "SituationalThoughtHandler.Notify_SituationalThoughtsDirty() - drop the " +
-                "cached situational-thought list and force a full recompute on next read. " +
-                "🔑 REQUIRED after most mood pokes (a hediff, a trait, a gene, an ideo precept " +
-                "edit) or the change does not show for up to 100 ticks, because situational " +
-                "thoughts otherwise only refresh on their own interval. jawa/pawn_thoughts, " +
-                "jawa/pawn_memory and jawa/pawn_force_mental_break already call this " +
-                "themselves - use this tool standalone after some OTHER edit (a raw hediff or " +
-                "gene write) that those tools didn't make.",
-            ResultDescription = "success, and totalMoodOffset read back immediately after the dirty (proof the recompute happened).")]
-        public static async Task<object> PawnDirtySituational(
-            IRimBridgeContext ctx,
-            CancellationToken cancellationToken,
-            [ToolParameter(Description = "Pawn id or name.")] string pawn = null)
-        {
-            return await ctx.OnMain(() =>
-            {
-                string err; var p = FindPawn(pawn, out err);
-                if (p == null) return Fail(err);
-                if (p.needs == null || p.needs.mood == null)
-                    return Fail("Pawn has no mood need, so it has no situational thought handler.");
-
-                p.needs.mood.thoughts.situational.Notify_SituationalThoughtsDirty();
-                float total = p.needs.mood.thoughts.TotalMoodOffset();
-
-                return (object)new
-                {
-                    success = true,
-                    totalMoodOffsetAfterDirty = total,
-                    ticksGame = TicksGameSafe(),
-                };
-            }, cancellationToken);
-        }
     }
 }

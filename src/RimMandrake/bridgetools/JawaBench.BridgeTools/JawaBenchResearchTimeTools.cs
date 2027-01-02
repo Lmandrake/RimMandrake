@@ -394,37 +394,6 @@ namespace JawaBench.BridgeTools
         }
 
         [Tool(
-            "jawa/research_reapply_unlocks",
-            Description =
-                "Call ResearchManager.ReapplyAllMods() directly - it walks every finished " +
-                "ResearchProjectDef and calls ReapplyAllMods() on each, which is what actually " +
-                "wires up the recipes/buildables/etc a completed project unlocks. Use this if " +
-                "you suspect a direct edit (yours or another tool's) left progress numbers " +
-                "right but unlocks stale. READ-adjacent in effect - it grants nothing new, it " +
-                "only re-applies what finished projects already say should exist.",
-            ResultDescription =
-                "success, finishedProjectCount (how many defs it walked), reapplyUnlocksCalled=true.")]
-        public static async Task<object> ResearchReapplyUnlocks(
-            IRimBridgeContext ctx,
-            CancellationToken cancellationToken)
-        {
-            return await ctx.OnMain(() =>
-            {
-                if (Current.Game == null) return Fail("No game loaded.");
-
-                int finishedCount = DefDatabase<ResearchProjectDef>.AllDefsListForReading.Count(d => d.IsFinished);
-                Find.ResearchManager.ReapplyAllMods();
-
-                return new
-                {
-                    success = true,
-                    finishedProjectCount = finishedCount,
-                    reapplyUnlocksCalled = true,
-                };
-            }, cancellationToken);
-        }
-
-        [Tool(
             "jawa/research_availability",
             Description =
                 "READ ONLY. Answers 'can this project be started, and if not, why not' - and " +
@@ -648,35 +617,6 @@ namespace JawaBench.BridgeTools
                     quadrum = GenDate.Quadrum(abs, lon).ToString(),
                     season = GenDate.Season(abs, location).ToString(),
                     source,
-                };
-            }, cancellationToken);
-        }
-
-        [Tool(
-            "jawa/time_pin_normal_speed",
-            Description =
-                "Force normal game speed the same way combat does - calls " +
-                "Find.TickManager.slower.SignalForceNormalSpeed(), which holds speed at Normal " +
-                "for roughly 800 ticks (TimeSlower's own constant) even if the player has " +
-                "selected a faster speed. It does not change CurTimeSpeed itself and does not " +
-                "unpause; it only blocks speed-up for that window. Reads " +
-                "slower.ForcedNormalSpeed back to confirm the signal took.",
-            ResultDescription =
-                "success, forcedNormalSpeedAfter (bool, read back), ticksGameAtCall.")]
-        public static async Task<object> TimePinNormalSpeed(
-            IRimBridgeContext ctx,
-            CancellationToken cancellationToken)
-        {
-            return await ctx.OnMain(() =>
-            {
-                if (Current.Game == null || Find.TickManager == null) return Fail("No game loaded.");
-                var tm = Find.TickManager;
-                tm.slower.SignalForceNormalSpeed();
-                return new
-                {
-                    success = true,
-                    forcedNormalSpeedAfter = tm.slower.ForcedNormalSpeed,
-                    ticksGameAtCall = tm.TicksGame,
                 };
             }, cancellationToken);
         }

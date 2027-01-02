@@ -97,6 +97,31 @@ before = G.T.load(os.path.join(ROOT, G.SNAP))
 check("removed cond_watch is absent", "jawa/cond_watch" not in before["tools"])
 check("current cond_eval has no required tree argument", "tree" not in before["tools"]["jawa/cond_eval"]["required"])
 
+# RIMMANDRAKE_RETIRE_UNCALLED_BRIDGE_TOOLS_AFTER_TWO_COUNTED_WEEKS: the 41 zero-call tools retired after the
+# two-counted-week census (1,661,378 sessions across Archmagi and Guardian since 2026-12-15) stay absent, and
+# standing_rulings.md carries the rule that a new tool needs proof read_paths, static_call and act_batch cannot reach.
+RETIRED_20270101 = (
+    "jawa/anomaly_codex_discover", "jawa/anomaly_containment", "jawa/anomaly_knowledge", "jawa/anomaly_monolith_get",
+    "jawa/anomaly_monolith_set", "jawa/artifact_transfer", "jawa/clear_xenogenes", "jawa/faction_goodwill_check",
+    "jawa/faction_territory_settings", "jawa/frame_finish", "jawa/gene_random_set", "jawa/gene_reimplant",
+    "jawa/ideo_development", "jawa/ideo_ritual_obligation", "jawa/ideo_ritual_obligation_remove",
+    "jawa/ideo_role_assign", "jawa/ideo_style", "jawa/lord_set_point", "jawa/lord_travel_to",
+    "jawa/lore_stage_get", "jawa/lore_stage_set", "jawa/map_skyfaller", "jawa/pawn_atlas",
+    "jawa/pawn_dirty_situational", "jawa/pawn_ideo_reassign", "jawa/pawns_patrol_route",
+    "jawa/read_psychic_sensitivity", "jawa/research_reapply_unlocks", "jawa/roof_collapse",
+    "jawa/run_basegen_symbol", "jawa/set_stuff", "jawa/start_inspiration", "jawa/swcp_character_roster",
+    "jawa/swcp_character_spawn", "jawa/tale_record", "jawa/time_pin_normal_speed", "jawa/type_visibility",
+    "jawa/vehicle_ground_aerial", "jawa/vehicle_spawn_airdrop", "jawa/vge_spawn_structure_skyfaller",
+    "jawa/visibility_seed_tile_memory",
+)
+still_in_snap = [t for t in RETIRED_20270101 if t in before["tools"]]
+check("retired zero-call bridge tools are absent from tool_schemas.json", not still_in_snap, still_in_snap[:8])
+sr_text = open(os.path.join(ROOT, "design", "RimMandrake", "standing_rulings.md"), encoding="utf-8").read()
+sr_sec = sr_text.split("## What Python cannot reach", 1)[-1].split("\n## ", 1)[0]
+has_primitives = all(k in sr_sec for k in ("read_paths", "static_call", "act_batch"))
+check("standing_rulings names read_paths, static_call and act_batch proof rule for new tools",
+      has_primitives, "" if has_primitives else "missing primitive names in section")
+
 # --- the live tree: every [Tool] in source is in the committed snapshot (the nightly red's own clause, run here too)
 found = G.pair(os.path.join(ROOT, G.CS_DIR), os.path.join(ROOT, G.SNAP))
 check("repo: every companion [Tool] is in tool_schemas.json", not found, "missing: %s" % [n for n, _ in found][:8])

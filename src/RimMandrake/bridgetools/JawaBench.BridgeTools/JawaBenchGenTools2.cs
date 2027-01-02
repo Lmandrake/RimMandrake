@@ -146,62 +146,6 @@ namespace JawaBench.BridgeTools
         }
 
         [Tool(
-            "jawa/run_basegen_symbol",
-            Description =
-                "*** HIGH RISK, IRREVERSIBLE - CAN SPAWN A FULL POPULATED SETTLEMENT *** " +
-                "Push one BaseGen symbol at a rect and resolve it on the LIVE map - " +
-                "BaseGen.globalSettings.map = map; BaseGen.symbolStack.Push(symbol, rect); " +
-                "BaseGen.Generate(). 'settlement' with SymbolResolver_Settlement is the " +
-                "canonical example: buildings + inhabitants + a LordJob_DefendBase, ~1150-1600 " +
-                "points, mutates terrain and buildings under the whole rect. BaseGen is a " +
-                "GLOBAL, NON-REENTRANT pipeline - it clears its own state when done, so this " +
-                "tool reports what it PUSHED, not an internal trace of what resolved. A symbol " +
-                "with no matching RuleDef resolver logs a Warning and does nothing, silently - " +
-                "not a failure this tool can detect from outside BaseGen's own log.",
-            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, symbol, rect, note (the silent-no-resolver caveat, always present).")]
-        public static async Task<object> RunBaseGenSymbol(
-            IRimBridgeContext ctx,
-            CancellationToken cancellationToken,
-            [ToolParameter(Description = "BaseGen symbol name, e.g. 'settlement'. Required.")]
-            string symbol = null,
-            [ToolParameter(Description = "Rect 'x,z,w,h'. Required.")]
-            string rect = null)
-        {
-            return await ctx.OnMain<object>(() =>
-            {
-                cancellationToken.ThrowIfCancellationRequested();
-                string err; var map = MapOrNull(out err);
-                if (map == null) return Fail(err);
-                if (string.IsNullOrWhiteSpace(symbol)) return Fail("Give 'symbol', e.g. 'settlement'.");
-
-                CellRect r;
-                if (!TryRect(rect, map, out r, out err)) return Fail(err);
-
-                try
-                {
-                    BaseGen.globalSettings.map = map;
-                    BaseGen.symbolStack.Push(symbol.Trim(), r);
-                    BaseGen.Generate();
-                }
-                catch (Exception e)
-                {
-                    return Fail("BaseGen threw " + e.GetType().Name + ": " + e.Message);
-                }
-
-                return new
-                {
-                    success = true, cellsOffMap = RectOffMap(rect, map),
-                    symbol = symbol.Trim(),
-                    rect = new { x = r.minX, z = r.minZ, w = r.Width, h = r.Height },
-                    note = "A symbol with no matching RuleDef resolver logs a Warning and does " +
-                           "nothing; check the def dump's RuleDef roster or Player.log if the " +
-                           "map did not change.",
-                    ticksGame = TicksGameSafe()
-                };
-            }, cancellationToken).ConfigureAwait(false);
-        }
-
-        [Tool(
             "jawa/fix_floating_roofs",
             Description =
                 "Remove roof left unsupported after demolition or a wall removal - " +

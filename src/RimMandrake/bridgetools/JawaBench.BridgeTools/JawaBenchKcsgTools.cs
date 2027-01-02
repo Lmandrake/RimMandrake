@@ -303,58 +303,6 @@ namespace JawaBench.BridgeTools
             }, cancellationToken).ConfigureAwait(false);
         }
 
-        [Tool(
-            "jawa/vge_spawn_structure_skyfaller",
-            Description =
-                "Vanilla Gravship Expanded's own delivery mode for a KCSG structure - drops it " +
-                "in as a landing skyfaller rather than instant-placing it: ThingMaker.MakeThing" +
-                "(VGE_LandingStructure), set its 'layoutDef' field to the named " +
-                "KCSG.StructureLayoutDef (reflection - LandingStructure is VGE's own type), " +
-                "GenSpawn.Spawn at the cell. The landing structure itself resolves into the " +
-                "actual KCSG layout on arrival - this tool only sets one field and spawns.",
-            ResultDescription = "success, defName, at, thingId (the spawned LandingStructure).")]
-        public static async Task<object> VgeSpawnStructureSkyfaller(
-            IRimBridgeContext ctx,
-            CancellationToken cancellationToken,
-            [ToolParameter(Description = "KCSG.StructureLayoutDef defName. Required.")]
-            string defName = null,
-            [ToolParameter(Description = "Landing cell 'x,z'. Required.")]
-            string point = null)
-        {
-            return await ctx.OnMain<object>(() =>
-            {
-                cancellationToken.ThrowIfCancellationRequested();
-                string err; var map = MapOrNull(out err);
-                if (map == null) return Fail(err);
-                if (string.IsNullOrWhiteSpace(defName)) return Fail("Give 'defName'.");
-                if (!TryParseCellLocal(point, out var cell, out err)) return Fail(err);
-                if (!cell.InBounds(map)) return Fail("Point " + cell + " is outside the map.");
-
-                var structureLayoutType = KcsgType("StructureLayoutDef");
-                if (structureLayoutType == null) return Fail("KCSG is not loaded (KCSG.StructureLayoutDef not found).");
-                var layoutDef = KcsgGetNamed(structureLayoutType, defName.Trim());
-                if (layoutDef == null) return Fail("No KCSG.StructureLayoutDef '" + defName + "'.",
-                    new { candidates = KcsgAllDefs(structureLayoutType)?.Cast<Def>().Select(d => d.defName).Take(60).ToList() });
-
-                var landingDef = DefDatabase<ThingDef>.GetNamedSilentFail("VGE_LandingStructure");
-                if (landingDef == null) return Fail("No ThingDef 'VGE_LandingStructure' - Vanilla Gravship Expanded is not loaded.");
-
-                Thing thing;
-                try { thing = ThingMaker.MakeThing(landingDef); }
-                catch (Exception e) { return Fail("MakeThing threw " + e.GetType().Name + ": " + e.Message); }
-
-                var layoutField = thing.GetType().GetField("layoutDef", KcsgInst);
-                if (layoutField == null) return Fail("'layoutDef' field not found on " + thing.GetType().FullName + " - VGE's LandingStructure shape may have changed.");
-                try { layoutField.SetValue(thing, layoutDef); }
-                catch (Exception e) { return Fail("Setting layoutDef threw " + e.GetType().Name + ": " + e.Message); }
-
-                try { GenSpawn.Spawn(thing, cell, map, Rot4.North); }
-                catch (Exception e) { return Fail("GenSpawn.Spawn threw " + e.GetType().Name + ": " + e.Message); }
-
-                return new { success = true, defName = layoutDef.defName, at = new { x = cell.x, z = cell.z }, thingId = thing.ThingID, ticksGame = TicksGameSafe() };
-            }, cancellationToken).ConfigureAwait(false);
-        }
-
         // ================================================================
         //  Research Reinvented - reset progress for testing
         // ================================================================

@@ -156,81 +156,6 @@ namespace JawaBench.BridgeTools
             }, cancellationToken).ConfigureAwait(false);
         }
 
-        [Tool(
-            "jawa/tale_record",
-            Description =
-                "The ANSWER to 'there is no free-text note field on a pawn' - " +
-                "TaleRecorder.RecordTale(def, pawn[, otherPawn]).customLabel = text, exactly " +
-                "the pattern GravshipUtility/SettleUtility use for their own custom-labeled " +
-                "tales. Scoped to 1-2 Pawn args on purpose: TaleFactory.MakeRawTale fills a " +
-                "Tale subclass's fields by matching ARG TYPES, and different TaleDefs expect " +
-                "different shapes (some want a ThingDef or DamageInfo too) - rather than guess " +
-                "a generic binder, this covers the pawn-only pattern the engine's own callers " +
-                "use most. ⚠️ A TaleDef can have def.ignoreChance > 0 (a random roll can drop " +
-                "the tale silently) and ⚠️ colonistOnly/usableWithChildren can refuse it - " +
-                "checked and reported, not left to look like nothing happened.",
-            ResultDescription =
-                "success, taleId, def, customLabel, shortSummary. On refusal: reason " +
-                "(ignoreChanceRoll / colonistOnlyRefused / notUsableWithChildren / other).")]
-        public static async Task<object> TaleRecord(
-            IRimBridgeContext ctx,
-            CancellationToken cancellationToken,
-            [ToolParameter(Description = "TaleDef defName, e.g. 'Recruited', 'TileSettled', 'BondedWithAnimal'. Required.")]
-            string taleDef = null,
-            [ToolParameter(Description = "First pawn id, thingId or name. Required.")]
-            string pawn = null,
-            [ToolParameter(Description = "Second pawn id, thingId or name. Optional - only some TaleDefs use one.")]
-            string otherPawn = null,
-            [ToolParameter(Description = "Free text to attach as the tale's customLabel. Optional.")]
-            string customLabel = null)
-        {
-            return await ctx.OnMain<object>(() =>
-            {
-                cancellationToken.ThrowIfCancellationRequested();
-                if (Find.TaleManager == null) return Fail("No active TaleManager - is a game loaded?");
-
-                if (string.IsNullOrWhiteSpace(taleDef)) return Fail("Give 'taleDef'.");
-                var td = DefDatabase<TaleDef>.GetNamedSilentFail(taleDef.Trim());
-                if (td == null) return Fail("No TaleDef '" + taleDef + "'.", DefSuggestions<TaleDef>(taleDef));
-
-                string err;
-                var p1 = FindPawn(pawn, out err);
-                if (p1 == null) return Fail(err);
-
-                Pawn p2 = null;
-                if (!string.IsNullOrWhiteSpace(otherPawn))
-                {
-                    p2 = FindPawn(otherPawn, out err);
-                    if (p2 == null) return Fail(err);
-                }
-
-                Tale tale;
-                try { tale = p2 != null ? TaleRecorder.RecordTale(td, p1, p2) : TaleRecorder.RecordTale(td, p1); }
-                catch (Exception e) { return Fail("RecordTale threw " + e.GetType().Name + ": " + e.Message); }
-
-                if (tale == null)
-                {
-                    string reason = "unknown - RecordTale returned null. Possible causes: def.ignoreChance random roll, " +
-                                     "def.colonistOnly with no player-faction pawn in args, def.usableWithChildren=false with a non-adult pawn, " +
-                                     "or TaleFactory.MakeRawTale could not match def.taleClass to the args given.";
-                    return Fail("RecordTale returned null - the tale was not created. " + reason,
-                        new { taleDef = td.defName, ignoreChance = td.ignoreChance, colonistOnly = td.colonistOnly, usableWithChildren = td.usableWithChildren });
-                }
-
-                if (!string.IsNullOrWhiteSpace(customLabel)) tale.customLabel = customLabel;
-
-                return new
-                {
-                    success = true,
-                    taleId = tale.id,
-                    def = td.defName,
-                    customLabel = tale.customLabel,
-                    shortSummary = tale.ShortSummary,
-                    ticksGame = TicksGameSafe()
-                };
-            }, cancellationToken).ConfigureAwait(false);
-        }
-
         // ================================================================
         //  Story/adaptation stats
         // ================================================================
@@ -287,8 +212,8 @@ namespace JawaBench.BridgeTools
                 "Read WHY a faction's goodwill is capped or offset - " +
                 "GoodwillSituationManager.GetSituations/GetMaxGoodwill/GetNaturalGoodwill for " +
                 "one faction (permanent-enemy status, ideology conflicts, and any other " +
-                "GoodwillSituationDef currently in effect). Extends jawa/faction_goodwill_check " +
-                "with the BREAKDOWN, not just the number. " +
+                "GoodwillSituationDef currently in effect). Gives the goodwill BREAKDOWN, " +
+                "not just the number. " +
                 "⛔ REFUSES on a faction with Faction.HasGoodwill == false (hidden, or temporary): " +
                 "GoodwillSituationManager.Recalculate returns early for those, leaving an EMPTY " +
                 "situation list, and GetMaxGoodwill/GetNaturalGoodwill then hand back their " +

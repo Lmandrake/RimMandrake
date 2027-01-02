@@ -128,7 +128,7 @@ namespace JawaBench.BridgeTools
             ["jawa/rand_trace"] = FTestOnly, ["jawa/raid_trace"] = FTestOnly, ["jawa/job_trace"] = FTestOnly, ["jawa/mod_settings_fields"] = FTestOnly,
             ["jawa/research_reinvented_reset"] = FTestOnly, ["jawa/alloc_probe"] = FTestOnly, ["jawa/log_autoopen_suppress"] = FTestOnly, ["jawa/render_state"] = FTestOnly,
             ["jawa/safe_advance"] = FTestOnly,        // a harness stepper (TELEMETRY_COLONY_VITALS_BUILD_SPEC_SAID_SO); jawa/vitals reads stay available
-            ["jawa/type_visibility"] = FHeavyDiagnostic, ["jawa/startup_types"] = FHeavyDiagnostic, ["jawa/forecast_incidents"] = FHeavyDiagnostic,
+            ["jawa/startup_types"] = FHeavyDiagnostic, ["jawa/forecast_incidents"] = FHeavyDiagnostic,
             ["jawa/world_cache_audit"] = FHeavyDiagnostic, ["jawa/tile_cache_audit"] = FHeavyDiagnostic, ["jawa/texture_audit"] = FHeavyDiagnostic,
             ["jawa/biome_art_audit"] = FHeavyDiagnostic, ["jawa/pawnkind_audit"] = FHeavyDiagnostic, ["jawa/world_mutators_audit"] = FHeavyDiagnostic,
             ["jawa/world_lint"] = FHeavyDiagnostic, ["jawa/rimdefdump_run"] = FHeavyDiagnostic, ["jawa/export_things"] = FHeavyDiagnostic,
@@ -149,7 +149,7 @@ namespace JawaBench.BridgeTools
         internal static readonly string[] MustBeOffInCampaign =
         {
             "jawa/static_call", "jawa/debug_actions", "jawa/debug_action_menu", "jawa/hot_reload_defs", "jawa/wild_spawner_block", "jawa/tps_test_block",
-            "jawa/tps_test_attribution", "jawa/forecast_incidents", "jawa/type_visibility", "jawa/startup_types",
+            "jawa/tps_test_attribution", "jawa/forecast_incidents", "jawa/startup_types",
         };
 
         internal static bool Allowed(string tool, string effectiveProfile, string action = null)

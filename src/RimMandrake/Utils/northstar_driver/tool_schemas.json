@@ -131,44 +131,6 @@
    ],
    "required": []
   },
-  "jawa/anomaly_codex_discover": {
-   "parameters": [
-    "discoveredDefName",
-    "discoveredThing",
-    "entry"
-   ],
-   "required": []
-  },
-  "jawa/anomaly_containment": {
-   "parameters": [
-    "anomalyKnowledgeAmount",
-    "containmentMode",
-    "forceStudy",
-    "studier",
-    "studyAmount",
-    "studyEnabled",
-    "thing"
-   ],
-   "required": []
-  },
-  "jawa/anomaly_knowledge": {
-   "parameters": [
-    "amount",
-    "category"
-   ],
-   "required": []
-  },
-  "jawa/anomaly_monolith_get": {
-   "parameters": [],
-   "required": []
-  },
-  "jawa/anomaly_monolith_set": {
-   "parameters": [
-    "levelDef",
-    "silent"
-   ],
-   "required": []
-  },
   "jawa/architect_designator_visible": {
    "parameters": [
     "category",
@@ -223,20 +185,6 @@
    ],
    "required": [],
    "source": "csharp"
-  },
-  "jawa/artifact_transfer": {
-   "parameters": [
-    "geneSource",
-    "iconDef",
-    "ideo",
-    "inheritable",
-    "kind",
-    "mode",
-    "path",
-    "pawn",
-    "xenotypeName"
-   ],
-   "required": []
   },
   "jawa/attack_target_probe": {
    "parameters": [
@@ -482,12 +430,6 @@
     "devWindows",
     "hideHud",
     "hideHudSeconds"
-   ],
-   "required": []
-  },
-  "jawa/clear_xenogenes": {
-   "parameters": [
-    "pawn"
    ],
    "required": []
   },
@@ -791,17 +733,6 @@
     "faction"
    ]
   },
-  "jawa/faction_goodwill_check": {
-   "parameters": [
-    "faction",
-    "goodwillChange",
-    "other"
-   ],
-   "required": [
-    "faction",
-    "other"
-   ]
-  },
   "jawa/faction_goodwill_situations": {
    "parameters": [
     "faction"
@@ -875,20 +806,6 @@
     "faction",
     "other"
    ]
-  },
-  "jawa/faction_territory_settings": {
-   "parameters": [
-    "impassableHillinessOffset",
-    "includeWaterTiles",
-    "persist",
-    "radiusSteps",
-    "regenerate",
-    "roadMovementDifficultyPercent",
-    "settlementUncontestedRange",
-    "terrainDifficultyImpactPercent",
-    "variationSteps"
-   ],
-   "required": []
   },
   "jawa/fire_incident": {
    "parameters": [
@@ -1105,13 +1022,6 @@
    "required": [],
    "source": "csharp"
   },
-  "jawa/frame_finish": {
-   "parameters": [
-    "thing",
-    "worker"
-   ],
-   "required": []
-  },
   "jawa/game_comp_timing": {
    "parameters": [
     "maxSeconds",
@@ -1132,23 +1042,6 @@
     "durationTicks",
     "permanent",
     "worldWide"
-   ],
-   "required": []
-  },
-  "jawa/gene_random_set": {
-   "parameters": [
-    "dryRun",
-    "pawn",
-    "seed"
-   ],
-   "required": []
-  },
-  "jawa/gene_reimplant": {
-   "parameters": [
-    "caster",
-    "dryRun",
-    "force",
-    "recipient"
    ],
    "required": []
   },
@@ -1410,17 +1303,6 @@
     "faction"
    ]
   },
-  "jawa/ideo_development": {
-   "parameters": [
-    "addPoints",
-    "dryRun",
-    "ideo",
-    "reform"
-   ],
-   "required": [
-    "ideo"
-   ]
-  },
   "jawa/ideo_load_rid": {
    "parameters": [
     "allowDuplicateName",
@@ -1451,41 +1333,6 @@
     "ideo"
    ]
   },
-  "jawa/ideo_ritual_obligation": {
-   "parameters": [
-    "dryRun",
-    "expires",
-    "ideo",
-    "ritual",
-    "sendLetter"
-   ],
-   "required": [
-    "ideo",
-    "ritual"
-   ]
-  },
-  "jawa/ideo_ritual_obligation_remove": {
-   "parameters": [
-    "action",
-    "ideo",
-    "obligationId",
-    "ritual"
-   ],
-   "required": []
-  },
-  "jawa/ideo_role_assign": {
-   "parameters": [
-    "action",
-    "addThoughts",
-    "dryRun",
-    "pawn",
-    "role"
-   ],
-   "required": [
-    "pawn",
-    "role"
-   ]
-  },
   "jawa/ideo_set_primary": {
    "parameters": [
     "dryRun",
@@ -1494,21 +1341,6 @@
    ],
    "required": [
     "faction",
-    "ideo"
-   ]
-  },
-  "jawa/ideo_style": {
-   "parameters": [
-    "action",
-    "category",
-    "clearPrimaryFactionColor",
-    "color",
-    "dryRun",
-    "icon",
-    "ideo",
-    "priority"
-   ],
-   "required": [
     "ideo"
    ]
   },
@@ -1787,40 +1619,6 @@
    ],
    "required": []
   },
-  "jawa/lord_set_point": {
-   "parameters": [
-    "loadID",
-    "lordIndex",
-    "point"
-   ],
-   "required": []
-  },
-  "jawa/lord_travel_to": {
-   "parameters": [
-    "dest",
-    "loadID",
-    "lordIndex"
-   ],
-   "required": []
-  },
-  "jawa/lore_stage_get": {
-   "parameters": [
-    "ladderId"
-   ],
-   "required": [
-    "ladderId"
-   ]
-  },
-  "jawa/lore_stage_set": {
-   "parameters": [
-    "ladderId",
-    "stage"
-   ],
-   "required": [
-    "ladderId",
-    "stage"
-   ]
-  },
   "jawa/make_empty_room": {
    "parameters": [
     "doorDef",
@@ -1936,15 +1734,6 @@
    ],
    "required": [],
    "source": "csharp"
-  },
-  "jawa/map_skyfaller": {
-   "parameters": [
-    "cell",
-    "count",
-    "innerThing",
-    "skyfaller"
-   ],
-   "required": []
   },
   "jawa/map_zones": {
    "parameters": [
@@ -2140,14 +1929,6 @@
    "required": [],
    "source": "csharp"
   },
-  "jawa/pawn_atlas": {
-   "parameters": [
-    "folder",
-    "mode",
-    "pawn"
-   ],
-   "required": []
-  },
   "jawa/pawn_break_thresholds": {
    "parameters": [
     "pawn"
@@ -2160,12 +1941,6 @@
     "ids",
     "includeDead",
     "limit"
-   ],
-   "required": []
-  },
-  "jawa/pawn_dirty_situational": {
-   "parameters": [
-    "pawn"
    ],
    "required": []
   },
@@ -2238,16 +2013,6 @@
     "severity"
    ],
    "required": []
-  },
-  "jawa/pawn_ideo_reassign": {
-   "parameters": [
-    "confirmReplace",
-    "factionDefName",
-    "limit"
-   ],
-   "required": [
-    "factionDefName"
-   ]
   },
   "jawa/pawn_memory": {
    "parameters": [
@@ -2469,14 +2234,6 @@
     "filter",
     "includeHealthy",
     "limit"
-   ],
-   "required": []
-  },
-  "jawa/pawns_patrol_route": {
-   "parameters": [
-    "faction",
-    "pawns",
-    "waypoints"
    ],
    "required": []
   },
@@ -2738,12 +2495,6 @@
    "required": [],
    "source": "csharp"
   },
-  "jawa/read_psychic_sensitivity": {
-   "parameters": [
-    "pawn"
-   ],
-   "required": []
-  },
   "jawa/rebuild_dirty_regions": {
    "parameters": [],
    "required": []
@@ -2811,10 +2562,6 @@
     "project"
    ]
   },
-  "jawa/research_reapply_unlocks": {
-   "parameters": [],
-   "required": []
-  },
   "jawa/research_reinvented_reset": {
    "parameters": [
     "confirm"
@@ -2857,14 +2604,6 @@
    ],
    "required": []
   },
-  "jawa/roof_collapse": {
-   "parameters": [
-    "rect",
-    "x",
-    "z"
-   ],
-   "required": []
-  },
   "jawa/room_get": {
    "parameters": [
     "includeOutdoors",
@@ -2894,13 +2633,6 @@
     "rewardsOnlyForNewestTitle",
     "sendLetter",
     "title"
-   ],
-   "required": []
-  },
-  "jawa/run_basegen_symbol": {
-   "parameters": [
-    "rect",
-    "symbol"
    ],
    "required": []
   },
@@ -3337,13 +3069,6 @@
     "ops"
    ]
   },
-  "jawa/set_stuff": {
-   "parameters": [
-    "stuff",
-    "thing"
-   ],
-   "required": []
-  },
   "jawa/set_substructure_batch": {
    "parameters": [
     "action",
@@ -3587,16 +3312,6 @@
    ],
    "required": []
   },
-  "jawa/start_inspiration": {
-   "parameters": [
-    "force",
-    "inspiration",
-    "pawn",
-    "reason",
-    "sendLetter"
-   ],
-   "required": []
-  },
   "jawa/start_site_select": {
    "parameters": [
     "advance",
@@ -3696,22 +3411,6 @@
    "required": [],
    "source": "csharp"
   },
-  "jawa/swcp_character_roster": {
-   "parameters": [
-    "roleFilter",
-    "trackedOnly"
-   ],
-   "required": []
-  },
-  "jawa/swcp_character_spawn": {
-   "parameters": [
-    "character",
-    "forceRespawn",
-    "x",
-    "z"
-   ],
-   "required": []
-  },
   "jawa/take_screenshot": {
    "parameters": [
     "fileName"
@@ -3722,15 +3421,6 @@
    "parameters": [
     "limit",
     "onlyWithCustomLabel"
-   ],
-   "required": []
-  },
-  "jawa/tale_record": {
-   "parameters": [
-    "customLabel",
-    "otherPawn",
-    "pawn",
-    "taleDef"
    ],
    "required": []
   },
@@ -3950,10 +3640,6 @@
    "parameters": [],
    "required": []
   },
-  "jawa/time_pin_normal_speed": {
-   "parameters": [],
-   "required": []
-  },
   "jawa/time_set_ticks": {
    "parameters": [
     "ticks",
@@ -4033,13 +3719,6 @@
     "typeName"
    ]
   },
-  "jawa/type_visibility": {
-   "parameters": [
-    "maxLoaderExceptions",
-    "typeName"
-   ],
-   "required": []
-  },
   "jawa/vehicle_components": {
    "parameters": [
     "damagedOnly",
@@ -4047,42 +3726,9 @@
    ],
    "required": []
   },
-  "jawa/vehicle_ground_aerial": {
-   "parameters": [],
-   "required": []
-  },
-  "jawa/vehicle_spawn_airdrop": {
-   "parameters": [
-    "at",
-    "kind",
-    "pawn"
-   ],
-   "required": []
-  },
-  "jawa/vge_spawn_structure_skyfaller": {
-   "parameters": [
-    "defName",
-    "point"
-   ],
-   "required": []
-  },
   "jawa/visibility_report": {
    "parameters": [],
    "required": []
-  },
-  "jawa/visibility_seed_tile_memory": {
-   "parameters": [
-    "layerId",
-    "ticksAgo",
-    "tileId",
-    "visibilityAtDeparture"
-   ],
-   "required": [
-    "layerId",
-    "ticksAgo",
-    "tileId",
-    "visibilityAtDeparture"
-   ]
   },
   "jawa/vitals": {
    "parameters": [

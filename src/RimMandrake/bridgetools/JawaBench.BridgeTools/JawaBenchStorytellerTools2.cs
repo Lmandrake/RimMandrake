@@ -184,7 +184,7 @@ namespace JawaBench.BridgeTools
             "jawa/set_game_speed",
             Description =
                 "Set TickManager.CurTimeSpeed persistently (Paused/Normal/Fast/Superfast/Ultrafast) - " +
-                "unlike jawa/time_pin_normal_speed, this does not expire; it sits at the tier of " +
+                "does not expire; it sits at the tier of " +
                 "jawa/time_set_ticks, an ungated utility lever, not an incident.",
             ResultDescription = "success, speedBefore, speedAfter, note when the engine refused the write.")]
         public static async Task<object> SetGameSpeed(
