@@ -3962,3 +3962,4 @@
 {"at": "2027-01-02T03:08:06Z", "by": "BENCH", "eid": "S20270102T030622Z-ce8a-b-284b9b", "ev": "bind", "key": "S20270102T030622Z-ce8a", "to": ["item:RIMMANDRAKE_GEMINI_STUDIES_GIDDYUP_AND_ITS_VARIANTS_HARM_OR"]}
 {"at": "2027-01-02T03:08:12Z", "by": "BENCH", "eid": "S20270102T030624Z-5144-b-7bfd18", "ev": "bind", "key": "S20270102T030624Z-5144", "to": ["item:RIMMANDRAKE_GEMINI_STUDIES_GIDDYUP_AND_ITS_VARIANTS_HARM_OR"]}
 {"at": "2027-01-02T04:47:44Z", "eid": "S20270102T044744Z-a9c2", "ev": "said", "host": "Archmagi", "key": "S20270102T044744Z-a9c2", "session": "886539a4-64c6-43c8-96de-9c0710452ad2", "source": "typed", "words": "Why is there so little going on Archmagi?"}
+{"at": "2027-01-02T04:49:21Z", "by": "BENCH", "eid": "S20270102T044744Z-a9c2-n", "ev": "noted", "key": "S20270102T044744Z-a9c2", "why": "Question; answered in the window 8:50 PM PST with the cause and a card"}
