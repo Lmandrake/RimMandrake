@@ -1,0 +1,1 @@
+A mod install on a held headless game is refused without the hold's environment, and the game then goes on with the OLD dll: read the installed dll's md5 before any before/after measurement, or the 'after' is the 'before'.
