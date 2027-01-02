@@ -3,6 +3,7 @@ using System.Reflection;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
+using UnityEngine.Rendering;
 using Verse;
 
 namespace RimMandrake.CreatureBehaviors
@@ -33,12 +34,13 @@ namespace RimMandrake.CreatureBehaviors
 
         static RM_SunFlareOcclusionPatch()
         {
-            // A game with no picture has no flare, and Planet Atmosphere's Update cannot be patched there (its CommandBuffer.Blit does not exist).
-            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return;
             try
             {
                 Type t = AccessTools.TypeByName("RW_PlanetAtmosphere.PlanetAtmosphereRenderer");
                 if (t == null) return; // Planet Atmosphere not loaded: nothing to do.
+                // RimWorld 1.7's engine has no CommandBuffer.Blit(Texture, ...), which that mod's Update calls: the Update cannot run
+                // there and draws no flare, and patching it is a red line at each start.
+                if (typeof(CommandBuffer).GetMethod("Blit", new[] { typeof(Texture), typeof(RenderTargetIdentifier), typeof(Material), typeof(int) }) == null) return;
                 fMaterial = AccessTools.Field(t, "materialSunFlear");
                 fTexture = AccessTools.Field(t, "sunFlareTexture");
                 fRadius = AccessTools.Field(t, "planetRadius");

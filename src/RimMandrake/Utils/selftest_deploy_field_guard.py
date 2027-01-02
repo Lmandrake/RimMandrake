@@ -125,6 +125,18 @@ def t_what_the_game_accepts_is_clean(t):
     })
     yield "a field taken off by another deployed mod during a data-only deploy", fields(
         cross, {"YardOnly": yard_only}, {"YardOnly"}), []
+    joined = game(t + "/joined")
+    give = '<Defs><%s><defName>Y</defName><elsewhereAway>8</elsewhereAway></%s></Defs>' % (TYPE, TYPE)
+    big = mod(t + "/big", "Big", {"Big/_Kits/Inhabited/Assemblies/Inhabited.dll": NEW, "Big/Yard/Defs/Y.xml": give})
+    yield "a joined mod that holds its DLLs four folders deep", fields(joined, {"Big": big}, {"Big"}), []
+    bigger = mod(t + "/big", "Bigger", {"Big/_Kits/Inhabited/Assemblies/Inhabited.dll": OLD, "Big/Yard/Defs/Y.xml": give})
+    yield "the same with an old DLL in it is red", fields(joined, {"Big": bigger}, {"Big"}), [("Big", "elsewhereAway")]
+    cleaner = mod(t + "/big", "Cleaner", {"Big/_Kits/Old/Patches/Old.xml": '<Patch><Operation Class="PatchOperationRemove"><xpath>Defs/%s/elsewhereAway'
+                                          '</xpath></Operation></Patch>' % TYPE})
+    yield "a patch four folders deep takes the field off", fields(joined, {"Big": bigger, "Cleaner": cleaner}, {"Big"}), []
+    stale = game(t + "/stale", NEW)
+    mod(stale, "Forgotten", {"Defs/Y.xml": give.replace("elsewhereAway", "oldField")})
+    yield "a leftover of ours that no list names is not judged", quiet(D._field_guard, [("Inhabited", stale + "/Inhabited")], stale)[0], []
 
 
 def t_a_type_that_is_not_deployed_is_not_judged(t):

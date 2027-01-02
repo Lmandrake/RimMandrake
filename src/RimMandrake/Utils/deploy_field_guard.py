@@ -42,19 +42,20 @@ def files(root, ext):
                 yield os.path.join(base, n)
 
 
+def under(root, folder, ext):
+    """The files of one mod of ours in each folder of this name, at any depth: a joined mod holds <mod>/Biomes/_Kits/<Part>/Assemblies."""
+    return (p for p in files(root, ext) if folder in os.path.relpath(p, root).split(os.sep)[:-1])
+
+
 def patch_files(root):
-    """Patch XML files of one mod: <mod>/Patches and <mod>/<version or Common>/Patches."""
-    roots = [os.path.join(root, "Patches")]
-    for p in glob.glob(os.path.join(glob.escape(root), "*", "Patches")):
-        if os.path.basename(os.path.dirname(p)) not in SKIP_DIRS:
-            roots.append(p)
-    for base in roots:
-        if os.path.isdir(base):
-            yield from files(base, ".xml")
+    return under(root, "Patches", ".xml")
 
 
 def dll_files(root):
-    """The DLLs that the game loads: <mod>/Assemblies and <mod>/<version or Common>/Assemblies."""
+    """The DLLs that the game loads. In a mod of another author only the usual places are read: <mod>/Assemblies, <mod>/<version or Common>/Assemblies."""
+    if ours(root):
+        yield from under(root, "Assemblies", ".dll")
+        return
     for pattern in ("Assemblies/*.dll", "*/Assemblies/*.dll"):
         yield from glob.glob(os.path.join(glob.escape(root), pattern))
 

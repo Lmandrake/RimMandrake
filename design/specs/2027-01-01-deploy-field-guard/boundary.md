@@ -17,6 +17,7 @@ gave `<elsewhereAway>` to a def of an old Inhabited in four games. Each of the t
 - **a-missing-field-is-named.** A mod whose XML gives a field that the DLL of the type does not have is named with its file, the type and the DLL, also
   when the DLL is the side that is deployed.
 - **a-deploy-is-refused-for-its-own-mods-only.** A missing field that touches no mod of the deploy is not reported.
-- **what-the-game-accepts-is-clean.** Fields of the game, of another mod's DLL that ours uses, and fields that a deployed patch takes off are clean.
+- **what-the-game-accepts-is-clean.** Fields of the game, of another mod's DLL that ours uses, and fields that a deployed patch takes off are clean. DLLs
+  and patches are found at any depth of a joined mod. A leftover folder of ours that no list names is not judged.
 - **a-type-that-is-not-deployed-is-not-judged.**
 - **could-not-look-is-not-clean.** The command ends with 2, and the deploy prints COULD NOT LOOK.

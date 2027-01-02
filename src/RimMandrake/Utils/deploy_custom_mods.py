@@ -1303,11 +1303,24 @@ def _def_guard(args, targets, holds, mods_dir):
     return block
 
 
+def _leftovers(mods, targets):
+    """Folders of ours with no source in the repo that the full list does not name (the same rule as _def_guard): they never load."""
+    full = (active_ids(FULL_LIST) or None) if os.path.isfile(FULL_LIST) else None
+    if full is None:
+        return set()
+    known = (set(mod_dirs()) - set(biomes_compose.folded_sources(SRC_ROOT))) | {n for n, _ in targets} | {
+        m["target"] for m in biomes_compose.joined_manifests(SRC_ROOT)}
+    ids = {n: (package_id(p) or "").lower() for n, p in mods.items() if n not in known}
+    return {n for n, pid in ids.items() if pid.startswith("mandrake.") and pid not in STAND_INS and pid not in full}
+
+
 def _field_guard(targets, mods_dir):
     """XML fields that the deployed DLLs do not have, after this plan (deploy_field_guard.py). Returns the findings that touch a target."""
     import deploy_field_guard as F
     with listed_folder(mods_dir) as (_, entries):
         mods = {e.name: os.path.join(mods_dir, e.name) for e in entries if e.is_dir(follow_symlinks=True)}
+    for n in _leftovers(mods, targets):
+        del mods[n]
     mods.update(targets)
     assembly = F.game_assembly(mods_dir)
     if not assembly:                                     # without the game's own names, a field of a vanilla base class would read as missing
