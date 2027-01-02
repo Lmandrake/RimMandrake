@@ -56,6 +56,9 @@ HARNESSES = ("claude", "codex", "agy")
 # budget: danger=a model that answers DONE without repairing would loop forever (Codex did so in 2 of 6 measured holds,
 # budget: FINDINGS.md 2026-12-07); design section 11.1 caps the Stop hold at 3 blocks per unit.
 MAX_BLOCKS = 3
+# budget: danger=a dead subagent whose transcript never ended would hold Stop; ends no work: past 3600 s of transcript
+# budget: silence (above a detached BASH_MAX_MS waitalive.py wait) the subagent reads retired and Stop lets the run end
+SUBAGENT_STALE_S = 3600
 CANARY_TIMEOUT_S = time_budget.CALL_S
 
 CANARY_TICKET_PREFIX = "RIMMANDRAKE_STOP_HOLD_CANARY_"
@@ -84,12 +87,89 @@ def _iso(now=None):
     return datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def counter_path(unit, blocks_dir=None):
+def counter_path(unit, blocks_dir=None, prefix="rm_filing_refusal_before_stop"):
     base = blocks_dir if blocks_dir is not None else os.environ.get("RM_STOP_BLOCKS_DIR")
     if not base:
         base = tempfile.gettempdir()
     safe = re.sub(r"[^A-Za-z0-9_.-]", "_", unit or "nounit")
-    return os.path.join(base, "rm_filing_refusal_before_stop.%s.count" % safe)
+    return os.path.join(base, "%s.%s.count" % (prefix, safe))
+
+
+def _live_subagents(transcript_path, now, stale_s=SUBAGENT_STALE_S):
+    """Inspect `<session>/subagents/agent-*.jsonl` beside `transcript_path` without importing seat_restart (hermetic,
+    no RM_DATA_ROOT dependency). -> [{"id", "desc"}] for subagents still alive, or None when unreadable."""
+    if not transcript_path or not os.path.isfile(transcript_path):
+        return None
+    base = transcript_path[:-len(".jsonl")] if transcript_path.endswith(".jsonl") else transcript_path
+    sub = os.path.join(base, "subagents")
+    try:
+        names = os.listdir(sub)
+    except FileNotFoundError:
+        return []
+    except OSError:
+        return None
+    alive = []
+    for n in sorted(names):
+        if not (n.startswith("agent-") and n.endswith(".jsonl")):
+            continue
+        fp = os.path.join(sub, n)
+        try:
+            mt = os.path.getmtime(fp)
+            size = os.path.getsize(fp)
+            with open(fp, "rb") as fh:
+                if size > (256 << 10):
+                    fh.seek(size - (256 << 10))
+                    fh.readline()
+                raw = fh.read()
+        except OSError:
+            return None
+        if now - mt > stale_s:
+            continue
+        torn = bool(raw) and not raw.endswith(b"\n")
+        recs = []
+        if not torn:
+            for line in raw.splitlines():
+                if not line.strip():
+                    continue
+                try:
+                    r = json.loads(line.decode("utf-8", errors="replace"))
+                except ValueError:
+                    return None
+                if not isinstance(r, dict):
+                    return None
+                t = r.get("type")
+                if t in ("user", "assistant"):
+                    recs.append(r)
+                elif t == "attachment" and isinstance(r.get("attachment"), dict) and r["attachment"].get("type") == "queued_command":
+                    recs.append({"type": "user", "queued_command": True})
+        if recs:
+            last = recs[-1]
+            if last.get("isApiErrorMessage") or last.get("error"):
+                continue
+            if last.get("type") == "assistant":
+                msg = last.get("message") if isinstance(last.get("message"), dict) else {}
+                content = msg.get("content")
+                has_tool_use = isinstance(content, list) and any(
+                    isinstance(b, dict) and b.get("type") == "tool_use" for b in content
+                )
+                if msg.get("stop_reason") == "end_turn" and not has_tool_use:
+                    continue
+        desc = None
+        meta = fp[:-len(".jsonl")] + ".meta.json"
+        try:
+            with open(meta, encoding="utf-8") as mf:
+                doc = json.load(mf)
+            if isinstance(doc, dict) and isinstance(doc.get("description"), str):
+                desc = doc["description"]
+        except (OSError, ValueError):
+            pass
+        aid = n[:-len(".jsonl")]
+        alive.append({"id": aid, **({"desc": desc} if desc else {})})
+    return alive
+
+
+def _helper_names(hs):
+    return ", ".join("%s (%s)" % (h["id"], h["desc"]) if h.get("desc") else h["id"] for h in hs)
 
 
 def blocks_so_far(path):
@@ -187,10 +267,43 @@ def evaluate_stop(stdin_text, harness="claude", env=None, stderr=None):
         print("stop_hold: could not look at the run's scratch clones (%s: %s)"
               % (type(exc).__name__, exc), file=err_out)
 
-    if not left and not sets and not clones:
+    live_helpers = []
+    if harness == "claude" and (env.get("CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS") or "").strip() != "0":
+        raw_in = (stdin_text or "").strip()
+        hook = {}
+        if raw_in:
+            try:
+                parsed_in = json.loads(raw_in)
+            except ValueError as exc:
+                print("stop_hold: could not look at the run's live subagents (malformed hook stdin JSON: %s)" % exc,
+                      file=err_out)
+                parsed_in = None
+            if parsed_in is not None and not isinstance(parsed_in, dict):
+                print("stop_hold: could not look at the run's live subagents (hook stdin JSON is not an object)",
+                      file=err_out)
+            elif isinstance(parsed_in, dict):
+                hook = parsed_in
+        tp = hook.get("transcript_path")
+        if isinstance(tp, str) and tp.strip():
+            tp = tp.strip()
+            try:
+                hs = _live_subagents(tp, time.time())
+                if hs is None:
+                    print("stop_hold: could not look at the run's live subagents (%s)" % tp, file=err_out)
+                else:
+                    live_helpers = hs
+            except Exception as exc:  # noqa: BLE001 - the hook never crashes a run on its own fault
+                print("stop_hold: could not look at the run's live subagents (%s: %s)"
+                      % (type(exc).__name__, exc), file=err_out)
+
+    if not left and not sets and not clones and not live_helpers:
         return 0, adapt_answer(harness, False)
 
-    path = counter_path(unit, env.get("RM_STOP_BLOCKS_DIR"))
+    # A live-subagent-only hold uses its own block counter so waiting for subagents never consumes the 3-block budget
+    # reserved for run-end filing refusals, unordered sets, and scratch clones.
+    subagents_only = bool(live_helpers) and not left and not sets and not clones
+    path = counter_path(unit, env.get("RM_STOP_BLOCKS_DIR"),
+                        prefix="rm_live_subagents_before_stop" if subagents_only else "rm_filing_refusal_before_stop")
     try:
         n = blocks_so_far(path)
     except (OSError, ValueError) as exc:
@@ -198,10 +311,15 @@ def evaluate_stop(stdin_text, harness="claude", env=None, stderr=None):
         return 0, adapt_answer(harness, False)
 
     if n >= MAX_BLOCKS:
-        names = ", ".join([r["id"] for r in left] + [i for _, ids in sets for i in ids] + [c for c, _ in clones])
-        print("stop_hold: %d refusal(s), %d set(s) with no order and %d scratch clone(s) with work still open after %d "
-              "blocks, letting the run end (the run-end text names each refusal): %s"
-              % (len(left), len(sets), len(clones), n, names), file=err_out)
+        if subagents_only:
+            print("stop_hold: %d live subagent(s) still running after %d blocks, letting the run end: %s"
+                  % (len(live_helpers), n, _helper_names(live_helpers)), file=err_out)
+        else:
+            names = ", ".join([r["id"] for r in left] + [i for _, ids in sets for i in ids]
+                              + [c for c, _ in clones] + [h["id"] for h in live_helpers])
+            print("stop_hold: %d refusal(s), %d set(s) with no order, %d scratch clone(s) with work and %d live subagent(s) "
+                  "still open after %d blocks, letting the run end (the run-end text names each refusal): %s"
+                  % (len(left), len(sets), len(clones), len(live_helpers), n, names), file=err_out)
         return 0, adapt_answer(harness, False)
 
     try:
@@ -246,6 +364,14 @@ def evaluate_stop(stdin_text, harness="claude", env=None, stderr=None):
         lines += ["  %s: %s" % (c, "; ".join(holds)) for c, holds in clones]
         lines += ["Land what is wanted, then remove the folder. Before removing it, check that no clone borrows its objects "
                   "(grep <folder> in the .git/objects/info/alternates of the other scratch clones)."]
+    if live_helpers:
+        lines += [
+            "A SUBAGENT OF THIS RUN IS STILL WORKING (stop %d of %d blocked). Ending your turn without "
+            "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 risks killing it after the print wait ceiling and losing its work:"
+            % (n + 1, MAX_BLOCKS),
+            "  " + _helper_names(live_helpers),
+            "Wait for each subagent to finish, collect its result, and land its work before ending your turn.",
+        ]
     return 0, adapt_answer(harness, True, "\n".join(lines))
 
 

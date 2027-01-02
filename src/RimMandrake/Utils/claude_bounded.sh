@@ -92,6 +92,9 @@ SWAP_MAX="${SWAP_MAX:-2G}"
 SEAT="${AGENT_SEAT:-unknown}"
 # 6G of the seat's 10G: tools die first, Claude keeps ~4G. `none`/`0` opts out.
 TOOL_MEM="${CLAUDE_CODE_TOOL_MEMORY_LIMIT:-6G}"
+# Print mode (-p) kills running background subagents 10 min after the last turn unless this is 0; default 0 while
+# keeping any explicit caller value intact (four detached runs lost subagent work including Graffiti 1797460604).
+export CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS="${CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS:-0}"
 SEAT_TMP_ROOT="${SEAT_TMP_ROOT:-$HOME/.seat-tmp}"
 
 red() { printf '\033[1;31m%s\033[0m\n' "$*" >&2; }

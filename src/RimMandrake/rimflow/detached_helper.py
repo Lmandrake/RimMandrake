@@ -2091,6 +2091,9 @@ def launch_argv(rec, msg, claude):
             *sum((["--setenv", "%s=%s" % kv] for kv in sorted(genv.items())), []),
             *machine_setenv(skip=genv),
             *(["--setenv", "BASH_MAX_TIMEOUT_MS=%d" % BASH_MAX_MS] if BASH_MAX_MS else []),
+            # Claude Code -p otherwise kills background subagents 10 min after the last turn and exits 0, losing
+            # their unlanded work (4 runs killed including Graffiti 1797460604; spend_watchdog and --max-s still bound)
+            "--setenv", "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0",
             *(["--setenv", "CLAUDE_SCOPE_RUNTIME_MAX=%d" % bound, "-p", "RuntimeMaxSec=%d" % bound] if bound else []),
             # the ExecStopPost steps run inside this bound: finish's note (120 s) and publish (300 s), wrapup and the
             # return start; 30 s killed ten finishes in a week, measured 2026-11-15 (RIMMANDRAKE_COVER_FINISH_IN_TIMEOUTSTOPSEC_TEN_KILLED)

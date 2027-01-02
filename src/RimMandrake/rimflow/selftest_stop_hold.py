@@ -48,7 +48,8 @@ def _clean_env(extra):
     env = {k: v for k, v in os.environ.items()
            if not k.startswith(("RM_ROLE_UNIT", "RM_STOP_BLOCKS", "RM_DISPATCHER_STATE",
                                 "RIMFLOW_LEDGER", "RM_REFUSAL_DIR", "RM_STOP_HOLD_ROUTE_DOWN",
-                                "AUGUR_CODEX_STATUS_DIR", "AUGUR_AGY_STATUS_DIR"))}
+                                "AUGUR_CODEX_STATUS_DIR", "AUGUR_AGY_STATUS_DIR",
+                                "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS"))}
     env.update(extra)
     return env
 
@@ -850,8 +851,107 @@ def t_a_run_is_held_while_a_scratch_clone_it_made_holds_work():
               (out, err.getvalue()))
 
 
+def t_a_run_without_unbounded_bg_wait_is_held_while_its_subagent_runs():
+    with tempfile.TemporaryDirectory() as tmp:
+        ledger = os.path.join(tmp, "events.jsonl")
+        Path(ledger).write_text("", encoding="utf-8")
+        tp = Path(tmp) / "sess-1.jsonl"
+        tp.write_text('{"type":"assistant","message":{"stop_reason":"end_turn","content":[{"type":"text","text":"waiting"}]}}\n',
+                      encoding="utf-8")
+        sub = Path(tmp) / "sess-1" / "subagents"
+        sub.mkdir(parents=True)
+        # Active subagent: last record is a tool_result (user), not assistant end_turn
+        active = sub / "agent-abc123.jsonl"
+        active.write_text('{"type":"user","message":{"role":"user","content":[{"type":"tool_result","content":"running"}]}}\n',
+                          encoding="utf-8")
+        (sub / "agent-abc123.meta.json").write_text('{"description":"Repair Graffiti range rehearsal failures"}',
+                                                     encoding="utf-8")
+        stdin_payload = json.dumps({"session_id": "sess-1", "transcript_path": " " + str(tp) + " "})
+        state = os.path.join(tmp, "state")
+        blocks = os.path.join(tmp, "blocks")
+        base_env = {"RM_ROLE_UNIT": "rm-detached-bench-graffiti-1", "RM_DISPATCHER_STATE": state,
+                    "RM_STOP_BLOCKS_DIR": blocks, "RIMFLOW_LEDGER": ledger}
+        # Without CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0, Stop holds 1..MAX_BLOCKS and allows on MAX_BLOCKS+1.
+        answers = [SH.evaluate_stop(stdin_payload, harness="claude", env=base_env, stderr=io.StringIO())[1]
+                   for _ in range(SH.MAX_BLOCKS + 1)]
+        for step, ans in enumerate(answers[:-1], start=1):
+            parsed = json.loads(ans) if ans else {}
+            reason = parsed.get("reason", "")
+            check(f"alive subagent holds Stop {step} of {SH.MAX_BLOCKS} and names subagent",
+                  parsed.get("decision") == "block" and f"stop {step} of {SH.MAX_BLOCKS}" in reason
+                  and "agent-abc123" in reason and "Repair Graffiti range rehearsal failures" in reason, parsed)
+        check("alive subagent hold caps at MAX_BLOCKS", answers[-1] == "", answers[-1])
+        # Subagent-only blocks must NOT consume the filing-refusal MAX_BLOCKS counter.
+        _refuse(state, "rm-detached-bench-graffiti-1", "RIMMANDRAKE_AFTER_SUBAGENT_ITEM")
+        active.write_text('{"type":"assistant","message":{"role":"assistant","stop_reason":"end_turn","content":[{"type":"text","text":"done"}]}}\n',
+                          encoding="utf-8")
+        rc_ref, out_ref = SH.evaluate_stop(stdin_payload, harness="claude", env=base_env, stderr=io.StringIO())
+        parsed_ref = json.loads(out_ref) if out_ref else {}
+        check("subagent blocks leave filing-refusal counter at stop 1 of MAX_BLOCKS",
+              rc_ref == 0 and parsed_ref.get("decision") == "block"
+              and f"stop 1 of {SH.MAX_BLOCKS}" in parsed_ref.get("reason", ""), parsed_ref)
+        # Restore active subagent on a fresh unit for remaining checks.
+        active.write_text('{"type":"user","message":{"role":"user","content":[{"type":"tool_result","content":"running"}]}}\n',
+                          encoding="utf-8")
+        clean_env = {"RM_ROLE_UNIT": "rm-detached-bench-graffiti-2", "RM_DISPATCHER_STATE": os.path.join(tmp, "state2"),
+                     "RM_STOP_BLOCKS_DIR": os.path.join(tmp, "blocks2"), "RIMFLOW_LEDGER": ledger}
+        # Non-zero ceiling (e.g. 600000 ms) still holds via real Claude adapter subprocess.
+        hook_script = REPO / ".claude" / "hooks" / "filing_refusal_before_stop.py"
+        p_sub = subprocess.run([sys.executable, str(hook_script)], input=stdin_payload, capture_output=True, text=True,
+                               env=_clean_env(dict(clean_env, CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS="600000")),
+                               timeout=time_budget.CALL_S)
+        parsed_sub = json.loads(p_sub.stdout) if p_sub.stdout.strip() else {}
+        check("claude Stop adapter subprocess holds on non-zero ceiling with live subagent",
+              p_sub.returncode == 0 and parsed_sub.get("decision") == "block"
+              and "agent-abc123" in parsed_sub.get("reason", ""), (p_sub.returncode, p_sub.stdout, p_sub.stderr))
+        # With CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0, Claude -p waits and wakes the model itself: Stop allows end.
+        rc3, out3 = SH.evaluate_stop(stdin_payload, harness="claude",
+                                     env=dict(clean_env, CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS="0"),
+                                     stderr=io.StringIO())
+        check("CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 lets Claude -p wait without burning Stop blocks",
+              rc3 == 0 and out3 == "", (rc3, out3))
+        # Non-Claude harnesses ignore a live Claude transcript_path.
+        for other, want in (("codex", "{}"), ("agy", json.dumps({"decision": "stop"}))):
+            rc_o, out_o = SH.evaluate_stop(stdin_payload, harness=other, env=clean_env, stderr=io.StringIO())
+            check(f"{other} ignores Claude live subagent transcript_path", rc_o == 0 and out_o == want, (rc_o, out_o))
+        # Stale subagent (mtime > SUBAGENT_STALE_S) and API-error tail allow Stop.
+        old = time.time() - SH.SUBAGENT_STALE_S - 60
+        os.utime(active, (old, old))
+        rc_stale, out_stale = SH.evaluate_stop(stdin_payload, harness="claude", env=clean_env, stderr=io.StringIO())
+        check("stale subagent past SUBAGENT_STALE_S allows Stop", rc_stale == 0 and out_stale == "", (rc_stale, out_stale))
+        active.write_text('{"type":"assistant","isApiErrorMessage":true,"message":{"role":"assistant","content":[]}}\n',
+                          encoding="utf-8")
+        rc_api, out_api = SH.evaluate_stop(stdin_payload, harness="claude", env=clean_env, stderr=io.StringIO())
+        check("subagent ended on API error allows Stop", rc_api == 0 and out_api == "", (rc_api, out_api))
+        # Finished subagent (assistant end_turn) allows Stop cleanly.
+        active.write_text('{"type":"assistant","message":{"role":"assistant","stop_reason":"end_turn","content":[{"type":"text","text":"done"}]}}\n',
+                          encoding="utf-8")
+        rc4, out4 = SH.evaluate_stop(stdin_payload, harness="claude", env=clean_env, stderr=io.StringIO())
+        check("finished subagent allows Stop cleanly", rc4 == 0 and out4 == "", (rc4, out4))
+        # Real None return (corrupt subagent jsonl AND missing transcript_path) and malformed stdin report could not look.
+        active.write_text("{corrupt json\n", encoding="utf-8")
+        err_corrupt = io.StringIO()
+        rc5, out5 = SH.evaluate_stop(stdin_payload, harness="claude", env=clean_env, stderr=err_corrupt)
+        check("corrupt subagent jsonl returns None, lets run end and reports could not look",
+              rc5 == 0 and out5 == "" and "could not look" in err_corrupt.getvalue(), (rc5, out5, err_corrupt.getvalue()))
+        err_missing = io.StringIO()
+        rc6, out6 = SH.evaluate_stop(json.dumps({"transcript_path": os.path.join(tmp, "missing.jsonl")}),
+                                     harness="claude", env=clean_env, stderr=err_missing)
+        check("missing transcript_path lets run end and reports could not look",
+              rc6 == 0 and out6 == "" and "could not look" in err_missing.getvalue(), (rc6, out6, err_missing.getvalue()))
+        err_bad = io.StringIO()
+        rc7, out7 = SH.evaluate_stop("{bad stdin json", harness="claude", env=clean_env, stderr=err_bad)
+        check("malformed Stop hook stdin lets run end and reports could not look",
+              rc7 == 0 and out7 == "" and "could not look" in err_bad.getvalue(), (rc7, out7, err_bad.getvalue()))
+        # claude_bounded.sh defaults CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 for direct -p callers.
+        cb = (REPO / "src" / "RimMandrake" / "Utils" / "claude_bounded.sh").read_text(encoding="utf-8")
+        check("claude_bounded.sh exports default CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0",
+              'export CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS="${CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS:-0}"' in cb, cb[:200])
+
+
 def main():
     tests = (
+        t_a_run_without_unbounded_bg_wait_is_held_while_its_subagent_runs,
         t_a_run_is_held_while_a_scratch_clone_it_made_holds_work,
         t_a_test_that_patches_under_test_rings_no_live_alarm,
         t_each_harness_holds_on_unanswered_refusal_and_allows_clean_end,

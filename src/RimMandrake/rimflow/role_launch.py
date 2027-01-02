@@ -2597,6 +2597,7 @@ def launch_argv(role, unit, msg, out, err, claude, session=None, tmpdir=None, pr
             # the scope (RuntimeMaxSec, TERM, then KILL after SCOPE_STOP_S), and the unit gets the same bound; so a
             # run is ended even if no tick ever supervises it again (timer off, dry-run root, unreadable state)
             "--setenv", "CLAUDE_SCOPE_RUNTIME_MAX=%d" % bound,
+            "--setenv", "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0",
             "-p", "RuntimeMaxSec=%d" % bound, "-p", "TimeoutStopSec=%d" % SCOPE_STOP_S] + (
             # what the run left in its own clone is published from there (role_clones.land), however the unit ended
             ["-p", "ExecStopPost=" + land_argv(role, unit)] if own else []) + [

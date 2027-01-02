@@ -197,6 +197,9 @@ def test_launch_and_finish():
     check(any(a.startswith("ExecStopPost=/home/mandrake/ClaudeWork/python/py ") and a.endswith("finish --unit " + argv[argv.index("--unit") + 1])
               for a in argv), "argv: ExecStopPost runs finish for this unit")
     check("RM_DISPATCHER_STATE=" + os.environ["RM_DISPATCHER_STATE"] in argv, "argv: the finish step finds the record")
+    check("CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0" in argv
+          and argv[argv.index("CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0") - 1] == "--setenv",
+          "argv: print mode waits for running background subagents instead of killing them at 10m")
     msg = brief_of(argv)
     check(msg.startswith("Build the thing.") and "cli.py note SOME_ITEM_TO_BUILD" in msg and "./publish" in msg,
           "argv: the brief carries the note-and-publish footer")

@@ -170,7 +170,7 @@ def test_launch_argv_shape():
     check("StandardOutput=file:/o.json" in a and "StandardError=file:/e.err" in a, "out/err files")
     check("--working-directory" in a and a[a.index("--working-directory") + 1] == "/c", "working dir is the clone")
     for e in ("AGENT_SEAT=SEAT", "RIMFLOW_SEAT=SEAT", "CLAUDE_SCOPE_UNIT=claude-seat-SEAT-U", "RM_ROLE_UNIT=U",
-              "CLAUDE_SCOPE_RUNTIME_MAX=1600"):
+              "CLAUDE_SCOPE_RUNTIME_MAX=1600", "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0"):
         check(e in a and a[a.index(e) - 1] == "--setenv", "setenv %s" % e)
     check("RuntimeMaxSec=1600" in a and "TimeoutStopSec=30" in a, "unit bound is run_max_s + grace")
     check(any(x.startswith("PATH=/bin:") for x in a), "claude's dir leads PATH")

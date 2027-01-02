@@ -99,6 +99,16 @@ scripts against isolated scratch directories and scratch repositories.
   nowhere else. The reason names each folder and what it holds. The same 3-block cap applies, and a scan that cannot look
   lets the run end. (Failure that happened, 2026-12-28: a run ended with 6 scratch clones outside its seat folder, asked
   by a note only to delete them; `disk.pool_breach` rang, work_belt-20261229005325.)
+- **a-run-without-unbounded-bg-wait-is-held-while-its-subagent-runs.** Detached launches, role launches, and
+  `claude_bounded.sh` default `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` so Claude Code `-p` waits indefinitely for
+  running background subagents and wakes the model when they finish instead of stopping them after 10 minutes (four
+  detached runs lost subagent work to that ceiling, including Graffiti port `1797460604` on 2026-12-16). In any Claude
+  run without `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0`, the Stop hold inspects `<session>/subagents/agent-*.jsonl`
+  directly (hermetic, stale cutoff `SUBAGENT_STALE_S = 3600` covering detached `BASH_MAX_MS` waits) and holds the turn
+  while any subagent is alive (naming each live subagent, under its own `MAX_BLOCKS` counter so subagent waits never
+  spend the run-end filing-refusal counter; malformed hook stdin or an unreadable transcript reports `could not look`
+  and lets the run end). When `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` is set, Stop does not burn its blocks while
+  Claude Code waits to wake the model.
 
 ## LIMITS
 
