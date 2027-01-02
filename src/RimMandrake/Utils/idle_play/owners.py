@@ -17,6 +17,7 @@ import glob
 import json
 import os
 import re
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
@@ -105,11 +106,23 @@ def xpaths(folder):
     return out
 
 
+TWINS = """import json, sys
+sys.path[:0] = sys.argv[1:]
+import def_twins
+found = def_twins.twins(json.load(sys.stdin))
+print(json.dumps([[t, n, [[mod, f, repr(content)] for mod, f, content in at]] for t, n, at in found]))"""
+
+
 def twins(folders):
-    """-> def_twins.py's own list over these folders, or raises with why it could not look."""
-    sys.path[:0] = [os.path.join(B.HANSOLO, "harness"), os.path.join(B.HANSOLO, "harness", "run_tools")]
-    import def_twins
-    return def_twins.twins(folders)
+    """-> def_twins.py's own list over these folders (each content as text), or raises with why it could not look.
+
+    It runs in the system's Python: HanSolo's def readers need lxml, and the Python that rm-idle-play.service runs has none."""
+    harness = os.path.join(B.HANSOLO, "harness")
+    p = subprocess.run(["/usr/bin/python3", "-c", TWINS, harness, os.path.join(harness, "run_tools")], input=json.dumps(folders),
+                       capture_output=True, text=True)
+    if p.returncode:
+        raise RuntimeError("def_twins.py could not look: " + p.stderr.strip()[-600:])
+    return json.loads(p.stdout.splitlines()[-1])
 
 
 def assemblies(folders):

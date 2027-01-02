@@ -53,6 +53,8 @@ run them on small repositories and records. A play itself needs a live headless 
 - **the-mods-behind-a-shared-fault-are-found.** Halving the list ends at a smallest set that shows the error.
 - **the-games-own-list-names-the-double-owners.** After a whole-list play, the pairs come from the Harmony list of the running game. The source
   says only what a patch does there.
+- **the-twins-are-found-by-a-python-with-no-lxml.** HanSolo's `def_twins.py` runs in `/usr/bin/python3`, whatever Python the timer uses; a look that
+  failed raises with its cause.
 - **a-waiting-run-gets-the-game.** A lane asks the lock's queue at each game day's end, and gives the game back at that stop.
 - **a-held-game-is-never-taken.** A lane starts only on a game of its two lists that nobody holds and nobody waits for.
 - **the-game-goes-back-as-it-was.** At its end a lane puts back the game's own mod list and the mod folders that it had moved aside. When a lane

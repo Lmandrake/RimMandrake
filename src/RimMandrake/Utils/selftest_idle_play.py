@@ -280,6 +280,19 @@ def t_the_games_own_list_names_the_double_owners(self):
         self.assertEqual(O.pairs(found, {"A": "A", "B": "B"}), [(4, "A", "B", ["Pawn.Kill"])])
 
 
+def t_the_twins_are_found_by_a_python_with_no_lxml(self):
+    with tempfile.TemporaryDirectory() as d:
+        put(d, "harness/def_twins.py", "import lxml.etree\ndef twins(mods):\n    return [('ThingDef', 'RM_X', [(m, f, ('ThingDef', f)) for m, f in sorted(mods.items())])]\n")
+        put(d, "harness/run_tools/x.py", "")
+        with unittest.mock.patch.object(O.B, "HANSOLO", d), unittest.mock.patch.dict(sys.modules, {"lxml": None, "lxml.etree": None}):
+            sys.modules.pop("def_twins", None)
+            (kind, name, at), = O.twins({"A": "/a", "B": "/b"})
+            self.assertEqual((kind, name, [m for m, _, _ in at], len({c for _, _, c in at})), ("ThingDef", "RM_X", ["A", "B"], 2))
+            put(d, "harness/def_twins.py", "raise OSError('no such tree')\n")
+            with self.assertRaisesRegex(RuntimeError, "(?s)could not look.*no such tree"):
+                O.twins({"A": "/a"})
+
+
 def t_harmony_overloads_have_separate_owners(self):
     class Bridge:
         def sc(self, *_args):
@@ -587,6 +600,7 @@ def main():
               t_a_new_fault_of_the_whole_list_asks_for_a_part,
               t_the_games_own_list_names_the_double_owners,
               t_harmony_overloads_have_separate_owners,
+              t_the_twins_are_found_by_a_python_with_no_lxml,
               t_the_log_file_gives_every_message,
               t_a_tick_that_the_bridge_drives_is_the_mods,
               t_no_play_passes_ten_days,
