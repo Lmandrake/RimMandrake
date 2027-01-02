@@ -135,7 +135,7 @@ namespace RimMandrake.Riding
         private static void ForceDismount(Pawn rider)
         {
             if (rider == null || !rider.IsMounted()) return;
-            ExtendedPawnData data = rider.GetExtendedPawnData();
+            lastActiveTick.Remove(rider.thingIDNumber); ExtendedPawnData data = rider.GetExtendedPawnData();
             if (data.Mount != null) rider.InvoluntaryDismount(data.Mount, data);
         }
         private static bool GenerateMountsPrefix(IncidentParms parms, ref bool __result)
@@ -163,9 +163,10 @@ namespace RimMandrake.Riding
         }
         private static bool TryAutoMountPrefix(Pawn pawn, ref ThinkResult thinkResult)
         {
-            if (!RidingSettings.enabled || !RidingSettings.noWorkFromSaddle || thinkResult.Job?.def == null) return true;
+            if (!RidingSettings.enabled || thinkResult.Job?.def == null) return true;
             string name = thinkResult.Job.def.defName;
-            return !RidingKernel.IsCombatJob(name) && !(RidingKernel.IsHaulJob(name) && thinkResult.Job.targetA.IsValid && pawn.Position.DistanceTo(thinkResult.Job.targetA.Cell) <= RidingSettings.minTripDistance);
+            return !(RidingSettings.noCombatMounts && RidingKernel.IsCombatJob(name))
+                && !(RidingSettings.noWorkFromSaddle && RidingKernel.IsHaulJob(name) && thinkResult.Job.targetA.IsValid && pawn.Position.DistanceTo(thinkResult.Job.targetA.Cell) <= RidingSettings.minTripDistance);
         }
         private static void GetBestAnimalPostfix(Pawn pawn, ref Pawn bestAnimal, IntVec3 firstTarget, float pawnTargetDistance, ref bool __result)
         {
@@ -193,11 +194,11 @@ namespace RimMandrake.Riding
                 || duty == DutyDefOf.PrepareCaravan_GatherAnimals || duty == DutyDefOf.PrepareCaravan_GatherDownedPawns
                 || (rider.Map != null && rider.Position.CloseToEdge(rider.Map, 12));
             bool moving = rider.pather?.MovingNow == true;
-            if (!lastActiveTick.TryGetValue(rider.thingIDNumber, out int active) || RidingKernel.IsActiveTravel(jobName, moving, inCaravan))
+            if (!lastActiveTick.TryGetValue(rider.thingIDNumber, out int active) || active > now || RidingKernel.IsActiveTravel(jobName, moving, inCaravan))
                 lastActiveTick[rider.thingIDNumber] = active = now;
             float dist = rider.pather != null && rider.pather.Destination.IsValid ? rider.Position.DistanceTo(rider.pather.Destination.Cell) : 0f;
             if (RidingKernel.MustDismountForJob(jobName, false, moving, dist, RidingSettings.fasterTripsOnly ? now - active : 0, RidingSettings.dismountIdleSeconds * 60, inCaravan)
-                && (RidingSettings.noWorkFromSaddle || RidingKernel.IsIdleJob(jobName)))
+                && ((RidingSettings.noWorkFromSaddle && !RidingKernel.IsCombatJob(jobName)) || RidingKernel.IsIdleJob(jobName)))
                 driverInterrupted(__instance) = true;
         }
         private static bool HasHostileInRange(Pawn rider, int range)

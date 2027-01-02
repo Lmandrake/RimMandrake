@@ -12,6 +12,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\RidingKernel.cs" />
+    <Compile Include="..\RidingSettings.cs" />
+    <Compile Include="..\RidingPatches.cs" />
+    <Compile Include="Stubs.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
 </Project>

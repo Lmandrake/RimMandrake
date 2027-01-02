@@ -1,6 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
+using GiddyUp.Jobs;
 using RimMandrake.Riding;
+using Verse;
+using Verse.AI;
 
 internal static class Program
 {
@@ -101,6 +105,74 @@ internal static class Program
         Check("filter keeps Goto and removes combat/haul/work", jobs.ContainsKey("Goto") && !jobs.ContainsKey("AttackMelee") && !jobs.ContainsKey("HaulToCell") && !jobs.ContainsKey("DoBill"));
         RidingKernel.RestoreAllowedJobs(jobs, backup);
         Check("restore brings back every original job untouched", jobs.Count == backup.Count && jobs["AttackMelee"] == false && jobs["DoBill"] == true);
+
+        // 8. RidingPatches regressions: independent noCombatMounts/noWorkFromSaddle gating & lastActiveTick lifecycle
+        var flags = BindingFlags.NonPublic | BindingFlags.Static;
+        var tryAutoMount = typeof(RidingPatches).GetMethod("TryAutoMountPrefix", flags);
+        var riderShouldDismount = typeof(RidingPatches).GetMethod("RiderShouldDismountPrefix", flags);
+        var forceDismount = typeof(RidingPatches).GetMethod("ForceDismount", flags);
+
+        bool CallTryAutoMount(Pawn p, string jobDefName, IntVec3 targetCell, bool validTarget = true)
+        {
+            object[] args = { p, new ThinkResult { Job = new Job { def = new JobDef { defName = jobDefName }, targetA = new LocalTargetInfo { IsValid = validTarget, Cell = targetCell } } } };
+            return (bool)tryAutoMount.Invoke(null, args);
+        }
+
+        var pawn = new Pawn { thingIDNumber = 10, Position = new IntVec3(0, 0) };
+        RidingSettings.ResetDefaults();
+        RidingSettings.noCombatMounts = false; RidingSettings.noWorkFromSaddle = true;
+        Check("TryAutoMount allows combat job (Hunt) when noCombatMounts=false, noWorkFromSaddle=true", CallTryAutoMount(pawn, "Hunt", new IntVec3(60, 0)));
+        Check("TryAutoMount blocks short haul when noCombatMounts=false, noWorkFromSaddle=true", !CallTryAutoMount(pawn, "HaulToCell", new IntVec3(10, 0)));
+
+        RidingSettings.noCombatMounts = true; RidingSettings.noWorkFromSaddle = false;
+        Check("TryAutoMount blocks combat job (AttackMelee) when noCombatMounts=true, noWorkFromSaddle=false", !CallTryAutoMount(pawn, "AttackMelee", new IntVec3(60, 0)));
+        Check("TryAutoMount allows short haul when noCombatMounts=true, noWorkFromSaddle=false", CallTryAutoMount(pawn, "HaulToCell", new IntVec3(10, 0)));
+
+        // RiderShouldDismount must not dismount combat jobs when noCombatMounts=false and noWorkFromSaddle=true
+        RidingSettings.ResetDefaults();
+        RidingSettings.noCombatMounts = false; RidingSettings.noWorkFromSaddle = true;
+        Find.TickManager.TicksGame = 15;
+        var combatRider = new Pawn { thingIDNumber = 20, CurJobDef = new JobDef { defName = "AttackStatic" }, pather = new Pawn_PathFollower { MovingNow = false } };
+        var mountA = new Pawn { thingIDNumber = 21 };
+        var driverCombat = new JobDriver_Mounted { Rider = combatRider, pawn = mountA };
+        riderShouldDismount.Invoke(null, new object[] { driverCombat });
+        Check("RiderShouldDismount keeps combat rider mounted when noCombatMounts=false, noWorkFromSaddle=true", !driverCombat._interrupted);
+
+        var workRider = new Pawn { thingIDNumber = 22, CurJobDef = new JobDef { defName = "Mine" }, pather = new Pawn_PathFollower { MovingNow = false } };
+        var driverWork = new JobDriver_Mounted { Rider = workRider, pawn = mountA };
+        riderShouldDismount.Invoke(null, new object[] { driverWork });
+        Check("RiderShouldDismount still dismounts work job when noCombatMounts=false, noWorkFromSaddle=true", driverWork._interrupted);
+
+        // Reload to an earlier TicksGame must not lock out idle dismounting via stale active > now
+        RidingSettings.ResetDefaults();
+        var reloadRider = new Pawn { thingIDNumber = 42, CurJobDef = new JobDef { defName = "Goto" }, pather = new Pawn_PathFollower { MovingNow = true } };
+        var driverReload = new JobDriver_Mounted { Rider = reloadRider, pawn = mountA };
+        Find.TickManager.TicksGame = 1_000_005;
+        riderShouldDismount.Invoke(null, new object[] { driverReload });
+        reloadRider.CurJobDef = new JobDef { defName = "Wait_Wander" };
+        reloadRider.pather.MovingNow = false;
+        Find.TickManager.TicksGame = 50_010;
+        riderShouldDismount.Invoke(null, new object[] { driverReload });
+        Check("idle rider not dismounted immediately after earlier-save reload", !driverReload._interrupted);
+        Find.TickManager.TicksGame = 50_010 + RidingSettings.dismountIdleSeconds * 60;
+        riderShouldDismount.Invoke(null, new object[] { driverReload });
+        Check("idle rider dismounts after grace period following earlier-save reload", driverReload._interrupted);
+
+        // ForceDismount must clear lastActiveTick so remounting later into idle gets full grace period
+        var remountRider = new Pawn { thingIDNumber = 99, CurJobDef = new JobDef { defName = "Goto" }, pather = new Pawn_PathFollower { MovingNow = true } };
+        var mountB = new Pawn { thingIDNumber = 100 };
+        remountRider.ExtData.Mount = mountB; mountB.ExtData.Rider = remountRider;
+        var driverRemount = new JobDriver_Mounted { Rider = remountRider, pawn = mountB };
+        Find.TickManager.TicksGame = 10_005;
+        riderShouldDismount.Invoke(null, new object[] { driverRemount });
+        forceDismount.Invoke(null, new object[] { remountRider });
+        remountRider.ExtData.Mount = mountB; mountB.ExtData.Rider = remountRider;
+        remountRider.CurJobDef = new JobDef { defName = "Wait_Wander" };
+        remountRider.pather.MovingNow = false;
+        driverRemount._interrupted = false;
+        Find.TickManager.TicksGame = 20_010;
+        riderShouldDismount.Invoke(null, new object[] { driverRemount });
+        Check("remounted rider after ForceDismount gets idle grace period instead of instant dismount", !driverRemount._interrupted);
 
         Console.WriteLine(failed == 0 ? $"PASS: Riding.SelfTest ({passed}/{passed})" : $"FAIL: Riding.SelfTest ({failed} failed, {passed} passed)");
         return failed == 0 ? 0 : 1;
