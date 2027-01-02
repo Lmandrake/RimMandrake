@@ -1,0 +1,3 @@
+Steve2, Steve3 and Steve4 on Guardian each load their own Mods folder (/mnt/d/ClaudeWork/rimmandrake/instances/<b|c|d>/game/Mods); only Steve1 loads the Steam folder. A hand-made deploy script that always wrote the Steam folder put a development build into Steve1 twice while another run held Steve1 (Jan 1 2027; repaired, FlowWorks 1.0.0 copied back). A deploy script takes the game from the lock it holds and refuses without one. A game hold also ends when its holder process dies: start the holder (sleep) before the claim and end it after the release.
+item: RIMMANDRAKE_WATER_THAT_FILLS_AND_SPREADS_LOOKS_LIKE_WATER
+home: NONE

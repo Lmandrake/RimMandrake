@@ -1,0 +1,3 @@
+fresh_reader.py reads shas of the RimMandrake repository only. Work that lands in the HanSolo run's repository (~/hansolo) gets no fresh read from it. One outside read of the whole change as one diff (gpt_consult.py with -f on 'git diff -U12 <base> HEAD -- <files>', 97 KB, Gemini) named sixteen suspected defects; three were real and one was visible to a player. Do this read before the last films for the owner's page, not after: each real finding changes the DLL, and every film on the page must be of the build that ships (this line filmed the after set twice).
+item: RIMMANDRAKE_WATER_THAT_FILLS_AND_SPREADS_LOOKS_LIKE_WATER
+home: NONE
