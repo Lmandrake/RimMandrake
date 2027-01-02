@@ -247,6 +247,38 @@ namespace RimMandrake.SouthDrawsFront
             drawing = __state.drawing;
         }
 
+        private static State[] subStack = new State[4];
+        private static int subDepth;
+
+        /// <summary>A pawn drawn inside another pawn's draw (a rider on a mount): stays in the outer pawn's row and column,
+        /// with a narrow pawn's full node range even when the outer beast is wide. Returns 0 outside a band, 1 when the outer
+        /// thing was narrow, 2 when it was wide. Pair every non-zero return with PopSubPawn in a finalizer.</summary>
+        public static int PushSubPawn(Pawn sub)
+        {
+            if (whose != Whose.InBand || !SouthDrawsFrontSettings.southDrawsFront || sub == null)
+                return 0;
+            if (subDepth >= subStack.Length)
+                Array.Resize(ref subStack, subStack.Length * 2);
+            ref State saved = ref subStack[subDepth++];
+            saved.set = true;
+            saved.whose = (int)whose;
+            saved.row = row;
+            saved.drawing = drawing;
+            bool wasWide = row.wide;
+            row.owner = K.Owner.Pawn;
+            row.plant = false;
+            row.shift = 0f;
+            row.wide = false;
+            drawing = sub;
+            return wasWide ? 2 : 1;
+        }
+
+        public static void PopSubPawn()
+        {
+            if (subDepth > 0)
+                ThingDrawFinalizer(subStack[--subDepth]);
+        }
+
         /// <summary>RimWorld 1.7 draws see-through pictures in one queue with the solid ones, whole map sections by their lowest
         /// picture. In one band that is no longer the thing's own height, so a solid picture from farther north could be painted
         /// over a printed see-through one. Printed see-through pictures of things go one queue later.</summary>

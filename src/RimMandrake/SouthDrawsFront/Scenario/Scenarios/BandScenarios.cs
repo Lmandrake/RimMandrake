@@ -208,6 +208,7 @@ public static partial class Scenarios
         Check("the band leaves BuildingOnTop + 0.30 to the Item layer free for other mods", K.BandTop <= 17 * Layer + 0.3001f && K.BandBottom > 13 * Layer, K.BandTop.ToString());
 
         WideBeastsSideBySide(m);
+        MountedRiderOnWideBeast(m);
         DrawnInRealTime(m, burrow, stem);
         LowLayersInRealTime();
         OnePawnsPictures();
@@ -272,6 +273,61 @@ public static partial class Scenarios
         south.thingIDNumber = 24;   // the lowest place of its row
         south.flight = new Pawn_FlightTracker { Flying = true, PositionOffsetFactor = 1f };
         Check("... and a flier one row south is in front of them all", air.TrueForAll(p => p.Drawer.DrawPosY < south.Drawer.DrawPosY), "");
+    }
+
+    // A rider drawn inside a wide mount's DynamicDrawPhase (GiddyUp): without PushSubPawn, WidePlace clamps every rider node
+    // layer >= 2 onto rung 3 (slope 0), flattening faces, robes and hair into one depth. PushSubPawn switches to a narrow pawn's
+    // full node range in the mount's row and column, above the wide mount and behind the southern row; PopSubPawn restores the mount.
+    static void MountedRiderOnWideBeast(Map m)
+    {
+        Pawn bantha = Beast("RSW_Bantha", m, 50.5f, 60.5f, 0f, 4.218f);
+        Pawn tauntaun = Beast("RSW_Tauntaun", m, 55.5f, 60.5f, 0f, 2f);
+        Pawn rider = Beast("rider", m, 50.5f, 60.5f, 0f, 1.5f);
+        Pawn southPawn = Beast("south", m, 50.5f, 59.5f, 0f, 1.5f);
+        float baseY = 23 * Layer;
+        float DrawInCurrentBand(float y)
+        {
+            Matrix4x4 at = Matrix4x4.At(50.5f, y, 60.5f, 1f);
+            Band.DrawMeshPrefix(Plane, ref at, 0);
+            return at.m13;
+        }
+        // Without PushSubPawn, rider layers u=2..20 drawn inside bantha collapse to one height (the fault).
+        Band.ThingDrawPrefix(bantha, DrawPhase.Draw, out Band.State outer);
+        float mountTop = DrawInCurrentBand(baseY + 2 * Node);
+        float crushedA = DrawInCurrentBand(baseY + 2 * Node);
+        float crushedB = DrawInCurrentBand(baseY + 18 * Node);
+        Check("mounted rider: without PushSubPawn, layers u=2..18 inside a wide beast collapse to one depth (the fault)",
+            crushedA == crushedB, crushedA + " vs " + crushedB);
+        // With PushSubPawn, 25 rider layers (-4..+20) stay strictly ordered by >= 0.9 * MinGap, all above mountTop, all behind southPawn.
+        int mode = Band.PushSubPawn(rider);
+        float prev = float.MinValue, minStep = float.MaxValue, first = 0f, last = 0f;
+        for (int u = -4; u <= 20; u++)
+        {
+            float y = DrawInCurrentBand(baseY + u * Node);
+            if (u == -4) first = y;
+            if (u > -4) minStep = Math.Min(minStep, y - prev);
+            prev = last = y;
+        }
+        Band.PopSubPawn();
+        float afterPop = DrawInCurrentBand(baseY + 18 * Node);
+        Band.ThingDrawFinalizer(outer);
+        Check("mounted rider on wide beast: PushSubPawn reports wide (2), every layer -4..20 rises by >= 0.9 MinGap, above mount, behind south row",
+            mode == 2 && minStep > 0.9f * K.MinGap && first > mountTop + 0.9f * K.MinGap && last < Y(southPawn, baseY - 10 * Node),
+            "mode=" + mode + " minStep=" + (minStep / K.DepthStep).ToString("0.00") + " first-mount=" + ((first - mountTop) / K.DepthStep).ToString("0.00"));
+        Check("... and PopSubPawn restores the wide beast's own band", afterPop == mountTop, afterPop + " vs " + mountTop);
+        // Narrow mount (Tauntaun, drawSize 2): PushSubPawn reports narrow (1); with baseU = 6, rider layers -4..+20 sit above mount body u=0..1.
+        Band.ThingDrawPrefix(tauntaun, DrawPhase.Draw, out Band.State narrowOuter);
+        float tauntaunTop = DrawInCurrentBand(baseY + 1 * Node);
+        int narrowMode = Band.PushSubPawn(rider);
+        float riderLow = DrawInCurrentBand(baseY + (6 - 4) * Node);
+        float riderHigh = DrawInCurrentBand(baseY + (6 + 20) * Node);
+        Band.PopSubPawn();
+        Band.ThingDrawFinalizer(narrowOuter);
+        Check("mounted rider on narrow beast: PushSubPawn reports narrow (1), rider baseU=6 sits above mount u=1 and rises cleanly",
+            narrowMode == 1 && riderLow > tauntaunTop + 0.9f * K.MinGap && riderHigh > riderLow + 20 * 0.9f * K.MinGap,
+            "mode=" + narrowMode + " gap=" + ((riderLow - tauntaunTop) / K.DepthStep).ToString("0.00"));
+        // Outside a band (or setting off), PushSubPawn returns 0 and does nothing.
+        Check("mounted rider: outside a draw band, PushSubPawn returns 0", Band.PushSubPawn(rider) == 0, "");
     }
 
     static readonly Mesh Plane = new Mesh { bounds = new Bounds { extents = new Vector3(0.5f, 0f, 0.5f) } };
