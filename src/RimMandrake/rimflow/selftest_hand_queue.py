@@ -56,6 +56,7 @@ class World:
         self.asked = 0
         self.starts = []
         self.drainer = True
+        self.limit_reader = lambda: (None, [], 0.0)
 
     def hold(self):
         """-> the launcher's own hold with the wait or the refusal that the test states, or None (the real load line)."""
@@ -79,7 +80,8 @@ def reset():
 def cli(argv, env_extra=None, own=None):
     """The real detached_helper.main(argv) in the stood-in world -> (rc, printed text). own: a launch() that main takes
     for its own, so the caller's checks run."""
-    saved = (DH.launch, DH.LOAD_READER, DH.hand_load_hold, DH.launch_on_host, DH.PARK_READER, HQ.DRAINER_CHECK)
+    saved = (DH.launch, DH.LOAD_READER, DH.hand_load_hold, DH.launch_on_host, DH.PARK_READER, DH.CLAUDE_LIMIT_READER,
+             HQ.DRAINER_CHECK)
     DH.launch = lambda *a, **k: W.starts.append((a, k)) or (0, "DETACHED rm-detached-bench-%s-1 started" % a[1].lower())
     if own:
         DH.launch = DH.OWN_LAUNCH = own     # _checked puts OWN_LAUNCH back
@@ -95,6 +97,7 @@ def cli(argv, env_extra=None, own=None):
         return 2
     DH.launch_on_host = host
     DH.PARK_READER = lambda: {}
+    DH.CLAUDE_LIMIT_READER = W.limit_reader
     HQ.DRAINER_CHECK = lambda: (W.drainer, "the stood-in drainer" if W.drainer else "no drainer timer runs here")
     keep = {k: os.environ.get(k) for k in (env_extra or {})}
     os.environ.update(env_extra or {})
@@ -106,7 +109,8 @@ def cli(argv, env_extra=None, own=None):
             except SystemExit as e:
                 rc = e.code
     finally:
-        DH.launch, DH.LOAD_READER, DH.hand_load_hold, DH.launch_on_host, DH.PARK_READER, HQ.DRAINER_CHECK = saved
+        (DH.launch, DH.LOAD_READER, DH.hand_load_hold, DH.launch_on_host, DH.PARK_READER, DH.CLAUDE_LIMIT_READER,
+         HQ.DRAINER_CHECK) = saved
         for k, v in keep.items():
             if v is None:
                 os.environ.pop(k, None)
@@ -154,10 +158,10 @@ BEFORE, AFTER = 1799000000.0, 1799300000.0      # Jan 3 and Jan 6 7:33 PM PST 20
 
 def _slots(live, limit=LIMIT, now=BEFORE):
     """The stood-in limit: the store's value, the live runs and the clock. -> the call that puts the real one back."""
-    saved, DH.CLAUDE_LIMIT_READER = DH.CLAUDE_LIMIT_READER, lambda: (limit, list(live), now)
+    saved, W.limit_reader = W.limit_reader, lambda: (limit, list(live), now)
 
     def back():
-        DH.CLAUDE_LIMIT_READER = saved
+        W.limit_reader = saved
     return back
 
 
@@ -207,12 +211,12 @@ def t_a_limit_that_cannot_be_read_is_said_and_the_launch_goes_on():
         raise OSError("the folder is gone")
     for name, read in (("the reader fails", broken), ("its end is no time", lambda: ({"n": 3, "until": "soon"}, list("abcd"), BEFORE))):
         reset()
-        saved, DH.CLAUDE_LIMIT_READER = DH.CLAUDE_LIMIT_READER, read
+        saved, W.limit_reader = W.limit_reader, read
         try:
             rc, out = cli(launch_argv("ITEM_BLIND"))
             check(rc == 0 and len(W.starts) == 1 and "COULD NOT LOOK" in out, "%s: said, and the launch starts (%s)" % (name, out[-160:]))
         finally:
-            DH.CLAUDE_LIMIT_READER = saved
+            W.limit_reader = saved
 
 
 def t_the_live_claude_runs_are_counted_from_the_run_records():
@@ -782,6 +786,30 @@ def t_a_drop_wakes_the_conductor_window():
     check(code == 0 and "by hand: a duplicate" in log_text(), "drop: a drop by hand is logged and wakes nobody (%s, %r)" % (code, text))
 
 
+def t_offline_tests_stand_in_the_claude_run_limit():
+    """_checked() sets DH.launch = DH.OWN_LAUNCH, so cli() must stand in DH.CLAUDE_LIMIT_READER lest an active
+    detached.claude_at_once setting and live runs hold offline tests."""
+    import control_settings as CS
+    reset()
+    reads = []
+    saved_setting, saved_live = CS.setting, DH.live_claude_runs
+
+    def setting(name, *a, **k):
+        if name == "detached.claude_at_once":
+            reads.append("store")
+            return {"n": 3, "until": "2099-01-06T12:00:00-08:00"}
+        return saved_setting(name, *a, **k)
+    CS.setting = setting
+    DH.live_claude_runs = lambda *a, **k: reads.append("live") or ["live-1", "live-2", "live-3"]
+    try:
+        rc, text = _checked(launch_argv("FILED_ELSEWHERE"), on_origin=("FILED_ELSEWHERE",))
+    finally:
+        CS.setting, DH.live_claude_runs = saved_setting, saved_live
+    check(rc == 0 and len(W.starts) == 1 and not HQ.entries() and not reads,
+          "offline: cli() stands in CLAUDE_LIMIT_READER so an active store limit and live runs never hold _checked "
+          "(rc %s, starts %d, queued %d, reads %r, %r)" % (rc, len(W.starts), len(HQ.entries()), reads, text[-200:]))
+
+
 def _run(t):
     try:
         t()
@@ -818,6 +846,7 @@ def main():
     _run(t_a_queued_items_filing_is_on_origin)
     _run(t_a_queued_launch_starts_with_its_brief_as_written)
     _run(t_a_drop_wakes_the_conductor_window)
+    _run(t_offline_tests_stand_in_the_claude_run_limit)
     print("selftest_hand_queue: %s (%d fail)" % ("PASS" if not FAILS else "FAIL", len(FAILS)))
     return 1 if FAILS else 0
 
