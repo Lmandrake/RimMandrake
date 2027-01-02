@@ -242,6 +242,8 @@ def t_open_front_keeps_the_window_on_the_screen():
     check(len(run.calls) == 2 and "[RmFront]::Move([IntPtr]7, 1920, 0, 3840, 2064)" in mv
           and -1 < mv.find("[RmFront]::Aware()") < mv.find("[RmFront]::Move(") < mv.find("[RmFront]::Place("),
           name + " (a window below the screen is moved to the right half and measured again)", mv[-500:])
+    check("[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)" in mv,
+          name + " (move script sets UTF-8 Console OutputEncoding)")
     check(rc == 0 and "IN FRONT" in line and "moved from 1964,2040 1658x1950 to 1920,0 1920x2064" in line,
           name + " (the answer says what was moved)", (rc, line))
     for label, rect, to in (
@@ -305,6 +307,8 @@ def t_open_front_shows_an_open_page_in_its_own_window():
         sc = O.script_of(run.calls[-1])
         check(rc == 0 and len(run.calls) == 2 and "Start-Process" not in sc and "$h = [IntPtr]41" in sc and "Raise($h)" in sc
               and "ReloadButton" in sc and "loaded again" in line, name + " (one window, raised and loaded again)", (rc, line))
+        check("[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)" in sc,
+              name + " (reuse script sets UTF-8 Console OutputEncoding)")
         run = Seq(windows(), dict(again, reloaded=False))
         rc, line = O.open_planned(p, run=run)
         check(rc == 0 and "ReloadButton" not in O.script_of(run.calls[-1]) and "open already" in line,
