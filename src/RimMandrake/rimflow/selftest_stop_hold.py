@@ -914,7 +914,14 @@ def t_a_run_without_unbounded_bg_wait_is_held_while_its_subagent_runs():
         for other, want in (("codex", "{}"), ("agy", json.dumps({"decision": "stop"}))):
             rc_o, out_o = SH.evaluate_stop(stdin_payload, harness=other, env=clean_env, stderr=io.StringIO())
             check(f"{other} ignores Claude live subagent transcript_path", rc_o == 0 and out_o == want, (rc_o, out_o))
-        # Stale subagent (mtime > SUBAGENT_STALE_S) and API-error tail allow Stop.
+        # Stale subagent (mtime > SUBAGENT_STALE_S = 3600) and API-error tail allow Stop; 1800 s active subagent still holds.
+        check("SUBAGENT_STALE_S is 3600 s", SH.SUBAGENT_STALE_S == 3600, SH.SUBAGENT_STALE_S)
+        mid = time.time() - 1800
+        os.utime(active, (mid, mid))
+        rc_mid, out_mid = SH.evaluate_stop(stdin_payload, harness="claude", env=clean_env, stderr=io.StringIO())
+        parsed_mid = json.loads(out_mid) if out_mid else {}
+        check("subagent aged 1800 s (< SUBAGENT_STALE_S) still holds Stop",
+              rc_mid == 0 and parsed_mid.get("decision") == "block", (rc_mid, parsed_mid))
         old = time.time() - SH.SUBAGENT_STALE_S - 60
         os.utime(active, (old, old))
         rc_stale, out_stale = SH.evaluate_stop(stdin_payload, harness="claude", env=clean_env, stderr=io.StringIO())
@@ -943,10 +950,43 @@ def t_a_run_without_unbounded_bg_wait_is_held_while_its_subagent_runs():
         rc7, out7 = SH.evaluate_stop("{bad stdin json", harness="claude", env=clean_env, stderr=err_bad)
         check("malformed Stop hook stdin lets run end and reports could not look",
               rc7 == 0 and out7 == "" and "could not look" in err_bad.getvalue(), (rc7, out7, err_bad.getvalue()))
-        # claude_bounded.sh defaults CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 for direct -p callers.
-        cb = (REPO / "src" / "RimMandrake" / "Utils" / "claude_bounded.sh").read_text(encoding="utf-8")
+        # claude_bounded.sh defaults CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 and preserves an explicit caller value.
+        cb_bin = Path(tmp) / "cb_bin"
+        cb_bin.mkdir()
+        (cb_bin / "claude").write_text(
+            '#!/bin/sh\nprintf "%s\\n" "${CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS-UNSET}"\n',
+            encoding="utf-8",
+        )
+        (cb_bin / "systemd-run").write_text(
+            '#!/bin/bash\nwhile [ $# -gt 0 ] && [ "$1" != -- ]; do shift; done\nshift; exec "$@"\n',
+            encoding="utf-8",
+        )
+        (cb_bin / "systemctl").write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+        for tool in cb_bin.iterdir():
+            tool.chmod(0o755)
+        cb_home = Path(tmp) / "cb_home"
+        cb_home.mkdir()
+        cb_base = _clean_env({
+            "PATH": str(cb_bin) + os.pathsep + os.environ.get("PATH", "/usr/bin:/bin"),
+            "HOME": str(cb_home),
+            "SEAT_TMP_ROOT": str(Path(tmp) / "cb_seat_tmp"),
+            "XDG_CONFIG_HOME": str(Path(tmp) / "cb_xdg"),
+            "AGENT_SEAT": "selftest",
+            "CLAUDE_CODE_TOOL_MEMORY_LIMIT": "none",
+            "RM_ACCOUNT_ROUTE": "off",
+        })
+        cb_cmd = ["bash", str(REPO / "src" / "RimMandrake" / "Utils" / "claude_bounded.sh"),
+                  "-p", "--effort", "high", "--dangerously-skip-permissions", "x"]
+        p_def = subprocess.run(cb_cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL,
+                               env=cb_base, timeout=time_budget.CALL_S)
         check("claude_bounded.sh exports default CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0",
-              'export CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS="${CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS:-0}"' in cb, cb[:200])
+              p_def.returncode == 0 and p_def.stdout.strip() == "0", (p_def.returncode, p_def.stdout, p_def.stderr))
+        p_keep = subprocess.run(cb_cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL,
+                                env=dict(cb_base, CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS="600000"),
+                                timeout=time_budget.CALL_S)
+        check("claude_bounded.sh preserves explicit CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS",
+              p_keep.returncode == 0 and p_keep.stdout.strip() == "600000",
+              (p_keep.returncode, p_keep.stdout, p_keep.stderr))
 
 
 def main():
